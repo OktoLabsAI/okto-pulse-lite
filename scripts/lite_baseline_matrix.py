@@ -5465,7 +5465,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     pinned_source = snapshots / "okto-pulse-core" / "src" / "okto_pulse"
     registry_source = (pinned_source / REGISTRY_SOURCE).read_bytes()
     _, pinned_edges = read_registry(registry_source, (pinned_source / ENUM_SOURCE).read_bytes())
-    rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows))
+    tests = {row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")}
+    rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows, tests))
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 

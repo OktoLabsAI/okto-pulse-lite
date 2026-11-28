@@ -8,7 +8,8 @@ from pathlib import Path
 import re
 
 from audit_lite_declarations import source_declarations
-from lite_baseline_inventory import BASELINES, tree_files
+from lite_baseline_inventory import BASELINES, git, tree_files
+from lite_sdlc_transition_census import TRANSITION_GATE_PREFIX
 from verify_lite_file_delta import destination, read_blobs
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
@@ -17,6 +18,7 @@ from verify_lite_standard_qualification import junit_identity, observe_junit
 REPORT = "inventory/r5-gate-source-references.json"
 TEST_EXECUTION = "inventory/r5-gate-test-execution.json"
 SCHEMAS = "src/okto_pulse/core/models/schemas.py"
+GATE_REPLAY_INPUTS = ("src", "frontend", "tests", "upstream/core/tests", "contracts", "pyproject.toml", "uv.lock")
 PLANNING_GATE_PREFIX = "gate_contract:spec_planning_"
 PLANNING_COVERAGE_TEST = (
     "test_baseline:core:tests/test_spec_validation_composition.py"
@@ -283,14 +285,18 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
     editions = {row["edition"] for row in bindings.values()}
     if report["runs"].keys() != editions:
         raise ValueError("Gate test execution is missing an edition")
+    for edition, run in report["runs"].items():
+        if run["source_commit"] != report["source_commit"] and git(
+            "diff", "--name-only", run["source_commit"], report["source_commit"], "--", *GATE_REPLAY_INPUTS,
+        ):
+            raise ValueError(f"Reused gate test evidence has different product or test inputs: {edition}")
     if verify_artifacts:
-        selection = json.loads(verify_file(root, report["selection"]).read_bytes())
-        expected = {edition: sorted(row["selector"] for row in bindings.values() if row["edition"] == edition)
-                    for edition in editions}
-        if selection != expected:
-            raise ValueError("The replay used a different gate test selection")
         junit = {}
         for edition, run in report["runs"].items():
+            selection = json.loads(verify_file(root, run["selection"]).read_bytes())
+            expected = sorted(row["selector"] for row in bindings.values() if row["edition"] == edition)
+            if selection[edition] != expected:
+                raise ValueError(f"The replay used a different gate test selection for {edition}")
             if verify_file(root, run["exit"]).read_text().strip() != "0":
                 raise ValueError(f"Gate test replay did not exit successfully for {edition}")
             if "distribution_metadata" in run:
@@ -306,6 +312,9 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
         "passing_variants": sum(map(len, variants.values())),
         "planning_contracts_with_exact_variants": len(planning),
         "planning_passing_variants": sum(map(len, planning.values())),
+        "sdlc_contracts_with_exact_selectors": sum(
+            bool(identities) for gate, identities in contracts.items() if gate.startswith(TRANSITION_GATE_PREFIX)
+        ),
         "test_selectors_with_unchanged_file": sum(current[identity] == row for identity, row in bindings.items()),
     }
 

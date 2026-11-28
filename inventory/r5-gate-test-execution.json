@@ -1,22 +1,32 @@
 {
-  "scope": "Terminal Pytest replay of the exact test declarations referenced by Gate Matrix source anchors on the recorded Lite source. Planning case assignments identify the per-gate parameters of shared tests.",
-  "source_commit": "c0cd58c1701458d4a9a62c39638acd1dc1217997",
-  "selection": {
-    "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/selection.json",
-    "sha256": "220b863795d2e9a82810bed3c6d4de0bb030d5d2a7e7b336d3a8a02b4374f197"
-  },
+  "scope": "Terminal Pytest evidence for exact test declarations cited by Gate Matrix source anchors. Per-edition provenance verifies reused results against identical product and test inputs. Planning cases name the gate-specific parameters of shared tests.",
+  "source_commit": "b892c0d7ee28d625997f163414f6cc1a36fd660c",
   "runs": {
     "core": {
+      "source_commit": "b892c0d7ee28d625997f163414f6cc1a36fd660c",
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/sdlc-gate-selectors-b892c0d7/selection.json",
+        "sha256": "4e4c006f8c8a26f826f45b09fb0736c73249e620828b83ca286fc5239edcc521"
+      },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/core/junit.xml",
-        "sha256": "a839c536876d8e303f3f4ba0773bc00a762e3b0778ef64d2987ecfc012326e55"
+        "path": "D:/tmp/r5qa-5ff971bc/sdlc-gate-selectors-b892c0d7/core/junit.xml",
+        "sha256": "49cfc5b6bc2fc765f40c72a10fb7f206b244d31e9ae12bbc7014e398191d8709"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/core/exit.txt",
+        "path": "D:/tmp/r5qa-5ff971bc/sdlc-gate-selectors-b892c0d7/core/exit.txt",
         "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "distribution_metadata": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
       }
     },
     "community": {
+      "source_commit": "c0cd58c1701458d4a9a62c39638acd1dc1217997",
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/selection.json",
+        "sha256": "220b863795d2e9a82810bed3c6d4de0bb030d5d2a7e7b336d3a8a02b4374f197"
+      },
       "junit": {
         "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/community-with-metadata/junit.xml",
         "sha256": "62c141b34ad1f4c53a7506d8380f61a8385dcb7873cf8a89258f1250867ad4ef"
@@ -158,24 +168,70 @@
     "gate_contract:test_card_scenario_limit": [
       "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"
     ],
-    "gate_contract:sdlc_cancellation_reason": [],
-    "gate_contract:sdlc_completion": [],
-    "gate_contract:sdlc_completion_rejection": [],
-    "gate_contract:sdlc_coverage_and_tasks": [],
-    "gate_contract:sdlc_execution_readiness": [],
-    "gate_contract:sdlc_ideation_done": [],
-    "gate_contract:sdlc_legacy_migration_return": [],
-    "gate_contract:sdlc_refinement_done": [],
-    "gate_contract:sdlc_refinement_scope": [],
-    "gate_contract:sdlc_reopen": [],
-    "gate_contract:sdlc_resume": [],
-    "gate_contract:sdlc_rework_handoff": [],
-    "gate_contract:sdlc_spec_evaluation": [],
-    "gate_contract:sdlc_spec_validation": [],
-    "gate_contract:sdlc_task_validation": [],
-    "gate_contract:sdlc_test_rework": [],
-    "gate_contract:sdlc_test_scenario_progression": [],
-    "gate_contract:sdlc_unlock_content": [],
+    "gate_contract:sdlc_cancellation_reason": [
+      "test_baseline:core:tests/test_cancellation_reason.py#TestMoveCardCancellation.test_cancel_requires_reason",
+      "test_baseline:core:tests/test_cancellation_reason.py#TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "test_baseline:core:tests/test_cancellation_reason.py#TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "test_baseline:core:tests/test_cancellation_reason.py#TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "gate_contract:sdlc_completion": [
+      "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+    ],
+    "gate_contract:sdlc_completion_rejection": [
+      "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_completion_decision_keeps_validation_and_completion_outcomes_distinct",
+      "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_rejection_is_internal_and_only_rework_exit_is_public"
+    ],
+    "gate_contract:sdlc_coverage_and_tasks": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_done_preview_blocks_acceptance_criterion_without_scenario",
+      "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_spec_completion_keeps_pending_task_gate"
+    ],
+    "gate_contract:sdlc_execution_readiness": [
+      "test_baseline:core:tests/test_skm_create_started_precedence.py#test_start_move_blocks_before_card_audit_or_event"
+    ],
+    "gate_contract:sdlc_ideation_done": [
+      "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error",
+      "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_equal_threshold_passes_gate_and_reaches_done"
+    ],
+    "gate_contract:sdlc_legacy_migration_return": [
+      "test_baseline:core:tests/test_card_start_authority_routes.py#test_migrated_test_bug_retains_only_its_former_return_right"
+    ],
+    "gate_contract:sdlc_refinement_done": [
+      "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+    ],
+    "gate_contract:sdlc_refinement_scope": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_refinement_review_preview_blocks_empty_in_scope"
+    ],
+    "gate_contract:sdlc_reopen": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation",
+      "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress"
+    ],
+    "gate_contract:sdlc_resume": [
+      "test_baseline:core:tests/test_spec_dependencies_core.py#test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"
+    ],
+    "gate_contract:sdlc_rework_handoff": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_rejected_rework_preview_matches_unsealed_current_cause_guard"
+    ],
+    "gate_contract:sdlc_spec_evaluation": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_code_evidence_coverage_rechecked_before_in_progress"
+    ],
+    "gate_contract:sdlc_spec_validation": [
+      "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service"
+    ],
+    "gate_contract:sdlc_task_validation": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_card_done_preview_uses_canonical_cognitive_gate",
+      "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate",
+      "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation"
+    ],
+    "gate_contract:sdlc_test_rework": [
+      "test_baseline:core:tests/test_skm_create_started_precedence.py#test_test_card_validation_rework_still_enforces_spec_precedence"
+    ],
+    "gate_contract:sdlc_test_scenario_progression": [
+      "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_in_progress_blocked_validated_done",
+      "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence"
+    ],
+    "gate_contract:sdlc_unlock_content": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_entering_draft_advances_edition_without_technical_version"
+    ],
     "gate_contract:bug_learning_closeout": [
       "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing"
     ],
@@ -233,9 +289,49 @@
       "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_bug_execution_preview_blocks_missing_linked_test_task_id",
       "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
     },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_card_done_preview_uses_canonical_cognitive_gate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_card_done_preview_uses_canonical_cognitive_gate",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_refinement_review_preview_blocks_empty_in_scope": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_refinement_review_preview_blocks_empty_in_scope",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_rejected_rework_preview_matches_unsealed_current_cause_guard": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_rejected_rework_preview_matches_unsealed_current_cause_guard",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_code_evidence_coverage_rechecked_before_in_progress": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_code_evidence_coverage_rechecked_before_in_progress",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_done_preview_blocks_acceptance_criterion_without_scenario": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_done_preview_blocks_acceptance_criterion_without_scenario",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_entering_draft_advances_edition_without_technical_version": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_entering_draft_advances_edition_without_technical_version",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error": {
       "edition": "core",
       "selector": "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_above_threshold_blocks_with_score_and_max_in_error",
+      "test_git_blob": "569303136a2263802b7927432e2ecfcf43234bae"
+    },
+    "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_equal_threshold_passes_gate_and_reaches_done": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_equal_threshold_passes_gate_and_reaches_done",
       "test_git_blob": "569303136a2263802b7927432e2ecfcf43234bae"
     },
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order": {
@@ -257,6 +353,46 @@
       "edition": "core",
       "selector": "upstream/core/tests/test_bug_learning_policy.py::test_preview_keeps_required_learning_as_request_input_without_writing",
       "test_git_blob": "480e80fc1ef80fc341db8bcafe533731a077e721"
+    },
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveCardCancellation.test_cancel_requires_reason": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_cancellation_reason.py::TestMoveCardCancellation::test_cancel_requires_reason",
+      "test_git_blob": "4054efe43755e8508ab2e76ed8c53eed98a8979c"
+    },
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_cancellation_reason.py::TestMoveIdeationCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "test_git_blob": "4054efe43755e8508ab2e76ed8c53eed98a8979c"
+    },
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_cancellation_reason.py::TestMoveRefinementCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "test_git_blob": "4054efe43755e8508ab2e76ed8c53eed98a8979c"
+    },
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_cancellation_reason.py::TestMoveSpecCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "test_git_blob": "4054efe43755e8508ab2e76ed8c53eed98a8979c"
+    },
+    "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_direct_validation_to_done_cannot_bypass_required_gate",
+      "test_git_blob": "9cdc1c17bb953e3fd114fbef240e79861b1f4042"
+    },
+    "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_transition_done_backward_to_in_progress",
+      "test_git_blob": "9cdc1c17bb953e3fd114fbef240e79861b1f4042"
+    },
+    "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_transition_in_progress_to_validation",
+      "test_git_blob": "9cdc1c17bb953e3fd114fbef240e79861b1f4042"
+    },
+    "test_baseline:core:tests/test_card_start_authority_routes.py#test_migrated_test_bug_retains_only_its_former_return_right": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_card_start_authority_routes.py::test_migrated_test_bug_retains_only_its_former_return_right",
+      "test_git_blob": "c27e8cf22849eb9e2dd80db1be6a44031ec89a0e"
     },
     "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate": {
       "edition": "core",
@@ -297,6 +433,11 @@
       "edition": "core",
       "selector": "upstream/core/tests/test_f05_card_transition_policy.py::test_f05_bug_gate_respects_board_severity_threshold",
       "test_git_blob": "d6c488b091c7507eeba9c0ca80bb8cbfd113c77b"
+    },
+    "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_spec_completion_keeps_pending_task_gate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_f3_native_execution_admission.py::test_native_spec_completion_keeps_pending_task_gate",
+      "test_git_blob": "48812f8f2d671514fd2f9e9f3149437f84e59b4c"
     },
     "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count": {
       "edition": "core",
@@ -378,9 +519,24 @@
       "selector": "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py::test_threshold_failure_blocks_but_exact_current_waiver_unblocks",
       "test_git_blob": "518e152aa14fe4301972e3edc48c9435a474d4c2"
     },
+    "test_baseline:core:tests/test_skm_create_started_precedence.py#test_start_move_blocks_before_card_audit_or_event": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_skm_create_started_precedence.py::test_start_move_blocks_before_card_audit_or_event",
+      "test_git_blob": "42a74fa928145e08f967c7e23e61922684781e10"
+    },
+    "test_baseline:core:tests/test_skm_create_started_precedence.py#test_test_card_validation_rework_still_enforces_spec_precedence": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_skm_create_started_precedence.py::test_test_card_validation_rework_still_enforces_spec_precedence",
+      "test_git_blob": "42a74fa928145e08f967c7e23e61922684781e10"
+    },
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed": {
       "edition": "core",
       "selector": "upstream/core/tests/test_spec_dependencies_core.py::test_done_is_the_only_satisfying_target_and_cycle_check_is_directed",
+      "test_git_blob": "bcdae330cb256614c2ee83c9444dc2a791dbce99"
+    },
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_every_card_execution_start_or_resume_edge_uses_dependency_blocker": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_dependencies_core.py::test_every_card_execution_start_or_resume_edge_uses_dependency_blocker",
       "test_git_blob": "bcdae330cb256614c2ee83c9444dc2a791dbce99"
     },
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate": {
@@ -413,6 +569,16 @@
       "selector": "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_bug_completion_rechecks_missing_regression_evidence",
       "test_git_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f"
     },
+    "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_completion_decision_keeps_validation_and_completion_outcomes_distinct": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_completion_decision_keeps_validation_and_completion_outcomes_distinct",
+      "test_git_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f"
+    },
+    "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_rejection_is_internal_and_only_rework_exit_is_public": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_rejection_is_internal_and_only_rework_exit_is_public",
+      "test_git_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f"
+    },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links": {
       "edition": "core",
       "selector": "upstream/core/tests/test_task_requirement_link_gate.py::test_spec_gate_lists_normal_cards_without_requirement_links",
@@ -422,6 +588,16 @@
       "edition": "core",
       "selector": "upstream/core/tests/test_task_validation_policy.py::test_each_field_resolves_from_current_spec_then_board",
       "test_git_blob": "236c0a3856ac6f1487bae6a0b6aff95b8c3a218d"
+    },
+    "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_in_progress_blocked_validated_done": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_in_progress_blocked_validated_done",
+      "test_git_blob": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695"
+    },
+    "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_rejects_gated_without_evidence",
+      "test_git_blob": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695"
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate": {
       "edition": "core",
@@ -522,8 +698,35 @@
       "test_bug_execution_preview_blocks_missing_linked_test_task_id[in_progress-validation]",
       "test_bug_execution_preview_blocks_missing_linked_test_task_id[not_started-in_progress]"
     ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_card_done_preview_uses_canonical_cognitive_gate": [
+      "test_card_done_preview_uses_canonical_cognitive_gate"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_refinement_review_preview_blocks_empty_in_scope": [
+      "test_refinement_review_preview_blocks_empty_in_scope"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_rejected_rework_preview_matches_unsealed_current_cause_guard": [
+      "test_rejected_rework_preview_matches_unsealed_current_cause_guard"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_code_evidence_coverage_rechecked_before_in_progress": [
+      "test_spec_code_evidence_coverage_rechecked_before_in_progress"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_done_preview_blocks_acceptance_criterion_without_scenario": [
+      "test_spec_done_preview_blocks_acceptance_criterion_without_scenario"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_entering_draft_advances_edition_without_technical_version": [
+      "test_spec_entering_draft_advances_edition_without_technical_version[approved]",
+      "test_spec_entering_draft_advances_edition_without_technical_version[review]",
+      "test_spec_entering_draft_advances_edition_without_technical_version[validated]"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation": [
+      "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation[cancelled]",
+      "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation[done]"
+    ],
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error": [
       "test_above_threshold_blocks_with_score_and_max_in_error"
+    ],
+    "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_equal_threshold_passes_gate_and_reaches_done": [
+      "test_equal_threshold_passes_gate_and_reaches_done"
     ],
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order": [
       "test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
@@ -537,6 +740,31 @@
     "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing": [
       "test_preview_keeps_required_learning_as_request_input_without_writing[advisory-False]",
       "test_preview_keeps_required_learning_as_request_input_without_writing[blocking-True]"
+    ],
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveCardCancellation.test_cancel_requires_reason": [
+      "test_cancel_requires_reason"
+    ],
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears": [
+      "test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears": [
+      "test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "test_baseline:core:tests/test_cancellation_reason.py#TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears": [
+      "test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate": [
+      "test_direct_validation_to_done_cannot_bypass_required_gate"
+    ],
+    "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress": [
+      "test_transition_done_backward_to_in_progress"
+    ],
+    "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation": [
+      "test_transition_in_progress_to_validation"
+    ],
+    "test_baseline:core:tests/test_card_start_authority_routes.py#test_migrated_test_bug_retains_only_its_former_return_right": [
+      "test_migrated_test_bug_retains_only_its_former_return_right[bug]",
+      "test_migrated_test_bug_retains_only_its_former_return_right[test]"
     ],
     "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate": [
       "test_allowed_transition_preview_uses_the_same_blocking_predicate"
@@ -561,6 +789,9 @@
     ],
     "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold": [
       "test_f05_bug_gate_respects_board_severity_threshold"
+    ],
+    "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_spec_completion_keeps_pending_task_gate": [
+      "test_native_spec_completion_keeps_pending_task_gate"
     ],
     "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count": [
       "test_missing_regression_task_projects_real_positive_eligibility_count"
@@ -633,8 +864,17 @@
     "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_threshold_failure_blocks_but_exact_current_waiver_unblocks": [
       "test_threshold_failure_blocks_but_exact_current_waiver_unblocks"
     ],
+    "test_baseline:core:tests/test_skm_create_started_precedence.py#test_start_move_blocks_before_card_audit_or_event": [
+      "test_start_move_blocks_before_card_audit_or_event"
+    ],
+    "test_baseline:core:tests/test_skm_create_started_precedence.py#test_test_card_validation_rework_still_enforces_spec_precedence": [
+      "test_test_card_validation_rework_still_enforces_spec_precedence"
+    ],
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed": [
       "test_done_is_the_only_satisfying_target_and_cycle_check_is_directed"
+    ],
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_every_card_execution_start_or_resume_edge_uses_dependency_blocker": [
+      "test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"
     ],
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate": [
       "test_spec_gate_readiness_surfaces_precedence_as_active_gate"
@@ -693,12 +933,25 @@
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": [
       "test_bug_completion_rechecks_missing_regression_evidence"
     ],
+    "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_completion_decision_keeps_validation_and_completion_outcomes_distinct": [
+      "test_completion_decision_keeps_validation_and_completion_outcomes_distinct"
+    ],
+    "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_rejection_is_internal_and_only_rework_exit_is_public": [
+      "test_rejection_is_internal_and_only_rework_exit_is_public[bug]",
+      "test_rejection_is_internal_and_only_rework_exit_is_public[normal]"
+    ],
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links": [
       "test_spec_gate_lists_normal_cards_without_requirement_links"
     ],
     "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board": [
       "test_each_field_resolves_from_current_spec_then_board[False]",
       "test_each_field_resolves_from_current_spec_then_board[True]"
+    ],
+    "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_in_progress_blocked_validated_done": [
+      "test_status_allowed_in_progress_blocked_validated_done"
+    ],
+    "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence": [
+      "test_status_rejects_gated_without_evidence"
     ],
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate": [
       "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate[None]",

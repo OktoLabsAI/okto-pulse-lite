@@ -315,11 +315,12 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
 
 
 def verify_transition_gate_inventory(
-    gates: dict[str, dict], baseline_registry: bytes, census: dict, baseline_settings: dict,
+    gates: dict[str, dict], baseline_registry: bytes, census: dict, baseline_settings: dict, tests: dict[str, dict],
 ) -> int:
     rows = transition_gate_rows(
         baseline_registry, census["pinned_transitions"],
         [row for identity, row in gates.items() if identity.startswith("board_setting:")],
+        tests,
     )
     same_ids("Pinned SDLC gate labels", (row["id"] for row in rows), (
         identity for identity in gates if identity.startswith(TRANSITION_GATE_PREFIX)
@@ -2792,6 +2793,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         raise ValueError("The state transition gate is missing its registry census")
     transition_gate_count = verify_transition_gate_inventory(
         gates, pinned_source(f"src/okto_pulse/{REGISTRY_SOURCE}"), sdlc_census, board_fields,
+        snapshots["test_baseline"],
     )
     planning_gate_count = verify_planning_gate_inventory(
         gates, document(Path(INSTALLED_PLANNING_GATES_EVIDENCE).name), origins["core"]["git_commit"],

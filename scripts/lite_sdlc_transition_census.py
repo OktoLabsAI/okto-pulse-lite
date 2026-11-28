@@ -53,6 +53,63 @@ TRANSITION_RUNTIME_EVIDENCE = {
     "coverage_and_tasks": (SPEC_COGNITIVE_POLICY,),
     "refinement_done": (REFINEMENT_COGNITIVE_POLICY,),
 }
+TRANSITION_PARITY_TEST = "test_allowed_transitions_mutation_parity_regressions"
+CARD_LIFECYCLE_TEST = "test_card_lifecycle"
+CANCELLATION_TEST = "test_cancellation_reason"
+CANCEL_REOPEN = "test_cancel_requires_reason_then_persists_then_reopen_clears"
+TRANSITION_TESTS = {
+    "cancellation_reason": (
+        (CANCELLATION_TEST, "TestMoveCardCancellation.test_cancel_requires_reason"),
+        (CANCELLATION_TEST, f"TestMoveSpecCancellation.{CANCEL_REOPEN}"),
+        (CANCELLATION_TEST, f"TestMoveIdeationCancellation.{CANCEL_REOPEN}"),
+        (CANCELLATION_TEST, f"TestMoveRefinementCancellation.{CANCEL_REOPEN}"),
+    ),
+    "completion": (("test_r4_imp1_gate_contracts", "test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"),),
+    "completion_rejection": (
+        ("test_task_rejected_lifecycle_core", "test_rejection_is_internal_and_only_rework_exit_is_public"),
+        ("test_task_rejected_lifecycle_core", "test_completion_decision_keeps_validation_and_completion_outcomes_distinct"),
+    ),
+    "coverage_and_tasks": (
+        ("test_f3_native_execution_admission", "test_native_spec_completion_keeps_pending_task_gate"),
+        (TRANSITION_PARITY_TEST, "test_spec_done_preview_blocks_acceptance_criterion_without_scenario"),
+    ),
+    "execution_readiness": (("test_skm_create_started_precedence", "test_start_move_blocks_before_card_audit_or_event"),),
+    "ideation_done": (
+        ("test_ambiguity_gate_enforcement", "test_above_threshold_blocks_with_score_and_max_in_error"),
+        ("test_ambiguity_gate_enforcement", "test_equal_threshold_passes_gate_and_reaches_done"),
+    ),
+    "legacy_migration_return": (("test_card_start_authority_routes", "test_migrated_test_bug_retains_only_its_former_return_right"),),
+    "refinement_done": (("test_ambiguity_gate_enforcement", "test_refinement_done_runs_ambiguity_resource_cognitive_in_order"),),
+    "refinement_scope": ((TRANSITION_PARITY_TEST, "test_refinement_review_preview_blocks_empty_in_scope"),),
+    "reopen": (
+        (TRANSITION_PARITY_TEST, "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation"),
+        (CARD_LIFECYCLE_TEST, "TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress"),
+    ),
+    "resume": (("test_spec_dependencies_core", "test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"),),
+    "rework_handoff": ((TRANSITION_PARITY_TEST, "test_rejected_rework_preview_matches_unsealed_current_cause_guard"),),
+    "spec_evaluation": ((TRANSITION_PARITY_TEST, "test_spec_code_evidence_coverage_rechecked_before_in_progress"),),
+    "spec_validation": (("test_r4_imp1_gate_contracts", "test_move_spec_validated_raises_gatecontracterror_at_service"),),
+    "task_validation": (
+        (CARD_LIFECYCLE_TEST, "TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation"),
+        (CARD_LIFECYCLE_TEST, "TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate"),
+        (TRANSITION_PARITY_TEST, "test_card_done_preview_uses_canonical_cognitive_gate"),
+    ),
+    "test_rework": (("test_skm_create_started_precedence", "test_test_card_validation_rework_still_enforces_spec_precedence"),),
+    "test_scenario_progression": (
+        ("test_test_scenario_lifecycle", "test_status_rejects_gated_without_evidence"),
+        ("test_test_scenario_lifecycle", "test_status_allowed_in_progress_blocked_validated_done"),
+    ),
+    "unlock_content": ((TRANSITION_PARITY_TEST, "test_spec_entering_draft_advances_edition_without_technical_version"),),
+}
+
+
+def transition_test_references(label: str, tests: dict[str, dict]) -> list[str]:
+    references = []
+    for module, symbol in TRANSITION_TESTS[label]:
+        path = f"tests/{module}.py"
+        row = tests[f"test_baseline:core:{path}#{symbol}"]
+        references.append(f"core:{path}:{row['line']}")
+    return references
 
 
 def read_registry(registry_source: bytes, enum_source: bytes) -> tuple[dict, dict]:
@@ -119,7 +176,9 @@ def compare_registries(baseline_states: dict, baseline_edges: dict, states: dict
     return additions
 
 
-def transition_gate_rows(registry_source: bytes, pinned_edges: dict, board_settings: list[dict]) -> list[dict]:
+def transition_gate_rows(
+    registry_source: bytes, pinned_edges: dict, board_settings: list[dict], tests: dict[str, dict],
+) -> list[dict]:
     """Index the registry labels and their exact transition contracts in the gate matrix."""
     gate_lines = {}
     for node in ast.walk(ast.parse(registry_source)):
@@ -127,7 +186,10 @@ def transition_gate_rows(registry_source: bytes, pinned_edges: dict, board_setti
             gate_lines.setdefault(node.value.value, node.lineno)
     indexed_settings = {row["setting"]: json.loads(row["baseline_contract"]) for row in board_settings}
     rows = []
-    for label in sorted({contract["gate"] for contract in pinned_edges.values()} - {"none"}):
+    gate_labels = {contract["gate"] for contract in pinned_edges.values()} - {"none"}
+    if gate_labels != TRANSITION_TESTS.keys():
+        raise ValueError("SDLC test references do not cover the pinned gate labels")
+    for label in sorted(gate_labels):
         retained = {edge: contract for edge, contract in pinned_edges.items() if contract["gate"] == label}
         additions = {
             edge: {"authority": authority, "baseline_template": template}
@@ -145,10 +207,6 @@ def transition_gate_rows(registry_source: bytes, pinned_edges: dict, board_setti
             "core:src/okto_pulse/core/services/test_scenario_lifecycle.py" if scenario
             else "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py"
         )
-        test_source = (
-            "core:tests/test_test_scenario_lifecycle.py" if scenario
-            else "core:tests/test_af23_allowed_transitions.py"
-        )
         rows.append({
             "id": TRANSITION_GATE_PREFIX + label,
             "setting": label,
@@ -161,7 +219,7 @@ def transition_gate_rows(registry_source: bytes, pinned_edges: dict, board_setti
             }, sort_keys=True),
             "ui_references": json.dumps(sorted(TRANSITION_UI[entity] for entity in public_entities)),
             "service_reference_candidates": json.dumps([schema, engine]),
-            "test_reference_candidates": json.dumps([test_source]),
+            "test_reference_candidates": json.dumps(transition_test_references(label, tests)),
             "disposition": "MODIFY" if additions else "KEEP",
             "authority": "/".join(authorities) if additions else "DEFAULT KEEP",
             "resulting_rule": (

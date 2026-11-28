@@ -8220,3 +8220,22 @@ The matrix now has exact test declarations for 43 of 61 gate contracts.
 The remaining 18 SDLC rows still cite test modules. The release-wide
 behavioral and Board policy criteria remain partial.
 [Per-gate cases](inventory/r5-gate-test-execution.json).
+
+### Exact cases for all SDLC transition gates
+
+All 18 SDLC gate rows now cite test declarations from the pinned Core
+tree. The cases exercise specific conditions such as cancellation
+reason, a pending prerequisite on resume, access to the legacy return
+path, rejected rework authority, validation, scenario evidence and the
+edition change when content is unlocked. The tests use isolated stores.
+
+The new Core replay passed 140 cases. The inventory also verifies the
+69 passing Community cases from the previous replay. Their selectors,
+product and test files, and dependency configuration are identical at
+the cited commits. The inventory rejects reused results when those
+inputs differ.
+
+All 61 normalized gates now have direct passing evidence across 71
+Pytest selectors and 209 cases. This qualifies the mapped assertions.
+The broader A02, A03 and A16 requirements still include complete
+behavioral coverage and persisted policy decisions. [Gate results](inventory/r5-gate-test-execution.json).

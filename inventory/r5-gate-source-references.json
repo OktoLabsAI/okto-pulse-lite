@@ -1604,8 +1604,44 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_cancellation_reason.py:348",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveCardCancellation.test_cancel_requires_reason",
+          "declaration_line": 348,
+          "declaration_end": 359,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveCardCancellation.test_cancel_requires_reason"
+          ]
+        },
+        {
+          "reference": "core:tests/test_cancellation_reason.py:386",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+          "declaration_line": 386,
+          "declaration_end": 410,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+          ]
+        },
+        {
+          "reference": "core:tests/test_cancellation_reason.py:415",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+          "declaration_line": 415,
+          "declaration_end": 447,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+          ]
+        },
+        {
+          "reference": "core:tests/test_cancellation_reason.py:452",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+          "declaration_line": 452,
+          "declaration_end": 485,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+          ]
         }
       ]
     },
@@ -1626,8 +1662,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_r4_imp1_gate_contracts.py:235",
+          "git_blob": "1e27822bc836f30b58981d3d5753f1d88d3b821c",
+          "declaration": "test_move_card_done_test_card_with_draft_scenario_blocks_with_contract",
+          "declaration_line": 235,
+          "declaration_end": 275,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+          ]
         }
       ]
     },
@@ -1648,8 +1690,24 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_task_rejected_lifecycle_core.py:56",
+          "git_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+          "declaration": "test_rejection_is_internal_and_only_rework_exit_is_public",
+          "declaration_line": 56,
+          "declaration_end": 68,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_rejection_is_internal_and_only_rework_exit_is_public"
+          ]
+        },
+        {
+          "reference": "core:tests/test_task_rejected_lifecycle_core.py:91",
+          "git_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+          "declaration": "test_completion_decision_keeps_validation_and_completion_outcomes_distinct",
+          "declaration_line": 91,
+          "declaration_end": 110,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_completion_decision_keeps_validation_and_completion_outcomes_distinct"
+          ]
         }
       ]
     },
@@ -1670,8 +1728,24 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_f3_native_execution_admission.py:62",
+          "git_blob": "9c7e00ebe12cf102f7109cccc588480b0b4f1e8e",
+          "declaration": "test_native_spec_completion_keeps_pending_task_gate",
+          "declaration_line": 62,
+          "declaration_end": 76,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_spec_completion_keeps_pending_task_gate"
+          ]
+        },
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:433",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_done_preview_blocks_acceptance_criterion_without_scenario",
+          "declaration_line": 433,
+          "declaration_end": 467,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_done_preview_blocks_acceptance_criterion_without_scenario"
+          ]
         }
       ]
     },
@@ -1692,8 +1766,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_skm_create_started_precedence.py:157",
+          "git_blob": "c5dbe770fc1455de0b69c29f798387c3ef409823",
+          "declaration": "test_start_move_blocks_before_card_audit_or_event",
+          "declaration_line": 157,
+          "declaration_end": 195,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_skm_create_started_precedence.py#test_start_move_blocks_before_card_audit_or_event"
+          ]
         }
       ]
     },
@@ -1714,8 +1794,24 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:280",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_above_threshold_blocks_with_score_and_max_in_error",
+          "declaration_line": 280,
+          "declaration_end": 305,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error"
+          ]
+        },
+        {
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:309",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_equal_threshold_passes_gate_and_reaches_done",
+          "declaration_line": 309,
+          "declaration_end": 332,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_equal_threshold_passes_gate_and_reaches_done"
+          ]
         }
       ]
     },
@@ -1736,8 +1832,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_card_start_authority_routes.py:143",
+          "git_blob": "f2f8e1cba038d2304538b06055cd5048ffc0f627",
+          "declaration": "test_migrated_test_bug_retains_only_its_former_return_right",
+          "declaration_line": 143,
+          "declaration_end": 170,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_start_authority_routes.py#test_migrated_test_bug_retains_only_its_former_return_right"
+          ]
         }
       ]
     },
@@ -1758,8 +1860,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:495",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_refinement_done_runs_ambiguity_resource_cognitive_in_order",
+          "declaration_line": 495,
+          "declaration_end": 543,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+          ]
         }
       ]
     },
@@ -1780,8 +1888,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:562",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_refinement_review_preview_blocks_empty_in_scope",
+          "declaration_line": 562,
+          "declaration_end": 596,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_refinement_review_preview_blocks_empty_in_scope"
+          ]
         }
       ]
     },
@@ -1802,8 +1916,24 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1125",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation",
+          "declaration_line": 1125,
+          "declaration_end": 1164,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation"
+          ]
+        },
+        {
+          "reference": "core:tests/test_card_lifecycle.py:661",
+          "git_blob": "93e3fec277f4b8fe9d471daeb7c8b46c497f0263",
+          "declaration": "TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress",
+          "declaration_line": 661,
+          "declaration_end": 671,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress"
+          ]
         }
       ]
     },
@@ -1824,8 +1954,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_spec_dependencies_core.py:1481",
+          "git_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+          "declaration": "test_every_card_execution_start_or_resume_edge_uses_dependency_blocker",
+          "declaration_line": 1481,
+          "declaration_end": 1525,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_dependencies_core.py#test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"
+          ]
         }
       ]
     },
@@ -1846,8 +1982,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:365",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_rejected_rework_preview_matches_unsealed_current_cause_guard",
+          "declaration_line": 365,
+          "declaration_end": 429,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_rejected_rework_preview_matches_unsealed_current_cause_guard"
+          ]
         }
       ]
     },
@@ -1868,8 +2010,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:231",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_code_evidence_coverage_rechecked_before_in_progress",
+          "declaration_line": 231,
+          "declaration_end": 290,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_code_evidence_coverage_rechecked_before_in_progress"
+          ]
         }
       ]
     },
@@ -1890,8 +2038,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_r4_imp1_gate_contracts.py:187",
+          "git_blob": "1e27822bc836f30b58981d3d5753f1d88d3b821c",
+          "declaration": "test_move_spec_validated_raises_gatecontracterror_at_service",
+          "declaration_line": 187,
+          "declaration_end": 196,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service"
+          ]
         }
       ]
     },
@@ -1912,8 +2066,34 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_card_lifecycle.py:479",
+          "git_blob": "93e3fec277f4b8fe9d471daeb7c8b46c497f0263",
+          "declaration": "TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation",
+          "declaration_line": 479,
+          "declaration_end": 501,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation"
+          ]
+        },
+        {
+          "reference": "core:tests/test_card_lifecycle.py:637",
+          "git_blob": "93e3fec277f4b8fe9d471daeb7c8b46c497f0263",
+          "declaration": "TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate",
+          "declaration_line": 637,
+          "declaration_end": 659,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate"
+          ]
+        },
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1091",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_card_done_preview_uses_canonical_cognitive_gate",
+          "declaration_line": 1091,
+          "declaration_end": 1120,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_card_done_preview_uses_canonical_cognitive_gate"
+          ]
         }
       ]
     },
@@ -1934,8 +2114,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_skm_create_started_precedence.py:302",
+          "git_blob": "c5dbe770fc1455de0b69c29f798387c3ef409823",
+          "declaration": "test_test_card_validation_rework_still_enforces_spec_precedence",
+          "declaration_line": 302,
+          "declaration_end": 339,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_skm_create_started_precedence.py#test_test_card_validation_rework_still_enforces_spec_precedence"
+          ]
         }
       ]
     },
@@ -1956,8 +2142,24 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_test_scenario_lifecycle.py",
-          "git_blob": "ec6151d558ee85e831cea1836c70f01841d56da8"
+          "reference": "core:tests/test_test_scenario_lifecycle.py:783",
+          "git_blob": "ec6151d558ee85e831cea1836c70f01841d56da8",
+          "declaration": "test_status_rejects_gated_without_evidence",
+          "declaration_line": 783,
+          "declaration_end": 792,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence"
+          ]
+        },
+        {
+          "reference": "core:tests/test_test_scenario_lifecycle.py:657",
+          "git_blob": "ec6151d558ee85e831cea1836c70f01841d56da8",
+          "declaration": "test_status_allowed_in_progress_blocked_validated_done",
+          "declaration_line": 657,
+          "declaration_end": 685,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_in_progress_blocked_validated_done"
+          ]
         }
       ]
     },
@@ -1978,8 +2180,14 @@
       ],
       "tests": [
         {
-          "reference": "core:tests/test_af23_allowed_transitions.py",
-          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0"
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1172",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_entering_draft_advances_edition_without_technical_version",
+          "declaration_line": 1172,
+          "declaration_end": 1203,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_entering_draft_advances_edition_without_technical_version"
+          ]
         }
       ]
     },
@@ -3083,8 +3291,8 @@
   },
   "counts": {
     "normalized_contracts": 61,
-    "declaration_anchors": 189,
-    "module_anchors": 36,
+    "declaration_anchors": 217,
+    "module_anchors": 18,
     "board_settings": 58,
     "board_settings_with_lexical_lookup": 52,
     "board_setting_service_mentions": 1813,
