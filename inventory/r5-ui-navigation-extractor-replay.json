@@ -1,0 +1,28 @@
+{
+  "scope": "TypeScript extraction replay that checked pinned SPA routes, SDLC tabs and frontend declarations at the recorded Git checkout.",
+  "candidate": "377b16c9bc7310eaa765ed9d0d61a07e34222fc1",
+  "source_blobs": {
+    "scripts/lite_ui_navigation.mjs": "63f7074d28b32e65f1e17364c47a992931809530",
+    "scripts/lite_ui_symbols.mjs": "6f2482c86c208ca2b1bf4bdd82b39552ac4295d2",
+    "scripts/verify_lite_ui_declarations.mjs": "6d52b3dc10cdc5f98e206909f0e8aabecd16f39d",
+    "inventory/r5-ui-navigation-inventory.json": "48ed322aad31441a4e25c8943771144c45d06814"
+  },
+  "output": {
+    "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "candidate": "377b16c9bc7310eaa765ed9d0d61a07e34222fc1",
+    "typescript": "5.6.3",
+    "checkedFiles": 88,
+    "checkedDeclarations": 1005,
+    "checkedModules": 12,
+    "reviewedAbsences": 22,
+    "differences": []
+  },
+  "log": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-cycle-review-377b16c9/navigation.log",
+    "sha256": "b49891c74749b292f32f7f59b438b499c80739b8e2e69e2c9f3644641562d566"
+  },
+  "terminal": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-cycle-review-377b16c9/navigation.exit",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  }
+}

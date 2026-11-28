@@ -10,6 +10,7 @@ from lite_baseline_inventory import git
 from lite_baseline_matrix import (
     QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
     REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
+    SPEC_VALIDATION_CYCLE_ROUTE,
 )
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
@@ -27,6 +28,7 @@ from verify_lite_current_release_delta import PROGRESS_PAGINATION
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
 REQUIREMENT_LINT_ADMISSION = "inventory/r5-requirement-lint-rest-admission.json"
+SPEC_CYCLE_REVIEW = "inventory/r5-spec-validation-cycle-review-projection.json"
 COGNITIVE = "inventory/r5-cognitive-readiness-rollout-verification.json"
 AMBIGUITY = "inventory/r5-public-ambiguity-gate-verification.json"
 TASK_VALIDATION = "inventory/r5-task-validation-thresholds-verification.json"
@@ -577,6 +579,55 @@ def verify_requirement_lint_rest_admission(root, routes, matrix, entries, *, ver
                     f"Requirement Lint fixtures used unexpected lifecycle states in {edition}")
     return {"routes": len(authority), "editions": len(report["editions"]),
             "review_admission_authority": REQUIREMENT_LINT_ADMISSION_AUTHORITY}
+
+
+def verify_spec_cycle_review(root, routes, matrix, entries, *, verify_artifacts):
+    report = read_json(root / SPEC_CYCLE_REVIEW)
+    identity = SPEC_VALIDATION_CYCLE_ROUTE
+    require(report["route"] == identity and report["authority"] == REQUIREMENT_LINT_ADMISSION_AUTHORITY
+            and routes[identity]["disposition"] == matrix[identity]["disposition"] == "MODIFY"
+            and matrix[identity]["authority"] == report["authority"]
+            and {key for key, row in entries.items() if SPEC_CYCLE_REVIEW in row["evidence"]} == {identity},
+            "Spec validation cycle Review projection is missing its M04 route authority")
+    wire = read_json(root / "inventory/r5-current-rest-wire-contracts.json")
+    operation = identity.removeprefix("api_routes:community:")
+    require(wire["retained_operations"][operation] == identity and operation not in wire["changed_operations"],
+            "Spec validation cycle Review projection changed the registered OpenAPI contract")
+
+    source = read_json(root / REQUIREMENT_LINT_RESTART)
+    captures = {name: edition["http"] for name, edition in source["editions"].items()}
+    require(report["evidence"] == REQUIREMENT_LINT_RESTART and report["captures"] == captures
+            and report["original_stores_used"] is source["original_stores_used"] is False,
+            "Spec validation cycle Review projection does not use the paired installed evidence")
+    review_only = {"missing", "disabled", "old_edition_missing", "control_still_off"}
+    started = {"findings_accepted", "current_after_restart", "new_edition_accepted"}
+    require(set(report["review_cases"]) == review_only
+            and set(report["eligible_cases"]) == source["outcomes"].keys() - review_only,
+            "Unexpected validation cycle comparison cases")
+    planning_actions = ["record_requirement_lint", "complete_curated_checklist"]
+    expected = {"tagged": {}, "lite": {}}
+    for name, result in source["outcomes"].items():
+        state = "in_progress" if name in started else "pending"
+        actions = planning_actions[1:] if name in started else planning_actions
+        fields = {"subject_status": "review", "edition": result["edition"],
+                  "cycle_state": state, "remaining_actions": actions}
+        expected["lite"][name] = fields
+        expected["tagged"][name] = ({**fields, "cycle_state": "not_started", "remaining_actions": []}
+                                    if name in review_only else {**fields, "subject_status": "approved"})
+    if verify_artifacts:
+        for edition, artifact in captures.items():
+            raw = read_json(verify_file(root, artifact))
+            for name, projected in expected[edition].items():
+                before, cycle, after = (raw[f"{name}.{step}"] for step in ("before", "cycle", "after"))
+                body = cycle["body"]
+                require(cycle["status"] == 200 and cycle["method"] == "GET" and body["subject_type"] == "spec"
+                        and {field: body[field] for field in projected} == projected
+                        and before["body"] == after["body"] and body["subject_id"] == before["body"]["id"]
+                        and body["edition"] == before["body"]["edition"]
+                        and body["subject_status"] == before["body"]["status"],
+                        f"Spec validation cycle read disagrees with the fixture state for {edition} {name}")
+    return {"paired_projections": len(source["outcomes"]), "review_cases": len(review_only),
+            "authority": REQUIREMENT_LINT_ADMISSION_AUTHORITY}
 
 
 def verify_spec_completion_coverage(root, gates, entries, *, verify_artifacts):

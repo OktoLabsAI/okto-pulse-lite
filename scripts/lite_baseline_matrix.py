@@ -2123,6 +2123,7 @@ REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS = {
 }
 REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY = "M02/K17"
 REQUIREMENT_LINT_ADMISSION_AUTHORITY = "M04"
+SPEC_VALIDATION_CYCLE_ROUTE = "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle"
 QUALITY_KEYSET_ROUTE_IDS = {
     f"api_routes:community:GET:/api/v1/{kind}s/{{{kind}_id}}/{collection}"
     for kind in ("ideation", "refinement", "spec")
@@ -6386,6 +6387,10 @@ REVIEWED_SURFACE_DELTAS = {
         REQUIREMENT_LINT_ADMISSION_AUTHORITY,
         "Resolve Requirement Lint preflight during Review or Approved with the native subject and edition.",
     )),
+    SPEC_VALIDATION_CYCLE_ROUTE: (
+        REQUIREMENT_LINT_ADMISSION_AUTHORITY,
+        "Expose the native Spec validation cycle state and available actions in Review as well as Approved.",
+    ),
     **dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS, (
         f"{REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY}/{REQUIREMENT_LINT_ADMISSION_AUTHORITY}",
         "Accept Requirement Lint during Review or Approved while retaining the native submission fence "

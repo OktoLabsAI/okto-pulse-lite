@@ -114,7 +114,9 @@ from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_s
 from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage_node_keyboard
 from verify_lite_rendered_baseline import verify_rendered_baseline
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
-from verify_lite_a16_gate_coverage import verify_a16_gate_coverage, verify_requirement_lint_rest_admission
+from verify_lite_a16_gate_coverage import (
+    verify_a16_gate_coverage, verify_requirement_lint_rest_admission, verify_spec_cycle_review,
+)
 from compare_lite_rest_contracts import rest_wire_authority
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
@@ -145,6 +147,11 @@ UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 UI_NAVIGATION = "inventory/r5-ui-navigation-inventory.json"
 UI_NAVIGATION_RUNTIME = "inventory/r5-installed-navigation-verification.json"
+UI_NAVIGATION_EXTRACTOR = "inventory/r5-ui-navigation-extractor-replay.json"
+NAVIGATION_EXTRACTOR = "scripts/lite_ui_navigation.mjs"
+NAVIGATION_EXTRACTOR_SOURCES = (
+    NAVIGATION_EXTRACTOR, "scripts/lite_ui_symbols.mjs", "scripts/verify_lite_ui_declarations.mjs",
+)
 FRONTEND_INVENTORY_REPLAY = "inventory/r5-tagged-frontend-inventory-replay.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
@@ -1751,8 +1758,31 @@ def verify_ui_navigation(root, ui, entries, pinned_community, *, verify_artifact
                           ("server_proof", {edition: proof["server"] for edition, proof in runtime["editions"].items()})):
             if json.loads(verify_file(root, runtime[key]).read_bytes()) != data:
                 raise ValueError(f"Installed navigation evidence differs for {key}")
+    replay = json.loads((root / UI_NAVIGATION_EXTRACTOR).read_bytes())
+    extractor = f"files:lite:{NAVIGATION_EXTRACTOR}"
+    same_ids("UI navigation extractor evidence link", (extractor,),
+             (identity for identity, entry in entries.items() if UI_NAVIGATION_EXTRACTOR in entry["evidence"]))
+    files = NAVIGATION_EXTRACTOR_SOURCES + (UI_NAVIGATION,)
+    for ref in ("HEAD", replay["candidate"]):
+        blobs = git("rev-parse", *(f"{ref}:{path}" for path in files)).decode().splitlines()
+        require_fields(f"UI navigation extractor {ref}", replay["source_blobs"], dict(zip(files, blobs, strict=True)))
+    declarations = json.loads((root / UI_DECLARATION_EVIDENCE).read_bytes())
+    absence_review = json.loads((root / UI_ABSENCE_REVIEW).read_bytes())
+    expected_output = {
+        "baseline": pinned_community, "candidate": replay["candidate"], "typescript": report["typescript"],
+        "checkedFiles": declarations["checked_files"], "checkedDeclarations": declarations["checked_declarations"],
+        "checkedModules": declarations["checked_modules"], "differences": [],
+        "reviewedAbsences": len({identity for group in absence_review["groups"] for identity in group["declarations"]}),
+    }
+    require_fields("UI navigation extractor replay", replay, {"output": expected_output})
+    if verify_artifacts:
+        actual = json.loads(verify_file(root, replay["log"]).read_text(encoding="utf-8-sig"))
+        exit_code = verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip()
+        if actual != expected_output or exit_code != "0":
+            raise ValueError("UI navigation extractor did not reproduce the pinned comparison")
     return {"spa_routes": len(routes), "sdlc_tabs": len(stages), "ui_inventory_rows": len(expected),
             "tagged_source_files": len(report["baseline_definitions"]), "browser_scenarios": edition_count,
+            "extractor_replayed": True,
             "inherited_close_behavior": runtime["decision"]}
 
 
@@ -3468,6 +3498,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     lint_rest_admission = verify_requirement_lint_rest_admission(root, routes, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    spec_cycle_review = verify_spec_cycle_review(root, routes, matrix, entries, verify_artifacts=verify_replay_artifacts)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     analytics_file_review = verify_analytics_file_review(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     storage_migration_chain = verify_storage_migration_chain(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3621,6 +3652,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "requirement_lint_rest_admission": lint_rest_admission,
+            "spec_validation_cycle_review": spec_cycle_review,
             "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),

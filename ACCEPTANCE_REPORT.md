@@ -8631,3 +8631,24 @@ through the alias returned the same receipt. The two GET schemas matched
 the tag. The existing POST schema delta covers the optional evaluated-rule
 count under M02/K17. The lifecycle change is recorded separately.
 [Installed REST admission replay](inventory/r5-requirement-lint-rest-admission.json).
+
+### Spec validation cycle in Review
+
+Four paired reads of Specs in Review returned Not Started with no
+actions in the tag and Pending with the native lint and Checklist
+actions in Lite. In the six other cases, the two editions returned
+the same cycle state and actions from their eligible stages. Once a
+current lint receipt was recorded, the lint action left the list.
+Each read preserved the stored Spec.
+
+The retained REST route records the M04 change to eligible stages.
+Its request and response schemas match the tag.
+[Spec validation cycle evidence](inventory/r5-spec-validation-cycle-review-projection.json).
+
+### Navigation extractor evidence
+
+The TypeScript replay matched the tagged SPA route and SDLC tab
+bindings. It checked 1,005 declarations and 12 whole-module signatures
+across 88 changed frontend files. The result is linked to the
+navigation extractor in the preservation inventory.
+[Navigation extractor replay](inventory/r5-ui-navigation-extractor-replay.json).

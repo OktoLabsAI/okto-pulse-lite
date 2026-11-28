@@ -2,8 +2,8 @@
   "total_inventory": 33586,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 28874,
-    "MODIFY": 4708,
+    "KEEP": 28873,
+    "MODIFY": 4709,
     "REMOVE": 4
   },
   "surfaces": {
@@ -2344,14 +2344,15 @@
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-spec-planning-authority-unavailable.json",
         "inventory/r5-decomposition-policy-origin-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-requirement-lint-edition-restart.json"
+        "inventory/r5-requirement-lint-edition-restart.json",
+        "inventory/r5-spec-validation-cycle-review-projection.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit": {
@@ -62161,7 +62162,9 @@
     },
     "files:lite:scripts/lite_ui_navigation.mjs": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-navigation-extractor-replay.json"
+      ]
     },
     "files:lite:scripts/lite_ui_symbols.mjs": {
       "disposition": "MODIFY",
