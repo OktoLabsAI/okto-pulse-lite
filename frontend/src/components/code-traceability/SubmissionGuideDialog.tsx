@@ -1,4 +1,5 @@
 import { AlertTriangle, BookOpenCheck, Clipboard, ShieldCheck, X } from 'lucide-react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
@@ -65,12 +66,23 @@ function resultSteps(subjectType: Props['subjectType']) {
 
 export function SubmissionGuideDialog(props: Props) {
   const { boardId, subjectType, subjectId, subjectVersion, onClose } = props;
+  const [copyUnavailable, setCopyUnavailable] = useState(false);
   const focusTrap = useDialogFocusTrap(true, '[data-submission-guide-initial-focus]');
   const subjectLabel = subjectType === 'refinement' ? 'refinement' : 'task';
   const workflow = agentWorkflow({ boardId, subjectType, subjectId, subjectVersion });
   const traceabilitySteps = resultSteps(subjectType);
 
   useEscapeToClose(onClose, { enabled: true, priority: 90 });
+
+  const copyWorkflow = async () => {
+    try {
+      await navigator.clipboard.writeText(workflow);
+      setCopyUnavailable(false);
+      toast.success('Agent workflow copied');
+    } catch {
+      setCopyUnavailable(true);
+    }
+  };
 
   return (
     <div
@@ -152,16 +164,30 @@ export function SubmissionGuideDialog(props: Props) {
           </div>
         </div>
 
+        {copyUnavailable && (
+          <div className="space-y-2 border-t border-gray-200 px-5 pt-3 text-xs dark:border-gray-700">
+            <p role="alert" className="text-amber-800 dark:text-amber-300">
+              Clipboard unavailable. Copy the workflow from the field below.
+            </p>
+            <label className="block space-y-1 text-gray-700 dark:text-gray-200">
+              <span>Agent workflow</span>
+              <textarea
+                value={workflow}
+                readOnly
+                rows={3}
+                onFocus={(event) => event.currentTarget.select()}
+                className="input w-full resize-none font-mono text-xs"
+              />
+            </label>
+          </div>
+        )}
         <footer className="flex justify-end gap-2 border-t border-gray-200 px-5 py-3 dark:border-gray-700">
           <button type="button" onClick={onClose} className="btn btn-secondary text-xs">
             Close
           </button>
           <button
             type="button"
-            onClick={() => {
-              void navigator.clipboard.writeText(workflow);
-              toast.success('Agent workflow copied');
-            }}
+            onClick={() => void copyWorkflow()}
             className="btn btn-primary inline-flex items-center gap-1.5 text-xs"
           >
             <Clipboard size={13} /> Copy agent workflow

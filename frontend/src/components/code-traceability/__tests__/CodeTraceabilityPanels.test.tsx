@@ -1091,6 +1091,28 @@ describe('Code Traceability passive Community surfaces', () => {
     expect(taskWorkflow).not.toMatch(/okto_pulse_|okto-pulse:\/\/reference|execution-receipts/);
   });
 
+  it('provides the exact workflow for manual copying when clipboard access is denied', async () => {
+    clipboardWriteText.mockRejectedValueOnce(new DOMException('Clipboard access denied', 'NotAllowedError'));
+    render(<CodeEvidencePanel boardId="board-1" subjectId="ref-1" subjectVersion={3} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Submission guide' }));
+    const guide = screen.getByRole('dialog', { name: 'Submission guide' });
+    const copy = within(guide).getByRole('button', { name: 'Copy agent workflow' });
+    expect(within(guide).queryByRole('textbox', { name: 'Agent workflow' })).not.toBeInTheDocument();
+
+    copy.focus();
+    fireEvent.click(copy);
+    const workflow = await within(guide).findByRole('textbox', { name: 'Agent workflow' });
+    expect(within(guide).getByRole('alert')).toHaveTextContent('Clipboard unavailable');
+    expect(workflow).toHaveAttribute('readonly');
+    expect(workflow).toHaveValue(clipboardWriteText.mock.calls[0][0]);
+    expect(copy).toHaveFocus();
+
+    fireEvent.click(copy);
+    await waitFor(() => expect(workflow).not.toBeInTheDocument());
+    expect(copy).toHaveFocus();
+  });
+
   it('keeps operator revocation separate, permission-gated and append-only', async () => {
     permissionState.canRevoke = true;
     render(
