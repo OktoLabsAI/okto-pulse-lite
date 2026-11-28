@@ -1083,3 +1083,12 @@ dialogs returns focus to the Lineage launcher. The browser exercised
 both viewport widths without a pointer in the graph.
 [Desktop capture](output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png) ·
 [Mobile capture](output/playwright/r5-lineage-node-keyboard/lineage-node-430.png).
+
+### Investigation receipt keyboard navigation
+
+The tagged and Lite receipt dialogs both cycle focus and return it to the
+exact receipt launcher on Escape. In both editions, opening and cancelling
+the revocation form moves focus to the document body. The comparison
+covered desktop and mobile on disposable stores. This inherited issue
+remains open under A62.
+[Browser evidence](inventory/r5-receipt-revocation-keyboard-verification.json).

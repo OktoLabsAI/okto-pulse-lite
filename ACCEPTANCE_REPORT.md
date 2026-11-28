@@ -8255,3 +8255,18 @@ stored states. Policy edits sent the full Code Traceability object
 used by Board Settings. The replay used a disposable store and a
 control Board that kept its settings. A16 remains partial.
 [Installed overlap evidence](inventory/r5-card-overlap-policy-restart.json).
+
+### Investigation receipt revocation focus
+
+Installed Community `v0.4.3` and Lite both kept Tab within the receipt
+dialog and returned focus to View resolution receipt on Escape. The
+receipt remained visible at 1,440 × 900 and 390 × 844, with two successful
+reads in each edition. The copies retained the original receipt row and
+zero revocations after keyboard navigation.
+
+Both packages transferred focus to the document body on opening the
+revocation form and again on cancelling it. The receipt dialog file
+matches the tagged Git blob and remains KEEP. A62 records this inherited
+issue as `UNDECIDED_BLOCKING`. The proposed scope is focus on the reason
+field when opening the form and focus on Revoke receipt after cancellation.
+[Paired results](inventory/r5-receipt-revocation-keyboard-verification.json).

@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "db3d7beeb4f6755d97e23cfa128025cae576b18d41a92f976e8896a58584efde",
+  "matrix_sha256": "d16957b7290258339e9f7042a60b78ea8954643e795296af1f6a5c37296ab645",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -344,6 +344,12 @@
       "frontend_test_passes": 71,
       "a62_status": "PARTIAL"
     },
+    "receipt_revocation_keyboard": {
+      "paired_viewports": 2,
+      "inherited_focus_failures_per_viewport": 2,
+      "preserved_file_and_declarations": 5,
+      "decision": "UNDECIDED_BLOCKING"
+    },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
       "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
@@ -506,22 +512,22 @@
       "source_regression_cases": 50
     },
     "addendum_rows": 15,
-    "lite_additions": 162
+    "lite_additions": 163
   },
-  "matrix_rows": 32400,
+  "matrix_rows": 32401,
   "change_matrix_replay": {
-    "classifications_verified": 32400,
+    "classifications_verified": 32401,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4687,
+    "MODIFY": 4688,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
     "KEEP": 27709,
-    "MODIFY": 4687,
+    "MODIFY": 4688,
     "REMOVE": 4
   },
   "pinned_source_results": {
@@ -670,7 +676,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 384,
+  "distinct_evidence_paths": 385,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

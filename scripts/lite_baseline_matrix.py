@@ -1751,6 +1751,10 @@ LITE_FILE_DELTAS = {
         "exercise", "K06/M08/A15/A16/A68",
         "Verify that all pinned Board Settings fields survive REST writes and restart in the installed application.",
     ),
+    "scripts/verify_lite_receipt_revocation_keyboard.py": (
+        "verify_receipt_revocation_keyboard", "M01/A03/A62/A68",
+        "Check paired installed evidence for receipt keyboard navigation and retain the inherited focus gap.",
+    ),
     "scripts/verify_lite_overlap_policy_restart.py": (
         "main", "K06/M08/A16/A68/A1-07",
         "Verify the persisted parallel-overlap decision and its release after a peer is paused on the installed wheel.",

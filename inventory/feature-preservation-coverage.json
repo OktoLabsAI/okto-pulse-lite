@@ -1,9 +1,9 @@
 {
-  "total_inventory": 32400,
+  "total_inventory": 32401,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4687,
+    "MODIFY": 4688,
     "REMOVE": 4
   },
   "surfaces": {
@@ -32720,7 +32720,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-receipt-revocation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/SourceContextOverview.tsx": {
@@ -172155,19 +172156,22 @@
     "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-receipt-revocation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#KeyValue::24": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-receipt-revocation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#Props::11": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-receipt-revocation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41": {
@@ -172175,7 +172179,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-rendered-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-receipt-revocation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/SourceContextOverview.tsx#<module>::1": {
@@ -202737,6 +202742,12 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "files:lite:scripts/verify_lite_receipt_revocation_keyboard.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-receipt-revocation-keyboard-verification.json"
       ]
     }
   }

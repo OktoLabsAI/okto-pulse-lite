@@ -91,6 +91,7 @@ from verify_lite_bug_learning_board_policy import verify_bug_learning_board_poli
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
+from verify_lite_receipt_revocation_keyboard import verify_receipt_revocation_keyboard
 from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
 from verify_lite_product_file_authority import verify_product_file_authority
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
@@ -3072,6 +3073,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     board_settings_help_keyboard = verify_board_settings_help_keyboard(
         root, matrix, entries, verify_artifacts=verify_replay_artifacts,
     )
+    receipt_revocation_keyboard = verify_receipt_revocation_keyboard(
+        root, matrix, entries, verify_artifacts=verify_replay_artifacts,
+    )
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     typing_domain = verify_typing_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3136,6 +3140,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "entity_export_browser": entity_export_browser,
             "design_system_gate_restart": design_system_gate_restart,
             "board_settings_help_keyboard": board_settings_help_keyboard,
+            "receipt_revocation_keyboard": receipt_revocation_keyboard,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],
