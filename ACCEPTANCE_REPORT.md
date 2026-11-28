@@ -8870,3 +8870,17 @@ replay. The 129 Core and 122 Community tests passed, covering queue
 admission, transaction recovery, rebuild processing, and Grafx storage.
 This leaves 230 candidates outside the recorded bindings and reviews.
 [KG recovery declaration and regression evidence](inventory/r5-kg-recovery-gate-candidate-review.json).
+
+### Complete source review of tagged gate candidates
+
+The final batch covers 230 declarations across 96 modules. After package
+relocation, 226 match the tags. The other four match the reviewed matrix
+authority for architectural diagrams, resource propagation, decision
+reviewer separation, and credential handling. All 40 Core and 18
+Community tests for those changes passed.
+
+The inventory now accounts for all 1,166 tagged candidates. There are
+89 direct bindings, 847 earlier source reviews outside those bindings,
+and 230 declarations in this batch. A02 remains partial across the wider
+UI and domain inventory.
+[Complete gate candidate source review](inventory/r5-gate-candidate-final-review.json).

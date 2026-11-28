@@ -571,6 +571,16 @@
         "remaining": 230,
         "passing_tests": 251
       },
+      "final_candidate_review": {
+        "total": 1166,
+        "direct_bindings": 89,
+        "prior_reviews": 847,
+        "final_review": 230,
+        "final_review_modules": 96,
+        "relocated_declarations": 226,
+        "authorized_changes": 4,
+        "passing_tests": 58
+      },
       "resource_gate_review": {
         "modules": 3,
         "declarations": 105,
@@ -918,7 +928,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 420,
+  "distinct_evidence_paths": 421,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

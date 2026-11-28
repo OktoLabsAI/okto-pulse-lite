@@ -15,6 +15,7 @@ from lite_baseline_inventory import BASELINES, FUNCTIONS, REVIEW_TERMS, git, tre
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS
 from lite_delivery_readiness_inventory import verify_delivery_readiness_inventory
 from lite_evidence_gate_inventory import verify_evidence_gate_inventory
+from lite_final_gate_candidate_inventory import verify_final_gate_candidate_inventory
 from lite_gate_call_inventory import verify_gate_candidate_call_paths
 from lite_governance_gate_inventory import verify_governance_gate_inventory
 from lite_kg_recovery_gate_inventory import verify_kg_recovery_gate_inventory
@@ -468,6 +469,9 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, matrix
             root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
         ),
         "kg_recovery_gate_review": verify_kg_recovery_gate_inventory(
+            root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
+        ),
+        "final_candidate_review": verify_final_gate_candidate_inventory(
             root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
         ),
         "resource_gate_review": verify_resource_gate_inventory(
