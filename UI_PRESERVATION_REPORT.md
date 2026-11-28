@@ -1021,3 +1021,12 @@ history, lint language settings and About views to their declarations.
 [Tagged captures](output/playwright/r5-stage-creation-visual-pair/baseline) ·
 [Lite captures](output/playwright/r5-stage-creation-visual-pair/lite) ·
 [Comparison and test evidence](inventory/r5-stage-creation-visual-pair.json).
+
+
+### New Story field names
+
+The existing New Story form now associates each visible label with its
+control. Status exposes the existing conversion explanation. Chromium
+verified keyboard entry and saving at desktop and mobile widths, with
+native readback of both created Stories.
+[Installed Story form evidence](inventory/r5-story-form-accessibility-verification.json).

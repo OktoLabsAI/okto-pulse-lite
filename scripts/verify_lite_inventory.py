@@ -85,6 +85,7 @@ from verify_lite_board_settings_help_keyboard import verify_board_settings_help_
 from verify_lite_bug_learning_board_policy import verify_bug_learning_board_policy
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
+from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
@@ -2732,6 +2733,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         file_id = f"files:community:{row['path']}"
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
     ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
+    story_form_accessibility = verify_story_form_accessibility(root, matrix, verify_artifacts=verify_replay_artifacts)
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
     ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
@@ -2990,6 +2992,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **ui_captures,
             **ui_screenshots,
             "stage_creation_visual_pair": stage_creation_visual_pair,
+            "story_form_accessibility": story_form_accessibility,
             **relational_domain,
             "domain_enums": domain_enums,
             "domain_pydantic": pydantic_domain,

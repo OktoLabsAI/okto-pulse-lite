@@ -7470,3 +7470,19 @@ evidence and capture hash. A02 remains partial for the rest of the
 rendered inventory.
 [Tagged declaration captures](inventory/ui-baseline-captures.json) ·
 [Creation form comparison](inventory/r5-stage-creation-visual-pair.json).
+
+
+### New Story form accessibility
+
+Chromium found one named control in the previous installed Story creation
+dialog. The new wheel exposes all eight names, the three required states
+and the existing Status explanation. Tab and Shift+Tab stayed inside the
+dialog and Escape returned focus to New Story in both editions.
+
+At 1440 and 390 pixels, the corrected form created one Story with the
+named controls and keyboard submission. Native REST read back the topic,
+draft status and all entered content. All 19 Stories panel cases passed.
+The rebuilt wheel served its 79 manifest entries, and 27 diagram modules
+matched the pinned comparison after resolving generated imports.
+The wider A62 acceptance remains partial.
+[Installed Story form evidence](inventory/r5-story-form-accessibility-verification.json).
