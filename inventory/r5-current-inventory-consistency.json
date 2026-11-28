@@ -601,8 +601,8 @@
     "linked_declarations": 13189
   },
   "retained_pytest_rechecks": {
-    "recorded_declarations": 2056,
-    "linked_declarations": 2049,
+    "recorded_declarations": 2058,
+    "linked_declarations": 2051,
     "superseded_observations": 36
   },
   "current_pytest_source_evidence": {
@@ -614,9 +614,9 @@
         "passing_observation_at_older_test_blob": 10
       },
       "core": {
-        "no_all_passing_observation": 239,
+        "no_all_passing_observation": 237,
         "no_observation_in_retained_indexes": 19,
-        "passing_observation_at_current_test_blob": 9896,
+        "passing_observation_at_current_test_blob": 9898,
         "passing_observation_at_older_test_blob": 42
       }
     },
@@ -641,6 +641,8 @@
       "core": 1
     },
     "exact_older_replays_with_current_retained_recheck": [
+      "test_baseline:core:tests/test_kg_health.py#test_agent_instructions_documents_kg_health_subsection",
+      "test_baseline:core:tests/test_kg_health.py#test_cypher_templates_order_by_relevance_score_unchanged",
       "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_agent_instructions_do_not_reference_legacy_list_tools",
       "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_real_core_has_no_new_credential_violations",
       "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components",
@@ -650,10 +652,7 @@
       "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
       "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents"
     ],
-    "exact_older_replays_without_current_retained_recheck": [
-      "test_baseline:core:tests/test_kg_health.py#test_agent_instructions_documents_kg_health_subsection",
-      "test_baseline:core:tests/test_kg_health.py#test_cypher_templates_order_by_relevance_score_unchanged"
-    ],
+    "exact_older_replays_without_current_retained_recheck": [],
     "scope": "Exact passing selectors with a passing archive classification. Authorized replacements, mixed archive verdicts and changes to application code have separate evidence."
   },
   "current_changed_test_replay": {

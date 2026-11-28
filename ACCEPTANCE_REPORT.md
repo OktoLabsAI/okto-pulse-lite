@@ -8030,3 +8030,13 @@ retains its transport calls.
 The CI check regenerates both sets of bindings from the pinned sources.
 A02 remains partial across the wider inventory.
 [Frontend REST consumer bindings](inventory/r5-frontend-rest-consumer-bindings.json).
+
+### Current Knowledge Graph source checks
+
+Two Core tests now have passing results on the current test source. They
+verify the Knowledge Graph health instructions for agents and preservation
+of Cypher relevance ordering. The replay recorded both selected tests,
+their Git source blob, the JUnit results and the process exit. This closes
+the two outstanding current-source checks identified in the archive of
+historical replays.
+[Retained Pytest rechecks](inventory/r5-retained-pytest-rechecks.json).

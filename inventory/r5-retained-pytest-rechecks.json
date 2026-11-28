@@ -1,7 +1,7 @@
 {
   "candidate_for_test_source_comparison": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "cc73d7d1979bbd098f0ffe0da774bdf4e96ec9ff7810c0c3a586119194397c6f",
+  "results_sha256": "19ba37199f4ced01d254fe35d5ecfebbae3a326afa964f963dc0c6447969e529",
   "runs": {
     "core": {
       "edition": "core",
@@ -3351,6 +3351,52 @@
           "sha256": "4995929cfc250e75ec0e66e596be8afacf6367ce2cca158dd5fe62e7502d72b9"
         }
       }
+    },
+    "kg-source-recheck-a374431c": {
+      "edition": "core",
+      "source_commit": "a374431cbcbed80f6e6d27f7e6c63cb8c0d6618d",
+      "source_test_files": {
+        "upstream/core/tests/test_kg_health.py": {
+          "git_blob": "c7e38a6d8e23d36e831bcd01dd80965378b4f246",
+          "sha256_lf": "79f87ab317f1a5c91646ac3c5fe736bd6125cce5d493c44664c9298b6f6db530"
+        }
+      },
+      "junit_records": 2,
+      "outcomes": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/kg-source-recheck-a374431c/selection.json",
+          "sha256": "3ac9ee3d3ca49861071ae65f857c1dcd9c7d49c8c46c1173c67ba5e0972911c1"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/kg-source-recheck-a374431c/collected.json",
+          "sha256": "71377cd2b20f2e507bed3cfb416afc71b13969026d6a1dd0137841b33acff34e"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/kg-source-recheck-a374431c/exit.json",
+          "sha256": "2f6dd7c918c2bdad1629acf8affed9e31dec030098c6b964bab0fc4b7f98a55e"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/kg-source-recheck-a374431c/junit.xml",
+          "sha256": "a47a62c9bb5240231eb178a2935e8a85d2a26d0f0269b1f060e3210291e81f85"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/kg-source-recheck-a374431c/pytest.log",
+          "sha256": "22bf824dd2159b05cff688b7662aabf956b1bb56505131de47af567a3a5ce15e"
+        }
+      },
+      "test_source_comparison_commit": "a374431cbcbed80f6e6d27f7e6c63cb8c0d6618d"
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",

@@ -134548,7 +134548,8 @@
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
         "inventory/r5-native-bootstrap-budget-verification.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_handles_edge_cases": {
@@ -134583,7 +134584,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_kg_health.py#test_dead_letter_metric_reflects_dlq_rows": {

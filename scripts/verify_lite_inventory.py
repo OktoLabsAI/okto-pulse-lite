@@ -1940,7 +1940,12 @@ def verify_retained_pytest_results(
                     or row["id"] != identity):
                 raise ValueError(f"Invalid superseded recheck observation for {identity} in {run_id}")
     observations = (rows, *archives.values())
-    comparison = tree_files(report["candidate_for_test_source_comparison"])
+    comparison_commit = report["candidate_for_test_source_comparison"]
+    comparison_commits = {
+        run.get("test_source_comparison_commit", comparison_commit)
+        for run in report["runs"].values()
+    }
+    comparisons = {commit: tree_files(commit) for commit in comparison_commits}
     source_overrides = report.get("candidate_test_source_blob_overrides", {})
     eligible = set()
     observed = {run_id: Counter() for run_id in report["runs"]}
@@ -1949,11 +1954,12 @@ def verify_retained_pytest_results(
         if identity not in declarations or run_id not in observed:
             raise ValueError(f"Unknown test declaration or recorded run for {identity}")
         declaration = declarations[identity]
-        if declaration["repository"] != report["runs"][run_id]["edition"]:
+        run = report["runs"][run_id]
+        if declaration["repository"] != run["edition"]:
             raise ValueError(f"Test declaration and run edition disagree for {identity}")
         path = retained_test_source(declaration)
         if results_file == RECHECK_RESULTS_FILE:
-            tested = report["runs"][run_id]["source_test_files"].get(path)
+            tested = run["source_test_files"].get(path)
             if tested is None or tested["git_blob"] != row["tested_git_blob"]:
                 raise ValueError(f"Rechecked test source disagrees with its run: {identity}")
         totals = {outcome: int(row[outcome]) for outcome in OUTCOMES}
@@ -1961,7 +1967,10 @@ def verify_retained_pytest_results(
             raise ValueError(f"Invalid JUnit counts for {identity}")
         observed[run_id].update(totals)
         same_source = row["same_test_source_at_candidate"]
-        comparison_blob = source_overrides.get(path, comparison.get(path, (None, None))[1])
+        run_commit = run.get("test_source_comparison_commit", comparison_commit)
+        comparison_blob = comparisons[run_commit].get(path, (None, None))[1]
+        if run_commit == comparison_commit:
+            comparison_blob = source_overrides.get(path, comparison_blob)
         same_blob = comparison_blob == row["tested_git_blob"]
         if same_source != str(same_blob).lower():
             raise ValueError(f"Invalid source comparison for {identity}")
