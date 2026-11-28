@@ -92,6 +92,7 @@ from verify_lite_design_system_gate_restart import verify_design_system_gate_res
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
+from verify_lite_product_file_authority import verify_product_file_authority
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
@@ -2912,6 +2913,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
 
     coverage = document("feature-preservation-coverage.json")
     entries = coverage["surfaces"]
+    product_files = verify_product_file_authority(root, matrix, entries)
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     rendered_baseline = verify_rendered_baseline(root, ui, ui_catalog, entries)
@@ -3147,6 +3149,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "stage_creation_visual_pair": stage_creation_visual_pair,
             "story_form_accessibility": story_form_accessibility,
             "current_generated_frontend": generated_frontend,
+            "product_file_authority": product_files,
             "task_threshold_labels": task_threshold_labels,
             "excalidraw_import_keyboard": excalidraw_import,
             **relational_domain,

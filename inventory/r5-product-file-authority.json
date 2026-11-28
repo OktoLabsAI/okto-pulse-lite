@@ -1,0 +1,657 @@
+{
+  "scope": "Tracked frontend, Core and Lite files. Inherited paths use the tagged relocation rules. Generated SPA files are checked by the embedded frontend audit.",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "counts": {
+    "tracked_product_files": 2277,
+    "tagged_destinations": 2106,
+    "explicit_additions": 91,
+    "generated_frontend_files": 80,
+    "additions_by_directory": {
+      "frontend": 27,
+      "src/core": 14,
+      "src/pulse_lite": 50
+    }
+  },
+  "additions": {
+    "frontend/playwright.root-smoke.config.ts": {
+      "git_blob": "1468caa15fe37b7f86c418d35912dbee8d35c8a7",
+      "git_mode": "100644",
+      "introduction_commit": "1faac85d9af35da958dc857a1f7c203b3765a565",
+      "matrix_id": "files:lite:frontend/playwright.root-smoke.config.ts",
+      "authority": "M01/K14"
+    },
+    "frontend/scripts/build-mermaid-assets.mjs": {
+      "git_blob": "af54b0c12ea5a7f499b896abbf623accf19a26e8",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:frontend/scripts/build-mermaid-assets.mjs",
+      "authority": "M01/A1-10/A65"
+    },
+    "frontend/scripts/mermaid-parser-encoding.mjs": {
+      "git_blob": "cfd95d701079f11ab0671e48ee90fc74ae92e6bd",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:frontend/scripts/mermaid-parser-encoding.mjs",
+      "authority": "M01/A1-10"
+    },
+    "frontend/scripts/mermaid-parser-entry.mjs": {
+      "git_blob": "653a1556993475d1beabccbae0679f774f82c69d",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:frontend/scripts/mermaid-parser-entry.mjs",
+      "authority": "M01/A1-10"
+    },
+    "frontend/scripts/mermaid-preview-entry.mjs": {
+      "git_blob": "3bdd131ffeb14905e73be89b8216a13e768620af",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:frontend/scripts/mermaid-preview-entry.mjs",
+      "authority": "M01/A1-10"
+    },
+    "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": {
+      "git_blob": "2bdc09ff456c2f4b252b380a0dd747c47ecd508f",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx",
+      "authority": "A1-10"
+    },
+    "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": {
+      "git_blob": "38f4f892aca749423d1f001f0edd9e523ec6bd92",
+      "git_mode": "100644",
+      "introduction_commit": "fe51b492b1cefdc5366349750be9309965bbfc5d",
+      "matrix_id": "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx",
+      "authority": "M05/M07/M09/A1-05/A16"
+    },
+    "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": {
+      "git_blob": "d623062ceef1256b8f18263ad130944470af67e5",
+      "git_mode": "100644",
+      "introduction_commit": "c11d3b194dccd414898aba98b43f3cd0c03983bd",
+      "matrix_id": "files:lite:frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
+      "authority": "M09/A16"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
+      "git_blob": "2fabb789051bb9f20e3f9ab9a63f6243ad8a424d",
+      "git_mode": "100644",
+      "introduction_commit": "76746e6aae912066166a42b18c7c7d56a8252ee3",
+      "matrix_id": "files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+      "authority": "M13/A62"
+    },
+    "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx": {
+      "git_blob": "47a8998925dabafbafa08b0097c2d8dbed692795",
+      "git_mode": "100644",
+      "introduction_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+      "matrix_id": "files:lite:frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx",
+      "authority": "K01/A62"
+    },
+    "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": {
+      "git_blob": "4ce1d0dd55872f1b4164fc5dec815a373481184a",
+      "git_mode": "100644",
+      "introduction_commit": "3665b62efd0b239bfe0c11598c8bd6464cbbdc2c",
+      "matrix_id": "files:lite:frontend/src/services/__tests__/api.guidelineUnlink.test.ts",
+      "authority": "K07"
+    },
+    "frontend/src/types/scope-progress.ts": {
+      "git_blob": "78bcc0816f7f7a5b0120d78b303466ea7a15e517",
+      "git_mode": "100644",
+      "introduction_commit": "fe51b492b1cefdc5366349750be9309965bbfc5d",
+      "matrix_id": "files:lite:frontend/src/types/scope-progress.ts",
+      "authority": "M05/M07/M09/A1-05/A16"
+    },
+    "frontend/tests/canvas/architecture-keyboard.spec.ts": {
+      "git_blob": "dafdf3b342a5dbfa2ab9dc0fe7725294ec863991",
+      "git_mode": "100644",
+      "introduction_commit": "327edf81301bca2d58c499b0895a068a5fc69879",
+      "matrix_id": "files:lite:frontend/tests/canvas/architecture-keyboard.spec.ts",
+      "authority": "K01/A1-10/A62"
+    },
+    "frontend/tests/e2e/installed-analytics-preservation.spec.ts": {
+      "git_blob": "b0cddcb6e14a16629f5344bf6709cdbcb62c9e5d",
+      "git_mode": "100644",
+      "introduction_commit": "eb233edda23e2630c050917c7d861e18bf99a303",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-analytics-preservation.spec.ts",
+      "authority": "K01/A59/A60/A62"
+    },
+    "frontend/tests/e2e/installed-code-evidence.spec.ts": {
+      "git_blob": "63aeef9931437e84d8e0a2b2aea58dcfa1b52668",
+      "git_mode": "100644",
+      "introduction_commit": "1fe6aa716ad7196f1c243a72f15d6fa6cb9bcb62",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-code-evidence.spec.ts",
+      "authority": "M02/R08/K17/A1-04"
+    },
+    "frontend/tests/e2e/installed-delivery-gates.spec.ts": {
+      "git_blob": "44acc26c28a78378686f97ea9189251423e2c807",
+      "git_mode": "100644",
+      "introduction_commit": "db49dc8194097d099765f2ab3abd32dbccfb7181",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-delivery-gates.spec.ts",
+      "authority": "M05/M08/A1-05/A1-07/A16"
+    },
+    "frontend/tests/e2e/installed-design-resources.spec.ts": {
+      "git_blob": "960eb27add69e43a69279a5f26404b109e893216",
+      "git_mode": "100644",
+      "introduction_commit": "bdd394896b45e8d5bbc52bed868ae8fe2c2b1bc2",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-design-resources.spec.ts",
+      "authority": "K01/K08/A1-14/A60/A62/A91"
+    },
+    "frontend/tests/e2e/installed-guidelines-parity.spec.ts": {
+      "git_blob": "c2197c5581c8f47dac76650624cb4687ecae081b",
+      "git_mode": "100644",
+      "introduction_commit": "3665b62efd0b239bfe0c11598c8bd6464cbbdc2c",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-guidelines-parity.spec.ts",
+      "authority": "K01/A18/A59/A60/A62"
+    },
+    "frontend/tests/e2e/installed-kanban-preservation.spec.ts": {
+      "git_blob": "e858c71afa09d646a143d7dcebe61cac38bb8e25",
+      "git_mode": "100644",
+      "introduction_commit": "9b2f030e8db26359c2ff25136c85c5d07ff89370",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-kanban-preservation.spec.ts",
+      "authority": "K11/K14/K15/K16/K17"
+    },
+    "frontend/tests/e2e/installed-knowledge-resources.spec.ts": {
+      "git_blob": "7faede5a42afa0a41890b70e536e5e9e640a194e",
+      "git_mode": "100644",
+      "introduction_commit": "f84103133605b88a053400b241d90d26f6f5774c",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-knowledge-resources.spec.ts",
+      "authority": "M11/A1-08"
+    },
+    "frontend/tests/e2e/installed-lineage.spec.ts": {
+      "git_blob": "86697101080fda26d7d74115b6fa54e6ce9c2d9e",
+      "git_mode": "100644",
+      "introduction_commit": "b1a1b8129e3c412d2e5517f2c414d4904bd24f9f",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-lineage.spec.ts",
+      "authority": "K03/K13/A1-11/A13/A62"
+    },
+    "frontend/tests/e2e/installed-scope-progress.spec.ts": {
+      "git_blob": "3af55cc8316f493c4b9307dfef7202d4a4864f03",
+      "git_mode": "100644",
+      "introduction_commit": "fe51b492b1cefdc5366349750be9309965bbfc5d",
+      "matrix_id": "files:lite:frontend/tests/e2e/installed-scope-progress.spec.ts",
+      "authority": "M05/A1-05"
+    },
+    "frontend/tests/fixtures/installed-kg-graph.ts": {
+      "git_blob": "5abe123b6b4cbfd463ebf9d1b70d06bc7cbecc47",
+      "git_mode": "100644",
+      "introduction_commit": "b97412ff345c713a193ad3b0bab55b4271fecb6d",
+      "matrix_id": "files:lite:frontend/tests/fixtures/installed-kg-graph.ts",
+      "authority": "K01/K09/K14/K17"
+    },
+    "frontend/tests/fixtures/sigma-canvas.ts": {
+      "git_blob": "f2af6f2c9253799b9aac0530ea48bc56dbbea51c",
+      "git_mode": "100644",
+      "introduction_commit": "f129e77117dd103875eec8002430f42d0e9ea179",
+      "matrix_id": "files:lite:frontend/tests/fixtures/sigma-canvas.ts",
+      "authority": "K01/K09/K14/K17"
+    },
+    "frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png": {
+      "git_blob": "19bf78b99d0e6d73eaed048205f68badd23e32de",
+      "git_mode": "100644",
+      "introduction_commit": "f129e77117dd103875eec8002430f42d0e9ea179",
+      "matrix_id": "files:lite:frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png",
+      "authority": "K01/K09/A59"
+    },
+    "frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png": {
+      "git_blob": "4b48d3b3b84cab01283ae106a18648b0069e0f9b",
+      "git_mode": "100644",
+      "introduction_commit": "f129e77117dd103875eec8002430f42d0e9ea179",
+      "matrix_id": "files:lite:frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png",
+      "authority": "K01/K09/A59"
+    },
+    "frontend/tests/visual/r5-preservation.spec.ts": {
+      "git_blob": "5a3223110d49aadf748187df8f238227046bec58",
+      "git_mode": "100644",
+      "introduction_commit": "6c6d857cc03ea21ad5b5a5ddec29bad1ec81a759",
+      "matrix_id": "files:lite:frontend/tests/visual/r5-preservation.spec.ts",
+      "authority": "K01/A59/A60/A62"
+    },
+    "src/core/application/board_policy.py": {
+      "git_blob": "ef6311bee1276e0deaa6b72031b48ae957e424e5",
+      "git_mode": "100644",
+      "introduction_commit": "66bbf3152a6933dfa968ccaa7abd54c4e0386a39",
+      "matrix_id": "files:lite:src/core/application/board_policy.py",
+      "authority": "M01/M08/K06/K15"
+    },
+    "src/core/application/lite_scope_progress.py": {
+      "git_blob": "0779503f205b72abfe8ecbf05d7c3538378d50d8",
+      "git_mode": "100644",
+      "introduction_commit": "82a6235c3bd252b239f2691fe07efac332d50036",
+      "matrix_id": "files:lite:src/core/application/lite_scope_progress.py",
+      "authority": "M05/M08/K15/A1-05/A1-07"
+    },
+    "src/core/domain/scope_progress.py": {
+      "git_blob": "b56842213b347abe2447ce40050265b6a03a2577",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/core/domain/scope_progress.py",
+      "authority": "M05/M06/M07/A1-05/A1-07"
+    },
+    "src/core/domain/story_permissions.py": {
+      "git_blob": "7f769b32d8a4c1025cdd63b4be0c6ef8491ce53c",
+      "git_mode": "100644",
+      "introduction_commit": "66bbf3152a6933dfa968ccaa7abd54c4e0386a39",
+      "matrix_id": "files:lite:src/core/domain/story_permissions.py",
+      "authority": "M01/M14/K15/K17"
+    },
+    "src/core/kg/cognitive_pending_list.py": {
+      "git_blob": "55af58cfbd523e1fbb713f2fae6b8c1cdb33f4df",
+      "git_mode": "100644",
+      "introduction_commit": "477a28c4cc69db95b8a855dbd94a1176055245ef",
+      "matrix_id": "files:lite:src/core/kg/cognitive_pending_list.py",
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "src/core/kg/cognitive_pending_update.py": {
+      "git_blob": "83b1fd2acef2621849ffe7ce15705a20a356bba5",
+      "git_mode": "100644",
+      "introduction_commit": "92deb4f483d632d2ec2951a0bf78fd0d02a4e4d1",
+      "matrix_id": "files:lite:src/core/kg/cognitive_pending_update.py",
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "src/core/kg/consolidation_transaction.py": {
+      "git_blob": "96d897a5dcdeb06d1334e1fd8cf92b6a6abb92a1",
+      "git_mode": "100644",
+      "introduction_commit": "9d811720d3b033135a223eb7a679250cd4137b46",
+      "matrix_id": "files:lite:src/core/kg/consolidation_transaction.py",
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "src/core/kg/reflective_query.py": {
+      "git_blob": "4a83f5baecb4a95665a7532b320ac52a1ba2b7c0",
+      "git_mode": "100644",
+      "introduction_commit": "92deb4f483d632d2ec2951a0bf78fd0d02a4e4d1",
+      "matrix_id": "files:lite:src/core/kg/reflective_query.py",
+      "authority": "M01/M02/M11/R08/K17"
+    },
+    "src/core/mcp/entity_context.py": {
+      "git_blob": "cfd4c650ac4538a4d0a91b79af35af661b42aa67",
+      "git_mode": "100644",
+      "introduction_commit": "e2c57faf98b9d939769466acb3a7f49d0bacf844",
+      "matrix_id": "files:lite:src/core/mcp/entity_context.py",
+      "authority": "M01/M02/M09/K11/K12/K17"
+    },
+    "src/core/mcp/entity_projection.py": {
+      "git_blob": "f9b6f2cd96d53305b2bed2cfde2a2e8a7d08c011",
+      "git_mode": "100644",
+      "introduction_commit": "e2c57faf98b9d939769466acb3a7f49d0bacf844",
+      "matrix_id": "files:lite:src/core/mcp/entity_projection.py",
+      "authority": "M01/M02/K11/K12/K17"
+    },
+    "src/core/mcp/history_projection.py": {
+      "git_blob": "be8398dd661b5e970231216d40700d99cbf5eefb",
+      "git_mode": "100644",
+      "introduction_commit": "796bc4f5e7e6e94d82d4cf3b50618297d8fc445f",
+      "matrix_id": "files:lite:src/core/mcp/history_projection.py",
+      "authority": "M01/M02/M09/K15"
+    },
+    "src/core/services/architecture_mermaid.py": {
+      "git_blob": "fdc42dfa138498737b1317825bffee23c1a06d47",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:src/core/services/architecture_mermaid.py",
+      "authority": "M01/A1-10/A65"
+    },
+    "src/core/services/lite_completion.py": {
+      "git_blob": "ac0ffd6f15e0a3d505108171d0fe67ec5a7dcd9f",
+      "git_mode": "100644",
+      "introduction_commit": "1476a9bbda0fd4fcf117ecff2bec5abafaf08f0c",
+      "matrix_id": "files:lite:src/core/services/lite_completion.py",
+      "authority": "M05/M07/M08/A1-05/A1-07"
+    },
+    "src/core/services/mermaid_parser.js": {
+      "git_blob": "27acdc58e159135f906b876a5ba6a635b83683a0",
+      "git_mode": "100644",
+      "introduction_commit": "fd6a1a2d18dffc92d1ea6c3f63b67af30d27a87e",
+      "matrix_id": "files:lite:src/core/services/mermaid_parser.js",
+      "authority": "M01/A1-10/A65"
+    },
+    "src/pulse_lite/adapters/format408_schema.json.gz": {
+      "git_blob": "96028c2317d89f4f4abc860f531a5ce74f72351e",
+      "git_mode": "100644",
+      "introduction_commit": "95bf8db326431e1b5d2e3f097ba979963b99ca37",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/format408_schema.json.gz",
+      "authority": "M12/A66"
+    },
+    "src/pulse_lite/adapters/format409_schema.json.gz": {
+      "git_blob": "2678da59b9edc0d5e164b7f20a94a02466e5ce15",
+      "git_mode": "100644",
+      "introduction_commit": "355d1e8a9ad6587e02c09fba2158c9d5f0ccec87",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/format409_schema.json.gz",
+      "authority": "M12/A66"
+    },
+    "src/pulse_lite/adapters/format410_schema.json.gz": {
+      "git_blob": "dabf570b375360058e927032230073e1d0ec2ce9",
+      "git_mode": "100644",
+      "introduction_commit": "1476a9bbda0fd4fcf117ecff2bec5abafaf08f0c",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/format410_schema.json.gz",
+      "authority": "M12/A66"
+    },
+    "src/pulse_lite/adapters/lite_home_backup.py": {
+      "git_blob": "652067fc6c92838920d52838ababdd24f7b5c50c",
+      "git_mode": "100644",
+      "introduction_commit": "1ccded0cb6d0437b77ba03dd3edfe124dcd39800",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/lite_home_backup.py",
+      "authority": "M12/A64/A66/A67"
+    },
+    "src/pulse_lite/adapters/lite_mcp_host.py": {
+      "git_blob": "2c7981e2319aa5df5d6e94e4ca08648e8a23ded5",
+      "git_mode": "100644",
+      "introduction_commit": "3d77dd303d6cc1938c87edf695ea00d3e3f77273",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/lite_mcp_host.py",
+      "authority": "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14"
+    },
+    "src/pulse_lite/adapters/lite_operational_resources.py": {
+      "git_blob": "33d1c9cf9599f085c82a822483a916a5d95e1839",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/lite_operational_resources.py",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/adapters/lite_progress_storage_upgrade.py": {
+      "git_blob": "61953a271fb5cbf8558e4a7a9efba02b576e00e4",
+      "git_mode": "100644",
+      "introduction_commit": "82a6235c3bd252b239f2691fe07efac332d50036",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/lite_progress_storage_upgrade.py",
+      "authority": "M05/M07/M12/A66"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_board_overview.py": {
+      "git_blob": "54ddc484a3e0f391f7088a345b29ba71289b6c43",
+      "git_mode": "100644",
+      "introduction_commit": "9ef7061b704a63856b573aefdd7648c0d6d73728",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/sqlalchemy_board_overview.py",
+      "authority": "M01/M02/M09/K15/K17"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_lite_knowledge.py": {
+      "git_blob": "678d111ad706284722fded1667faec71fdae9b8d",
+      "git_mode": "100644",
+      "introduction_commit": "8e03d3fbd1eaf41e301e952f8e44f2b4a50b4160",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_knowledge.py",
+      "authority": "M02/M11/K15/A1-08"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": {
+      "git_blob": "608f200dd9e4bbbda92b13417bb2748b1baacd58",
+      "git_mode": "100644",
+      "introduction_commit": "82a6235c3bd252b239f2691fe07efac332d50036",
+      "matrix_id": "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_progress.py",
+      "authority": "M02/M05/R08/K12/K15/K17"
+    },
+    "src/pulse_lite/api/board_activity.py": {
+      "git_blob": "feb7706bb686eb2d79b5ec47b676d36f9b6bfd1b",
+      "git_mode": "100644",
+      "introduction_commit": "e5b090b522e0a47731c44bad2f6c6b163cf619ba",
+      "matrix_id": "files:lite:src/pulse_lite/api/board_activity.py",
+      "authority": "M02/M14/R08/K15/K17"
+    },
+    "src/pulse_lite/api/kg_agent_workflows.py": {
+      "git_blob": "050252b37614baef2b8173603e61f40190d02414",
+      "git_mode": "100644",
+      "introduction_commit": "92deb4f483d632d2ec2951a0bf78fd0d02a4e4d1",
+      "matrix_id": "files:lite:src/pulse_lite/api/kg_agent_workflows.py",
+      "authority": "M02/M11/M14/R08/K17"
+    },
+    "src/pulse_lite/api/kg_consolidation.py": {
+      "git_blob": "3456f26dba6c2a2ac7b70d200e29f2a0e61e7637",
+      "git_mode": "100644",
+      "introduction_commit": "9d811720d3b033135a223eb7a679250cd4137b46",
+      "matrix_id": "files:lite:src/pulse_lite/api/kg_consolidation.py",
+      "authority": "M02/M11/M14/R08/K15/K17"
+    },
+    "src/pulse_lite/api/resource_actions.py": {
+      "git_blob": "f785b5aad2819dc96609c1da4e17573f61638200",
+      "git_mode": "100644",
+      "introduction_commit": "e75ee82bc2a9635e74f11b376f4ad02a27daf0fb",
+      "matrix_id": "files:lite:src/pulse_lite/api/resource_actions.py",
+      "authority": "M02/R08/K12/K17/A1-08/A1-09"
+    },
+    "src/pulse_lite/api/scope_progress.py": {
+      "git_blob": "d74bf705b4d3491ae6c71c778fa7bd1f12376950",
+      "git_mode": "100644",
+      "introduction_commit": "fe51b492b1cefdc5366349750be9309965bbfc5d",
+      "matrix_id": "files:lite:src/pulse_lite/api/scope_progress.py",
+      "authority": "M05/M09/A1-05/A16"
+    },
+    "src/pulse_lite/delivery_resume_budget.py": {
+      "git_blob": "52b734b997d00d5e8455293d79b2044250dd6a79",
+      "git_mode": "100644",
+      "introduction_commit": "86635ead430183ec0bf1abb5abd931e02b8e48d6",
+      "matrix_id": "files:lite:src/pulse_lite/delivery_resume_budget.py",
+      "authority": "M01/M02/R08/K15/K17"
+    },
+    "src/pulse_lite/inbound/code_evidence_remediation.py": {
+      "git_blob": "bc1251914ad59acf63ee1a47a47528092b0ff8ca",
+      "git_mode": "100644",
+      "introduction_commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/code_evidence_remediation.py",
+      "authority": "M02/M08/R08/K17/A1-04"
+    },
+    "src/pulse_lite/inbound/lite_mcp_access.py": {
+      "git_blob": "c6d04d3b472b4d13daa33f56fd3731f6fdd7828d",
+      "git_mode": "100644",
+      "introduction_commit": "752c54ff4228b5b790c2e44a8807b3e6c3dc34f5",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_access.py",
+      "authority": "M02/M09/M14/R08/K05/K17/A16"
+    },
+    "src/pulse_lite/inbound/lite_mcp_cards.py": {
+      "git_blob": "df0c9d02182c9562baa7ac3eee2d5c330a532aa1",
+      "git_mode": "100644",
+      "introduction_commit": "c6fe58dbff152a67b05a7f301492416acf8536be",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_cards.py",
+      "authority": "M02/M14/K15/A46/A47"
+    },
+    "src/pulse_lite/inbound/lite_mcp_context.py": {
+      "git_blob": "c4c0fafea5a26b79be1255714b42dfbd32bb6c76",
+      "git_mode": "100644",
+      "introduction_commit": "fdceeb7fdca6380c877c1d15c240f32ec79efe1a",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_context.py",
+      "authority": "M02/M09/K06"
+    },
+    "src/pulse_lite/inbound/lite_mcp_corrections.py": {
+      "git_blob": "0b1055d761238b815edf60b629c3e411b8a81181",
+      "git_mode": "100644",
+      "introduction_commit": "355d1e8a9ad6587e02c09fba2158c9d5f0ccec87",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_corrections.py",
+      "authority": "M02/M07/K11/K15"
+    },
+    "src/pulse_lite/inbound/lite_mcp_discovery.py": {
+      "git_blob": "5ae1a97bf3a57bc63ccf658bde1c0ba8b2124ef8",
+      "git_mode": "100644",
+      "introduction_commit": "3e4c715176a56a3fbf1639d8a395dc17b80a252f",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_discovery.py",
+      "authority": "M02/M14/K15/A46/A47"
+    },
+    "src/pulse_lite/inbound/lite_mcp_errors.py": {
+      "git_blob": "bf6bb6d62021a34097e8ddfa5ec30196880a95b0",
+      "git_mode": "100644",
+      "introduction_commit": "dbbaf63aa8b3131e08a6932b40bd231d49f4a998",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py",
+      "authority": "M02/M08/M09/K09/K15/K17/A1-08/A46"
+    },
+    "src/pulse_lite/inbound/lite_mcp_knowledge.py": {
+      "git_blob": "7ac1afaea590fefc564440dff61854dbd390971f",
+      "git_mode": "100644",
+      "introduction_commit": "a328f5506f5c8bc0d1b15aa4aca7187b13e80fd0",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_knowledge.py",
+      "authority": "M02/M11/R08/A1-08"
+    },
+    "src/pulse_lite/inbound/lite_mcp_knowledge_proposals.py": {
+      "git_blob": "b37ca00bc5908f12c8a72d481ddcf521e4db458c",
+      "git_mode": "100644",
+      "introduction_commit": "8e03d3fbd1eaf41e301e952f8e44f2b4a50b4160",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_knowledge_proposals.py",
+      "authority": "M02/M11/K15/A1-08"
+    },
+    "src/pulse_lite/inbound/lite_mcp_list.py": {
+      "git_blob": "efefa87aef0f500c88691145456f5005a024ae18",
+      "git_mode": "100644",
+      "introduction_commit": "b7682c22e5486aec0fd38a14536885b4be7d9723",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_list.py",
+      "authority": "M01/M02/K11/K12/K17"
+    },
+    "src/pulse_lite/inbound/lite_mcp_messages.py": {
+      "git_blob": "f1e8f493d2603f102ac4d4ba0a9b104e5736c653",
+      "git_mode": "100644",
+      "introduction_commit": "b8f84a700cf182a6c3954f64504e92eb03ccbdd6",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_messages.py",
+      "authority": "M02/M14/R08/K12/K15/K17"
+    },
+    "src/pulse_lite/inbound/lite_mcp_planning_context.py": {
+      "git_blob": "dcac5b2d1aa6a5f923cdaf365fd1c05757cec298",
+      "git_mode": "100644",
+      "introduction_commit": "62d3c650a6ddc44fe0dbad0d0224a61e67da5358",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_planning_context.py",
+      "authority": "M01/M02/M09/K11/K12/K17"
+    },
+    "src/pulse_lite/inbound/lite_mcp_progress.py": {
+      "git_blob": "844fa31438ffa769eac0bd183bf6a63ea0eb965f",
+      "git_mode": "100644",
+      "introduction_commit": "2758f3afc3caec0016c9ec7559ffe44e8b556e81",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_progress.py",
+      "authority": "M02/M05/M09/R08/K15/K17/A16"
+    },
+    "src/pulse_lite/inbound/lite_mcp_projects.py": {
+      "git_blob": "0b7426ddcdbec8cd064c9b1b2b9be46a2ef2d4aa",
+      "git_mode": "100644",
+      "introduction_commit": "cb55aae42919ad1c2bfbaff57b78522dc6334590",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_projects.py",
+      "authority": "M02/M09/M14/K06/K15/K16"
+    },
+    "src/pulse_lite/inbound/lite_mcp_read.py": {
+      "git_blob": "5e2d12b286b11d7365c59d712109a922f163663c",
+      "git_mode": "100644",
+      "introduction_commit": "ef2e567c56ef4a1f0fb7e72bdc46471f2e06da5c",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_read.py",
+      "authority": "M01/M02/M09/K11/K12/K17"
+    },
+    "src/pulse_lite/inbound/lite_mcp_relation.py": {
+      "git_blob": "fca581ddc7295a1ebfd81e9cf9cad10134c47c6f",
+      "git_mode": "100644",
+      "introduction_commit": "7b5be05ecfdd77feb8b91a8e25a1d021ad0980c8",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_relation.py",
+      "authority": "M01/M02/M14/K04/K15/A46"
+    },
+    "src/pulse_lite/inbound/lite_mcp_resources.py": {
+      "git_blob": "7d37274e1d580b3bb41f81d6c7c986564807886f",
+      "git_mode": "100644",
+      "introduction_commit": "743acb71d71415d223f2a9dbaa53df3d6affac99",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py",
+      "authority": "M02/K09/K15/K17/A1-08/A1-09/A1-10"
+    },
+    "src/pulse_lite/inbound/lite_mcp_retire.py": {
+      "git_blob": "edb2074fedcad1a41be8eed2be56f08d0e61660b",
+      "git_mode": "100644",
+      "introduction_commit": "6a4f10e6593a47b36677daaa531db96d90b113c4",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_retire.py",
+      "authority": "M02/M03/M14/R08/K05/K15/K17"
+    },
+    "src/pulse_lite/inbound/lite_mcp_spec_children.py": {
+      "git_blob": "4e4cf7888569c0e3d1e38aa39c09ded871a5c19a",
+      "git_mode": "100644",
+      "introduction_commit": "dbbaf63aa8b3131e08a6932b40bd231d49f4a998",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_spec_children.py",
+      "authority": "M02/R08/K05/K15/K17/A1-04"
+    },
+    "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": {
+      "git_blob": "43468ad3c058cac3d278af725ad909b6a51f7966",
+      "git_mode": "100644",
+      "introduction_commit": "6c6a3032dbaf73d24f8b7af1faeb805d43848997",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_spec_evaluations.py",
+      "authority": "M08/K15"
+    },
+    "src/pulse_lite/inbound/lite_mcp_specs.py": {
+      "git_blob": "728a1d18b11dc763c1c404ce667788cb12d48994",
+      "git_mode": "100644",
+      "introduction_commit": "806491474fdb63264b31ca48a098b5e586dcba17",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_specs.py",
+      "authority": "M02/M14/K15/A46/A47"
+    },
+    "src/pulse_lite/inbound/lite_mcp_task_links.py": {
+      "git_blob": "c10cc1a256fe38902f57fa96d27e628bb12f2b31",
+      "git_mode": "100644",
+      "introduction_commit": "2ac4d1b82b689b071dba2371aa1ca1297f44ff0f",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py",
+      "authority": "M02/M14/R08/K15/K17/A46"
+    },
+    "src/pulse_lite/inbound/lite_mcp_traceability.py": {
+      "git_blob": "53ccccfde3dc32e85e12c9bb50514bb93d1c2a50",
+      "git_mode": "100644",
+      "introduction_commit": "53f2e9ecba4a4ca9c491ffcb01e09189f1103399",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_traceability.py",
+      "authority": "M02/R08/K05/K15/K17/A1-11"
+    },
+    "src/pulse_lite/inbound/lite_mcp_transition.py": {
+      "git_blob": "ab20637e1dace49df4754ec45eabfc8bbe2851c1",
+      "git_mode": "100644",
+      "introduction_commit": "e892ceb7ee9a0d0e509fa428bac144cd11530f1d",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_transition.py",
+      "authority": "M02/M08/M09/M14/R08/K15/K17"
+    },
+    "src/pulse_lite/inbound/readiness_rest_actions.py": {
+      "git_blob": "8b908676aa3bba3e4ff19b3999749bae249530fe",
+      "git_mode": "100644",
+      "introduction_commit": "ad72d8ca398d5a4b55247a21cb2c157483b79c3c",
+      "matrix_id": "files:lite:src/pulse_lite/inbound/readiness_rest_actions.py",
+      "authority": "M02/R08/K17"
+    },
+    "src/pulse_lite/resources/lite/bootstrap.md": {
+      "git_blob": "6cb20a85f1ecea2e3acfefea2bc1e29ec5e36f41",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/bootstrap.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/discovery.md": {
+      "git_blob": "ced642851dc96a7300241e594f412f64535beb8d",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/discovery.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/execution.md": {
+      "git_blob": "3c9829293d5cc914bb0655344f8971cac2fa9069",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/execution.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/knowledge.md": {
+      "git_blob": "f933a24e6122f645f5cb606cd6e6cc9a63a1835b",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/knowledge.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/manifest.json": {
+      "git_blob": "8511d6289c7333b9910bc81a81c9cfb1fd584155",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/manifest.json",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/progress.md": {
+      "git_blob": "8c6a64db2c16ea7decfbffafb679fd44b3dd2245",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/progress.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/project-resources.md": {
+      "git_blob": "91f16e77563b00f8393b8d0b5d2c9379ec6fc3ff",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/project-resources.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/recovery.md": {
+      "git_blob": "2685e0da18d08efc9add1ec7c2224fa6dbd1cfa4",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/recovery.md",
+      "authority": "M02/M13/A43"
+    },
+    "src/pulse_lite/resources/lite/specification.md": {
+      "git_blob": "1aa820205b5af4a31acff37fde60d18e4d1a437e",
+      "git_mode": "100644",
+      "introduction_commit": "6355e33529fddd402f5e834d5f36ebea7f7017d6",
+      "matrix_id": "files:lite:src/pulse_lite/resources/lite/specification.md",
+      "authority": "M02/M13/A43"
+    }
+  }
+}

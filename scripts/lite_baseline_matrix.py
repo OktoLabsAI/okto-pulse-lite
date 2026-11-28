@@ -1469,6 +1469,157 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "frontend/scripts/build-mermaid-assets.mjs": (
+        "", "M01/A1-10/A65", "Build the packaged Mermaid parser and preview before producing the frontend wheel assets.",
+    ),
+    "frontend/scripts/mermaid-parser-encoding.mjs": (
+        "", "M01/A1-10", "Encode the embedded Mermaid parser for syntax validation in the installed distribution.",
+    ),
+    "frontend/scripts/mermaid-parser-entry.mjs": (
+        "", "M01/A1-10", "Expose authored Mermaid syntax validation in the generated parser bundle.",
+    ),
+    "frontend/scripts/mermaid-preview-entry.mjs": (
+        "", "M01/A1-10", "Bundle the Mermaid preview used by the retained architecture Resources interface.",
+    ),
+    "frontend/tests/canvas/architecture-keyboard.spec.ts": (
+        "", "K01/A1-10/A62", "Verify keyboard navigation on the retained architecture canvas.",
+    ),
+    "frontend/tests/e2e/installed-code-evidence.spec.ts": (
+        "", "M02/R08/K17/A1-04", "Exercise retained code evidence authoring and linking on the installed frontend and REST API.",
+    ),
+    "frontend/tests/e2e/installed-delivery-gates.spec.ts": (
+        "", "M05/M08/A1-05/A1-07/A16", "Exercise effective delivery gates and their reasons on the installed frontend.",
+    ),
+    "frontend/tests/e2e/installed-knowledge-resources.spec.ts": (
+        "", "M11/A1-08", "Exercise the retained Knowledge and attachment workflows on the installed frontend.",
+    ),
+    "frontend/tests/e2e/installed-scope-progress.spec.ts": (
+        "", "M05/A1-05", "Exercise installation-time delivery progress displays for retained Spec and Card views.",
+    ),
+    "src/core/application/board_policy.py": (
+        "resolve_board_governance", "M01/M08/K06/K15",
+        "Share native Board settings normalization and effective governance at the application boundary.",
+    ),
+    "src/core/domain/scope_progress.py": (
+        "project_scope_progress", "M05/M06/M07/A1-05/A1-07",
+        "Project independent implementation and validation from active scope, authored criteria and current scenario results.",
+    ),
+    "src/core/domain/story_permissions.py": (
+        "story_move_permission, story_update_permissions, topic_update_permissions", "M01/M14/K15/K17",
+        "Place native Story and Topic state and field permission rules in the shared domain boundary.",
+    ),
+    "src/core/kg/cognitive_pending_update.py": (
+        "update_agent_cognitive_pending_item", "M01/M02/M11/R08/K15/K17",
+        "Share native validation and persistence for cognitive pending updates with the retained REST destination.",
+    ),
+    "src/core/kg/consolidation_transaction.py": (
+        "commit_consolidation_transaction", "M01/M02/M11/R08/K15/K17",
+        "Share native consolidation commit, hold and compensation across the retained transports.",
+    ),
+    "src/core/kg/reflective_query.py": (
+        "execute_reflective_query", "M01/M02/M11/R08/K17",
+        "Share bounded native reflective graph queries with the REST destination for the retired MCP tool.",
+    ),
+    "src/core/mcp/history_projection.py": (
+        "project_history_page", "M01/M02/M09/K15",
+        "Project native revision pages for aggregate MCP reads while retaining history ordering and pagination.",
+    ),
+    "src/core/services/architecture_mermaid.py": (
+        "require_mermaid_text, mermaid_syntax_issues", "M01/A1-10/A65",
+        "Validate newly authored Mermaid diagram text using the embedded parser.",
+    ),
+    "src/core/services/lite_completion.py": (
+        "require_lite_completion, lite_bug_regression_ready", "M05/M07/M08/A1-05/A1-07",
+        "Resolve completion and Bug regression from current authored scope and persisted result heads.",
+    ),
+    "src/core/services/mermaid_parser.js": (
+        "", "M01/A1-10/A65", "Ship the generated Mermaid parser used by the installed syntax validator.",
+    ),
+    **{
+        f"src/pulse_lite/adapters/format{version}_schema.json.gz": (
+            "", "M12/A66", f"Fingerprint SQLite format {version} before an explicit upgrade on a disposable copy.",
+        )
+        for version in (408, 409, 410)
+    },
+    "src/pulse_lite/adapters/lite_home_backup.py": (
+        "create_home_backup, restore_home_backup", "M12/A64/A66/A67",
+        "Capture and restore stopped Lite homes with verified file digests and explicit destinations.",
+    ),
+    "src/pulse_lite/adapters/lite_operational_resources.py": (
+        "operational_resources, read_operational_resource, register_operational_resources", "M02/M13/A43",
+        "Register the eight versioned MCP resources and expose the matching read fallback.",
+    ),
+    "src/pulse_lite/adapters/lite_progress_storage_upgrade.py": (
+        "upgrade_lite_progress_copy", "M05/M07/M12/A66",
+        "Upgrade supported SQLite formats for progress and corrective work on an explicit copy.",
+    ),
+    "src/pulse_lite/adapters/sqlalchemy_board_overview.py": (
+        "CommunityBoardOverviewStore", "M01/M02/M09/K15/K17",
+        "Read native Board counts and bounded entity previews for aggregate MCP context.",
+    ),
+    "src/pulse_lite/adapters/sqlalchemy_lite_knowledge.py": (
+        "CommunityLiteKnowledgeStore", "M02/M11/K15/A1-08",
+        "Persist Lite Knowledge proposals through native Board-scoped proposal records.",
+    ),
+    "src/pulse_lite/api/board_activity.py": (
+        "get_board_activity", "M02/M14/R08/K15/K17",
+        "Expose the native Board activity history and its filters to permitted REST callers.",
+    ),
+    "src/pulse_lite/api/kg_agent_workflows.py": (
+        "", "M02/M11/M14/R08/K17",
+        "Keep native Knowledge Graph queries and cognitive pending actions reachable through assigned-Board REST routes.",
+    ),
+    "src/pulse_lite/api/kg_consolidation.py": (
+        "begin_session, commit_session", "M02/M11/M14/R08/K15/K17",
+        "Expose the original agent consolidation session lifecycle through assigned-Board REST routes.",
+    ),
+    "src/pulse_lite/api/resource_actions.py": (
+        "append_screen_mockup_annotation, copy_spec_mockups_to_card, copy_answered_spec_qa_to_card",
+        "M02/R08/K12/K17/A1-08/A1-09",
+        "Expose native mockup annotations and Spec context copies through retained REST workflows.",
+    ),
+    "src/pulse_lite/api/scope_progress.py": (
+        "get_board_scope_progress, get_scope_progress", "M05/M09/A1-05/A16",
+        "Expose current Board and Spec progress and gate diagnostics to the retained frontend.",
+    ),
+    "src/pulse_lite/inbound/code_evidence_remediation.py": (
+        "spec_evidence_remediation, project_spec_code_traceability_error", "M02/M08/R08/K17/A1-04",
+        "Point native Code Evidence refusals to callable Lite actions while preserving the original gate reasons.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_context.py": (
+        "effective_board_policy, read_board_context", "M02/M09/K06",
+        "Read effective Board settings, Guideline revisions and Design System references from a bounded native snapshot.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_corrections.py": (
+        "save_correction", "M02/M07/K11/K15",
+        "Create explicit corrective work and its relation while preserving the original Bug history and ownership.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_knowledge.py": (
+        "search_knowledge", "M02/M11/R08/A1-08",
+        "Search native graph and resource representations through the Lite MCP catalog.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_knowledge_proposals.py": (
+        "propose_knowledge, read_knowledge_proposal", "M02/M11/K15/A1-08",
+        "Author and read versioned Knowledge proposals with checked Board-local source references.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_projects.py": (
+        "read_project, save_project", "M02/M09/M14/K06/K15/K16",
+        "Run project administration through native Board settings and the Lite mutation boundary.",
+    ),
+    **{
+        f"src/pulse_lite/resources/lite/{filename}": ("", "M02/M13/A43", description)
+        for filename, description in {
+            "bootstrap.md": "Document the initial Lite session, catalog discovery and required context reads.",
+            "discovery.md": "Document Lite Story, Ideation, Refinement and discovery actions.",
+            "execution.md": "Document task execution, explicit results and validation in the Lite workflow.",
+            "knowledge.md": "Document native Knowledge searches and Board-scoped proposals.",
+            "manifest.json": "Declare the eight operational resource IDs, versions, URI mappings and hashes.",
+            "progress.md": "Document progress measurements, pending work and explicit validation.",
+            "project-resources.md": "Document native project resources, context and authoring destinations.",
+            "recovery.md": "Document Lite error recovery and retry guidance for the public MCP actions.",
+            "specification.md": "Document the Spec lifecycle, authoring and validation operations.",
+        }.items()
+    },
     "src/pulse_lite/inbound/readiness_rest_actions.py": (
         "project_readiness_actions", *DELIVERY_READINESS_REST_ACTIONS,
     ),

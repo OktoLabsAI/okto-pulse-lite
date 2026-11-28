@@ -8156,3 +8156,16 @@ their current response hashes. The inventory now checks both reports
 against the current source and packaged frontend tree.
 [UI declaration source comparison](inventory/r5-ui-declaration-source-evidence.json)
 and [installed diagram resources](inventory/r5-packaged-diagram-resources.json).
+
+### Product file authority
+
+The current frontend, Core and Lite source trees contain 2,277 tracked
+files. Of these, 2,106 resolve to tagged destinations, 91 have explicit
+addition rows, and 80 belong to the reviewed generated frontend tree.
+The matrix now includes the 47 previously unlisted additions, including
+the embedded Mermaid build inputs, native REST destinations, migration
+fingerprints, and the eight operational MCP documents and their manifest.
+The source check binds each addition to its current Git blob and the
+commit that introduced its path. A02 and A04 remain partial across their
+wider scopes.
+[Product file authority inventory](inventory/r5-product-file-authority.json).
