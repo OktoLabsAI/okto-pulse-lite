@@ -1,0 +1,167 @@
+{
+  "input_commit": "fb1f4fbefead4f0088aabd1202dc49c0cad99db9",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "A16"
+  ],
+  "scope": "Native In Progress to Done transition of Spec with pending direct Spec or active Decision cognitive items.",
+  "gate_ids": [
+    "board_setting:skip_cognitive_consolidation",
+    "gate_contract:sdlc_coverage_and_tasks"
+  ],
+  "original_stores_used": false,
+  "fixture": "REST creates separate Boards and specs with unrelated delivery proof advisory and resources marked not applicable. Disposable database fixtures start in progress and use the native semantic-subject seal. The installed cognitive ledger stores one direct Spec or active Decision item per case. Native REST drives policy edits, preview and transition. A second restart completes the control and restoration checks after confirming that native closeout updated ledger metadata while all original source references stayed pending.",
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a"
+  },
+  "outcomes": {
+    "before": {
+      "edited.direct": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "edited.decision": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "control.direct": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "control.decision": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      }
+    },
+    "after_restart": {
+      "edited.direct": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "pending_source_preserved": true
+      },
+      "edited.decision": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "pending_source_preserved": true
+      },
+      "control.direct": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "control.decision": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      }
+    },
+    "restored": {
+      "preview_blocked": true,
+      "reason": "cognitive_consolidation_pending",
+      "move_http": 400,
+      "status": "in_progress",
+      "status_history": 0,
+      "pending_source_preserved": true
+    },
+    "settings": {
+      "initial": false,
+      "edited_after_restart": true,
+      "control_after_restart": false,
+      "restored": false,
+      "unrelated_preserved": true
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/replay.py",
+      "sha256": "c9d9d5b3f55f5f90fb872cb821f86a9d7629a7725afb2b36cea4f2fd3062e158"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/complete.py",
+      "sha256": "e8d42ff51e1d66612f6d8d70bcc9e26ac47a298b5dbf0ea399908dc3a0b7b079"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/reconcile.py",
+      "sha256": "c2003910c2d82baa7ebc9e82e4a59bcd9b3be53c99386c1c774bee9a32a29bac"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/baseline-cognitive-isolated/result.json",
+        "sha256": "8fd7d674550427c0b28535910892418d9fc125d4ca91028f0c63e85cb0e34ede"
+      },
+      "initial_http": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/baseline-cognitive-isolated/http.json",
+        "sha256": "ad05fbac12fcbe036d7751a81d033c6179062ec4204d6ed1f35d76de23d09c42"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/baseline-cognitive-isolated/completed-http.json",
+        "sha256": "21b682d82e0a251db05ccba630b8b20d6367b7c5334265184458b7780288a065"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/lite-cognitive-isolated/result.json",
+        "sha256": "b8577d65b0deebce9d82d94b3b259b8571ab8813f814bb72f08d83ac2e8265d1"
+      },
+      "initial_http": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/lite-cognitive-isolated/http.json",
+        "sha256": "e4a5085840776cd191f583274000154de859dac83639946fe08ec11586e49e6b"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-closeout-fb1f4fbe/lite-cognitive-isolated/completed-http.json",
+        "sha256": "b168259d82a3750d6980672c0aac2870ef4f78585da3441b5dac77fad17d22a1"
+      }
+    }
+  }
+}

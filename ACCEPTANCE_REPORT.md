@@ -1,15 +1,16 @@
 # R5 acceptance report
 
 This report tracks completion against [PLAN.md](PLAN.md). Evidence applies to
-the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md). The R5
-implementation and final acceptance run are in progress.
+the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
-[acceptance-cases.csv](inventory/acceptance-cases.csv) lists the 68 initial
-requirements and the 24 additional cases from the
-[R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md). A checkpoint
-result covers the behavior and build
-identified in its evidence. The release requires the final candidate run and
-the additional preservation cases.
+**Current acceptance is 86 of 92.** A02, A03, A04, A16 and A62 are partial.
+A92 is pending. The four remaining REST operations that need positive
+replays are listed under [Remaining A03 positive REST paths](#remaining-a03-positive-rest-paths).
+
+The [acceptance register](inventory/acceptance-cases.csv) covers the 68
+initial requirements and the 24 cases from the
+[R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).
+Each checkpoint identifies the tested behavior and build.
 
 The pinned replay matched 21 inventory artifacts, including the full Git
 file census and the 77 gate and setting rows. The HTTP inventory now binds
@@ -7699,3 +7700,38 @@ installed wheel.
 This qualifies the missing positive execution REST path for A03. Four
 inherited REST operations still lack a qualifying positive replay.
 [Assigned-agent receipt evidence](inventory/r5-target-receipt-rest-admission.json).
+
+### Remaining A03 positive REST paths
+
+The tagged and Lite packages exposed the same four request failures.
+The replayed failures preserved the affected records. A03 and A04 remain
+partial, and A92 remains pending.
+
+| Operation under `/api/v1/boards/{board_id}` | Observed failure | Evidence |
+| --- | --- | --- |
+| `POST /policy-waivers/{waiver_id}/revalidate` | HTTP 500. The handler supplies `evidence_refs`, which the command rejects. | [Installed semantic exceptions replay](inventory/r5-semantic-exceptions-rest-replay.json) |
+| `POST /semantic-guideline-skips` | HTTP 409. The write supplies a 36-character event ID to a 64-character SQLite constraint. | [Installed semantic exceptions replay](inventory/r5-semantic-exceptions-rest-replay.json) |
+| `POST /semantic-guideline-skips/{skip_id}/revoke` | HTTP 409. Revocation hits the same event ID constraint. | [Installed semantic exceptions replay](inventory/r5-semantic-exceptions-rest-replay.json) |
+| `POST /specs/{spec_id}/code-evidence/rebase` | HTTP 500 on applying a valid preview. The SQLite adapter lacks eight context parameters required by Core. | [Installed rebase replay](inventory/r5-human-delivery-rebase-rest-replay.json) |
+
+The outstanding decision is whether to authorize corrections in this
+release under DEFAULT KEEP. The intended behavior of waiver evidence,
+the exception-event ledger, and the Spec rebase context would need to be
+specified and confirmed on isolated installed stores.
+
+### Spec cognitive closeout after restart
+
+With delivery evidence set to advisory, the installed tagged and Lite
+packages blocked completion when the Spec itself or an active Decision
+had pending cognitive consolidation. After restarting, only the Board
+with `skip_cognitive_consolidation` enabled could complete those Specs.
+Each successful transition wrote one status history entry. The native
+ledger updated its metadata and marked the Spec linked to the pending
+Decision. All original pending source references stayed pending.
+
+The control Board still rejected both cases after a second restart.
+Restoring the edited Board's original setting blocked a fresh Spec.
+The raw REST captures and the final isolated stores confirmed seven
+rejections and two completions per edition. A16 remains partial across
+the remaining gate policies.
+[Spec cognitive closeout evidence](inventory/r5-spec-cognitive-policy-restart.json).

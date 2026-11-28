@@ -16,7 +16,8 @@ from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE
 from lite_operational_gate_inventory import operational_gate_rows
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
-    ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, read_registry, transition_gate_rows,
+    ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
+    read_registry, transition_gate_rows,
 )
 
 
@@ -184,7 +185,9 @@ GATE_TEST_EVIDENCE = {
     "board_setting:impact_evidence_mode": IMPACT_EVIDENCE_BOARD_EVIDENCE,
     "board_setting:require_full_context_for_critical_actions": CRITICAL_CONTEXT_DENIAL_EVIDENCE,
     "board_setting:lint_languages": LINT_LANGUAGE_BOARD_EVIDENCE,
-    "board_setting:skip_cognitive_consolidation": f"{COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; {REFINEMENT_COGNITIVE_POLICY}",
+    "board_setting:skip_cognitive_consolidation": "; ".join(
+        (COGNITIVE_CLOSEOUT_BOARD_EVIDENCE, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY)
+    ),
     "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,
     **{
         f"board_setting:{field}": RESOURCE_COVERAGE_BOARD_EVIDENCE

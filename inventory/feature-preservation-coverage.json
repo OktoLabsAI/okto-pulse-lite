@@ -11813,7 +11813,8 @@
       "evidence": [
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-refinement-cognitive-policy-restart.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-spec-cognitive-policy-restart.json"
       ]
     },
     "board_setting:skip_contract_coverage_global": {
@@ -71506,7 +71507,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-spec-cognitive-policy-restart.json"
       ]
     },
     "gate_contract:sdlc_execution_readiness": {

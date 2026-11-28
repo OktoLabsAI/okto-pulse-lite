@@ -18,6 +18,7 @@ from lite_baseline_inventory import BASELINES, ROOT, git, write_json
 CENSUS = "inventory/r5-sdlc-transition-census.json"
 VERIFICATION = "inventory/r5-sdlc-transition-verification.json"
 REFINEMENT_COGNITIVE_POLICY = "inventory/r5-refinement-cognitive-policy-restart.json"
+SPEC_COGNITIVE_POLICY = "inventory/r5-spec-cognitive-policy-restart.json"
 TRANSITION_GATE_PREFIX = "gate_contract:sdlc_"
 DOMAIN = "core/domain"
 REGISTRY_SOURCE = f"{DOMAIN}/sdlc_registry.py"
@@ -45,6 +46,10 @@ TRANSITION_BOARD_CONTROLS = {
     "spec_validation": ("require_spec_validation",),
     "task_validation": ("require_task_validation",),
     "test_scenario_progression": ("skip_test_evidence_global",),
+}
+TRANSITION_RUNTIME_EVIDENCE = {
+    "coverage_and_tasks": (SPEC_COGNITIVE_POLICY,),
+    "refinement_done": (REFINEMENT_COGNITIVE_POLICY,),
 }
 
 
@@ -162,8 +167,7 @@ def transition_gate_rows(registry_source: bytes, pinned_edges: dict, board_setti
                 if additions else "Retain the pinned transition contracts."
             ),
             "test_evidence": "; ".join(
-                (CENSUS, VERIFICATION, REFINEMENT_COGNITIVE_POLICY) if label == "refinement_done"
-                else (CENSUS, VERIFICATION)
+                (CENSUS, VERIFICATION, *TRANSITION_RUNTIME_EVIDENCE.get(label, ()))
             ),
         })
     return rows

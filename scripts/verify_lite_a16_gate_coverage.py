@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
-from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY
+from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
 
@@ -253,11 +253,89 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     bug_threshold = verify_bug_threshold(root, report["bug_regression_threshold"], contracts,
                                          verify_artifacts=verify_artifacts)
     cognitive_closeout = verify_refinement_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    spec_closeout = verify_spec_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
+            "spec_cognitive_closeout": spec_closeout,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_spec_cognitive_policy(root, gates, entries, *, verify_artifacts):
+    field = "skip_cognitive_consolidation"
+    gate = "gate_contract:sdlc_coverage_and_tasks"
+    related = {gate, SETTING_PREFIX + field}
+    replay = read_json(root / SPEC_COGNITIVE_POLICY)
+    require(set(replay["gate_ids"]) == related and {identity for identity, row in gates.items()
+             if SPEC_COGNITIVE_POLICY in row["test_evidence"].split("; ")} == related
+            and all(SPEC_COGNITIVE_POLICY in entries[identity]["evidence"] for identity in related),
+            "The Spec cognitive replay must qualify its Board control and native gate")
+    contract = json.loads(gates[gate]["baseline_contract"])
+    require(contract["board_controls"][field] is False and "spec:in_progress->done" in contract["retained_edges"],
+            "The Spec cognitive replay changed the tagged gate identity")
+
+    current = read_json(root / "inventory/r5-target-receipt-rest-admission.json")
+    tagged = read_json(root / "inventory/r5-bug-learning-board-restart-verification.json")
+    require(replay["lite_wheel"] == current["wheel"] and replay["lite_source_commit"] == current["source_commit"]
+            and replay["tagged_wheels"] == tagged["tagged_wheels"] and replay["tagged_commits"] == tagged["tagged_commits"]
+            and replay["original_stores_used"] is False, "Unexpected Spec replay installation or store")
+    outcomes = replay["outcomes"]
+    require(outcomes["settings"] == {
+        "initial": False, "edited_after_restart": True, "control_after_restart": False,
+        "restored": False, "unrelated_preserved": True,
+    }, "The Spec Board setting did not persist and restore")
+    results = {}
+    blocker = "cognitive_consolidation_pending"
+    for phase, label in (("before", "initial"), ("after_restart", "restarted")):
+        require(set(outcomes[phase]) == {"edited.direct", "edited.decision", "control.direct", "control.decision"},
+                f"The Spec replay omitted a pending source or Board in {phase}")
+        for name, result in outcomes[phase].items():
+            results[f"{name}.{label}"] = result, phase == "after_restart" and name.startswith("edited.")
+    results["edited.restored"] = outcomes["restored"], False
+    for name, (result, allowed) in results.items():
+        require(result == {"preview_blocked": not allowed, "reason": None if allowed else blocker,
+                           "move_http": 200 if allowed else 400, "status": "done" if allowed else "in_progress",
+                           "status_history": int(allowed), "pending_source_preserved": True},
+                f"Unexpected Spec cognitive gate decision for {name}")
+
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["lite_wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        require(replay["editions"].keys() == {"tagged", "lite"}, "Missing installed Spec comparison")
+        for edition, capture in replay["editions"].items():
+            actual = read_json(verify_file(root, capture["result"]))
+            packages = replay["tagged_wheels"].values() if edition == "tagged" else [replay["lite_wheel"]]
+            require(actual == {**outcomes, "packages": actual["packages"], "original_stores_used": False}
+                    and [row["proof"] for row in actual["packages"]] == list(packages)
+                    and all(row["package_members"] > 0 for row in actual["packages"]),
+                    f"Unexpected installed Spec results for {edition}")
+            raw = read_json(verify_file(root, capture["http"]))
+            initial = read_json(verify_file(root, capture["initial_http"]))
+            require(initial == {name: raw[name] for name in initial}, f"The original Spec requests changed for {edition}")
+            for name, (result, allowed) in results.items():
+                preview, move, before, after = (raw[f"{name}.{step}"] for step in ("preview", "move", "before", "after"))
+                edge, = [item for item in preview["body"]["allowed_transitions"] if item["to_status"] == "done"]
+                require(preview["method"] == "GET" and preview["status"] == 200 and move["method"] == "POST"
+                        and move["status"] == result["move_http"] and before["body"]["status"] == "in_progress"
+                        and after["body"]["status"] == result["status"] and (edge["blocked_reason"] is None) == allowed
+                        and bool(before["body"]["decisions"]) == (".decision." in name),
+                        f"The raw Spec evidence changed for {edition} {name}")
+                if not allowed:
+                    require(blocker in edge["blocked_reason"] and blocker in str(move["body"]["detail"])
+                            and before["body"] == after["body"], f"The blocked Spec changed in {edition} {name}")
+            edited, control, edited_restart, control_restart, restored = (
+                raw[f"{name}.read"]["body"]["settings"] for name in (
+                    "edited.initial", "control.initial", "edited.restarted", "control.restarted", "edited.disable",
+                )
+            )
+            require(edited[field] is False and control[field] is False and edited_restart == {**edited, field: True}
+                    and control_restart == control and restored == edited
+                    and raw["edited.third_start.read"]["body"]["settings"] == edited_restart
+                    and raw["control.third_start.read"]["body"]["settings"] == control_restart
+                    and edited["delivery_evidence_gate"] == control["delivery_evidence_gate"] == "advisory",
+                    f"The raw Spec policy readbacks changed in {edition}")
+    return {"paired_cases": len(results), "blocked_writes_per_edition": 7, "completed_writes_per_edition": 2}
 
 
 def verify_refinement_cognitive_policy(root, gates, entries, *, verify_artifacts):
