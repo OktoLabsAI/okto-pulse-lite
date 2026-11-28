@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "f7b23b9821b6b1ae1645879289e1ff794dbd59d328681f2dc94381decda8a11b",
+  "matrix_sha256": "034e91b1c13f0c7165d68bd04c110f9dfb552cec888ea34142b6f476069cdda9",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -285,7 +285,7 @@
     },
     "a16_gate_policy_coverage": {
       "typed_paths_after_restart": 58,
-      "gate_contracts": 62,
+      "gate_contracts": 63,
       "components_with_paired_policy_effects": 13,
       "independent_ambiguity_controls": {
         "boards": 2,
@@ -448,7 +448,7 @@
     "mcp_tools": 290,
     "mcp_resources": 54,
     "ui_declarations": 3762,
-    "gate_contract_and_setting_rows": 120,
+    "gate_contract_and_setting_rows": 121,
     "ui_navigation": {
       "spa_routes": 4,
       "sdlc_tabs": 5,
@@ -470,40 +470,40 @@
       "omission_controls": 3
     },
     "gate_source_references": {
-      "normalized_contracts": 62,
-      "declaration_anchors": 222,
+      "normalized_contracts": 63,
+      "declaration_anchors": 229,
       "module_anchors": 18,
       "board_settings": 58,
       "board_settings_with_lexical_lookup": 52,
       "board_setting_service_mentions": 1813,
       "board_setting_test_mentions": 2781,
       "gate_candidates": 1166,
-      "gate_candidates_with_direct_anchors": 44,
+      "gate_candidates_with_direct_anchors": 46,
       "candidate_bindings": {
         "candidates": 1166,
-        "with_gate_contract": 44,
+        "with_gate_contract": 46,
         "with_rest_routes": 30,
         "with_mcp_tools": 13,
         "with_class_owner": 847,
-        "without_direct_links": 1079
+        "without_direct_links": 1077
       },
       "direct_test_execution": {
-        "contracts_with_exact_pytest_selectors": 62,
+        "contracts_with_exact_pytest_selectors": 63,
         "contracts_without_exact_pytest_selectors": 0,
-        "selectors": 73,
-        "passing_variants": 212,
+        "selectors": 74,
+        "passing_variants": 213,
         "architecture_first_start_passing_variants": 3,
         "planning_contracts_with_exact_variants": 14,
         "planning_passing_variants": 110,
         "sdlc_contracts_with_exact_selectors": 18,
-        "test_selectors_with_unchanged_file": 73
+        "test_selectors_with_unchanged_file": 74
       }
     },
     "normalized_gate_contracts": 9,
     "spec_planning_gate_components": 17,
     "sdlc_transition_gate_contracts": 18,
-    "operational_gate_contracts": 16,
-    "operational_gate_declarations": 51,
+    "operational_gate_contracts": 17,
+    "operational_gate_declarations": 55,
     "sdlc_transition_counts": {
       "retained": 78,
       "added": 6,
@@ -618,19 +618,19 @@
     "addendum_rows": 15,
     "lite_additions": 181
   },
-  "matrix_rows": 33586,
+  "matrix_rows": 33587,
   "change_matrix_replay": {
-    "classifications_verified": 33586,
+    "classifications_verified": 33587,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 28873,
+    "KEEP": 28874,
     "MODIFY": 4709,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 28873,
+    "KEEP": 28874,
     "MODIFY": 4709,
     "REMOVE": 4
   },

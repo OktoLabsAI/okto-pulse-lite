@@ -1083,6 +1083,21 @@
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-first-start-gate-verification.json"
       ]
+    },
+    "gate_contract:code_evidence_receipt_content": {
+      "typed_board_paths": [
+        "code_traceability.receipt_content"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
     }
   },
   "public_settings_write_and_restart": true,

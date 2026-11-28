@@ -220,6 +220,18 @@ GATES = {
         "DEFAULT KEEP/K06/K17/A1-01",
         test_repository="community",
     ),
+    "code_evidence_receipt_content": Gate(
+        "Code Evidence", "submission, idempotent replay and supersession",
+        "Refuse submitted excerpts under metadata_only. Under safe_excerpt, require the receipt's safe-excerpt capability for excerpt submissions.",
+        ("code_traceability.receipt_content",),
+        tuple(("services/code_evidence.py", f"CodeEvidenceService.{symbol}") for symbol in (
+            "_enforce_receipt_content_policy", "_required_capabilities", "submit", "supersede",
+        )),
+        ("tests/test_code_traceability_application.py", "test_evidence_is_server_owned_immutable_and_superseded_atomically"),
+        "Native Board Code Traceability evidence submission and supersession routes",
+        "Use the saved Board policy before replay or write. Reject disallowed excerpts and preserve existing evidence.",
+        "DEFAULT KEEP/K06/K17/A1-01",
+    ),
     "architecture_findings_closeout": Gate(
         "Ideation, Refinement, Spec and Card", "closeout to done",
         "Block completion with architecture_findings_block_done when the current architecture has open findings.",

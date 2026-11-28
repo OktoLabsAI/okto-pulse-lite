@@ -20,7 +20,8 @@ from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
-    SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, operational_gate_rows,
+    CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
+    operational_gate_rows,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
@@ -5193,6 +5194,12 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     for key, (fields, purpose, evidence_paths) in additional.items():
         field_defaults = {field: json.loads(settings_by_field[field]["baseline_contract"]).get("default") for field in fields}
         ui_refs = sorted({ref for field in fields for ref in json.loads(settings_by_field[field]["ui_references"])})
+        services = [f"core:{readiness_path}:{observations[key]}"]
+        if key == "requirement_lint":
+            source = SourceDeclarations(lambda path: (core_snapshot / path).read_bytes(), OPERATIONAL_GATE_CORE)
+            services.extend(source.reference("services/main.py", symbol) for symbol in (
+                "SpecService.require_planning_lint", "SpecService._enforce_spec_requirement_lint_gate",
+            ))
         row = {
             "id": PLANNING_GATE_PREFIX + key,
             "setting": key,
@@ -5202,7 +5209,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
                 "preview": "Spec planning readiness", "lite_action": "pulse_transition validate or start",
             }, ensure_ascii=False, sort_keys=True),
             "ui_references": json.dumps(ui_refs),
-            "service_reference_candidates": json.dumps([f"core:{readiness_path}:{observations[key]}"]),
+            "service_reference_candidates": json.dumps(services),
             "test_reference_candidates": json.dumps(test_refs[key]),
             "disposition": "KEEP",
             "authority": "DEFAULT KEEP/A1-06",

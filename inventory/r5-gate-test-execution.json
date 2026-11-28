@@ -5,15 +5,15 @@
     "core": {
       "source_commit": "9eb813cb802860e52ea85089af548f65c394c0e5",
       "selection": {
-        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/selection.json",
-        "sha256": "9e5f868c11e59e7063249c441194a493ceb9e475519b8ecdb427f0885fea7c73"
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-content-gate-19e9b20e/selection.json",
+        "sha256": "d50bd090a22f1ce0296a38944063e41461516588bbd3098ce306146fcca67a3a"
       },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/core-replay/junit.xml",
-        "sha256": "72d45d0ead11ead0f39e09361e7b3c76fe64ba13c2e1bbdc07a048683fba20bb"
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-content-gate-19e9b20e/core/junit.xml",
+        "sha256": "12bfc87d1d359c0769a9d44e47876102a6c4a9948043d3463bba3ba767a02562"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/core-replay/exit.txt",
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-content-gate-19e9b20e/core/exit.txt",
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       },
       "distribution_metadata": {
@@ -250,6 +250,9 @@
     "gate_contract:spec_architecture_classification": [
       "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation",
       "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission"
+    ],
+    "gate_contract:code_evidence_receipt_content": [
+      "test_baseline:core:tests/test_code_traceability_application.py#test_evidence_is_server_owned_immutable_and_superseded_atomically"
     ]
   },
   "bindings": {
@@ -412,6 +415,11 @@
       "edition": "core",
       "selector": "upstream/core/tests/test_checklist.py::test_gate_modes_are_explicit_and_native_failure_blocks",
       "test_git_blob": "edc8fa733787d056aacb0e60dfc61462336b3d4c"
+    },
+    "test_baseline:core:tests/test_code_traceability_application.py#test_evidence_is_server_owned_immutable_and_superseded_atomically": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_code_traceability_application.py::test_evidence_is_server_owned_immutable_and_superseded_atomically",
+      "test_git_blob": "14d6040e1589d641204e51dff9990fe4f7efa342"
     },
     "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt": {
       "edition": "core",
@@ -789,6 +797,9 @@
     ],
     "test_baseline:core:tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks": [
       "test_gate_modes_are_explicit_and_native_failure_blocks"
+    ],
+    "test_baseline:core:tests/test_code_traceability_application.py#test_evidence_is_server_owned_immutable_and_superseded_atomically": [
+      "test_evidence_is_server_owned_immutable_and_superseded_atomically"
     ],
     "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt": [
       "test_card_execution_requires_current_agent_result_receipt"

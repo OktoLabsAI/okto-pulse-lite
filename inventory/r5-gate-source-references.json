@@ -898,6 +898,24 @@
           "inventory_ids": [
             "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness"
           ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11488",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.require_planning_lint",
+          "declaration_line": 11488,
+          "declaration_end": 11490,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11460",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService._enforce_spec_requirement_lint_gate",
+          "declaration_line": 11460,
+          "declaration_end": 11486,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_requirement_lint_gate"
+          ]
         }
       ],
       "tests": [
@@ -2502,6 +2520,56 @@
           ]
         }
       ]
+    },
+    "gate_contract:code_evidence_receipt_content": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:127",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService._enforce_receipt_content_policy",
+          "declaration_line": 127,
+          "declaration_end": 142,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._enforce_receipt_content_policy"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:145",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService._required_capabilities",
+          "declaration_line": 145,
+          "declaration_end": 162,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:326",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService.submit",
+          "declaration_line": 326,
+          "declaration_end": 409,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:411",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService.supersede",
+          "declaration_line": 411,
+          "declaration_end": 522,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_code_traceability_application.py:1729",
+          "git_blob": "0916f1875bb449e23908b46c00cefc2964ccf521",
+          "declaration": "test_evidence_is_server_owned_immutable_and_superseded_atomically",
+          "declaration_line": 1729,
+          "declaration_end": 1977,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_code_traceability_application.py#test_evidence_is_server_owned_immutable_and_superseded_atomically"
+          ]
+        }
+      ]
     }
   },
   "board_setting_mentions": {
@@ -3223,6 +3291,9 @@
     "gate_candidates:core:src/okto_pulse/core/services/checklist.py#ChecklistService.evaluate_spec_gate": [
       "gate_contract:spec_checklist"
     ],
+    "gate_candidates:core:src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._enforce_receipt_content_policy": [
+      "gate_contract:code_evidence_receipt_content"
+    ],
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_execution_blockers": [
       "gate_contract:code_traceability_card_execution"
     ],
@@ -3289,6 +3360,9 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_evaluation_gate": [
       "gate_contract:spec_qualitative_evaluation"
     ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_requirement_lint_gate": [
+      "gate_contract:spec_planning_requirement_lint"
+    ],
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate": [
       "gate_contract:test_scenario_evidence"
     ],
@@ -3345,14 +3419,14 @@
     ]
   },
   "counts": {
-    "normalized_contracts": 62,
-    "declaration_anchors": 222,
+    "normalized_contracts": 63,
+    "declaration_anchors": 229,
     "module_anchors": 18,
     "board_settings": 58,
     "board_settings_with_lexical_lookup": 52,
     "board_setting_service_mentions": 1813,
     "board_setting_test_mentions": 2781,
     "gate_candidates": 1166,
-    "gate_candidates_with_direct_anchors": 44
+    "gate_candidates_with_direct_anchors": 46
   }
 }

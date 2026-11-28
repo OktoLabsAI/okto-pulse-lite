@@ -6,11 +6,11 @@
   },
   "counts": {
     "candidates": 1166,
-    "with_gate_contract": 44,
+    "with_gate_contract": 46,
     "with_rest_routes": 30,
     "with_mcp_tools": 13,
     "with_class_owner": 847,
-    "without_direct_links": 1079
+    "without_direct_links": 1077
   },
   "candidates": {
     "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate": {
@@ -12441,7 +12441,9 @@
         "line": 113,
         "bases": []
       },
-      "gate_contracts": [],
+      "gate_contracts": [
+        "gate_contract:code_evidence_receipt_content"
+      ],
       "rest_routes": [],
       "mcp_tools": []
     },
@@ -13789,7 +13791,9 @@
         "line": 8779,
         "bases": []
       },
-      "gate_contracts": [],
+      "gate_contracts": [
+        "gate_contract:spec_planning_requirement_lint"
+      ],
       "rest_routes": [],
       "mcp_tools": []
     },

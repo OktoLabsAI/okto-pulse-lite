@@ -8665,3 +8665,19 @@ The 1,079 candidates without a direct binding remain available for
 semantic review under A02. This census records source declarations.
 The existing gate tests provide runtime evidence.
 [Gate candidate bindings](inventory/r5-gate-candidate-bindings.json).
+
+### Code Evidence receipt content and Requirement Lint enforcement
+
+The gate matrix now records the native receipt-content admission check
+for Code Evidence writes, replays and supersession. The Board's
+`metadata_only` policy rejects submitted excerpts. Under `safe_excerpt`,
+the receipt must carry the safe-excerpt capability when the submission
+includes an excerpt. The pinned test checks that refusals preserve stored
+evidence, and the Board policy replay checks that the saved mode survives
+a restart.
+
+The Core gate suite passed all 142 cases against the installed wheel.
+The inventory also binds the existing Requirement Lint contract to its
+native enforcement method and the planning service that delegates to it.
+[Operational gate source evidence](inventory/r5-operational-gate-verification.json)
+and [exact gate test evidence](inventory/r5-gate-test-execution.json).

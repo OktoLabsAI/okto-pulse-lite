@@ -33585,3 +33585,4 @@ grafx_schema:community:global_discovery:rel:ENTITY_RELATES_TO,community,src/okto
 grafx_schema:community:global_discovery:rel:HAS_TOPIC,community,src/okto_pulse/community/adapters/grafx_global_discovery.py,HAS_TOPIC,KEEP,DEFAULT KEEP,Preserve the complete pinned Grafx catalog definition.
 grafx_schema:community:global_discovery:rel:MENTIONS_ENTITY,community,src/okto_pulse/community/adapters/grafx_global_discovery.py,MENTIONS_ENTITY,KEEP,DEFAULT KEEP,Preserve the complete pinned Grafx catalog definition.
 grafx_schema:community:global_discovery:rel:TOPIC_RELATES_TO,community,src/okto_pulse/community/adapters/grafx_global_discovery.py,TOPIC_RELATES_TO,KEEP,DEFAULT KEEP,Preserve the complete pinned Grafx catalog definition.
+gate_contract:code_evidence_receipt_content,core,src/okto_pulse/core/services/code_evidence.py,code_evidence_receipt_content,KEEP,DEFAULT KEEP/K06/K17/A1-01,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.

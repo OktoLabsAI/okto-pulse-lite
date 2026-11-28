@@ -2,7 +2,7 @@
   "scope": "Replay native operational gate source declarations and their pinned Board controls.",
   "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate": "ad742fe6bfc858053c8730db16a9b31b7800ad4c",
+  "candidate": "19e9b20eec9be4d4ed13f151838104048a84c187",
   "gates": [
     "gate_contract:ideation_ambiguity",
     "gate_contract:refinement_ambiguity",
@@ -17,6 +17,7 @@
     "gate_contract:bug_learning_closeout",
     "gate_contract:guideline_semantic_transition",
     "gate_contract:code_attestor_admission",
+    "gate_contract:code_evidence_receipt_content",
     "gate_contract:architecture_findings_closeout",
     "gate_contract:architecture_propagation_closeout",
     "gate_contract:spec_architecture_classification"
@@ -230,6 +231,26 @@
     "src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": {
       "baseline_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
       "candidate_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._enforce_receipt_content_policy": {
+      "baseline_sha256": "98819a5085cf86351d1a2888a5959a855440bdea3dcb3151048a42ff34021154",
+      "candidate_sha256": "98819a5085cf86351d1a2888a5959a855440bdea3dcb3151048a42ff34021154",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._required_capabilities": {
+      "baseline_sha256": "f65c58b82e2bec1fc05354e22ded0b2cd379e29e2f1947128dcf7726664170fa",
+      "candidate_sha256": "f65c58b82e2bec1fc05354e22ded0b2cd379e29e2f1947128dcf7726664170fa",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService.submit": {
+      "baseline_sha256": "c4f181dac6c5a348c35b2198e6dcddbc5f595c2dbf328d68305f2be7488d2343",
+      "candidate_sha256": "c4f181dac6c5a348c35b2198e6dcddbc5f595c2dbf328d68305f2be7488d2343",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService.supersede": {
+      "baseline_sha256": "8c5f090b78a761c221a340af2c6eed9788b2beea99b90fa3ed8637c36d5c07fb",
+      "candidate_sha256": "8c5f090b78a761c221a340af2c6eed9788b2beea99b90fa3ed8637c36d5c07fb",
       "comparison": "preserved_after_namespace_relocation"
     },
     "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": {

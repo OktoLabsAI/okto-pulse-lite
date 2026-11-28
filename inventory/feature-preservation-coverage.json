@@ -1,8 +1,8 @@
 {
-  "total_inventory": 33586,
+  "total_inventory": 33587,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 28873,
+    "KEEP": 28874,
     "MODIFY": 4709,
     "REMOVE": 4
   },
@@ -71478,7 +71478,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService._receipt_payload_sha256": {
@@ -72185,7 +72186,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate": {
@@ -116901,7 +116903,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_application.py#test_evidence_omission_reason_is_not_agent_controlled": {
@@ -212429,6 +212432,16 @@
       "evidence": [
         "inventory/grafx_schema_objects.csv",
         "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "gate_contract:code_evidence_receipt_content": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     }
   }
