@@ -86,10 +86,10 @@ LITE_FRONTEND_ADDITIONS = {
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
     ),
     "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": (
-        "M05/M07/M09/A1-05/A16", "Show recorded implementation, validation, and the effective completion gate in native detail views.",
+        "M05/M07/M09/A1-05/A16/A62", "Show recorded implementation, validation, and the effective completion gate in native detail views. Keep keyboard focus within the panel during pagination.",
     ),
     "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": (
-        "M09/A16", "Verify that the evaluated, blocked, and disabled completion gate stays visible with its effective configuration.",
+        "M09/A16/A62", "Verify the evaluated, blocked, and disabled completion gate and keyboard focus when changing progress pages.",
     ),
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": (
         "M13/A62", "Verify the Lite Quickstart, native Board default and responsive keyboard navigation in Help.",
