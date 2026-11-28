@@ -48,6 +48,23 @@ preserved the stored Draft Spec. The UI inventory now links 128
 declarations to 360 tagged captures.
 [Spec verification editor comparison](inventory/r5-spec-verification-editors.json).
 
+The tagged Community and R5 both route a new report for an in-progress
+Bug linked to a Spec to the Delivery tab. The human submission form and
+the legacy impact, Learning and evidence selection editors have identical
+Git blobs in Community `v0.4.3` and R5 `299b8423`. The R5 tests passed
+all 23 cases for those four components. The CardModal run passed 92 of 95
+cases, and the three failed Spec-context refresh cases all passed in a
+serial retest with a 30-second test timeout.
+
+Both installed packages rejected creation of a Task without a Spec with
+HTTP 400. Bug creation also requires an origin Task linked to a Spec.
+The isolated stores contained no legacy unlinked cards, so the installed
+comparison did not reach those editors in the legacy report. The tagged
+and Lite fixture stores ran separately and the six source fixture
+database hashes stayed unchanged. Existing installed evidence covers
+the successful linked report and audit readback.
+[Installed human delivery report](inventory/r5-installed-human-delivery-verification.json).
+
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
 against the R5 source and the installed release wheel. They cover continued
