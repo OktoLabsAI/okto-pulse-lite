@@ -8090,3 +8090,19 @@ scope-progress endpoints. The other declaration-level operation sets
 matched. These bindings describe source usage. A02 remains partial across
 the wider inventory.
 [Frontend declaration and REST operation bindings](inventory/r5-frontend-rest-consumer-bindings.json).
+
+### Pinned gate and Board Settings source references
+
+The source audit resolved 175 declaration-level references and 36
+module-level references for the 61 normalized gate contracts. It tied 43
+gate candidates directly to those contracts and identified test declarations
+where the references name a specific test.
+
+All 58 typed Board Settings rows now point to their exact tagged Python
+field. A fresh scan of both pinned trees reproduced 1,813 service mentions
+and 2,781 test mentions for the 52 fields covered by the original lexical
+lookup. The six nested Analytics and Flow Health fields were located through
+their schema paths. Lexical mentions record source locations. Runtime gate
+outcomes need their own evidence. A02 remains partial across the wider
+inventory.
+[Gate and Board Settings source references](inventory/r5-gate-source-references.json).

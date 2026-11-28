@@ -363,6 +363,17 @@
     "mcp_resources": 54,
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 119,
+    "gate_source_references": {
+      "normalized_contracts": 61,
+      "declaration_anchors": 175,
+      "module_anchors": 36,
+      "board_settings": 58,
+      "board_settings_with_lexical_lookup": 52,
+      "board_setting_service_mentions": 1813,
+      "board_setting_test_mentions": 2781,
+      "gate_candidates": 1166,
+      "gate_candidates_with_direct_anchors": 43
+    },
     "normalized_gate_contracts": 9,
     "spec_planning_gate_components": 17,
     "sdlc_transition_gate_contracts": 18,
@@ -611,7 +622,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 377,
+  "distinct_evidence_paths": 378,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

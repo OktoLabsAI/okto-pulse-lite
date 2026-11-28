@@ -23,6 +23,7 @@ from audit_lite_declarations import (
     declaration_evidence_ids,
     source_declarations,
 )
+from lite_gate_source_inventory import verify_gate_source_inventory
 from index_retained_pytest_results import (
     OUTCOMES,
     RECHECK_RESULTS_FILE,
@@ -2941,6 +2942,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing preservation evidence: {name}")
+    gate_sources = verify_gate_source_inventory(root, gates, snapshots["gate_candidates"], snapshots["test_baseline"], entries)
     retained_pytest, observed_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)
     retained_rechecks, observed_rechecks = verify_retained_pytest_results(
         root, snapshots["test_baseline"], entries,
@@ -3104,6 +3106,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
+            "gate_source_references": gate_sources,
             "normalized_gate_contracts": len(native_rows),
             "spec_planning_gate_components": planning_gate_count,
             "sdlc_transition_gate_contracts": transition_gate_count,

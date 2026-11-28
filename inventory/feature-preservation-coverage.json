@@ -11760,14 +11760,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-qa-policy-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics.flow_health": {
@@ -11775,42 +11777,48 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-flow-health-policy-verification.json",
-        "inventory/r5-compact-board-settings-verification.json"
+        "inventory/r5-compact-board-settings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics.flow_health.general_stale_hours": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics.flow_health.overrides": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics.flow_health.rejected_stale_hours": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics.flow_health.version": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:analytics.version": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:auto_derive_spec_resource_types": {
@@ -11818,7 +11826,8 @@
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:auto_derive_spec_resources_enabled": {
@@ -11826,7 +11835,8 @@
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:bug_learning_closeout": {
@@ -11835,7 +11845,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-bug-learning-board-restart-verification.json"
+        "inventory/r5-bug-learning-board-restart-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:bug_test_gate_min_severity": {
@@ -11844,14 +11855,16 @@
         "inventory/r5-bug-regression-severity-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-a16-gate-policy-coverage.json"
+        "inventory/r5-a16-gate-policy-coverage.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.accepted_attestor_policy": {
@@ -11859,14 +11872,16 @@
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-code-attestor-policy-restart.json"
+        "inventory/r5-code-attestor-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.evidence_attestation": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.minimum_trust": {
@@ -11875,7 +11890,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-target-receipt-policy-restart.json",
-        "inventory/r5-card-execution-policy-restart.json"
+        "inventory/r5-card-execution-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.mode": {
@@ -11883,21 +11899,24 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-card-execution-policy-restart.json"
+        "inventory/r5-card-execution-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.observed_state_policy": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.overlap_policy": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.preflight_freshness_seconds": {
@@ -11905,14 +11924,16 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-card-target-receipt-policy-restart.json"
+        "inventory/r5-card-target-receipt-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.receipt_content": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:code_traceability.target_resolution": {
@@ -11920,7 +11941,8 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-card-target-receipt-policy-restart.json"
+        "inventory/r5-card-target-receipt-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:delivery_evidence_gate": {
@@ -11932,7 +11954,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-evidence-v2-currentness-verification.json",
-        "inventory/r5-test-card-coverage-policy-verification.json"
+        "inventory/r5-test-card-coverage-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:design_system_gate_mode": {
@@ -11940,14 +11963,16 @@
       "evidence": [
         "inventory/r5-design-system-gate-settings-verification.json",
         "inventory/r5-design-system-gate-restart-parity.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:impact_evidence_mode": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-impact-evidence-board-verification.json"
+        "inventory/r5-impact-evidence-board-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:kg_query_timeout_ms": {
@@ -11955,21 +11980,24 @@
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-kg-query-timeout-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:lint_languages": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-lint-language-board-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:max_drift": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-task-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:max_ideation_ambiguity": {
@@ -11978,7 +12006,8 @@
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-public-ambiguity-gate-verification.json"
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:max_refinement_ambiguity": {
@@ -11987,63 +12016,72 @@
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-public-ambiguity-gate-verification.json"
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:max_scenarios_per_card": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-scenario-limit-board-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:max_spec_ambiguity": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:min_completeness": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-task-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:min_confidence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-task-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:min_spec_assertiveness": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:min_spec_clarity": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:min_spec_confidence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:min_spec_decidability": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:missing_link_gate": {
@@ -12055,7 +12093,8 @@
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-relational-reference-gate-verification.json",
         "inventory/r5-spec-missing-link-policy-restart.json",
-        "inventory/r5-card-missing-link-policy-restart.json"
+        "inventory/r5-card-missing-link-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_full_context_for_critical_actions": {
@@ -12063,7 +12102,8 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-lite-critical-context-denial-verification.json",
-        "inventory/r5-critical-context-policy-restart.json"
+        "inventory/r5-critical-context-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_ideation_ambiguity_gate": {
@@ -12072,7 +12112,8 @@
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-public-ambiguity-gate-verification.json"
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_refinement_ambiguity_gate": {
@@ -12081,7 +12122,8 @@
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-public-ambiguity-gate-verification.json"
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_spec_resource_task_coverage": {
@@ -12089,7 +12131,8 @@
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_spec_validation": {
@@ -12103,7 +12146,8 @@
         "inventory/r5-checklist-gate-board-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
-        "inventory/r5-native-spec-validation-policy-verification.json"
+        "inventory/r5-native-spec-validation-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_task_validation": {
@@ -12113,7 +12157,8 @@
         "tests/test_lite_completion.py",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-public-gate-metadata-verification.json"
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:require_test_task_for_bug": {
@@ -12125,14 +12170,16 @@
         "inventory/r5-lite-declared-scenario-authority.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-a16-gate-policy-coverage.json"
+        "inventory/r5-a16-gate-policy-coverage.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:reviewer_separation_mode": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-qa-policy-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_code_evidence_coverage_global": {
@@ -12141,7 +12188,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
-        "inventory/r5-code-evidence-skip-restart-verification.json"
+        "inventory/r5-code-evidence-skip-restart-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_cognitive_consolidation": {
@@ -12151,7 +12199,8 @@
         "inventory/r5-refinement-cognitive-policy-restart.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-spec-cognitive-policy-restart.json",
-        "inventory/r5-card-cognitive-readiness-restart.json"
+        "inventory/r5-card-cognitive-readiness-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_contract_coverage_global": {
@@ -12159,7 +12208,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_decisions_coverage_global": {
@@ -12168,7 +12218,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-decision-coverage-transport-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-current-decision-planning-policy-verification.json"
+        "inventory/r5-current-decision-planning-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_ir_coverage_global": {
@@ -12176,7 +12227,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_or_coverage_global": {
@@ -12184,7 +12236,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_rules_coverage_global": {
@@ -12192,7 +12245,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_task_requirement_link_gate_global": {
@@ -12200,7 +12254,8 @@
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_test_coverage_global": {
@@ -12210,14 +12265,16 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-planning-exception-precedence-verification.json",
-        "inventory/r5-test-card-coverage-policy-verification.json"
+        "inventory/r5-test-card-coverage-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_test_evidence_global": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-scenario-evidence-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "board_setting:skip_trs_coverage_global": {
@@ -12225,7 +12282,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "domain:community:src/okto_pulse/community/acceptance.py#acceptance_status": {
@@ -67530,7 +67588,8 @@
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#_observe_receipt_rejection": {
@@ -67880,7 +67939,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/card_transition.py#validation_gate_block": {
@@ -68324,7 +68384,8 @@
     "gate_candidates:core:src/okto_pulse/core/domain/task_validation_policy.py#resolve_task_validation_config": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationCycleCheckSummary.__post_init__": {
@@ -70130,7 +70191,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#AmbiguityGateService.evaluate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#require_ambiguity_receipt": {
@@ -70142,7 +70204,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/analytics_service.py#_aggregate_spec_evaluation": {
@@ -70244,7 +70307,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/checklist.py#ChecklistService.evaluate_spec_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/checklist.py#ChecklistService.get_receipt": {
@@ -70328,13 +70392,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_execution_blockers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_target_blockers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._evidence_coverage": {
@@ -70358,13 +70424,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._refinement_evidence_blockers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._spec_disposition_blockers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._target_coverage": {
@@ -70424,7 +70492,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/delivery_evidence.py#resolve_delivery_gate_mode": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.__init__": {
@@ -70580,13 +70649,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._effective": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_relevant_changed": {
@@ -70610,25 +70681,29 @@
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._violation_reason": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.evaluate_screen": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.gate_delta": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#gate_entity_screen_mockups": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/discovery_selector_catalog.py#DiscoverySelectorCache._emit_invalidation": {
@@ -70688,13 +70763,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_gate_readiness": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_validation_gate_error": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#task_gate_readiness": {
@@ -70750,7 +70827,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService._resolve_validation_config": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService._task_completion_gate_failures": {
@@ -70798,13 +70876,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService.submit_task_validation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService.validation_config_for_card": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#GovernedArtifactDeletionReceipt.to_dict": {
@@ -70816,37 +70896,43 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#IdeationService._enforce_ambiguity_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#IdeationService.set_ambiguity_gate_skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#RefinementService._enforce_ambiguity_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#RefinementService.set_ambiguity_gate_skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_checklist_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_evaluation_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_requirement_lint_gate": {
@@ -70858,13 +70944,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._resolve_spec_validation_config": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.get_planning_readiness": {
@@ -70882,7 +70970,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.submit_spec_validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.validate_completion_gates": {
@@ -70900,7 +70989,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#_board_cognitive_readiness_policy": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#_build_default_ambiguity_gate_service": {
@@ -70924,7 +71014,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#_cognitive_readiness_blocking_active": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#_evaluate_cognitive_readiness_or_raise": {
@@ -71074,13 +71165,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._coverage_obligation_refs": {
@@ -71140,13 +71233,15 @@
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._remediation": {
@@ -71314,31 +71409,36 @@
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_architecture_validation_resource": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_resource_task_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_spec_resource_task_coverage": {
@@ -71510,7 +71610,8 @@
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-spec-planning-resource-status-verification.json",
         "inventory/r5-planning-exception-precedence-verification.json",
-        "inventory/r5-decomposition-policy-origin-verification.json"
+        "inventory/r5-decomposition-policy-origin-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
@@ -71682,7 +71783,8 @@
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-bug-learning-board-restart-verification.json"
+        "inventory/r5-bug-learning-board-restart-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:bug_regression": {
@@ -71690,7 +71792,8 @@
       "evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-a16-gate-policy-coverage.json"
+        "inventory/r5-a16-gate-policy-coverage.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:code_traceability_card_execution": {
@@ -71699,7 +71802,8 @@
         "inventory/r5-code-traceability-phase-inventory.json",
         "upstream/core/tests/test_code_traceability_gate.py",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-card-execution-policy-restart.json"
+        "inventory/r5-card-execution-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:code_traceability_card_target": {
@@ -71707,14 +71811,16 @@
       "evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-card-target-receipt-policy-restart.json"
+        "inventory/r5-card-target-receipt-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:code_traceability_refinement_evidence": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:code_traceability_spec_evidence_disposition": {
@@ -71724,7 +71830,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "tests/test_spec_validation_lifecycle_gate.py",
         "inventory/r5-code-evidence-skip-restart-verification.json",
-        "inventory/r5-code-evidence-remediation-verification.json"
+        "inventory/r5-code-evidence-remediation-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:cognitive_readiness": {
@@ -71733,7 +71840,8 @@
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-cognitive-readiness-rollout-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-card-cognitive-readiness-restart.json"
+        "inventory/r5-card-cognitive-readiness-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:critical_context": {
@@ -71742,7 +71850,8 @@
         "inventory/r5-lite-critical-context-denial-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-critical-context-policy-restart.json"
+        "inventory/r5-critical-context-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:delivery_evidence": {
@@ -71755,7 +71864,8 @@
         "inventory/r5-evidence-v2-currentness-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-test-card-coverage-policy-verification.json"
+        "inventory/r5-test-card-coverage-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:guideline_semantic_transition": {
@@ -71764,14 +71874,16 @@
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-guideline-binding-policy-verification.json",
         "inventory/r5-guideline-review-admission-verification.json",
-        "inventory/r5-native-spec-validation-policy-verification.json"
+        "inventory/r5-native-spec-validation-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:human_control_required": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-gate-outcomes-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:ideation_ambiguity": {
@@ -71781,7 +71893,8 @@
         "inventory/r5-ambiguity-gate-visibility-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-public-ambiguity-gate-verification.json"
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:impact_evidence": {
@@ -71789,7 +71902,8 @@
       "evidence": [
         "inventory/r5-impact-evidence-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:missing_link_gate": {
@@ -71802,7 +71916,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-spec-missing-link-policy-restart.json",
-        "inventory/r5-card-missing-link-policy-restart.json"
+        "inventory/r5-card-missing-link-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:mockup_design_system": {
@@ -71811,7 +71926,8 @@
         "inventory/r5-design-system-gate-settings-verification.json",
         "inventory/r5-design-system-gate-restart-parity.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:refinement_ambiguity": {
@@ -71821,7 +71937,8 @@
         "inventory/r5-ambiguity-gate-visibility-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-public-ambiguity-gate-verification.json"
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:resource_gate": {
@@ -71831,14 +71948,16 @@
         "inventory/r5-a1-resource-gate-verification.json",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_cancellation_reason": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_completion": {
@@ -71846,14 +71965,16 @@
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
-        "inventory/r5-card-cognitive-readiness-restart.json"
+        "inventory/r5-card-cognitive-readiness-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_completion_rejection": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_coverage_and_tasks": {
@@ -71861,28 +71982,32 @@
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
-        "inventory/r5-spec-cognitive-policy-restart.json"
+        "inventory/r5-spec-cognitive-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_execution_readiness": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_ideation_done": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_legacy_migration_return": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_refinement_done": {
@@ -71890,77 +72015,88 @@
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
-        "inventory/r5-refinement-cognitive-policy-restart.json"
+        "inventory/r5-refinement-cognitive-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_refinement_scope": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_reopen": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_resume": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_rework_handoff": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_spec_evaluation": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_spec_validation": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_task_validation": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_test_rework": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_test_scenario_progression": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:sdlc_unlock_content": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_checklist": {
@@ -71969,7 +72105,8 @@
         "inventory/r5-checklist-gate-board-settings-verification.json",
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_dependencies": {
@@ -71977,7 +72114,8 @@
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
         "inventory/r5-installed-spec-dependency-gate-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_acceptance_coverage": {
@@ -71986,7 +72124,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_architecture": {
@@ -71995,7 +72134,8 @@
         "tests/test_spec_planning_resource_parity.py",
         "inventory/r5-installed-planning-gate-census.json",
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_business_coverage": {
@@ -72003,7 +72143,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_code_evidence": {
@@ -72012,7 +72153,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
-        "inventory/r5-code-evidence-skip-restart-verification.json"
+        "inventory/r5-code-evidence-skip-restart-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_contract_coverage": {
@@ -72020,7 +72162,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_decision_verification": {
@@ -72028,7 +72171,8 @@
       "evidence": [
         "inventory/r5-spec-planning-structural-gate-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-current-decision-planning-policy-verification.json"
+        "inventory/r5-current-decision-planning-policy-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_integration_coverage": {
@@ -72036,7 +72180,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_observability_coverage": {
@@ -72044,7 +72189,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_policy_compliance": {
@@ -72053,14 +72199,16 @@
         "tests/test_spec_planning_policy_parity.py",
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-mcp-planning-board-read-verification.json"
+        "inventory/r5-mcp-planning-board-read-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_requirement_lint": {
       "disposition": "KEEP",
       "evidence": [
         "tests/test_spec_planning_lint_parity.py",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_resource_coverage": {
@@ -72070,7 +72218,8 @@
         "inventory/r5-resource-coverage-board-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
@@ -72078,7 +72227,8 @@
       "evidence": [
         "inventory/r5-spec-planning-structural-gate-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_technical_coverage": {
@@ -72086,7 +72236,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_planning_test_card_coverage": {
@@ -72096,7 +72247,8 @@
         "inventory/r5-spec-planning-structural-gate-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_qualitative_evaluation": {
@@ -72107,7 +72259,8 @@
         "inventory/r5-decomposition-policy-origin-verification.json",
         "inventory/r5-legacy-qualitative-threshold-verification.json",
         "inventory/r5-compact-board-settings-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:spec_validation": {
@@ -72126,7 +72279,8 @@
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
         "inventory/r5-spec-validation-race-and-replay-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:state_transition": {
@@ -72136,7 +72290,8 @@
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:task_validation_thresholds": {
@@ -72147,7 +72302,8 @@
         "inventory/r5-task-validation-thresholds-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:test_card_completion": {
@@ -72155,7 +72311,8 @@
       "evidence": [
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-test-card-coverage-policy-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:test_card_scenario_limit": {
@@ -72163,7 +72320,8 @@
       "evidence": [
         "inventory/r5-scenario-limit-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:test_scenario_evidence": {
@@ -72171,7 +72329,8 @@
       "evidence": [
         "inventory/r5-board-scenario-evidence-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "mcp_resource:community:okto-pulse://reference/card_types": {
@@ -191660,21 +191819,24 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-code-attestor-policy-restart.json"
+        "inventory/r5-code-attestor-policy-restart.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:architecture_findings_closeout": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-architecture-closeout-gate-verification.json"
+        "inventory/r5-architecture-closeout-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_contract:architecture_propagation_closeout": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-architecture-closeout-gate-verification.json"
+        "inventory/r5-architecture-closeout-gate-verification.json",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryDispatchStage": {
