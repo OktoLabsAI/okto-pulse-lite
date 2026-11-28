@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "aaaf5ddcc90803a5786625bc198f594e42f4bfc92a86ccacbefea3c6fb14885f",
+  "matrix_sha256": "4c23a49c6ebc21a5f767b486760cb7429450476bce1e5f37f846527b0e65a1b6",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -414,6 +414,12 @@
       "focused_tests": 19,
       "served_assets": 79
     },
+    "task_threshold_labels": {
+      "named_thresholds": 3,
+      "installed_forms": 2,
+      "focused_tests": 87,
+      "identical_nonfrontend_members": 1409
+    },
     "excalidraw_import_keyboard": {
       "viewports": 2,
       "restart_readbacks": 2,
@@ -622,7 +628,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 378,
+  "distinct_evidence_paths": 379,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

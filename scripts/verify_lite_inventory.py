@@ -91,6 +91,7 @@ from verify_lite_bug_learning_board_policy import verify_bug_learning_board_poli
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
+from verify_lite_task_threshold_labels import verify_task_threshold_labels
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
     verify_current_release_delta, verify_installed_release_qualification, verify_lineage_release,
@@ -2888,6 +2889,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
 
     coverage = document("feature-preservation-coverage.json")
     entries = coverage["surfaces"]
+    task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     rendered_baseline = verify_rendered_baseline(root, ui, ui_catalog, entries)
     same_ids("Preservation coverage index", matrix, entries)
     dispositions = Counter()
@@ -3118,6 +3120,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **ui_screenshots,
             "stage_creation_visual_pair": stage_creation_visual_pair,
             "story_form_accessibility": story_form_accessibility,
+            "task_threshold_labels": task_threshold_labels,
             "excalidraw_import_keyboard": excalidraw_import,
             **relational_domain,
             "domain_enums": domain_enums,

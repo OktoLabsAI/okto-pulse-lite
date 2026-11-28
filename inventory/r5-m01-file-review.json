@@ -1452,11 +1452,11 @@
     {
       "id": "files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
       "candidate_path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
-      "authority": "M08/R02/K06/A1-07/A16",
+      "authority": "M08/R02/K01/K06/A1-07/A16/A62",
       "observed": "changed",
       "baseline_blob": "64e0781bff0de758edd770fab7f0d3e6e0e68ee5",
-      "candidate_blob": "0dfd845c9e90bcec79b98f608da5612e61ab2ee6",
-      "review": "Exercise the updated review, Code Traceability and Bug regression controls.",
+      "candidate_blob": "1e104b5f5b29c823d53edca9d312d90b00adf793",
+      "review": "Exercise the updated review, Code Traceability and Bug regression controls. Verify the visible names and keyboard submission of all Task Validation thresholds.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },

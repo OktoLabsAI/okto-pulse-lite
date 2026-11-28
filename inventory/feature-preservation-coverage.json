@@ -11997,7 +11997,8 @@
       "evidence": [
         "inventory/r5-task-validation-thresholds-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-task-threshold-labels-verification.json"
       ]
     },
     "board_setting:max_ideation_ambiguity": {
@@ -12041,7 +12042,8 @@
       "evidence": [
         "inventory/r5-task-validation-thresholds-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-task-threshold-labels-verification.json"
       ]
     },
     "board_setting:min_confidence": {
@@ -12049,7 +12051,8 @@
       "evidence": [
         "inventory/r5-task-validation-thresholds-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-task-threshold-labels-verification.json"
       ]
     },
     "board_setting:min_spec_assertiveness": {
@@ -32427,7 +32430,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-task-threshold-labels-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/BoardStageContent.tsx": {
@@ -32481,7 +32485,8 @@
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-task-threshold-labels-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
@@ -170989,7 +170994,8 @@
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-overview-capture-coverage.json"
+        "inventory/r5-overview-capture-coverage.json",
+        "inventory/r5-task-threshold-labels-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsFormProps:BoardSettingsFormProps:220": {

@@ -1,0 +1,60 @@
+{
+  "scope": "Visible labels and keyboard saves for Task Validation in the shared Board Config and Global Default form. The browser used a wheel installed in a disposable environment and an empty local store.",
+  "source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "preceding_checkout": "77678b40aeff50ff525e0ee6b105ba512b23d1ef",
+  "source_blobs": {
+    "frontend/src/components/board/BoardSettingsForm.tsx": "7527e86cf7b344bf8ba4b9975f26bdfdac13dc14",
+    "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "1e104b5f5b29c823d53edca9d312d90b00adf793"
+  },
+  "frontend_tree": "3bad69306a2184599cdc001cd32dd935e351956b",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "identical_nonfrontend_members": 1409,
+  "original_stores_used": false,
+  "installed": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/ready.json",
+    "sha256": "ad1ec4326ed789476cd9e75696cd9c3edeeb4adf6d9067bbc68b0af4b7cf9755"
+  },
+  "browser": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/browser.log",
+    "sha256": "fd8d61442b83a081b35529aa994416fbe1a91aa3423e1c5f61b9056f2d12a60c"
+  },
+  "readback": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/browser-readback.json",
+    "sha256": "d54ca3257ed2dd99f0dbaa2b794619b90a09262f7a8db8593a9549e378680642"
+  },
+  "before_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/before.xml",
+    "sha256": "3e82817aa520e163f0ff5190c5ac5454283a19b95b7ab3d344d5d3e08ac6ec3a"
+  },
+  "after_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/after.xml",
+    "sha256": "6b1eb6201575d149d443545d9709f8244c6da7a5c2a48159f3c59234d891b89d"
+  },
+  "runner_artifacts": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/serve.py",
+      "sha256": "b39678e3b49c673db98e175015184290ffff0b0c0c4b028e1ecd69af53b61ca3"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/browser-check.js",
+      "sha256": "e687f44f6e53f7ca3177a40166948196369bdad0c05e8f95293dfcaf4cde656e"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/frontend-build.log",
+      "sha256": "b1f8436351b661e019c69e2ed682ff419cc20a749d7ab7a451b7227de572226a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/output/playwright/task-validation-board.png",
+      "sha256": "639e76a8abd44c9d44ce2d38ffce6b92eef563e1955e36f9f554ac004919ecfb"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/output/playwright/task-validation-global.png",
+      "sha256": "2790ed7bffbbfe248d2f55c27e0ca46d33fa4759938c6d3e055f410d67531011"
+    }
+  ]
+}

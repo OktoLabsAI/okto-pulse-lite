@@ -8106,3 +8106,17 @@ their schema paths. Lexical mentions record source locations. Runtime gate
 outcomes need their own evidence. A02 remains partial across the wider
 inventory.
 [Gate and Board Settings source references](inventory/r5-gate-source-references.json).
+
+### Task Validation threshold labels
+
+The shared Board Settings form now associates the three visible Task
+Validation labels with their numeric inputs. All three focused regressions
+failed before the fix. The Board Settings and Global Default suites passed
+all 87 tests after it.
+
+Chromium found Min Confidence, Min Completeness and Max Drift by their
+accessible names in both panels on the installed wheel. The Board saved
+Min Confidence after a keyboard edit. Global Default saved Max Drift in
+a new template version. Native REST confirmed both values in the
+disposable store. A62 remains partial across the wider interface.
+[Installed Task Validation form evidence](inventory/r5-task-threshold-labels-verification.json).
