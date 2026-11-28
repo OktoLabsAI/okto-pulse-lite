@@ -1731,7 +1731,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-cognitive-inventory-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-pending": {

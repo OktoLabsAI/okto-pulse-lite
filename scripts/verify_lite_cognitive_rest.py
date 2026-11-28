@@ -183,3 +183,70 @@ def verify_cognitive_rest(root, routes, entries, matrix, *, verify_artifacts):
             for identity, entry in entries.items()
         ),
     }
+
+
+def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_artifacts):
+    evidence = Path("inventory/r5-cognitive-inventory-rest-replay.json")
+    report = json.loads((root / evidence).read_bytes())
+    operation = PREFIX + INVENTORY
+    expected_statuses = {
+        "inventory": 200, "matching_filter": 200, "include_candidate_logs": 200,
+        "unknown_filter": 200, "working": 200, "all": 200,
+        "invalid_filter": 400, "invalid_layer": 400, "missing_board": 404,
+        "materialized_metrics_unavailable": 503,
+    }
+    expected_states = {"spec": "extracted_candidate", "task": "no_action_required"}
+    require({key for key, entry in entries.items() if evidence.as_posix() in entry["evidence"]} == {operation}
+            and operation in routes and matrix[operation]["disposition"] == "KEEP"
+            and operation in contract_only_operations_at(report["input_commit"])
+            and report["operation"] == INVENTORY,
+            "Cognitive inventory evidence must qualify its original KEEP route")
+    require(report["case_statuses"] == expected_statuses
+            and report["observed_artifact_states"] == expected_states
+            and set(report["editions"]) == {"tagged", "lite"},
+            "Cognitive inventory evidence missed an installed edition or case")
+    if verify_artifacts:
+        for proof in (*report["runners"], *report["tagged_wheels"].values(), report["lite_wheel"]):
+            verify_file(root, proof)
+        for edition, proofs in report["editions"].items():
+            for phase in ("initial", "restarted"):
+                capture = verify_file(root, proofs[phase]).read_bytes()
+                require(sha256(capture).hexdigest() == report["normalized_replay_sha256"],
+                        f"Cognitive inventory differed in {edition} {phase}")
+                replay = json.loads(capture)
+                cases = replay["cases"]
+                require(replay["ledger_unchanged"]
+                        and replay["health"]["materialization_state"] == "not_materialized"
+                        and replay["health"]["metric_status"] == "available"
+                        and {key: row["status"] for key, row in cases.items()} == expected_statuses,
+                        f"Cognitive inventory did not preserve its read-only fixture in {edition} {phase}")
+                full = cases["inventory"]["body"]
+                by_type = {entry["artifact_type"]: entry["state"] for entry in full["artifacts"]}
+                filtered = cases["matching_filter"]["body"]["artifacts"]
+                require(full["read_only"] and len(full["artifacts"]) == 2 and by_type == expected_states
+                        and cases["working"]["body"]["graph_layer"] == "working"
+                        and cases["all"]["body"]["graph_layer"] == "all"
+                        and len(filtered) == 1 and filtered[0]["artifact_type"] == "spec"
+                        and "candidate_log_refs" not in filtered[0]
+                        and cases["include_candidate_logs"]["body"]["artifacts"]
+                        == [dict(filtered[0], candidate_log_refs=[])]
+                        and not cases["unknown_filter"]["body"]["artifacts"],
+                        f"Cognitive inventory lost a persisted state or filter in {edition} {phase}")
+            control = json.loads(verify_file(root, proofs["controls"]).read_bytes())
+            empty = control["legacy_empty"]["inventory"]
+            unavailable = control["second_materialized_check"]["inventory"]
+            require(empty["status"] == 200 and empty["body"]["artifacts"] == []
+                    and control["graph_stats"]["status"] == control["query"]["status"] == 200
+                    and unavailable["status"] == 503
+                    and unavailable["body"]["detail"]["error"] == "kg_metric_unavailable",
+                    f"Cognitive inventory empty or materialized control differs in {edition}")
+    return {
+        "newly_qualified_operations": 1,
+        "paired_cases": len(expected_statuses),
+        "stable_reads_after_restart_per_edition": len(expected_statuses),
+        "materialized_control_http_status": expected_statuses["materialized_metrics_unavailable"],
+        "remaining_contract_only_operations": sum(
+            key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
+            for key, entry in entries.items()
+        ),
+    }

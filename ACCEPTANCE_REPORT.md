@@ -7321,3 +7321,22 @@ responses omitted the rollout policy and neither stored the submitted
 value. The test set the policy in disposable databases to exercise it.
 A16 remains partial.
 [Cognitive readiness rollout verification](inventory/r5-cognitive-readiness-rollout-verification.json).
+
+
+### Installed cognitive effectiveness inventory
+
+Both installed packages returned HTTP 200 for an unmaterialized legacy
+Board whose Health census confirmed zero operational sources. The empty
+inventory reported zero totals. With two durable cognitive ledger entries,
+the inventory reported one observed candidate and one no-action closeout.
+Artifact filtering, candidate-log field visibility, all three layers and
+invalid inputs behaved identically. Ten normalized responses matched in
+both packages before and after restart. The ledger stayed unchanged.
+
+The activated control Board returned HTTP 503 in both packages because
+Health reported unavailable graph metrics. Its ordinary graph stats and
+Cypher reads returned HTTP 200. The evidence qualifies the inventory route
+for the covered ledger path. Positive inventory of a materialized graph
+remains unverified. Five native REST operations still lack a qualifying
+positive replay. A03 and A04 remain partial, and A92 remains pending.
+[Cognitive effectiveness inventory replay](inventory/r5-cognitive-inventory-rest-replay.json).

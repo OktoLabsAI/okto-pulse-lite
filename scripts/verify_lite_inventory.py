@@ -74,7 +74,7 @@ from verify_lite_exploration_rest_replay import verify_exploration_replay
 from verify_lite_stage_validation_replay import verify_stage_validation_replay
 from verify_lite_planning_authoring_replay import verify_planning_authoring_replay
 from verify_lite_code_traceability_rest import verify_code_traceability_rest
-from verify_lite_cognitive_rest import verify_cognitive_rest
+from verify_lite_cognitive_rest import verify_cognitive_inventory_replay, verify_cognitive_rest
 from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
 from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
@@ -2796,6 +2796,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     cognitive_rest_replay = verify_cognitive_rest(
         root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
     )
+    cognitive_inventory_replay = verify_cognitive_inventory_replay(
+        root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
+    )
     semantic_exceptions_rest_replay = verify_semantic_exceptions_rest(
         root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
     )
@@ -2842,6 +2845,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "planning_authoring_rest_replay": planning_authoring_rest_replay,
             "code_traceability_rest_replay": code_traceability_rest_replay,
             "cognitive_rest_replay": cognitive_rest_replay,
+            "cognitive_inventory_replay": cognitive_inventory_replay,
             "semantic_exceptions_rest_replay": semantic_exceptions_rest_replay,
             "human_delivery_rebase_rest_replay": human_delivery_rebase_rest_replay,
             "rest_board_stage_pagination": board_stage_pagination,
