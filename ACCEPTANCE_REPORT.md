@@ -7441,6 +7441,30 @@ A02, A03, A04, A16, A62 and A92 criteria remain
 open.
 [Current installed wheel replay](inventory/r5-current-wheel-preservation.json).
 
+### Preservation across the two latest audited wheels
+
+The installed wheel from `d83efa3e` differs from the preceding audited
+product in six matrix-authorized frontend files covering Story form
+accessibility and Excalidraw import focus. The two wheels have 1,407
+identical payload files outside the frontend. Generated distribution
+metadata changed its format and build tool version, and the record was
+regenerated for the new bundle.
+
+The current wheel reproduced the previous canonical OpenAPI document with
+463 operations and eight framework documentation responses. It exposed 19
+MCP tools, returned identical content via both read paths for eight guides
+and served 79 frontend assets matching the wheel. Initialization, restart,
+backup and restoration passed in isolated homes. The frontend run covered
+3,184 cases across 309 files and passed 3,183 on the first run. One new
+Excalidraw focus test reached the five-second timeout. The full affected
+file passed in isolation, accounting for all 3,184 cases, including both new
+focus tests and all previously passing cases.
+
+The previous audit supplies the tagged SQLite and Grafx catalog comparisons.
+A04 and A92 remain open for the outstanding functional comparisons with the
+tagged releases.
+[Current wheel delta evidence](inventory/r5-current-release-delta-audit.json).
+
 ### Installed Design System gate after restart
 
 The tagged application and the current Lite wheel matched in nine mockup
