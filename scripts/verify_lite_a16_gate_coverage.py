@@ -14,7 +14,7 @@ from lite_baseline_matrix import (
 )
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
-    REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_POLICY,
+    REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
     SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
 )
 from lite_sdlc_transition_census import (
@@ -314,6 +314,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_receipts = verify_refinement_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    refinement_modes = verify_refinement_receipt_modes(root, gates, entries, verify_artifacts=verify_artifacts)
     card_overlap = verify_card_overlap_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
@@ -346,6 +347,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "code_attestor_admission": attestor_policy,
             "card_target_receipt_policy": card_receipts,
             "refinement_receipt_policy": refinement_receipts,
+            "refinement_receipt_modes": refinement_modes,
             "card_overlap_policy": card_overlap,
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
@@ -1362,6 +1364,107 @@ def verify_refinement_receipt_policy(root, gates, entries, *, verify_artifacts):
                     and case["completed"]["status"] == "done" and case["completed"]["analysis"] == state["analysis"],
                     f"Refinement receipt refusal or completion differs for {name}")
     return {"independent_controls": len(expected), "restarts": 2, "recovered_completions": len(expected)}
+
+
+def verify_refinement_receipt_modes(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / REFINEMENT_RECEIPT_MODES)
+    gate_id = GATE_PREFIX + "code_traceability_refinement_evidence"
+    controls = {"mode", "receipt_content"}
+    related = {gate_id, *(SETTING_PREFIX + "code_traceability." + field for field in controls)}
+    require({key for key, row in gates.items() if REFINEMENT_RECEIPT_MODES in row["test_evidence"].split("; ")} == {gate_id}
+            and {key for key, row in entries.items() if REFINEMENT_RECEIPT_MODES in row["evidence"]}
+            == related | REFINEMENT_RECEIPT_ROUTES,
+            "Refinement receipt mode evidence is missing its gate, settings or route links")
+    parent = read_json(root / REFINEMENT_RECEIPT_POLICY)
+    require(report["wheel"] == parent["wheel"] and report["source_commit"] == parent["source_commit"]
+            and report["original_stores_used"] is False,
+            "Refinement receipt modes used a different wheel or store")
+    schemas = read_json(root / "inventory/baseline-openapi.json")["components"]["schemas"]
+    require(schemas["CodeTraceabilityEnforcement"]["enum"] == ["advisory", "blocking"],
+            "The tagged Board schema differs from the tested Code Traceability modes")
+    legacy_path = "inventory/r5-board-traceability-mode-verification.json"
+    legacy = read_json(root / legacy_path)["refinement_evidence_attestation_after_restart"]
+    verified = controls | set(REFINEMENT_RECEIPT_FIELDS) | {"evidence_attestation"}
+    contract = json.loads(gates[gate_id]["baseline_contract"])
+    require(set(contract["board_settings"]) == {f"code_traceability.{key}" for key in verified}
+            and legacy_path in gates[gate_id]["test_evidence"].split("; ")
+            and legacy["observed"]["required"]["rest_move_status"] == 409
+            and legacy["observed"]["preferred"]["rest_move_status"] == 200,
+            "Refinement gate fields differ from the receipt and attestation policy evidence")
+    current = report["source_commit"]
+    for path, symbol in (
+        ("services/code_investigation.py", "effective_required_capabilities_for_subject"),
+        ("services/code_traceability_gate.py", "CodeTraceabilityGateEvaluator._blocker"),
+    ):
+        tagged = git("show", f"{BASELINES['core'][1]}:src/okto_pulse/core/{path}")
+        installed = git("show", f"{current}:src/core/{path}")
+        original = SourceDeclarations(lambda _: tagged.replace(b"okto_pulse.core.", b"core."), "core")
+        active = SourceDeclarations(lambda _: installed, "core")
+        require(ast.dump(original.declaration(path, symbol)[1]) == ast.dump(active.declaration(path, symbol)[1]),
+                f"Refinement receipt control differs from the tagged predicate: {symbol}")
+    path = "services/code_traceability_gate.py"
+    before = SourceDeclarations(lambda _: git("show", f"{legacy['runtime_wheel_source_commit']}:src/core/{path}"), "core")
+    after = SourceDeclarations(lambda _: git("show", f"{current}:src/core/{path}"), "core")
+    symbol = "CodeTraceabilityGateEvaluator._refinement_evidence_blockers"
+    require(ast.dump(before.declaration(path, symbol)[1]) == ast.dump(after.declaration(path, symbol)[1]),
+            "The prior Refinement attestation replay used a different predicate")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["log"], report["wheel"]):
+            verify_file(root, proof)
+        require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "Refinement receipt mode replay did not finish")
+        verify_two_restarts(root, report["server_logs"], "Refinement receipt modes")
+        observed = read_json(verify_file(root, report["observed"]))
+        cases = observed["cases"]
+        require(observed["wheel"] == report["wheel"] and observed["original_stores_used"] is False
+                and observed["control_board_unchanged"] and cases.keys() == {"restore_content", "advisory"},
+                "Refinement receipt modes omitted an installed Board case")
+        invalid = observed["invalid_mode"]
+        require(invalid["status"] == 422 and invalid["policy"] == cases["advisory"]["saved"]
+                and any(error["loc"][-2:] == ["code_traceability", "mode"] and error["input"] == "off"
+                        for error in invalid["response"]["detail"]),
+                "An invalid authored Code Traceability mode changed the Board policy")
+        for name, case in cases.items():
+            advisory = name == "advisory"
+            mode = "advisory" if advisory else "blocking"
+            base, receipt, evidence = case["base"], case["receipt"], case["evidence"]
+            strict = {**base, "receipt_content": "safe_excerpt"}
+            require(base["receipt_content"] == "metadata_only" and base["mode"] == "blocking"
+                    and base["evidence_attestation"] == "required" and case["saved"] == {**strict, "mode": mode}
+                    and evidence["investigation_receipt_id"] == receipt["id"]
+                    and "safe_excerpt" not in receipt["capabilities"],
+                    f"Refinement receipt does not isolate the expected policy change for {name}")
+            before = case["initial"]["before"]
+            require(before["status"] == "review" and f"evidence:{evidence['id']}" in before["analysis"],
+                    f"Refinement receipt was not cited in Review for {name}")
+            phases = [("initial", base, True), ("blocked", strict, False), ("reopened", case["saved"], advisory)]
+            if not advisory:
+                phases.append(("restored", base, True))
+            for phase, policy, allowed in phases:
+                item = case[phase]
+                verdict = "pass" if allowed else "fail"
+                require(item["policy"] == policy and item["before"] == item["after"] == before
+                        and item["mcp_gate"]["result"] == verdict, f"Policy or gate state differs for {name} {phase}")
+                reason = item["rest_preview"]["blocked_reason"]
+                if allowed:
+                    require(reason is None, f"REST unexpectedly blocked {name} {phase}")
+                else:
+                    blocker = "code_investigation_capability_missing"
+                    require(reason.startswith(blocker + ":") and item["mcp_gate"]["evaluation_reason"] == reason
+                            and item["rest_error"]["code"] == item["mcp_error"]["details"]["reason"] == blocker
+                            and item["rest_http"] == 409,
+                            f"Capability refusal differs across transports for {name} {phase}")
+            completed = case["completion"]
+            if advisory:
+                require(completed["transport"] == "mcp" and completed["decision"]["state"] == "done",
+                        "The advisory Board did not complete through public MCP")
+            else:
+                require(completed["transport"] == "rest" and completed["http"] == 200
+                        and completed["decision"]["status"] == "done",
+                        "Restoring metadata-only receipts did not allow the native REST move")
+            require(case["completed"]["status"] == "done" and case["completed"]["analysis"] == before["analysis"],
+                    f"Refinement completion lost the evidence citation for {name}")
+    return {"receipt_content_and_mode": 2, "refinement_gate_fields": len(verified), "restarts": 2}
 
 
 def verify_attestor_policy(root, gates, entries, *, verify_artifacts):

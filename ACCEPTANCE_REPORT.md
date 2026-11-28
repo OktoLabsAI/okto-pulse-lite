@@ -8712,3 +8712,18 @@ evidence to pass, and REST persisted all three completions. The
 control Board retained its settings. The receipt predicates match
 the pinned Core after namespace relocation.
 [Refinement receipt policy replay](inventory/r5-refinement-receipt-policy-restart.json).
+
+### Receipt content and enforcement mode in Refinement
+
+Two Refinements cited receipts admitted under `metadata_only`.
+Switching their Boards to `safe_excerpt` in `blocking` mode caused
+REST and public MCP to refuse completion because the receipts lacked
+that capability. After two restarts, restoring `metadata_only`
+allowed the native REST move. The other Board kept `safe_excerpt`
+and used its saved `advisory` mode to complete through MCP.
+Both completed with the original evidence citations. The API returned
+HTTP 422 for an authored `off` mode and preserved the saved policy.
+
+This evidence and the earlier attestation and receipt-policy replays
+cover the six Board settings listed for the Refinement evidence gate.
+[Refinement receipt mode replay](inventory/r5-refinement-receipt-mode-restart.json).

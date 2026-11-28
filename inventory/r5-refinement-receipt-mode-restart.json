@@ -1,0 +1,45 @@
+{
+  "scope": "Refinement completion against one saved receipt-content or mode change at a time, using cited evidence and two restarts in an isolated installation.",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/replay.py",
+      "sha256": "c30cb5aac499d7e164f63fba605cc90773ec66962e20abcf448b5bd1d6aca3df"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/replay.py",
+      "sha256": "49a2c1e71f4ff6f7f3437ecea3b12842c4f7c01e90da80c22ac9a6714c08e21a"
+    }
+  ],
+  "observed": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/observed.json",
+    "sha256": "d0694b5d874469d5c6286843839f9a27c8f2fc8aa7521fc92a20214647ab3c6c"
+  },
+  "log": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified.log",
+    "sha256": "94c4fa37eb6ae2c076c7e7384a757ce30cce7d7662590830c29847ba740db6e3"
+  },
+  "terminal": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified.exit",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "server_logs": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/serve-1.log",
+      "sha256": "2410ab93ebdc41e132dc25c89c852e7c9671ba8f3abc22188ec9dbe0c44e5a38"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/serve-2.log",
+      "sha256": "52bfb013d5da45271507eb4011e29c1548512cd35a311976972dd2137361fbef"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/serve-3.log",
+      "sha256": "390a6b24ada780db09be3d4b20ad9a0c5293984c9f2921d483d13a4b5eb311d8"
+    }
+  ]
+}

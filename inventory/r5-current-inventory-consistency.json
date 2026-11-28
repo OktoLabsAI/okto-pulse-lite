@@ -376,6 +376,11 @@
         "restarts": 2,
         "recovered_completions": 3
       },
+      "refinement_receipt_modes": {
+        "receipt_content_and_mode": 2,
+        "refinement_gate_fields": 6,
+        "restarts": 2
+      },
       "card_overlap_policy": {
         "decisions_after_restart": 4,
         "blocked_writes": 2,
@@ -836,7 +841,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 410,
+  "distinct_evidence_paths": 411,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

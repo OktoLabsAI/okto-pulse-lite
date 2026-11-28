@@ -516,7 +516,8 @@
       "existing_evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-refinement-receipt-policy-restart.json"
+        "inventory/r5-refinement-receipt-policy-restart.json",
+        "inventory/r5-refinement-receipt-mode-restart.json"
       ]
     },
     "gate_contract:code_traceability_spec_evidence_disposition": {
