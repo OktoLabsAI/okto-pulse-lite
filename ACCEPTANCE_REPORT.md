@@ -8133,3 +8133,17 @@ threshold tests across the same 309 files. Two cases that exceeded five
 seconds in the full run passed an exact isolated recheck with the same
 limit. This brings the verified total to 3,191.
 [Full frontend and installed recovery evidence](inventory/r5-task-threshold-labels-verification.json).
+
+### Generated frontend file-authority review
+
+The current wheel's embedded frontend matched all 80 files in the
+reviewed Git tree. The installed server returned the expected bytes
+for all 79 public frontend assets, including the entrypoint after
+runtime configuration injection.
+
+Thirty content-addressed filenames have replacements with the same
+logical chunk name. The HTML entrypoint and distribution manifest
+changed at their existing paths. These observations refresh all 32
+generated file reviews. The Python declaration audit still reports no
+unreviewed KEEP changes. A04 remains partial for its wider scope.
+[Current generated frontend review](inventory/r5-current-generated-frontend-review.json).

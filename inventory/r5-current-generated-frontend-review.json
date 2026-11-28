@@ -1,0 +1,73 @@
+{
+  "scope": "Recorded content-addressed frontend replacements, exact current wheel bytes, and all installed HTTP assets. Same-name chunks are matched using the stable stem between the tags and the current build.",
+  "source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "frontend_git_tree": "3bad69306a2184599cdc001cd32dd935e351956b",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "changes": {
+    "renamed": {
+      "assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": "assets/architectureDiagram-3BPJPVTR-8t7lz9g6.js",
+      "assets/chunk-727SXJPM-rwA_xPQy.js": "assets/chunk-727SXJPM-C9H5zHwF.js",
+      "assets/chunk-AQP2D5EJ-DUgOfGyr.js": "assets/chunk-AQP2D5EJ-CEkkf-e3.js",
+      "assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": "assets/classDiagram-4FO5ZUOK-CJ2sVzKn.js",
+      "assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": "assets/classDiagram-v2-Q7XG4LA2-CJ2sVzKn.js",
+      "assets/dagre-BM42HDAG-zfBc0CPQ.js": "assets/dagre-BM42HDAG-B2raw3QN.js",
+      "assets/diagram-2AECGRRQ-B7pSu2uE.js": "assets/diagram-2AECGRRQ-Dy1kG2gG.js",
+      "assets/diagram-5GNKFQAL-Cvc0c4B-.js": "assets/diagram-5GNKFQAL-D0c2fjJL.js",
+      "assets/diagram-LMA3HP47-DKEbqzxF.js": "assets/diagram-LMA3HP47-DCKE3uC6.js",
+      "assets/diagram-OG6HWLK6-CmRWw41p.js": "assets/diagram-OG6HWLK6-Cl2Q0GSW.js",
+      "assets/erDiagram-TEJ5UH35-C1b2U52y.js": "assets/erDiagram-TEJ5UH35-C8Fkl0-6.js",
+      "assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": "assets/flowDiagram-I6XJVG4X-BeyRRUir.js",
+      "assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": "assets/ganttDiagram-6RSMTGT7-CrhhukHr.js",
+      "assets/index-ChlOiHX9.css": "assets/index-BaL6fhKc.css",
+      "assets/index-gtAlzE4A.js": "assets/index-BMh0KBLK.js",
+      "assets/infoDiagram-5YYISTIA-ClE0BmGw.js": "assets/infoDiagram-5YYISTIA-GFnqELCR.js",
+      "assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": "assets/ishikawaDiagram-YF4QCWOH-D05lsVJL.js",
+      "assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": "assets/kanban-definition-UN3LZRKU-BbvVleCb.js",
+      "assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": "assets/mindmap-definition-RKZ34NQL-B1srZFA0.js",
+      "assets/pieDiagram-4H26LBE5-Btc0uSMk.js": "assets/pieDiagram-4H26LBE5-BBSw4zs1.js",
+      "assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": "assets/quadrantDiagram-W4KKPZXB-h1YGUWwg.js",
+      "assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": "assets/requirementDiagram-4Y6WPE33-CnfiGjXc.js",
+      "assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": "assets/sankeyDiagram-5OEKKPKP-oD-73o7f.js",
+      "assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": "assets/sequenceDiagram-3UESZ5HK-Bd6e4p2W.js",
+      "assets/stateDiagram-AJRCARHV-CWrvkdZA.js": "assets/stateDiagram-AJRCARHV-LS7B_b8T.js",
+      "assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": "assets/stateDiagram-v2-BHNVJYJU-Dnnos2M8.js",
+      "assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": "assets/timeline-definition-PNZ67QCA-DSf2vuS8.js",
+      "assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": "assets/vennDiagram-CIIHVFJN-CXP2vP8H.js",
+      "assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": "assets/wardleyDiagram-YWT4CUSO-C624c1yR.js",
+      "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": "assets/xychartDiagram-2RQKCTM6-GinW7WrC.js"
+    },
+    "changed_at_same_path": [
+      "index.html",
+      "pulse-frontend-contract.json"
+    ],
+    "added": [
+      "assets/mermaid-preview.generated-Con7KBO_.js"
+    ]
+  },
+  "counts": {
+    "tagged_files": 79,
+    "wheel_frontend_files": 80,
+    "served_files": 79,
+    "renamed_generated_assets": 30,
+    "refreshed_file_reviews": 32
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/threshold-source-audit-71d1eecb/serve-assets.py",
+    "sha256": "b8f3b5432c8f62e7d1f04148d847e4e0097de2c62f7de200ef73cccc656ae63c"
+  },
+  "log": {
+    "path": "D:/tmp/r5qa-5ff971bc/threshold-source-audit-71d1eecb/serve-assets.log",
+    "sha256": "7462e0471f7bcaaca6aab16e2c1a5974f4772cc83dff2807e091a5fcb34dea78"
+  },
+  "terminal": {
+    "path": "D:/tmp/r5qa-5ff971bc/threshold-source-audit-71d1eecb/serve-assets.exit",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "served": {
+    "path": "D:/tmp/r5qa-5ff971bc/threshold-source-audit-71d1eecb/served-assets.json",
+    "sha256": "712eaa37e5a7d212ec8e74a06f30e4b657253d2c1ee0b6b69fea74daf69effbd"
+  }
+}

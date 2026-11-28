@@ -414,6 +414,13 @@
       "focused_tests": 19,
       "served_assets": 79
     },
+    "current_generated_frontend": {
+      "tagged_files": 79,
+      "wheel_frontend_files": 80,
+      "served_files": 79,
+      "renamed_generated_assets": 30,
+      "refreshed_file_reviews": 32
+    },
     "task_threshold_labels": {
       "named_thresholds": 3,
       "installed_forms": 2,
@@ -636,7 +643,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 379,
+  "distinct_evidence_paths": 380,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
