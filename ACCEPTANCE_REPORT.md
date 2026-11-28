@@ -8040,3 +8040,18 @@ their Git source blob, the JUnit results and the process exit. This closes
 the two outstanding current-source checks identified in the archive of
 historical replays.
 [Retained Pytest rechecks](inventory/r5-retained-pytest-rechecks.json).
+
+### Independent Ideation and Refinement ambiguity controls
+
+The installed release refused all four moves when scores of 4 exceeded
+both Boards' initial limits of 3. Each Board then disabled a different
+gate. On reopening the server, the disabled gate allowed its move while
+the other gate still refused completion. Each Board then raised only
+its active gate's limit to 4. After the second restart, both remaining
+moves completed.
+
+The same authenticated `pulse_next` requests reported the persisted
+switches, limits and gate decisions. REST recorded six refusals and four
+completions. The run used two disposable Boards. The broader A16
+acceptance remains partial.
+[Installed ambiguity gate evidence](inventory/r5-public-ambiguity-gate-verification.json).

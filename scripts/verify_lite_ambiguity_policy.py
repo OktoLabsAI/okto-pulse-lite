@@ -176,16 +176,73 @@ def exercise(python: Path, work: Path) -> dict:
             "disabled_after_restart": disabled, "control_after_restart": control, "completed": completed}
 
 
+def exercise_independent_controls(python: Path, work: Path) -> dict:
+    work.mkdir(parents=True, exist_ok=False)
+    strict = settings(3, enabled=True)
+    with serve(python, work, 1) as (api, _):
+        first, = api("GET", "/boards")
+        second = api("POST", "/boards", {"name": "Refinement ambiguity control"}, expect=201)
+        agent = api("POST", "/agents", {"name": "Independent ambiguity policy verifier"}, expect=201)
+        credential = agent["reveal_once_secret"]
+        fixtures = {}
+        for disabled, board in zip(KINDS, (first["id"], second["id"]), strict=True):
+            subjects = fixture(api, board)
+            receipts = {kind: assess(api, f"/{kind}s/{identity}") for kind, identity in subjects.items()}
+            api("POST", f"/agents/{agent['agent']['id']}/boards/{board}", expect=201)
+            configure(api, board, strict)
+            initially_refused = finish(api, subjects, allowed=False)
+            switch = {f"require_{disabled}_ambiguity_gate": False}
+            configure(api, board, switch)
+            fixtures[disabled] = board, subjects, receipts, initially_refused, strict | switch
+
+    observations = {}
+    with serve(python, work, 2) as (api, url):
+        with mcp_session(url, credential) as mcp:
+            for disabled, (board, subjects, receipts, initially_refused, policy) in fixtures.items():
+                active, = KINDS.keys() - {disabled}
+                bypassed_subject = {disabled: subjects[disabled]}
+                active_subject = {active: subjects[active]}
+                bypassed = pair(api, mcp, board, bypassed_subject, policy,
+                                "ambiguity_gate_disabled", "skipped", receipts=receipts)
+                blocked = pair(api, mcp, board, active_subject, policy,
+                               "ambiguity_score_exceeds_threshold", "fail", receipts=receipts)
+                still_refused = finish(api, active_subject, allowed=False)
+                bypassed_move = finish(api, bypassed_subject, allowed=True)
+                threshold = {f"max_{active}_ambiguity": 4}
+                configure(api, board, threshold)
+                observations[disabled] = {
+                    "board": board, "initially_refused": initially_refused, "policy_after_first_restart": policy,
+                    "bypassed": bypassed, "blocked": blocked,
+                    "still_refused": still_refused, "bypassed_move": bypassed_move,
+                    "policy_after_second_restart": policy | threshold,
+                }
+
+    with serve(python, work, 3) as (api, url):
+        with mcp_session(url, credential) as mcp:
+            for disabled, (board, subjects, receipts, _, _) in fixtures.items():
+                active, = KINDS.keys() - {disabled}
+                active_subject = {active: subjects[active]}
+                observation = observations[disabled]
+                observation["ready"] = pair(
+                    api, mcp, board, active_subject, observation["policy_after_second_restart"],
+                    "ambiguity_gate_ready", "pass", receipts=receipts,
+                )
+                observation["threshold_move"] = finish(api, active_subject, allowed=True)
+    return {"independent_controls": observations}
+
+
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--independent-controls", action="store_true")
     args = parser.parse_args()
     os.environ.update(OKTO_PULSE_SKIP_DEMO_SEED="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     python = Path(sys.executable)
     wheel = verify_installed_wheel(args.wheel, Path(__file__).resolve().parents[1], python)
-    report = exercise(python, args.workdir.resolve())
+    run = exercise_independent_controls if args.independent_controls else exercise
+    report = run(python, args.workdir.resolve())
     report["wheel"] = wheel
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Verified native ambiguity thresholds and public gate states before and after restart")

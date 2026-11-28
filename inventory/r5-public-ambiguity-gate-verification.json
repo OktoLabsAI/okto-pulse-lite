@@ -374,5 +374,50 @@
       "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/rest-registration.json",
       "sha256": "5471715f0fea0b2133f40b2cdaa2552e73ecebc8b4763a3dc9fcd738bfc947a1"
     }
+  },
+  "independent_controls_after_restart": {
+    "scope": "Two disposable Boards verified isolated edits to Ideation and Refinement ambiguity switches and limits. REST stored policy changes and applied transitions. Authenticated pulse_next exposed the native gate for each current assessment. Each policy edit was verified on the same disposable store after reopening the server.",
+    "wheel_source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+    },
+    "installed_members_verified": 1489,
+    "summary": {
+      "boards": 2,
+      "refused_moves": 6,
+      "completed_moves": 4,
+      "restarts": 2
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/runner.py",
+      "sha256": "af7c978c3f4f6db8cecc62e9fe8a552867d603588820ff1ee20dcf4d275ba4c5"
+    },
+    "capture": {
+      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/observed.json",
+      "sha256": "f0d9981da9e30ea41171fe9cc09b4e05d5528650112a918abfe4759c5790c492"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/verify.log",
+      "sha256": "eceb2fa1ae9d5ad342d6da3f1a49f7bd4fcd741066bbe8de785da61d9e85a50e"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/verify.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "server_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/run/serve-1.log",
+        "sha256": "f5c4c3e847a06951a5787dfbbf55fbc1ca95984016da6a430b8f28eeda6bd5b2"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/run/serve-2.log",
+        "sha256": "1f87eb0c0fbcdc112ea7088ad113673847be20c9d7ed4f04d19dff3c731b65ea"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/run/serve-3.log",
+        "sha256": "111957b88d37c05ba24fa642cbefeb4f210ae3b90a4bbdb4402d684ebfd53e83"
+      }
+    ]
   }
 }

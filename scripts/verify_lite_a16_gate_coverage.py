@@ -16,6 +16,7 @@ from verify_lite_standard_qualification import read_json
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
 COGNITIVE = "inventory/r5-cognitive-readiness-rollout-verification.json"
+AMBIGUITY = "inventory/r5-public-ambiguity-gate-verification.json"
 GATE_PREFIX = "gate_contract:"
 SETTING_PREFIX = "board_setting:"
 BUG_TEST_THRESHOLD = "bug_test_gate_min_severity"
@@ -268,8 +269,10 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
+    ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
+            "independent_ambiguity_controls": ambiguity,
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
@@ -280,6 +283,65 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_independent_ambiguity(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / AMBIGUITY)["independent_controls_after_restart"]
+    release = read_json(root / "inventory/r5-lineage-board-runtime-replay.json")
+    require(report["wheel"] == release["wheel"] and report["wheel_source_commit"] == release["source_commit"],
+            "Ambiguity replay differs from the qualified release")
+    stages = {"ideation": "evaluating", "refinement": "review"}
+    switches = {kind: f"require_{kind}_ambiguity_gate" for kind in stages}
+    limits = {kind: f"max_{kind}_ambiguity" for kind in stages}
+    related = {GATE_PREFIX + f"{kind}_ambiguity" for kind in stages}
+    related.update(SETTING_PREFIX + field for field in (*switches.values(), *limits.values()))
+    require(all(AMBIGUITY in gates[key]["test_evidence"].split("; ")
+                and AMBIGUITY in entries[key]["evidence"] for key in related),
+            "Ambiguity replay is missing from the Board settings and gate inventory")
+    summary = {"boards": 2, "refused_moves": 6, "completed_moves": 4, "restarts": 2}
+    require(report["summary"] == summary, "Ambiguity replay summary changed")
+    if not verify_artifacts:
+        return summary
+
+    capture = read_json(verify_file(root, report["capture"]))
+    require(capture["wheel"]["wheel_sha256"] == report["wheel"]["sha256"]
+            and capture["wheel"]["installed_member_count"] == report["installed_members_verified"],
+            "Ambiguity replay wheel attribution changed")
+    verify_file(root, report["wheel"])
+    for artifact in (report["runner"], report["log"], *report["server_logs"]):
+        verify_file(root, artifact)
+    require(len(report["server_logs"]) == 3
+            and verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+            "Ambiguity replay did not finish both restarts")
+    runs = capture["independent_controls"]
+    require(runs.keys() == stages.keys() and len({run["board"] for run in runs.values()}) == 2,
+            "Ambiguity policies were not checked on two different Boards")
+    for disabled, run in runs.items():
+        active, = stages.keys() - {disabled}
+        configuration = {switches[disabled]: False, switches[active]: True,
+                         limits[disabled]: 3, limits[active]: 3}
+        require(run["policy_after_first_restart"] == configuration
+                and run["policy_after_second_restart"] == configuration | {limits[active]: 4},
+                f"Unexpected persisted Board policies with {disabled} disabled")
+        for field, kind, expected, enabled, limit in (
+            ("bypassed", disabled, "skipped", False, 3),
+            ("blocked", active, "fail", True, 3),
+            ("ready", active, "pass", True, 4),
+        ):
+            gate = run[field][kind]["gate"]
+            require(gate["id"] == f"{kind}.done.ambiguity" and gate["result"] == expected
+                    and gate["enabled"] is enabled and gate["configuration"]["maximum_score"] == limit,
+                    f"Unexpected {kind} gate projection after restart")
+        for field, expected_moves in (
+            ("initially_refused", stages),
+            ("still_refused", {active: stages[active]}),
+            ("bypassed_move", {disabled: "done"}),
+            ("threshold_move", {active: "done"}),
+        ):
+            require({kind: move["after"] for kind, move in run[field].items()} == expected_moves
+                    and all(move["before"] == stages[kind] for kind, move in run[field].items()),
+                    f"Unexpected REST moves with {disabled} disabled: {field}")
+    return summary
 
 
 def verify_card_cognitive_readiness(root, gates, entries, *, verify_artifacts):
