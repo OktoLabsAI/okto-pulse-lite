@@ -8516,3 +8516,20 @@ collected variant against its JUnit result. The replay used an isolated
 checkout and disposable test stores. This resolves the older-source
 observation gap and adds evidence for A03, A68 and A92.
 [Current test source recheck](inventory/r5-current-test-blob-recheck.json).
+
+### Physical SQLite objects in the change matrix
+
+Each physical object now has a stable matrix ID, its owning table and a
+digest of its SQL definition. The 168 tables, 300 indexes and 575 triggers
+from tagged format 408 are `KEEP`. The 15 additions are `MODIFY` rows
+with authority from their reviewed copy upgrade to formats 409–411.
+
+The audit read eight disposable database artifacts without opening a
+writer. Every tagged definition matched in the Community copy, the Lite
+migration chain, the initialized store, the manifest-verified backup and
+the restored store. All eight passed SQLite integrity and foreign key
+checks. The audit compared the SQL for each addition at its first format
+and in every later capture. This adds physical storage evidence for A02,
+A03, A04 and A92.
+[SQLite object inventory](inventory/sqlite_schema_objects.csv) ·
+[Read-only replay](inventory/r5-sqlite-schema-object-inventory.json).

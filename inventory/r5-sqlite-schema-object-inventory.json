@@ -1,0 +1,112 @@
+{
+  "scope": "Explicit SQLite schema objects on read-only tagged, migrated, initialized, backup and restored fixture databases. SQLite internal autoindexes are represented by their table constraints in the locked schema.",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "original_stores_used": false,
+  "objects_by_disposition": {
+    "KEEP": {
+      "index": 300,
+      "table": 168,
+      "trigger": 575
+    },
+    "MODIFY": {
+      "index": 5,
+      "table": 4,
+      "trigger": 6
+    }
+  },
+  "databases": {
+    "tagged": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/tagged/version408.db",
+        "sha256": "053390221802c15daa328871ea57615da3888069de4ebb56d4c833a69fb06601"
+      },
+      "schema": {
+        "version": 408,
+        "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "objects": 1043
+      }
+    },
+    "408": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version408.db",
+        "sha256": "aa8852f0857259c2d2041740a1d54276bb1a4e8887cb15da8fda78d2e8c9043e"
+      },
+      "schema": {
+        "version": 408,
+        "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "objects": 1043
+      }
+    },
+    "409": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version409.db",
+        "sha256": "9510b9d1d5bd2515ca093dd28d0cc387caee50f3f793eb651b3da99492daa556"
+      },
+      "schema": {
+        "version": 409,
+        "sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+        "objects": 1051
+      }
+    },
+    "410": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version410.db",
+        "sha256": "6be427ab83a7925e67ebc77ef594391ba3a7987facdb0bb3a9377b8510138a4c"
+      },
+      "schema": {
+        "version": 410,
+        "sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+        "objects": 1057
+      }
+    },
+    "411": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version411.db",
+        "sha256": "3bfd0e602e6cf12886d18cf3195ac3adc263014eb75543bfd95bcb44178047a1"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "initialized": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/serve-home/data/pulse.db",
+        "sha256": "88b0e4b14c902a8b526b77cd3a0111d98ac2e46a18287656c1ff7a5546be1133"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "backup": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/backups/complete/home/data/pulse.db",
+        "sha256": "ccfcb50ae53c8132d89ac06840ae91c85f1341703040b29106c874c484993e8d"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "restored": {
+      "database": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/recovered-home/data/pulse.db",
+        "sha256": "30f99310985cd3639cd7e52e1e07d11967d2753af5f0b0a2673a1545ae671fcc"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    }
+  }
+}

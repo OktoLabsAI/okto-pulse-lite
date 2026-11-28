@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "87e7a222afd254d6dd2d7f929ad361b533ca50631c78769229cfca90d0e7f594",
+  "matrix_sha256": "2c43984204703da0e91a35654ad815a4434b9c117036995def186d97c62ace84",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -45,6 +45,22 @@
       "lite_steps": 6,
       "rejected_writes": 6,
       "linked_source_files": 8
+    },
+    "sqlite_schema_objects": {
+      "by_disposition": {
+        "KEEP": {
+          "index": 300,
+          "table": 168,
+          "trigger": 575
+        },
+        "MODIFY": {
+          "index": 5,
+          "table": 4,
+          "trigger": 6
+        }
+      },
+      "database_captures": 8,
+      "rows": 1058
     },
     "rest_stage_knowledge_qa_replay": {
       "operations": 15,
@@ -555,22 +571,22 @@
       "source_regression_cases": 50
     },
     "addendum_rows": 15,
-    "lite_additions": 166
+    "lite_additions": 181
   },
-  "matrix_rows": 32405,
+  "matrix_rows": 33463,
   "change_matrix_replay": {
-    "classifications_verified": 32405,
+    "classifications_verified": 33463,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 27710,
-    "MODIFY": 4691,
+    "KEEP": 28753,
+    "MODIFY": 4706,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 27710,
-    "MODIFY": 4690,
+    "KEEP": 28753,
+    "MODIFY": 4705,
     "REMOVE": 4
   },
   "pinned_source_results": {
@@ -752,7 +768,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 396,
+  "distinct_evidence_paths": 398,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
