@@ -7778,3 +7778,21 @@ These checks qualify the current package across the four surfaces.
 A03 still requires the four positive REST replays above. A04 and A92
 remain open for the remaining functional comparisons beyond this run.
 [Installed release qualification](inventory/r5-installed-release-qualification.json).
+
+### Cold graph activation after restoring a copy
+
+Fresh copies of the same backup reproduced HTTP 503 on the first
+activation of the starter Board in the current and preceding wheels.
+Both responses carried `board_runtime_busy` and `Retry-After: 1`.
+The runtime log reported writer contention first and a busy reader
+probe on the one-second repeat. The original release smoke had
+recorded the status alone.
+
+The installation smoke now follows the Board UI's 1, 2 and 4 second
+retry schedule for this typed response. In a fresh copy on the
+current wheel, the starter Board returned 503, 503 and 200 within the
+same server process. The peer Board returned 200 on its first request.
+Both graph reads and the saved Topic were verified. Nine focused
+checks covered retry limits and failure handling. The complete
+installed smoke passed restart, backup and restored startup.
+[Restored graph replay](inventory/r5-restored-graph-activation-replay.json).

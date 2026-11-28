@@ -163,6 +163,7 @@
     },
     {
       "path": "scripts/smoke_lite_wheel.py",
+      "git_commit": "a50de1bc20c1b9ffab96371b3a9b5a2bc11d0e68",
       "sha256": "da4ea3dff8c06ac0be15e9ef6f2370fea57eb6d9b8518ef03bdfe4d43bf9ea8f"
     }
   ],

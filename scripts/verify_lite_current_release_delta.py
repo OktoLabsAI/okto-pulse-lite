@@ -21,6 +21,7 @@ REPORT = "inventory/r5-current-release-delta-audit.json"
 PREVIOUS = "inventory/r5-current-wheel-preservation.json"
 LATEST = "inventory/r5-excalidraw-import-keyboard.json"
 QUALIFICATION = "inventory/r5-installed-release-qualification.json"
+RESTORED_GRAPH = "inventory/r5-restored-graph-activation-replay.json"
 DIST = "pulse_lite/frontend_dist/"
 DIST_INFO = "okto_pulse_lite-0.4.3.dist-info/"
 SOURCE_AUTHORITIES = {
@@ -212,7 +213,12 @@ def verify_current_release_delta(root, matrix, *, verify_artifacts):
         )),
                 "The current tagged UI declaration audit differs")
         for proof in report["runners"]:
-            verify_file(root, proof)
+            if commit := proof.get("git_commit"):
+                require(commit == report["input_commit"]
+                        and sha256(git("show", f"{commit}:{proof['path']}")).hexdigest() == proof["sha256"],
+                        f"The historical release runner changed: {proof['path']}")
+            else:
+                verify_file(root, proof)
         exit_statuses = {"live": "0", "smoke": "0", "frontend": "1", "frontend-isolated": "0"}
         require(report["terminals"].keys() == exit_statuses.keys(), "Missing release audit exit status")
         for phase, expected in exit_statuses.items():
@@ -373,3 +379,86 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
                 and diagrams["candidate_bundle_git_tree"] == git("rev-parse", f"{current}:src/pulse_lite/frontend_dist").decode().strip()
                 and len(diagrams["resources"]) == metrics["diagram_modules"], "Current pinned source or UI audit changed")
     return metrics
+
+
+def verify_restored_graph_activation(root, *, verify_artifacts):
+    report = read(root / RESTORED_GRAPH)
+    release = read(root / QUALIFICATION)
+    orders = {
+        "current-starter": ("wheel", ["starter", "peer"]),
+        "current-peer": ("wheel", ["peer", "starter"]),
+        "previous-starter": ("previous_wheel", ["starter", "peer"]),
+        "current-bounded": ("wheel", ["starter", "peer"]),
+    }
+    require(release["restored_graph"]["first_start_activation_http"] == 503
+            and report["historical_first_restore"] == {"http": 503, "response_body_recorded": False}
+            and report["original_stores_used"] is False, "Restored graph audit lost its historical scope")
+    require(report["snapshot_manifest"] == release["artifacts"]["backup_manifest"]
+            and report["cases"].keys() == orders.keys()
+            and report["retry_contract_cases"] == 9 and report["full_smoke_completed"],
+            "The restored graph audit is missing its control or complete smoke")
+    for name, (edition, order) in orders.items():
+        case = report["cases"][name]
+        require(case["wheel"] == release[edition] and case["order"] == order, f"Unexpected restore case: {name}")
+    if verify_artifacts:
+        artifacts = {key: verify_file(root, proof) for key, proof in report["artifacts"].items()}
+        verify_file(root, report["snapshot_manifest"])
+        previous = read(verify_file(root, release["artifacts"]["restored_probe"]))
+        first_log = verify_file(root, release["artifacts"]["restore_server_log"]).read_text(errors="replace", encoding="utf-8")
+        starter, = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" 503', first_log)
+        peer, = set(previous["board_ids"]) - {starter}
+        identities = {"starter": starter, "peer": peer}
+        snapshot = read(Path(report["snapshot_manifest"]["path"]))
+        for name, case in report["cases"].items():
+            capture = read(verify_file(root, case["capture"]))
+            actual_order = [identities[key] for key in case["order"]]
+            require(capture["case"] == name and capture["wheel"] == case["wheel"]
+                    and capture["activated_in_order"] == actual_order and set(capture["boards"]) == set(actual_order)
+                    and capture["restored_database_before_boot_sha256"] == snapshot["sha256"][snapshot["database"]]
+                    and capture["backup_manifest_sha256"] == report["snapshot_manifest"]["sha256"]
+                    and capture["backup_manifest_preserved"] and capture["original_stores_used"] is False
+                    and capture["restored_topics"] == ["Local operator smoke"] and capture["verified_installed_members"] > 0,
+                    f"Restore case {name} used unexpected data or package")
+            for role, board in zip(case["order"], actual_order, strict=True):
+                witness = capture["boards"][board]
+                require(witness["graph"]["status"] == 200 and witness["graph"]["body"] == {"nodes": [], "edges": []},
+                        f"The restored graph could not be queried in {name}")
+                if name == "current-bounded":
+                    statuses = witness["automatic_attempt_statuses"]
+                    require(1 <= len(statuses) <= 4 and statuses[-1] == 200 and set(statuses[:-1]) <= {503},
+                            "The bounded client did not open the restored graph")
+                else:
+                    attempts = witness["attempts"]
+                    statuses = [item["status"] for item in attempts]
+                    for item in attempts:
+                        if item["status"] == 503:
+                            require(item["retry_after"] == "1" and item["body"]["detail"]["code"] == "board_runtime_busy"
+                                    and item["body"]["detail"]["retryable"] is True,
+                                    f"The reconstructed 503 in {name} was not safe to retry")
+                        else:
+                            require(item["status"] == 200 and item["body"] == {"board_id": board, "state": "ready"},
+                                    f"Unexpected Board activation response in {name}")
+                require(case["statuses"][role] == statuses,
+                        f"The activation sequence changed in {name}")
+            if name in ("current-starter", "previous-starter", "current-bounded"):
+                require(case["statuses"]["starter"][0] == 503
+                        and any(f"board={starter} phase=acquire_writer" in log for log in capture["diagnostics"]),
+                        f"The cold writer contention did not reproduce in {name}")
+        results = read(artifacts["retry_contract"])
+        require(len(results) == report["retry_contract_cases"]
+                and results["last-allowed-retry"] == {"attempts": 4, "delays": [1, 2, 4], "final_http_error": None}
+                and results["exhausted"] == {"attempts": 4, "delays": [1, 2, 4], "final_http_error": 503}
+                and all(results[name]["attempts"] == 1 for name in (
+                    "generic-unavailable", "busy-without-hint", "busy-without-retryable", "malformed", "non-503",
+                )), "The smoke client retries more than typed and bounded contention")
+        smoke = read(artifacts["smoke"])
+        require(artifacts["smoke_exit"].read_text(encoding="utf-8-sig").strip() == "0"
+                and smoke["provenance"]["wheel_sha256"] == release["wheel"]["sha256"]
+                and all(smoke[key] for key in SMOKE_CHECKS) and all(smoke["runtime"][key] for key in SMOKE_RUNTIME)
+                and smoke["runtime"]["tools"] == 19 and smoke["runtime"]["resources"] == 8,
+                "The full installed-wheel smoke did not restore the current release")
+        smoke_log = artifacts["smoke_restore_log"].read_text(encoding="utf-8-sig", errors="replace")
+        opened = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" 200', smoke_log)
+        require(sorted(opened) == smoke["runtime"]["boards"], "The restored smoke did not open both Board graphs")
+    return {"fresh_restore_cases": len(orders), "retry_contract_cases": report["retry_contract_cases"],
+            "full_smoke_completed": report["full_smoke_completed"]}
