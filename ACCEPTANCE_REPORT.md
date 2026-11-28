@@ -7340,3 +7340,22 @@ for the covered ledger path. Positive inventory of a materialized graph
 remains unverified. Five native REST operations still lack a qualifying
 positive replay. A03 and A04 remain partial, and A92 remains pending.
 [Cognitive effectiveness inventory replay](inventory/r5-cognitive-inventory-rest-replay.json).
+
+
+### Implementation target execution receipt admission
+
+The stock REST route rejected all three credential conditions in each
+installed edition before and after restart. Requests with no key, an
+unknown key or an assigned agent key all returned HTTP 403. Both local
+authentication providers resolve a human principal for this dependency,
+and the route requires an agent principal. The denied calls wrote no
+execution record or audit event.
+
+The tagged MCP tool accepted a fresh attestation for the target revision
+and returned the same receipt on replay. One row and its matching audit
+event survived restart. The Lite MCP catalog retained 19 tools and omitted
+this formal receipt writer under R03. Both installed Lite integration
+cases reached the retained HTTP handler and persisted a receipt with an
+agent principal supplied by the test fixture. Stock REST still lacks a
+positive replay. A03 and A04 remain partial, and A92 remains pending.
+[Target execution credential replay](inventory/r5-target-execution-credential-replay.json).

@@ -206,3 +206,73 @@ def verify_code_traceability_rest(root, routes, entries, matrix, *, verify_artif
             for identity, entry in entries.items()
         ),
     }
+
+
+def verify_target_execution_credential_replay(root, routes, entries, matrix, *, verify_artifacts):
+    proof = root / "inventory/r5-target-execution-credential-replay.json"
+    report = json.loads(proof.read_bytes())
+    identity = "api_routes:community:" + EXECUTION
+    tool = "okto_pulse_submit_implementation_target_execution_receipt"
+    credentials = ("no_key", "unrecognized_key", "assigned_key")
+    denial = "code_investigation_actor_kind_required"
+    operation = EXECUTION.split(":", 1)[1]
+    require(report["operation"] == EXECUTION and report["removed_mcp_tool"] == tool
+            and identity in routes and matrix[identity]["disposition"] == "KEEP"
+            and set(entries[identity]["evidence"]) == CONTRACT_REPORTS
+            and matrix["mcp_tools:core:" + tool]["disposition"] == "REMOVE",
+            "Execution replay must preserve the REST operation and the authorized R03 MCP removal")
+    require(set(report["editions"]) == {"tagged", "lite"}
+            and report["stock_rest"] == {
+                "http_status": 403, "code": denial, "credential_conditions": list(credentials),
+                "cases_per_edition": 6, "writes_from_denied_requests": 0,
+            }
+            and report["retained_lite_tests"]["passed"] == 2,
+            "Stock credential paths or retained execution tests are incomplete")
+    if verify_artifacts:
+        for runner in (*report["runners"], *report["tagged_wheels"].values(), report["lite_wheel"]):
+            verify_file(root, runner)
+        for edition, captures in report["editions"].items():
+            initial, restart, state = (json.loads(verify_file(root, captures[label]).read_bytes())
+                                       for label in ("initial", "restart", "state"))
+            for phase, execution in (("initial", initial), ("restart", restart)):
+                for credential in credentials:
+                    response = execution["cases"][f"{phase}.rest.{credential}"]
+                    require((response["method"], response["route"], response["status"],
+                             response["body"]["detail"]["code"]) == ("POST", operation, 403, denial),
+                            f"Stock {edition} execution accepted or misclassified {credential} during {phase}")
+            tagged = edition == "tagged"
+            require(initial["checks"]["mcp_exposure"] == {
+                "tool_registered": tagged, "tool_count": 290 if tagged else 19,
+            }, f"Execution tool exposure changed for {edition}")
+            ledger = restart["checks"]["persisted"]
+            require(ledger == state["after"] and len(ledger["rows"]) == len(ledger["events"]) == int(tagged),
+                    f"Execution ledger or outbox changed after denial and restart in {edition}")
+            if tagged:
+                execution = initial["checks"]["tagged_tool"]
+                first = execution["initial"]
+                record = first["record"]
+                event = ledger["events"][0]
+                require(first["replayed"] is False and execution["replay"] == {**first, "replayed": True}
+                        and record["id"] == ledger["rows"][0][0] == event["execution_record_id"]
+                        and record["target_id"] == event["target_id"] == state["fields"]["target_id"]
+                        and record["payload_sha256"] == event["payload_sha256"]
+                        and record["result_investigation_receipt_id"]
+                        == event["result_investigation_receipt_id"] == state["intent"]["result_investigation_receipt_id"],
+                        "Tagged execution did not retain one idempotent receipt and matching audit event")
+        tests = report["retained_lite_tests"]
+        outcomes = observe_junit(verify_file(root, tests["junit"]))
+        require(Counter(result for variants in outcomes.values() for result in variants) == {"passed": 2},
+                "Retained Lite execution fixture outcomes changed")
+        dispatch = json.loads(verify_file(root, tests["observed_routes"]).read_bytes())
+        executions = [row for case in dispatch["cases"].values() for row in case if row["operation"] == EXECUTION]
+        require(dispatch["exit"] == 0 and len(executions) == 2
+                and all((row["status"], row["requests"], row["module"])
+                        == (200, 1, "pulse_lite.api.code_traceability") for row in executions),
+                "Installed fixture no longer reaches the retained Lite execution route")
+    return {
+        "stock_rest_denials_per_edition": 6,
+        "tagged_mcp_persisted_receipts": 1,
+        "lite_public_mcp_tool_removed": True,
+        "retained_lite_handler_fixture_tests": 2,
+        "stock_rest_positive_replay": False,
+    }

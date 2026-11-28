@@ -120,6 +120,13 @@
       "installed_test_passes": 111,
       "remaining_contract_only_operations": 5
     },
+    "target_execution_credential_replay": {
+      "stock_rest_denials_per_edition": 6,
+      "tagged_mcp_persisted_receipts": 1,
+      "lite_public_mcp_tool_removed": true,
+      "retained_lite_handler_fixture_tests": 2,
+      "stock_rest_positive_replay": false
+    },
     "cognitive_rest_replay": {
       "newly_qualified_operations": 4,
       "paired_cases": 28,
