@@ -544,6 +544,15 @@
         "passing_tests": 418,
         "permission_cases_per_environment": 5
       },
+      "evidence_gate_review": {
+        "previously_without_direct_binding_or_review": 445,
+        "modules": 13,
+        "declarations": 78,
+        "changes": 1,
+        "remaining": 367,
+        "passing_tests": 237,
+        "provider_cases_per_environment": 5
+      },
       "resource_gate_review": {
         "modules": 3,
         "declarations": 105,
@@ -891,7 +900,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 417,
+  "distinct_evidence_paths": 418,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

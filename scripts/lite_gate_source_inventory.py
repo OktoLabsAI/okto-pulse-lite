@@ -14,6 +14,7 @@ from audit_lite_declarations import source_declarations
 from lite_baseline_inventory import BASELINES, FUNCTIONS, REVIEW_TERMS, git, tree_files, write_json
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS
 from lite_delivery_readiness_inventory import verify_delivery_readiness_inventory
+from lite_evidence_gate_inventory import verify_evidence_gate_inventory
 from lite_gate_call_inventory import verify_gate_candidate_call_paths
 from lite_governance_gate_inventory import verify_governance_gate_inventory
 from lite_operational_gate_inventory import ARCHITECTURE_FIRST_START
@@ -456,6 +457,9 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, matrix
             root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
         ),
         "validation_gate_review": verify_validation_gate_inventory(
+            root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
+        ),
+        "evidence_gate_review": verify_evidence_gate_inventory(
             root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
         ),
         "resource_gate_review": verify_resource_gate_inventory(

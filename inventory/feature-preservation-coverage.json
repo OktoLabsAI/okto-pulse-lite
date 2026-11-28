@@ -65634,91 +65634,104 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.consume_request_append_receipt_and_advance_head": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.get_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.get_receipt_revocation": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.list_receipts": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.resolve_receipt_replay": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._context_attestations": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._current_refinement_receipt_outcomes": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._lock_current_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._receipt_rows": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#_receipt_from_row": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#_receipt_row": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#_workspace_from_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_consolidation.py#CommunitySqlAlchemyConsolidationPersistence._load_code_investigation_receipt": {
@@ -67145,7 +67158,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#get_cognitive_readiness_metrics": {
@@ -67317,7 +67331,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/config.py#CommunitySettings._validate_grafx_descriptor_revalidation": {
@@ -68574,42 +68589,48 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#GetCodeInvestigationReceiptUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#ListCodeInvestigationReceiptsUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#RevokeCodeInvestigationReceiptUseCase.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#RevokeCodeInvestigationReceiptUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": {
@@ -68632,42 +68653,48 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#EvaluateCognitiveReadinessResult.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#EvaluateCognitiveReadinessUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsCommand.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsResult.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsUseCase.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsUseCase.execute": {
@@ -68682,7 +68709,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py#GetDeliveryReadinessBoardSummaryUseCase.execute": {
@@ -69127,42 +69155,48 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#CodeInvestigationReceiptCommitResult.__post_init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#CodeInvestigationReceiptRevocation.__post_init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#SourceContextCurrentReceiptV2.__post_init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#SourceContextCurrentReceiptV2.as_dict": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#aggregate_current_contextual_investigation_outcome_v2": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#code_investigation_receipt_currentness": {
@@ -69789,112 +69823,128 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#CognitiveCloseoutGate.evaluate": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#CognitiveCloseoutGateError.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#build_default_cognitive_closeout_gate": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#get_closeout_gate_counter_labels": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#get_closeout_gate_event_count": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#get_closeout_gate_samples": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#reset_closeout_gate_samples": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessError.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessError.to_dict": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService._items_for_artifact": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService._open_canonical_debt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService._technical_dlq": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.clear_cognitive_skip": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.cognitive_items_for": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_artifact": {
@@ -69902,49 +69952,56 @@
       "evidence": [
         "inventory/r5-resource-declaration-review.json",
         "inventory/r5-current-declaration-review-reconciliation.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_completion": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.record_cognitive_skip": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessVerdict.__post_init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessVerdict.to_api": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#compose_cognitive_readiness": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#compose_readiness": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/connectivity_guard.py#KGConnectivityValidationResult.connected_nodes": {
@@ -70229,7 +70286,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/mcp/context_projection.py#_gate_count_projection": {
@@ -70941,7 +70999,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/ports/code_investigation.py#CodeInvestigationStore.append_receipt_revocation": {
@@ -72057,56 +72116,64 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.inspect_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.require_current_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.revoke_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.submit_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateBlocker.as_dict": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluation.as_dict": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.__init__": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._blocker": {
@@ -72137,14 +72204,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._inherited_evidence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._receipt_policy_status": {
@@ -72175,63 +72244,72 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.evaluate": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.evaluate_transition": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.project": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.validate_or_raise": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityProjection._gate_payload": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#_gate_evidence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#_gate_receipt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#_gate_resolution": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-evidence-cognitive-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_evidence.py#resolve_delivery_gate_mode": {

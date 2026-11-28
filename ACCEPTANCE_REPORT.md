@@ -8818,3 +8818,20 @@ including callable permissions and denial for an invalid checker.
 The source review leaves 445 candidates outside the recorded bindings
 and reviews.
 [Spec validation declaration evidence](inventory/r5-validation-gate-candidate-review.json).
+
+### Code Evidence and cognitive gate declaration review
+
+The review classifies 78 declarations across 13 modules, including
+investigation receipts, Code Evidence lifecycle gates, and cognitive
+closeout. Seventy-seven declarations match the tags after relocation.
+The M02/M11/K15 change wraps diagnostic provider errors. The original
+reads and readiness calculation match the tag after removing that wrapper.
+
+Each of the three simulated provider failures produced the typed
+`readiness_source_unavailable` error in the checkout and installed wheel.
+The normal diagnostic read succeeded, and the completion read depended
+only on the cognitive ledger. The completion method matches the tagged
+method and the earlier installed closeout replay. All 126 Core and 111
+Community tests passed. This leaves 367 candidates outside the recorded
+bindings and source reviews.
+[Code Evidence and cognitive declarations](inventory/r5-evidence-cognitive-gate-candidate-review.json).
