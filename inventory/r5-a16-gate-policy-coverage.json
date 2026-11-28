@@ -624,6 +624,7 @@
         "inventory/r5-relational-reference-gate-verification.json",
         "inventory/r5-spec-missing-link-policy-restart.json",
         "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-card-missing-link-policy-restart.json",
         "inventory/r5-operational-gate-verification.json"
       ]
     },

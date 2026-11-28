@@ -7836,3 +7836,18 @@ entry. The disposable fixtures used Advisory for the independent
 delivery evidence gate. This qualifies the missing-link Spec closeout
 path for A16.
 [Spec missing-link replay](inventory/r5-spec-missing-link-policy-restart.json).
+
+### Card missing-reference gate after restart
+
+Both installed editions refused to move a legacy Card from Validation to
+Done while its Board used Blocking and the linked Test Task was missing.
+After restart, the Card on the Board edited to Advisory reached Done and
+saved one execution report and one move event. The control Board still
+refused the move. Restoring Blocking refused a fresh Card with the same
+missing reference.
+
+Both modes preserved the linked ID and reported the missing target from
+the relational source. Four refusals per edition preserved Card state
+and move history. Fixture setup used disposable stores. This covers the
+Card completion path for A16.
+[Card missing-link replay](inventory/r5-card-missing-link-policy-restart.json).

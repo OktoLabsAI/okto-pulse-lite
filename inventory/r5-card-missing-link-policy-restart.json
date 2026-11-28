@@ -1,0 +1,140 @@
+{
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K15",
+    "A1-07",
+    "A16"
+  ],
+  "gate_ids": [
+    "board_setting:missing_link_gate",
+    "gate_contract:missing_link_gate"
+  ],
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "input_commit": "08140770e347063094d53353bff7e03eb555bde7",
+  "scope": "Card Validation to Done with a dangling linked Test Task reference under persisted Board policy.",
+  "original_stores_used": false,
+  "fixture": "The installed packages create Boards, Specs and Cards over REST. Disposable SQLite seeds the retained Validation state of a legacy standalone Card and one dangling linked Test Task ID. The installed semantic authority adapter seals that state. All observed policy decisions and completion writes run over native REST.",
+  "outcomes": {
+    "before": {
+      "edited": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "validation",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      },
+      "control": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "validation",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      }
+    },
+    "after_restart": {
+      "edited": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "mode": "advisory",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      },
+      "control": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "validation",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      }
+    },
+    "restored": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "settings": {
+      "initial": "blocking",
+      "edited_after_restart": "advisory",
+      "control_after_restart": "blocking",
+      "restored": "blocking",
+      "unrelated_preserved": true
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/missing-link-card-08140770/replay-card.py",
+      "sha256": "ea3d46f6564c8ecebae22f03d6fa213923d3fdfcfdb8e5a71ecea29077a7c57b"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/missing-link-spec-527d6f55/replay.py",
+      "sha256": "d94eb45799338dc6786967f51fdc54c55b07d5a0f31df98824f9d36628bca71f"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/missing-link-card-08140770/baseline-missing-link-complete/result.json",
+        "sha256": "79f43e4bd825d7061cfadd642029ae78a3d4c3d49d5a8ed7900c90e48f1cf434"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/missing-link-card-08140770/baseline-missing-link-complete/http.json",
+        "sha256": "c8769dbe702cc1e128e063b680ea8687aa9f32c80352cc9ed29368b72a969159"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/missing-link-card-08140770/lite-missing-link-complete/result.json",
+        "sha256": "930b77ffed695d8d04e2495367622c120870ff6cc721ae9a78c9945cdebf6b6d"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/missing-link-card-08140770/lite-missing-link-complete/http.json",
+        "sha256": "98d7a8ffaa720a80808cb423d5491f03ba92cdeb7c84baaa968ff401118706f3"
+      }
+    }
+  }
+}
