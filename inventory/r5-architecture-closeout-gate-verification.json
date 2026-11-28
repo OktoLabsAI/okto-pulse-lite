@@ -1,0 +1,79 @@
+{
+  "scope": "Preserve separately the architecture findings refusal and the unresolved propagation refusal at native completion.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "60281dc446e9a4a0e0a6181170fff5b814a07f02",
+  "product_commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "resource_gate_sha256": "ac4171a186c38fd75be74599da23ecc8d307f5022fce334b3a0f1e5bf969bb85",
+  "gate_ids": [
+    "gate_contract:architecture_findings_closeout",
+    "gate_contract:architecture_propagation_closeout"
+  ],
+  "test_declarations": [
+    {
+      "id": "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases",
+      "name": "test_spec_done_architecture_findings_gate_blocks_and_releases",
+      "baseline_line": 97
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings",
+      "name": "test_completion_fails_closed_on_architecture_propagation_block_without_findings",
+      "baseline_line": 128
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_blocks_level1_done_until_resolved",
+      "name": "test_architecture_finding_gate_blocks_level1_done_until_resolved",
+      "baseline_line": 1345
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_blocks_all_level1_owner_types_with_same_remediation",
+      "name": "test_architecture_finding_gate_blocks_all_level1_owner_types_with_same_remediation",
+      "baseline_line": 1641
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_visible_on_spec_validation_but_blocks_spec_done",
+      "name": "test_architecture_finding_gate_visible_on_spec_validation_but_blocks_spec_done",
+      "baseline_line": 1771
+    }
+  ],
+  "runs": {
+    "source": {
+      "passed": 5,
+      "junit": {
+        "path": "D:/tmp/r5-architecture-closeout-60281dc4/source-closeout.xml",
+        "sha256": "1668249ad06e83263bb0ac25fc6a6df62b09933dd727b8bde1c68bdea6edef4c"
+      },
+      "log": {
+        "path": "D:/tmp/r5-architecture-closeout-60281dc4/source-closeout.log",
+        "sha256": "69977bc7434a1d4ce508faa0afed6f767563aff8e835c5a8811a6baec11ba003"
+      }
+    },
+    "installed": {
+      "passed": 5,
+      "junit": {
+        "path": "D:/tmp/r5-architecture-closeout-60281dc4/installed-closeout.xml",
+        "sha256": "7a1386fd7411839b80d84b069c42d9305a498886d5df548f086ee4d241f9b89c"
+      },
+      "log": {
+        "path": "D:/tmp/r5-architecture-closeout-60281dc4/installed-closeout.log",
+        "sha256": "9d324db7d9afbddbd30d3acd788bbe978572245b77a924ca74d1e0f4aeb55cdf"
+      }
+    }
+  },
+  "installed_harness": {
+    "runner": {
+      "path": "D:/tmp/r5-architecture-closeout-60281dc4/run-installed-closeout.py",
+      "sha256": "221598afd22367fd622f2241d7eac50a5e08a7add19370f6f3e75ed03ce04e08"
+    },
+    "conftest": {
+      "path": "D:/tmp/r5-architecture-closeout-60281dc4/wheel-tests/conftest.py",
+      "sha256": "0c41103bfc5ef273ab2f886352618fb4c73c21e6878b089d5e30378d2c749388"
+    },
+    "change": "Point the copied fixture's Core origin check at the installed wheel. Leave all selected test functions and fixture behavior intact."
+  },
+  "original_stores_used": false
+}

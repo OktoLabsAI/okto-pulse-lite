@@ -16,7 +16,9 @@
     "gate_contract:test_card_scenario_limit",
     "gate_contract:bug_learning_closeout",
     "gate_contract:guideline_semantic_transition",
-    "gate_contract:code_attestor_admission"
+    "gate_contract:code_attestor_admission",
+    "gate_contract:architecture_findings_closeout",
+    "gate_contract:architecture_propagation_closeout"
   ],
   "declarations": {
     "src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
@@ -227,6 +229,41 @@
     "src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": {
       "baseline_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
       "candidate_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": {
+      "baseline_sha256": "58f080b3562c6574450166dc00b410d55d77e0cb2a1543a21155412e2ad8e40c",
+      "candidate_sha256": "58f080b3562c6574450166dc00b410d55d77e0cb2a1543a21155412e2ad8e40c",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings": {
+      "baseline_sha256": "97bf809907d8dcccb34f745b7e70f4ebea9aed627a588bebe46c3e770f8387b5",
+      "candidate_sha256": "97bf809907d8dcccb34f745b7e70f4ebea9aed627a588bebe46c3e770f8387b5",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block": {
+      "baseline_sha256": "b5263b364f34f33fffbb5eb8d271473ea539a3985c3cb005a9035573e717812e",
+      "candidate_sha256": "b5263b364f34f33fffbb5eb8d271473ea539a3985c3cb005a9035573e717812e",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block": {
+      "baseline_sha256": "859d9002f524ef2e255e8e6ad3ca1d3f7c2ae7dfae4e0b378fc02d75b9f4fee8",
+      "candidate_sha256": "859d9002f524ef2e255e8e6ad3ca1d3f7c2ae7dfae4e0b378fc02d75b9f4fee8",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata": {
+      "baseline_sha256": "7e5a6ca9f0c9e8136dde1bb486b7b8387b59ec9eec2b16e5b8f3e6a35f420f53",
+      "candidate_sha256": "7e5a6ca9f0c9e8136dde1bb486b7b8387b59ec9eec2b16e5b8f3e6a35f420f53",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion": {
+      "baseline_sha256": "60a0ad2dc32ac588ed5a5920fe3438ecaa89803942c08640749be5c1aa344aed",
+      "candidate_sha256": "60a0ad2dc32ac588ed5a5920fe3438ecaa89803942c08640749be5c1aa344aed",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": {
+      "baseline_sha256": "fdb348db7a619eb83deb741d1700dba61cdfc498079c9ec3fbc3e0a561f63164",
+      "candidate_sha256": "fdb348db7a619eb83deb741d1700dba61cdfc498079c9ec3fbc3e0a561f63164",
       "comparison": "preserved_after_namespace_relocation"
     }
   },
@@ -675,5 +712,6 @@
       }
     },
     "test_setup": "The installed Spec transport replay used the repository's asyncio auto mode. The baseline Bug preview used the source checkout fixtures."
-  }
+  },
+  "architecture_closeout_replay": "inventory/r5-architecture-closeout-gate-verification.json"
 }

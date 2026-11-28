@@ -12,6 +12,13 @@ initial requirements and the 24 cases from the
 [R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).
 Each checkpoint identifies the tested behavior and build.
 
+The gate matrix records separate closeout contracts for active architecture
+findings and unresolved propagation. The five selected Core tests passed
+against the R5 source and the installed release wheel. They cover continued
+refusal after acknowledgement, successful closeout after a clean findings
+run, and the propagation blocker when mandatory resources are present.
+[Architecture closeout evidence](inventory/r5-architecture-closeout-gate-verification.json).
+
 The pinned replay matched 21 inventory artifacts, including the full Git
 file census and the 77 gate and setting rows. The HTTP inventory now binds
 424 OpenAPI operations with their parameters, request bodies and responses.

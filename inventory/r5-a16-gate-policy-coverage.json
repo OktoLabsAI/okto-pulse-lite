@@ -1030,6 +1030,30 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
       ]
+    },
+    "gate_contract:architecture_findings_closeout": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-architecture-closeout-gate-verification.json"
+      ]
+    },
+    "gate_contract:architecture_propagation_closeout": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-architecture-closeout-gate-verification.json"
+      ]
     }
   },
   "public_settings_write_and_restart": true,

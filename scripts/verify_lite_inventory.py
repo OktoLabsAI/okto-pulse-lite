@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 from struct import unpack
+from zipfile import ZipFile
 
 from audit_lite_declarations import (
     DECLARATION_FIELDS,
@@ -55,7 +56,8 @@ from lite_native_gate_inventory import (
     EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows,
 )
 from lite_operational_gate_inventory import (
-    EVIDENCE as OPERATIONAL_GATE_EVIDENCE, operational_gate_rows, operational_gate_sources,
+    ARCHITECTURE_CLOSEOUT, EVIDENCE as OPERATIONAL_GATE_EVIDENCE,
+    operational_gate_rows, operational_gate_sources,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
 from lite_sdlc_transition_census import REGISTRY_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows
@@ -2679,6 +2681,39 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "gates": [row["id"] for row in operational_rows],
         "declarations": operational_sources,
     })
+    closeout = document(Path(ARCHITECTURE_CLOSEOUT).name)
+    closeout_rows = [row for row in operational_rows if ARCHITECTURE_CLOSEOUT in row["test_evidence"].split("; ")]
+    release = document("r5-installed-release-qualification.json")
+    service = "src/core/services/resource_gate.py"
+    service_bytes = git("show", f"{closeout['source_commit']}:{service}")
+    require_fields("Architecture closeout replay", closeout, {
+        "baseline_core": pinned,
+        "baseline_community": pinned_community,
+        "gate_ids": [row["id"] for row in closeout_rows],
+        "product_commit": release["source_commit"],
+        "wheel": release["wheel"],
+        "resource_gate_sha256": sha256(service_bytes).hexdigest(),
+        "original_stores_used": False,
+    })
+    expected_closeout_cases = {}
+    for test in closeout["test_declarations"]:
+        row = snapshots["test_baseline"][test["id"]]
+        require_fields(test["id"], row, {"repository": "core", "line": str(test["baseline_line"])})
+        expected_closeout_cases[(Path(row["path"]).stem, test["name"])] = ["passed"]
+    if len(expected_closeout_cases) != 5 or set(closeout["runs"]) != {"source", "installed"}:
+        raise ValueError("Missing architecture closeout cases or replay modes")
+    if verify_replay_artifacts:
+        with ZipFile(verify_file(root, closeout["wheel"])) as wheel:
+            if wheel.read(service.removeprefix("src/")) != service_bytes:
+                raise ValueError("Installed architecture closeout service differs from the qualified source")
+        for run in closeout["runs"].values():
+            verify_file(root, run["log"])
+            observed = observe_junit(verify_file(root, run["junit"]))
+            cases = {(module.rsplit(".", 1)[-1], name): outcome for (module, name), outcome in observed.items()}
+            if cases != expected_closeout_cases or len(observed) != run["passed"]:
+                raise ValueError("Architecture closeout JUnit results differ from the pinned case set")
+        for key in ("runner", "conftest"):
+            verify_file(root, closeout["installed_harness"][key])
     sdlc_census = transition_census(root, origins["core"]["git_commit"])
     if json.loads((root / SDLC_TRANSITION_CENSUS).read_bytes()) != sdlc_census:
         raise ValueError("SDLC transition census differs from the pinned registry replay")

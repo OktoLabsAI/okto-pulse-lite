@@ -12,6 +12,7 @@ import json
 CORE = "src/okto_pulse/core"
 EVIDENCE = "inventory/r5-operational-gate-verification.json"
 SPEC_MISSING_LINK_POLICY = "inventory/r5-spec-missing-link-policy-restart.json"
+ARCHITECTURE_CLOSEOUT = "inventory/r5-architecture-closeout-gate-verification.json"
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,7 @@ IMPACT = "services/impact_evidence.py"
 DELIVERY = "services/delivery_evidence.py"
 MAIN = "services/main.py"
 TRACEABILITY = "application/use_cases/code_traceability.py"
+RESOURCE_GATE = "services/resource_gate.py"
 
 GATES = {
     "ideation_ambiguity": Gate(
@@ -209,6 +211,39 @@ GATES = {
         "Recheck the saved attestor policy before reuse. The REST transport also requires agent Board assignment in both policy modes.",
         "DEFAULT KEEP/K06/K17/A1-01",
         test_repository="community",
+    ),
+    "architecture_findings_closeout": Gate(
+        "Ideation, Refinement, Spec and Card", "closeout to done",
+        "Block completion with architecture_findings_block_done when the current architecture has open findings.",
+        (),
+        tuple((RESOURCE_GATE, f"ResourceGateService.{symbol}") for symbol in (
+            "validate_or_raise_entity_completion", "validate_or_raise_architecture_findings",
+            "_raise_architecture_findings_block",
+        )),
+        ("tests/test_architecture_finding_gate_fixes.py", "test_spec_done_architecture_findings_gate_blocks_and_releases"),
+        "Native completion and Resource Gate summary",
+        "Keep acknowledgements in the audit trail and release the gate after the current design has a clean findings run.",
+        "DEFAULT KEEP/K08/A1-07",
+        scope="Current architecture findings for the subject and its relevant lineage",
+        configuration_ui=("frontend/src/components/resources/ResourceGateDisclosure.tsx:19",),
+        runtime_evidence=(ARCHITECTURE_CLOSEOUT,),
+    ),
+    "architecture_propagation_closeout": Gate(
+        "Ideation, Refinement, Spec and Card", "closeout to done",
+        "Refuse completion with architecture_propagation_blocked when propagation is unresolved and the findings result is empty.",
+        (),
+        tuple((RESOURCE_GATE, f"ResourceGateService.{symbol}") for symbol in (
+            "_architecture_propagation_block", "_architecture_propagation_block_metadata",
+            "validate_entity_completion", "_raise_architecture_propagation_block",
+            "validate_or_raise_entity_completion", "validate_or_raise_architecture_findings",
+        )),
+        ("tests/test_resource_gate_service.py", "test_completion_fails_closed_on_architecture_propagation_block_without_findings"),
+        "Native completion and Resource Gate summary",
+        "Keep the propagation refusal and its remediation metadata even when required resources are present.",
+        "DEFAULT KEEP/K08/A1-07",
+        scope="Current architecture propagation eligibility for the subject and its relevant lineage",
+        configuration_ui=("frontend/src/components/resources/ResourceGateDisclosure.tsx:19",),
+        runtime_evidence=(ARCHITECTURE_CLOSEOUT,),
     ),
 }
 

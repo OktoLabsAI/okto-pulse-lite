@@ -1,8 +1,8 @@
 {
-  "total_inventory": 32350,
+  "total_inventory": 32352,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27707,
+    "KEEP": 27709,
     "MODIFY": 4639,
     "REMOVE": 4
   },
@@ -191151,6 +191151,20 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:architecture_findings_closeout": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-architecture-closeout-gate-verification.json"
+      ]
+    },
+    "gate_contract:architecture_propagation_closeout": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-architecture-closeout-gate-verification.json"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryDispatchStage": {
