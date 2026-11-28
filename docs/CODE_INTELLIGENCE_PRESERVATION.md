@@ -56,6 +56,14 @@ Agent submissions still enforce the original subject, revision and source
 checks. An invalid key returns 401 and a board outside the agent's assignment
 returns 404. The ten affected OpenAPI operation definitions match the tag.
 
+The optional Implementation Target `resolution-receipts` and
+`execution-receipts` REST routes use the same local agent keys and verify
+Board assignment within the request transaction. The original scope,
+receipt provenance and version checks apply. The installed replay
+confirmed one audit event per persisted record and exact retry after
+restart. The public MCP catalog has 19 tools.
+[Assigned-agent receipt evidence](../inventory/r5-target-receipt-rest-admission.json).
+
 The field crosswalk covers the 17 retained investigation, evidence and
 implementation-target operations. Evidence writes and supersession put
 selector fields under `selector`. Implementation-target writes take those

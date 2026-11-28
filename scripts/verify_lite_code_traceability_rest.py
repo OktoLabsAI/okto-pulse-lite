@@ -208,7 +208,7 @@ def verify_code_traceability_rest(root, routes, entries, matrix, *, verify_artif
     }
 
 
-def verify_target_execution_credential_replay(root, routes, entries, matrix, *, verify_artifacts):
+def verify_target_execution_credential_replay(root, routes, matrix, *, verify_artifacts):
     proof = root / "inventory/r5-target-execution-credential-replay.json"
     report = json.loads(proof.read_bytes())
     identity = "api_routes:community:" + EXECUTION
@@ -217,8 +217,7 @@ def verify_target_execution_credential_replay(root, routes, entries, matrix, *, 
     denial = "code_investigation_actor_kind_required"
     operation = EXECUTION.split(":", 1)[1]
     require(report["operation"] == EXECUTION and report["removed_mcp_tool"] == tool
-            and identity in routes and matrix[identity]["disposition"] == "KEEP"
-            and set(entries[identity]["evidence"]) == CONTRACT_REPORTS
+            and identity in routes and identity in contract_only_operations_at(report["input_commit"])
             and matrix["mcp_tools:core:" + tool]["disposition"] == "REMOVE",
             "Execution replay must preserve the REST operation and the authorized R03 MCP removal")
     require(set(report["editions"]) == {"tagged", "lite"}

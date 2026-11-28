@@ -92,6 +92,7 @@ from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyb
 from verify_lite_current_release_delta import verify_current_release_delta
 from verify_lite_agent_guidance import verify_installed_agent_guidance
 from verify_lite_rendered_baseline import verify_rendered_baseline
+from verify_lite_target_receipt_rest import verify_target_receipt_rest
 from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
@@ -2914,8 +2915,10 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
     )
     target_execution_credential_replay = verify_target_execution_credential_replay(
-        root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
+        root, routes, matrix, verify_artifacts=verify_replay_artifacts,
     )
+    target_receipt_rest = verify_target_receipt_rest(root, routes, matrix, entries,
+                                                    verify_artifacts=verify_replay_artifacts)
     cognitive_rest_replay = verify_cognitive_rest(
         root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
     )
@@ -2984,6 +2987,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "planning_authoring_rest_replay": planning_authoring_rest_replay,
             "code_traceability_rest_replay": code_traceability_rest_replay,
             "target_execution_credential_replay": target_execution_credential_replay,
+            "target_receipt_rest": target_receipt_rest,
             "cognitive_rest_replay": cognitive_rest_replay,
             "cognitive_inventory_replay": cognitive_inventory_replay,
             "semantic_exceptions_rest_replay": semantic_exceptions_rest_replay,

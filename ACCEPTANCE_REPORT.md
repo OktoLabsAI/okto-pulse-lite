@@ -7679,3 +7679,23 @@ views. The A02 evidence added here covers 19 declarations, including
 the shared paginator, Kanban cards and columns, and receipt indicators.
 The rest of the rendered inventory remains open.
 [Rendered capture audit](inventory/r5-rendered-capture-coverage.json).
+
+### Optional Implementation Target receipts over REST
+
+The installed Lite wheel authenticates active local agent keys for the
+retained resolution and execution receipt routes. The request transaction
+checks the Board assignment. Both routes kept their OpenAPI schemas and
+Core validation. The public catalog still has 19 tools.
+
+The replay covered 20 credential and repeat cases before and after
+restart. An assigned key wrote one resolution and one execution record.
+Each had one audit event, and exact retries returned the same records.
+Requests without a key returned 403. Invalid keys returned 401, and a
+valid key without Board assignment returned 404. A different execution
+payload with the same idempotency key returned 409. The Task's lifecycle
+and subject revision stayed the same. All 48 focused tests passed on the
+installed wheel.
+
+This qualifies the missing positive execution REST path for A03. Four
+inherited REST operations still lack a qualifying positive replay.
+[Assigned-agent receipt evidence](inventory/r5-target-receipt-rest-admission.json).

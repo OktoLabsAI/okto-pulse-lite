@@ -1110,3 +1110,13 @@ REST evidence paths and Lite progress operation. `HelpPanel.tsx` directs
 Policy Governance readers to the published Project Resources guide and
 local OpenAPI.
 [Installed agent guidance evidence](../inventory/r5-installed-agent-guidance.json).
+
+### Optional target receipt authentication
+
+Under M14, the native resolution and execution receipt handlers use
+the local key provider and Board assignment check already used by
+Code Evidence. They previously received an operator principal, which
+the existing agent admission check refused. Their request schemas,
+revision checks and persistent audit events use the original Core
+contracts. The ordinary Lite progress workflow keeps receipts optional.
+[Installed REST evidence](../inventory/r5-target-receipt-rest-admission.json).

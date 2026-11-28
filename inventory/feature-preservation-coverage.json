@@ -2,8 +2,8 @@
   "total_inventory": 32350,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27709,
-    "MODIFY": 4637,
+    "KEEP": 27707,
+    "MODIFY": 4639,
     "REMOVE": 4
   },
   "surfaces": {
@@ -2518,18 +2518,20 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-target-receipt-rest-admission.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-target-receipt-rest-admission.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence": {
@@ -39660,7 +39662,8 @@
     "files:community:src/okto_pulse/community/api/auth_deps.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-boundary-and-adapter-qualification.json"
+        "inventory/r5-boundary-and-adapter-qualification.json",
+        "inventory/r5-target-receipt-rest-admission.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/boards.py": {
@@ -39708,7 +39711,8 @@
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
         "inventory/r5-readiness-rest-retry-verification.json",
         "inventory/r5-rest-card-resume-follow-up-verification.json",
-        "inventory/r5-readiness-rest-action-projection-verification.json"
+        "inventory/r5-readiness-rest-action-projection-verification.json",
+        "inventory/r5-target-receipt-rest-admission.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -41777,7 +41781,8 @@
     "files:community:tests/test_code_traceability_rest.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-target-receipt-rest-admission.json"
       ]
     },
     "files:community:tests/test_code_traceability_transport_parity.py": {

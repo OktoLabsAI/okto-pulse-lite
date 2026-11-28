@@ -1,0 +1,59 @@
+{
+  "scope": "Stock assigned-agent REST admission for optional Implementation Target resolution and execution receipts.",
+  "input_commit": "1148dba0",
+  "source_commit": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+  "previous_source": "c46c9df3086b5c56a693f43a82490befa95a14ad",
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a"
+  },
+  "original_stores_used": false,
+  "operations": {
+    "resolution": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+    "execution": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts"
+  },
+  "credential_cases": 20,
+  "installed_tests": 48,
+  "contract_only_operations_at_replay": [
+    "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase"
+  ],
+  "captures": {
+    "installation": {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/wheel-proof.json",
+      "sha256": "f651a5bde3515750ca64776c97b631bd833f48c8b3ce5b6bde1c93bdf52929fd"
+    },
+    "http": {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/lite/target-receipts.json",
+      "sha256": "9c49b58df611931b01a298ba36af1fbc0747c9380c10ae453d882d4a7cdccd8a"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/target-tests/junit.xml",
+      "sha256": "77b376b2527a6881838e17033722ab028cb9bddaa24add1e00cb5e879d2bbd53"
+    },
+    "test_routes": {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/target-tests/observed.json",
+      "sha256": "1ecc421ef0c88ea22b8a47bb390d4dec28a3c57244b17e538dd06e541e661a18"
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/replay.py",
+      "sha256": "b3c0eccb0d999c55452c70e5779386d1320b02f4232164c79ef997d9abf3791f"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/observe-target.py",
+      "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
+    }
+  ]
+}
