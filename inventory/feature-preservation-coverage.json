@@ -11502,7 +11502,8 @@
       "evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-a16-gate-policy-coverage.json"
       ]
     },
     "board_setting:code_traceability": {
@@ -11774,7 +11775,8 @@
         "inventory/r5-native-scenario-scope-progress-verification.json",
         "inventory/r5-lite-declared-scenario-authority.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-a16-gate-policy-coverage.json"
       ]
     },
     "board_setting:reviewer_separation_mode": {
@@ -71318,7 +71320,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-a16-gate-policy-coverage.json"
       ]
     },
     "gate_contract:code_traceability_card_execution": {

@@ -7543,3 +7543,22 @@ comparison after resolving generated imports. The build used Hatchling
 1.33.0 and core metadata format 2.5. All non-frontend payload members
 were byte-identical. A62 remains partial across other UI flows.
 [Installed import results](inventory/r5-excalidraw-import-keyboard.json).
+
+### Bug regression threshold after restart
+
+The installed Lite replay kept the Bug regression gate enabled and changed
+one Board's minimum severity from major to critical. After restart, a major
+Bug could start on that Board. A critical Bug there and a major Bug on the
+control Board remained blocked. Restoring the major threshold blocked a
+fresh major Bug. Preview, mutation and stored card status agreed in all
+seven Lite cases.
+
+In the pinned Community package, preview read the severity enum's value.
+The move converted the enum to text such as `BugSeverity.MAJOR`, which the
+gate ranked as minor. Six moves succeeded despite a blocked preview. The
+control at the minor threshold blocked in both preview and move. The
+installed Core check reproduced the enum fallback.
+The Lite move already preserves the string-valued severity. The replay
+used disposable stores. A16 remains partial across other configurable
+gate decisions.
+[Board policy coverage and paired Bug observations](inventory/r5-a16-gate-policy-coverage.json).

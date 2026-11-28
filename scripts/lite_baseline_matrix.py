@@ -118,6 +118,7 @@ BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verific
 BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.json"
 BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verification.json"
 BUG_REGRESSION_SETTINGS_EVIDENCE = "inventory/r5-bug-regression-settings-ui-verification.json"
+A16_BOARD_POLICY_EVIDENCE = "inventory/r5-a16-gate-policy-coverage.json"
 BUG_REGRESSION_BOARD_AUTHORITY = "M07/M08/R06/K06/A1-07/A16"
 BUG_REGRESSION_BOARD_FIELDS = ("require_test_task_for_bug", "bug_test_gate_min_severity")
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
@@ -5211,7 +5212,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     assert len(bug_gate_settings) == len(BUG_REGRESSION_BOARD_FIELDS)
     for row in bug_gate_settings:
         row["ui_references"] = json.dumps([f"{ui_path}#BoardSettingsForm"])
-        row["test_evidence"] += f"; {BUG_REGRESSION_SETTINGS_EVIDENCE}"
+        row["test_evidence"] += f"; {BUG_REGRESSION_SETTINGS_EVIDENCE}; {A16_BOARD_POLICY_EVIDENCE}"
     rows.append({
         "id": "gate_contract:bug_regression", "setting": "bug_regression",
         "schema": f"core:{bug_gate_path}:{bug_gate_methods['bug_regression_gate_applies']}",
@@ -5230,7 +5231,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
         })),
         "disposition": "MODIFY", "authority": BUG_REGRESSION_BOARD_AUTHORITY,
         "resulting_rule": "Apply the configured Board minimum severity on execution advances, with direct regression scenarios or linked Test evidence.",
-        "test_evidence": "; ".join((BUG_REGRESSION_SEVERITY_EVIDENCE, BUG_REGRESSION_SETTINGS_EVIDENCE)),
+        "test_evidence": "; ".join((BUG_REGRESSION_SEVERITY_EVIDENCE, BUG_REGRESSION_SETTINGS_EVIDENCE,
+                                    A16_BOARD_POLICY_EVIDENCE)),
     })
     rows.extend(spec_planning_gate_rows(snapshots / "okto-pulse-core", board_rows))
     rows.extend(code_traceability_gate_rows(snapshots / "okto-pulse-core", board_rows))

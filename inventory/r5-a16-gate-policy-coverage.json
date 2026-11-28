@@ -250,7 +250,8 @@
       "planning_component": null,
       "existing_evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-a16-gate-policy-coverage.json"
       ]
     },
     "gate_contract:spec_planning_acceptance_coverage": {
@@ -1971,5 +1972,264 @@
       "sha256": "8153660b1ac4c30130291b8eb04d8863cc937a2c53792716aeede16b9dee1481"
     }
   },
-  "a16_status": "PARTIAL"
+  "a16_status": "PARTIAL",
+  "bug_regression_threshold": {
+    "gate_id": "gate_contract:bug_regression",
+    "method": "Native REST created Boards, Specs, origin Tasks and Bugs. Only the in-progress Spec and completed origin statuses were seeded in disposable SQLite. The replay changed only the threshold through Board PATCH, then compared allowed-transitions, actual move and persisted Bug status on both installed editions. The tag used fresh matching Bugs after restart because the earlier moves already advanced the first set.",
+    "lite_wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+    },
+    "lite_source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+    "tagged_wheels": {
+      "core": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "community": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      }
+    },
+    "tagged_commits": {
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    },
+    "original_stores_used": false,
+    "observed": {
+      "tagged": {
+        "before": {
+          "cases": {
+            "edited_major": {
+              "severity": "major",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            },
+            "edited_critical": {
+              "severity": "critical",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            },
+            "control_major": {
+              "severity": "major",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            }
+          },
+          "patch_fields": [
+            "bug_test_gate_min_severity"
+          ],
+          "unrelated_settings_unchanged": true,
+          "enabled_after_patch": true
+        },
+        "restart": {
+          "cases": {
+            "edited_major": {
+              "severity": "major",
+              "threshold": "critical",
+              "gate_enabled": true,
+              "preview_code": null,
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            },
+            "edited_critical": {
+              "severity": "critical",
+              "threshold": "critical",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            },
+            "control_major": {
+              "severity": "major",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            }
+          },
+          "rollback_on_fresh_major_bug": {
+            "severity": "major",
+            "threshold": "major",
+            "gate_enabled": true,
+            "preview_code": "missing_regression_test_task",
+            "move_http": 200,
+            "move_code": null,
+            "stored_status": "in_progress",
+            "rejection_preserved_card": false
+          },
+          "unrelated_settings_unchanged": true,
+          "enabled_after_restart": true,
+          "minor_threshold_control": {
+            "severity": "major",
+            "threshold": "minor",
+            "gate_enabled": true,
+            "preview_code": "missing_regression_test_task",
+            "move_http": 409,
+            "move_code": "missing_regression_test_task",
+            "stored_status": "not_started",
+            "rejection_preserved_card": true
+          }
+        }
+      },
+      "lite": {
+        "before": {
+          "cases": {
+            "edited_major": {
+              "severity": "major",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 409,
+              "move_code": "missing_regression_test_task",
+              "stored_status": "not_started",
+              "rejection_preserved_card": true
+            },
+            "edited_critical": {
+              "severity": "critical",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 409,
+              "move_code": "missing_regression_test_task",
+              "stored_status": "not_started",
+              "rejection_preserved_card": true
+            },
+            "control_major": {
+              "severity": "major",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 409,
+              "move_code": "missing_regression_test_task",
+              "stored_status": "not_started",
+              "rejection_preserved_card": true
+            }
+          },
+          "patch_fields": [
+            "bug_test_gate_min_severity"
+          ],
+          "unrelated_settings_unchanged": true,
+          "enabled_after_patch": true
+        },
+        "restart": {
+          "cases": {
+            "edited_major": {
+              "severity": "major",
+              "threshold": "critical",
+              "gate_enabled": true,
+              "preview_code": null,
+              "move_http": 200,
+              "move_code": null,
+              "stored_status": "in_progress",
+              "rejection_preserved_card": false
+            },
+            "edited_critical": {
+              "severity": "critical",
+              "threshold": "critical",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 409,
+              "move_code": "missing_regression_test_task",
+              "stored_status": "not_started",
+              "rejection_preserved_card": true
+            },
+            "control_major": {
+              "severity": "major",
+              "threshold": "major",
+              "gate_enabled": true,
+              "preview_code": "missing_regression_test_task",
+              "move_http": 409,
+              "move_code": "missing_regression_test_task",
+              "stored_status": "not_started",
+              "rejection_preserved_card": true
+            }
+          },
+          "rollback_on_fresh_major_bug": {
+            "severity": "major",
+            "threshold": "major",
+            "gate_enabled": true,
+            "preview_code": "missing_regression_test_task",
+            "move_http": 409,
+            "move_code": "missing_regression_test_task",
+            "stored_status": "not_started",
+            "rejection_preserved_card": true
+          },
+          "unrelated_settings_unchanged": true,
+          "enabled_after_restart": true
+        }
+      }
+    },
+    "tagged_divergence": "The pinned move stringifies the severity enum and falls back to the minor rank. Preview uses the enum value. Lite already passes the severity through as a string-valued enum.",
+    "captures": {
+      "tagged": {
+        "before": {
+          "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/tagged-final/before.json",
+          "sha256": "88ba04939b24f4c253591de0ffb8220e0a6c4f7e4638d55bfc7ea971ef66fd3a"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/tagged-final/restart.json",
+          "sha256": "c0d7e0380d68345ba6e25ca8b9baa3796692b52b934bf7960b063f674c0b4af2"
+        },
+        "provenance": {
+          "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/tagged-final/provenance.json",
+          "sha256": "9ef90d68b7b9ca2cdd2bf93b1c811dfbfbfb3eacfbbf85bd376bcb1e839cca56"
+        }
+      },
+      "lite": {
+        "before": {
+          "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/lite-final/before.json",
+          "sha256": "53a299fb45655684b11831ae52a0765cfe8741e47700507f6dbd28fc5d37b3ea"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/lite-final/restart.json",
+          "sha256": "96a7f4b326a763506e9fdd81d3e569b880f4e3fcc1dcf49b251adfb9e801103a"
+        },
+        "provenance": {
+          "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/lite-final/provenance.json",
+          "sha256": "fdc263e621fc207f81d337f1ac08c7a11b6a585f3bf4fb63618cd993bf057159"
+        }
+      }
+    },
+    "tagged_enum_witness": {
+      "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/enum-witness.json",
+      "sha256": "b3b2aeedb28fa43a0cc5b5708e9e3b0fa2f25720c883fee4bbb4f4a056d837dd"
+    },
+    "runners": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/replay.py",
+        "sha256": "fbd5e4fc0355b0c6abe8a8b273b5ac8920ddf6589a80ecc6b130b1ea390b3bd6"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/enum-witness.py",
+        "sha256": "f1ad2ffed414026abaf00097bbfc3493289c6a305cef18dc29c4343bbe372caf"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ]
+  }
 }
