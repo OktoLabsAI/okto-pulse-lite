@@ -5527,102 +5527,102 @@
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-story.png": {
-      "sha256": "b8532185a3255a133e0772655926571abb8667d586680f45b8a0f69fe94a3707",
+      "sha256": "b191063440907402e8f8cd68d2b08163e982d495309a77b5f3d5c65cb73a913b",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png": {
-      "sha256": "83f587b13d41a687c1887ef78d11a5c4fd6051cfaa53694d4fa0fe8bea0cd277",
+      "sha256": "cf87dc3d2c6bc0821ea054f6d6e297c19be0a8cbc4ff2e2d308cf0c2fb10d0fb",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png": {
-      "sha256": "bdee50f51ed3c332ce474fc390269e8350d8abf64e689dc415f01615cd622efd",
+      "sha256": "8bd56b2a5468e1ddb340a5ebea7e998aeee4dd01ca29fcf9f85a820e2f4aa51a",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-ideation.png": {
-      "sha256": "f5b42160df3640291be39e967e63bf090719f52dee25e5ecad66f6887359cef2",
+      "sha256": "fdc2125fa69f3e318a26e6491d89cfea2d724341c21b7e452f8823139f7b4a9f",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png": {
-      "sha256": "43cb03110cce78db7fe73fe4e09e02da46eba074b0526b148cd6513b8d97dfac",
+      "sha256": "b657ea2190690b7b3a526e437dab61326952183478d2d9831e8a505ebf1b5fec",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-refinement.png": {
-      "sha256": "773af960ce1cce025edd63c41bc4fe6d877e08f4548525d34c6b367ba77eeab1",
+      "sha256": "4d1cc4158fef77d3902cc2532b35485a973160fa552b1cbe310e61236172c3f3",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png": {
-      "sha256": "ff2cb671c33746fa1deaae3ec227e9bb67de05c51eaed9f2be8019aa8cfe56a1",
+      "sha256": "671ba1fa0f27649a4208f2df72616c4c5246f195d1d6734b9766698260aaec7b",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-spec.png": {
-      "sha256": "511f8a6207c9cde8be02bec918e6eb3337d67b0555b06ba844cc9322ac5b7f1a",
+      "sha256": "f041ff7cfcd4134e8fd049cc3c7f6870a587ff04e4a7382afb0150c291a5b71e",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png": {
-      "sha256": "7eb170679df09b10bf499c7945c2d7eae23226d2b91ef585a98b1e1219b3c2d6",
+      "sha256": "a4adc2eb7bab1a975581efd1a1a34ad54d4261d717a5dad5762e385752cde268",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png": {
-      "sha256": "25c330e72effb83c59b8e1043f4390817c4cfd17bfc78e26f8be1cf99ce01ad5",
+      "sha256": "889ccb2748a2b2f5fe310c8127457a94c96efd28516907c12d3cb35eb420c01b",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-story.png": {
-      "sha256": "b8532185a3255a133e0772655926571abb8667d586680f45b8a0f69fe94a3707",
+      "sha256": "b191063440907402e8f8cd68d2b08163e982d495309a77b5f3d5c65cb73a913b",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-story.png": {
-      "sha256": "83f587b13d41a687c1887ef78d11a5c4fd6051cfaa53694d4fa0fe8bea0cd277",
+      "sha256": "adcb620b9e7954791cfff9bfe5d5c7e582e75be31de0eadf89cb329fc18e9a4a",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-ideation.png": {
-      "sha256": "bdee50f51ed3c332ce474fc390269e8350d8abf64e689dc415f01615cd622efd",
+      "sha256": "8bd56b2a5468e1ddb340a5ebea7e998aeee4dd01ca29fcf9f85a820e2f4aa51a",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-ideation.png": {
-      "sha256": "f5b42160df3640291be39e967e63bf090719f52dee25e5ecad66f6887359cef2",
+      "sha256": "c4279ac485e63abf364cf72ee06dd8a8b863a993356b1fb3aa9ba26b8cce8405",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-refinement.png": {
-      "sha256": "43cb03110cce78db7fe73fe4e09e02da46eba074b0526b148cd6513b8d97dfac",
+      "sha256": "b657ea2190690b7b3a526e437dab61326952183478d2d9831e8a505ebf1b5fec",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-refinement.png": {
-      "sha256": "773af960ce1cce025edd63c41bc4fe6d877e08f4548525d34c6b367ba77eeab1",
+      "sha256": "a3539fbd2eeb9cfdd5c31a5f10fc189e452024a3fcd57bf300baf62f875c1b92",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-spec.png": {
-      "sha256": "ff2cb671c33746fa1deaae3ec227e9bb67de05c51eaed9f2be8019aa8cfe56a1",
+      "sha256": "671ba1fa0f27649a4208f2df72616c4c5246f195d1d6734b9766698260aaec7b",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-spec.png": {
-      "sha256": "511f8a6207c9cde8be02bec918e6eb3337d67b0555b06ba844cc9322ac5b7f1a",
+      "sha256": "f041ff7cfcd4134e8fd049cc3c7f6870a587ff04e4a7382afb0150c291a5b71e",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-card.png": {
-      "sha256": "b403df7c478ac2eb114dfb264c39db09adc9510170da3c4e0f24ed9580b3a93d",
+      "sha256": "a4adc2eb7bab1a975581efd1a1a34ad54d4261d717a5dad5762e385752cde268",
       "width": 1440,
       "height": 960
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-card.png": {
-      "sha256": "25c330e72effb83c59b8e1043f4390817c4cfd17bfc78e26f8be1cf99ce01ad5",
+      "sha256": "889ccb2748a2b2f5fe310c8127457a94c96efd28516907c12d3cb35eb420c01b",
       "width": 390,
       "height": 844
     },

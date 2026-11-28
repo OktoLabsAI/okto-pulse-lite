@@ -1012,12 +1012,15 @@ remains unchanged when the user dismisses the confirmation.
 
 Chromium opened and dismissed New Story, Ideation, Refinement, Spec and
 Card in the tagged and current installed applications at 1440 × 960 and
-390 × 844. Neither browser submitted a create operation. The five
-collections read back unchanged. All ten form crops matched pixel for
-pixel in light theme. Nine full screenshots matched. The desktop Card
-screenshot differed in the Kanban backdrop outside the dialog. The
-inventory also links the tagged dependency directions, revision
-history, lint language settings and About views to their declarations.
+390 × 844 using the keyboard. All six fixture collections read back
+unchanged. The browser recorded native keyboard focus before clearing
+it in both editions for the light-theme captures. Seven full screenshots
+matched. The other three pairs differed in the mobile backdrop and in
+the rounded corners, with 21, 17 and 5 changed corner pixels. Form
+interiors and the visible field counts and labels matched in all ten
+pairs. Lite exposed named dialogs for all five forms and focused
+`Close story` on opening New Story. The tagged UI left focus on the
+New Story opener.
 [Tagged captures](output/playwright/r5-stage-creation-visual-pair/baseline) ·
 [Lite captures](output/playwright/r5-stage-creation-visual-pair/lite) ·
 [Comparison and test evidence](inventory/r5-stage-creation-visual-pair.json).

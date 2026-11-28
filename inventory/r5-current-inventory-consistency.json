@@ -690,8 +690,9 @@
       "paired_forms": 5,
       "viewports": 2,
       "image_pairs": 10,
-      "identical_pairs": 9,
-      "identical_form_crops": 10
+      "identical_pairs": 7,
+      "identical_form_crops": 7,
+      "identical_form_interiors": 10
     },
     "story_form_accessibility": {
       "viewports": 2,

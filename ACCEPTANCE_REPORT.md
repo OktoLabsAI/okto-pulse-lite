@@ -12,10 +12,13 @@ The 28 November 2026 filesystem check found 1,811 missing files among
 Those references span 188 reports. The architecture closeout rerun
 replaced its missing logs and JUnit files with verified copies committed
 under `inventory/evidence/architecture-closeout`. The consistency
-snapshot records inventory and evidence-link consistency. Full artifact
-verification now reaches the stage creation comparison and stops at its
-missing browser capture runner in `D:/tmp/r5qa-5ff971bc/creation-visual-70a0bb8e`.
-The comparison's screenshots are present in the repository.
+snapshot records inventory and evidence-link consistency. The stage
+creation comparison now has fresh captures and browser observations in
+the repository. Its two tagged wheels were rebuilt with the original
+SHA-256 values and the replay used the current qualified Lite wheel.
+Full artifact verification now passes both recovered sections and
+stops on the missing raw observation for the older New Story
+accessibility control run.
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
