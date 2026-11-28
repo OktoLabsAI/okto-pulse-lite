@@ -8,10 +8,14 @@ from verify_lite_standard_qualification import observe_junit
 
 
 def passing_tests_by_suite(path, expected_suites):
-    observed = observe_junit(path)
-    if any(outcomes != ["passed"] for outcomes in observed.values()):
-        raise ValueError(f"Gate regression report contains a nonpassing variant: {path}")
-    counts = Counter(owner for owner, _ in observed)
+    counts = Counter()
+    for (owner, _), outcomes in observe_junit(path).items():
+        if outcomes != ["passed"]:
+            raise ValueError(f"Gate regression report contains a nonpassing variant: {path}")
+        matches = [suite for suite in expected_suites if owner == suite or owner.startswith(suite + ".")]
+        if len(matches) != 1:
+            raise ValueError(f"Gate regression report has an unexpected suite {owner}: {path}")
+        counts[matches[0]] += 1
     if counts.keys() != set(expected_suites):
         raise ValueError(f"Gate regression report has unexpected suites: {path}")
     return dict(sorted(counts.items()))

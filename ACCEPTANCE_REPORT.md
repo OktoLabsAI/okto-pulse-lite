@@ -8800,3 +8800,21 @@ called by the gate, and the scanner still emits the original path labels.
 All 148 focused tests passed, including the two graph scan cases. This
 leaves 553 candidates outside the direct bindings and source reviews.
 [Conformance and adapter evidence](inventory/r5-governance-gate-candidate-review.json).
+
+### Spec validation declaration review
+
+This review classifies 108 declarations across 22 Spec validation,
+Checklist and quality assessment modules. After package relocation,
+103 declarations match the tags. The five changed declarations match
+their matrix authority. The shared Spec check body keeps the original
+predicates and arguments, with a static method replacing the receiver.
+
+The two modules with changed declarations have the same Git blobs as the
+installed replay of the Review projection. All 212 Core and 206
+Community tests passed, covering edition fences, persisted results,
+promotion, and visibility. Five
+permission cases agreed in the checkout and the installed wheel,
+including callable permissions and denial for an invalid checker.
+The source review leaves 445 candidates outside the recorded bindings
+and reviews.
+[Spec validation declaration evidence](inventory/r5-validation-gate-candidate-review.json).
