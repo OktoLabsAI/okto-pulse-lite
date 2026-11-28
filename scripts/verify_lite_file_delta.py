@@ -116,6 +116,7 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
     outcomes: dict[str, Counter] = {}
     remaining = []
     m01_followup = []
+    missing_modify = []
     verified_reviews = []
     stale_reviews = set(reviewed)
     for row, target, old, new in comparisons:
@@ -161,10 +162,13 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
                     and all(file_review.get(key) == value for key, value in expected.items())):
                 verified_reviews.append(row["id"])
                 stale_reviews.remove(row["id"])
+        unreviewed = file_review is None or row["id"] in stale_reviews
+        if new is None and disposition == "MODIFY" and unreviewed:
+            missing_modify.append(record)
         if change not in {"identical", "recorded_namespace_rewrite"}:
             if disposition == "KEEP":
                 remaining.append(record)
-            elif row["authority"] == "M01" and (file_review is None or row["id"] in stale_reviews):
+            elif row["authority"] == "M01" and unreviewed:
                 m01_followup.append(record)
 
     return {
@@ -174,6 +178,7 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
         "pinned_file_outcomes": {key: dict(value) for key, value in outcomes.items()},
         "keep_files_requiring_review": remaining,
         "m01_files_requiring_review_beyond_namespace_rewrite": m01_followup,
+        "modified_files_missing_without_review": missing_modify,
         "verified_file_review_ids": verified_reviews,
         "stale_file_review_ids": sorted(stale_reviews),
         "scope": (
@@ -190,7 +195,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--source-proofs-output", type=Path, help="Write the verified file source results as CSV.")
     parser.add_argument(
-        "--check", action="store_true", help="Fail on unreviewed KEEP or namespace changes and stale file reviews.",
+        "--check", action="store_true", help="Fail on unreviewed preservation changes and stale file reviews.",
     )
     args = parser.parse_args()
     source_proofs = [] if args.check or args.source_proofs_output else None
@@ -209,14 +214,22 @@ def main() -> None:
         "pinned_files": result["pinned_git_files"],
         "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
         "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
+        "modified_files_missing_without_review": len(result["modified_files_missing_without_review"]),
         "verified_file_reviews": len(result["verified_file_review_ids"]),
         "stale_file_reviews": len(result["stale_file_review_ids"]),
     }))
     if args.check and any(result[key] for key in (
         "keep_files_requiring_review",
         "m01_files_requiring_review_beyond_namespace_rewrite",
+        "modified_files_missing_without_review",
         "stale_file_review_ids",
     )):
+        missing_paths = [row["candidate_path"] for row in result["modified_files_missing_without_review"]]
+        if missing_paths:
+            raise SystemExit(
+                "Pinned MODIFY files are missing without a matching disappearance review:\n"
+                + "\n".join(missing_paths)
+            )
         raise SystemExit("The pinned file audit found unreviewed changes or stale evidence.")
 
 

@@ -8169,3 +8169,19 @@ The source check binds each addition to its current Git blob and the
 commit that introduced its path. A02 and A04 remain partial across their
 wider scopes.
 [Product file authority inventory](inventory/r5-product-file-authority.json).
+
+### Pinned paths missing after a modification
+
+The CI file audit now requires a matching disappearance review when a
+pinned path classified as `MODIFY` is missing. The review binds the
+original blob and mode, the destination, the matrix authority and the
+observed absence. Generated frontend replacements also bind the current
+distribution tree.
+
+A synthetic commit based on `6940c29a` omitted only `Dockerfile`, using
+a temporary Git index. The previous check exited 0. The corrected check
+exited 1 and identified `Dockerfile`. The actual branch passed the
+comparison of 5,338 pinned files. Its 30 missing paths all have reviews
+for regenerated frontend chunks within the 167 verified file reviews.
+A04 and A92 still require the remaining behavioral evidence.
+[CI file audit](scripts/verify_lite_file_delta.py).

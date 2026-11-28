@@ -62113,6 +62113,7 @@
     "files:lite:scripts/verify_lite_file_delta.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "ACCEPTANCE_REPORT.md",
         "inventory/r5-pinned-file-delta.json"
       ]
     },

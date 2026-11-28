@@ -1687,7 +1687,7 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/verify_lite_file_delta.py": (
         "verify, main", "M01/A04/A92",
-        "Audit pinned Git modes and blobs and fail CI on unreviewed KEEP and namespace changes or stale file reviews.",
+        "Audit pinned Git modes and blobs and fail CI on unreviewed KEEP changes, namespace changes, missing MODIFY files or stale file reviews.",
     ),
     "scripts/audit_lite_declarations.py": (
         "audit, main", "M01/A03/A04/A68/A92",
