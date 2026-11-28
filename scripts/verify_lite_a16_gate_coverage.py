@@ -1,5 +1,6 @@
 """Reconcile Board settings and installed planning decisions with the gate matrix."""
 
+import ast
 import json
 from pathlib import Path
 import re
@@ -8,10 +9,12 @@ from xml.etree import ElementTree
 from lite_baseline_inventory import git
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
-    SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY,
+    SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
 )
 from lite_sdlc_transition_census import (
-    CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, TASK_VALIDATION_SWITCH,
+    CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, SPEC_COMPLETION_COVERAGE,
+    SPEC_COMPLETION_METHOD, SPEC_COMPLETION_SOURCE, SPEC_COVERAGE_BOARD_FIELD, SPEC_COVERAGE_OVERRIDE,
+    TASK_VALIDATION_SWITCH, spec_completion_diagnostics,
 )
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
@@ -31,6 +34,10 @@ SCENARIO_POLICY_GATES = {"test_scenario_evidence", "test_card_scenario_limit", "
 SCENARIO_POLICY_ROUTES = {
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status",
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}",
+}
+SPEC_COMPLETION_ROUTES = {
+    "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
 }
 NATIVE_PLANNING = {
     "spec_validation": "spec_validation",
@@ -270,6 +277,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
                                          verify_artifacts=verify_artifacts)
     cognitive_closeout = verify_refinement_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_closeout = verify_spec_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    spec_coverage_closeout = verify_spec_completion_coverage(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_references = verify_missing_link_policy(
         root, gates, entries, SPEC_MISSING_LINK_POLICY, verify_artifacts=verify_artifacts,
     )
@@ -294,6 +302,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
+            "spec_coverage_closeout": spec_coverage_closeout,
             "spec_missing_link_closeout": spec_references,
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
@@ -367,15 +376,95 @@ def verify_scenario_board_policies(root, gates, entries, *, verify_artifacts):
                     and all(count > 0 for count in provenance["installed_members"].values())
                     and provenance["original_stores_used"] is False,
                     f"Scenario Board policy provenance differs in the installed {edition} run")
-            processes = set()
-            for log in capture["logs"]:
-                content = verify_file(root, log).read_bytes()
-                started = set(re.findall(rb"Started server process \[(\d+)\]", content))
-                stopped = set(re.findall(rb"Finished server process \[(\d+)\]", content))
-                require(len(started) == 1 and started == stopped, f"Missing clean shutdown in the installed {edition} run")
-                processes.update(started)
-            require(len(capture["logs"]) == len(processes) == 3, f"Expected three installed {edition} processes")
+            verify_two_restarts(root, capture["logs"], edition)
     return {"saved_fields": len(SCENARIO_SETTING_FIELDS), "paired_decisions": 8, "restarts_per_edition": 2}
+
+
+def verify_two_restarts(root, logs, edition):
+    processes = set()
+    for log in logs:
+        content = verify_file(root, log).read_bytes()
+        started = set(re.findall(rb"Started server process \[(\d+)\]", content))
+        stopped = set(re.findall(rb"Finished server process \[(\d+)\]", content))
+        require(len(started) == 1 and started == stopped, f"Missing clean shutdown in the installed {edition} run")
+        processes.update(started)
+    require(len(logs) == len(processes) == 3, f"Expected three installed {edition} processes")
+
+
+def verify_spec_completion_coverage(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / SPEC_COMPLETION_COVERAGE)
+    field = SPEC_COVERAGE_BOARD_FIELD
+    gate = GATE_PREFIX + "sdlc_coverage_and_tasks"
+    related = {gate, SETTING_PREFIX + field}
+    require(set(report["gate_ids"]) == related
+            and {key for key, row in gates.items() if SPEC_COMPLETION_COVERAGE in row["test_evidence"].split("; ")} == related
+            and {key for key, row in entries.items() if SPEC_COMPLETION_COVERAGE in row["evidence"]}
+            == related | SPEC_COMPLETION_ROUTES, "Spec completion coverage lacks its Board, transition or REST links")
+    contract = json.loads(gates[gate]["baseline_contract"])
+    require(contract["board_controls"][field] is False and contract["spec_overrides"] == [SPEC_COVERAGE_OVERRIDE],
+            "Spec completion coverage lost a tagged configuration source")
+    schemas = read_json(root / "inventory/baseline-openapi.json")["components"]["schemas"]
+    require(all(SPEC_COVERAGE_OVERRIDE in schemas[name]["properties"] for name in ("SpecUpdate", "SpecResponse")),
+            "The tagged Spec API does not expose the coverage override")
+
+    release = read_json(root / "inventory/r5-task-threshold-labels-verification.json")
+    paired = read_json(root / SCENARIO_BOARD_POLICIES)
+    require(report["lite_wheel"] == release["wheel"] and report["lite_source_commit"] == release["source_commit"]
+            and report["tagged_wheels"] == paired["tagged_wheels"] and report["tagged_commits"] == paired["tagged_commits"]
+            and report["original_stores_used"] is False, "Spec completion coverage used different packages or stores")
+    baseline = git("show", f"{report['tagged_commits']['core']}:{SPEC_COMPLETION_SOURCE}")
+    current = git("show", f"{release['source_commit']}:src/core/services/main.py")
+    tagged_method = SourceDeclarations(lambda _: baseline.replace(b"from okto_pulse.core.", b"from core."), "core")
+    installed_method = SourceDeclarations(lambda _: current, "core")
+    require(ast.dump(tagged_method.declaration("services/main.py", SPEC_COMPLETION_METHOD)[1])
+            == ast.dump(installed_method.declaration("services/main.py", SPEC_COMPLETION_METHOD)[1])
+            and report["installed_diagnostics"] == spec_completion_diagnostics(current)[1],
+            "The installed native Spec coverage and pending-Task predicates have a source delta")
+
+    outcomes = report["outcomes"]
+    reasons = {"edited_before": "coverage_incomplete", "control_override": None, "edited_after_restart": None,
+               "edited_pending": "cards_incomplete", "control_after_restart": "coverage_incomplete",
+               "edited_restored": "coverage_incomplete"}
+    require(outcomes == {case: {"reason": reason, "http": 409 if reason else 200,
+                                "status": "in_progress" if reason else "done", "status_history": int(reason is None),
+                                "spec_override": case == "control_override", "coverage_facts_preserved": True}
+                         for case, reason in reasons.items()}, "Spec coverage or pending-Task outcomes differ")
+    require(report["editions"].keys() == {"tagged", "lite"}, "Missing installed Spec coverage edition")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, capture in report["editions"].items():
+            runtime = read_json(verify_file(root, capture["observed"]))
+            packages = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
+            require(runtime["decisions"] == outcomes and runtime["original_stores_used"] is False
+                    and [item["proof"] for item in runtime["packages"]] == list(packages)
+                    and all(item["package_members"] > 0 for item in runtime["packages"]),
+                    f"Spec coverage installation differs for {edition}")
+            raw = read_json(verify_file(root, capture["http"]))
+            for name, reason in reasons.items():
+                before, preview, move, after = (raw[f"{name}.{step}"] for step in ("before", "preview", "move", "after"))
+                edge, = [item for item in preview["body"]["allowed_transitions"] if item["to_status"] == "done"]
+                require(move["status"] == outcomes[name]["http"] and after["body"]["status"] == outcomes[name]["status"]
+                        and before["body"][SPEC_COVERAGE_OVERRIDE] == outcomes[name]["spec_override"],
+                        f"Spec completion details differ for {edition} {name}")
+                if reason:
+                    detail = move["body"]["detail"]
+                    require(edge["blocked_reason"].startswith(reason + ":") and before["body"] == after["body"]
+                            and detail["code"] == reason and detail["details"]["gate_type"] == "spec_completion"
+                            and detail["details"]["blocked_transition"] == "done"
+                            and detail["details"]["entity_id"] == before["body"]["id"],
+                            f"Spec typed refusal or stored state differs for {edition} {name}")
+                else:
+                    require(edge["blocked_reason"] is None, f"Spec preview remained blocked for {edition} {name}")
+            initial = raw["edited.settings"]["body"]["settings"]
+            require(initial[field] is False and raw["edited.reloaded"]["body"]["settings"] == {**initial, field: True}
+                    and raw["edited.restored"]["body"]["settings"] == initial
+                    and raw["control.reloaded"]["body"]["settings"] == raw["control.settings"]["body"]["settings"]
+                    and raw["previous_success"]["body"]["status"] == "done",
+                    f"Spec completion coverage settings or prior success did not survive restart for {edition}")
+            verify_two_restarts(root, capture["process_logs"], edition)
+    return {"paired_decisions": len(reasons), "typed_diagnostics": len(contract["native_diagnostics"]),
+            "completed_per_edition": sum(reason is None for reason in reasons.values())}
 
 
 def verify_card_overlap_policy(root, gates, entries, *, verify_artifacts):

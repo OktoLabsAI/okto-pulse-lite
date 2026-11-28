@@ -554,7 +554,8 @@
         "inventory/r5-bug-regression-severity-verification.json",
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-spec-completion-coverage-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/agents": {
@@ -3719,7 +3720,8 @@
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-code-evidence-remediation-verification.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-spec-completion-coverage-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
@@ -12274,7 +12276,8 @@
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-planning-exception-precedence-verification.json",
         "inventory/r5-test-card-coverage-policy-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-spec-completion-coverage-restart.json"
       ]
     },
     "board_setting:skip_test_evidence_global": {
@@ -71109,7 +71112,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.validate_completion_gates": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-gate-source-references.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/main.py#StoryService._propagate_story_mockups": {
@@ -72138,7 +72142,8 @@
         "inventory/r5-sdlc-transition-verification.json",
         "inventory/r5-spec-cognitive-policy-restart.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-spec-completion-coverage-restart.json"
       ]
     },
     "gate_contract:sdlc_execution_readiness": {

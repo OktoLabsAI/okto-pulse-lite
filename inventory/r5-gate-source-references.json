@@ -1724,6 +1724,16 @@
         {
           "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
           "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11574",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.validate_completion_gates",
+          "declaration_line": 11574,
+          "declaration_end": 11693,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.validate_completion_gates"
+          ]
         }
       ],
       "tests": [
@@ -3288,6 +3298,9 @@
     "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.submit_spec_validation": [
       "gate_contract:spec_validation"
     ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.validate_completion_gates": [
+      "gate_contract:sdlc_coverage_and_tasks"
+    ],
     "gate_candidates:core:src/okto_pulse/core/services/main.py#_board_cognitive_readiness_policy": [
       "gate_contract:cognitive_readiness"
     ],
@@ -3333,13 +3346,13 @@
   },
   "counts": {
     "normalized_contracts": 62,
-    "declaration_anchors": 221,
+    "declaration_anchors": 222,
     "module_anchors": 18,
     "board_settings": 58,
     "board_settings_with_lexical_lookup": 52,
     "board_setting_service_mentions": 1813,
     "board_setting_test_mentions": 2781,
     "gate_candidates": 1166,
-    "gate_candidates_with_direct_anchors": 43
+    "gate_candidates_with_direct_anchors": 44
   }
 }

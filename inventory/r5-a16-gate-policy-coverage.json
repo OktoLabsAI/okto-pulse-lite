@@ -800,17 +800,21 @@
     },
     "gate_contract:sdlc_coverage_and_tasks": {
       "typed_board_paths": [
-        "skip_cognitive_consolidation"
+        "skip_cognitive_consolidation",
+        "skip_test_coverage_global"
       ],
       "stored_board_defaults": {},
       "global_defaults": {},
-      "entity_override": null,
+      "entity_override": [
+        "skip_test_coverage"
+      ],
       "configuration_source": null,
       "planning_component": null,
       "existing_evidence": [
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
-        "inventory/r5-spec-cognitive-policy-restart.json"
+        "inventory/r5-spec-cognitive-policy-restart.json",
+        "inventory/r5-spec-completion-coverage-restart.json"
       ]
     },
     "gate_contract:sdlc_execution_readiness": {

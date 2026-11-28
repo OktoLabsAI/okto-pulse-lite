@@ -13,19 +13,24 @@ import sys
 from types import ModuleType
 
 from lite_baseline_inventory import BASELINES, ROOT, git, write_json
-from lite_operational_gate_inventory import SCENARIO_BOARD_POLICIES
+from lite_operational_gate_inventory import SCENARIO_BOARD_POLICIES, SourceDeclarations
 
 
 CENSUS = "inventory/r5-sdlc-transition-census.json"
 VERIFICATION = "inventory/r5-sdlc-transition-verification.json"
 REFINEMENT_COGNITIVE_POLICY = "inventory/r5-refinement-cognitive-policy-restart.json"
 SPEC_COGNITIVE_POLICY = "inventory/r5-spec-cognitive-policy-restart.json"
+SPEC_COMPLETION_COVERAGE = "inventory/r5-spec-completion-coverage-restart.json"
 CARD_COGNITIVE_POLICY = "inventory/r5-card-cognitive-readiness-restart.json"
 TASK_VALIDATION_SWITCH = "inventory/r5-task-validation-switch-restart.json"
 TRANSITION_GATE_PREFIX = "gate_contract:sdlc_"
 DOMAIN = "core/domain"
 REGISTRY_SOURCE = f"{DOMAIN}/sdlc_registry.py"
 ENUM_SOURCE = f"{DOMAIN}/enums.py"
+SPEC_COMPLETION_SOURCE = "src/okto_pulse/core/services/main.py"
+SPEC_COMPLETION_METHOD = "SpecService.validate_completion_gates"
+SPEC_COVERAGE_BOARD_FIELD = "skip_test_coverage_global"
+SPEC_COVERAGE_OVERRIDE = "skip_test_coverage"
 AUTHORIZED_ADDITIONS = {
     "ideation:draft->evaluating": ("M03", "ideation:approved->evaluating"),
     "ideation:evaluating->draft": ("M03", "ideation:review->draft"),
@@ -43,7 +48,7 @@ TRANSITION_UI = {
 }
 TRANSITION_BOARD_CONTROLS = {
     "completion": ("skip_cognitive_consolidation",),
-    "coverage_and_tasks": ("skip_cognitive_consolidation",),
+    "coverage_and_tasks": ("skip_cognitive_consolidation", SPEC_COVERAGE_BOARD_FIELD),
     "ideation_done": ("require_ideation_ambiguity_gate", "max_ideation_ambiguity"),
     "refinement_done": ("require_refinement_ambiguity_gate", "max_refinement_ambiguity", "skip_cognitive_consolidation"),
     "spec_validation": ("require_spec_validation",),
@@ -52,7 +57,7 @@ TRANSITION_BOARD_CONTROLS = {
 }
 TRANSITION_RUNTIME_EVIDENCE = {
     "completion": (CARD_COGNITIVE_POLICY, TASK_VALIDATION_SWITCH),
-    "coverage_and_tasks": (SPEC_COGNITIVE_POLICY,),
+    "coverage_and_tasks": (SPEC_COGNITIVE_POLICY, SPEC_COMPLETION_COVERAGE),
     "refinement_done": (REFINEMENT_COGNITIVE_POLICY,),
     "test_scenario_progression": (SCENARIO_BOARD_POLICIES,),
 }
@@ -179,8 +184,29 @@ def compare_registries(baseline_states: dict, baseline_edges: dict, states: dict
     return additions
 
 
+def spec_completion_diagnostics(source):
+    declarations = SourceDeclarations(lambda _: source, "src/okto_pulse/core")
+    _, method = declarations.declaration("services/main.py", SPEC_COMPLETION_METHOD)
+    nodes = list(ast.walk(method))
+    if not (any(isinstance(node, ast.Constant) and node.value == SPEC_COVERAGE_BOARD_FIELD for node in nodes)
+            and any(isinstance(node, ast.Attribute) and node.attr == SPEC_COVERAGE_OVERRIDE for node in nodes)):
+        raise ValueError("Tagged Spec completion has different coverage controls")
+    contracts = []
+    for call in nodes:
+        if not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name) or call.func.id != "GateContractError":
+            continue
+        fields = {keyword.arg: keyword.value.value for keyword in call.keywords if isinstance(keyword.value, ast.Constant)}
+        if fields.get("gate_type") != "spec_completion" or fields.get("blocked_transition") != "done":
+            raise ValueError("Tagged Spec completion emits a different gate diagnostic")
+        contracts.append({"code": fields["code"], "gate_type": fields["gate_type"], "line": call.lineno})
+    if len(contracts) != 2 or {item["code"] for item in contracts} != {"coverage_incomplete", "cards_incomplete"}:
+        raise ValueError("Tagged Spec completion has a different set of diagnostic codes")
+    return method.lineno, sorted(contracts, key=lambda item: item["line"])
+
+
 def transition_gate_rows(
     registry_source: bytes, pinned_edges: dict, board_settings: list[dict], tests: dict[str, dict],
+    *, spec_completion_source: bytes,
 ) -> list[dict]:
     """Index the registry labels and their exact transition contracts in the gate matrix."""
     gate_lines = {}
@@ -188,6 +214,7 @@ def transition_gate_rows(
         if isinstance(node, ast.keyword) and node.arg == "gate" and isinstance(node.value, ast.Constant):
             gate_lines.setdefault(node.value.value, node.lineno)
     indexed_settings = {row["setting"]: json.loads(row["baseline_contract"]) for row in board_settings}
+    spec_completion_line, completion_diagnostics = spec_completion_diagnostics(spec_completion_source)
     rows = []
     gate_labels = {contract["gate"] for contract in pinned_edges.values()} - {"none"}
     if gate_labels != TRANSITION_TESTS.keys():
@@ -210,18 +237,19 @@ def transition_gate_rows(
             "core:src/okto_pulse/core/services/test_scenario_lifecycle.py" if scenario
             else "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py"
         )
+        services = [schema, engine]
+        contract = {"scope": "entity lifecycle transition", "retained_edges": retained,
+                    "board_controls": settings, "approved_lite_edges": additions}
+        if label == "coverage_and_tasks":
+            services.append(f"core:{SPEC_COMPLETION_SOURCE}:{spec_completion_line}")
+            contract.update(spec_overrides=[SPEC_COVERAGE_OVERRIDE], native_diagnostics=completion_diagnostics)
         rows.append({
             "id": TRANSITION_GATE_PREFIX + label,
             "setting": label,
             "schema": schema,
-            "baseline_contract": json.dumps({
-                "scope": "entity lifecycle transition",
-                "retained_edges": retained,
-                "board_controls": settings,
-                "approved_lite_edges": additions,
-            }, sort_keys=True),
+            "baseline_contract": json.dumps(contract, sort_keys=True),
             "ui_references": json.dumps(sorted(TRANSITION_UI[entity] for entity in public_entities)),
-            "service_reference_candidates": json.dumps([schema, engine]),
+            "service_reference_candidates": json.dumps(services),
             "test_reference_candidates": json.dumps(transition_test_references(label, tests)),
             "disposition": "MODIFY" if additions else "KEEP",
             "authority": "/".join(authorities) if additions else "DEFAULT KEEP",

@@ -327,6 +327,11 @@
         "blocked_writes_per_edition": 7,
         "completed_writes_per_edition": 2
       },
+      "spec_coverage_closeout": {
+        "paired_decisions": 6,
+        "typed_diagnostics": 2,
+        "completed_per_edition": 2
+      },
       "spec_missing_link_closeout": {
         "paired_cases": 5,
         "blocked_writes_per_edition": 4,
@@ -450,14 +455,14 @@
     },
     "gate_source_references": {
       "normalized_contracts": 62,
-      "declaration_anchors": 221,
+      "declaration_anchors": 222,
       "module_anchors": 18,
       "board_settings": 58,
       "board_settings_with_lexical_lookup": 52,
       "board_setting_service_mentions": 1813,
       "board_setting_test_mentions": 2781,
       "gate_candidates": 1166,
-      "gate_candidates_with_direct_anchors": 43,
+      "gate_candidates_with_direct_anchors": 44,
       "direct_test_execution": {
         "contracts_with_exact_pytest_selectors": 62,
         "contracts_without_exact_pytest_selectors": 0,
@@ -784,7 +789,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 400,
+  "distinct_evidence_paths": 401,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

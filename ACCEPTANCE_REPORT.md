@@ -8551,3 +8551,22 @@ read-only inspection. Both checkpoints used temporary copies. This adds
 graph storage evidence for A02, A03, A04, A87 and A92.
 [Grafx object inventory](inventory/grafx_schema_objects.csv) ·
 [Installed catalog replay](inventory/r5-grafx-schema-object-inventory.json).
+
+### Spec completion test coverage and unfinished Tasks
+
+The SDLC matrix now records the Board's `skip_test_coverage_global` and
+the Spec's `skip_test_coverage` on the In Progress to Done gate. The
+matrix binds both typed `spec_completion` errors to the original Core
+method. Its syntax matches the current method after package relocation.
+
+Both installed editions returned the same six decisions. A saved Spec
+override and a saved Board bypass each allowed closeout with the test
+scenario coverage missing. An unfinished required Task still returned
+`cards_incomplete` in the Board with the bypass. The control Board kept
+returning `coverage_incomplete`. Restoring the Board setting reactivated
+that refusal after the next restart and preserved the previously completed
+Spec. Each refusal preserved the Spec and its status history.
+
+The replay used disposable fixtures and the native subject seal. This adds
+evidence for A02, A16 and A92.
+[Installed Spec coverage replay](inventory/r5-spec-completion-coverage-restart.json).

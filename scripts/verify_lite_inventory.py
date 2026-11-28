@@ -64,7 +64,7 @@ from lite_operational_gate_inventory import (
     operational_gate_rows, operational_gate_sources,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
-from lite_sdlc_transition_census import REGISTRY_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows
+from lite_sdlc_transition_census import REGISTRY_SOURCE, SPEC_COMPLETION_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows
 from verify_lite_file_delta import (
     FILE_REVIEW,
     SOURCE_PROOF_FIELDS,
@@ -328,11 +328,12 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
 
 def verify_transition_gate_inventory(
     gates: dict[str, dict], baseline_registry: bytes, census: dict, baseline_settings: dict, tests: dict[str, dict],
+    *, spec_completion_source: bytes,
 ) -> int:
     rows = transition_gate_rows(
         baseline_registry, census["pinned_transitions"],
         [row for identity, row in gates.items() if identity.startswith("board_setting:")],
-        tests,
+        tests, spec_completion_source=spec_completion_source,
     )
     same_ids("Pinned SDLC gate labels", (row["id"] for row in rows), (
         identity for identity in gates if identity.startswith(TRANSITION_GATE_PREFIX)
@@ -3198,6 +3199,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     transition_gate_count = verify_transition_gate_inventory(
         gates, pinned_source(f"src/okto_pulse/{REGISTRY_SOURCE}"), sdlc_census, board_fields,
         snapshots["test_baseline"],
+        spec_completion_source=pinned_source(SPEC_COMPLETION_SOURCE),
     )
     planning_gate_count = verify_planning_gate_inventory(
         gates, document(Path(INSTALLED_PLANNING_GATES_EVIDENCE).name), origins["core"]["git_commit"],

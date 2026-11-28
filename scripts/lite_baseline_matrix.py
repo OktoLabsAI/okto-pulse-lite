@@ -25,7 +25,7 @@ from lite_operational_gate_inventory import (
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
     CARD_COGNITIVE_POLICY, ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
-    TASK_VALIDATION_SWITCH, read_registry, transition_gate_rows,
+    SPEC_COMPLETION_COVERAGE, SPEC_COMPLETION_SOURCE, TASK_VALIDATION_SWITCH, read_registry, transition_gate_rows,
 )
 
 
@@ -223,7 +223,7 @@ GATE_TEST_EVIDENCE = {
     },
     "board_setting:skip_test_coverage_global": (
         f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}; "
-        f"{TEST_CARD_COVERAGE_POLICY_EVIDENCE}"
+        f"{TEST_CARD_COVERAGE_POLICY_EVIDENCE}; {SPEC_COMPLETION_COVERAGE}"
     ),
     "board_setting:skip_code_evidence_coverage_global": BOARD_COVERAGE_OVERRIDE_EVIDENCE,
     "board_setting:design_system_gate_mode": (
@@ -5491,7 +5491,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     registry_source = (pinned_source / REGISTRY_SOURCE).read_bytes()
     _, pinned_edges = read_registry(registry_source, (pinned_source / ENUM_SOURCE).read_bytes())
     tests = {row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")}
-    rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows, tests))
+    rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows, tests,
+                                    spec_completion_source=(snapshots / "okto-pulse-core" / SPEC_COMPLETION_SOURCE).read_bytes()))
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 
