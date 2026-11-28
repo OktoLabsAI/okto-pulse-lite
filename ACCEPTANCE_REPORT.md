@@ -7562,3 +7562,27 @@ The Lite move already preserves the string-valued severity. The replay
 used disposable stores. A16 remains partial across other configurable
 gate decisions.
 [Board policy coverage and paired Bug observations](inventory/r5-a16-gate-policy-coverage.json).
+
+### Installed Lite-only REST destinations
+
+The current Lite CLI exercised eight added operations in 26 HTTP cases
+on a disposable home. An assigned agent read a paginated activity feed
+and marked one mention as seen. Repetition did not create another seen
+record. The requests checked missing and unassigned credentials and
+rejected a cursor reused with a different activity filter.
+
+The same package returned the architecture authoring schema, attributed
+one Spec mockup annotation to the local operator and copied the selected
+mockup and answered Q&A to a Card. Repetition did not duplicate the
+mockup. A read-only Card snapshot rejected annotation. Activity, mention
+history and summary, schema, annotation, copied mockup and Q&A comment
+matched after restart.
+
+Two current installed-package integration tests reconfirmed Board and Spec
+scope progress and bound Amendment coverage confirmation. The earlier
+live records show non-empty Board and Spec progress across restart and
+confirmation advancing Path B from `coverage_pending` to `path_b_ready`.
+The matrix now links behavioral evidence to all eleven Lite-only routes
+that previously had contract evidence alone. Five inherited Community
+routes still lack a qualifying positive replay, so A03 remains partial.
+[Installed Lite REST evidence](inventory/r5-lite-added-rest-replay.json).

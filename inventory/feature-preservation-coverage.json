@@ -3674,7 +3674,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/analytics/metrics": {
@@ -3688,7 +3689,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies": {
@@ -3703,28 +3705,32 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions/summary": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown": {
@@ -3848,35 +3854,40 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/me/mentions/seen": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lite-added-rest-replay.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions": {

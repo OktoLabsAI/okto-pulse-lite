@@ -241,6 +241,14 @@
       },
       "board_settings_frontend_tests": 134
     },
+    "added_rest_replay": {
+      "qualified_lite_operations": 11,
+      "live_cli_operations": 8,
+      "current_wheel_integration_operations": 3,
+      "http_cases": 26,
+      "stable_readbacks": 7,
+      "remaining_contract_only_lite_operations": 0
+    },
     "design_system_gate_restart": {
       "paired_cases": 9,
       "restart_cases_per_edition": 6,
@@ -411,7 +419,7 @@
     "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 357,
+  "distinct_evidence_paths": 358,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

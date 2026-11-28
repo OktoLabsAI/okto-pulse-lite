@@ -79,6 +79,7 @@ from verify_lite_code_traceability_rest import (
     verify_code_traceability_rest, verify_target_execution_credential_replay,
 )
 from verify_lite_cognitive_rest import verify_cognitive_inventory_replay, verify_cognitive_rest
+from verify_lite_added_rest_replay import verify_lite_added_rest_replay
 from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
 from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
 from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
@@ -2933,6 +2934,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     a16_gate_policy_coverage = verify_a16_gate_coverage(
         root, gates, entries, verify_artifacts=verify_replay_artifacts,
     )
+    added_rest_replay = verify_lite_added_rest_replay(root, entries, matrix, verify_artifacts=verify_replay_artifacts)
     bug_learning_board_policy = verify_bug_learning_board_policy(
         root, gates, entries, verify_artifacts=verify_replay_artifacts,
     )
@@ -2989,6 +2991,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "spec_cancellation_keyboard": spec_cancellation_keyboard,
             "bug_learning_board_policy": bug_learning_board_policy,
             "a16_gate_policy_coverage": a16_gate_policy_coverage,
+            "added_rest_replay": added_rest_replay,
             "design_system_gate_restart": design_system_gate_restart,
             "board_settings_help_keyboard": board_settings_help_keyboard,
             **rest_contracts,
