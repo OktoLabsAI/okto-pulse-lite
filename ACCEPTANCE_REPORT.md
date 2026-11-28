@@ -7440,3 +7440,18 @@ wheel that ran it via its committed preservation record. The wider
 A02, A03, A04, A16, A62 and A92 criteria remain
 open.
 [Current installed wheel replay](inventory/r5-current-wheel-preservation.json).
+
+### Installed Design System gate after restart
+
+The tagged application and the current Lite wheel matched in nine mockup
+writes across two disposable Boards. The edited Board remained pinned to
+Design System revision 1 after the catalog advanced to revision 2.
+Both editions kept the Off and Advisory outcomes and preserved one
+advisory audit tied to the original mockup.
+
+After restart, Blocking rejected a missing binding, a wrong identity,
+the unpinned catalog revision and an edit without evidence. Each refusal
+preserved the Spec revision and mockup list. An edit with evidence for
+the pinned revision persisted, and the Off control Board still admitted
+an unbound mockup. The wider A16 criterion remains partial.
+[Installed gate replay](inventory/r5-design-system-gate-restart-parity.json).

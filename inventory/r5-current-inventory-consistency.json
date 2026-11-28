@@ -220,6 +220,12 @@
       "restart_cases_per_edition": 3,
       "a16_status": "PARTIAL"
     },
+    "design_system_gate_restart": {
+      "paired_cases": 9,
+      "restart_cases_per_edition": 6,
+      "blocked_writes_per_edition": 4,
+      "advisory_audit_rows_per_edition": 1
+    },
     "board_settings_help_keyboard": {
       "tested_editions": 2,
       "viewports_per_edition": 2,
@@ -363,7 +369,7 @@
     "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 353,
+  "distinct_evidence_paths": 354,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

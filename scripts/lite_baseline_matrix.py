@@ -203,7 +203,10 @@ GATE_TEST_EVIDENCE = {
         f"{TEST_CARD_COVERAGE_POLICY_EVIDENCE}"
     ),
     "board_setting:skip_code_evidence_coverage_global": BOARD_COVERAGE_OVERRIDE_EVIDENCE,
-    "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
+    "board_setting:design_system_gate_mode": (
+        "inventory/r5-design-system-gate-settings-verification.json; "
+        "inventory/r5-design-system-gate-restart-parity.json"
+    ),
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}; "
         f"{PUBLIC_GATE_METADATA_EVIDENCE}; {EVIDENCE_V2_CURRENTNESS}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}"

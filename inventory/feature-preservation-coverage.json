@@ -11591,6 +11591,7 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-design-system-gate-settings-verification.json",
+        "inventory/r5-design-system-gate-restart-parity.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
@@ -71427,6 +71428,7 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-design-system-gate-settings-verification.json",
+        "inventory/r5-design-system-gate-restart-parity.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
       ]
