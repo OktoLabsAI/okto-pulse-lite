@@ -1,5 +1,6 @@
 """Verify the installed Excalidraw import keyboard and data round trip."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 from xml.etree import ElementTree
@@ -7,6 +8,7 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_standard_followups import require, verify_file
+from verify_lite_story_form_accessibility import CONTRACT, FRONTEND, verify_served_frontend
 
 
 EVIDENCE = Path("inventory/r5-excalidraw-import-keyboard.json")
@@ -23,6 +25,11 @@ VIEWPORTS = (1440, 390)
 def verify_excalidraw_import_keyboard(root, matrix, *, verify_artifacts):
     report = json.loads((root / EVIDENCE).read_bytes())
     commit = report["source_commit"]
+    rebuilt = report["rebuilt_wheels"]
+    control = report["control_source_commit"]
+    require(git("rev-parse", f"{control}:src/{FRONTEND.rstrip('/')}") ==
+            git("rev-parse", f"{report['previous_commit']}:src/{FRONTEND.rstrip('/')}"),
+            "The rebuilt control used a different historical frontend")
     changed = set(git("diff", "--name-only", report["previous_commit"], commit, "--", "frontend/src")
                   .decode().splitlines())
     require(changed == set(report["source_blobs"]) == SOURCE_AUTHORITY.keys(),
@@ -51,7 +58,10 @@ def verify_excalidraw_import_keyboard(root, matrix, *, verify_artifacts):
                         "Corrected form lost its keyboard interaction or native import result")
         if verify_artifacts:
             raw = json.loads(verify_file(root, report["observations"][edition]).read_bytes())
-            require(raw == capture, f"Raw Excalidraw capture differs in {edition}")
+            require(raw["runs"] == capture["runs"] and raw["restart_readbacks"] == capture.get("restart_readbacks", 0)
+                    and raw["wheel"] == rebuilt[edition] and raw["source_commit"] == (commit if fixed else control)
+                    and raw["original_stores_used"] is False and raw["installed_package_members"] > 0,
+                    f"Raw Excalidraw capture differs in {edition}")
 
     package = report["package"]
     require(report["browser"]["fixed"]["restart_readbacks"] == len(VIEWPORTS)
@@ -60,35 +70,33 @@ def verify_excalidraw_import_keyboard(root, matrix, *, verify_artifacts):
             and package["http_manifest_entries"] == 79 and package["diagram_modules"] == 27,
             "Persistent readback or bundled resources are missing from the installed import evidence")
     if verify_artifacts:
-        for proof in (package["diagram_source"], *report["runners"], *report["screenshots"].values()):
+        for proof in report["runners"]:
+            source = (root / proof["path"]).read_text(encoding="utf-8")
+            require(sha256(source.encode()).hexdigest() == proof["sha256_lf"],
+                    f"Excalidraw runner changed: {proof['path']}")
+        for proof in report["screenshots"].values():
             verify_file(root, proof)
-        wheel = verify_file(root, report["wheel"])
-        prior_wheel = verify_file(root, report["prior_wheel"])
-        prefix = "pulse_lite/frontend_dist/"
-        dist_info = "okto_pulse_lite-0.4.3.dist-info/"
-        metadata = package["build_metadata_changes"]
-        require(set(metadata) == {"METADATA", "WHEEL"}
-                and all(value.startswith("Metadata-Version: ") for value in metadata["METADATA"])
-                and all(value.startswith("Generator: hatchling ") for value in metadata["WHEEL"]),
-                "The wheel metadata changed beyond the build generator and metadata format version")
-        generated = {dist_info + name for name in (*metadata, "RECORD")}
+        diagram_source = json.loads(verify_file(root, package["diagram_source"]).read_bytes())
+        require(diagram_source["candidate_bundle_git_tree"] == package["frontend_tree"]
+                and len(diagram_source["resources"]) == package["diagram_modules"],
+                "The Excalidraw module comparison used a different frontend bundle")
+        wheel = verify_file(root, rebuilt["fixed"])
+        prior_wheel = verify_file(root, rebuilt["control"])
+        record = "okto_pulse_lite-0.4.3.dist-info/RECORD"
+        served = json.loads(verify_file(root, package["served_assets"]).read_bytes())
         with ZipFile(prior_wheel) as before, ZipFile(wheel) as after:
             prior_members, members = set(before.namelist()), set(after.namelist())
-            packaged = {name for name in members if name.startswith(prefix)}
-            ordinary = members - packaged - generated
+            packaged = {name for name in members if name.startswith(FRONTEND)}
+            ordinary = members - packaged - {record}
             require(len(packaged) == package["packaged_files"] == 80
-                    and ordinary == {name for name in prior_members - generated if not name.startswith(prefix)}
-                    and len(ordinary) == package["non_frontend_files_identical"]
+                    and ordinary == {name for name in prior_members - {record} if not name.startswith(FRONTEND)}
+                    and len(ordinary) == package["rebuilt_non_frontend_files_identical"]
                     and all(before.read(name) == after.read(name) for name in ordinary),
                     "The rebuilt import package changed a non-frontend payload member")
-            for name, (old, new) in metadata.items():
-                original = before.read(dist_info + name)
-                require(original.count(old.encode()) == 1
-                        and original.replace(old.encode(), new.encode()) == after.read(dist_info + name),
-                        f"Unverified wheel build metadata difference in {name}")
-        served = json.loads(verify_file(root, package["served_assets"]).read_bytes())
-        require(served["wheel"] == report["wheel"] and len(served["served_files"]) == package["http_manifest_entries"],
-                "The installed browser proof must use the rebuilt wheel")
+            require(before.read(CONTRACT) == git("show", f"{control}:src/{CONTRACT}")
+                    and after.read(CONTRACT) == git("show", f"{commit}:src/{CONTRACT}"),
+                    "A rebuilt Excalidraw frontend manifest differs from its source")
+            verify_served_frontend(after, served, rebuilt["fixed"], package["http_manifest_entries"])
         cases = ElementTree.parse(verify_file(root, report["vitest"]["junit"])).findall(".//testcase")
         require(len(cases) == report["vitest"]["passed"] == 38
                 and all(child.tag not in {"failure", "error", "skipped"} for case in cases for child in case),

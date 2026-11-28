@@ -20,9 +20,12 @@ Fresh New Story accessibility observations, package checks and JUnit
 results are now stored in the repository too. The replay rebuilt both
 historical Story packages from their recorded source commits and
 preserved the previous archive digests for earlier evidence references.
-Full artifact verification passes the recovered Story section and
-stops on the missing control observation for keyboard import in
-Excalidraw.
+The keyboard import replay in Excalidraw also has fresh captures,
+observations and test results in the repository. Both native imports
+retained their diagram metadata and JSON payload after restart. The
+strict inventory verification passes the recovered Story and Excalidraw
+sections and now stops on a missing SQLite backup manifest from the
+previous installation smoke run.
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the

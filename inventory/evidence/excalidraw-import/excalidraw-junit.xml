@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="38" failures="0" errors="0" time="28.5454768">
+    <testsuite name="src/hooks/__tests__/useDialogFocusTrap.test.tsx" timestamp="2026-11-28T23:49:01.765Z" hostname="Alienware_m15" tests="2" failures="0" errors="0" skipped="0" time="0.5848409">
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; preserves focus deliberately set inside the dialog before the initial frame" time="0.3671776">
+        </testcase>
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; sets initial focus, wraps Tab in both directions, and restores the opener" time="0.2123105">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/architecture/__tests__/ArchitectureTab.test.tsx" timestamp="2026-11-28T23:49:01.780Z" hostname="Alienware_m15" tests="32" failures="0" errors="0" skipped="0" time="26.864085">
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; keeps the authored draft after an external version and requires review before saving" time="7.5986301">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; preserves a dirty selected design when the authoritative list removes it" time="1.1740463">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; recovers only the read after a confirmed save whose detail request fails" time="6.3182202">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; loads architecture once when parent passes an inline onChanged callback" time="0.1275697">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; recovers a confirmed create without another POST even when its version is below the old selection" time="0.2255076">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; keeps an uncertain creation blocked until the resource list is inspected and the attempt discarded" time="0.2523704">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; recovers only the list after a confirmed delete and sends the reviewed version" time="0.1025184">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; preserves import input across an external change and imports once on the explicitly reviewed base" time="0.4080881">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; moves focus to Refresh when a confirmed import closes" time="3.3493648">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; discards late creation results after a parent identity change" time="0.1260873">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; retains an uncommitted entity form across an external revision" time="0.147812">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; does not retry an unconfirmed write or infer success from matching content" time="0.1344661">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; ignores a confirmed save received after architecture access was denied" time="0.082205">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; does not publish a late save into another parent workspace" time="0.0962951">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; does not notify onChanged for a pure read so the parent modal never remounts it" time="0.0929737">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders card architecture as a read-only snapshot with copy refresh" time="0.9189763">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; refreshes a visible Card snapshot on revision without notifying a mutation" time="0.7825465">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; defers Card architecture list and effective-resource reads while hidden" time="0.0234706">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; ignores a late architecture list from another Card" time="0.0324502">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; clears a Card snapshot after a denied list refresh" time="0.0496975">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders inherited effective architecture as read-only with provenance" time="0.8686075">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; shows labeled architecture fields and parent mockup screens" time="0.1449925">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; adds catalog components as entities linked to the selected diagram" time="0.054245">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; saves new catalog entities with an empty boundaries array" time="0.0762843">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; edits and saves boundaries as the same ordered array sent to validation" time="1.9450852">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; shows backend architecture design warnings in the UI" time="0.5110721">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders structured topology warnings with an element focus action" time="0.0082466">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders entity-scoped structured topology warnings without a broken focus action" time="0.0037808">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders current authoring warnings separately from structured critic findings" time="0.0032264">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; keeps the selected diagram payload visible after saving a new version" time="0.0842305">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; requires explicit acknowledgement before saving structured architecture warnings" time="0.5062512">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; sends acknowledgement keys when saving reviewed structured warnings" time="0.6089029">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx" timestamp="2026-11-28T23:49:01.816Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="1.0965509">
+        <testcase classname="src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx" name="ExcalidrawImportDialog &gt; moves focus into the named dialog and returns it after Escape" time="0.5965932">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx" name="ExcalidrawImportDialog &gt; parses JSON and calls onImport with title and payload" time="0.100228">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx" name="ExcalidrawImportDialog &gt; surfaces normalization warnings from onValidate and proceeds with import" time="0.220276">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx" name="ExcalidrawImportDialog &gt; blocks Import button and shows suggested_fixes when validation rejects payload" time="0.1737769">
+        </testcase>
+    </testsuite>
+</testsuites>

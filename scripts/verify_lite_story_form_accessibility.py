@@ -79,15 +79,19 @@ def verify_story_form_accessibility(root, matrix, *, verify_artifacts):
             require(len(members - changed) == package["non_frontend_files_identical"]
                     and changed == set(package["different_non_frontend_files"]),
                     "The Story wheels differ outside their frontend and recorded wheel metadata")
-            manifest = json.loads(fixed.read(CONTRACT))
-            expected_assets = {row["path"]: {"size": row["size"], "sha256": row["sha256"]} for row in manifest["files"]}
-            index = fixed.read(FRONTEND + "index.html").replace(b"</head>", b'  <script src="/config.js"></script>\n</head>')
-            expected_assets["index.html"] = {"size": len(index), "sha256": sha256(index).hexdigest()}
-            require(served["wheel"] == rebuilt["fixed"] and served["served_files"] == expected_assets and len(expected_assets) == 79,
-                    "The Story HTTP assets differ from the installed frontend")
+            verify_served_frontend(fixed, served, rebuilt["fixed"], package["http_manifest_entries"])
         cases = ElementTree.parse(verify_file(root, report["vitest"]["junit"])).findall(".//testcase")
         require(len(cases) == report["vitest"]["passed"] == 19
                 and all(child.tag not in {"failure", "error", "skipped"} for case in cases for child in case),
                 "New Story test report is incomplete")
     return {"viewports": 2, "named_controls": len(FIELDS), "stories_read_back": 2,
             "focused_tests": report["vitest"]["passed"], "served_assets": package["http_manifest_entries"]}
+
+
+def verify_served_frontend(wheel, served, proof, entries):
+    manifest = json.loads(wheel.read(CONTRACT))
+    expected = {row["path"]: {"size": row["size"], "sha256": row["sha256"]} for row in manifest["files"]}
+    index = wheel.read(FRONTEND + "index.html").replace(b"</head>", b'  <script src="/config.js"></script>\n</head>')
+    expected["index.html"] = {"size": len(index), "sha256": sha256(index).hexdigest()}
+    require(served["wheel"] == proof and served["served_files"] == expected and len(expected) == entries,
+            "The HTTP assets differ from the installed frontend")
