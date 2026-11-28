@@ -11,6 +11,7 @@ const FOCUSABLE_SELECTOR = [
   'input:not([disabled])',
   'select:not([disabled])',
   'textarea:not([disabled])',
+  'details > summary:first-of-type:not([tabindex="-1"])',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
@@ -21,6 +22,8 @@ function focusableElements(container: HTMLElement): HTMLElement[] {
     if (visibility === 'hidden' || visibility === 'collapse') return false;
     for (let ancestor: HTMLElement | null = element; ancestor && ancestor !== container; ancestor = ancestor.parentElement) {
       if (getComputedStyle(ancestor).display === 'none') return false;
+      if (ancestor !== element && ancestor instanceof HTMLDetailsElement && !ancestor.open
+          && !ancestor.querySelector(':scope > summary')?.contains(element)) return false;
     }
     return true;
   });
