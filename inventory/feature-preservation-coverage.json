@@ -1,8 +1,8 @@
 {
-  "total_inventory": 32404,
+  "total_inventory": 32405,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27709,
+    "KEEP": 27710,
     "MODIFY": 4691,
     "REMOVE": 4
   },
@@ -80190,7 +80190,9 @@
     "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-architecture-first-start-gate-verification.json"
       ]
     },
     "test_baseline:community:tests/test_architecture_start_transition.py#test_removing_only_test_card_invalidates_previously_complete_approved_plan": {
@@ -124220,7 +124222,9 @@
     "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-architecture-first-start-gate-verification.json"
       ]
     },
     "test_baseline:core:tests/test_explicit_decision_projection.py#test_history_has_explicit_owned_link_and_retains_each_decisions_declared_provenance": {
@@ -192139,6 +192143,15 @@
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-closeout-gate-verification.json",
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
+      ]
+    },
+    "gate_contract:spec_architecture_classification": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-architecture-first-start-gate-verification.json",
         "inventory/r5-gate-source-references.json",
         "inventory/r5-gate-test-execution.json"
       ]

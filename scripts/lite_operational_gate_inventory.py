@@ -18,6 +18,7 @@ CARD_TARGET_RECEIPT_POLICY = "inventory/r5-card-target-receipt-policy-restart.js
 CARD_OVERLAP_POLICY = "inventory/r5-card-overlap-policy-restart.json"
 CARD_EXECUTION_RECEIPT_POLICY = "inventory/r5-card-execution-policy-restart.json"
 ARCHITECTURE_CLOSEOUT = "inventory/r5-architecture-closeout-gate-verification.json"
+ARCHITECTURE_FIRST_START = "inventory/r5-architecture-first-start-gate-verification.json"
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,7 @@ class Gate:
     configuration_ui: tuple[str, ...] = ()
     runtime_evidence: tuple[str, ...] = ()
     test_repository: str = "core"
+    additional_tests: tuple[tuple[str, tuple[str, str]], ...] = ()
 
 
 AMBIGUITY = "services/ambiguity_assessment.py"
@@ -250,6 +252,22 @@ GATES = {
         configuration_ui=("frontend/src/components/resources/ResourceGateDisclosure.tsx:19",),
         runtime_evidence=(ARCHITECTURE_CLOSEOUT,),
     ),
+    "spec_architecture_classification": Gate(
+        "Spec", "validated to in_progress on first execution",
+        "After the execution plan is complete, refuse first start until the full current architecture classification is complete.",
+        (),
+        ((MAIN, "SpecService.require_execution_contract_ready"),
+         ("services/architecture_classification.py", "ArchitectureClassificationService.review")),
+        ("tests/test_execution_contract_gate_diagnostics.py", "test_start_gate_returns_ids_and_remediation_without_changing_admission"),
+        "Native Spec move, pulse_transition start and REST architecture classifications",
+        "Preserve full-population diagnostics beyond the first page, retained Draft remediation and native first-start admission.",
+        "DEFAULT KEEP/A1-04/A1-06",
+        scope="Current Spec edition and full architecture candidate population",
+        configuration_ui=("frontend/src/components/specs/ArchitectureClassificationsPanel.tsx:92",),
+        runtime_evidence=(ARCHITECTURE_FIRST_START,),
+        additional_tests=(("community", ("tests/test_architecture_start_transition.py",
+                            "test_pending_architecture_blocks_actual_start_without_workflow_mutation")),),
+    ),
 }
 
 # Each approved dispatch serves the Lite progress store and leaves the
@@ -308,8 +326,10 @@ def operational_gate_rows(
             ref for field in fields for ref in json.loads(field["ui_references"])
         ))
         historical = dict.fromkeys(path for field in fields for path in field["test_evidence"].split("; "))
-        test_file, test_name = gate.test
-        _, test = tests[gate.test_repository].declaration(test_file.removeprefix("tests/"), test_name)
+        references = []
+        for repository, (test_file, test_name) in ((gate.test_repository, gate.test), *gate.additional_tests):
+            _, test = tests[repository].declaration(test_file.removeprefix("tests/"), test_name)
+            references.append(f"{repository}:{test_file}:{test.lineno}")
         contract = {
             "entity": gate.entity, "stage": gate.stage, "condition": gate.condition,
             "scope": gate.scope, "board_settings": {
@@ -325,7 +345,7 @@ def operational_gate_rows(
             "baseline_contract": json.dumps(contract, sort_keys=True),
             "ui_references": json.dumps(policy_refs),
             "service_reference_candidates": json.dumps(sources),
-            "test_reference_candidates": json.dumps([f"{gate.test_repository}:{test_file}:{test.lineno}"]),
+            "test_reference_candidates": json.dumps(references),
             "disposition": gate.disposition, "authority": gate.authority,
             "resulting_rule": gate.resulting_rule,
             "test_evidence": "; ".join((*historical, EVIDENCE, *gate.runtime_evidence)),

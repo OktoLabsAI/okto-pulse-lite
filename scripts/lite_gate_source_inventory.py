@@ -3,12 +3,15 @@
 from argparse import ArgumentParser
 import ast
 from collections import Counter, defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile
 
 from audit_lite_declarations import source_declarations
 from lite_baseline_inventory import BASELINES, git, tree_files
+from lite_operational_gate_inventory import ARCHITECTURE_FIRST_START
 from lite_sdlc_transition_census import TRANSITION_GATE_PREFIX
 from verify_lite_file_delta import destination, read_blobs
 from verify_lite_standard_followups import verify_file
@@ -304,12 +307,14 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
             junit[edition] = verify_file(root, run["junit"])
         if gate_test_variants(bindings, junit) != variants:
             raise ValueError("Gate test results differ from the JUnit evidence")
+    architecture_cases = verify_architecture_first_start(root, report, entries, verify_artifacts=verify_artifacts)
     _, current = gate_test_bindings(source_report, tests, "HEAD")
     return {
         "contracts_with_exact_pytest_selectors": sum(bool(identities) for identities in contracts.values()),
         "contracts_without_exact_pytest_selectors": sum(not identities for identities in contracts.values()),
         "selectors": len(bindings),
         "passing_variants": sum(map(len, variants.values())),
+        "architecture_first_start_passing_variants": architecture_cases,
         "planning_contracts_with_exact_variants": len(planning),
         "planning_passing_variants": sum(map(len, planning.values())),
         "sdlc_contracts_with_exact_selectors": sum(
@@ -317,6 +322,39 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
         ),
         "test_selectors_with_unchanged_file": sum(current[identity] == row for identity, row in bindings.items()),
     }
+
+
+def verify_architecture_first_start(root, gate_execution, entries, *, verify_artifacts):
+    report = json.loads((root / ARCHITECTURE_FIRST_START).read_bytes())
+    release = json.loads((root / "inventory/r5-task-threshold-labels-verification.json").read_bytes())
+    gate = "gate_contract:spec_architecture_classification"
+    test_ids = gate_execution["contracts"][gate]
+    variants = {identity: gate_execution["passing_variants"][identity] for identity in test_ids}
+    linked = {identity for identity, row in entries.items() if ARCHITECTURE_FIRST_START in row["evidence"]}
+    source_commit = gate_execution["source_commit"]
+    if (report["gate_id"] != gate or linked != {gate, *test_ids}
+            or report["baseline_commits"] != {edition: ref[1] for edition, ref in BASELINES.items()}
+            or report["source_commit"] != source_commit or report["original_stores_used"] is not False
+            or report["wheel_source_commit"] != release["source_commit"] or report["wheel"] != release["wheel"]
+            or report["passing_variants"] != variants):
+        raise ValueError("Architecture first-start evidence differs from its gate, sources, or replay")
+    symbols = {
+        "core/services/main.py": "SpecService.require_execution_contract_ready",
+        "core/services/architecture_classification.py": "ArchitectureClassificationService.review",
+    }
+    sources = {path: git("show", f"{source_commit}:src/{path}") for path in symbols}
+    expected = {path: {"symbol": symbol, "sha256": sha256(sources[path]).hexdigest()}
+                for path, symbol in symbols.items()}
+    if report["installed_members"] != expected:
+        raise ValueError("Architecture first-start service hashes differ from the tested source")
+    if verify_artifacts:
+        with ZipFile(verify_file(root, report["wheel"])) as wheel:
+            for path, source in sources.items():
+                if wheel.read(path) != source:
+                    raise ValueError(f"Architecture first-start wheel member differs from the tested source: {path}")
+        for key in ("core_runner", "community_runner", "core_conftest", "core_log", "community_log"):
+            verify_file(root, report["installed_harness"][key])
+    return sum(map(len, variants.values()))
 
 
 def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, verify_artifacts):

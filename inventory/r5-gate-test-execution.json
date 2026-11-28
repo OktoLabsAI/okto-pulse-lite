@@ -1,20 +1,20 @@
 {
-  "scope": "Terminal Pytest evidence for exact test declarations cited by Gate Matrix source anchors. Per-edition provenance verifies reused results against identical product and test inputs. Planning cases name the gate-specific parameters of shared tests.",
-  "source_commit": "b892c0d7ee28d625997f163414f6cc1a36fd660c",
+  "scope": "Terminal Pytest results for the exact Gate Matrix test bindings. Both suites loaded the installed Lite distribution.",
+  "source_commit": "9eb813cb802860e52ea85089af548f65c394c0e5",
   "runs": {
     "core": {
-      "source_commit": "b892c0d7ee28d625997f163414f6cc1a36fd660c",
+      "source_commit": "9eb813cb802860e52ea85089af548f65c394c0e5",
       "selection": {
-        "path": "D:/tmp/r5qa-5ff971bc/sdlc-gate-selectors-b892c0d7/selection.json",
-        "sha256": "4e4c006f8c8a26f826f45b09fb0736c73249e620828b83ca286fc5239edcc521"
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/selection.json",
+        "sha256": "9e5f868c11e59e7063249c441194a493ceb9e475519b8ecdb427f0885fea7c73"
       },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/sdlc-gate-selectors-b892c0d7/core/junit.xml",
-        "sha256": "49cfc5b6bc2fc765f40c72a10fb7f206b244d31e9ae12bbc7014e398191d8709"
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/core-replay/junit.xml",
+        "sha256": "72d45d0ead11ead0f39e09361e7b3c76fe64ba13c2e1bbdc07a048683fba20bb"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/sdlc-gate-selectors-b892c0d7/core/exit.txt",
-        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/core-replay/exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       },
       "distribution_metadata": {
         "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
@@ -22,18 +22,18 @@
       }
     },
     "community": {
-      "source_commit": "c0cd58c1701458d4a9a62c39638acd1dc1217997",
+      "source_commit": "9eb813cb802860e52ea85089af548f65c394c0e5",
       "selection": {
-        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/selection.json",
-        "sha256": "220b863795d2e9a82810bed3c6d4de0bb030d5d2a7e7b336d3a8a02b4374f197"
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/selection.json",
+        "sha256": "9e5f868c11e59e7063249c441194a493ceb9e475519b8ecdb427f0885fea7c73"
       },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/community-with-metadata/junit.xml",
-        "sha256": "62c141b34ad1f4c53a7506d8380f61a8385dcb7873cf8a89258f1250867ad4ef"
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/community/junit.xml",
+        "sha256": "21a642dc666ab1862db236dc12e6167d01a3326bd8cb82e67cb23e9f44825d03"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/community-with-metadata/exit.txt",
-        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/community/exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       },
       "distribution_metadata": {
         "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
@@ -246,9 +246,18 @@
     ],
     "gate_contract:architecture_propagation_closeout": [
       "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings"
+    ],
+    "gate_contract:spec_architecture_classification": [
+      "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation",
+      "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission"
     ]
   },
   "bindings": {
+    "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation": {
+      "edition": "community",
+      "selector": "tests/test_architecture_start_transition.py::test_pending_architecture_blocks_actual_start_without_workflow_mutation",
+      "test_git_blob": "30c9fe2f3ae27da383abe8b382969b702e310f44"
+    },
     "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist": {
       "edition": "community",
       "selector": "tests/test_delivery_inline_execution.py::test_replay_rechecks_current_attestor_allowlist",
@@ -429,6 +438,11 @@
       "selector": "upstream/core/tests/test_delivery_evidence_lifecycle.py::test_done_checks_readiness_then_rechecks_under_write_fence",
       "test_git_blob": "6b7b016dafec9c18282c931baa9396715d7d9bc1"
     },
+    "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_execution_contract_gate_diagnostics.py::test_start_gate_returns_ids_and_remediation_without_changing_admission",
+      "test_git_blob": "22cbdcafa7c5c03cfecef5752884e5a6c81c1abc"
+    },
     "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold": {
       "edition": "core",
       "selector": "upstream/core/tests/test_f05_card_transition_policy.py::test_f05_bug_gate_respects_board_severity_threshold",
@@ -606,6 +620,10 @@
     }
   },
   "passing_variants": {
+    "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation": [
+      "test_pending_architecture_blocks_actual_start_without_workflow_mutation[31]",
+      "test_pending_architecture_blocks_actual_start_without_workflow_mutation[3]"
+    ],
     "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist": [
       "test_replay_rechecks_current_attestor_allowlist"
     ],
@@ -786,6 +804,9 @@
     ],
     "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_done_checks_readiness_then_rechecks_under_write_fence": [
       "test_done_checks_readiness_then_rechecks_under_write_fence"
+    ],
+    "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission": [
+      "test_start_gate_returns_ids_and_remediation_without_changing_admission"
     ],
     "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold": [
       "test_f05_bug_gate_respects_board_severity_threshold"

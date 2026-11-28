@@ -2450,6 +2450,48 @@
           ]
         }
       ]
+    },
+    "gate_contract:spec_architecture_classification": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:8807",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.require_execution_contract_ready",
+          "declaration_line": 8807,
+          "declaration_end": 8847,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/architecture_classification.py:55",
+          "git_blob": "5ec253ac4cc613d12ed4ca76a505ab53b8df614d",
+          "declaration": "ArchitectureClassificationService.review",
+          "declaration_line": 55,
+          "declaration_end": 97,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_execution_contract_gate_diagnostics.py:29",
+          "git_blob": "6a647a594d7f6d2bccb66c44476d510258c75cc5",
+          "declaration": "test_start_gate_returns_ids_and_remediation_without_changing_admission",
+          "declaration_line": 29,
+          "declaration_end": 54,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission"
+          ]
+        },
+        {
+          "reference": "community:tests/test_architecture_start_transition.py:85",
+          "git_blob": "77cdb2feda4bbcf39b5444a40ab639914f432d07",
+          "declaration": "test_pending_architecture_blocks_actual_start_without_workflow_mutation",
+          "declaration_line": 85,
+          "declaration_end": 150,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation"
+          ]
+        }
+      ]
     }
   },
   "board_setting_mentions": {
@@ -3290,8 +3332,8 @@
     ]
   },
   "counts": {
-    "normalized_contracts": 61,
-    "declaration_anchors": 217,
+    "normalized_contracts": 62,
+    "declaration_anchors": 221,
     "module_anchors": 18,
     "board_settings": 58,
     "board_settings_with_lexical_lookup": 52,

@@ -8440,3 +8440,21 @@ reports under Python 3.12 and 3.13. A local shell replay confirmed that an
 inventory error stops the step before the later tests. This adds inventory
 evidence for A02 and A68.
 [Tagged frontend replay evidence](inventory/r5-tagged-frontend-inventory-replay.json).
+
+### Architecture classification at first Spec start
+
+The Gate Matrix now lists the Core 0.4.3 classification requirement for
+starting a validated Spec. The pinned Core test passed against the
+installed Lite wheel and verified the gate code, affected IDs, remediation
+and unchanged Spec state. Two REST cases covered three and 31 pending
+classifications, including blockers beyond the first page. REST refused
+the transition with a pending classification or a negative assessment,
+then accepted the same Spec after classification and a fresh passing
+assessment. Existing Cards kept their stored state.
+
+The replay passed 141 Core and 71 REST test variants across 73 selectors
+linked to 62 gate contracts. The Core fixture used the installed Community
+package to compose the full schema in a disposable store. The tests used
+the existing wheel and disposable stores. This adds evidence for A02, A03,
+A04, A68 and A81.
+[First-start verification](inventory/r5-architecture-first-start-gate-verification.json).

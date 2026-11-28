@@ -46,6 +46,7 @@ NON_TYPED_CONFIGURATION = {
     "spec_planning_decision_verification": "decision_verification_plan",
     "spec_planning_policy_compliance": "versioned_guideline_binding",
     "guideline_semantic_transition": "versioned_guideline_binding",
+    "spec_architecture_classification": "current_spec_edition_architecture_classifications",
 }
 
 

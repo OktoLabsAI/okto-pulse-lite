@@ -1063,6 +1063,18 @@
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-closeout-gate-verification.json"
       ]
+    },
+    "gate_contract:spec_architecture_classification": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": "current_spec_edition_architecture_classifications",
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-architecture-first-start-gate-verification.json"
+      ]
     }
   },
   "public_settings_write_and_restart": true,

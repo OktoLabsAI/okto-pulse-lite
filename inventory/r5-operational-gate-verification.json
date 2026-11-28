@@ -18,7 +18,8 @@
     "gate_contract:guideline_semantic_transition",
     "gate_contract:code_attestor_admission",
     "gate_contract:architecture_findings_closeout",
-    "gate_contract:architecture_propagation_closeout"
+    "gate_contract:architecture_propagation_closeout",
+    "gate_contract:spec_architecture_classification"
   ],
   "declarations": {
     "src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
@@ -264,6 +265,16 @@
     "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": {
       "baseline_sha256": "fdb348db7a619eb83deb741d1700dba61cdfc498079c9ec3fbc3e0a561f63164",
       "candidate_sha256": "fdb348db7a619eb83deb741d1700dba61cdfc498079c9ec3fbc3e0a561f63164",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#SpecService.require_execution_contract_ready": {
+      "baseline_sha256": "3cbdf2bd9de61cf08fb27ab2304bf9b3675f46e6eacdc3d3c6b1785b0442a3f0",
+      "candidate_sha256": "9a3b784bef57d9419e6b1cab1770e97aba2515dd02f6efb49cf2f7e388cd3170",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/architecture_classification.py#ArchitectureClassificationService.review": {
+      "baseline_sha256": "fe87ae981c5d65f537fac7b142978e76027824ba12461f3238b94d65e21b872e",
+      "candidate_sha256": "fe87ae981c5d65f537fac7b142978e76027824ba12461f3238b94d65e21b872e",
       "comparison": "preserved_after_namespace_relocation"
     }
   },

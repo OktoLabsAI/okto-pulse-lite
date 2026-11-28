@@ -1,0 +1,57 @@
+{
+  "scope": "Native first-start diagnosis and admission with a current Spec edition. Installed Core test and native REST fixtures under the Lite wheel.",
+  "gate_id": "gate_contract:spec_architecture_classification",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "source_commit": "9eb813cb802860e52ea85089af548f65c394c0e5",
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "original_stores_used": false,
+  "installed_members": {
+    "core/services/main.py": {
+      "sha256": "74a9f5267853afd17941b033a933fd714cb7af9013833057b2dd70f75f1392a6",
+      "symbol": "SpecService.require_execution_contract_ready"
+    },
+    "core/services/architecture_classification.py": {
+      "sha256": "ffe52f22f8803fc68468b90419301e71c53895e96817a4390af43e3cc3d04823",
+      "symbol": "ArchitectureClassificationService.review"
+    }
+  },
+  "passing_variants": {
+    "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation": [
+      "test_pending_architecture_blocks_actual_start_without_workflow_mutation[31]",
+      "test_pending_architecture_blocks_actual_start_without_workflow_mutation[3]"
+    ],
+    "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission": [
+      "test_start_gate_returns_ids_and_remediation_without_changing_admission"
+    ]
+  },
+  "installed_harness": {
+    "core_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/run-replay.py",
+      "sha256": "045525ac0d244d138e417af515f3e747fcfe499c98faeeefb7f5c99ee3f3185c"
+    },
+    "community_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/run.py",
+      "sha256": "26f8adfb9c80a529de4a4c6aab0658e665ebae6e0ca7e77181e73f22d5e76a18"
+    },
+    "core_conftest": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/checkout/upstream/core/tests/conftest.py",
+      "sha256": "873a9f82ff0da9480c66e522411126924ed7e357c6ca61c6a63ec01166871694"
+    },
+    "fixture_adjustment": "Use the actual installed Core and Community packages for origin and schema composition. The selected test declarations were kept from the Git archive.",
+    "core_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/core-replay-pytest.log",
+      "sha256": "853da5b9f9ddd69910515592963f80e81837a83e03ce17c86f72370481cf96e1"
+    },
+    "community_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/community-pytest.log",
+      "sha256": "1b1f69fcd7a6f35aafb14a705978d982ebefdfd175f5fbcb5f98725512776181"
+    }
+  }
+}
