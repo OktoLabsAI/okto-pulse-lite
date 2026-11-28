@@ -7903,3 +7903,19 @@ Boards. The tagged REST transport refused it at the agent-kind check.
 This qualifies the saved attestor policy in the native replay path for
 A16. The wider gate acceptance remains partial.
 [Installed attestor policy replay](inventory/r5-code-attestor-policy-restart.json).
+
+### Task start receipt policy after restart
+
+Both installed editions read the saved 60-second receipt window after
+restarting. The edited Board rejected a Task with an expired receipt.
+The control Board kept its 1,800-second window and allowed its Task to
+start. Restoring the longer window and requiring corroboration rejected
+the edited Board's single-attestation receipt. A 59-second setting was
+rejected and the saved policy stayed intact.
+
+On the edited Board, setting target resolution to `required` allowed
+the Task to start with the persisted resolution even after the receipt
+expired. Both editions recorded one transition per Board. In Lite,
+`pulse_next` agreed with the REST preview on both blocked starts.
+The replay used disposable stores, and A16 remains partial.
+[Installed Task receipt policy replay](inventory/r5-card-target-receipt-policy-restart.json).

@@ -1,0 +1,128 @@
+{
+  "scope": "Paired installed Card start previews and transitions using persisted Board receipt policy.",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K17",
+    "A1-01",
+    "A16"
+  ],
+  "input_commit": "ce5e54a15e4ea789e654c894da4fa2b052db0e92",
+  "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "gate_ids": [
+    "board_setting:code_traceability.target_resolution",
+    "board_setting:code_traceability.preflight_freshness_seconds",
+    "board_setting:code_traceability.minimum_trust",
+    "gate_contract:code_traceability_card_target"
+  ],
+  "original_stores_used": false,
+  "fixture": "Two disposable Boards per edition use public APIs for the Boards, Cards, investigation receipts, target resolution and all measured policy edits and Card transitions. The fixture preconditions the parent Spec and its semantic subject state in the isolated DB and skips the unrelated Task requirement-link gate. Both installed servers restart after the edited Board saves the 60-second window. The evidence ages naturally while the control Board retains its 1800-second window.",
+  "native_decisions": {
+    "initial": {
+      "edited": {
+        "reason": null,
+        "move_http": null,
+        "status": "not_started",
+        "history": 0
+      },
+      "control": {
+        "reason": null,
+        "move_http": null,
+        "status": "not_started",
+        "history": 0
+      }
+    },
+    "freshness": {
+      "edited": {
+        "reason": "code_investigation_receipt_expired",
+        "move_http": 409,
+        "status": "not_started",
+        "history": 0
+      },
+      "control": {
+        "reason": null,
+        "move_http": 200,
+        "status": "in_progress",
+        "history": 1
+      }
+    },
+    "trust": {
+      "reason": "code_investigation_trust_insufficient",
+      "move_http": 409,
+      "status": "not_started",
+      "history": 0
+    },
+    "resolution": {
+      "reason": null,
+      "move_http": 200,
+      "status": "in_progress",
+      "history": 1
+    },
+    "state": {
+      "edited": {
+        "moves": 1,
+        "resolutions": 1,
+        "receipts": 1
+      },
+      "control": {
+        "moves": 1,
+        "resolutions": 1,
+        "receipts": 1
+      }
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/replay.py",
+      "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/baseline-final/result.json",
+        "sha256": "bf16f452d05b73a1042589385aa45a9b3129a04c34707364125d88dc18119774"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/baseline-final/http.json",
+        "sha256": "f5877252bfea11c16bc1dbe5657a02d233ace2cbd1f076ec96336f672bbbb660"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/lite-final/result.json",
+        "sha256": "bcaeebc20feda9a6400302a5ca7a15917b4569367bd3cf88af43b2951d3640e2"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/lite-final/http.json",
+        "sha256": "1e9af42836137d208077bce3702f4f080147301759f2bfa78f75b2fd3b9d17c5"
+      }
+    }
+  }
+}

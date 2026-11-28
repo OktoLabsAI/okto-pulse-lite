@@ -5,7 +5,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
-from lite_operational_gate_inventory import ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, SPEC_MISSING_LINK_POLICY
+from lite_operational_gate_inventory import (
+    ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY, SPEC_MISSING_LINK_POLICY,
+)
 from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
@@ -262,6 +264,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
         root, gates, entries, CARD_MISSING_LINK_POLICY, verify_artifacts=verify_artifacts,
     )
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
@@ -270,7 +273,95 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "spec_missing_link_closeout": spec_references,
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
+            "card_target_receipt_policy": card_receipts,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts):
+    policy = "code_traceability"
+    freshness, trust, resolution = "preflight_freshness_seconds", "minimum_trust", "target_resolution"
+    settings = {f"{SETTING_PREFIX}{policy}.{name}" for name in (freshness, trust, resolution)}
+    gate_id = "gate_contract:code_traceability_card_target"
+    related = settings | {gate_id}
+    replay = read_json(root / CARD_TARGET_RECEIPT_POLICY)
+    require(set(replay["gate_ids"]) == related
+            and {identity for identity, row in gates.items() if CARD_TARGET_RECEIPT_POLICY in row["test_evidence"].split("; ")} == related
+            and all(CARD_TARGET_RECEIPT_POLICY in entries[identity]["evidence"] for identity in related),
+            "The receipt replay must qualify all three settings and the native Card-start gate")
+    contract = json.loads(gates[gate_id]["baseline_contract"])
+    require(contract["board_settings"]["code_traceability.preflight_freshness_seconds"] == 1800
+            and json.loads(gates[SETTING_PREFIX + policy + "." + freshness]["baseline_contract"])["minimum"] == 60,
+            "The witnessed Card receipt limits differ from the pinned Board contract")
+    release = read_json(root / "inventory/r5-lineage-wheel-release-qualification.json")
+    pinned = read_json(root / SPEC_MISSING_LINK_POLICY)
+    require(replay["wheel"] == release["wheel"] and replay["source_commit"] == release["source_commit"]
+            and replay["tagged_wheels"] == pinned["tagged_wheels"] and replay["tagged_commits"] == pinned["tagged_commits"]
+            and replay["original_stores_used"] is False and set(replay["editions"]) == {"tagged", "lite"},
+            "Unexpected Card receipt replay installation or store")
+    expired = "code_investigation_receipt_expired"
+    insufficient = "code_investigation_trust_insufficient"
+    preview = {"reason": None, "move_http": None, "status": "not_started", "history": 0}
+    moved = {"reason": None, "move_http": 200, "status": "in_progress", "history": 1}
+    expired_move = {**preview, "reason": expired, "move_http": 409}
+    insufficient_move = {**preview, "reason": insufficient, "move_http": 409}
+    outcomes = {"initial": {"edited": preview, "control": preview},
+                "freshness": {"edited": expired_move, "control": moved},
+                "trust": insufficient_move, "resolution": moved,
+                "state": {name: {"moves": 1, "resolutions": 1, "receipts": 1} for name in ("edited", "control")}}
+    require(replay["native_decisions"] == outcomes, "Missing the stored freshness, trust or resolution decisions")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, capture in replay["editions"].items():
+            result = read_json(verify_file(root, capture["result"]))
+            packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
+            require([item["proof"] for item in result["packages"]] == packages
+                    and all(item["package_members"] > 0 for item in result["packages"])
+                    and result["original_stores_used"] is False and 60 <= result["edited_receipt_age_seconds"] < 1800,
+                    f"The receipt replay used a different package, time window or store in {edition}")
+            current = {phase: result[phase] for phase in outcomes}
+            if edition == "lite":
+                for case in (current["freshness"]["edited"], current["trust"]):
+                    require(case.pop("mcp_preview_matches", False), "The public MCP gate did not match native REST")
+            require(current == outcomes, f"The recorded Card start decisions differ in {edition}")
+            http = read_json(verify_file(root, capture["http"]))
+            edited, control, short, restarted, control_restarted, strict, invalid, required = (
+                http[f"{name}.read"]["body"]["settings"][policy] for name in (
+                    "edited.initial", "control.initial", "edited.short", "edited.restarted", "control.restarted",
+                    "edited.trust", "edited.invalid", "edited.required",
+                )
+            )
+            require(edited == control == control_restarted
+                    and edited[freshness] == 1800 and edited[resolution] == "required_current_receipt"
+                    and edited[trust] == "single_attestation"
+                    and short == restarted == {**edited, freshness: 60}
+                    and strict == invalid == {**edited, trust: "corroborated"}
+                    and required == {**edited, resolution: "required", freshness: 60}
+                    and http["edited.invalid.patch"]["status"] == 422,
+                    f"The persisted Board controls or invalid rollback differ in {edition}")
+            for board in ("edited", "control"):
+                initial = http[f"{board}.initial.preview"]["body"]["allowed_transitions"]
+                edge, = [row for row in initial if row["to_status"] == "in_progress"]
+                require(edge["blocked_reason"] is None
+                        and http[f"{board}.initial.before"]["body"]["status"] == "not_started",
+                        f"The initial policy did not permit Card start in {edition} {board}")
+            for name, decision in (("edited.expired", expired_move), ("control.current", moved),
+                                   ("edited.corroborated", insufficient_move), ("edited.required_move", moved)):
+                before, preview_http, write, after = (http[f"{name}.{phase}"] for phase in ("before", "preview", "move", "after"))
+                edge, = [row for row in preview_http["body"]["allowed_transitions"] if row["to_status"] == "in_progress"]
+                require(write["status"] == decision["move_http"] and before["body"]["status"] == "not_started"
+                        and after["body"]["status"] == decision["status"], f"Unexpected Card status in {edition} {name}")
+                if code := decision["reason"]:
+                    detail = write["body"]["detail"]
+                    correct = (detail == "The target resolution receipt is not current and compatible." if edition == "tagged"
+                               else detail["code"] == code)
+                    require(edge["blocked_reason"].startswith(code + ":") and before == after and correct,
+                            f"The recorded receipt refusal differs in {edition} {name}")
+                else:
+                    require(edge["blocked_reason"] is None and write["body"]["status"] == "in_progress",
+                            f"The eligible Card did not advance in {edition} {name}")
+    return {"paired_previews_per_edition": 6, "denied_starts_per_edition": 2, "allowed_starts_per_edition": 2,
+            "mcp_preview_matches": 2, "invalid_board_edit_status": 422}
 
 
 def verify_attestor_policy(root, gates, entries, *, verify_artifacts):

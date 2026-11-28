@@ -14,7 +14,8 @@ from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_id
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
-    ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, SPEC_MISSING_LINK_POLICY, operational_gate_rows,
+    ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    SPEC_MISSING_LINK_POLICY, operational_gate_rows,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
@@ -171,10 +172,13 @@ GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
         for field in (
-            "target_resolution", "preflight_freshness_seconds", "minimum_trust",
             "evidence_attestation", "overlap_policy",
             "observed_state_policy", "receipt_content",
         )
+    },
+    **{
+        f"board_setting:code_traceability.{field}": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_TARGET_RECEIPT_POLICY}"
+        for field in ("target_resolution", "preflight_freshness_seconds", "minimum_trust")
     },
     "board_setting:code_traceability.accepted_attestor_policy": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {ATTESTOR_POLICY}",
     "board_setting:bug_learning_closeout": (
@@ -5091,7 +5095,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_card_target_blockers",
             "test": "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
             "changed": False,
-            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE,),
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE, CARD_TARGET_RECEIPT_POLICY),
         },
         "card_execution": {
             "entity": "Card",
