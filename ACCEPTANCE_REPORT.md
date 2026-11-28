@@ -7505,3 +7505,20 @@ under its own earlier rollout replay. The stored cognitive policy still
 requires that rollout and is outside the typed Board Settings API in both
 editions. A16 remains partial for the decisions outside this live replay.
 [Board policy coverage and native observations](inventory/r5-a16-gate-policy-coverage.json).
+
+### Materialized cognitive inventory diagnostic
+
+The tagged and latest Lite installations returned the same results for
+22 native Grafx queries across 11 node types on disposable, materialized
+Boards. After those reads, KG Health reported the Board graph metrics
+available in both. The inventory still returned 503
+`kg_metric_unavailable` before and after restart.
+
+A separate diagnostic restart observed the installed digest parity
+collector receive `graph_health_deadline_exceeded` from the routed graph
+adapter in both editions. This isolates a candidate cause in the Global
+Discovery parity check after the local metrics became available. The
+collector still refused the inventory while that probe was unavailable.
+All 20 focused cognitive and graph-health source tests passed. The
+materialized inventory's positive path remains unverified.
+[Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).

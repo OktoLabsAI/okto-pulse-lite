@@ -91,5 +91,335 @@
         "sha256": "a10156d46a7422740a830307da9dfe021ca464284c73fc4647ec74510ffc0248"
       }
     }
+  },
+  "current_materialized_diagnostic": {
+    "input_commit": "4f325c8c",
+    "scope": "The tagged package and the latest Lite wheel created and activated a disposable Board and saved a Spec via native REST. Both verified physical graph query responses on that Board. It was materialized but the first stats read had no graph node rows.",
+    "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "42c2c79a35523f2b9c4ec9019783580d21dcc332c3f320036a00fbf1c425b598"
+    },
+    "diagnostic_method": "The ordinary application calls ran before and after Graph reads and after restarting. A separate diagnostic restart observed only exceptions in the installed digest parity collector via Python's monitoring API.",
+    "original_user_stores_used": false,
+    "positive_materialized_inventory": false,
+    "phase_order": [
+      "initial",
+      "after_scalar_reads",
+      "restart",
+      "instrumented_restart"
+    ],
+    "graph_stats": {
+      "graph_schema_version": "0.8.0",
+      "node_counts_by_type": {
+        "Decision": 0,
+        "Criterion": 0,
+        "Constraint": 0,
+        "Assumption": 0,
+        "Requirement": 0,
+        "Entity": 0,
+        "APIContract": 0,
+        "TestScenario": 0,
+        "Bug": 0,
+        "Learning": 0,
+        "Alternative": 0
+      }
+    },
+    "scalar_query_results": {
+      "Decision.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Decision.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Criterion.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Criterion.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Constraint.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Constraint.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Assumption.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Assumption.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Requirement.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Requirement.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Entity.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Entity.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "APIContract.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "APIContract.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "TestScenario.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "TestScenario.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Bug.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Bug.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Learning.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Learning.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Alternative.relevance": {
+        "status": 200,
+        "columns": [
+          "n.relevance_score"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      },
+      "Alternative.layer": {
+        "status": 200,
+        "columns": [
+          "n.graph_layer",
+          "n.maturity_status"
+        ],
+        "rows": [],
+        "error": null,
+        "query_state": "canonical_only"
+      }
+    },
+    "editions": {
+      "tagged": {
+        "initial": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/baseline/first.json",
+          "sha256": "867dc78db0ad43be1f972f18e55848d19a417f0aad526339f792ed4b236d327d"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/baseline/second.json",
+          "sha256": "20e6ce7dd3d7cb7cde584680159574fcd490fc2ebaeca06bcc316a8a7125cf17"
+        },
+        "trace": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/baseline/traced-final.json",
+          "sha256": "300a60b1c3037b5361bbf491ca4e0d01fac770b4b69346c70bc94bf4662e8bee"
+        },
+        "trace_exceptions": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/baseline/errors-final.json",
+          "sha256": "b27d6be9b6596af034c4dd887b9bb523857cbf11de1137c7bfd78930e8e782a6"
+        },
+        "failure": [
+          "digest_parity_diagnostic GraphCapabilityUnavailable The routed Community Board graph operation was refused. operation=route_board_graph_composition reason=graph_health_deadline_exceeded"
+        ],
+        "inventory_statuses": [
+          503,
+          503,
+          503,
+          503
+        ]
+      },
+      "lite": {
+        "initial": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/lite/first.json",
+          "sha256": "ddf143de6d7f09a8751d3a71004f32bf79e348dc2f582739bf8f7340980549d6"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/lite/second.json",
+          "sha256": "863eca835eb7275d25d78124ad06b967845e2f28f0b4109a7747baa0ff63c5ba"
+        },
+        "trace": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/lite/traced-final.json",
+          "sha256": "139a39e1edfef16b61cb9e002d36a874386850d4db81fc445036919983b5b89b"
+        },
+        "trace_exceptions": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/lite/errors-final.json",
+          "sha256": "b27d6be9b6596af034c4dd887b9bb523857cbf11de1137c7bfd78930e8e782a6"
+        },
+        "failure": [
+          "digest_parity_diagnostic GraphCapabilityUnavailable The routed Community Board graph operation was refused. operation=route_board_graph_composition reason=graph_health_deadline_exceeded"
+        ],
+        "inventory_statuses": [
+          503,
+          503,
+          503,
+          503
+        ]
+      }
+    },
+    "runners": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/probe.py",
+        "sha256": "b0cf63a2906d12ad149b4607286ba6fbaa6755aa53cd5f96f0395af0379a5d42"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/server.py",
+        "sha256": "3468669fbbd19922b21ab94ff6157fb920a12ddb0276127b753c1388d351d75d"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/trace-detail.py",
+        "sha256": "acf43bc79473ced069257c3b2b4f107dea745f00c390c52930b1ae100601f1dc"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/trace_server.py",
+        "sha256": "503ab1fcc3ce8e76e9ce42f59b2eb9cb3c89dd915e9ee4516a0b0a53c5a6938b"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/source-tests.py",
+        "sha256": "037ea22e2229848b4ad6cb4fbe882435efbeb289a8f76a0ad7349fb079cf87a3"
+      }
+    ],
+    "focused_source_tests": {
+      "passed": 20,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/cognitive-junit.xml",
+        "sha256": "6179dc97d7e3417da298904833a9deac719d81cabd35a76638736e0e6d960cbe"
+      }
+    }
   }
 }

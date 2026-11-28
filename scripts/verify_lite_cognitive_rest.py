@@ -185,6 +185,54 @@ def verify_cognitive_rest(root, routes, entries, matrix, *, verify_artifacts):
     }
 
 
+def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
+    package = json.loads((root / "inventory/r5-story-form-accessibility-verification.json").read_bytes())
+    require(report["wheel"] == package["wheel"] and report["source_commit"] == package["source_commit"],
+            "Cognitive inventory diagnostic used a different installed wheel")
+    require(set(report["editions"]) == {"tagged", "lite"} and report["positive_materialized_inventory"] is False
+            and not report["original_user_stores_used"], "Incomplete materialized inventory diagnostic boundary")
+    query_keys = set(report["scalar_query_results"])
+    types = set(report["graph_stats"]["node_counts_by_type"])
+    require(query_keys == {f"{name}.{kind}" for name in types for kind in ("relevance", "layer")}
+            and len(query_keys) == 22 and report["graph_stats"]["graph_schema_version"] == "0.8.0",
+            "Materialized Grafx diagnostic lacks a native query or schema witness")
+    require(all(item["status"] == 200 and item["error"] is None for item in report["scalar_query_results"].values()),
+            "A native read failed in the materialized observation")
+    reason = ("digest_parity_diagnostic GraphCapabilityUnavailable "
+              "The routed Community Board graph operation was refused. "
+              "operation=route_board_graph_composition reason=graph_health_deadline_exceeded")
+    for edition, capture in report["editions"].items():
+        require(capture["failure"] == [reason]
+                and capture["inventory_statuses"] == [503, 503, 503, 503],
+                f"Materialized inventory gate or deadline result changed in {edition}")
+        if verify_artifacts:
+            first, restarted, tracked, exceptions = (
+                json.loads(verify_file(root, capture[name]).read_bytes())
+                for name in ("initial", "restart", "trace", "trace_exceptions")
+            )
+            require(first["scalar_queries"] == report["scalar_query_results"]
+                    and first["stats"] == report["graph_stats"] and exceptions == capture["failure"],
+                    f"Native materialized results differ from the recorded cases for {edition}")
+            observed = [first["before_probes"], first["after_probes"], restarted, tracked]
+            require(all(row["inventory"]["status"] == 503
+                        and row["inventory"]["body"]["detail"]["error"] == "kg_metric_unavailable"
+                        for row in observed)
+                    and first["after_probes"]["health"]["probe_diagnostics"]["graph_metrics"]
+                    == {"status": "available", "reason": "ok"}
+                    and tracked["health"]["digest_layer_parity"]
+                    == {"status": "unavailable", "reason": "global_discovery_read_failed"},
+                    f"Cognitive inventory did not preserve the parity failure in {edition}")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["wheel"]):
+            verify_file(root, proof)
+        cases = observe_junit(verify_file(root, report["focused_source_tests"]["junit"]))
+        require(Counter(outcome for result in cases.values() for outcome in result)
+                == {"passed": report["focused_source_tests"]["passed"]} == {"passed": 20},
+                "Focused cognitive source cases did not all pass")
+    return {"paired_graph_reads": len(query_keys), "inventory_http_status": 503,
+            "reason": "graph_health_deadline_exceeded"}
+
+
 def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_artifacts):
     evidence = Path("inventory/r5-cognitive-inventory-rest-replay.json")
     report = json.loads((root / evidence).read_bytes())
@@ -245,6 +293,9 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
         "paired_cases": len(expected_statuses),
         "stable_reads_after_restart_per_edition": len(expected_statuses),
         "materialized_control_http_status": expected_statuses["materialized_metrics_unavailable"],
+        "current_materialized_diagnostic": verify_materialized_inventory_diagnostic(
+            root, report["current_materialized_diagnostic"], verify_artifacts=verify_artifacts,
+        ),
         "remaining_contract_only_operations": sum(
             key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
             for key, entry in entries.items()

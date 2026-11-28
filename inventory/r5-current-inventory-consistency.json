@@ -139,6 +139,11 @@
       "paired_cases": 10,
       "stable_reads_after_restart_per_edition": 10,
       "materialized_control_http_status": 503,
+      "current_materialized_diagnostic": {
+        "paired_graph_reads": 22,
+        "inventory_http_status": 503,
+        "reason": "graph_health_deadline_exceeded"
+      },
       "remaining_contract_only_operations": 5
     },
     "semantic_exceptions_rest_replay": {
