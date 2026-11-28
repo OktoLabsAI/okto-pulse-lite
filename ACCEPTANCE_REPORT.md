@@ -16,9 +16,13 @@ snapshot records inventory and evidence-link consistency. The stage
 creation comparison now has fresh captures and browser observations in
 the repository. Its two tagged wheels were rebuilt with the original
 SHA-256 values and the replay used the current qualified Lite wheel.
-Full artifact verification now passes both recovered sections and
-stops on the missing raw observation for the older New Story
-accessibility control run.
+Fresh New Story accessibility observations, package checks and JUnit
+results are now stored in the repository too. The replay rebuilt both
+historical Story packages from their recorded source commits and
+preserved the previous archive digests for earlier evidence references.
+Full artifact verification passes the recovered Story section and
+stops on the missing control observation for keyboard import in
+Excalidraw.
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the

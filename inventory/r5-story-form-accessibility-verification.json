@@ -24,7 +24,7 @@
   },
   "fixture": {
     "windows": "Chromium at 1440 and 390 pixels. One disposable Board and Story Topic per edition.",
-    "fixed_install": "The new wheel was installed into its own target directory. The existing dependency environment was reused without replacing its installed Pulse Lite package.",
+    "fixed_install": "Both wheels were rebuilt from Git archives of the recorded commits and installed in separate targets. The rebuilt archives have their own SHA-256 values. The original hashes remain available for references to the earlier run.",
     "original_stores_used": false
   },
   "browser": {
@@ -103,37 +103,37 @@
   },
   "observations": {
     "control": {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/control/observations.json",
-      "sha256": "29a0652f59fdd8af654247125070298df2dd8f6b7554f2d3c4ef5cacf2f05fbc"
+      "path": "inventory/evidence/story-accessibility/control.json",
+      "sha256": "2fdf691f6bdb1b8aa9dba5c53b93ddcfd4c992631407b93291e102a98727b015"
     },
     "fixed": {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/fixed/observations.json",
-      "sha256": "76dff2017c99a3ba33fa7c1f361926b7c420f90358d2f9e62348232148c97a1d"
+      "path": "inventory/evidence/story-accessibility/fixed.json",
+      "sha256": "0cda2d9e02401eed3a32f2ce1363c0234f94054cb68946748b95d6daf32eb255"
     }
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/story-browser.js",
-      "sha256": "74a89a6b228b40339bfde226d6314bd10537e4644a7beff090fc510b188b2e00"
+      "path": "scripts/replay_lite_story_accessibility.py",
+      "sha256_lf": "aee643d6a95264b2296f3926d104fc6ed103e3b1053e6d073b9a2994cf88d8e2"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/browser-control.py",
-      "sha256": "7abf7545e9149d0a9e988a82c4c146b5852df4a70d016eb35860a95415a4ff50"
+      "path": "scripts/replay_lite_story_accessibility.js",
+      "sha256_lf": "b683807c8d4f99f0298de3537ae171b0a9bee38e4ae5ee1082257ca8775be6b5"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/browser.py",
-      "sha256": "476bf1d144a467af33b896beee47c2fcba497b263dddae10ca718f0916affc40"
+      "path": "scripts/verify_lite_frontend_resources.mjs",
+      "sha256_lf": "955214532bd9954c1f378055a0db6a6d2ff510401a67a41f8ecdac80776a1f31"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/assets.py",
-      "sha256": "d3fea65a5eb815944cfcb956c4317c0aaa2946140dc914ef97c54cdeed21ced2"
+      "path": "scripts/replay_lite_stage_creation.py",
+      "sha256_lf": "2ba570bb3866713389d11eab23614b31864da310eeea394e90fd948ffbd2630f"
     }
   ],
   "vitest": {
     "passed": 19,
     "junit": {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/story-junit.xml",
-      "sha256": "209b413d88e28c2691eb1613772298ea8da242c8f430ae0b7fb844ccf80b2cf5"
+      "path": "inventory/evidence/story-accessibility/story-junit.xml",
+      "sha256": "2ae7ed95e6c80f915cbabeca03883811ce672a4ae2ed6826ea82799085b8b5b5"
     }
   },
   "package": {
@@ -146,12 +146,22 @@
     "http_manifest_entries": 79,
     "diagram_modules": 27,
     "served_assets": {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/lite-assets/result.json",
-      "sha256": "f1abc95fd6f4e60c548c76b28af78f1902ad52d37032e2ed1d8c33d528a00629"
+      "path": "inventory/evidence/story-accessibility/served-assets.json",
+      "sha256": "7b4a9382919949eed7278703b28f069f0ee65104dc72189823d1c6432b7fcb69"
     },
     "diagram_source": {
-      "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/diagram-source.json",
+      "path": "inventory/evidence/story-accessibility/diagram-source.json",
       "sha256": "cab5edeac25f9102d37c176f6bbd9a7f9a19f5fb8c45f33b7f55c0872b6727d1"
+    }
+  },
+  "rebuilt_wheels": {
+    "control": {
+      "path": "dist/story-accessibility/control/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "d583bdf9204cb9bb600bca6d7d0d70c6cf81a38babfc02fdc84d48030b03332a"
+    },
+    "fixed": {
+      "path": "dist/story-accessibility/fixed/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "0cd89fae7ed5e858d2c43605cd43477a64814777e83672a2a0d755a00203e7a6"
     }
   }
 }

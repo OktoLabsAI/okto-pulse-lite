@@ -1,0 +1,56 @@
+{
+  "runs": [
+    {
+      "width": 1440,
+      "present": [
+        "title",
+        "topic",
+        "status",
+        "actor",
+        "goal",
+        "benefit",
+        "description",
+        "labels"
+      ],
+      "required": 3,
+      "statusHelp": "Converted is set when an ideation is linked through the conversion workflow.",
+      "wrapsForward": true,
+      "wrapsBack": true,
+      "restored": true,
+      "created": {
+        "title": "Keyboard Story at 1440"
+      },
+      "read_back": true
+    },
+    {
+      "width": 390,
+      "present": [
+        "title",
+        "topic",
+        "status",
+        "actor",
+        "goal",
+        "benefit",
+        "description",
+        "labels"
+      ],
+      "required": 3,
+      "statusHelp": "Converted is set when an ideation is linked through the conversion workflow.",
+      "wrapsForward": true,
+      "wrapsBack": true,
+      "restored": true,
+      "created": {
+        "title": "Keyboard Story at 390"
+      },
+      "read_back": true
+    }
+  ],
+  "created_count": 2,
+  "original_stores_used": false,
+  "wheel": {
+    "path": "dist/story-accessibility/fixed/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "0cd89fae7ed5e858d2c43605cd43477a64814777e83672a2a0d755a00203e7a6"
+  },
+  "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+  "installed_package_members": 1485
+}
