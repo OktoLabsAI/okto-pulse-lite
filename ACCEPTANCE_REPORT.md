@@ -7375,3 +7375,20 @@ settings exposed labelled tab panels. Arrow keys, Home and End moved
 focus, while Enter or Space selected the tab. The 71 focused frontend
 tests passed. A62 remains partial for the rest of the interface.
 [Installed Board settings keyboard replay](inventory/r5-board-settings-help-keyboard-verification.json).
+
+
+### Current strict audit of packaged frontend files
+
+The current strict check failed on 32 stale generated frontend review
+bindings. The reviewed archive matches all 80 tracked frontend files,
+including the contract manifest. Installed HTTP evidence covers its 79
+manifest entries. The diagram comparison verified 27 pinned modules
+after resolving generated import names.
+
+The refresh corrected the two changed entry-point hashes and associated
+all 32 reviews with the current frontend tree. The strict check passed
+across 5,338 pinned files, with 167 verified reviews, zero stale reviews
+and zero unreviewed KEEP or namespace changes. The 1,853 declaration
+comparisons matched the committed results. This resolves the stale package
+review check. The wider A02, A04 and A92 release criteria remain open.
+[Current pinned file comparison](inventory/r5-pinned-file-delta.json).
