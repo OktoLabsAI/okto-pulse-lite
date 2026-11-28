@@ -92,7 +92,8 @@ from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
-    verify_current_release_delta, verify_installed_release_qualification, verify_restored_graph_activation,
+    verify_current_release_delta, verify_installed_release_qualification, verify_lineage_release,
+    verify_restored_graph_activation,
 )
 from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
 from verify_lite_lineage_keyboard import verify_lineage_keyboard
@@ -2999,6 +3000,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
     current_release_delta = verify_current_release_delta(root, matrix, verify_artifacts=verify_replay_artifacts)
     release_qualification = verify_installed_release_qualification(root, matrix, verify_artifacts=verify_replay_artifacts)
+    lineage_release = verify_lineage_release(root, matrix, verify_artifacts=verify_replay_artifacts)
     restored_graph_activation = verify_restored_graph_activation(root, verify_artifacts=verify_replay_artifacts)
     agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     guide_clipboard = verify_submission_guide_clipboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3090,6 +3092,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "installed_wheel_preservation": wheel_preservation,
         "current_release_delta": current_release_delta,
         "installed_release_qualification": release_qualification,
+        "lineage_wheel_release": lineage_release,
         "restored_graph_activation": restored_graph_activation,
         "installed_agent_guidance": agent_guidance,
         "submission_guide_clipboard": guide_clipboard,

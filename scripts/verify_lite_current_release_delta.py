@@ -8,11 +8,12 @@ import re
 from zipfile import ZipFile
 
 from lite_baseline_inventory import git
-from verify_lite_agent_guidance import CHANGED as GUIDANCE_AUTHORITIES, CLIPBOARD_REPORT
+from verify_lite_agent_guidance import CHANGED as GUIDANCE_AUTHORITIES, CLIPBOARD_REPORT, compare_backend
 from verify_lite_frontend_test_qualification import (
     passing_cases, reconcile_case_timeouts, records, verify_terminal_log,
 )
 from verify_lite_standard_followups import require, verify_file
+from verify_lite_lineage_keyboard import FILES as LINEAGE_FILES, REPORT as LINEAGE_REPORT
 from verify_lite_standard_qualification import observe_junit
 from verify_lite_target_receipt_rest import MODULES as RECEIPT_MODULES, TEST as RECEIPT_TEST
 
@@ -21,6 +22,7 @@ REPORT = "inventory/r5-current-release-delta-audit.json"
 PREVIOUS = "inventory/r5-current-wheel-preservation.json"
 LATEST = "inventory/r5-excalidraw-import-keyboard.json"
 QUALIFICATION = "inventory/r5-installed-release-qualification.json"
+LINEAGE_RELEASE = "inventory/r5-lineage-wheel-release-qualification.json"
 RESTORED_GRAPH = "inventory/r5-restored-graph-activation-replay.json"
 DIST = "pulse_lite/frontend_dist/"
 DIST_INFO = "okto_pulse_lite-0.4.3.dist-info/"
@@ -462,3 +464,105 @@ def verify_restored_graph_activation(root, *, verify_artifacts):
         require(sorted(opened) == smoke["runtime"]["boards"], "The restored smoke did not open both Board graphs")
     return {"fresh_restore_cases": len(orders), "retry_contract_cases": report["retry_contract_cases"],
             "full_smoke_completed": report["full_smoke_completed"]}
+
+
+def verify_lineage_release(root, matrix, *, verify_artifacts):
+    report = read(root / LINEAGE_RELEASE)
+    lineage = read(root / LINEAGE_REPORT)
+    previous = read(root / QUALIFICATION)
+    current = lineage["product_commit"]
+    require(report["source_commit"] == current and report["wheel"] == lineage["wheel"]
+            and report["previous_wheel"] == previous["wheel"] and report["original_stores_used"] is False
+            and not git("diff", "--name-only", current, report["input_commit"], "--", *SOURCE_SCOPE).strip(),
+            "The Lineage release qualification used an unexpected source, wheel or store")
+    changed = git("diff", "--name-only", previous["source_commit"], current, "--", *SOURCE_SCOPE).decode().splitlines()
+    require(set(changed) == LINEAGE_FILES and report["frontend_evidence"] == LINEAGE_REPORT,
+            "The Lineage release has an unexpected source delta or frontend suite")
+    source_authorities = {path: matrix[f"files:community:{path}"] for path in changed}
+    require(all(row["disposition"] == "MODIFY" and row["authority"] == "K01/A62" for row in source_authorities.values()),
+            "A Lineage frontend change lacks preservation authority")
+    metrics = report["metrics"]
+    require(metrics == {**previous["metrics"], "frontend_passes": lineage["full_frontend"]["passed"]}
+            and lineage["full_frontend"]["files"] == metrics["frontend_files"],
+            "The Lineage release changed the audited scope")
+    if verify_artifacts:
+        paths = {name: verify_file(root, proof) for name, proof in report["artifacts"].items()}
+        for stage in ("live", "registry", "rest", "targets", "smoke", "storage"):
+            require(paths[f"{stage}_exit"].read_text(encoding="utf-8-sig").strip() == "0", f"Release check failed: {stage}")
+        wheel = verify_file(root, report["wheel"])
+        old_wheel = verify_file(root, report["previous_wheel"])
+        require(compare_backend(old_wheel, wheel) == lineage["identical_backend_members"],
+                "Native package bytes changed between the two release audits")
+        live = read(paths["live"])
+        old_live = read(verify_file(root, previous["artifacts"]["live"]))
+        with ZipFile(wheel) as archive:
+            verify_served_assets(archive, live["served_frontend_assets"], metrics["served_assets"])
+        openapi = read(paths["openapi"])
+        require(live["wheel_sha256"] == report["wheel"]["sha256"] and live["wheel_source_commit"] == current
+                and live["original_stores_used"] is False
+                and live["openapi_canonical_sha256"] == sha256(json.dumps(openapi, sort_keys=True).encode()).hexdigest()
+                and all(live[key] == old_live[key] for key in (
+                    "framework_http", "public_tools", "published_and_fallback_resources",
+                    "unassigned_board_fallback_refused", "openapi_canonical_sha256",
+                )), "Installed REST or authenticated resource behavior differs from the previous wheel")
+
+        provenance = {"wheel_sha256": report["wheel"]["sha256"], "wheel_source_commit": current}
+        for name in ("rest_registry", "mcp_registry"):
+            record = read(paths[name])
+            old = read(verify_file(root, previous["artifacts"][name]))
+            require(record == {**old, **provenance}, f"Installed registry differs: {name}")
+        wire = read(paths["rest_complete"])
+        old_wire = read(verify_file(root, previous["artifacts"]["rest_complete"]))
+        require(all(wire[key] == value for key, value in old_wire.items() if key != "openapi_sha256"),
+                "The live OpenAPI wire comparison changed")
+        targets = read(paths["targets_observed"])
+        old_targets = read(verify_file(root, previous["artifacts"]["targets_observed"]))
+        verdicts = observe_junit(paths["targets_junit"])
+        require(Counter(outcome for outcomes in verdicts.values() for outcome in outcomes) == {"passed": metrics["native_auth_tests"]}
+                and targets["exit"] == 0 and targets["cases"] == old_targets["cases"] and targets["suite"] == old_targets["suite"],
+                "Installed receipt transport differs from the prior release replay")
+
+        smoke = read(paths["smoke"])
+        runtime = smoke["runtime"]
+        require(smoke["provenance"]["wheel_sha256"] == report["wheel"]["sha256"]
+                and all(smoke[key] for key in (*SMOKE_CHECKS, "cold_board_deletion_verified"))
+                and all(runtime[key] for key in (*SMOKE_RUNTIME, "local_operator_topic_persisted"))
+                and runtime["tools"] == metrics["mcp_public_tools"] and runtime["resources"] == metrics["mcp_public_guides"],
+                "The installed smoke did not pass restart and full restore")
+        phases = {}
+        for phase in ("first", "restart", "restored"):
+            log = paths[f"{phase}_server_log"].read_text(encoding="utf-8-sig", errors="replace")
+            raw = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" (\d+)', log)
+            statuses = {board: [int(code) for identity, code in raw if identity == board] for board in runtime["boards"]}
+            require(len(statuses) == 2 and {board for board, _ in raw} == statuses.keys()
+                    and all(1 <= len(codes) <= 4 and codes[-1] == 200 and set(codes[:-1]) <= {503}
+                            for codes in statuses.values()), f"Both Board graphs must open in {phase}")
+            phases[phase] = statuses
+        require(phases == report["board_activations"], "The reported Board activation results changed")
+        manifest = read(paths["backup_manifest"])["sha256"]
+        require(len(manifest) == smoke["backup_source_files"]
+                and manifest["uploads/local-smoke-fixture.bin"] == report["artifacts"]["restored_upload"]["sha256"],
+                "The restored upload differs from the full backup")
+
+        storage = read(paths["storage"])
+        old_storage = read(verify_file(root, previous["artifacts"]["storage"]))
+        require(all(storage[key] == value for key, value in provenance.items())
+                and storage["baseline_objects_preserved"] == metrics["sqlite_baseline_objects"]
+                and storage["installed_objects"] == metrics["sqlite_current_objects"]
+                and storage["removed_or_changed_baseline_objects"] == 0
+                and len(storage["steps"]) == len(old_storage["steps"]) == 3, "SQLite copy upgrades changed the schema census")
+        for actual, old in zip(storage["steps"], old_storage["steps"], strict=True):
+            require(actual["source_database_unchanged"]
+                    and all(actual[key] == value for key, value in old.items() if key != "preserved_tables_sha256"),
+                    "A SQLite copy upgrade changed its approved schema delta")
+        for name, measured in storage["databases"].items():
+            fixture = read(paths[f"{name}_fixture"])
+            require(fixture["input_unchanged"] and fixture["version"] == measured["version"]
+                    and fixture["copied_database_sha256"] == measured["database_sha256"]
+                    and measured["schema_sha256"] == old_storage["databases"][name]["schema_sha256"],
+                    f"SQLite fixture or schema differs in {name}")
+        refused = storage["baseline_startup_refusal"]
+        require(refused == {**old_storage["baseline_startup_refusal"],
+                            "database_sha256_before_and_after": storage["databases"]["baseline"]["database_sha256"]},
+                "Opening an unconverted tagged copy did not fail without changing it")
+    return {**metrics, "full_restore_passed": True}

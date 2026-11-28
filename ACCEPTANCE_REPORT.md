@@ -7871,3 +7871,19 @@ browser runs left the five relational source tables unchanged. The
 corrected wheel served all 79 frontend assets and kept the live OpenAPI
 document. A62 remains partial.
 [Installed Lineage keyboard replay](inventory/r5-lineage-keyboard-verification.json).
+
+### Release qualification for the corrected Lineage wheel
+
+The wheel from `45e054c1` served 79 frontend assets and registered 464
+application routes. The live OpenAPI comparison retained all 424 pinned
+operations and classified the same 34 wire changes and 39 additions. All
+48 installed receipt tests passed. Authenticated MCP advertised 19 tools
+and returned the same eight guides through the resource URIs and tool
+fallback. Access through an unassigned Board was refused.
+
+The installed command passed initialization, restart and full restore
+without Node on the runtime PATH. Both Board graphs opened on each start.
+The restored upload matched its backup manifest. Upgrading disposable
+SQLite copies through versions 408 to 411 preserved all 1,043 baseline
+schema objects and left each source copy intact. A92 remains pending.
+[Release qualification](inventory/r5-lineage-wheel-release-qualification.json).
