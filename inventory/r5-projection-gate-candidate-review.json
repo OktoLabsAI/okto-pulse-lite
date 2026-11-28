@@ -1,0 +1,650 @@
+{
+  "scope": "Source review of readiness analytics, publication, upgrade, and completion preview, with regression tests, the archived projection worker suite, and an isolated scope probe.",
+  "source_commit": "79851dacfdaa216820dab1db741ea0eab50cc582",
+  "review": {
+    "counts": {
+      "previously_without_direct_binding_or_review": 367,
+      "modules": 13,
+      "declarations": 63,
+      "changes": 1,
+      "remaining": 304
+    },
+    "declarations": {
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_invalidation_schema.py#install_readiness_invalidation_triggers": {
+        "role": "projection_invalidation",
+        "git_blob": "171c61774be5a3110b609d49cbfd141014781f73",
+        "lite_path": "src/pulse_lite/adapters/readiness_invalidation_schema.py",
+        "lite_blob": "171c61774be5a3110b609d49cbfd141014781f73",
+        "lite_line": 168,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_invalidation_schema.py#readiness_trigger_statements": {
+        "role": "projection_invalidation",
+        "git_blob": "171c61774be5a3110b609d49cbfd141014781f73",
+        "lite_path": "src/pulse_lite/adapters/readiness_invalidation_schema.py",
+        "lite_blob": "171c61774be5a3110b609d49cbfd141014781f73",
+        "lite_line": 126,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor.__init__": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 293,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._heartbeats": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 578,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._maintenance_once": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 380,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._process_claim": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 432,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._process_pipeline": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 334,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._run_claim": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 365,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._stage_generation": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 543,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor._stage_locally": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 571,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_projection_worker.py#ReadinessProjectionProcessor.process_once": {
+        "role": "projection_publication_worker",
+        "git_blob": "e32d2bc92fcb5ec90096e7c2340100f8ebd7e1e2",
+        "lite_path": "src/pulse_lite/adapters/readiness_projection_worker.py",
+        "lite_blob": "dc5fc12d384ffe232b9436decafe4689aaa5d39f",
+        "lite_line": 315,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_rollback_assessment.py#assess_readiness_rollback": {
+        "role": "projection_rollback_assessment",
+        "git_blob": "9ce8d601c5ce41c8fe37fb191952a60a1eb08e8b",
+        "lite_path": "src/pulse_lite/adapters/readiness_rollback_assessment.py",
+        "lite_blob": "9ce8d601c5ce41c8fe37fb191952a60a1eb08e8b",
+        "lite_line": 65,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_schema_upgrade.py#inspect_readiness_schema": {
+        "role": "projection_storage_upgrade",
+        "git_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_path": "src/pulse_lite/adapters/readiness_schema_upgrade.py",
+        "lite_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_line": 55,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_schema_upgrade.py#install_readiness_invalidation_triggers": {
+        "role": "projection_storage_upgrade",
+        "git_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_path": "src/pulse_lite/adapters/readiness_schema_upgrade.py",
+        "lite_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_line": 70,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_schema_upgrade.py#readiness_schema_contract": {
+        "role": "projection_storage_upgrade",
+        "git_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_path": "src/pulse_lite/adapters/readiness_schema_upgrade.py",
+        "lite_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_line": 42,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_schema_upgrade.py#readiness_trigger_statements": {
+        "role": "projection_storage_upgrade",
+        "git_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_path": "src/pulse_lite/adapters/readiness_schema_upgrade.py",
+        "lite_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_line": 65,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/readiness_schema_upgrade.py#upgrade_readiness_schema": {
+        "role": "projection_storage_upgrade",
+        "git_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_path": "src/pulse_lite/adapters/readiness_schema_upgrade.py",
+        "lite_blob": "f76eb8be4b975981715fca5d1c8e66a1d923d685",
+        "lite_line": 135,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/readiness_analytics.py#PolicyResourceReadinessAnalyticsUseCase.execute": {
+        "role": "readiness_analytics",
+        "git_blob": "702ba629ea4a43624614518333c14dc589c5fee1",
+        "lite_path": "src/core/application/use_cases/readiness_analytics.py",
+        "lite_blob": "d7eafab6e939a876128d26c598569042be7d9de7",
+        "lite_line": 77,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/readiness_analytics.py#ReadinessAnalyticsCommand.__post_init__": {
+        "role": "readiness_analytics",
+        "git_blob": "702ba629ea4a43624614518333c14dc589c5fee1",
+        "lite_path": "src/core/application/use_cases/readiness_analytics.py",
+        "lite_blob": "d7eafab6e939a876128d26c598569042be7d9de7",
+        "lite_line": 24,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/readiness_analytics.py#SpecReadinessAnalyticsUseCase.execute": {
+        "role": "readiness_analytics",
+        "git_blob": "702ba629ea4a43624614518333c14dc589c5fee1",
+        "lite_path": "src/core/application/use_cases/readiness_analytics.py",
+        "lite_blob": "d7eafab6e939a876128d26c598569042be7d9de7",
+        "lite_line": 61,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessFact.__post_init__": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 191,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessFact.applicable": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 268,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessFact.canonical_dict": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 284,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessFact.completed": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 275,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessTotals.__post_init__": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 313,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessTotals.canonical_dict": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 327,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyReadinessTotals.from_facts": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 331,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyResourceReadinessProjection.__post_init__": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 603,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyResourceReadinessProjection.canonical_dict": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 638,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyResourceReadinessRow.__post_init__": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 526,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyResourceReadinessRow.canonical_dict": {
+        "role": "policy_resource_contract",
+        "git_blob": "3e8aad4d51a6942362623d79574f2974c5d45cd9",
+        "lite_path": "src/core/ports/policy_resource_readiness.py",
+        "lite_blob": "43d44f4d1a762005b8d0555f7e136daa4e2ab9c6",
+        "lite_line": 572,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessCheck.__post_init__": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 247,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessCheck.canonical_dict": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 276,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessProjection.__post_init__": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 369,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessProjection.canonical_dict": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 402,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessRow.__post_init__": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 296,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessRow.canonical_dict": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 344,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationAttemptFacts.__post_init__": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 130,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationAttemptFacts.canonical_dict": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 152,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationMeasures.__post_init__": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 76,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationMeasures.canonical_complete": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 88,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationMeasures.canonical_dict": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 113,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationMeasures.canonical_present_count": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 101,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationReadiness.__post_init__": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 170,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/spec_readiness.py#SpecValidationReadiness.canonical_dict": {
+        "role": "spec_readiness_contract",
+        "git_blob": "5f6bb9165a458a47465504716cf6ce76fff5c78e",
+        "lite_path": "src/core/ports/spec_readiness.py",
+        "lite_blob": "7930df74077da3b3f4e1a69b6c569b5e3fc194a2",
+        "lite_line": 226,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.__init__": {
+        "role": "native_completion_preview",
+        "git_blob": "24d69aecc51e7e6147ce1929bec204312e98f901",
+        "lite_path": "src/core/services/delivery_readiness_lifecycle.py",
+        "lite_blob": "475c66bd4ff41177623b87f29ca40014379a2de0",
+        "lite_line": 25,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate": {
+        "role": "native_completion_preview",
+        "git_blob": "24d69aecc51e7e6147ce1929bec204312e98f901",
+        "lite_path": "src/core/services/delivery_readiness_lifecycle.py",
+        "lite_blob": "475c66bd4ff41177623b87f29ca40014379a2de0",
+        "lite_line": 31,
+        "comparison": "changed_declaration",
+        "authority": "M05/M08",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/kg_health_readiness_service.py#build_health_readiness": {
+        "role": "knowledge_health_projection",
+        "git_blob": "c91976107a9f3800bf652f09c8c711d533574ff6",
+        "lite_path": "src/core/services/kg_health_readiness_service.py",
+        "lite_blob": "944f99b9e1bfbe12a716aa43f72cded23f897d2e",
+        "lite_line": 149,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness.py#PolicyResourceReadinessService.exception_fact": {
+        "role": "policy_resource_projection",
+        "git_blob": "b4da53358beea6ad6ed0549dda9437ee5ad7de56",
+        "lite_path": "src/core/services/policy_resource_readiness.py",
+        "lite_blob": "9af22f4df915bf7c7a9d9cdbc74e01fab6a55fb9",
+        "lite_line": 40,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness.py#PolicyResourceReadinessService.policy_totals": {
+        "role": "policy_resource_projection",
+        "git_blob": "b4da53358beea6ad6ed0549dda9437ee5ad7de56",
+        "lite_path": "src/core/services/policy_resource_readiness.py",
+        "lite_blob": "9af22f4df915bf7c7a9d9cdbc74e01fab6a55fb9",
+        "lite_line": 34,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness.py#PolicyResourceReadinessService.projection": {
+        "role": "policy_resource_projection",
+        "git_blob": "b4da53358beea6ad6ed0549dda9437ee5ad7de56",
+        "lite_path": "src/core/services/policy_resource_readiness.py",
+        "lite_blob": "9af22f4df915bf7c7a9d9cdbc74e01fab6a55fb9",
+        "lite_line": 136,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness.py#PolicyResourceReadinessService.resource_l2_from_authority": {
+        "role": "policy_resource_projection",
+        "git_blob": "b4da53358beea6ad6ed0549dda9437ee5ad7de56",
+        "lite_path": "src/core/services/policy_resource_readiness.py",
+        "lite_blob": "9af22f4df915bf7c7a9d9cdbc74e01fab6a55fb9",
+        "lite_line": 77,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness.py#PolicyResourceReadinessService.row": {
+        "role": "policy_resource_projection",
+        "git_blob": "b4da53358beea6ad6ed0549dda9437ee5ad7de56",
+        "lite_path": "src/core/services/policy_resource_readiness.py",
+        "lite_blob": "9af22f4df915bf7c7a9d9cdbc74e01fab6a55fb9",
+        "lite_line": 118,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness_read_model.py#_validation": {
+        "role": "policy_resource_read_model",
+        "git_blob": "ec7f0da5c4868e0b5457681932ae5293c302f6a4",
+        "lite_path": "src/core/services/policy_resource_readiness_read_model.py",
+        "lite_blob": "394511f4e93a2c9b2fab55d79c3b508228629e4c",
+        "lite_line": 30,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/policy_resource_readiness_read_model.py#build_policy_resource_readiness_projection": {
+        "role": "policy_resource_read_model",
+        "git_blob": "ec7f0da5c4868e0b5457681932ae5293c302f6a4",
+        "lite_path": "src/core/services/policy_resource_readiness_read_model.py",
+        "lite_blob": "394511f4e93a2c9b2fab55d79c3b508228629e4c",
+        "lite_line": 100,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
+        "role": "spec_readiness_projection",
+        "git_blob": "7b9a212c8148e747bb5bf969cd078501b08ae1f1",
+        "lite_path": "src/core/services/spec_readiness.py",
+        "lite_blob": "c29466a37b8a8968046333d5642109547681cdfe",
+        "lite_line": 37,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#SpecReadinessService.attempt_facts": {
+        "role": "spec_readiness_projection",
+        "git_blob": "7b9a212c8148e747bb5bf969cd078501b08ae1f1",
+        "lite_path": "src/core/services/spec_readiness.py",
+        "lite_blob": "c29466a37b8a8968046333d5642109547681cdfe",
+        "lite_line": 87,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#SpecReadinessService.classify_currentness": {
+        "role": "spec_readiness_projection",
+        "git_blob": "7b9a212c8148e747bb5bf969cd078501b08ae1f1",
+        "lite_path": "src/core/services/spec_readiness.py",
+        "lite_blob": "c29466a37b8a8968046333d5642109547681cdfe",
+        "lite_line": 72,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#SpecReadinessService.projection": {
+        "role": "spec_readiness_projection",
+        "git_blob": "7b9a212c8148e747bb5bf969cd078501b08ae1f1",
+        "lite_path": "src/core/services/spec_readiness.py",
+        "lite_blob": "c29466a37b8a8968046333d5642109547681cdfe",
+        "lite_line": 116,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#readiness_state_from_currentness": {
+        "role": "spec_readiness_projection",
+        "git_blob": "7b9a212c8148e747bb5bf969cd078501b08ae1f1",
+        "lite_path": "src/core/services/spec_readiness.py",
+        "lite_blob": "c29466a37b8a8968046333d5642109547681cdfe",
+        "lite_line": 60,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness_read_model.py#_validation": {
+        "role": "spec_readiness_read_model",
+        "git_blob": "b0c82b5fcc134c8226fc3472432434d9cc7d761a",
+        "lite_path": "src/core/services/spec_readiness_read_model.py",
+        "lite_blob": "111006bae882568591ac31ebcc2f165f18f3aaf2",
+        "lite_line": 85,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness_read_model.py#_validation_records": {
+        "role": "spec_readiness_read_model",
+        "git_blob": "b0c82b5fcc134c8226fc3472432434d9cc7d761a",
+        "lite_path": "src/core/services/spec_readiness_read_model.py",
+        "lite_blob": "111006bae882568591ac31ebcc2f165f18f3aaf2",
+        "lite_line": 47,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/spec_readiness_read_model.py#build_spec_readiness_projection": {
+        "role": "spec_readiness_read_model",
+        "git_blob": "b0c82b5fcc134c8226fc3472432434d9cc7d761a",
+        "lite_path": "src/core/services/spec_readiness_read_model.py",
+        "lite_blob": "111006bae882568591ac31ebcc2f165f18f3aaf2",
+        "lite_line": 149,
+        "comparison": "unchanged_declaration"
+      }
+    }
+  },
+  "worker_tests": {
+    "report": "inventory/r5-delivery-readiness-candidate-review.json",
+    "source_commit": "7531fd888bd3608d8b6a6e05c560b41d8acef077",
+    "suite": "tests.test_readiness_projection_worker",
+    "passed": 46
+  },
+  "scope_probe": {
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/scope_probe.py",
+      "sha256": "b6da05201a121943ec4d152e52f789405deca69f239fdc8ff69225a3498a6e0d"
+    },
+    "source": {
+      "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle-source.json",
+      "sha256": "3bffaf44d3423a27778588d2d78f1013e3bef713f8d24ce3ebbb5ee7703a07f1"
+    },
+    "installed": {
+      "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle-installed.json",
+      "sha256": "e62292c47d1aa44ff8e694b31533c910f568095e4be19ad86d9e5329733fa0ee"
+    },
+    "cases": {
+      "native_blocker": {
+        "status": "blocked",
+        "codes": [
+          "cards_incomplete"
+        ],
+        "store_reads": 0,
+        "progress_checks": 0,
+        "traceability_reads": 0
+      },
+      "no_store": {
+        "status": "allowed",
+        "codes": [],
+        "store_reads": 1,
+        "progress_checks": 0,
+        "traceability_reads": 1
+      },
+      "spec_progress_blocker": {
+        "status": "blocked",
+        "codes": [
+          "scope_progress_incomplete"
+        ],
+        "store_reads": 1,
+        "progress_checks": 1,
+        "traceability_reads": 0
+      },
+      "spec_progress_pass": {
+        "status": "allowed",
+        "codes": [],
+        "store_reads": 1,
+        "progress_checks": 1,
+        "traceability_reads": 1
+      },
+      "card_progress_blocker": {
+        "status": "blocked",
+        "codes": [
+          "scope_progress_incomplete"
+        ],
+        "store_reads": 1,
+        "progress_checks": 1,
+        "traceability_reads": 0
+      }
+    }
+  },
+  "distribution_metadata": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tests": {
+    "core": {
+      "counts": {
+        "upstream.core.tests.test_policy_resource_readiness": 15,
+        "upstream.core.tests.test_readiness_read_models": 4,
+        "upstream.core.tests.test_spec_readiness": 12
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/core-unit.xml",
+        "sha256": "806273d34adfee3953f22aa653db5332c1674c270946b4356cbed64b2793885a"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/core-unit.log",
+        "sha256": "0a4489a1fd0a18c184791ec65ebfdf41c732f1f70c56e8e5e6234a6c461f1a89"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/core-unit.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "community": {
+      "counts": {
+        "tests.test_lite_readiness_recovery": 5,
+        "tests.test_readiness_invalidation": 11,
+        "tests.test_readiness_schema_upgrade": 17
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/community.xml",
+        "sha256": "1b7c2b1719fd93a1336373a1e7e1928d0a4499bccaaf861e61554cfede944193"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/community.log",
+        "sha256": "7ccaee5e0c19967ae7916c79c225010ac00a4eebbc3f0e08e3be7de4dbef1d22"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/community.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lifecycle": {
+      "counts": {
+        "tests.test_lite_completion": 1,
+        "upstream.core.tests.test_delivery_readiness_lifecycle": 47
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle.xml",
+        "sha256": "8de1e3ccb3a963c678fff3450ae5f9d26bc265b18dee34337a78a157062e113e"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle.log",
+        "sha256": "a644358dd68586ca7f34fd36a6cdb7e70ebbaf8abfdd5a915557b39c7a9c4daf"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  }
+}

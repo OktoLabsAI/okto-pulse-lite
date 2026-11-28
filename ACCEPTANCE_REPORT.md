@@ -8835,3 +8835,19 @@ method and the earlier installed closeout replay. All 126 Core and 111
 Community tests passed. This leaves 367 candidates outside the recorded
 bindings and source reviews.
 [Code Evidence and cognitive declarations](inventory/r5-evidence-cognitive-gate-candidate-review.json).
+
+### Readiness projection declaration review
+
+The review classifies 63 declarations across 13 modules for Spec and
+policy-resource readiness, projection publication, and storage upgrades.
+Sixty-two declarations match the tagged source after package relocation.
+The M05/M08 completion preview calls the Lite scope check after the native
+prerequisites, with the rest of the tagged method preserved.
+
+Five injected preview cases agreed in the checkout and installed wheel.
+The cases cover a native blocker, an absent scope store, an allowed Spec,
+and blockers for a Spec and Card. All 112 focused tests passed. The 46
+prior worker cases apply to identical product source, tests, and
+dependency inputs. This leaves 304 candidates outside the recorded
+bindings and source reviews.
+[Readiness projection declaration evidence](inventory/r5-projection-gate-candidate-review.json).
