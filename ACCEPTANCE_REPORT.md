@@ -8270,3 +8270,23 @@ matches the tagged Git blob and remains KEEP. A62 records this inherited
 issue as `UNDECIDED_BLOCKING`. The proposed scope is focus on the reason
 field when opening the form and focus on Revoke receipt after cancellation.
 [Paired results](inventory/r5-receipt-revocation-keyboard-verification.json).
+
+### Unified runtime lock and release smoke status
+
+Offline locked exports retained all seven Core runtime packages and all
+145 Community runtime packages at the same versions, platform markers
+and distribution hashes. The Lite export adds MiniRacer for architectural
+Mermaid. JSON Schema was already present in the tagged runtime export
+and now has an explicit manifest declaration.
+
+The release smoke's summary pipeline used the runner's implicit shell.
+A local replay of the exact step returned 0 when the simulated smoke
+returned 23. With explicit Bash the pipeline still wrote the summary,
+returned 23 on failure and returned 0 on success. The publishing step
+follows this required check. The replay used local shell processes.
+[GitHub Actions shell behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell).
+
+The per-file audit binds both pinned manifests, both locks and the
+release workflow to their reviewed Git blobs. A04 still needs the
+wider semantic delta review.
+[Release configuration evidence](inventory/r5-release-config-verification.json).

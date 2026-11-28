@@ -1,9 +1,9 @@
 {
-  "total_inventory": 32401,
+  "total_inventory": 32402,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4688,
+    "MODIFY": 4689,
     "REMOVE": 4
   },
   "surfaces": {
@@ -28111,7 +28111,9 @@
     "files:community:.github/workflows/release.yml": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-release-config-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:.gitignore": {
@@ -38279,7 +38281,9 @@
     "files:community:pyproject.toml": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-release-config-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:scripts/benchmark_readiness_fixture.py": {
@@ -45919,7 +45923,9 @@
     "files:community:uv.lock": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-release-config-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:.github/CODEOWNERS": {
@@ -48919,7 +48925,9 @@
     "files:core:pyproject.toml": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-release-config-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:scripts/check_markdown_links.py": {
@@ -61888,7 +61896,9 @@
     "files:core:uv.lock": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-release-config-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:verification/e2e043_acceptance.py": {
@@ -202748,6 +202758,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-receipt-revocation-keyboard-verification.json"
+      ]
+    },
+    "files:lite:scripts/verify_lite_release_config.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-release-config-verification.json"
       ]
     }
   }

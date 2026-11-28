@@ -92,6 +92,7 @@ from verify_lite_design_system_gate_restart import verify_design_system_gate_res
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_receipt_revocation_keyboard import verify_receipt_revocation_keyboard
+from verify_lite_release_config import verify_release_config
 from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
 from verify_lite_product_file_authority import verify_product_file_authority
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
@@ -3084,6 +3085,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
     current_release_delta = verify_current_release_delta(root, matrix, verify_artifacts=verify_replay_artifacts)
+    release_config = verify_release_config(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     release_qualification = verify_installed_release_qualification(root, matrix, verify_artifacts=verify_replay_artifacts)
     lineage_release = verify_lineage_release(root, matrix, verify_artifacts=verify_replay_artifacts)
     restored_graph_activation = verify_restored_graph_activation(root, verify_artifacts=verify_replay_artifacts)
@@ -3184,6 +3186,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "packaged_diagram_resources": packaged_diagrams,
         "installed_wheel_preservation": wheel_preservation,
         "current_release_delta": current_release_delta,
+        "release_config": release_config,
         "installed_release_qualification": release_qualification,
         "lineage_wheel_release": lineage_release,
         "restored_graph_activation": restored_graph_activation,

@@ -1943,6 +1943,61 @@
       "review": "Give the retained native MCP fixture the exact Spec creation and editing grants and exercise the original checker.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:.github/workflows/release.yml",
+      "candidate_path": ".github/workflows/release.yml",
+      "authority": "M01/M02/M12/R07/R08",
+      "observed": "changed",
+      "baseline_blob": "2621a9729f6de78e15206336ce10ff5d012dcab9",
+      "candidate_blob": "9e80f16eea5f075a9b30a9645e4ff9119dd0cd1a",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Qualify the unified wheel and container before publishing, and propagate a failed container smoke through the summary pipeline."
+    },
+    {
+      "id": "files:community:pyproject.toml",
+      "candidate_path": "pyproject.toml",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "1c8275a118981c14bd7d27dda26e38d1e3e0af27",
+      "candidate_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain Community runtime requirements and the closure entry point, replace the standalone Core dependency and add the two explicit Lite declarations."
+    },
+    {
+      "id": "files:community:uv.lock",
+      "candidate_path": "uv.lock",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "ce2b7ffc681374a8bb2700010faa60f44823432c",
+      "candidate_blob": "3c5c943d8e65f9c0741f94661d2bd02031658e92",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain all 145 Community runtime export packages and their hashes, and add MiniRacer for architectural Mermaid."
+    },
+    {
+      "id": "files:core:pyproject.toml",
+      "candidate_path": "pyproject.toml",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "2f64be75633ea8ea6c635f3b342782de78614df7",
+      "candidate_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain each Core runtime requirement and its boundary entry point in the unified Lite distribution."
+    },
+    {
+      "id": "files:core:uv.lock",
+      "candidate_path": "uv.lock",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "51331476a68b1b2599dad47a5660c0a3d749ba05",
+      "candidate_blob": "3c5c943d8e65f9c0741f94661d2bd02031658e92",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain the seven Core runtime export packages with identical versions, platform markers and distribution hashes."
     }
   ],
   "verification": {

@@ -52,6 +52,11 @@ the existing health, log, scan, attestation and signature gates under the
 Lite image name. The installed paired-runtime matrix is tracked separately
 in the [acceptance report](../ACCEPTANCE_REPORT.md).
 
+The unified lock retains the tagged runtime versions, platform markers and
+distribution hashes. It adds MiniRacer for Mermaid. The required container
+smoke uses explicit Bash so the summary pipeline propagates the test exit
+status. [Offline exports and shell replay](../inventory/r5-release-config-verification.json).
+
 The installed Global Discovery recovery suite uses one Lite wheel and an
 explicit Grafx artifact. It verifies the installation against the release
 payload, then tests the public MCP catalog and native recovery in disposable

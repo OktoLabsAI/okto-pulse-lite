@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "d16957b7290258339e9f7042a60b78ea8954643e795296af1f6a5c37296ab645",
+  "matrix_sha256": "3b06f7b256bab86eade73ff1783ed70368b17059661ae79faaac9b73f382b13b",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -512,22 +512,22 @@
       "source_regression_cases": 50
     },
     "addendum_rows": 15,
-    "lite_additions": 163
+    "lite_additions": 164
   },
-  "matrix_rows": 32401,
+  "matrix_rows": 32402,
   "change_matrix_replay": {
-    "classifications_verified": 32401,
+    "classifications_verified": 32402,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4688,
+    "MODIFY": 4689,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
     "KEEP": 27709,
-    "MODIFY": 4688,
+    "MODIFY": 4689,
     "REMOVE": 4
   },
   "pinned_source_results": {
@@ -578,6 +578,18 @@
     "authorized_changed_frontend_files": 6,
     "openapi_operations": 463,
     "guides_checked": 8
+  },
+  "release_config": {
+    "direct_runtime_requirements_retained": 24,
+    "reviewed_files": 5,
+    "packages": {
+      "core": 7,
+      "community": 145,
+      "lite": 146
+    },
+    "additions": [
+      "mini-racer"
+    ]
   },
   "installed_release_qualification": {
     "baseline_files": 5338,
@@ -676,7 +688,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 385,
+  "distinct_evidence_paths": 386,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

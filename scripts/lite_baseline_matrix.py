@@ -1755,6 +1755,10 @@ LITE_FILE_DELTAS = {
         "verify_receipt_revocation_keyboard", "M01/A03/A62/A68",
         "Check paired installed evidence for receipt keyboard navigation and retain the inherited focus gap.",
     ),
+    "scripts/verify_lite_release_config.py": (
+        "verify_release_config", "M01/R07/A04/A68/A92",
+        "Check the pinned runtime lock and that a failed container smoke reaches the release workflow.",
+    ),
     "scripts/verify_lite_overlap_policy_restart.py": (
         "main", "K06/M08/A16/A68/A1-07",
         "Verify the persisted parallel-overlap decision and its release after a peer is paused on the installed wheel.",

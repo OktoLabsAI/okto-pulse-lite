@@ -208,6 +208,7 @@ jobs:
           echo "Reveal-once API key consumed (masked)"
 
       - name: Verify the container's Lite UI, REST and MCP contract
+        shell: bash
         env:
           API_KEY: ${{ steps.apikey.outputs.key }}
           TAG_VERSION: ${{ steps.version.outputs.version }}
