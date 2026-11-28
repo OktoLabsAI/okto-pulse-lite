@@ -12,6 +12,8 @@ import re
 from lite_baseline_inventory import ROOT, write_csv, write_json
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_test_references
+from lite_grafx_schema_inventory import OBJECTS as GRAFX_SCHEMA_OBJECTS, PREFIX as GRAFX_SCHEMA_PREFIX
+from lite_grafx_schema_inventory import REPORT as GRAFX_SCHEMA_REPORT, grafx_matrix_rows
 from lite_sqlite_schema_inventory import OBJECTS as SQLITE_SCHEMA_OBJECTS, PREFIX as SQLITE_SCHEMA_PREFIX
 from lite_sqlite_schema_inventory import REPORT as SQLITE_SCHEMA_REPORT, sqlite_matrix_rows
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
@@ -6624,6 +6626,7 @@ def build_matrix(
             "disposition": "MODIFY", "authority": authority, "justification": justification,
         })
     matrix.extend(sqlite_matrix_rows(inventory))
+    matrix.extend(grafx_matrix_rows(inventory))
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")
@@ -6685,6 +6688,8 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             evidence.append(DECLARATION_RESULTS)
         if identity.startswith(SQLITE_SCHEMA_PREFIX):
             evidence.extend((SQLITE_SCHEMA_OBJECTS, SQLITE_SCHEMA_REPORT))
+        if identity.startswith(GRAFX_SCHEMA_PREFIX):
+            evidence.extend((GRAFX_SCHEMA_OBJECTS, GRAFX_SCHEMA_REPORT))
         evidence = list(dict.fromkeys([*evidence, *addendum_evidence.get(identity, ()), *gate_evidence.get(identity, ())]))
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {

@@ -1,0 +1,130 @@
+"""Bind preserved Grafx catalog objects to the tagged source and matrix."""
+
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from lite_baseline_inventory import BASELINES, git
+from verify_lite_standard_followups import require, verify_file
+
+
+OBJECTS = "inventory/grafx_schema_objects.csv"
+REPORT = "inventory/r5-grafx-schema-object-inventory.json"
+PREFIX = "grafx_schema:community:"
+FIELDS = "id scope kind name definition"
+SOURCES = {"board": "grafx_schema_manifest.py", "global_discovery": "grafx_global_discovery.py"}
+TYPES = {"node": "node_tables", "rel": "relationship_tables", "embedding_space": "embedding_spaces"}
+PINNED_ADAPTERS = "src/okto_pulse/community/adapters/"
+INSTALLED_ADAPTERS = "src/pulse_lite/adapters/"
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def graph_identity(scope, kind, name):
+    return f"{PREFIX}{scope}:{kind}:{name}"
+
+
+def schema_rows(inventory):
+    with (inventory / Path(OBJECTS).name).open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        require(reader.fieldnames == FIELDS.split(), "Unexpected Grafx object columns")
+        rows = list(reader)
+    indexed = {row["id"]: row for row in rows}
+    require(len(rows) == len(indexed), "Duplicate Grafx schema inventory ID")
+    for row in rows:
+        require(row["scope"] in SOURCES and row["kind"] in TYPES
+                and row["id"] == graph_identity(row["scope"], row["kind"], row["name"]),
+                f"Invalid Grafx object identity: {row['id']}")
+    return indexed
+
+
+def grafx_matrix_rows(inventory):
+    return [{"id": row["id"], "repository": "community", "path": PINNED_ADAPTERS + SOURCES[row["scope"]],
+             "symbol": row["name"], "disposition": "KEEP", "authority": "DEFAULT KEEP",
+             "justification": "Preserve the complete pinned Grafx catalog definition."}
+            for row in schema_rows(inventory).values()]
+
+
+def catalog_definitions(rows):
+    definitions = {scope: {"tables": [], "embedding_spaces": []} for scope in SOURCES}
+    for row in rows.values():
+        definition = json.loads(row["definition"])
+        kind = row["kind"]
+        require(definition["name"] == row["name"], f"Grafx definition name differs for {row['id']}")
+        if kind == "embedding_space":
+            definitions[row["scope"]]["embedding_spaces"].append(definition)
+        else:
+            require(definition["kind"] == kind, f"Grafx definition kind differs for {row['id']}")
+            definitions[row["scope"]]["tables"].append(definition)
+    for objects in definitions.values():
+        objects["tables"].sort(key=lambda table: (table["kind"], table["name"]))
+        objects["embedding_spaces"].sort(key=lambda space: space["name"])
+        nodes = {table["name"] for table in objects["tables"] if table["kind"] == "node"}
+        require(all({table["from_table"], table["to_table"]} <= nodes
+                    for table in objects["tables"] if table["kind"] == "rel"),
+                "A Grafx relationship points outside its catalog")
+    return definitions
+
+
+def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifacts):
+    report = read_json(root / REPORT)
+    locked = read_json(root / "inventory/r5-installed-grafx-preservation.json")
+    current = read_json(root / "inventory/r5-task-threshold-labels-verification.json")
+    pinned = BASELINES["community"][1]
+    require(report["baseline_community_commit"] == locked["baseline_community_commit"] == pinned
+            and report["wheel"] == current["wheel"] and report["wheel_source_commit"] == current["source_commit"]
+            and report["original_stores_used"] is False, "Grafx inventory used another tag, wheel or store")
+    expected = {row["id"]: row for row in grafx_matrix_rows(root / "inventory")}
+    linked = {identity for identity, entry in entries.items() if REPORT in entry["evidence"]}
+    require(linked == rows.keys() and all(matrix[key] == expected[key] and OBJECTS in entries[key]["evidence"] for key in linked),
+            "Grafx object classifications or inventory links differ")
+    for scope, name in SOURCES.items():
+        path = PINNED_ADAPTERS + name
+        installed = INSTALLED_ADAPTERS + name
+        require(report["schema_sources"][scope] == {
+            "pinned_path": path, "pinned_blob": git("rev-parse", f"{pinned}:{path}").decode().strip(),
+            "installed_path": installed, "installed_blob": git("rev-parse", f"{current['source_commit']}:{installed}").decode().strip(),
+        }, f"Grafx catalog source differs for {scope}")
+
+    catalogs = catalog_definitions(rows)
+    objects_by_scope = {scope: dict(sorted(Counter(row["kind"] for row in rows.values() if row["scope"] == scope).items()))
+                        for scope in SOURCES}
+    require(report["objects_by_scope"] == objects_by_scope, "The Grafx inventory counts disagree")
+    for scope, catalog in catalogs.items():
+        qualified = locked["homes"]["baseline"][scope]
+        require(sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest() == qualified["catalog_sha256"]
+                and all(objects_by_scope[scope][kind] == qualified[key] for kind, key in TYPES.items()),
+                f"Grafx census differs from the locked {scope} catalog")
+    homes = report["homes"]
+    require(homes.keys() == {"baseline", "initialized", "installed", "restored"}, "Missing Grafx replay home")
+    tagged = read_json(root / "inventory/r5-scenario-board-policies-restart.json")
+    smoke = current["release_qualification"]["installation_smoke"]
+    smoke_home = Path(smoke["manifest"]["path"]).parents[2]
+    require(report["inputs"] == {
+        "baseline": (Path(tagged["editions"]["tagged"]["logs"][0]["path"]).parent / "home").as_posix(),
+        "installed": (smoke_home / "serve-home").as_posix(),
+        "initialized": (smoke_home / "init-home").as_posix(),
+        "restored": (smoke_home / "recovered-home").as_posix(),
+    }, "Grafx captures do not use the tagged and current release test homes")
+    for home, reports in homes.items():
+        require(reports.keys() == SOURCES.keys(), f"Missing Grafx scope in {home}")
+        for scope, info in reports.items():
+            measured = locked["homes"]["baseline"][scope]
+            require(info["catalogs_checked"] > 0 and all(info[key] == measured[key] for key in (
+                "tables", "node_tables", "relationship_tables", "embedding_spaces", "catalog_sha256", "logical_schema_sha256",
+            )), f"Grafx {scope} schema changed in {home}")
+    if verify_artifacts:
+        artifacts = {name: verify_file(root, proof) for name, proof in report["artifacts"].items()}
+        measured = read_json(artifacts["measurement"])
+        require(measured["homes"] == homes and measured["baseline_community_commit"] == pinned
+                and measured["wheel_sha256"] == current["wheel"]["sha256"]
+                and measured["wheel_source_commit"] == current["source_commit"] and measured["grafx_version"] == locked["grafx_version"],
+                "Grafx measurement provenance differs from the installed release")
+        require(read_json(artifacts["catalogs"]) == {name: catalogs for name in homes},
+                "Physical Grafx definitions differ between the measured homes")
+    return {"rows": len(rows), "by_scope": objects_by_scope,
+            "catalogs_checked": sum(info["catalogs_checked"] for home in homes.values() for info in home.values())}

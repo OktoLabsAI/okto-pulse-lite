@@ -50,6 +50,7 @@ from lite_baseline_matrix import (
     ui_inventory_classification,
 )
 from lite_relational_domain_inventory import verify_relational_domain
+from lite_grafx_schema_inventory import schema_rows as grafx_schema_rows, verify_grafx_schema_inventory
 from lite_sqlite_schema_inventory import PREFIX as SQLITE_SCHEMA_PREFIX, schema_descriptors, verify_sqlite_schema_inventory
 from lite_relocate_sources import transform
 from lite_pydantic_inventory import compare_openapi_models, scan_pydantic_models
@@ -3270,12 +3271,13 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
     domain_enums = verify_domain_enums(snapshots["domain"], matrix)
     sqlite_objects = schema_descriptors(root / INVENTORY)
+    grafx_objects = grafx_schema_rows(root / INVENTORY)
     additions = {key for key, row in matrix.items() if row["repository"] == "lite"}
     for identity in additions:
         if not identity.startswith(("files:lite:", "api_routes:lite:", SQLITE_SCHEMA_PREFIX + "lite:")) or not (root / matrix[identity]["path"]).is_file():
             raise ValueError(f"Declared Lite addition does not resolve to a source file: {identity}")
     expected_ids = source.keys() | tools.keys() | routes.keys() | resources.keys() | ui.keys() | gates.keys() | addendum.keys()
-    same_ids("Change matrix", expected_ids | additions | sqlite_objects.keys(), matrix)
+    same_ids("Change matrix", expected_ids | additions | sqlite_objects.keys() | grafx_objects.keys(), matrix)
     story_form_accessibility = verify_story_form_accessibility(root, matrix, verify_artifacts=verify_replay_artifacts)
     excalidraw_import = verify_excalidraw_import_keyboard(root, matrix, verify_artifacts=verify_replay_artifacts)
 
@@ -3321,6 +3323,8 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     entries = coverage["surfaces"]
     sqlite_schema_objects = verify_sqlite_schema_inventory(root, sqlite_objects, matrix, entries,
                                                            verify_artifacts=verify_replay_artifacts)
+    grafx_schema_objects = verify_grafx_schema_inventory(root, grafx_objects, matrix, entries,
+                                                         verify_artifacts=verify_replay_artifacts)
     ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community, verify_artifacts=verify_replay_artifacts)
     frontend_inventory_replay = verify_frontend_inventory_replay(root, ui, entries, verify_artifacts=verify_replay_artifacts)
     product_files = verify_product_file_authority(root, matrix, entries)
@@ -3524,6 +3528,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "analytics_file_review": analytics_file_review,
             "storage_migration_chain": storage_migration_chain,
             "sqlite_schema_objects": sqlite_schema_objects,
+            "grafx_schema_objects": grafx_schema_objects,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "rest_stage_qa_mutation_history": stage_qa_mutation,
             "rest_story_intake": story_intake,

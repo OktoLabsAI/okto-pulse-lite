@@ -8533,3 +8533,21 @@ and in every later capture. This adds physical storage evidence for A02,
 A03, A04 and A92.
 [SQLite object inventory](inventory/sqlite_schema_objects.csv) ·
 [Read-only replay](inventory/r5-sqlite-schema-object-inventory.json).
+
+### Physical Grafx objects in the change matrix
+
+The Grafx inventory classifies 123 tagged objects as `KEEP`. The Board
+catalog has 12 node tables, 85 relationship tables and 11 embedding
+spaces. Global Discovery has four node tables, seven relationship tables
+and four embedding spaces. Each row includes its full catalog definition,
+including column types and the directed endpoints of relationship tables.
+The four `precedes` combinations between Entity and Bug are listed
+individually.
+
+Twelve catalogs matched the locked physical definitions and logical
+recovery schema fingerprints across the tagged, initialized, served and
+restored homes. Two Global Discovery copies needed a checkpoint before
+read-only inspection. Both checkpoints used temporary copies. This adds
+graph storage evidence for A02, A03, A04, A87 and A92.
+[Grafx object inventory](inventory/grafx_schema_objects.csv) ·
+[Installed catalog replay](inventory/r5-grafx-schema-object-inventory.json).

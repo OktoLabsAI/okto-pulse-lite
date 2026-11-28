@@ -1,0 +1,146 @@
+{
+  "scope": "Complete physical Grafx catalog definitions and logical recovery schema fingerprints on copies of tagged, initialized, served and restored fixture stores.",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "original_stores_used": false,
+  "schema_sources": {
+    "board": {
+      "pinned_path": "src/okto_pulse/community/adapters/grafx_schema_manifest.py",
+      "pinned_blob": "4159c3fbdd15d9ac867fd65f01a895d163dc9814",
+      "installed_path": "src/pulse_lite/adapters/grafx_schema_manifest.py",
+      "installed_blob": "3e69f058a1c31330f1a7694765292109ba0a1f88"
+    },
+    "global_discovery": {
+      "pinned_path": "src/okto_pulse/community/adapters/grafx_global_discovery.py",
+      "pinned_blob": "6f9bcedc62b0e3bd4e93dd06aa42fd4029ec2906",
+      "installed_path": "src/pulse_lite/adapters/grafx_global_discovery.py",
+      "installed_blob": "4df823d5eaa5fcf3cc3b111a65fe21d5b2facbe7"
+    }
+  },
+  "objects_by_scope": {
+    "board": {
+      "embedding_space": 11,
+      "node": 12,
+      "rel": 85
+    },
+    "global_discovery": {
+      "embedding_space": 4,
+      "node": 4,
+      "rel": 7
+    }
+  },
+  "homes": {
+    "baseline": {
+      "board": {
+        "catalogs_checked": 3,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 1,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    },
+    "installed": {
+      "board": {
+        "catalogs_checked": 2,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 0,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    },
+    "initialized": {
+      "board": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 1,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    },
+    "restored": {
+      "board": {
+        "catalogs_checked": 2,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 0,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    }
+  },
+  "inputs": {
+    "baseline": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/home",
+    "installed": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/serve-home",
+    "initialized": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/init-home",
+    "restored": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/recovered-home"
+  },
+  "artifacts": {
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/grafx-schema-c9f9e82a/grafx-preservation-runner.py",
+      "sha256": "85ed6efeef5786ba3f1a395161cc8c2b27e9bd6b81c6b90667f4b9228d18b107"
+    },
+    "measurement": {
+      "path": "D:/tmp/r5qa-5ff971bc/grafx-schema-c9f9e82a/grafx.json",
+      "sha256": "9419403a407fdd171f7516207c1940f3521a2b41eddf55dcf9b9410017576abe"
+    },
+    "catalogs": {
+      "path": "D:/tmp/r5qa-5ff971bc/grafx-schema-c9f9e82a/catalogs.json",
+      "sha256": "e65b4668e5e7012d994d28b0f348496190b8a5e777feec03f20aaf38e6c198c7"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "total_inventory": 33463,
+  "total_inventory": 33586,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 28753,
+    "KEEP": 28876,
     "MODIFY": 4706,
     "REMOVE": 4
   },
@@ -210310,6 +210310,867 @@
       "evidence": [
         "inventory/sqlite_schema_objects.csv",
         "inventory/r5-sqlite-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Alternative": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Assumption": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:BoardMeta": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Learning": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:node:TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__APIContract__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Alternative__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Assumption__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Bug__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Constraint__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Criterion__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Decision__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Entity__Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Entity__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Learning__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__Requirement__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:belongs_to__TestScenario__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:contradicts__Decision__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:covered_by__Bug__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:covered_by__Bug__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:depends_on__Decision__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Constraint__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Constraint__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Decision__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Decision__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Entity__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Requirement__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:derives_from__Requirement__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:implements__APIContract__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:implements__APIContract__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:mentions__Decision__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:originates_from__Bug__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:overlaps__Entity__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:precedes__Bug__Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:precedes__Bug__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:precedes__Entity__Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:precedes__Entity__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Alternative__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Assumption__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Decision__Alternative": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Decision__Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Decision__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:relates_to__Learning__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__APIContract__APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Alternative__Alternative": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Assumption__Assumption": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Bug__Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Constraint__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Criterion__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Decision__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Entity__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Learning__Learning": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__Requirement__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supersedes__TestScenario__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Bug__APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Bug__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Bug__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Bug__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Bug__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Bug__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__APIContract": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__Decision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:supports__Entity__TestScenario": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:tests__TestScenario__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:validates__Learning__Bug": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:violates__Bug__Constraint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:violates__Bug__Criterion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:rel:violates__Bug__Requirement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:alternative_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:apicontract_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:assumption_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:bug_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:constraint_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:criterion_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:decision_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:entity_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:learning_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:requirement_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:board:embedding_space:testscenario_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:node:Board": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:node:DecisionDigest": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:node:Entity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:node:Topic": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:CONTAINS_DECISION": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:DECISION_DERIVES_FROM": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:DECISION_MENTIONS_ENTITY": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:ENTITY_RELATES_TO": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:HAS_TOPIC": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:MENTIONS_ENTITY": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:rel:TOPIC_RELATES_TO": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:embedding_space:board_summary_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:embedding_space:digest_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:embedding_space:entity_embedding_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
+      ]
+    },
+    "grafx_schema:community:global_discovery:embedding_space:topic_centroid_idx": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/grafx_schema_objects.csv",
+        "inventory/r5-grafx-schema-object-inventory.json"
       ]
     }
   }
