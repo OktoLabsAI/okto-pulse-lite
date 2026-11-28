@@ -8857,3 +8857,16 @@ with the locked pytest and pytest-asyncio versions applied to the parent
 and child processes. The predecessor scenario passed with the verified
 Community and Core 0.4.2 wheel pair.
 [Readiness projection declaration evidence](inventory/r5-projection-gate-candidate-review.json).
+
+### Knowledge Graph recovery declaration review
+
+All 74 reviewed KEEP declarations match the tags after package
+relocation. Twenty of their 22 modules match at file level after
+relocation and distribution naming. The other two modules retain their
+previously reviewed Board binding and graph-pool admission deltas.
+
+All 22 current modules match the source of the installed worker recovery
+replay. The 129 Core and 122 Community tests passed, covering queue
+admission, transaction recovery, rebuild processing, and Grafx storage.
+This leaves 230 candidates outside the recorded bindings and reviews.
+[KG recovery declaration and regression evidence](inventory/r5-kg-recovery-gate-candidate-review.json).

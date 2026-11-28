@@ -563,6 +563,14 @@
         "reused_worker_tests": 46,
         "scope_cases_per_environment": 5
       },
+      "kg_recovery_gate_review": {
+        "previously_without_direct_binding_or_review": 304,
+        "modules": 22,
+        "declarations": 74,
+        "relocation_only_modules": 20,
+        "remaining": 230,
+        "passing_tests": 251
+      },
       "resource_gate_review": {
         "modules": 3,
         "declarations": 105,
@@ -910,7 +918,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 419,
+  "distinct_evidence_paths": 420,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
