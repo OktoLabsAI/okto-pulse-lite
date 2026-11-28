@@ -17,6 +17,7 @@ from verify_lite_standard_qualification import read_json
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
 COGNITIVE = "inventory/r5-cognitive-readiness-rollout-verification.json"
 AMBIGUITY = "inventory/r5-public-ambiguity-gate-verification.json"
+TASK_VALIDATION = "inventory/r5-task-validation-thresholds-verification.json"
 GATE_PREFIX = "gate_contract:"
 SETTING_PREFIX = "board_setting:"
 BUG_TEST_THRESHOLD = "bug_test_gate_min_severity"
@@ -270,9 +271,11 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
     ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
+    templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
+            "task_validation_default_templates": templates,
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
@@ -341,6 +344,74 @@ def verify_independent_ambiguity(root, gates, entries, *, verify_artifacts):
             require({kind: move["after"] for kind, move in run[field].items()} == expected_moves
                     and all(move["before"] == stages[kind] for kind, move in run[field].items()),
                     f"Unexpected REST moves with {disabled} disabled: {field}")
+    return summary
+
+
+def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
+    replay = read_json(root / TASK_VALIDATION)["global_default_template_replay"]
+    release = read_json(root / "inventory/r5-lineage-board-runtime-replay.json")
+    require(replay["wheel"] == release["wheel"] and replay["wheel_source_commit"] == release["source_commit"],
+            "Task Validation template replay differs from the qualified release")
+    thresholds = ("min_confidence", "min_completeness", "max_drift")
+    fields = ("require_task_validation", *thresholds)
+    related = {GATE_PREFIX + "task_validation_thresholds", *(SETTING_PREFIX + field for field in fields)}
+    require(all(TASK_VALIDATION in gates[key]["test_evidence"].split("; ")
+                and TASK_VALIDATION in entries[key]["evidence"] for key in related),
+            "Task Validation template replay is missing from the gate or settings inventory")
+    summary = {"template_versions": 2, "board_snapshots": 2, "task_policies": 3,
+               "completed": 2, "blocked": 1, "restarts": 1}
+    require(replay["summary"] == summary, "Unexpected Task Validation template summary")
+    if not verify_artifacts:
+        return summary
+
+    capture = read_json(verify_file(root, replay["capture"]))
+    require(capture["wheel"]["wheel_sha256"] == replay["wheel"]["sha256"]
+            and capture["wheel"]["installed_member_count"] == replay["installed_members_verified"],
+            "Unexpected installed wheel for the Task Validation template replay")
+    for artifact in (replay["wheel"], replay["runner"], replay["log"], *replay["server_logs"]):
+        verify_file(root, artifact)
+    require(len(replay["server_logs"]) == 2
+            and verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+            "Task Validation template replay did not finish after restart")
+
+    first, second = capture["templates"]
+    require(first["version"] < second["version"] and capture["history"] == {first["id"]: False, second["id"]: True},
+            "The previous and active Global Default versions were not retained")
+    first_board, second_board = capture["boards_after_restart"]
+    second_override = {"min_completeness": 96}
+    for board, template, changed, creation_override in (
+        (first_board, first, {"min_confidence": 92}, {}),
+        (second_board, second, second_override, second_override),
+    ):
+        snapshot = board["snapshot"]
+        require(board["settings"] == template["settings"] | changed
+                and snapshot["template_id"] == template["id"] and snapshot["template_version"] == template["version"]
+                and snapshot["override_summary"] == creation_override,
+                "Task Validation settings or the immutable template snapshot changed")
+    require(first_board["id"] != second_board["id"], "Both template snapshots point to the same Board")
+
+    cards = capture["cards_after_restart"]
+    by_origin = {
+        "spec_override": (cards["first"]["override"], first_board["settings"], {
+            "required": False, "min_confidence": 0, "max_drift": 0,
+        }),
+        "first_board": (cards["first"]["control"], first_board["settings"], {}),
+        "second_board": (cards["second"]["control"], second_board["settings"], {}),
+    }
+    require(capture["completion"].keys() == by_origin.keys()
+            and len({card["card_id"] for card, _, _ in by_origin.values()}) == 3,
+            "Task Validation needs three distinct completion observations")
+    for origin, (card, board, override) in by_origin.items():
+        values = {"required": board["require_task_validation"], **{field: board[field] for field in thresholds}}
+        sources = dict.fromkeys(values, "board") | dict.fromkeys(override, "spec")
+        values.update(override)
+        require(card["policy"] == {**values, "resolved_sources": sources, "resolved_from": sources["required"]},
+                f"Unexpected effective Task Validation policy from {origin}")
+        completed = capture["completion"][origin]
+        expected = {"id": card["card_id"], "status": "done", "blocker": None}
+        if origin == "first_board":
+            expected.update(status="in_progress", blocker="scope_progress_incomplete", pending=["card_without_scenarios"])
+        require(completed == expected, f"Unexpected native Task completion under {origin}")
     return summary
 
 

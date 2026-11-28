@@ -8055,3 +8055,21 @@ switches, limits and gate decisions. REST recorded six refusals and four
 completions. The run used two disposable Boards. The broader A16
 acceptance remains partial.
 [Installed ambiguity gate evidence](inventory/r5-public-ambiguity-gate-verification.json).
+
+### Task Validation from Global Default through completion
+
+The installed release applied two different Global Default versions to two
+disposable Boards. A later Board edit changed only minimum confidence.
+Creating the second Board with an explicit minimum completeness retained
+the other values from its template. The template history and both Boards'
+original template snapshots remained readable after restart.
+
+REST and authenticated MCP agreed on the resolved Task policies, including
+the Spec's explicit zero thresholds and its `require_task_validation` override.
+The Task using the Spec override completed, as did the Task on the Board
+with validation disabled. The sibling Task still following the first
+Board's required validation was blocked because it had no linked scenario.
+The replay prepared the three parent Spec statuses in disposable SQLite
+and used native REST for each Task move. A16 remains partial across the
+wider gate inventory.
+[Installed Task Validation evidence](inventory/r5-task-validation-thresholds-verification.json).

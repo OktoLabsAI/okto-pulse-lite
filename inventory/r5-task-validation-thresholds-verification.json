@@ -250,5 +250,48 @@
         "blocking_kind": "card_without_scenarios"
       }
     }
+  },
+  "global_default_template_replay": {
+    "scope": "Two Global Default versions, two Board snapshots, effective Task policy from Board and Spec overrides, and actual completion after restart. All settings and Task transitions used native REST. Task policy was also read through authenticated MCP. The three parent Specs were prepared as in progress using the disposable SQLite store created for this run.",
+    "wheel_source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+    },
+    "installed_members_verified": 1489,
+    "summary": {
+      "template_versions": 2,
+      "board_snapshots": 2,
+      "task_policies": 3,
+      "completed": 2,
+      "blocked": 1,
+      "restarts": 1
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/runner.py",
+      "sha256": "7246195e09553ab1eab2d5261d34c432ddb3703cc85ecd0f3138df9ee5978326"
+    },
+    "capture": {
+      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/observed.json",
+      "sha256": "9a2848da0f700a9d3ab5ede88e2f17ff0288990a76aff740c792a37089538555"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/verify.log",
+      "sha256": "f24e177dfb9fa8289568fe663e9c0132c9a760d280e4086053408affc69bb0d3"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/verify.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "server_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/run/serve-1.log",
+        "sha256": "da9168af173f12184682f642ae98d410e79561ae8b7b6f08c6b9f710c9b31649"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/run/serve-2.log",
+        "sha256": "08e507f8adf2b8e931d78d6cd89d898d4ea65bf7b121d8f3f683e5f8a2ae2109"
+      }
+    ]
   }
 }

@@ -246,6 +246,14 @@
         "completed_moves": 4,
         "restarts": 2
       },
+      "task_validation_default_templates": {
+        "template_versions": 2,
+        "board_snapshots": 2,
+        "task_policies": 3,
+        "completed": 2,
+        "blocked": 1,
+        "restarts": 1
+      },
       "bug_regression_threshold": {
         "lite_cases": 7,
         "tagged_cases": 8,
