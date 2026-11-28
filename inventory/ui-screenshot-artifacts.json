@@ -1127,6 +1127,12 @@
       "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-refinement.png",
       "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-spec.png",
       "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-story.png"
+    ],
+    "output/playwright/r5-excalidraw-import-keyboard/import-1440.png": [
+      "output/playwright/r5-excalidraw-import-keyboard/import-1440.png"
+    ],
+    "output/playwright/r5-excalidraw-import-keyboard/import-390.png": [
+      "output/playwright/r5-excalidraw-import-keyboard/import-390.png"
     ]
   },
   "screenshots": {
@@ -5447,6 +5453,16 @@
     },
     "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-card.png": {
       "sha256": "25c330e72effb83c59b8e1043f4390817c4cfd17bfc78e26f8be1cf99ce01ad5",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-excalidraw-import-keyboard/import-1440.png": {
+      "sha256": "c3d7744ded2bad27df2779484641f486c2fd193a114f66fd6ea0413a6c81f5b6",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-excalidraw-import-keyboard/import-390.png": {
+      "sha256": "37e850fe28b7ffd81d25d7edcaf59822d016ce535dbf6d6dfd9200589302368c",
       "width": 390,
       "height": 844
     }

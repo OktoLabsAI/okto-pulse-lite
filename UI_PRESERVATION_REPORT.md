@@ -1030,3 +1030,14 @@ control. Status exposes the existing conversion explanation. Chromium
 verified keyboard entry and saving at desktop and mobile widths, with
 native readback of both created Stories.
 [Installed Story form evidence](inventory/r5-story-form-accessibility-verification.json).
+
+### Native Excalidraw import dialog
+
+The original Excalidraw import opens as a named dialog. The two-column
+desktop layout becomes a scrollable single column on mobile. Chromium
+verified focus on entry, cycling in both directions and returning to the
+launcher on Escape. Both viewport runs imported using Enter and focused
+the Architecture toolbar after saving.
+[Desktop](output/playwright/r5-excalidraw-import-keyboard/import-1440.png) ·
+[Mobile](output/playwright/r5-excalidraw-import-keyboard/import-390.png) ·
+[Installed import results](inventory/r5-excalidraw-import-keyboard.json).

@@ -86,6 +86,7 @@ from verify_lite_bug_learning_board_policy import verify_bug_learning_board_poli
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
+from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
@@ -2755,6 +2756,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     expected_ids = source.keys() | tools.keys() | routes.keys() | resources.keys() | ui.keys() | gates.keys() | addendum.keys()
     same_ids("Change matrix", expected_ids | additions, matrix)
     story_form_accessibility = verify_story_form_accessibility(root, matrix, verify_artifacts=verify_replay_artifacts)
+    excalidraw_import = verify_excalidraw_import_keyboard(root, matrix, verify_artifacts=verify_replay_artifacts)
 
     replayed = build_matrix(
         root / INVENTORY, list(routes.values()), list(crosswalk.values()), list(gates.values()),
@@ -3004,6 +3006,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **ui_screenshots,
             "stage_creation_visual_pair": stage_creation_visual_pair,
             "story_form_accessibility": story_form_accessibility,
+            "excalidraw_import_keyboard": excalidraw_import,
             **relational_domain,
             "domain_enums": domain_enums,
             "domain_pydantic": pydantic_domain,

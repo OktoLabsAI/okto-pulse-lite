@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 84,
-  "checked_declarations": 1001,
+  "checked_files": 86,
+  "checked_declarations": 1003,
   "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -86,7 +86,7 @@
     },
     "frontend/src/components/architecture/ArchitectureTab.tsx": {
       "baseline_blob": "a2e2d692c4aa25a6a750187a5363fb859451c986",
-      "candidate_blob": "3487d6fadec863b9525946e40ab2303358d195c4",
+      "candidate_blob": "43152882cd3550a773e5d0d7c1eb4c591ac175c9",
       "declarations": {
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTabProps::62": "b28553343ed515a809760b430a81619163da2c023e4e6560734e2c0cfbf3262d",
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#EffectiveArchitectureDesignSummary::78": "8ce8a5ea9b50624bf44033102f5b8db7addebefc5009ac85bdab8359054d7372",
@@ -103,6 +103,20 @@
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#CollapsibleSection::167": "d02b03a0a7c8a25c716bf0432d412884bbe47119dd4723b75fe174a1331d34bf",
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureWarningFocusTarget::186": "3ee524652c0d90b51b88410bf9b5017a48a1e19d9ac0f34c6d65808f71e85c7e",
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureValidationPanel:ArchitectureValidationPanel:202": "23154b8f93fe8e7a3cce79a602c27a3aea6cf32f2d38981ec987b2c60e136625"
+      }
+    },
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
+      "baseline_blob": "4f5f918b337ddabc3f094b437e7b8609794271a9",
+      "candidate_blob": "7a4a966e0347c407878d51a84d682c222bb3d9a6",
+      "declarations": {
+        "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportPreflight:ExcalidrawImportPreflight:6": "226cc30be8df6d0c8971763e1a84dd06040a0e62fa3992047ab705d866ce4875"
+      }
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
+      "baseline_blob": "ef4a5baae847d2974a3f2fa700fb070427e95f33",
+      "candidate_blob": "0f472c3c2630d3866427162a624a272316294b09",
+      "declarations": {
+        "ui_components:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx#InlineOnChangedWrapper::76": "36872327a98019197546f8d626d0866ed0e6e919dd278b0e9e06517789460acf"
       }
     },
     "frontend/src/components/board/BoardSettingsForm.tsx": {

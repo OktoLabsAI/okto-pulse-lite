@@ -7526,3 +7526,20 @@ them in each edition.
 All 20 focused cognitive and graph-health source tests passed. The
 materialized inventory's positive path remains unverified.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
+
+### Excalidraw import keyboard navigation
+
+Chromium exercised the native Spec Architecture import at 1440 and 390
+pixels on the previous and rebuilt Lite wheels. The named dialog now
+receives focus, wraps Tab and Shift+Tab, and restores the launcher on
+Escape. After a confirmed import, focus goes to Refresh while the parent
+resource reload can disable the launcher again. The mobile JSON editor
+grew from 44 to 324 pixels, with Cancel and Import visible.
+
+Native REST read back both diagrams and their Excalidraw shapes after
+restart. The rebuilt wheel served all 79 manifest entries. All 38 focused
+tests passed, and the 27 packaged diagram modules matched the pinned
+comparison after resolving generated imports. The build used Hatchling
+1.33.0 and core metadata format 2.5. All non-frontend payload members
+were byte-identical. A62 remains partial across other UI flows.
+[Installed import results](inventory/r5-excalidraw-import-keyboard.json).
