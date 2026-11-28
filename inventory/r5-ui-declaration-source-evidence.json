@@ -967,7 +967,7 @@
     },
     "frontend/src/hooks/useDialogFocusTrap.ts": {
       "baseline_blob": "9d26fbdbf42e5cdfdc2762e00fd99e202eab28ee",
-      "candidate_blob": "46ca92620c61bdf4b30f5f16254fa549c31bdaef",
+      "candidate_blob": "fec921e7974f80f3a0df9509ca657e38e8516bca",
       "declarations": {
         "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#DialogFocusTrap:DialogFocusTrap:27": "d33911e699f210ac72128872d476e81486905fb042f65f6b105e14c8113e0bd8"
       }

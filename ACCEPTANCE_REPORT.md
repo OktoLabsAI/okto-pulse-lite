@@ -7851,3 +7851,23 @@ the relational source. Four refusals per edition preserved Card state
 and move history. Fixture setup used disposable stores. This covers the
 Card completion path for A16.
 [Card missing-link replay](inventory/r5-card-missing-link-policy-restart.json).
+
+### Lineage source paths by keyboard
+
+The installed Community tag reached “Show lineage path” with Tab and
+expanded it with Enter. The preceding Lite wheel looped around the native
+disclosure. The corrected Lite wheel reaches and expands it in both
+viewports, then Tab reaches “Back to graph” without leaving the dialog.
+All three comparison editions exposed seven `precedes` relationships and
+supported keyboard zoom and activation of the selected entity's details
+button. Canvas node selection itself still requires a pointer in the
+tested graph. This was observed in the tag and both Lite packages.
+
+All 37 focused tests passed, and the ten affected files passed all 301
+tests after preserving document order. The complete frontend run passed
+3,183 of 3,186 tests on its first pass. All three cases that exceeded the
+parallel run's five-second limit passed when run serially. Six installed
+browser runs left the five relational source tables unchanged. The
+corrected wheel served all 79 frontend assets and kept the live OpenAPI
+document. A62 remains partial.
+[Installed Lineage keyboard replay](inventory/r5-lineage-keyboard-verification.json).

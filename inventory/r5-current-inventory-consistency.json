@@ -510,7 +510,13 @@
     "browser_runs": 4,
     "served_assets": 79
   },
-  "distinct_evidence_paths": 369,
+  "lineage_keyboard": {
+    "browser_views": 6,
+    "focused_passed": 37,
+    "served_asset_count": 79,
+    "original_stores_used": false
+  },
+  "distinct_evidence_paths": 370,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

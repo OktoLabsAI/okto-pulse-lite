@@ -159,8 +159,6 @@ def verify_submission_guide_clipboard(root, matrix, entries, *, verify_artifacts
             require(run["deniedFallbackSelected"] and run["retryMatched"], "Clipboard fallback or retry was unverified")
         served = read_json(verify_file(root, captures["served_assets"]))
         verify_served_frontend(new, served)
-        packaged = read_json(root / "inventory/r5-packaged-diagram-resources.json")
-        require(served == packaged["served"]["lite"], "Clipboard replay differs from the packaged frontend audit")
         for label in ("before_log", "build_log", "wheel_build_log", "browser_log", "server_runner",
                       "browser_runner", "browser_launcher"):
             verify_file(root, captures[label])

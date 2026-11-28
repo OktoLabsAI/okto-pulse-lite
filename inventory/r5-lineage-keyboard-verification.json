@@ -1,0 +1,370 @@
+{
+  "scope": "Keyboard source-path disclosure, dependency navigation and entity drill-down on the installed tagged and Lite bundles.",
+  "authority": [
+    "K01",
+    "K04",
+    "K14",
+    "A62",
+    "A68",
+    "A92"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "previous_product": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "product_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "identical_backend_members": 1405,
+  "served_asset_count": 79,
+  "served_assets": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/served-assets.json",
+    "sha256": "1c0da15bbaf2bfd02272d4d5f11865dc5be7e8c97f2b14a266a5cf4d6b46bb70"
+  },
+  "native_openapi": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/openapi.json",
+    "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+  },
+  "focused_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-final.xml",
+    "sha256": "a682130bba0e3ce5ae57f41f26621197c15bc8d97f98cdfea2ff530faf200d0b"
+  },
+  "focused_passed": 37,
+  "red_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/red.log",
+    "sha256": "c9525e6b1ed61adee833f9019d749fa34a883e573c0f7e7e88c872359af3fcc1"
+  },
+  "initial_full_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-full.xml",
+    "sha256": "1bdc4b0b2dc54979c0c4d8d1296c972f8f3864d91f9003b33be4eca7a013f6e1"
+  },
+  "reconciliation_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-reconciliation.xml",
+    "sha256": "28e9a9e5ea7ac1369e1fc975e4b08dc9baaa685efeaa44b632a767bfb568a9ab"
+  },
+  "reconciliation_passed": 301,
+  "editions": {
+    "tagged": {
+      "observations": {
+        "results": [
+          {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "openTabs": 21,
+            "exposedPrecedes": 7,
+            "sourcePathExpanded": true,
+            "pathKeyboardFailure": null,
+            "backKeyboardFailure": "Focus left the open Lineage dialog while reaching Back to graph",
+            "keyboardZoom": true,
+            "keyboardNodeTabs": 17,
+            "keyboardNodeSelectsDetail": false,
+            "librarySelected": false,
+            "nodeRole": "group",
+            "nodeAccessibleName": null,
+            "showDetailsKeyboard": true,
+            "graphRemainedAfterEscape": true,
+            "firstEscape": {
+              "cardVisible": false,
+              "graphVisible": true
+            },
+            "focusAfterDetail": "Show details",
+            "launcherFocused": true
+          },
+          {
+            "viewport": {
+              "width": 430,
+              "height": 932
+            },
+            "openTabs": 0,
+            "exposedPrecedes": 7,
+            "sourcePathExpanded": true,
+            "pathKeyboardFailure": null,
+            "backKeyboardFailure": "Focus left the open Lineage dialog while reaching Back to graph",
+            "keyboardZoom": true,
+            "keyboardNodeTabs": 17,
+            "keyboardNodeSelectsDetail": false,
+            "librarySelected": false,
+            "nodeRole": "group",
+            "nodeAccessibleName": null,
+            "showDetailsKeyboard": true,
+            "graphRemainedAfterEscape": true,
+            "firstEscape": {
+              "cardVisible": false,
+              "graphVisible": true
+            },
+            "focusAfterDetail": "Show details",
+            "launcherFocused": true
+          }
+        ],
+        "writes": [],
+        "errors": []
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/keyboard-observation.log",
+        "sha256": "a9795832172ea9a80ea6cdd290772277ebaab732b7a0a1f9ba77906ee72ea062"
+      },
+      "ready": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/ready-after-reopen.json",
+        "sha256": "2594982eea3944e3f94f786e7906d9e19cfa8718685b35b4a35806290ab2df6c"
+      },
+      "read_only": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/read-only.json",
+        "sha256": "9cc229387a7afcf2e7b20e8ce8a6bcb5e60772d2f5fe3e0c20def06f0898d108"
+      },
+      "browser_runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/keyboard-observation.js",
+        "sha256": "c9e02ef2c40f7c708d9a0578c7c7f922d7ea2e2049625a275b585f41b0123eba"
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/dependencies-1440.png",
+          "sha256": "08e1b187d4f61d2cb415e33687fe6fcd69ba9d599cd9a8392c149f4421d0545d"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/dependencies-430.png",
+          "sha256": "adcc2feac470a8f834d455a3b6c1da0e4e30fcb17ec188bc177dc13bc1b43b01"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/node-enter-1440.png",
+          "sha256": "a2b9f22d7c19f8f803435c0d4e2736a221957130ec8756f6600b0a0ace493311"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/baseline/node-enter-430.png",
+          "sha256": "0a2eebd85a2ed26ea636d3dc935c7814f3cfdf68c69f6a2f1b801b21002bb378"
+        }
+      ]
+    },
+    "previous": {
+      "observations": {
+        "results": [
+          {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "openTabs": 25,
+            "exposedPrecedes": 7,
+            "sourcePathExpanded": true,
+            "pathKeyboardFailure": "Tab could not reach Show lineage path",
+            "backKeyboardFailure": "Focus left the open Lineage dialog while reaching Back to graph",
+            "keyboardZoom": true,
+            "keyboardNodeTabs": 17,
+            "keyboardNodeSelectsDetail": false,
+            "librarySelected": false,
+            "nodeRole": "group",
+            "nodeAccessibleName": null,
+            "showDetailsKeyboard": true,
+            "graphRemainedAfterEscape": true,
+            "firstEscape": {
+              "cardVisible": false,
+              "graphVisible": true
+            },
+            "focusAfterDetail": "Close",
+            "launcherFocused": true
+          },
+          {
+            "viewport": {
+              "width": 430,
+              "height": 932
+            },
+            "openTabs": 0,
+            "exposedPrecedes": 7,
+            "sourcePathExpanded": true,
+            "pathKeyboardFailure": "Tab could not reach Show lineage path",
+            "backKeyboardFailure": "Focus left the open Lineage dialog while reaching Back to graph",
+            "keyboardZoom": true,
+            "keyboardNodeTabs": 17,
+            "keyboardNodeSelectsDetail": false,
+            "librarySelected": false,
+            "nodeRole": "group",
+            "nodeAccessibleName": null,
+            "showDetailsKeyboard": true,
+            "graphRemainedAfterEscape": true,
+            "firstEscape": {
+              "cardVisible": false,
+              "graphVisible": true
+            },
+            "focusAfterDetail": "Close",
+            "launcherFocused": true
+          }
+        ],
+        "writes": [],
+        "errors": []
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/keyboard-observation.log",
+        "sha256": "000aae7f3c30b84413cccda092860946f8ee1c3e070c4620ca31c7de7f2f6364"
+      },
+      "ready": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/ready-after-reopen.json",
+        "sha256": "29703ad3022d128d16003e842d9b374576c3a9207df31c11f2b7979ecbb7f915"
+      },
+      "read_only": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/read-only.json",
+        "sha256": "6a8b636f838d1f5eeb70801cbaf4ad770bbe6a5978ed928763667e9df66555a4"
+      },
+      "browser_runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/keyboard-observation.js",
+        "sha256": "5c5b553179c94cea56ef8ed1eda00960b7886490197f2f9395290e533fd50fcb"
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/dependencies-1440.png",
+          "sha256": "08e1b187d4f61d2cb415e33687fe6fcd69ba9d599cd9a8392c149f4421d0545d"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/dependencies-430.png",
+          "sha256": "71cc7959ddddd3c2b3724b2b30b5d2698685f6e22487bffba281cbef3681404e"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/node-enter-1440.png",
+          "sha256": "52894060f1bb2ae7eabdbacf049107fa212e81dbd543572004f8adb7fbe8e401"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/lite/node-enter-430.png",
+          "sha256": "4288df7e7ea87f6750a469e96be1ac1da162788e65339ef19c096c27e4374153"
+        }
+      ]
+    },
+    "corrected": {
+      "observations": {
+        "results": [
+          {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "openTabs": 25,
+            "exposedPrecedes": 7,
+            "sourcePathExpanded": true,
+            "pathKeyboardFailure": null,
+            "backKeyboardFailure": null,
+            "keyboardZoom": true,
+            "keyboardNodeTabs": 17,
+            "keyboardNodeSelectsDetail": false,
+            "librarySelected": false,
+            "nodeRole": "group",
+            "nodeAccessibleName": null,
+            "showDetailsKeyboard": true,
+            "graphRemainedAfterEscape": true,
+            "firstEscape": {
+              "cardVisible": false,
+              "graphVisible": true
+            },
+            "focusAfterDetail": "Close",
+            "launcherFocused": true
+          },
+          {
+            "viewport": {
+              "width": 430,
+              "height": 932
+            },
+            "openTabs": 0,
+            "exposedPrecedes": 7,
+            "sourcePathExpanded": true,
+            "pathKeyboardFailure": null,
+            "backKeyboardFailure": null,
+            "keyboardZoom": true,
+            "keyboardNodeTabs": 17,
+            "keyboardNodeSelectsDetail": false,
+            "librarySelected": false,
+            "nodeRole": "group",
+            "nodeAccessibleName": null,
+            "showDetailsKeyboard": true,
+            "graphRemainedAfterEscape": true,
+            "firstEscape": {
+              "cardVisible": false,
+              "graphVisible": true
+            },
+            "focusAfterDetail": "Close",
+            "launcherFocused": true
+          }
+        ],
+        "writes": [],
+        "errors": []
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/keyboard-observation.log",
+        "sha256": "5edf34b809d4883a8b341829ace00c2f906d43b74abed6253379354510c9d177"
+      },
+      "ready": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/ready.json",
+        "sha256": "e46b22314f5a759534553897347a17faca55b2481514960e1f59198c51ce7190"
+      },
+      "read_only": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/read-only.json",
+        "sha256": "6a8b636f838d1f5eeb70801cbaf4ad770bbe6a5978ed928763667e9df66555a4"
+      },
+      "browser_runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/keyboard-observation.js",
+        "sha256": "b893037cfcbb7aa1812d6fe17260fe7b14710d84cc401a4eae16f3c7237f9435"
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/dependencies-1440.png",
+          "sha256": "b1dbe95f749da712c13e01f8cfa5d274825b58d33da1afa0f102ed7bd722e7e4"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/dependencies-430.png",
+          "sha256": "8294493acf6401490632e7374398deffb1defbe3f2ef10837025bba47b3a123a"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/node-enter-1440.png",
+          "sha256": "9d8512fe82b8f022ac8c3b6703b035d68f61952a1bd13cae65737e16a1484b5a"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/node-enter-430.png",
+          "sha256": "61ac6997c0621676b751c92a1e402c60ee447764c9d003c6d0e4d9f70d98f812"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/source-path-1440.png",
+          "sha256": "a394d247e37dd494a0a702d27e18f442f6c39c285dd57ffe4c2951bc42b2aad3"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/fixed-final/source-path-430.png",
+          "sha256": "91cf606e8c26a32713971cf087d4bfa15a4cd172e184e96bed1f25449fa0e1eb"
+        },
+        {
+          "path": "output/playwright/r5-lineage-keyboard/source-path-1440.png",
+          "sha256": "a394d247e37dd494a0a702d27e18f442f6c39c285dd57ffe4c2951bc42b2aad3"
+        },
+        {
+          "path": "output/playwright/r5-lineage-keyboard/source-path-430.png",
+          "sha256": "91cf606e8c26a32713971cf087d4bfa15a4cd172e184e96bed1f25449fa0e1eb"
+        }
+      ]
+    }
+  },
+  "original_stores_used": false,
+  "full_frontend": {
+    "files": 309,
+    "initial_passed": 3183,
+    "passed": 3186,
+    "retested": 3,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-full-final.xml",
+      "sha256": "5e0ca5e9f396522b009f898dcf48ee7da9c99438b5f6f0af472f8169f807f2da"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-full-final.log",
+      "sha256": "7743e8f982e1520006e2b6d8e2b8712319ce55161d918733bfba75c693934836"
+    },
+    "retests": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-timeout-retests.xml",
+      "sha256": "8bb38b9db85b3b805678a6edba00d9a5f015d85db3b7c35274bc4515034d5dd2"
+    },
+    "retest_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-timeout-retests.log",
+      "sha256": "76db46ca69bbeac8d4c4a2c57ecf63edf3b2676cc0daa2e344eba6122a2adec5"
+    }
+  }
+}
