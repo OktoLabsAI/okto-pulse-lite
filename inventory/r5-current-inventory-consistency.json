@@ -522,6 +522,19 @@
         },
         "remaining": 700
       },
+      "governance_gate_review": {
+        "previously_without_direct_binding_or_review": 700,
+        "modules": 45,
+        "declarations": 147,
+        "remaining": 553,
+        "comparisons": {
+          "changed_declaration": 23,
+          "missing_declaration": 2,
+          "unchanged_declaration": 122
+        },
+        "with_port_declaration": 33,
+        "passing_tests": 148
+      },
       "resource_gate_review": {
         "modules": 3,
         "declarations": 105,
@@ -869,7 +882,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 415,
+  "distinct_evidence_paths": 416,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

@@ -15,6 +15,7 @@ from lite_baseline_inventory import BASELINES, FUNCTIONS, REVIEW_TERMS, git, tre
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS
 from lite_delivery_readiness_inventory import verify_delivery_readiness_inventory
 from lite_gate_call_inventory import verify_gate_candidate_call_paths
+from lite_governance_gate_inventory import verify_governance_gate_inventory
 from lite_operational_gate_inventory import ARCHITECTURE_FIRST_START
 from lite_resource_gate_inventory import verify_resource_gate_inventory
 from lite_sdlc_transition_census import TRANSITION_GATE_PREFIX
@@ -450,6 +451,9 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, matrix
         **actual["counts"],
         "candidate_bindings": bindings["counts"],
         "candidate_call_paths": verify_gate_candidate_call_paths(root, candidates, bindings, actual, entries),
+        "governance_gate_review": verify_governance_gate_inventory(
+            root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
+        ),
         "resource_gate_review": verify_resource_gate_inventory(
             root, candidates, bindings, entries, verify_artifacts=verify_artifacts,
         ),

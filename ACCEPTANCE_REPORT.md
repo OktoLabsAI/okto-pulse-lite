@@ -8786,3 +8786,17 @@ The call paths cover statically named calls and resolvable imports in the
 two tagged trees. They provide source evidence for A02. Seven hundred
 candidates still lack a direct binding or a source role in these reviews.
 [Gate caller and interface evidence](inventory/r5-gate-candidate-call-paths.json).
+
+### Conformance tooling and adapter declarations
+
+The source review classifies 147 additional declarations in 45 modules.
+It links 33 methods to the corresponding tagged port declarations.
+After package relocation, 122 declarations match the tags and 23
+differences link to existing matrix authority and prior evidence.
+
+The two consolidated Graph Runtime Surface Gate helpers map to
+`_core_root` and `_scan_targets` under M01/R07. Both replacements are
+called by the gate, and the scanner still emits the original path labels.
+All 148 focused tests passed, including the two graph scan cases. This
+leaves 553 candidates outside the direct bindings and source reviews.
+[Conformance and adapter evidence](inventory/r5-governance-gate-candidate-review.json).
