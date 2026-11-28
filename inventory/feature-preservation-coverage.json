@@ -2,8 +2,8 @@
   "total_inventory": 33586,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 28876,
-    "MODIFY": 4706,
+    "KEEP": 28874,
+    "MODIFY": 4708,
     "REMOVE": 4
   },
   "surfaces": {
@@ -2298,11 +2298,12 @@
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments/preflight": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-lint-language-board-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-requirement-lint-rest-admission.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-findings": {
@@ -2315,12 +2316,13 @@
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/requirement-lint/preflight": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-requirement-lint-edition-restart.json"
+        "inventory/r5-requirement-lint-edition-restart.json",
+        "inventory/r5-requirement-lint-rest-admission.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/validations": {
@@ -3760,7 +3762,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-quality-and-publish-health-transport-parity.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-requirement-lint-rest-admission.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/requirement-lint": {
@@ -3769,7 +3772,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-quality-and-publish-health-transport-parity.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-requirement-lint-edition-restart.json"
+        "inventory/r5-requirement-lint-edition-restart.json",
+        "inventory/r5-requirement-lint-rest-admission.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute": {

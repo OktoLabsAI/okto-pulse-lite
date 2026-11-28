@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "9c4c194788c1fc0f4f6daf11090119b077ab82d260869b6b87a4bd15f8947670",
+  "matrix_sha256": "4a41697e7bbb9caed3ea20fed8e9a39f60e3a234c19d09071fb8c21954bb5fed",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -426,6 +426,11 @@
       "wire_equal": 390,
       "wire_changed": 34
     },
+    "requirement_lint_rest_admission": {
+      "routes": 4,
+      "editions": 2,
+      "review_admission_authority": "M04"
+    },
     "rest_handler_bindings": {
       "registrations": 425,
       "source_modules": 46,
@@ -606,13 +611,13 @@
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 28876,
-    "MODIFY": 4706,
+    "KEEP": 28874,
+    "MODIFY": 4708,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 28876,
-    "MODIFY": 4705,
+    "KEEP": 28874,
+    "MODIFY": 4707,
     "REMOVE": 4
   },
   "pinned_source_results": {
@@ -802,7 +807,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 404,
+  "distinct_evidence_paths": 405,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

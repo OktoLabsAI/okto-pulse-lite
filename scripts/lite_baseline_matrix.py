@@ -2118,6 +2118,11 @@ QUALITY_REST_ROUTES = {
 REQUIREMENT_LINT_WRITE_ROUTE_IDS = {
     f"api_routes:community:{route}" for route in QUALITY_REST_ROUTES["record_requirement_lint"]
 }
+REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS = {
+    f"api_routes:community:{route}" for route in QUALITY_REST_ROUTES["get_requirement_lint_preflight"]
+}
+REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY = "M02/K17"
+REQUIREMENT_LINT_ADMISSION_AUTHORITY = "M04"
 QUALITY_KEYSET_ROUTE_IDS = {
     f"api_routes:community:GET:/api/v1/{kind}s/{{{kind}_id}}/{collection}"
     for kind in ("ideation", "refinement", "spec")
@@ -6377,8 +6382,14 @@ REVIEWED_SURFACE_DELTAS = {
         + DELIVERY_CLOSEOUT_REST_GUIDANCE
         + " Direct pending Code Evidence to the retained Matrix and the scoped REST link or disposition actions.",
     ),
+    **dict.fromkeys(REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS, (
+        REQUIREMENT_LINT_ADMISSION_AUTHORITY,
+        "Resolve Requirement Lint preflight during Review or Approved with the native subject and edition.",
+    )),
     **dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS, (
-        "M02/K17", "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
+        f"{REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY}/{REQUIREMENT_LINT_ADMISSION_AUTHORITY}",
+        "Accept Requirement Lint during Review or Approved while retaining the native submission fence "
+        "and optional legacy evaluated rule count.",
     )),
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": (
         "M01/M02/M11/R08/K17",

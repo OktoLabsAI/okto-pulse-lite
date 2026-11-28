@@ -7,7 +7,10 @@ import re
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
-from lite_baseline_matrix import REQUIREMENT_LINT_RESTART
+from lite_baseline_matrix import (
+    QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
+    REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
+)
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
@@ -23,6 +26,7 @@ from verify_lite_current_release_delta import PROGRESS_PAGINATION
 
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
+REQUIREMENT_LINT_ADMISSION = "inventory/r5-requirement-lint-rest-admission.json"
 COGNITIVE = "inventory/r5-cognitive-readiness-rollout-verification.json"
 AMBIGUITY = "inventory/r5-public-ambiguity-gate-verification.json"
 TASK_VALIDATION = "inventory/r5-task-validation-thresholds-verification.json"
@@ -491,6 +495,88 @@ def verify_requirement_lint_restart(root, gates, entries, *, verify_artifacts):
                     f"Requirement Lint history or Board persistence differs for {edition}")
             verify_two_restarts(root, evidence["process_logs"], edition)
     return {"paired_decisions": len(expected), "restarts_per_edition": 2, "historical_edition_refused": True}
+
+
+def verify_requirement_lint_rest_admission(root, routes, matrix, entries, *, verify_artifacts):
+    report = read_json(root / REQUIREMENT_LINT_ADMISSION)
+    authority = dict.fromkeys(REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS, REQUIREMENT_LINT_ADMISSION_AUTHORITY)
+    authority.update(dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS,
+                                   f"{REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY}/{REQUIREMENT_LINT_ADMISSION_AUTHORITY}"))
+    require(report["routes"] == authority
+            and {key for key, row in entries.items() if REQUIREMENT_LINT_ADMISSION in row["evidence"]} == authority.keys()
+            and all(routes[key]["disposition"] == matrix[key]["disposition"] == "MODIFY"
+                    and matrix[key]["authority"] == value for key, value in authority.items()),
+            "Requirement Lint admission does not cover all four authorized REST routes")
+    wire = read_json(root / "inventory/r5-current-rest-wire-contracts.json")["changed_operations"]
+    route_prefix = "api_routes:community:"
+    lint_writes = [wire[key.removeprefix(route_prefix)] for key in REQUIREMENT_LINT_WRITE_ROUTE_IDS]
+    require(all(key.removeprefix(route_prefix) not in wire for key in REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS)
+            and all(row["authority"] == REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY
+                    and [item["path"] for item in row["wire"]]
+                    == ["/request/requestBody/content/application~1json/schema/properties/assessment/properties/evaluated_rule_count"]
+                    for row in lint_writes),
+            "Requirement Lint admission was incorrectly reported as a schema change")
+
+    baseline = read_json(root / REQUIREMENT_LINT_RESTART)
+    require(report["original_stores_used"] is False and report["editions"].keys() == {"tagged", "lite"}
+            and report["lite_wheel"] == baseline["lite_wheel"]
+            and report["tagged_wheels"] == baseline["tagged_wheels"],
+            "Requirement Lint REST admission used unexpected packages or stores")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, evidence in report["editions"].items():
+            observed = read_json(verify_file(root, evidence["observed"]))
+            packages = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
+            require(observed["original_stores_used"] is False
+                    and [item["proof"] for item in observed["packages"]] == list(packages)
+                    and all(item["package_members"] > 0 for item in observed["packages"]),
+                    f"Requirement Lint REST package verification differs for {edition}")
+            http = read_json(verify_file(root, evidence["http"]))
+            log = verify_file(root, evidence["server_log"]).read_text(encoding="utf-8", errors="replace")
+            subject = http["spec"]["body"]["id"]
+            endpoint_prefix = f"/api/v1/specs/{subject}/"
+            accesses = re.findall(r'"(GET|POST) ' + re.escape(endpoint_prefix)
+                                  + r'(requirement-lint(?:/preflight)?|quality-assessments(?:/preflight\?assessment_kind=requirement_lint)?)'
+                                  + r' HTTP/1\.1" (\d+)', log)
+            expected_accesses = []
+            scenarios = {"draft_preflight": 409, "eligible_preflight": 200, "eligible_submit": 201, "draft_submit": 409}
+            if edition == "tagged":
+                scenarios.update(review_preflight=409, review_submit=409)
+            else:
+                scenarios["approved_preflight"] = 200
+            for scenario, status in scenarios.items():
+                getter = scenario.endswith("_preflight")
+                routes_for_case = QUALITY_REST_ROUTES["get_requirement_lint_preflight" if getter else "record_requirement_lint"]
+                pair = [http[f"{scenario}.{side}"] for side in ("canonical", "alias")]
+                for operation, response in zip(routes_for_case, pair, strict=True):
+                    method, template = operation.split(":", 1)
+                    suffix = template.split("{spec_id}/", 1)[1]
+                    if suffix == "quality-assessments/preflight":
+                        suffix += "?assessment_kind=requirement_lint"
+                    expected_accesses.append((method, suffix, str(status)))
+                    require(response["status"] == status and response["method"] == method,
+                            f"Unexpected Requirement Lint response for {edition} {scenario}")
+                    if status == 409:
+                        require(response["body"]["detail"]["details"]["reason_code"] == "requirement_lint_subject_not_approved",
+                                f"Unexpected Requirement Lint lifecycle refusal for {edition} {scenario}")
+                first, second = (response["body"] for response in pair)
+                if status == 200:
+                    require(first == second, f"Requirement Lint aliases changed the preflight in {edition}")
+                if status == 201:
+                    require(first["idempotent_replay"] is False and second == {**first, "idempotent_replay": True},
+                            f"Requirement Lint aliases did not replay the same receipt in {edition}")
+            require(sorted(accesses) == sorted(expected_accesses), f"Missing installed HTTP access in {edition}")
+            cases = list(http)
+            created_at = cases.index("eligible_submit.canonical")
+            approved_at = cases.index("approve")
+            require(http["review"]["body"]["status"] == "review" and http["approve"]["body"]["status"] == "approved"
+                    and http["reopen_draft"]["body"]["status"] == "draft"
+                    and cases.index("review") < created_at < cases.index("reopen_draft")
+                    and (approved_at < created_at) == (edition == "tagged"),
+                    f"Requirement Lint fixtures used unexpected lifecycle states in {edition}")
+    return {"routes": len(authority), "editions": len(report["editions"]),
+            "review_admission_authority": REQUIREMENT_LINT_ADMISSION_AUTHORITY}
 
 
 def verify_spec_completion_coverage(root, gates, entries, *, verify_artifacts):

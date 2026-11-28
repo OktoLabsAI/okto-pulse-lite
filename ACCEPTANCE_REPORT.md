@@ -8615,7 +8615,19 @@ The Board's Off setting persisted across the second restart. Restoring
 the setting made the new edition require its own receipt again. The
 control Board stayed Off. The tag admitted submissions in Approved.
 Lite admitted them in Review and named the Board policy when the gate
-was Off. All fixture writes used REST in disposable stores. A04 still
-needs to reconcile the Review admission authority on the preflight
-and submission route rows.
+was Off. All fixture writes used REST in disposable stores.
 [Requirement Lint replay](inventory/r5-requirement-lint-edition-restart.json).
+
+### REST admission for Requirement Lint
+
+The matrix records the M04 admission change on the two preflight routes
+and the two submission routes. The installed tag refused both operations
+in Review, and Lite admitted them in Review. Both editions still refused
+Draft. The Lite preflight also remained available in Approved.
+
+The native and alias preflights returned identical bodies within each
+edition. Submitting through the native route and retrying the same request
+through the alias returned the same receipt. The two GET schemas matched
+the tag. The existing POST schema delta covers the optional evaluated-rule
+count under M02/K17. The lifecycle change is recorded separately.
+[Installed REST admission replay](inventory/r5-requirement-lint-rest-admission.json).

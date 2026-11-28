@@ -114,7 +114,8 @@ from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_s
 from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage_node_keyboard
 from verify_lite_rendered_baseline import verify_rendered_baseline
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
-from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
+from verify_lite_a16_gate_coverage import verify_a16_gate_coverage, verify_requirement_lint_rest_admission
+from compare_lite_rest_contracts import rest_wire_authority
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
@@ -456,7 +457,7 @@ def verify_installed_wire_contracts(root: Path, routes: dict, matrix: dict, entr
         for operation, observation in operations.items():
             identity = retained[operation] if prefix == "community" else f"api_routes:lite:{operation}"
             require_fields(operation, observation, {"matrix_id": identity, "disposition": "MODIFY",
-                                                     "authority": matrix[identity]["authority"]})
+                                                     "authority": rest_wire_authority(identity, matrix[identity]["authority"])})
             require_fields(operation, matrix[identity], {"disposition": "MODIFY"})
     expected_links = set(retained.values()) | {item["matrix_id"] for item in added.values()}
     links = {identity for identity, row in entries.items() if identity.startswith("api_routes:")
@@ -3466,6 +3467,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     ui_absence_reviews = verify_ui_absence_reviews(root, matrix, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
+    lint_rest_admission = verify_requirement_lint_rest_admission(root, routes, matrix, entries, verify_artifacts=verify_replay_artifacts)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     analytics_file_review = verify_analytics_file_review(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     storage_migration_chain = verify_storage_migration_chain(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3618,6 +3620,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "receipt_revocation_keyboard": receipt_revocation_keyboard,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
+            "requirement_lint_rest_admission": lint_rest_admission,
             "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),

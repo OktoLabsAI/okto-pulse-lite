@@ -7,12 +7,23 @@ import json
 from pathlib import Path
 import re
 
+from lite_baseline_matrix import (
+    REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
+)
 
 HTTP_METHODS = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
 ANNOTATIONS = {"title", "description", "examples", "example", "summary", "externalDocs", "deprecated"}
 SCHEMA_MAPS = {"properties", "patternProperties", "dependentSchemas", "headers", "$defs"}
 LITERAL_FIELDS = {"const", "default", "enum", "dependentRequired"}
 ASPECTS = {"request": ("parameters", "requestBody"), "response": ("responses",), "security": ("security",)}
+
+
+def rest_wire_authority(identity, authority):
+    if identity in REQUIREMENT_LINT_WRITE_ROUTE_IDS and authority == (
+        f"{REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY}/{REQUIREMENT_LINT_ADMISSION_AUTHORITY}"
+    ):
+        return REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY
+    return authority
 
 
 def canonical(value):
@@ -119,7 +130,8 @@ def compare(baseline, candidate, matrix, *, complete=False):
         identity = f"api_routes:community:{operation}"
         row = routes.get(identity, {})
         changes[operation] = {
-            "matrix_id": row.get("id", identity), "disposition": row.get("disposition"), "authority": row.get("authority"),
+            "matrix_id": row.get("id", identity), "disposition": row.get("disposition"),
+            "authority": rest_wire_authority(identity, row.get("authority")),
             "wire": differences(before[operation], after[operation], complete=complete),
         }
     additions = {}
