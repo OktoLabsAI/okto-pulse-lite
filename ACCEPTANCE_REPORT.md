@@ -7,13 +7,15 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 A92 is pending. The four remaining REST operations that need positive
 replays are listed under [Remaining A03 positive REST paths](#remaining-a03-positive-rest-paths).
 
-The inventory replay with `--verify-replay-artifacts` stopped on a missing
-architecture closeout log under `D:/tmp/r5-architecture-closeout-60281dc4`.
-The 28 November 2026 filesystem check found 1,811 missing files among the
+The 28 November 2026 filesystem check found 1,811 missing files among
 3,528 unique `D:/tmp` paths with SHA-256 references in the R5 JSON reports.
-Those references span 188 reports. The existing consistency snapshot
-records inventory and evidence-link consistency. A fresh full replay
-requires the referenced artifacts to be available again.
+Those references span 188 reports. The architecture closeout rerun
+replaced its missing logs and JUnit files with verified copies committed
+under `inventory/evidence/architecture-closeout`. The consistency
+snapshot records inventory and evidence-link consistency. Full artifact
+verification now reaches the stage creation comparison and stops at its
+missing browser capture runner in `D:/tmp/r5qa-5ff971bc/creation-visual-70a0bb8e`.
+The comparison's screenshots are present in the repository.
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
@@ -89,9 +91,12 @@ the tagged wheels before the archives disappeared from the build folder.
 
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
-against the R5 source and the installed release wheel. They cover continued
-refusal after acknowledgement, successful closeout after a clean findings
-run, and the propagation blocker when mandatory resources are present.
+again against the R5 source and a fresh installation of the rebuilt wheel.
+The rebuilt wheel in `dist` matched the qualified SHA-256. The cases cover
+continued refusal after acknowledgement, successful closeout after a
+clean findings run and the unresolved propagation refusal when mandatory
+resources are present. The checked-in runner selects the original case
+identities and writes new logs and JUnit files to an isolated output path.
 [Architecture closeout evidence](inventory/r5-architecture-closeout-gate-verification.json).
 
 The pinned replay matched 21 inventory artifacts, including the full Git

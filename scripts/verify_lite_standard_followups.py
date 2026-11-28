@@ -15,7 +15,14 @@ def require(condition, reason: str) -> None:
 
 
 def verify_file(lab: Path, proof: dict) -> Path:
-    path = (lab / proof["path"]).resolve(strict=True)
+    path = lab / proof["path"]
+    if path.suffix == ".whl" and not path.exists():
+        # Several test reports cite the same built wheel from different runs.
+        # A local release copy is interchangeable only after the hash check.
+        candidate = lab / "dist" / path.name
+        if candidate.is_file():
+            path = candidate
+    path = path.resolve(strict=True)
     with path.open("rb") as stream:
         require(file_digest(stream, "sha256").hexdigest() == proof["sha256"], f"Changed evidence: {path}")
     return path

@@ -102,9 +102,11 @@ from verify_lite_receipt_revocation_keyboard import verify_receipt_revocation_ke
 from verify_lite_release_config import verify_release_config
 from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
 from verify_lite_product_file_authority import verify_product_file_authority
+from replay_lite_architecture_closeout import installed_fixture
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
+    PROGRESS_PAGINATION,
     verify_current_installed_preservation, verify_current_release_delta, verify_installed_release_qualification, verify_lineage_release,
     verify_restored_graph_activation,
     verify_lineage_board_runtime,
@@ -3265,15 +3267,18 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     })
     closeout = document(Path(ARCHITECTURE_CLOSEOUT).name)
     closeout_rows = [row for row in operational_rows if ARCHITECTURE_CLOSEOUT in row["test_evidence"].split("; ")]
-    release = document("r5-installed-release-qualification.json")
+    release = document(Path(PROGRESS_PAGINATION).name)
     service = "src/core/services/resource_gate.py"
     service_bytes = git("show", f"{closeout['source_commit']}:{service}")
+    wheel = release["wheel"]
+    canonical_wheel = {**wheel, "path": f"dist/{Path(wheel['path']).name}"}
     require_fields("Architecture closeout replay", closeout, {
         "baseline_core": pinned,
         "baseline_community": pinned_community,
         "gate_ids": [row["id"] for row in closeout_rows],
+        "source_commit": release["source_commit"],
         "product_commit": release["source_commit"],
-        "wheel": release["wheel"],
+        "wheel": canonical_wheel,
         "resource_gate_sha256": sha256(service_bytes).hexdigest(),
         "original_stores_used": False,
     })
@@ -3294,8 +3299,13 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             cases = {(module.rsplit(".", 1)[-1], name): outcome for (module, name), outcome in observed.items()}
             if cases != expected_closeout_cases or len(observed) != run["passed"]:
                 raise ValueError("Architecture closeout JUnit results differ from the pinned case set")
-        for key in ("runner", "conftest"):
-            verify_file(root, closeout["installed_harness"][key])
+        harness = closeout["installed_harness"]
+        runner = (root / harness["runner"]["path"]).read_text(encoding="utf-8")
+        fixture = (root / harness["conftest"]["path"]).read_text(encoding="utf-8")
+        if (sha256(runner.encode()).hexdigest() != harness["runner"]["sha256"]
+                or sha256(fixture.encode()).hexdigest() != harness["conftest"]["source_sha256"]
+                or sha256(installed_fixture(fixture).encode()).hexdigest() != harness["conftest"]["installed_sha256"]):
+            raise ValueError("Architecture closeout fixture or runner differs from the pinned replay")
     sdlc_census = transition_census(root, origins["core"]["git_commit"])
     if json.loads((root / SDLC_TRANSITION_CENSUS).read_bytes()) != sdlc_census:
         raise ValueError("SDLC transition census differs from the pinned registry replay")
