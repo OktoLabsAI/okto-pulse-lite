@@ -1,0 +1,43 @@
+{
+  "scope": "Recheck every pinned declaration with only older passing test source observations. The test and application modules ran from a disposable Git archive. The renamed Spec Q&A case uses its existing matrix-authorized replacement.",
+  "source_commit": "5e585df217a9c218794fa82297bb5200802b831e",
+  "original_stores_used": false,
+  "runs": [
+    "replay-community-current-test-blobs-5e585df2",
+    "replay-core-current-test-blobs-pass-5e585df2"
+  ],
+  "declarations": 52,
+  "passing_variants": 65,
+  "replacement": {
+    "pinned_declaration": "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted",
+    "authority": "M03/R02",
+    "selector": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_stored_allow_flag",
+    "tested_git_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/selection.json",
+        "sha256": "7f1c6bf9d3a127d5b5384f2db7f3dd2b25392532ccb87975d84388ce9bf4d511"
+      },
+      "collected": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/collected.json",
+        "sha256": "0b93c1d2980a8f1b0038bbf1c38b7422d6c2a01319d94b59eb2c1b833cbefc07"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/junit.xml",
+        "sha256": "d015c91024374f5a8ec38e814b8240d7a8d70ba57a0f1af7a19e0621c64904cd"
+      },
+      "exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/exit.json",
+        "sha256": "3c0fbf469f06b64b9c92e1c972d44a43f2918fd36dbd6fa26b98cba5230c0446"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/pytest.log",
+        "sha256": "e62b94ea12513cb6f0e0ebf7c446d887e85b25e26a7deba66dac2df5affbd304"
+      }
+    }
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/run.py",
+    "sha256": "1df9ae743b537e2e4bde95eccfbbd20ecf58e27e11af7e1809fedd3228acb6b9"
+  }
+}

@@ -162,6 +162,7 @@ DATACLASS_DOMAIN_EVIDENCE = INVENTORY / "r5-dataclass-domain-verification.json"
 TYPING_DOMAIN_EVIDENCE = INVENTORY / "r5-typing-domain-verification.json"
 WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
 CHANGED_TEST_EVIDENCE = INVENTORY / "r5-current-changed-test-verification.json"
+CURRENT_TEST_BLOB_RECHECK = INVENTORY / "r5-current-test-blob-recheck.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -2374,7 +2375,13 @@ def verify_retained_pytest_results(
     return counts, observations
 
 
-def current_test_source_evidence(declarations: dict, observations: tuple[dict, ...], candidate: str = "HEAD") -> dict:
+def passing_test_blobs(identity, observations):
+    return {row["tested_git_blob"] for index in observations if (row := index.get(identity)) is not None
+            and int(row["passed"]) and not any(int(row[key]) for key in OUTCOMES[1:])}
+
+
+def current_test_source_evidence(declarations: dict, observations: tuple[dict, ...], candidate: str = "HEAD",
+                                 *, replacement: dict | None = None) -> dict:
     files = tree_files(candidate)
     editions = defaultdict(Counter)
     historical_only = Counter()
@@ -2384,9 +2391,11 @@ def current_test_source_evidence(declarations: dict, observations: tuple[dict, .
         blob = files[path][1] if path in files else None
         test_blobs[path] = blob
         tested = [rows[identity] for rows in observations if identity in rows]
-        passing = [row for row in tested if int(row["passed"]) and not any(int(row[k]) for k in OUTCOMES[1:])]
-        if blob is not None and any(blob == row["tested_git_blob"] for row in passing):
+        passing = passing_test_blobs(identity, observations)
+        if blob in passing:
             status = "passing_observation_at_current_test_blob"
+        elif replacement and identity == replacement["pinned_declaration"] and blob == replacement["tested_git_blob"]:
+            status = "passing_authorized_replacement_at_current_test_blob"
         elif passing:
             status = "passing_observation_at_older_test_blob"
             historical_only[path] += 1
@@ -2401,6 +2410,71 @@ def current_test_source_evidence(declarations: dict, observations: tuple[dict, .
         "paths_with_passing_observations_only_at_older_test_blobs": len(historical_only),
         "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports.",
     }
+
+
+def verify_current_test_blob_recheck(root, declarations, entries, *, verify_artifacts):
+    report = json.loads((root / CURRENT_TEST_BLOB_RECHECK).read_bytes())
+    commit = report["source_commit"]
+    previous = tuple({row["id"]: row for row in csv.DictReader(git("show", f"{commit}:inventory/{name}").decode().splitlines())}
+                     for name in (RESULTS_FILE, RECHECK_RESULTS_FILE))
+    history = json.loads(git("show", f"{commit}:inventory/{RECHECK_SUMMARY_FILE}"))["superseded_observations"]
+    earlier = (*previous, *history.values())
+    source = tree_files(commit)
+    pending = {identity for identity, row in declarations.items() if (passed := passing_test_blobs(identity, earlier))
+               and source.get(retained_test_source(row), (None, None))[1] not in passed}
+    index = indexed_csv(root, INVENTORY / RECHECK_RESULTS_FILE)
+    rechecks = json.loads((root / INVENTORY / RECHECK_SUMMARY_FILE).read_bytes())["runs"]
+    runs = {name: rechecks[name] for name in report["runs"]}
+    replacement = report["replacement"]
+    replaced = replacement["pinned_declaration"]
+    selected = {identity for identity, row in index.items() if row["run_id"] in runs}
+    same_ids("Pending test blob rechecks", pending, selected | {replaced})
+    same_ids("Test blob recheck links", pending,
+             (identity for identity, entry in entries.items() if CURRENT_TEST_BLOB_RECHECK.as_posix() in entry["evidence"]))
+    native_replacement = json.loads((root / INVENTORY / "r5-nonstandard-test-declarations.json").read_bytes())
+    authorized = native_replacement["authorized_replacements"][replaced]
+    path, _, _ = replacement["selector"].partition("::")
+    require_fields("Authorized current replacement", replacement, {
+        "authority": authorized["authority"], "tested_git_blob": source[path][1],
+        "selector": authorized["replacement_cases"][0]["node"],
+    })
+    if path != retained_test_source(declarations[replaced]) or replaced in selected or report["original_stores_used"] is not False:
+        raise ValueError("Invalid current test replacement or replay store")
+    if {run["edition"] for run in runs.values()} != {"core", "community"} or any(
+        run["source_commit"] != commit or not run["outcomes"]["passed"]
+        or any(run["outcomes"][outcome] for outcome in OUTCOMES[1:]) for run in runs.values()
+    ):
+        raise ValueError("Current test rechecks lack passing observations for both editions")
+    require_fields("Current test blob replay totals", report, {"declarations": len(pending),
+                   "passing_variants": 1 + sum(run["outcomes"]["passed"] for run in runs.values())})
+    if verify_artifacts:
+        verify_file(root, report["runner"])
+        for name, record in (*runs.items(), ("replacement", replacement)):
+            proofs = {key: verify_file(root, item) for key, item in record["artifacts"].items()}
+            plan = json.loads(proofs["selection"].read_bytes())
+            completed = json.loads(proofs["exit"].read_bytes())
+            collection = json.loads(proofs["collected"].read_bytes())
+            require_fields(name, completed, {"source_commit": commit, "exit_code": 0})
+            if name == "replacement":
+                expected = {replacement["selector"]: replaced}
+            else:
+                expected = {f"{retained_test_source(declarations[identity])}::{declarations[identity]['symbol'].replace('.', '::')}": identity
+                            for identity in selected if index[identity]["run_id"] == name}
+            require_fields(name, plan, {"source_commit": commit, "nodes": expected})
+            same_ids(f"{name} test files", (node.partition("::")[0] for node in expected), plan["source_test_files"])
+            for test_file, witness in plan["source_test_files"].items():
+                blob = source[test_file][1]
+                data = git("cat-file", "blob", blob).replace(b"\r\n", b"\n")
+                require_fields(test_file, witness, {"git_blob": blob, "sha256_lf": sha256(data).hexdigest()})
+            actual = observe_junit(proofs["junit"])
+            if actual != {junit_identity(node): ["passed"] for node in collection} or len(actual) != len(collection):
+                raise ValueError(f"Current test replay JUnit did not pass the full collection in {name}")
+            observed_counts = Counter(node.partition("[")[0] for node in collection)
+            expected_counts = {node: 1 if name == "replacement" else int(index[identity]["passed"])
+                               for node, identity in expected.items()}
+            if observed_counts != expected_counts:
+                raise ValueError(f"Indexed variants disagree with the current test collection in {name}")
+    return replacement
 
 
 def verify_historical_failure_replay(
@@ -3311,8 +3385,11 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, snapshots["test_baseline"], entries,
         results_file=RECHECK_RESULTS_FILE, summary_file=RECHECK_SUMMARY_FILE,
     )
+    current_blob_replacement = verify_current_test_blob_recheck(
+        root, snapshots["test_baseline"], entries, verify_artifacts=verify_replay_artifacts,
+    )
     current_test_sources = current_test_source_evidence(
-        snapshots["test_baseline"], (*observed_pytest, *observed_rechecks),
+        snapshots["test_baseline"], (*observed_pytest, *observed_rechecks), replacement=current_blob_replacement,
     )
     historical_failure_replay = verify_historical_failure_replay(
         root, snapshots["test_baseline"], entries, (*observed_pytest, *observed_rechecks),

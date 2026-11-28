@@ -1,7 +1,7 @@
 {
   "candidate_for_test_source_comparison": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "19ba37199f4ced01d254fe35d5ecfebbae3a326afa964f963dc0c6447969e529",
+  "results_sha256": "2e9736bf324cf8852d4451885dbff0b8a9065d78a098b99c89e372277adafa88",
   "runs": {
     "core": {
       "edition": "core",
@@ -3397,6 +3397,98 @@
         }
       },
       "test_source_comparison_commit": "a374431cbcbed80f6e6d27f7e6c63cb8c0d6618d"
+    },
+    "replay-community-current-test-blobs-5e585df2": {
+      "edition": "community",
+      "source_commit": "5e585df217a9c218794fa82297bb5200802b831e",
+      "source_test_files": {
+        "tests/test_code_traceability_rest.py": {
+          "git_blob": "bb93402ff69184b07ae8698e7dde4d275e1d973a",
+          "sha256_lf": "bb86db2781022ae6b0d95a963f53e0a47cb98deb6a7d6f01f78721954d6a32d8"
+        }
+      },
+      "junit_records": 12,
+      "outcomes": {
+        "passed": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/selection.json",
+          "sha256": "84c631e48a12987705d8fbf69c8808bde1417c901917131ad73c032754005c36"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/collected.json",
+          "sha256": "8c1683b7244b78ce40c06c7a41ca9e562637227512b62a1d5efc9dedf0f88c02"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/exit.json",
+          "sha256": "3c0fbf469f06b64b9c92e1c972d44a43f2918fd36dbd6fa26b98cba5230c0446"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/junit.xml",
+          "sha256": "b50c88d1182dbecf69c3ebbd6cec744da933318c5b4a621c192960203572cd21"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/pytest.log",
+          "sha256": "7fcfb4e06da8e018f225fcdf1adf1c1dc5ff3d6910d771d16ee0b4731b6045ae"
+        }
+      },
+      "test_source_comparison_commit": "5e585df217a9c218794fa82297bb5200802b831e"
+    },
+    "replay-core-current-test-blobs-pass-5e585df2": {
+      "edition": "core",
+      "source_commit": "5e585df217a9c218794fa82297bb5200802b831e",
+      "source_test_files": {
+        "upstream/core/tests/test_kg_health.py": {
+          "git_blob": "c7e38a6d8e23d36e831bcd01dd80965378b4f246",
+          "sha256_lf": "79f87ab317f1a5c91646ac3c5fe736bd6125cce5d493c44664c9298b6f6db530"
+        }
+      },
+      "junit_records": 52,
+      "outcomes": {
+        "passed": 52,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/selection.json",
+          "sha256": "714550d93d2e7ede2abd970f631f1e65527d05d6b8bbd30d2975700bb0d2a512"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/collected.json",
+          "sha256": "724446ea7234f33795df101f9873aa7194afcd07cbf65fe4a96deb76807409d0"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/exit.json",
+          "sha256": "3c0fbf469f06b64b9c92e1c972d44a43f2918fd36dbd6fa26b98cba5230c0446"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/junit.xml",
+          "sha256": "07137e91386b931873d52b49912a5dbe668cae3b931e801516497523ba820a0a"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/pytest.log",
+          "sha256": "c88f9fdc191a1ab4a85e37f5c8e14d3e2c897539a2aba7b10284d471cdd96d45"
+        }
+      },
+      "test_source_comparison_commit": "5e585df217a9c218794fa82297bb5200802b831e"
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
@@ -3866,6 +3958,520 @@
         "failures": "0",
         "errors": "0",
         "skipped": "1"
+      }
+    },
+    "retained-community-1c73ae3c": {
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_code_traceability_community_modules_have_no_source_acquisition": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_code_traceability_community_modules_have_no_source_acquisition",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_cursor_decode_uses_fixed_signature_boundary": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_cursor_decode_uses_fixed_signature_boundary",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_cursor_is_signed_and_bound_to_board_and_filters": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_cursor_is_signed_and_bound_to_board_and_filters",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_projection_route_accepts_full_gate_and_executes_use_case": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_projection_route_accepts_full_gate_and_executes_use_case",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_projection_route_maps_detail_gate_contract_error_to_409": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_projection_route_maps_detail_gate_contract_error_to_409",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_error_envelope_matches_typed_core_contract": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_error_envelope_matches_typed_core_contract",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_selects_explicit_v2_command_without_adapter_semantics": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_selects_explicit_v2_command_without_adapter_semantics",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_v2_openapi_contracts_are_closed_and_version_visible": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_v2_openapi_contracts_are_closed_and_version_visible",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_routes_are_board_scoped_and_overlap_ack_is_card_scoped": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_routes_are_board_scoped_and_overlap_ack_is_card_scoped",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_code_traceability_rest.py#test_transport_bodies_exclude_every_path_owned_identifier": {
+        "id": "test_baseline:community:tests/test_code_traceability_rest.py#test_transport_bodies_exclude_every_path_owned_identifier",
+        "run_id": "retained-community-1c73ae3c",
+        "tested_git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    },
+    "retained-core-graph-1c73ae3c": {
+      "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_handles_edge_cases": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_handles_edge_cases",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_reverts_stale_ranking": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_reverts_stale_ranking",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_contradict_cap_preserves_floor_and_emits_log": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_contradict_cap_preserves_floor_and_emits_log",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_contradict_warn_count_increments_on_cap_event": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_contradict_warn_count_increments_on_cap_event",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_dead_letter_metric_reflects_dlq_rows": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_dead_letter_metric_reflects_dlq_rows",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_dead_letters_are_operational_debt_not_graph_rebuild_signal": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_dead_letters_are_operational_debt_not_graph_rebuild_signal",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_default_response_is_conservative_never_healthy": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_default_response_is_conservative_never_healthy",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_default_score_band_bounds": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_default_score_band_bounds",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_default_score_ratio_skew_emits_alarm_log": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_default_score_ratio_skew_emits_alarm_log",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_discovery_open_error_is_concrete_recovery_signal": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_discovery_open_error_is_concrete_recovery_signal",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_each_blocking_health_probe_respects_endpoint_budget": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_each_blocking_health_probe_respects_endpoint_budget",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "11",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_empty_graph_after_materialized_history_requires_recovery": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_empty_graph_after_materialized_history_requires_recovery",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_failed_tick_after_success_preserves_success_and_safe_error": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_failed_tick_after_success_preserves_success_and_safe_error",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_get_kg_health_cold_read_does_not_wait_for_orphan_scan": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_get_kg_health_cold_read_does_not_wait_for_orphan_scan",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_health_first_read_schedules_orphan_scan_without_waiting": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_health_first_read_schedules_orphan_scan_without_waiting",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_health_raises_for_nonexistent_board": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_health_raises_for_nonexistent_board",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_health_response_carries_10_fields": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_health_response_carries_10_fields",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_health_serves_stale_projection_during_single_background_refresh": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_health_serves_stale_projection_during_single_background_refresh",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_health_stays_recovery_needed_with_actionable_drilldown": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_health_stays_recovery_needed_with_actionable_drilldown",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_managed_health_probe_reset_rejects_late_worker_publication": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_managed_health_probe_reset_rejects_late_worker_publication",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_managed_health_probe_singleflight_and_stale_while_revalidate": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_managed_health_probe_singleflight_and_stale_while_revalidate",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_native_budget_failure_stays_available_as_health_response": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_native_budget_failure_stays_available_as_health_response",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_next_scheduled_at_unavailable_preserves_tick_evidence": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_next_scheduled_at_unavailable_preserves_tick_evidence",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_no_tick_runs_produces_never_run_without_recovery": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_no_tick_runs_produces_never_run_without_recovery",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_orphan_integrity_warning_is_at_risk_not_recovery_needed": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_orphan_integrity_warning_is_at_risk_not_recovery_needed",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_orphan_refresh_is_runtime_scoped_and_generation_aware": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_orphan_refresh_is_runtime_scoped_and_generation_aware",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_orphan_refresh_reset_invalidates_late_publish_and_cleanup": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_orphan_refresh_reset_invalidates_late_publish_and_cleanup",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_orphan_scan_single_flight_serves_stale_while_revalidating": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_orphan_scan_single_flight_serves_stale_while_revalidating",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_pool_multiplier_constant_is_three": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_pool_multiplier_constant_is_three",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_queryable_graph_with_unavailable_telemetry_is_not_recovery_required": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_queryable_graph_with_unavailable_telemetry_is_not_recovery_required",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_queue_metrics_reflect_pending_rows": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_queue_metrics_reflect_pending_rows",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_recent_completed_tick_produces_ok_scheduler_diagnostics": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_recent_completed_tick_produces_ok_scheduler_diagnostics",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_rest_health_issue_preserves_unavailable_probe_names": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_rest_health_issue_preserves_unavailable_probe_names",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_running_tick_preserves_previous_checkpoint_without_recovery": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_running_tick_preserves_previous_checkpoint_without_recovery",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_runtime_health_probe_pool_exposes_bounded_lifecycle_drain": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_runtime_health_probe_pool_exposes_bounded_lifecycle_drain",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_runtime_health_probe_workers_retire_and_restart_with_owner_context": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_runtime_health_probe_workers_retire_and_restart_with_owner_context",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_service_layer_response_matches_pydantic_model": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_service_layer_response_matches_pydantic_model",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_snapshot_derived_diagnostic_marks_cached_cognitive_count_stale": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_snapshot_derived_diagnostic_marks_cached_cognitive_count_stale",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_stale_success_is_scheduler_debt_not_graph_recovery": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_stale_success_is_scheduler_debt_not_graph_recovery",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_storage_footprint_proxy_payload_is_not_direct_memory_telemetry": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_storage_footprint_proxy_payload_is_not_direct_memory_telemetry",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:core:tests/test_kg_health.py#test_tick_evidence_query_failure_degrades_to_unknown_without_recovery": {
+        "id": "test_baseline:core:tests/test_kg_health.py#test_tick_evidence_query_failure_degrades_to_unknown_without_recovery",
+        "run_id": "retained-core-graph-1c73ae3c",
+        "tested_git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
       }
     }
   },

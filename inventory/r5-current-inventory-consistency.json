@@ -752,7 +752,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 395,
+  "distinct_evidence_paths": 396,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
@@ -765,25 +765,24 @@
   "retained_pytest_rechecks": {
     "recorded_declarations": 2058,
     "linked_declarations": 2051,
-    "superseded_observations": 36
+    "superseded_observations": 87
   },
   "current_pytest_source_evidence": {
     "by_edition": {
       "community": {
         "no_all_passing_observation": 40,
         "no_observation_in_retained_indexes": 81,
-        "passing_observation_at_current_test_blob": 4436,
-        "passing_observation_at_older_test_blob": 10
+        "passing_observation_at_current_test_blob": 4446
       },
       "core": {
         "no_all_passing_observation": 237,
         "no_observation_in_retained_indexes": 19,
-        "passing_observation_at_current_test_blob": 9898,
-        "passing_observation_at_older_test_blob": 42
+        "passing_authorized_replacement_at_current_test_blob": 1,
+        "passing_observation_at_current_test_blob": 9939
       }
     },
     "current_test_blobs_sha256": "f149d05b7499581d6ccfb12a2cbbc910f80905b9cd0bea4bf9cab14bb6ce39de",
-    "paths_with_passing_observations_only_at_older_test_blobs": 3,
+    "paths_with_passing_observations_only_at_older_test_blobs": 0,
     "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
   },
   "historical_failure_replay_source_evidence": {

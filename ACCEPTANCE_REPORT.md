@@ -8500,3 +8500,19 @@ schema in separate negative tests. A92 remains pending for the wider
 behavioral preservation review. The four inherited REST failures remain
 recorded separately for A03 and A04.
 [Current installed preservation audit](inventory/r5-current-installed-preservation-audit.json).
+
+### Recheck of tests with older passing source observations
+
+The retained index identified 52 pinned declarations whose passing runs
+used earlier versions of the test files. Replaying the current Git archive
+passed 52 KG Health cases, 12 Code Traceability REST cases and one Spec
+Q&A case. The original Q&A selector no longer collects. Its passing result
+uses the replacement already authorized by M03 and R02. It exercises a
+saved Board flag and verifies both actor attributions on the answer.
+
+The other 51 declarations now have matching current-source results. The
+audit preserved superseded observations and checked each new selector and
+collected variant against its JUnit result. The replay used an isolated
+checkout and disposable test stores. This resolves the older-source
+observation gap and adds evidence for A03, A68 and A92.
+[Current test source recheck](inventory/r5-current-test-blob-recheck.json).
