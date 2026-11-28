@@ -1,0 +1,602 @@
+{
+  "scope": "First-access Terms at the top and end of the text, and configuration of an adopted context-only Board guideline.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "sessions": {
+    "terms": {
+      "server": {
+        "baseline": {
+          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+        },
+        "original_stores_used": false,
+        "editions": {
+          "baseline": {
+            "url": "http://127.0.0.1:65285",
+            "api_port": 65285,
+            "mcp_port": 65286,
+            "routes": {
+              "/kg-health": {
+                "status": 200,
+                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+              },
+              "/cognitive-action-center": {
+                "status": 200,
+                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+              }
+            },
+            "wheels": [
+              {
+                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+                "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+              },
+              {
+                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+                "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+              }
+            ],
+            "server_log": {
+              "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/baseline-server.log",
+              "sha256": "ac5b0e6a0e017365a4474d609732e56c4e2d7a8e339a06eac0fd0aeb00470f8b"
+            }
+          },
+          "lite": {
+            "url": "http://127.0.0.1:65293",
+            "api_port": 65293,
+            "mcp_port": 65294,
+            "routes": {
+              "/kg-health": {
+                "status": 200,
+                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+              },
+              "/cognitive-action-center": {
+                "status": 200,
+                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+              }
+            },
+            "wheels": [
+              {
+                "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+                "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+              }
+            ],
+            "server_log": {
+              "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/lite-server.log",
+              "sha256": "14bef22a8b66a6ada297d0c0e16ded5ad1990f0234aa88e0d406f93d754473a5"
+            }
+          }
+        },
+        "source_fixture_db_hashes_unchanged": 6
+      },
+      "server_evidence": {
+        "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/server.json",
+        "sha256": "0ef5e159a7fde7184a0837ffad7b24264b9bb1b7ca5f2991e801c02fc72daead"
+      },
+      "browser": {
+        "baseline": {
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-baseline/run.log",
+            "sha256": "df5f9131d860d93f01501c90ea2305a7084ea0fdb45f9e45e84d2a2d87254d2e"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-baseline/exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/verify-baseline.js",
+            "sha256": "cc798463b4717439e14590dc3f36b35a51066f1c4b68e34b29bf648a7b5aed9e"
+          },
+          "observations": {
+            "before": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "after": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "cases": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "size": "desktop",
+                "role": null,
+                "initialFocus": false,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "size": "mobile",
+                "role": null,
+                "initialFocus": false,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              }
+            ],
+            "writes": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ]
+          },
+          "persisted_acceptance_files": 0
+        },
+        "lite": {
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-lite/run.log",
+            "sha256": "e745c273975adbd3c70dee7e8e71c046db5903cde4b72e48bcf014a58422b339"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-lite/exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/verify-lite.js",
+            "sha256": "95341741496ecc384e0c3192a797f2f3da7a44bf875fff959e092e0d3cfe4319"
+          },
+          "observations": {
+            "before": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "after": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "cases": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "size": "desktop",
+                "role": "region",
+                "initialFocus": true,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "size": "mobile",
+                "role": "region",
+                "initialFocus": true,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              }
+            ],
+            "writes": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ]
+          },
+          "persisted_acceptance_files": 0
+        }
+      }
+    },
+    "guideline": {
+      "server": {
+        "baseline": {
+          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+        },
+        "original_stores_used": false,
+        "editions": {
+          "baseline": {
+            "url": "http://127.0.0.1:65284",
+            "api_port": 65284,
+            "mcp_port": 65287,
+            "routes": {
+              "/kg-health": {
+                "status": 200,
+                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+              },
+              "/cognitive-action-center": {
+                "status": 200,
+                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+              }
+            },
+            "wheels": [
+              {
+                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+                "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+              },
+              {
+                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+                "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+              }
+            ],
+            "server_log": {
+              "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/baseline-server.log",
+              "sha256": "c67c4272cdbba80b2eb4b3abfd4d4672fc814d95f81b20f30871e4bb16395ad2"
+            }
+          },
+          "lite": {
+            "url": "http://127.0.0.1:65291",
+            "api_port": 65291,
+            "mcp_port": 65292,
+            "routes": {
+              "/kg-health": {
+                "status": 200,
+                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+              },
+              "/cognitive-action-center": {
+                "status": 200,
+                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+              }
+            },
+            "wheels": [
+              {
+                "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+                "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+              }
+            ],
+            "server_log": {
+              "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/lite-server.log",
+              "sha256": "f30c26ce48266a938be06ec143ffd412cf77daaf208f952be915a61ecd92b495"
+            }
+          }
+        },
+        "source_fixture_db_hashes_unchanged": 6
+      },
+      "server_evidence": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/server.json",
+        "sha256": "8d093be0f89f656b67f922c0d784ade55b996de91bfbf1d312cb42be21c84ec9"
+      },
+      "browser": {
+        "baseline": {
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-baseline/retry.log",
+            "sha256": "aae3762cd331b0ed694c76a405afe63c5e46a92d43253039e59849f09e938df8"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-baseline/retry.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/retry-baseline.js",
+            "sha256": "05cee3005cd35c181aae3516d216694bc3c19a408d96bc12c3f5f7647eebf5e2"
+          },
+          "observations": {
+            "cases": [
+              {
+                "size": "desktop",
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "passed": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "modal": true,
+                "closedByKeyboard": true
+              },
+              {
+                "size": "mobile",
+                "viewport": [
+                  390,
+                  844
+                ],
+                "passed": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "modal": true,
+                "closedByKeyboard": true
+              }
+            ],
+            "adoptedRowsUnchanged": true,
+            "actions": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ],
+            "actionStatus": [],
+            "serverErrors": []
+          }
+        },
+        "lite": {
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-lite/retry.log",
+            "sha256": "55cf124d01446740b55a7862cd47246122f2d376744fd5e1c5cf54cfbb875b6c"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-lite/retry.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/retry-lite.js",
+            "sha256": "5f8e2099b93776d419748d36ca616b0ed83fcd00a2e41edfe71d4923e0ca30e4"
+          },
+          "observations": {
+            "cases": [
+              {
+                "size": "desktop",
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "passed": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "modal": true,
+                "closedByKeyboard": true
+              },
+              {
+                "size": "mobile",
+                "viewport": [
+                  390,
+                  844
+                ],
+                "passed": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "modal": true,
+                "closedByKeyboard": true
+              }
+            ],
+            "adoptedRowsUnchanged": true,
+            "actions": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ],
+            "actionStatus": [
+              [
+                "/api/v1/boards/{id}/runtime/activate",
+                200
+              ],
+              [
+                "/api/v1/boards/{id}/runtime/activate",
+                200
+              ],
+              [
+                "/api/v1/boards/{id}/runtime/activate",
+                200
+              ],
+              [
+                "/api/v1/boards/{id}/runtime/activate",
+                200
+              ]
+            ],
+            "serverErrors": []
+          }
+        }
+      }
+    }
+  },
+  "pairs": {
+    "desktop-terms-initial": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
+        "sha256": "a724c867fadc58f7647f53e1a3dbcdfd2ccdfddc3bc6c0fc1d70afec666501de",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-initial.png",
+        "sha256": "81a98eb4505c56ac2f3d8b17ccac2efe59446d75787c045a00c135d4a069555e",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 20343,
+      "bounds_xyxy": [
+        11,
+        11,
+        1102,
+        792
+      ]
+    },
+    "desktop-terms-end": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png",
+        "sha256": "6aed6d1087477efe23f5ca1a04e25c960d2f8c6e50e36cfed82ce272100509b4",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-end.png",
+        "sha256": "5d5bbd65583666024894432f543f4318495f84b3b15ea14a516567bfd49a1f55",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 20343,
+      "bounds_xyxy": [
+        11,
+        11,
+        1102,
+        792
+      ]
+    },
+    "desktop-guideline-configuration": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
+        "sha256": "776988c84e9048060a89e06be3f36c6d438a9f10f4111c5ded84604c98933f53",
+        "size": [
+          1152,
+          846
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-guideline-configuration.png",
+        "sha256": "7f3fde1853fa1adea49204953a5ea5f28cec71f1dfa69a0e0db4c211505a146b",
+        "size": [
+          1152,
+          846
+        ]
+      },
+      "changed_pixels": 10456,
+      "bounds_xyxy": [
+        25,
+        31,
+        1110,
+        732
+      ]
+    },
+    "mobile-terms-initial": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png",
+        "sha256": "b7dad2cc611e721310ce0f1ec93afff1ac5fef018b741b719d4bc5a4f425d9e7",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png",
+        "sha256": "eb94b2daae43a78cd080eb1a4b9e487f6a220334ce4b17d25094451c89aed888",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 20796,
+      "bounds_xyxy": [
+        0,
+        4,
+        390,
+        838
+      ]
+    },
+    "mobile-terms-end": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png",
+        "sha256": "95311e2728b324d554856a67d7a2785de7c410e8ebc5f3927c02cfa2dcfb539c",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png",
+        "sha256": "733ccd76eb39318374e425d55c51662b5d98aeb6878c4ced41541877321fedaf",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 20760,
+      "bounds_xyxy": [
+        0,
+        4,
+        390,
+        838
+      ]
+    },
+    "mobile-guideline-configuration": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png",
+        "sha256": "f6fe33191b57289a414ce6c97749c37ec4d8e05348477cf5ec94d6acc26b6e89",
+        "size": [
+          358,
+          794
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png",
+        "sha256": "e3420c3ed7de2d3389330cdc82d59a5e8ae0db1738106bce4ec0a7a43a25bc70",
+        "size": [
+          358,
+          794
+        ]
+      },
+      "changed_pixels": 16484,
+      "bounds_xyxy": [
+        25,
+        580,
+        333,
+        692
+      ]
+    }
+  },
+  "comparison": "Unmasked RGB. Terms use the viewport and guideline configuration is cropped to the whole dialog."
+}

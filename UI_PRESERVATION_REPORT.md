@@ -1191,6 +1191,24 @@ editions recorded a transient HTTP 503 during Board graph activation.
 [Lite captures](output/playwright/r5-installed-spec-dialogs/lite) ·
 [Installed comparison](inventory/r5-installed-spec-dialogs.json).
 
+### First-access Terms and Board guideline configuration
+
+Both installed editions opened Terms of Use version 0.2.0 at 1440 × 900
+and 390 × 844. The acceptance button enabled after scrolling to the end.
+Escape kept the dialog open. Lite focused the text region so End could
+complete the scroll. The Community run used the mouse wheel. Neither
+fixture recorded acceptance in the browser or installed server.
+
+The Board guideline dialog showed the active context-only revision
+v1.0.0, a disabled save button and the message confirming that the exact
+settings were already active. Enter closed the dialog in both editions.
+The stored binding matched its initial readback. The Community capture
+includes Add semantic metrics. Lite applies the A1-13 restriction to
+that authoring control and retains the revision and Board policy summary.
+[Tagged captures](output/playwright/r5-terms-guideline-configuration/baseline) ·
+[Lite captures](output/playwright/r5-terms-guideline-configuration/lite) ·
+[Installed comparison](inventory/r5-terms-guideline-configuration.json).
+
 The archived graph captures show the Help dialog and the Sigma node detail
 sidebar. Both are tied to the declarations that rendered them.
 [Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·

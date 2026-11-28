@@ -1263,6 +1263,22 @@
       "output/playwright/r5-installed-spec-dialogs/lite/mobile-cancel-spec.png",
       "output/playwright/r5-installed-spec-dialogs/lite/mobile-excalidraw-import.png",
       "output/playwright/r5-installed-spec-dialogs/lite/mobile-spec-validation.png"
+    ],
+    "output/playwright/r5-terms-guideline-configuration/baseline": [
+      "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
+      "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png",
+      "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
+      "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png",
+      "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png",
+      "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png"
+    ],
+    "output/playwright/r5-terms-guideline-configuration/lite": [
+      "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-initial.png",
+      "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-end.png",
+      "output/playwright/r5-terms-guideline-configuration/lite/desktop-guideline-configuration.png",
+      "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png",
+      "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png",
+      "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png"
     ]
   },
   "screenshots": {
@@ -5980,6 +5996,66 @@
       "sha256": "1e71ed5818bd69ebbeb6a28c1be118e334a86c401057c7825526958ec83bfa6b",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png": {
+      "sha256": "a724c867fadc58f7647f53e1a3dbcdfd2ccdfddc3bc6c0fc1d70afec666501de",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-initial.png": {
+      "sha256": "81a98eb4505c56ac2f3d8b17ccac2efe59446d75787c045a00c135d4a069555e",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png": {
+      "sha256": "6aed6d1087477efe23f5ca1a04e25c960d2f8c6e50e36cfed82ce272100509b4",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-end.png": {
+      "sha256": "5d5bbd65583666024894432f543f4318495f84b3b15ea14a516567bfd49a1f55",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png": {
+      "sha256": "776988c84e9048060a89e06be3f36c6d438a9f10f4111c5ded84604c98933f53",
+      "width": 1152,
+      "height": 846
+    },
+    "output/playwright/r5-terms-guideline-configuration/lite/desktop-guideline-configuration.png": {
+      "sha256": "7f3fde1853fa1adea49204953a5ea5f28cec71f1dfa69a0e0db4c211505a146b",
+      "width": 1152,
+      "height": 846
+    },
+    "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png": {
+      "sha256": "b7dad2cc611e721310ce0f1ec93afff1ac5fef018b741b719d4bc5a4f425d9e7",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png": {
+      "sha256": "eb94b2daae43a78cd080eb1a4b9e487f6a220334ce4b17d25094451c89aed888",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png": {
+      "sha256": "95311e2728b324d554856a67d7a2785de7c410e8ebc5f3927c02cfa2dcfb539c",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png": {
+      "sha256": "733ccd76eb39318374e425d55c51662b5d98aeb6878c4ced41541877321fedaf",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png": {
+      "sha256": "f6fe33191b57289a414ce6c97749c37ec4d8e05348477cf5ec94d6acc26b6e89",
+      "width": 358,
+      "height": 794
+    },
+    "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png": {
+      "sha256": "e3420c3ed7de2d3389330cdc82d59a5e8ae0db1738106bce4ec0a7a43a25bc70",
+      "width": 358,
+      "height": 794
     }
   }
 }

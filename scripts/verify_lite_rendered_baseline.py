@@ -17,6 +17,7 @@ KG_ROUTE_COMPARISON = "inventory/r5-kg-route-comparison.json"
 DIALOG_ANALYTICS_CAPTURES = "inventory/r5-retained-dialog-analytics-captures.json"
 STANDALONE_EDITOR_CAPTURES = "inventory/r5-standalone-editor-comparison.json"
 SPEC_DIALOG_CAPTURES = "inventory/r5-installed-spec-dialogs.json"
+TERMS_GUIDELINE_CAPTURES = "inventory/r5-terms-guideline-configuration.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -397,6 +398,101 @@ def verify_spec_dialog_captures(root, ui, catalog, screenshots, entries, *, veri
     if verify_artifacts:
         require(read_json(verify_file(root, report["server_evidence"])) == server, "The Spec dialog server record changed")
     return {"pairs": len(pairs), "rendered_declarations": len(linked), "settled_validation_pairs": len(sizes)}
+
+
+def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / TERMS_GUIDELINE_CAPTURES)
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
+    current = release["source_commit"]
+    require(report["baseline"] == pinned and report["lite_source_commit"] == current
+            and not git("diff", "--name-only", current, "--", "src", "frontend", "pyproject.toml", "uv.lock"),
+            "The Terms and guideline comparison does not use the qualified Lite source")
+    terms_source = "frontend/src/constants/terms.ts"
+    guideline_source = COMPONENTS + "guidelines/GuidelineImpactDialog.tsx"
+    require(git("show", f"{pinned['community']}:{terms_source}") == git("show", f"{current}:{terms_source}")
+            and b"Add semantic metrics" in git("show", f"{pinned['community']}:{guideline_source}")
+            and b"Add semantic metrics" not in git("show", f"{current}:{guideline_source}"),
+            "Terms text or the scoped A1-13 control differs")
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    terms = ("onboarding/TermsAcceptanceModal.tsx", "TermsAcceptanceModal")
+    guideline = ("guidelines/GuidelineImpactDialog.tsx", "GuidelineImpactDialog")
+    views = {"terms-initial": terms, "terms-end": terms, "guideline-configuration": guideline}
+    require(report["sessions"].keys() == {"terms", "guideline"}
+            and report["pairs"].keys() == {f"{size}-{view}" for size in sizes for view in views},
+            "Terms and guideline comparisons require both states and viewports")
+    flags = {"pre_accepted": False, "source": None, "record": None, "current_version": "0.2.0",
+             "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"}
+    activation = "POST /api/v1/boards/{id}/runtime/activate"
+    for group, session in report["sessions"].items():
+        server = session["server"]
+        require(server["baseline"] == pinned and server["original_stores_used"] is False
+                and server["source_fixture_db_hashes_unchanged"] > 0
+                and server["editions"]["lite"]["wheels"] == [release["wheel"]]
+                and server["editions"]["baseline"]["wheels"]
+                == report["sessions"]["terms"]["server"]["editions"]["baseline"]["wheels"]
+                and session["browser"].keys() == {"baseline", "lite"},
+                f"The {group} comparison used unexpected packages or stores")
+        if verify_artifacts:
+            require(read_json(verify_file(root, session["server_evidence"])) == server, f"The {group} server evidence changed")
+        for edition, run in session["browser"].items():
+            result = run["observations"]
+            require(len(result["cases"]) == len(sizes)
+                    and {case["size"]: case["viewport"] for case in result["cases"]} == sizes,
+                    f"Unexpected {edition} {group} viewports")
+            if group == "terms":
+                require(result["before"] == result["after"] == flags and set(result["writes"]) <= {activation}
+                        and run["persisted_acceptance_files"] == 0,
+                        f"A test unexpectedly accepted Terms in {edition}")
+                for case in result["cases"]:
+                    require(case["disabledInitially"] is True and case["enabledAfterScroll"] is True
+                            and case["atEnd"] is True and case["escapeDismissed"] is False
+                            and case["savedAcceptance"] is None and case["version"] == flags["current_version"]
+                            and case["initialFocus"] == (edition == "lite")
+                            and case["role"] == ("region" if edition == "lite" else None),
+                            f"The Terms scroll gate or keyboard entry differs in {edition}")
+            else:
+                require(result["adoptedRowsUnchanged"] is True and set(result["actions"]) <= {activation}
+                        and not result["serverErrors"], f"The guideline preview changed the binding or transport in {edition}")
+                for case in result["cases"]:
+                    require(case["passed"] is True and case["modal"] is True and case["closedByKeyboard"] is True
+                            and case["adopted"] == case["latest"] == "v1.0.0"
+                            and case["applyDisabled"] is True and case["advisoryDisabled"] is True
+                            and case["noChanges"].startswith("This guideline is already configured")
+                            and case["previewVisible"] is False,
+                            f"The adopted context-only guideline did not settle in {edition}")
+            if verify_artifacts:
+                lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+                runner = verify_file(root, run["runner"])
+                require(lines[0] == "### Result" and json.loads(lines[1]) == result
+                        and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"The recorded {group} replay changed in {edition}")
+                if group == "terms":
+                    store = runner.parent / f"store-{edition}"
+                    require(store.is_dir() and not any(store.rglob(".terms-accepted.json")),
+                            f"The {edition} Terms fixture now contains acceptance")
+
+    linked = set()
+    for label, pair in report["pairs"].items():
+        size, view = label.split("-", 1)
+        viewport = sizes[size]
+        identity = declaration_id(ui, views[view])
+        linked.add(identity)
+        require(pair["viewport"] == viewport and pair["declaration"] == identity,
+                f"Wrong declaration or viewport for {label}")
+        bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+        require(any(item.get("source") == "paired_terms_guideline_configuration"
+                    and item.get("path_pointer") == f"/pairs/{label}/baseline/path" for item in bindings),
+                f"Missing tagged capture for {label}")
+        for edition in ("baseline", "lite"):
+            image = pair[edition]
+            width, height = image["size"]
+            require((image["size"] == viewport if views[view] == terms else width <= viewport[0] and height <= viewport[1])
+                    and screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
+                    f"The {edition} image index differs for {label}")
+    require(linked == {identity for identity, row in entries.items() if TERMS_GUIDELINE_CAPTURES in row["evidence"]},
+            "Terms or guideline evidence links differ from the reviewed declarations")
+    return {"pairs": len(report["pairs"]), "terms_states": 2, "guideline_viewports": len(sizes)}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

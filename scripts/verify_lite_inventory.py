@@ -118,6 +118,7 @@ from verify_lite_rendered_baseline import (
     verify_rendered_baseline,
     verify_spec_dialog_captures,
     verify_standalone_editor_captures,
+    verify_terms_and_guideline_captures,
 )
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
 from verify_lite_a16_gate_coverage import (
@@ -3445,6 +3446,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     rendered_baseline["spec_dialogs"] = verify_spec_dialog_captures(
+        root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
+    )
+    rendered_baseline["terms_and_guideline_configuration"] = verify_terms_and_guideline_captures(
         root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     same_ids("Preservation coverage index", matrix, entries)

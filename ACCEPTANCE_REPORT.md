@@ -26,6 +26,13 @@ records. The census now binds 121 reviewed UI declarations to 346 tagged
 captures.
 [Installed Spec dialog comparison](inventory/r5-installed-spec-dialogs.json).
 
+The Terms of Use and Board guideline configuration captures cover both
+viewports. The Terms scroll gate enabled the acceptance button while the
+test sessions stayed unaccepted. Closing the guideline dialog preserved
+the adopted revision and binding. The UI inventory now links 123
+reviewed declarations to 352 tagged captures.
+[Installed Terms and guideline comparison](inventory/r5-terms-guideline-configuration.json).
+
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
 against the R5 source and the installed release wheel. They cover continued

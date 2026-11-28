@@ -129,6 +129,10 @@
     "paired_spec_dialogs": {
       "report": "inventory/r5-installed-spec-dialogs.json",
       "commit_pointer": "/baseline/community"
+    },
+    "paired_terms_guideline_configuration": {
+      "report": "inventory/r5-terms-guideline-configuration.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -800,6 +804,18 @@
       "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
       "path_pointer": "/pairs/desktop-spec-validation/baseline/path",
       "sha256_pointer": "/pairs/desktop-spec-validation/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20": {
+      "source": "paired_terms_guideline_configuration",
+      "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
+      "path_pointer": "/pairs/desktop-terms-initial/baseline/path",
+      "sha256_pointer": "/pairs/desktop-terms-initial/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307": {
+      "source": "paired_terms_guideline_configuration",
+      "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
+      "path_pointer": "/pairs/desktop-guideline-configuration/baseline/path",
+      "sha256_pointer": "/pairs/desktop-guideline-configuration/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -4371,6 +4387,38 @@
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-spec-validation.png",
         "path_pointer": "/pairs/mobile-spec-validation/baseline/path",
         "sha256_pointer": "/pairs/mobile-spec-validation/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20": [
+      {
+        "view": "desktop-terms-end",
+        "source": "paired_terms_guideline_configuration",
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png",
+        "path_pointer": "/pairs/desktop-terms-end/baseline/path",
+        "sha256_pointer": "/pairs/desktop-terms-end/baseline/sha256"
+      },
+      {
+        "view": "mobile-terms-initial",
+        "source": "paired_terms_guideline_configuration",
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png",
+        "path_pointer": "/pairs/mobile-terms-initial/baseline/path",
+        "sha256_pointer": "/pairs/mobile-terms-initial/baseline/sha256"
+      },
+      {
+        "view": "mobile-terms-end",
+        "source": "paired_terms_guideline_configuration",
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png",
+        "path_pointer": "/pairs/mobile-terms-end/baseline/path",
+        "sha256_pointer": "/pairs/mobile-terms-end/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307": [
+      {
+        "view": "mobile-guideline-configuration",
+        "source": "paired_terms_guideline_configuration",
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png",
+        "path_pointer": "/pairs/mobile-guideline-configuration/baseline/path",
+        "sha256_pointer": "/pairs/mobile-guideline-configuration/baseline/sha256"
       }
     ]
   }
