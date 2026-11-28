@@ -1,0 +1,368 @@
+{
+  "authority": [
+    "A16",
+    "K06",
+    "A1-06",
+    "A1-07"
+  ],
+  "runtime_source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "pinned_source_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_digests": {
+    "core": {
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    },
+    "lite": {
+      "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+    }
+  },
+  "original_stores_used": false,
+  "finding": "Only an expired revisit blocks supplementary readiness when the global flag and Board blocking policy are active. The independent consolidation gate still blocks active items unless skipped.",
+  "native": {
+    "method": "Run the installed completion gate shared by preview and transition, with environment-backed edition settings and the native filesystem cognitive ledger. Synthetic Board policies and ledger rows isolate this gate.",
+    "identical_cases_per_edition": 7,
+    "cases": {
+      "rollout_off": {
+        "global_flag": false,
+        "board_policy": "blocking",
+        "skip_consolidation": true,
+        "ledger_fixture": "expired",
+        "enforcement_active": false,
+        "completion_gate_allows": true,
+        "detail": null,
+        "ledger_unchanged": true
+      },
+      "advisory": {
+        "global_flag": true,
+        "board_policy": "advisory",
+        "skip_consolidation": true,
+        "ledger_fixture": "expired",
+        "enforcement_active": false,
+        "completion_gate_allows": true,
+        "detail": null,
+        "ledger_unchanged": true
+      },
+      "active_with_closeout_skip": {
+        "global_flag": true,
+        "board_policy": "blocking",
+        "skip_consolidation": true,
+        "ledger_fixture": "pending",
+        "enforcement_active": true,
+        "completion_gate_allows": true,
+        "detail": null,
+        "ledger_unchanged": true
+      },
+      "expired_revisit": {
+        "global_flag": true,
+        "board_policy": "blocking",
+        "skip_consolidation": true,
+        "ledger_fixture": "expired",
+        "enforcement_active": true,
+        "completion_gate_allows": false,
+        "detail": {
+          "code": "skip_expired",
+          "message": "card done transition blocked by cognitive readiness (root_cause_unconfirmed)"
+        },
+        "ledger_unchanged": true
+      },
+      "future_revisit": {
+        "global_flag": true,
+        "board_policy": "blocking",
+        "skip_consolidation": true,
+        "ledger_fixture": "valid",
+        "enforcement_active": true,
+        "completion_gate_allows": true,
+        "detail": null,
+        "ledger_unchanged": true
+      },
+      "no_obligation": {
+        "global_flag": true,
+        "board_policy": "blocking",
+        "skip_consolidation": true,
+        "ledger_fixture": null,
+        "enforcement_active": true,
+        "completion_gate_allows": true,
+        "detail": null,
+        "ledger_unchanged": true
+      },
+      "separate_closeout": {
+        "global_flag": true,
+        "board_policy": "blocking",
+        "skip_consolidation": false,
+        "ledger_fixture": "pending",
+        "enforcement_active": true,
+        "completion_gate_allows": false,
+        "detail": {
+          "code": "cognitive_consolidation_pending",
+          "message": "card done transition blocked by active cognitive consolidation items (1)"
+        },
+        "ledger_unchanged": true
+      }
+    }
+  },
+  "rest": {
+    "method": "Start each installed CLI on loopback with a separate disposable home. Create Boards, Specs and Cards through REST. Seed in-progress states and the legacy Board policy in disposable SQLite, and store synthetic cognitive ledger rows through the installed edition adapter.",
+    "routes": [
+      "PATCH /api/v1/boards/{board_id}",
+      "GET /api/v1/boards/{board_id}/allowed-transitions",
+      "POST /api/v1/cards/{card_id}/move",
+      "GET /api/v1/cards/{card_id}"
+    ],
+    "public_board_policy_observed": {
+      "patch_http": 200,
+      "field_in_response": false,
+      "value_persisted_by_patch": null,
+      "observed_in_both_editions": true
+    },
+    "confirmed_cognitive_rejections_per_edition": 2,
+    "runs": {
+      "default-baseline": {
+        "global_flag": false,
+        "cases": {
+          "blocking-active": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "pending",
+            "preview_code": "resource_gate_missing_resources",
+            "move_http": 409,
+            "move_code": "delivery_evidence_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          }
+        }
+      },
+      "enabled-baseline": {
+        "global_flag": true,
+        "cases": {
+          "advisory-active": {
+            "policy": "advisory",
+            "skip_consolidation": true,
+            "ledger_fixture": "pending",
+            "preview_code": "resource_gate_missing_resources",
+            "move_http": 409,
+            "move_code": "delivery_evidence_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-active": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "pending",
+            "preview_code": "resource_gate_missing_resources",
+            "move_http": 409,
+            "move_code": "delivery_evidence_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-expired": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "expired",
+            "preview_code": "skip_expired",
+            "move_http": 409,
+            "move_code": "skip_expired",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-valid": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "valid",
+            "preview_code": "resource_gate_missing_resources",
+            "move_http": 409,
+            "move_code": "delivery_evidence_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-ready": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": null,
+            "preview_code": "resource_gate_missing_resources",
+            "move_http": 409,
+            "move_code": "delivery_evidence_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-closeout": {
+            "policy": "blocking",
+            "skip_consolidation": false,
+            "ledger_fixture": "pending",
+            "preview_code": "cognitive_consolidation_pending",
+            "move_http": 409,
+            "move_code": "cognitive_consolidation_pending",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          }
+        }
+      },
+      "default-lite": {
+        "global_flag": false,
+        "cases": {
+          "blocking-active": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "pending",
+            "preview_code": "scope_progress_incomplete",
+            "move_http": 409,
+            "move_code": "scope_progress_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          }
+        }
+      },
+      "enabled-lite": {
+        "global_flag": true,
+        "cases": {
+          "advisory-active": {
+            "policy": "advisory",
+            "skip_consolidation": true,
+            "ledger_fixture": "pending",
+            "preview_code": "scope_progress_incomplete",
+            "move_http": 409,
+            "move_code": "scope_progress_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-active": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "pending",
+            "preview_code": "scope_progress_incomplete",
+            "move_http": 409,
+            "move_code": "scope_progress_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-expired": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "expired",
+            "preview_code": "skip_expired",
+            "move_http": 409,
+            "move_code": "skip_expired",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-valid": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": "valid",
+            "preview_code": "scope_progress_incomplete",
+            "move_http": 409,
+            "move_code": "scope_progress_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-ready": {
+            "policy": "blocking",
+            "skip_consolidation": true,
+            "ledger_fixture": null,
+            "preview_code": "scope_progress_incomplete",
+            "move_http": 409,
+            "move_code": "scope_progress_incomplete",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          },
+          "blocking-closeout": {
+            "policy": "blocking",
+            "skip_consolidation": false,
+            "ledger_fixture": "pending",
+            "preview_code": "cognitive_consolidation_pending",
+            "move_http": 409,
+            "move_code": "cognitive_consolidation_pending",
+            "readback": {
+              "status": "in_progress",
+              "conclusion_count": 0,
+              "subject_version": 1
+            }
+          }
+        }
+      }
+    },
+    "limit": "Advisory and otherwise unblocked cognitive cases reached other gates. Positive outcomes isolate the native cognitive gate from those prerequisites."
+  },
+  "local_artifacts": {
+    "native_driver": {
+      "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/verify_native_readiness.py",
+      "sha256": "7b9c2c079914a36e389c622e2e8cdd4dc12ff72b759f43f31516011284fd19be"
+    },
+    "rest_driver": {
+      "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/replay.py",
+      "sha256": "1901f3e41cbe8f571aab90680a4819f212a42a775b74175ef79d478511b3912d"
+    },
+    "native_captures": {
+      "baseline": {
+        "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/domain-baseline/results.json",
+        "sha256": "dcf18a7dce575064ce704d4a1786748ad425088cdf4ef45d0ebb55d81714bb72"
+      },
+      "lite": {
+        "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/domain-lite/results.json",
+        "sha256": "dcf18a7dce575064ce704d4a1786748ad425088cdf4ef45d0ebb55d81714bb72"
+      }
+    },
+    "rest_captures": {
+      "default-baseline": {
+        "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/baseline/qualifying-replay.json",
+        "sha256": "b293a76cf4ee589b3d471d344739c2869a5e4dd820a3f0f2391cd0e446c7be25"
+      },
+      "enabled-baseline": {
+        "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/enabled-baseline/qualifying-replay.json",
+        "sha256": "7e902e402bd576d71eb85d0d428c20463311a3d9bc8e4a36a452b6e622f9ddea"
+      },
+      "default-lite": {
+        "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/lite/qualifying-replay.json",
+        "sha256": "cd8cf774a5e53cc4ee2987e45d49d1f2f5591d172662b98db6fb52642f538a4a"
+      },
+      "enabled-lite": {
+        "path": "D:/tmp/r5qa-5ff971bc/dependency-policy-71693137/enabled-lite/qualifying-replay.json",
+        "sha256": "8fa810f7d38ecc60661739de2d61063fd7bb90c8e0d59175cb8b523050a72a6c"
+      }
+    }
+  },
+  "a16_status": "PARTIAL"
+}
