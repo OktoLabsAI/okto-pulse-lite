@@ -532,7 +532,8 @@
     "served_manifest_entries": {
       "baseline": 78,
       "lite": 79
-    }
+    },
+    "current_bundle_git_tree": "3bad69306a2184599cdc001cd32dd935e351956b"
   },
   "installed_wheel_preservation": {
     "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",

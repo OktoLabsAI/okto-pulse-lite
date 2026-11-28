@@ -91,7 +91,7 @@ from verify_lite_bug_learning_board_policy import verify_bug_learning_board_poli
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
-from verify_lite_generated_frontend import verify_generated_frontend
+from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
@@ -1555,6 +1555,7 @@ def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
     })
     identities = set()
     modules = set()
+    current = tree_files("HEAD")
     for path, file in files.items():
         baseline_blob = file["baseline_blob"]
         candidate_blob = file["candidate_blob"]
@@ -1564,6 +1565,8 @@ def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
             re.fullmatch(r"[0-9a-f]{40}", blob) for blob in (baseline_blob, candidate_blob)
         ):
             raise ValueError(f"Invalid changed UI source comparison for {path}")
+        if current.get(path, (None, None))[1] != candidate_blob:
+            raise ValueError(f"UI declaration source evidence is stale for {path}")
         for identity, digest in declarations.items():
             if (identity in identities or identity not in ui or ui[identity]["symbol"] == "<module>"
                     or not re.fullmatch(r"[0-9a-f]{64}", digest)):
@@ -1588,10 +1591,23 @@ def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
     return {"checked_files": len(files), "checked_declarations": len(identities), "checked_modules": len(modules)}
 
 
-def verify_packaged_diagram_resources(root: Path, candidates: dict, entries: dict) -> dict:
+def verify_packaged_diagram_resources(root: Path, candidates: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     report = json.loads((root / PACKAGED_DIAGRAM_EVIDENCE).read_bytes())
+    current_bundle = json.loads((root / GENERATED_FRONTEND_EVIDENCE).read_bytes())
     source = report["source"]
-    require_fields("Pinned diagram bundle", source, {"baseline_commit": BASELINES["community"][1]})
+    require_fields("Pinned and current diagram bundles", source, {
+        "baseline_commit": BASELINES["community"][1],
+        "candidate_bundle_git_tree": current_bundle["frontend_git_tree"],
+    })
+    require_fields("Current diagram runtime evidence", report, {
+        "candidate_commit": current_bundle["source_commit"],
+        "lite_wheel_build_commit": current_bundle["source_commit"],
+        "current_lite_http_probe": {**current_bundle["served"], "script": current_bundle["runner"]["path"]},
+    })
+    if verify_artifacts:
+        capture = json.loads(verify_file(root, current_bundle["served"]).read_bytes())
+        if capture["wheel"] != current_bundle["wheel"] or capture["served_files"] != report["served"]["lite"]["served_files"]:
+            raise ValueError("Current diagram HTTP evidence is not from the installed wheel")
     resources = source["resources"]
     expected = {
         identity for identity, row in candidates.items() if row["repository"] == "community"
@@ -1608,12 +1624,17 @@ def verify_packaged_diagram_resources(root: Path, candidates: dict, entries: dic
                 name != "index.html" and record["manifest_sha256"] != record["served_sha256"]
             ):
                 raise ValueError(f"Invalid HTTP bundle response for {edition} {name}")
+    current = tree_files(current_bundle["source_commit"])
     for identity, row in resources.items():
         require_fields(identity, entries[identity], {"disposition": "KEEP"})
         require_fields(identity, row["baseline"], {
             "path": candidates[identity]["path"].removeprefix(BASELINE_FRONTEND_DIST),
             "git_blob": candidates[identity]["git_blob"],
         })
+        asset = row["candidate"]
+        path = f"src/pulse_lite/frontend_dist/{asset['path']}"
+        if current.get(path, (None, None))[1] != asset["git_blob"]:
+            raise ValueError(f"Packaged diagram evidence is stale for {path}")
         for edition, side in (("baseline", "baseline"), ("lite", "candidate")):
             asset = row[side]
             require_fields(identity, report["served"][edition]["served_files"][asset["path"]], {
@@ -1624,7 +1645,8 @@ def verify_packaged_diagram_resources(root: Path, candidates: dict, entries: dic
         and PACKAGED_DIAGRAM_EVIDENCE.as_posix() in entry["evidence"]
     }
     same_ids("Packaged diagram resource evidence links", expected, linked)
-    return {"linked_modules": len(linked), "served_manifest_entries": source["manifest_entries"]}
+    return {"linked_modules": len(linked), "served_manifest_entries": source["manifest_entries"],
+            "current_bundle_git_tree": source["candidate_bundle_git_tree"]}
 
 
 def verify_ui_report_screenshots(root: Path, catalog: dict) -> dict:
@@ -3046,7 +3068,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     typing_domain = verify_typing_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
-    packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
+    packaged_diagrams = verify_packaged_diagram_resources(
+        root, snapshots["resource_candidates"], entries, verify_artifacts=verify_replay_artifacts,
+    )
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
     current_release_delta = verify_current_release_delta(root, matrix, verify_artifacts=verify_replay_artifacts)
     release_qualification = verify_installed_release_qualification(root, matrix, verify_artifacts=verify_replay_artifacts)

@@ -8147,3 +8147,12 @@ changed at their existing paths. These observations refresh all 32
 generated file reviews. The Python declaration audit still reports no
 unreviewed KEEP changes. A04 remains partial for its wider scope.
 [Current generated frontend review](inventory/r5-current-generated-frontend-review.json).
+
+The CI source comparison refreshed the Board Settings form blob and
+reproduced the same 1,005 KEEP declarations and 12 module signatures.
+The diagram comparison kept all 27 tagged module bodies after
+resolving generated import paths. The installed asset probe matched
+their current response hashes. The inventory now checks both reports
+against the current source and packaged frontend tree.
+[UI declaration source comparison](inventory/r5-ui-declaration-source-evidence.json)
+and [installed diagram resources](inventory/r5-packaged-diagram-resources.json).

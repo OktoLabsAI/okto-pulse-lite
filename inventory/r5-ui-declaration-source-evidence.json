@@ -121,7 +121,7 @@
     },
     "frontend/src/components/board/BoardSettingsForm.tsx": {
       "baseline_blob": "d5df7b8e99cd330f8f740310a8b4f2d189992146",
-      "candidate_blob": "83b10cc082f6c6488c2a60f0aaf2c0b3fa6aa881",
+      "candidate_blob": "7527e86cf7b344bf8ba4b9975f26bdfdac13dc14",
       "declarations": {
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggleProps::29": "6335171701c6375900f5d1e27c9390abedf5ba7cc34ac4affe201c41fbd20ee5",
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggle:SettingsToggle:37": "b2af2c3913ee601fd6fb95468690c481a471ca2628ec096555488e6ffb44f0a8",
