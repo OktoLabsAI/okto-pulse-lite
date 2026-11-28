@@ -18,6 +18,7 @@ DIALOG_ANALYTICS_CAPTURES = "inventory/r5-retained-dialog-analytics-captures.jso
 STANDALONE_EDITOR_CAPTURES = "inventory/r5-standalone-editor-comparison.json"
 SPEC_DIALOG_CAPTURES = "inventory/r5-installed-spec-dialogs.json"
 TERMS_GUIDELINE_CAPTURES = "inventory/r5-terms-guideline-configuration.json"
+NODE_DETAIL_CAPTURES = "inventory/r5-installed-node-detail-modal.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -228,10 +229,16 @@ def verify_standalone_editor_captures(root, ui, catalog, screenshots, entries, *
                 and b"currentBoard && portalAdapter.ShareBoardModal && (" in app
                 and (b"<PresetListModal " in header) == has_presets,
                 f"Standalone Share or Presets wiring changed at {commit}")
+        board = git("show", f"{commit}:{COMPONENTS}kanban/KanbanBoard.tsx")
+        expanded_column = git("show", f"{commit}:{COMPONENTS}kanban/KanbanColumnPage.tsx")
+        require(b"if (activeViewAllStatus === status) {\n                return (\n                  <KanbanColumnPage" in board
+                and b"<KanbanColumn\n" in expanded_column and b"onClick={onCollapse}" in expanded_column,
+                f"Expanded Kanban no longer renders the witnessed column at {commit}")
 
     renderers = {
         "guideline-editor": (("guidelines/GuidelineRevisionEditor.tsx", "GuidelineRevisionEditor"),),
-        "kanban-expanded": (("kanban/KanbanColumn.tsx", "KanbanColumn"),),
+        "kanban-expanded": (("kanban/KanbanColumn.tsx", "KanbanColumn"),
+                            ("kanban/KanbanColumnPage.tsx", "KanbanColumnPage")),
         "presets": (("permissions/PresetListModal.tsx", "PresetListModal"),),
         "preset-editor": (("permissions/PresetEditorModal.tsx", "PresetEditorModal"),
                           ("permissions/PermissionFlagsEditor.tsx", "PermissionFlagsEditor")),
@@ -493,6 +500,79 @@ def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries,
     require(linked == {identity for identity, row in entries.items() if TERMS_GUIDELINE_CAPTURES in row["evidence"]},
             "Terms or guideline evidence links differ from the reviewed declarations")
     return {"pairs": len(report["pairs"]), "terms_states": 2, "guideline_viewports": len(sizes)}
+
+
+def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / NODE_DETAIL_CAPTURES)
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
+    current = release["source_commit"]
+    require(report["baseline"] == pinned and report["lite_source_commit"] == current
+            and not git("diff", "--name-only", current, "--", "src", "frontend", "pyproject.toml", "uv.lock"),
+            "The node modal comparison used a different revision")
+    for commit in (pinned["community"], current):
+        discovery = git("show", f"{commit}:{COMPONENTS}knowledge/GlobalSearchView.tsx")
+        renderer = git("show", f"{commit}:{COMPONENTS}modals/ModalStackRenderer.tsx")
+        detail = git("show", f"{commit}:{COMPONENTS}knowledge/NodeDetailPanel.tsx")
+        require(b"pushModal({ type: 'kg_node', id: result.id, boardId: result.board_id })" in discovery
+                and b"<NodeDetailModal" in renderer and b"<NodeSourceLink node={node} boardId={boardId} />" in detail,
+                f"Search no longer reaches the witnessed node modal and source link at {commit}")
+    modal = declaration_id(ui, ("knowledge/NodeDetailModal.tsx", "NodeDetailModal"))
+    source = declaration_id(ui, ("knowledge/NodeSourceLink.tsx", "NodeSourceLink"))
+    require(report["declaration"] == modal and report["source_declaration"] == source
+            and {identity for identity, row in entries.items() if NODE_DETAIL_CAPTURES in row["evidence"]}
+            == {modal, source}, "The node captures have missing or unrelated declaration links")
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    states = {"node-detail-modal": report, "node-detail-source": report["resolved_source"]}
+    require(report["pairs"].keys() == {f"{size}-{state}" for size in sizes for state in states},
+            "A node modal or resolved source capture is missing")
+    for state, group in states.items():
+        resolved = state == "node-detail-source"
+        server = group["server"]
+        require(server["baseline"] == pinned and server["original_stores_used"] is False
+                and server["source_fixture_db_hashes_unchanged"] > 0
+                and server["editions"]["lite"]["wheels"] == [release["wheel"]]
+                and server["editions"]["baseline"]["wheels"] == report["server"]["editions"]["baseline"]["wheels"]
+                and group["browser"].keys() == {"baseline", "lite"},
+                f"The {state} replay used a different package or store")
+        if verify_artifacts:
+            require(read_json(verify_file(root, group["server_evidence"])) == server,
+                    f"The {state} server evidence changed")
+        for edition, run in group["browser"].items():
+            result = run["observations"]
+            expected_reads = ["graph", "search", "node", "source"] if resolved else ["graph", "search", "node"]
+            require(result["graphFixture"] == "global-search:Retained Bug"
+                    and result["readResponses"] == expected_reads * len(sizes)
+                    and set(result["activity"]) <= {"POST /api/v1/boards/{id}/runtime/activate"}
+                    and len(result["cases"]) == len(sizes)
+                    and {case["size"]: case["viewport"] for case in result["cases"]} == sizes,
+                    f"Unexpected {edition} graph fixture traffic for {state}")
+            for case in result["cases"]:
+                require(case["passed"] is True and case["modal"] is True and case["closedByEscape"] is True
+                        and case["searchRemains"] is True and case["source"] == "global-search"
+                        and case["node"] == case["panelHeading"] == "Retained Bug"
+                        and (not resolved or (case["resolvedSource"] == "Fixture bug report" and case["recordedVersion"] == 7)),
+                        f"The {edition} node detail dialog did not complete {state}")
+                label = f"{case['size']}-{state}"
+                pair = report["pairs"][label]
+                image = pair[edition]
+                width, height = image["size"]
+                require(pair["viewport"] == case["viewport"] and 0 < width <= pair["viewport"][0]
+                        and 0 < height <= pair["viewport"][1]
+                        and screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
+                        f"The {edition} node image differs: {label}")
+                for identity in (modal, source) if resolved else (modal,):
+                    bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+                    require(any(item.get("source") == "paired_installed_node_detail"
+                                and item.get("path_pointer") == f"/pairs/{label}/baseline/path" for item in bindings),
+                            f"Missing tagged node detail binding: {label}")
+            if verify_artifacts:
+                lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+                require(lines[0] == "### Result" and json.loads(lines[1]) == result
+                        and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"The {edition} node detail observations changed")
+                verify_file(root, run["runner"])
+    return {"pairs": len(report["pairs"]), "viewports": len(sizes), "resolved_source_pairs": len(sizes)}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

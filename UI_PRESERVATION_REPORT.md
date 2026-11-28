@@ -1209,6 +1209,24 @@ that authoring control and retains the revision and Board policy summary.
 [Lite captures](output/playwright/r5-terms-guideline-configuration/lite) ·
 [Installed comparison](inventory/r5-terms-guideline-configuration.json).
 
+### Expanded Kanban and Global Discovery node details
+
+The desktop and mobile expanded Kanban captures now identify both
+KanbanColumnPage and the nested KanbanColumn. The tagged and Lite source
+mount the page when selecting View all, and the paired captures are
+pixel-identical at both widths.
+
+Global Discovery opened the full Retained Bug dialog in both installed
+editions. The browser used identical controlled GET responses for the
+graph, search, node and source. The captures include the source lookup
+and the resolved version 7 source link. Escape closed the dialog and
+preserved the search term. The resolved dialog differed by 21 pixels on
+desktop and 22 pixels on mobile.
+[Expanded Kanban comparison](inventory/r5-standalone-editor-comparison.json) ·
+[Tagged captures](output/playwright/r5-installed-node-detail-modal/baseline) ·
+[Lite captures](output/playwright/r5-installed-node-detail-modal/lite) ·
+[Installed node comparison](inventory/r5-installed-node-detail-modal.json).
+
 The archived graph captures show the Help dialog and the Sigma node detail
 sidebar. Both are tied to the declarations that rendered them.
 [Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·

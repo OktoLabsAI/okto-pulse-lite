@@ -33,6 +33,14 @@ the adopted revision and binding. The UI inventory now links 123
 reviewed declarations to 352 tagged captures.
 [Installed Terms and guideline comparison](inventory/r5-terms-guideline-configuration.json).
 
+The expanded Kanban captures now bind the tagged pagination wrapper.
+The Global Discovery replay adds four pairs for the node detail dialog
+and source lookup, using controlled read responses in the installed
+editions. The UI inventory now links 126 declarations to 356 tagged
+captures.
+[Installed node details](inventory/r5-installed-node-detail-modal.json) ·
+[Expanded Kanban](inventory/r5-standalone-editor-comparison.json).
+
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
 against the R5 source and the installed release wheel. They cover continued

@@ -178253,7 +178253,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-standalone-editor-comparison.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanColumnPage.tsx#KanbanColumnPageProps::15": {
@@ -179638,7 +179640,9 @@
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-detail-keyboard-verification.json"
+        "inventory/r5-kg-detail-keyboard-verification.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-installed-node-detail-modal.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#Props::21": {
@@ -179713,7 +179717,9 @@
     "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-installed-node-detail-modal.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#ScopedSource::14": {

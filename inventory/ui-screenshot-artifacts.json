@@ -1279,6 +1279,18 @@
       "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png",
       "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png",
       "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png"
+    ],
+    "output/playwright/r5-installed-node-detail-modal/baseline": [
+      "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+      "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
+      "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
+      "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png"
+    ],
+    "output/playwright/r5-installed-node-detail-modal/lite": [
+      "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-modal.png",
+      "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-modal.png",
+      "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-source.png",
+      "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-source.png"
     ]
   },
   "screenshots": {
@@ -6056,6 +6068,46 @@
       "sha256": "e3420c3ed7de2d3389330cdc82d59a5e8ae0db1738106bce4ec0a7a43a25bc70",
       "width": 358,
       "height": 794
+    },
+    "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png": {
+      "sha256": "3f5cbaff286ccf183418ecc7135e5949742017c47e4b832910327bce954af788",
+      "width": 512,
+      "height": 452
+    },
+    "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-modal.png": {
+      "sha256": "f996643a1d0d146245e9e5d03f09f787a985bfa861d02985cd950c05e728de12",
+      "width": 512,
+      "height": 452
+    },
+    "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png": {
+      "sha256": "ff6562e1f48f51c221aebf6fe1111cc2e9502b1acec5670ebe0ef96cc57bffa4",
+      "width": 358,
+      "height": 452
+    },
+    "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-modal.png": {
+      "sha256": "0aa7ccc8c23542579f84f004516c97ceb0cce82aa031012c53ac05aaf2c7e63c",
+      "width": 358,
+      "height": 452
+    },
+    "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png": {
+      "sha256": "9ffb8239cf32faaf3343819e13d46ed058a4b41796fdeb3bcc6c548544c60b6a",
+      "width": 512,
+      "height": 556
+    },
+    "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-source.png": {
+      "sha256": "9d4a4218c55a7d10bed756363b0698f0cfcef52f2418f57314c67a6d26773d4d",
+      "width": 512,
+      "height": 556
+    },
+    "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png": {
+      "sha256": "23872ccc093db5b43b372c44e4d035b8473e1945bb7204e85b567228f50c817c",
+      "width": 358,
+      "height": 556
+    },
+    "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-source.png": {
+      "sha256": "d00e3c512b325e97631a12e7a4e3db4ca77ccf2e2f8ec1669d51ef35ca8a6668",
+      "width": 358,
+      "height": 556
     }
   }
 }

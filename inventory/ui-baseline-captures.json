@@ -133,6 +133,10 @@
     "paired_terms_guideline_configuration": {
       "report": "inventory/r5-terms-guideline-configuration.json",
       "commit_pointer": "/baseline/community"
+    },
+    "paired_installed_node_detail": {
+      "report": "inventory/r5-installed-node-detail-modal.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -816,6 +820,24 @@
       "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
       "path_pointer": "/pairs/desktop-guideline-configuration/baseline/path",
       "sha256_pointer": "/pairs/desktop-guideline-configuration/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/kanban/KanbanColumnPage.tsx#KanbanColumnPage:KanbanColumnPage:37": {
+      "source": "paired_standalone_editors",
+      "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png",
+      "path_pointer": "/captures/desktop-kanban-expanded/baseline/path",
+      "sha256_pointer": "/captures/desktop-kanban-expanded/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31": {
+      "source": "paired_installed_node_detail",
+      "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+      "path_pointer": "/pairs/desktop-node-detail-modal/baseline/path",
+      "sha256_pointer": "/pairs/desktop-node-detail-modal/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9": {
+      "source": "paired_installed_node_detail",
+      "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
+      "path_pointer": "/pairs/desktop-node-detail-source/baseline/path",
+      "sha256_pointer": "/pairs/desktop-node-detail-source/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -4419,6 +4441,47 @@
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png",
         "path_pointer": "/pairs/mobile-guideline-configuration/baseline/path",
         "sha256_pointer": "/pairs/mobile-guideline-configuration/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/KanbanColumnPage.tsx#KanbanColumnPage:KanbanColumnPage:37": [
+      {
+        "view": "mobile-kanban-expanded",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png",
+        "path_pointer": "/captures/mobile-kanban-expanded/baseline/path",
+        "sha256_pointer": "/captures/mobile-kanban-expanded/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31": [
+      {
+        "view": "mobile-node-detail-modal",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
+        "path_pointer": "/pairs/mobile-node-detail-modal/baseline/path",
+        "sha256_pointer": "/pairs/mobile-node-detail-modal/baseline/sha256"
+      },
+      {
+        "view": "desktop-node-detail-source",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
+        "path_pointer": "/pairs/desktop-node-detail-source/baseline/path",
+        "sha256_pointer": "/pairs/desktop-node-detail-source/baseline/sha256"
+      },
+      {
+        "view": "mobile-node-detail-source",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png",
+        "path_pointer": "/pairs/mobile-node-detail-source/baseline/path",
+        "sha256_pointer": "/pairs/mobile-node-detail-source/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9": [
+      {
+        "view": "mobile-node-detail-source",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png",
+        "path_pointer": "/pairs/mobile-node-detail-source/baseline/path",
+        "sha256_pointer": "/pairs/mobile-node-detail-source/baseline/sha256"
       }
     ]
   }
