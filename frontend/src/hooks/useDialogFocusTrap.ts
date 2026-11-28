@@ -11,13 +11,17 @@ const FOCUSABLE_SELECTOR = [
   'input:not([disabled])',
   'select:not([disabled])',
   'textarea:not([disabled])',
-  'details > summary:first-of-type:not([tabindex="-1"])',
+  'summary:not([tabindex="-1"])',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
 function focusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((element) => {
     if (element.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+    if (element.tagName === 'SUMMARY' && !element.hasAttribute('tabindex')) {
+      const details = element.parentElement;
+      if (!(details instanceof HTMLDetailsElement) || details.querySelector(':scope > summary') !== element) return false;
+    }
     const visibility = getComputedStyle(element).visibility;
     if (visibility === 'hidden' || visibility === 'collapse') return false;
     for (let ancestor: HTMLElement | null = element; ancestor && ancestor !== container; ancestor = ancestor.parentElement) {
