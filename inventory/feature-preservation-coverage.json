@@ -336,7 +336,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/presets/{preset_id}": {
@@ -949,7 +950,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}": {
@@ -957,7 +959,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items": {
@@ -965,7 +968,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
@@ -973,7 +977,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}": {
@@ -981,7 +986,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/ideations": {
@@ -1041,7 +1047,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}": {
@@ -1049,7 +1056,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events": {
@@ -1057,7 +1065,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/refinements": {
@@ -1074,7 +1083,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current": {
@@ -1082,7 +1092,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}": {
@@ -1090,7 +1101,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-findings": {
@@ -1098,7 +1110,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-skips": {
@@ -1106,7 +1119,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-semantic-exceptions-rest-replay.json"
+        "inventory/r5-semantic-exceptions-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}": {
@@ -1332,7 +1346,8 @@
       "evidence": [
         "inventory/r5-kg-learning-capture-readiness-list.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/bugs/{bug_id}/learning-captures": {
@@ -1340,7 +1355,8 @@
       "evidence": [
         "inventory/r5-kg-learning-capture-readiness-list.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}": {
@@ -1490,7 +1506,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/default-board-config/versions": {
@@ -1516,7 +1533,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/design-systems/{design_system_id}": {
@@ -1533,7 +1551,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/discovery/boards/{board_id}/saved-searches": {
@@ -1541,7 +1560,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-exploration-rest-replay.json"
+        "inventory/r5-exploration-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/discovery/boards/{board_id}/search-history": {
@@ -1549,7 +1569,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-exploration-rest-replay.json"
+        "inventory/r5-exploration-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/discovery/boards/{board_id}/selector-options": {
@@ -1557,7 +1578,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-exploration-rest-replay.json"
+        "inventory/r5-exploration-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/discovery/intents": {
@@ -1565,7 +1587,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-exploration-rest-replay.json"
+        "inventory/r5-exploration-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/guidelines": {
@@ -1750,7 +1773,8 @@
       "evidence": [
         "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events/poll": {
@@ -1758,7 +1782,8 @@
       "evidence": [
         "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/exploration/history/commits": {
@@ -1860,7 +1885,8 @@
       "evidence": [
         "inventory/r5-kg-cognitive-pending-list.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-pending/badges": {
@@ -1868,7 +1894,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-cognitive-rest-replay.json"
+        "inventory/r5-cognitive-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-pending/candidate-decisions": {
@@ -1876,7 +1903,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-cognitive-rest-replay.json"
+        "inventory/r5-cognitive-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/global/search": {
@@ -1892,7 +1920,8 @@
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/health-readiness": {
@@ -1926,7 +1955,8 @@
         "inventory/r5-kg-learning-capture-readiness-list.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-cognitive-closeout-board-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics": {
@@ -1934,7 +1964,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-cognitive-rest-replay.json"
+        "inventory/r5-cognitive-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/me/permissions": {
@@ -1942,7 +1973,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-spec-preset-manifest-verification.json"
+        "inventory/r5-spec-preset-manifest-verification.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/me/system-flags": {
@@ -1950,7 +1982,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/metrics/local/summary": {
@@ -1958,7 +1991,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/metrics/publish-health": {
@@ -1985,7 +2019,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-rest-regression-and-preset-evidence.json",
-        "inventory/r5-spec-preset-manifest-verification.json"
+        "inventory/r5-spec-preset-manifest-verification.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/presets/{preset_id}/export": {
@@ -1993,7 +2028,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}": {
@@ -2100,7 +2136,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-native-decision-identity-verification.json",
         "inventory/r5-planning-derivation-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions/head": {
@@ -2108,7 +2145,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-stage-validation-rest-replay.json"
+        "inventory/r5-stage-validation-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/snapshots": {
@@ -2803,7 +2841,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-stage-validation-rest-replay.json"
+        "inventory/r5-stage-validation-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight": {
@@ -2811,7 +2850,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-stage-validation-rest-replay.json"
+        "inventory/r5-stage-validation-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines": {
@@ -2828,7 +2868,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions": {
@@ -2836,7 +2877,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews": {
@@ -2844,7 +2886,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": {
@@ -2853,7 +2896,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-transport-parity.json",
         "inventory/r5-guideline-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
@@ -2861,7 +2905,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/ideations": {
@@ -2879,14 +2924,16 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-guideline-field-parity.json",
         "inventory/r5-waiver-rest-contract-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review": {
@@ -2894,7 +2941,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-semantic-exceptions-rest-replay.json"
+        "inventory/r5-semantic-exceptions-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke": {
@@ -2902,7 +2950,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-semantic-exceptions-rest-replay.json"
+        "inventory/r5-semantic-exceptions-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}": {
@@ -2938,14 +2987,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/shares": {
@@ -3119,7 +3170,8 @@
       "evidence": [
         "inventory/r5-kg-learning-capture-readiness-list.json",
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/architecture": {
@@ -3219,7 +3271,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/default-board-config/versions": {
@@ -3281,7 +3334,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/discovery/intents/{intent_id}/execute": {
@@ -3289,7 +3343,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-decision-coverage-transport-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/guidelines": {
@@ -3435,7 +3490,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-cognitive-rest-replay.json"
+        "inventory/r5-cognitive-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/kg/{board_id}/cognitive-readiness/clear": {
@@ -3443,7 +3499,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-kg-cognitive-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/kg/{board_id}/cognitive-readiness/skip": {
@@ -3451,7 +3508,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-kg-cognitive-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/metrics/local/events": {
@@ -3459,7 +3517,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/metrics/local/export": {
@@ -3467,7 +3526,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/metrics/settings": {
@@ -3475,7 +3535,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-catalog-gate-rest-replay.json"
+        "inventory/r5-catalog-gate-rest-replay.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/presets": {
@@ -3492,7 +3553,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/presets/{preset_id}/clone": {
@@ -3592,7 +3654,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-research-decision-rest-writer.json",
         "inventory/r5-planning-derivation-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-frontend-rest-consumer-bindings.json"
       ]
     },
     "api_routes:community:POST:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable": {

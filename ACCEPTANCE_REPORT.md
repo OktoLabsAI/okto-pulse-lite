@@ -8017,7 +8017,16 @@ consumers. Three classified Lite routes gained consumers for Board
 progress, Spec progress and amendment coverage confirmation.
 
 One Dashboard API method, `getPreset`, has no matching OpenAPI operation
-or typed caller in either edition. The CI check regenerates the bindings
-from the pinned sources. A02 remains partial beyond the Dashboard API
-scope.
+or typed caller in either edition.
+
+Outside the Dashboard API, the browser and authenticated clients have
+35 transport call sites that reach 65 registered operations through
+66 source call chains. Both editions have the same chains. Adding
+these clients brings the frontend index to 323 tagged and 324 Lite
+operations. Fourteen of the 15 modules match by Git blob. The
+Guidelines client uses the authorized A1-13 import envelope type and
+retains its transport calls.
+
+The CI check regenerates both sets of bindings from the pinned sources.
+A02 remains partial across the wider inventory.
 [Frontend REST consumer bindings](inventory/r5-frontend-rest-consumer-bindings.json).

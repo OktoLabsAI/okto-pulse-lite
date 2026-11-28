@@ -456,6 +456,25 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
                 and {key: value for key, value in unresolved[0]["unresolved_transport"][0].items() if key != "line"}
                 == {"reason": "unmatched_openapi", "method": "GET", "paths": ["/presets/{}"]},
                 f"An unmatched transport gained or lost a Dashboard API consumer in {edition}")
+        auxiliary = data["outside_dashboard"]
+        resolved = auxiliary["resolved"]
+        chains = {tuple(binding["chain"]) for binding in resolved}
+        traced = {operation for binding in resolved for operation in binding["operations"]}
+        require(not auxiliary["unresolved"] and not auxiliary["outside_api"]
+                and len(resolved) == len(chains) == 66 and len({chain[0] for chain in chains}) == auxiliary["direct_transport_sites"] == 35
+                and auxiliary["routes"] == sorted(traced) and len(traced) == 65 and traced <= registered,
+                f"Unmatched or incomplete auxiliary REST transport evidence in {edition}")
+        require(all(binding["transport"] in {"api", "browser"} and binding["operations"] and
+                    all(re.fullmatch(r"frontend/src/[^:]+:[1-9]\d*:[1-9]\d*", site) for site in binding["chain"])
+                    for binding in resolved), f"Missing production auxiliary call locations in {edition}")
+        files = sorted({site.rsplit(":", 2)[0] for chain in chains for site in chain})
+        blobs = {}
+        for row in git("ls-tree", "-z", data["source_commit"], "--", *files).decode().split("\0"):
+            if row:
+                metadata, path = row.split("\t", 1)
+                blobs[path] = metadata.split()[2]
+        require(len(files) == 15 and blobs == auxiliary["module_blobs"],
+                f"Auxiliary transport calls do not belong to the recorded frontend files in {edition}")
 
     tagged = set(editions["tagged"]["routes_with_typed_consumers"])
     lite = set(editions["lite"]["routes_with_typed_consumers"])
@@ -474,7 +493,17 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
                 and len(consumer["calls"]) == (2 if name == "updateAgent" else 4) and not consumer["references"]
                 and all(site.startswith(agents + ":") for site in consumer["calls"]),
                 f"The retired Agent editor calls are not confined to {agents}")
-    expected_links = {f"api_routes:community:{operation}" for operation in tagged} | {
+    tagged_aux, lite_aux = (editions[edition]["outside_dashboard"] for edition in ("tagged", "lite"))
+    auxiliary_routes = set(tagged_aux["routes"])
+    require({key: value for key, value in tagged_aux.items() if key != "module_blobs"}
+            == {key: value for key, value in lite_aux.items() if key != "module_blobs"},
+            "Additional frontend REST transports changed between tagged and Lite sources")
+    changed = {path for path, blob in tagged_aux["module_blobs"].items() if lite_aux["module_blobs"].get(path) != blob}
+    policy_client = "frontend/src/services/policy-governance-api.ts"
+    require(changed == {policy_client} and matrix[f"files:community:{policy_client}"]["disposition"] == "MODIFY"
+            and matrix[f"files:community:{policy_client}"]["authority"] == "A1-13",
+            "An auxiliary transport module changed outside the Guidelines import authority")
+    expected_links = {f"api_routes:community:{operation}" for operation in tagged | auxiliary_routes} | {
         f"api_routes:lite:{operation}" for operation in added}
     require({identity for identity, entry in entries.items() if FRONTEND_REST_CONSUMERS in entry["evidence"]} == expected_links
             and expected_links <= matrix.keys()
@@ -482,7 +511,10 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
             "Dashboard API consumers do not match classified routes and evidence links")
     return {"tagged_routes": len(tagged), "lite_routes": len(lite), "retained_consumers": len(tagged & lite),
             "authorized_retired_editor_routes": len(retired_consumers), "added_routes_with_consumers": len(added),
-            "unmatched_methods_without_consumers_per_edition": 1}
+            "unmatched_methods_without_consumers_per_edition": 1,
+            "auxiliary_transport_sites_per_edition": tagged_aux["direct_transport_sites"],
+            "auxiliary_routes_per_edition": len(auxiliary_routes),
+            "frontend_routes_tagged": len(tagged | auxiliary_routes), "frontend_routes_lite": len(lite | auxiliary_routes)}
 
 
 def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):

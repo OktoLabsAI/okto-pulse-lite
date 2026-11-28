@@ -1,4 +1,4 @@
-/** Bind Dashboard API calls to typed consumers and installed OpenAPI routes. */
+/** Match production frontend transports and typed Dashboard callers to installed REST routes. */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -143,27 +143,41 @@ function scan(commit, registered) {
     return variants.every((variant) => variant.isStringLiteral()) ? variants.map((variant) => variant.value) : null;
   }
 
-  function literalPaths(node, active = new Set()) {
+  function bindArguments(declaration, call, bindings) {
+    const bound = new Map(bindings);
+    declaration.parameters.forEach((parameter, index) => bound.set(
+      checker.getSymbolAtLocation(parameter.name), call.arguments[index] ?? parameter.initializer,
+    ));
+    return bound;
+  }
+
+  function literalPaths(node, active = new Set(), bindings = null) {
     if (!node || active.has(node)) return null;
     active.add(node);
     try {
       if (ts.isStringLiteralLike(node)) return [node.text.split('?')[0]];
-      if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) return literalPaths(node.expression, active);
+      const recurse = (expression) => literalPaths(expression, active, bindings);
+      if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) return recurse(node.expression);
       if (ts.isCallExpression(node)) {
         const called = checker.getResolvedSignature(node)?.getDeclaration();
         if (called?.getSourceFile() === api && ts.isFunctionDeclaration(called)) {
-          return literalPaths(oneReturn(called), active);
+          return recurse(oneReturn(called));
+        }
+        if (bindings && called?.getSourceFile() === node.getSourceFile() && ts.isFunctionDeclaration(called)) {
+          return literalPaths(oneReturn(called), active, bindArguments(called, node, bindings));
         }
       }
       if (ts.isConditionalExpression(node)) {
-        const left = literalPaths(node.whenTrue, active);
-        const right = literalPaths(node.whenFalse, active);
+        const left = recurse(node.whenTrue);
+        const right = recurse(node.whenFalse);
         return left && right && [...left, ...right];
       }
       if (ts.isIdentifier(node)) {
-        const value = checker.getSymbolAtLocation(node)?.valueDeclaration;
+        const symbol = checker.getSymbolAtLocation(node);
+        if (bindings?.has(symbol)) return recurse(bindings.get(symbol));
+        const value = symbol?.valueDeclaration;
         if (value && ts.isVariableDeclaration(value) && value.parent.flags & ts.NodeFlags.Const) {
-          return literalPaths(value.initializer, active);
+          return recurse(value.initializer);
         }
       }
       if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression)) {
@@ -176,7 +190,7 @@ function scan(commit, registered) {
               && (ts.isIdentifier(property.name) || ts.isStringLiteralLike(property.name)))) return null;
           const found = keys.map((key) => {
             const property = properties.find((entry) => entry.name.text === key);
-            return literalPaths(property?.initializer, active);
+            return recurse(property?.initializer);
           });
           return found.every(Boolean) ? found.flat() : null;
         }
@@ -187,7 +201,7 @@ function scan(commit, registered) {
         let paths = [head];
         for (const span of node.templateSpans) {
           const suffix = span.literal.text;
-          const literal = stringTypes(span.expression) || literalPaths(span.expression, active);
+          const literal = stringTypes(span.expression) || recurse(span.expression);
           const replacements = literal || [placeholder];
           if (replacements.includes(placeholder)
               && (!paths.every((path) => path.endsWith('/')) || (suffix && !/^[/?]/.test(suffix)))) return null;
@@ -235,6 +249,117 @@ function scan(commit, registered) {
     ts.forEachChild(node, (child) => visit(child, action));
   }
 
+  function siteOf(node) {
+    const source = node.getSourceFile();
+    const start = source.getLineAndCharacterOfPosition(node.getStart(source));
+    return `frontend/${sourcePath(source.fileName)}:${start.line + 1}:${start.character + 1}`;
+  }
+
+  function directTransport(declaration) {
+    if (!declaration?.name) return null;
+    const path = sourcePath(declaration.getSourceFile().fileName);
+    const name = declaration.name.getText();
+    if (name === 'fetch' && path.endsWith('/typescript/lib/lib.dom.d.ts')) return 'browser';
+    if (!['fetch', 'fetchJson'].includes(name)) return null;
+    const owner = declaration.parent.name?.getText();
+    if ((path === 'src/lib/authFetch.ts' && owner === 'AuthenticatedFetch')
+        || (path === 'src/services/policy-governance-api.ts' && owner === 'PolicyGovernanceTransport')
+        || (path === 'src/services/research-decisions-api.ts' && owner === 'ResearchDecisionTransport')) return 'api';
+    return null;
+  }
+
+  // Resolve a forwarding client's RequestInit in spread order. An unresolved
+  // spread may set method, unless a later literal method overrides it.
+  function forwardedMethod(options, bindings, seen = new Set()) {
+    if (!options) return undefined;
+    if (seen.has(options)) return null;
+    seen.add(options);
+    if (ts.isIdentifier(options)) {
+      const symbol = checker.getSymbolAtLocation(options);
+      return bindings.has(symbol) ? forwardedMethod(bindings.get(symbol), bindings, seen) : null;
+    }
+    if (!ts.isObjectLiteralExpression(options)) return null;
+    let method;
+    for (const property of options.properties) {
+      if (ts.isSpreadAssignment(property)) {
+        const spread = forwardedMethod(property.expression, bindings, new Set(seen));
+        if (spread !== undefined) method = spread;
+        continue;
+      }
+      if (ts.isComputedPropertyName(property.name)) {
+        method = null;
+      } else if ((ts.isIdentifier(property.name) || ts.isStringLiteralLike(property.name))
+          && property.name.text === 'method') {
+        method = ts.isPropertyAssignment(property) && ts.isStringLiteralLike(property.initializer)
+          ? property.initializer.text : null;
+      }
+    }
+    return method;
+  }
+
+  function callableOwner(node) {
+    for (let owner = node.parent; owner; owner = owner.parent) {
+      if (ts.isFunctionDeclaration(owner) || ts.isFunctionExpression(owner) || ts.isArrowFunction(owner)
+          || ts.isMethodDeclaration(owner)) return owner;
+    }
+    return null;
+  }
+
+  function resolveOutsideDashboard(transports, callers) {
+    const resolved = [];
+    const unresolved = [];
+    const outsideApi = [];
+    for (const { node, transport } of transports) {
+      const origin = siteOf(node);
+      const owner = callableOwner(node);
+      const start = { bindings: new Map(), chain: [origin], visited: new Set([node]), owner };
+      const queue = [start];
+      for (const context of queue) {
+        const paths = literalPaths(node.arguments[0], new Set(), context.bindings)?.map((path) => path.split('?')[0]);
+        const forwarded = forwardedMethod(node.arguments[1], context.bindings);
+        const method = forwarded === undefined ? 'GET' : forwarded;
+        const trace = { transport, chain: context.chain };
+        const apiPaths = transport === 'api'
+          ? paths?.map((path) => path.startsWith('/api/') ? path : path.startsWith('/') ? '/api/v1' + path : path)
+          : paths;
+        if (method && apiPaths?.every((path) => path.startsWith('/api/'))) {
+          const matches = apiPaths.map((path) => matchRoute(installed, method, path));
+          const operations = [...new Set(matches.filter(Boolean))].sort();
+          if (operations.length) resolved.push({ ...trace, operations });
+          const missing = apiPaths.filter((_, i) => !matches[i]);
+          if (missing.length) unresolved.push({ ...trace, reason: 'unmatched_openapi', method, paths: missing });
+          continue;
+        }
+        if (apiPaths?.every((path) => path.startsWith('/') && !path.startsWith('/api/'))) {
+          outsideApi.push({ ...trace, paths: [...new Set(apiPaths)].sort() });
+          continue;
+        }
+        const sites = (callers.get(context.owner) ?? []).filter((call) => !context.visited.has(call));
+        if (sites.length && context.chain.length < 5) {
+          for (const call of sites) {
+            queue.push({
+              bindings: bindArguments(context.owner, call, context.bindings),
+              chain: [...context.chain, siteOf(call)],
+              visited: new Set([...context.visited, call]),
+              owner: callableOwner(call),
+            });
+          }
+        } else {
+          unresolved.push({ ...trace, reason: method ? 'unresolved_path' : 'unresolved_method',
+            method, paths: apiPaths ?? null });
+        }
+      }
+    }
+    const routes = [...new Set(resolved.flatMap((entry) => entry.operations))].sort();
+    const paths = [...new Set(resolved.flatMap(({ chain }) => chain.map((site) => site.replace(/:\d+:\d+$/, ''))))].sort();
+    const moduleBlobs = Object.fromEntries(paths.map((path) => {
+      const bytes = Buffer.from(sources.get(path.slice('frontend/'.length)));
+      return [path, createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')];
+    }));
+    return { direct_transport_sites: transports.length, routes, resolved, unresolved, outside_api: outsideApi,
+      module_blobs: moduleBlobs };
+  }
+
   for (const [declaration, member] of members) {
     visit(declaration, (node) => {
       if (!ts.isCallExpression(node)) return;
@@ -262,21 +387,28 @@ function scan(commit, registered) {
   }
 
   let inspected = 0;
+  const auxiliaryTransports = [];
+  const callers = new Map();
   for (const source of program.getSourceFiles()) {
     const path = sourcePath(source.fileName);
     if (!sources.has(path) || testPath.test(path) || source === api || source.isDeclarationFile) continue;
     if (source.parseDiagnostics.length) throw new Error(`Source parser rejected ${commit}:${path}`);
     inspected += 1;
     visit(source, (node) => {
-      const site = () =>
-        `frontend/${path}:${lineOf(node)}:${source.getLineAndCharacterOfPosition(node.getStart(source)).character + 1}`;
       if (ts.isCallExpression(node)) {
-        members.get(checker.getResolvedSignature(node)?.getDeclaration())?.calls.push(site());
+        const declaration = checker.getResolvedSignature(node)?.getDeclaration();
+        members.get(declaration)?.calls.push(siteOf(node));
+        if (declaration) {
+          if (!callers.has(declaration)) callers.set(declaration, []);
+          callers.get(declaration).push(node);
+        }
+        const transport = path !== 'src/lib/authFetch.ts' && directTransport(declaration);
+        if (transport) auxiliaryTransports.push({ node, transport });
       }
       if (ts.isPropertyAccessExpression(node) && !(ts.isCallExpression(node.parent) && node.parent.expression === node)) {
         const declarations = checker.getSymbolAtLocation(node.name)?.getDeclarations() ?? [];
         const related = new Set(declarations.map((declaration) => members.get(declaration)).filter(Boolean));
-        for (const method of related) method.references.push(site());
+        for (const method of related) method.references.push(siteOf(node));
       }
     });
   }
@@ -316,6 +448,7 @@ function scan(commit, registered) {
       [route, consumersByRoute.get(route)])),
     unresolved_transport_calls: methods.reduce((total, member) => total + member.unresolved_transport.length, 0),
     methods,
+    outside_dashboard: resolveOutsideDashboard(auxiliaryTransports, callers),
   };
 }
 
@@ -338,7 +471,7 @@ if (output) {
 const tagged = scan(pinned, operations(baseline));
 const lite = scan(release.product_commit, installedOperations);
 const result = {
-  scope: 'Typed Dashboard API calls and method references from production frontend modules. Direct and delegated transports are matched to the installed OpenAPI method and path template. Dynamic and unmatched transports remain unresolved.',
+  scope: 'Typed Dashboard API consumers and auxiliary browser and authenticated REST transports from non-test frontend source. Direct and delegated calls are matched to the installed OpenAPI method and path template. Runtime reachability is outside this source comparison.',
   typescript: ts.version,
   release_evidence: releasePath,
   wheel_sha256: release.wheel.sha256,
@@ -352,5 +485,9 @@ if (output) {
 } else if (readFileSync(join(root, catalogPath), 'utf8').replaceAll('\r\n', '\n') !== json) {
   throw new Error('Dashboard API consumer evidence differs from the pinned source and installed OpenAPI');
 }
-console.log(JSON.stringify(Object.fromEntries(Object.entries(result.editions).map(([name, { methods, registered_operations, routes_with_typed_consumers, ...summary }]) =>
-  [name, { ...summary, routes_with_typed_consumers: Object.keys(routes_with_typed_consumers).length }]))));
+console.log(JSON.stringify(Object.fromEntries(Object.entries(result.editions).map(
+  ([name, { methods, registered_operations, routes_with_typed_consumers, outside_dashboard, ...summary }]) =>
+    [name, { ...summary, routes_with_typed_consumers: Object.keys(routes_with_typed_consumers).length,
+      auxiliary_transport_sites: outside_dashboard.direct_transport_sites,
+      auxiliary_routes: outside_dashboard.routes.length, unbound_auxiliary_calls: outside_dashboard.unresolved.length }],
+))));

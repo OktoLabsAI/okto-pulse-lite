@@ -1,5 +1,5 @@
 {
-  "scope": "Typed Dashboard API calls and method references from production frontend modules. Direct and delegated transports are matched to the installed OpenAPI method and path template. Dynamic and unmatched transports remain unresolved.",
+  "scope": "Typed Dashboard API consumers and auxiliary browser and authenticated REST transports from non-test frontend source. Direct and delegated calls are matched to the installed OpenAPI method and path template. Runtime reachability is outside this source comparison.",
   "typescript": "5.6.3",
   "release_evidence": "inventory/r5-lineage-node-keyboard-verification.json",
   "wheel_sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
@@ -7299,7 +7299,737 @@
             "POST:/api/v1/architecture/validate"
           ]
         }
-      ]
+      ],
+      "outside_dashboard": {
+        "direct_transport_sites": 35,
+        "routes": [
+          "DELETE:/api/v1/metrics/local",
+          "GET:/api/v1/boards/{board_id}",
+          "GET:/api/v1/boards/{board_id}/guidelines/export",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}",
+          "GET:/api/v1/boards/{board_id}/policy-waivers",
+          "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+          "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+          "GET:/api/v1/bugs/{bug_id}/learning-capture-context",
+          "GET:/api/v1/bugs/{bug_id}/learning-captures",
+          "GET:/api/v1/default-board-config/export",
+          "GET:/api/v1/design-systems/export",
+          "GET:/api/v1/design-systems/{design_system_id}/export",
+          "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+          "GET:/api/v1/discovery/boards/{board_id}/search-history",
+          "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+          "GET:/api/v1/discovery/intents",
+          "GET:/api/v1/kg/boards/{board_id}/events",
+          "GET:/api/v1/kg/boards/{board_id}/events/poll",
+          "GET:/api/v1/kg/cognitive-pending",
+          "GET:/api/v1/kg/cognitive-pending/badges",
+          "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+          "GET:/api/v1/kg/health",
+          "GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
+          "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+          "GET:/api/v1/me/permissions",
+          "GET:/api/v1/me/system-flags",
+          "GET:/api/v1/metrics/local/summary",
+          "GET:/api/v1/presets/export",
+          "GET:/api/v1/presets/{preset_id}/export",
+          "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+          "GET:/api/v1/refinements/{refinement_id}/research-decisions/head",
+          "PATCH:/api/v1/boards/{board_id}",
+          "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download",
+          "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+          "POST:/api/v1/boards/{board_id}/guidelines/import",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+          "POST:/api/v1/boards/{board_id}/policy-waivers",
+          "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate",
+          "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+          "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+          "POST:/api/v1/boards/{board_id}/semantic-guideline-skips",
+          "POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke",
+          "POST:/api/v1/bugs/{bug_id}/learning-captures",
+          "POST:/api/v1/default-board-config/import",
+          "POST:/api/v1/design-systems/import",
+          "POST:/api/v1/discovery/intents/{intent_id}/execute",
+          "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+          "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear",
+          "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",
+          "POST:/api/v1/metrics/local/events",
+          "POST:/api/v1/metrics/local/export",
+          "POST:/api/v1/metrics/settings",
+          "POST:/api/v1/presets/import",
+          "POST:/api/v1/refinements/{refinement_id}/research-decisions"
+        ],
+        "resolved": [
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:390:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:410:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:436:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:469:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:487:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:516:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:543:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:557:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:575:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-findings"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:596:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/policy-waivers"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:623:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:631:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:687:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-skips"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:702:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/semantic-guideline-skips"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:401:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:422:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:446:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:455:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:499:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:606:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:644:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:658:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:672:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:715:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/permissions-api.ts:25:22"
+            ],
+            "operations": [
+              "GET:/api/v1/me/permissions"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/components/guided-help/telemetry.ts:72:11"
+            ],
+            "operations": [
+              "POST:/api/v1/metrics/local/events"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:69:12",
+              "frontend/src/services/import-export-api.ts:95:14"
+            ],
+            "operations": [
+              "POST:/api/v1/design-systems/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:69:12",
+              "frontend/src/services/import-export-api.ts:115:14"
+            ],
+            "operations": [
+              "POST:/api/v1/presets/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:69:12",
+              "frontend/src/services/import-export-api.ts:133:14"
+            ],
+            "operations": [
+              "POST:/api/v1/default-board-config/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:79:14"
+            ],
+            "operations": [
+              "GET:/api/v1/design-systems/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:83:14"
+            ],
+            "operations": [
+              "GET:/api/v1/design-systems/{design_system_id}/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:101:14"
+            ],
+            "operations": [
+              "GET:/api/v1/presets/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:105:14"
+            ],
+            "operations": [
+              "GET:/api/v1/presets/{preset_id}/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:122:14"
+            ],
+            "operations": [
+              "GET:/api/v1/default-board-config/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/hooks/useKgLiveEvents.ts:410:32"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/boards/{board_id}/events/poll"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/hooks/useKgLiveEvents.ts:499:32"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/boards/{board_id}/events"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:69:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/intents"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:73:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/boards/{board_id}/saved-searches"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:79:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/boards/{board_id}/search-history"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:108:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/boards/{board_id}/selector-options"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:122:10"
+            ],
+            "operations": [
+              "POST:/api/v1/discovery/intents/{intent_id}/execute"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/kg-health-api.ts:163:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/health"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/kg-health-api.ts:247:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/cognitive-pending"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/kg-health-api.ts:336:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/cognitive-pending/badges"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:51:22"
+            ],
+            "operations": [
+              "GET:/api/v1/metrics/local/summary"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:67:22"
+            ],
+            "operations": [
+              "POST:/api/v1/metrics/settings"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:82:22"
+            ],
+            "operations": [
+              "POST:/api/v1/metrics/local/export"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:87:22"
+            ],
+            "operations": [
+              "DELETE:/api/v1/metrics/local"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/entity-export-api.ts:194:25"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/entity-export-api.ts:213:30"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:155:39"
+            ],
+            "operations": [
+              "GET:/api/v1/bugs/{bug_id}/learning-capture-context"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:160:45"
+            ],
+            "operations": [
+              "GET:/api/v1/bugs/{bug_id}/learning-capture-context"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:169:46"
+            ],
+            "operations": [
+              "GET:/api/v1/bugs/{bug_id}/learning-captures"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:175:27"
+            ],
+            "operations": [
+              "POST:/api/v1/bugs/{bug_id}/learning-captures"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/research-decisions-api.ts:98:26",
+              "frontend/src/services/research-decisions-api.ts:146:12"
+            ],
+            "operations": [
+              "GET:/api/v1/refinements/{refinement_id}/research-decisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/research-decisions-api.ts:98:26",
+              "frontend/src/services/research-decisions-api.ts:158:5"
+            ],
+            "operations": [
+              "POST:/api/v1/refinements/{refinement_id}/research-decisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/research-decisions-api.ts:98:26",
+              "frontend/src/services/research-decisions-api.ts:175:30"
+            ],
+            "operations": [
+              "GET:/api/v1/refinements/{refinement_id}/research-decisions/head"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/candidate-decisions-api.ts:137:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/cognitive-pending/candidate-decisions"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/candidate-decisions-api.ts:149:22"
+            ],
+            "operations": [
+              "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:67:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/{board_id}/cognitive-readiness/items"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:81:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:103:22"
+            ],
+            "operations": [
+              "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:127:22"
+            ],
+            "operations": [
+              "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/board-settings-api.ts:17:22"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/board-settings-api.ts:32:22"
+            ],
+            "operations": [
+              "PATCH:/api/v1/boards/{board_id}"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/hooks/useTermsAcceptance.ts:72:28"
+            ],
+            "operations": [
+              "GET:/api/v1/me/system-flags"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "outside_api": [],
+        "module_blobs": {
+          "frontend/src/components/guided-help/telemetry.ts": "0ed83d82616a2469cf7e102875b583801491ab0d",
+          "frontend/src/hooks/useKgLiveEvents.ts": "77d79848efdfb2ed008d5f679769fef29d63d85f",
+          "frontend/src/hooks/useTermsAcceptance.ts": "ce14c13e5ed48be0399cacd1780356aa4e4b4b07",
+          "frontend/src/services/board-settings-api.ts": "ad1dde7a6df7cea2c58ee8194f2949bd68c55a54",
+          "frontend/src/services/candidate-decisions-api.ts": "e13307829abd372a4bbc9f3170f1f42905982819",
+          "frontend/src/services/cognitive-readiness-api.ts": "caa0614c3baa2cef587eb6df880f617338955e09",
+          "frontend/src/services/discovery-api.ts": "388fe99a13a6bb303e5205dd8811019978f7a879",
+          "frontend/src/services/entity-export-api.ts": "b9a59581c1a76cef2349f01df80a52953ead7c87",
+          "frontend/src/services/import-export-api.ts": "20036269c78f0146894de586f377b87c9e31b877",
+          "frontend/src/services/kg-health-api.ts": "91d6a90b10331b83027bf0cfb8c99b2c1adbc619",
+          "frontend/src/services/learning-capture-api.ts": "876d7fa19c32190a808d34dce14b592bddecaf44",
+          "frontend/src/services/metrics-api.ts": "e42e650e767c451406837139f96f8d19a9f30ad7",
+          "frontend/src/services/permissions-api.ts": "dbd277df9c03cf779b3705d89affa4f273c998f3",
+          "frontend/src/services/policy-governance-api.ts": "baa3aa8db3949f5e7bf1555edf1e54848faf767c",
+          "frontend/src/services/research-decisions-api.ts": "d984a2f5871e8562c15549c365c03d727379d489"
+        }
+      }
     },
     "lite": {
       "source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
@@ -14690,7 +15420,737 @@
             "POST:/api/v1/architecture/validate"
           ]
         }
-      ]
+      ],
+      "outside_dashboard": {
+        "direct_transport_sites": 35,
+        "routes": [
+          "DELETE:/api/v1/metrics/local",
+          "GET:/api/v1/boards/{board_id}",
+          "GET:/api/v1/boards/{board_id}/guidelines/export",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+          "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}",
+          "GET:/api/v1/boards/{board_id}/policy-waivers",
+          "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+          "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
+          "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+          "GET:/api/v1/bugs/{bug_id}/learning-capture-context",
+          "GET:/api/v1/bugs/{bug_id}/learning-captures",
+          "GET:/api/v1/default-board-config/export",
+          "GET:/api/v1/design-systems/export",
+          "GET:/api/v1/design-systems/{design_system_id}/export",
+          "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+          "GET:/api/v1/discovery/boards/{board_id}/search-history",
+          "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+          "GET:/api/v1/discovery/intents",
+          "GET:/api/v1/kg/boards/{board_id}/events",
+          "GET:/api/v1/kg/boards/{board_id}/events/poll",
+          "GET:/api/v1/kg/cognitive-pending",
+          "GET:/api/v1/kg/cognitive-pending/badges",
+          "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+          "GET:/api/v1/kg/health",
+          "GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
+          "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+          "GET:/api/v1/me/permissions",
+          "GET:/api/v1/me/system-flags",
+          "GET:/api/v1/metrics/local/summary",
+          "GET:/api/v1/presets/export",
+          "GET:/api/v1/presets/{preset_id}/export",
+          "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+          "GET:/api/v1/refinements/{refinement_id}/research-decisions/head",
+          "PATCH:/api/v1/boards/{board_id}",
+          "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download",
+          "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+          "POST:/api/v1/boards/{board_id}/guidelines/import",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire",
+          "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+          "POST:/api/v1/boards/{board_id}/policy-waivers",
+          "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate",
+          "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+          "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+          "POST:/api/v1/boards/{board_id}/semantic-guideline-skips",
+          "POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke",
+          "POST:/api/v1/bugs/{bug_id}/learning-captures",
+          "POST:/api/v1/default-board-config/import",
+          "POST:/api/v1/design-systems/import",
+          "POST:/api/v1/discovery/intents/{intent_id}/execute",
+          "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+          "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear",
+          "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",
+          "POST:/api/v1/metrics/local/events",
+          "POST:/api/v1/metrics/local/export",
+          "POST:/api/v1/metrics/settings",
+          "POST:/api/v1/presets/import",
+          "POST:/api/v1/refinements/{refinement_id}/research-decisions"
+        ],
+        "resolved": [
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:390:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:410:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:436:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:469:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:487:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:516:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:543:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:557:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:575:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-findings"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:596:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/policy-waivers"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:623:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:631:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:687:14"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}/semantic-guideline-skips"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:702:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/semantic-guideline-skips"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:401:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:422:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:446:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:455:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:499:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:606:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:644:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:658:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:672:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/policy-governance-api.ts:171:26",
+              "frontend/src/services/policy-governance-api.ts:229:10",
+              "frontend/src/services/policy-governance-api.ts:715:14"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/permissions-api.ts:25:22"
+            ],
+            "operations": [
+              "GET:/api/v1/me/permissions"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/components/guided-help/telemetry.ts:72:11"
+            ],
+            "operations": [
+              "POST:/api/v1/metrics/local/events"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:69:12",
+              "frontend/src/services/import-export-api.ts:95:14"
+            ],
+            "operations": [
+              "POST:/api/v1/design-systems/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:69:12",
+              "frontend/src/services/import-export-api.ts:115:14"
+            ],
+            "operations": [
+              "POST:/api/v1/presets/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:69:12",
+              "frontend/src/services/import-export-api.ts:133:14"
+            ],
+            "operations": [
+              "POST:/api/v1/default-board-config/import"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:79:14"
+            ],
+            "operations": [
+              "GET:/api/v1/design-systems/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:83:14"
+            ],
+            "operations": [
+              "GET:/api/v1/design-systems/{design_system_id}/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:101:14"
+            ],
+            "operations": [
+              "GET:/api/v1/presets/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:105:14"
+            ],
+            "operations": [
+              "GET:/api/v1/presets/{preset_id}/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/import-export-api.ts:122:14"
+            ],
+            "operations": [
+              "GET:/api/v1/default-board-config/export"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/hooks/useKgLiveEvents.ts:410:32"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/boards/{board_id}/events/poll"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/hooks/useKgLiveEvents.ts:499:32"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/boards/{board_id}/events"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:69:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/intents"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:73:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/boards/{board_id}/saved-searches"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:79:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/boards/{board_id}/search-history"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:108:10"
+            ],
+            "operations": [
+              "GET:/api/v1/discovery/boards/{board_id}/selector-options"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/discovery-api.ts:42:22",
+              "frontend/src/services/discovery-api.ts:122:10"
+            ],
+            "operations": [
+              "POST:/api/v1/discovery/intents/{intent_id}/execute"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/kg-health-api.ts:163:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/health"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/kg-health-api.ts:247:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/cognitive-pending"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/kg-health-api.ts:336:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/cognitive-pending/badges"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:51:22"
+            ],
+            "operations": [
+              "GET:/api/v1/metrics/local/summary"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:67:22"
+            ],
+            "operations": [
+              "POST:/api/v1/metrics/settings"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:82:22"
+            ],
+            "operations": [
+              "POST:/api/v1/metrics/local/export"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/metrics-api.ts:87:22"
+            ],
+            "operations": [
+              "DELETE:/api/v1/metrics/local"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/entity-export-api.ts:194:25"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/entity-export-api.ts:213:30"
+            ],
+            "operations": [
+              "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:155:39"
+            ],
+            "operations": [
+              "GET:/api/v1/bugs/{bug_id}/learning-capture-context"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:160:45"
+            ],
+            "operations": [
+              "GET:/api/v1/bugs/{bug_id}/learning-capture-context"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:169:46"
+            ],
+            "operations": [
+              "GET:/api/v1/bugs/{bug_id}/learning-captures"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/learning-capture-api.ts:175:27"
+            ],
+            "operations": [
+              "POST:/api/v1/bugs/{bug_id}/learning-captures"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/research-decisions-api.ts:98:26",
+              "frontend/src/services/research-decisions-api.ts:146:12"
+            ],
+            "operations": [
+              "GET:/api/v1/refinements/{refinement_id}/research-decisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/research-decisions-api.ts:98:26",
+              "frontend/src/services/research-decisions-api.ts:158:5"
+            ],
+            "operations": [
+              "POST:/api/v1/refinements/{refinement_id}/research-decisions"
+            ]
+          },
+          {
+            "transport": "api",
+            "chain": [
+              "frontend/src/services/research-decisions-api.ts:98:26",
+              "frontend/src/services/research-decisions-api.ts:175:30"
+            ],
+            "operations": [
+              "GET:/api/v1/refinements/{refinement_id}/research-decisions/head"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/candidate-decisions-api.ts:137:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/cognitive-pending/candidate-decisions"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/candidate-decisions-api.ts:149:22"
+            ],
+            "operations": [
+              "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:67:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/{board_id}/cognitive-readiness/items"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:81:22"
+            ],
+            "operations": [
+              "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:103:22"
+            ],
+            "operations": [
+              "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/cognitive-readiness-api.ts:127:22"
+            ],
+            "operations": [
+              "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/board-settings-api.ts:17:22"
+            ],
+            "operations": [
+              "GET:/api/v1/boards/{board_id}"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/services/board-settings-api.ts:32:22"
+            ],
+            "operations": [
+              "PATCH:/api/v1/boards/{board_id}"
+            ]
+          },
+          {
+            "transport": "browser",
+            "chain": [
+              "frontend/src/hooks/useTermsAcceptance.ts:72:28"
+            ],
+            "operations": [
+              "GET:/api/v1/me/system-flags"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "outside_api": [],
+        "module_blobs": {
+          "frontend/src/components/guided-help/telemetry.ts": "0ed83d82616a2469cf7e102875b583801491ab0d",
+          "frontend/src/hooks/useKgLiveEvents.ts": "77d79848efdfb2ed008d5f679769fef29d63d85f",
+          "frontend/src/hooks/useTermsAcceptance.ts": "ce14c13e5ed48be0399cacd1780356aa4e4b4b07",
+          "frontend/src/services/board-settings-api.ts": "ad1dde7a6df7cea2c58ee8194f2949bd68c55a54",
+          "frontend/src/services/candidate-decisions-api.ts": "e13307829abd372a4bbc9f3170f1f42905982819",
+          "frontend/src/services/cognitive-readiness-api.ts": "caa0614c3baa2cef587eb6df880f617338955e09",
+          "frontend/src/services/discovery-api.ts": "388fe99a13a6bb303e5205dd8811019978f7a879",
+          "frontend/src/services/entity-export-api.ts": "b9a59581c1a76cef2349f01df80a52953ead7c87",
+          "frontend/src/services/import-export-api.ts": "20036269c78f0146894de586f377b87c9e31b877",
+          "frontend/src/services/kg-health-api.ts": "91d6a90b10331b83027bf0cfb8c99b2c1adbc619",
+          "frontend/src/services/learning-capture-api.ts": "876d7fa19c32190a808d34dce14b592bddecaf44",
+          "frontend/src/services/metrics-api.ts": "e42e650e767c451406837139f96f8d19a9f30ad7",
+          "frontend/src/services/permissions-api.ts": "dbd277df9c03cf779b3705d89affa4f273c998f3",
+          "frontend/src/services/policy-governance-api.ts": "1683be44d67b85f95f02a41cc85069351e7fb530",
+          "frontend/src/services/research-decisions-api.ts": "d984a2f5871e8562c15549c365c03d727379d489"
+        }
+      }
     }
   }
 }

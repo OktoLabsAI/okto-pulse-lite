@@ -87,30 +87,30 @@
       "paired_delete_cases": 3,
       "installed_test_passes": 45,
       "newly_qualified_operations": 1,
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "catalog_gate_rest_replay": {
       "paired_cases": 56,
       "newly_qualified_operations": 22,
-      "remaining_contract_only_operations": 4,
+      "remaining_contract_only_operations": 1,
       "installed_test_passes": 95
     },
     "lineage_discovery_exploration_rest_replay": {
       "paired_cases": 58,
       "newly_qualified_operations": 12,
-      "remaining_contract_only_operations": 4,
+      "remaining_contract_only_operations": 1,
       "installed_test_passes": 67
     },
     "stage_validation_rest_replay": {
       "paired_cases": 67,
       "newly_qualified_operations": 18,
-      "remaining_contract_only_operations": 4,
+      "remaining_contract_only_operations": 1,
       "installed_test_passes": 186
     },
     "planning_authoring_rest_replay": {
       "paired_cases": 45,
       "newly_qualified_operations": 11,
-      "remaining_contract_only_operations": 4,
+      "remaining_contract_only_operations": 1,
       "installed_test_passes": 76
     },
     "code_traceability_rest_replay": {
@@ -118,7 +118,7 @@
       "paired_rest_cases": 21,
       "stable_reads_after_restart_per_edition": 5,
       "installed_test_passes": 111,
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "target_execution_credential_replay": {
       "stock_rest_denials_per_edition": 6,
@@ -131,14 +131,14 @@
       "credential_cases": 20,
       "installed_tests": 48,
       "operations_replayed_after_restart": 2,
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "cognitive_rest_replay": {
       "newly_qualified_operations": 4,
       "paired_cases": 28,
       "stable_reads_after_restart_per_edition": 7,
       "installed_test_passes": 48,
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "cognitive_inventory_replay": {
       "newly_qualified_operations": 1,
@@ -155,7 +155,7 @@
           "native_global_search_http_status": 200
         }
       },
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "semantic_exceptions_rest_replay": {
       "newly_qualified_operations": 4,
@@ -163,7 +163,7 @@
       "stable_reads_after_restart_per_edition": 10,
       "installed_test_passes": 47,
       "unqualified_faults": 3,
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "human_delivery_rebase_rest_replay": {
       "newly_qualified_operations": 2,
@@ -171,7 +171,7 @@
       "stable_reads_after_restart_per_edition": 4,
       "installed_test_passes": 26,
       "apply_http_status": 500,
-      "remaining_contract_only_operations": 4
+      "remaining_contract_only_operations": 1
     },
     "rest_board_stage_pagination": {
       "operations": 8,
@@ -560,7 +560,11 @@
     "retained_consumers": 258,
     "authorized_retired_editor_routes": 2,
     "added_routes_with_consumers": 3,
-    "unmatched_methods_without_consumers_per_edition": 1
+    "unmatched_methods_without_consumers_per_edition": 1,
+    "auxiliary_transport_sites_per_edition": 35,
+    "auxiliary_routes_per_edition": 65,
+    "frontend_routes_tagged": 323,
+    "frontend_routes_lite": 324
   },
   "installed_agent_guidance": {
     "identical_backend_members": 1405,
