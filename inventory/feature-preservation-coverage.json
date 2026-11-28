@@ -169050,7 +169050,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App::154": {
@@ -169069,7 +169070,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-ui-declaration-source-evidence.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRoot::50": {
@@ -169241,7 +169243,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34": {
@@ -169256,7 +169259,8 @@
         "inventory/r5-remaining-ui-declaration-qualification.json",
         "inventory/r5-overview-capture-coverage.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsState::45": {
@@ -175183,7 +175187,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-stage-keyboard-navigation-verification.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#COMPLEXITY_COLORS::62": {
@@ -175200,7 +175205,8 @@
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanelProps::40": {
@@ -175553,7 +175559,8 @@
       "evidence": [
         "inventory/r5-delivery-accessibility-verification.json",
         "inventory/r5-task-keyboard-navigation-verification.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": {
@@ -175582,7 +175589,8 @@
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": {
@@ -176148,7 +176156,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143": {
@@ -176162,7 +176171,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#FILTERS::65": {
@@ -176625,7 +176635,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#CARD_GUIDANCE::936": {
@@ -176728,7 +176739,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthViewProps::50": {
@@ -180670,7 +180682,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-stage-keyboard-navigation-verification.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#GroupedRefinement::60": {
@@ -180687,7 +180700,8 @@
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanelProps::40": {
@@ -183554,7 +183568,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-spec-keyboard-navigation-verification.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#DEFAULT_SPEC_GROUP_MODE::56": {
@@ -183607,7 +183622,8 @@
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanelProps::43": {
@@ -184505,7 +184521,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-stage-keyboard-navigation-verification.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_COLORS::43": {
@@ -184528,7 +184545,8 @@
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-ui-navigation-inventory.json"
+        "inventory/r5-ui-navigation-inventory.json",
+        "inventory/r5-installed-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanelProps::30": {

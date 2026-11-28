@@ -378,7 +378,9 @@
       "spa_routes": 4,
       "sdlc_tabs": 5,
       "ui_inventory_rows": 18,
-      "tagged_source_files": 17
+      "tagged_source_files": 17,
+      "browser_scenarios": 32,
+      "inherited_close_behavior": "UNDECIDED_BLOCKING"
     },
     "gate_source_references": {
       "normalized_contracts": 61,
@@ -425,8 +427,8 @@
         "declaration_capture_links": 160
       }
     },
-    "ui_report_links": 136,
-    "ui_report_screenshots": 876,
+    "ui_report_links": 138,
+    "ui_report_screenshots": 878,
     "stage_creation_visual_pair": {
       "paired_forms": 5,
       "viewports": 2,
@@ -701,7 +703,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 388,
+  "distinct_evidence_paths": 389,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

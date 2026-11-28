@@ -136,6 +136,7 @@ PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_i
 UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 UI_NAVIGATION = "inventory/r5-ui-navigation-inventory.json"
+UI_NAVIGATION_RUNTIME = "inventory/r5-installed-navigation-verification.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verification.json"
@@ -1423,7 +1424,7 @@ def json_pointer(document, pointer: str):
     return document
 
 
-def verify_ui_navigation(root, ui, entries, pinned_community):
+def verify_ui_navigation(root, ui, entries, pinned_community, *, verify_artifacts):
     report = json.loads((root / UI_NAVIGATION).read_bytes())
     require_fields("UI navigation source", report, {"baseline": pinned_community})
     for key, commit in (("baseline_definitions", pinned_community), ("candidate_definitions", "HEAD")):
@@ -1450,8 +1451,61 @@ def verify_ui_navigation(root, ui, entries, pinned_community):
              (identity for identity, entry in entries.items() if UI_NAVIGATION in entry["evidence"]))
     same_ids("UI navigation entry points", expected,
              (identity for identity, row in ui.items() if row["entry_point"].startswith(("route ", "board tab "))))
+    same_ids("Installed UI navigation evidence links", expected,
+             (identity for identity, entry in entries.items() if UI_NAVIGATION_RUNTIME in entry["evidence"]))
+    runtime = json.loads((root / UI_NAVIGATION_RUNTIME).read_bytes())
+    wheel = json.loads((root / "inventory/r5-task-threshold-labels-verification.json").read_bytes())
+    require_fields("Installed UI navigation", runtime, {"tagged_commit": pinned_community,
+                   "lite_source_commit": wheel["source_commit"], "original_stores_used": False,
+                   "decision": "UNDECIDED_BLOCKING"})
+    paths = [row["path"] for row in routes]
+    labels = [row["label"] for row in stages]
+    edition_count = 0
+    for edition in ("tagged", "lite"):
+        observed = runtime["editions"][edition]
+        server = observed["server"]
+        browser = observed["browser"]
+        require_fields(f"{edition} shutdown", server, {"exit_code": 0, "storage_after": server["storage_before"]})
+        if edition == "lite":
+            require_fields("Installed navigation wheel", server, {"wheels": [wheel["wheel"]]})
+        require_fields(f"{edition} browser responses", browser, {"server_errors": []})
+        documents = runtime["documents"][edition]
+        same_ids(f"{edition} direct SPA routes", paths, documents)
+        for path, result in documents.items():
+            require_fields(f"{edition} document {path}", result, {"status": 200, "type": "text/html"})
+        viewports = [(row["width"], row["height"]) for row in browser["results"]]
+        if viewports != [(1440, 900), (390, 844)]:
+            raise ValueError(f"Wrong browser viewports for {edition}")
+        for result in browser["results"]:
+            cases = result["cases"]
+            for path in paths:
+                require_fields(f"{edition} browser navigation to {path}", cases[f"direct {path}"],
+                               {"route": path, "status": 200, "rendered": True, "passed": True})
+            require_fields(edition, cases["SDLC tabs from Board"],
+                           {"selected": labels, "default_tab": "Stories", "passed": True})
+            require_fields(edition, cases["Analytics keyboard and browser history"],
+                           {"steps": ["/analytics", "/", "/analytics", "/"], "passed": True})
+            require_fields(edition, cases["KG and Action Center keyboard and browser history"],
+                           {"steps": ["/kg-health", "/cognitive-action-center", "/kg-health", "/cognitive-action-center", "/"],
+                            "passed": True})
+            require_fields(edition, cases["Close Action Center opened from KG"],
+                           {"final_path": "/", "kg_health_visible": True, "passed": True})
+            edition_count += len(cases)
+        if verify_artifacts:
+            raw = verify_file(root, observed["browser_log"]).read_text(encoding="utf-8-sig").splitlines()
+            if raw[0] != "### Result" or json.loads(raw[1]) != browser:
+                raise ValueError(f"Installed browser observations differ for {edition}")
+            for proof in (observed["runner"], observed["screenshot"], server["serve_log"], *server["wheels"]):
+                verify_file(root, proof)
+    if verify_artifacts:
+        verify_file(root, runtime["initial_tagged_locator_failure"])
+        for key, data in (("document_proof", runtime["documents"]), ("handler_proof", runtime["handlers"]),
+                          ("server_proof", {edition: proof["server"] for edition, proof in runtime["editions"].items()})):
+            if json.loads(verify_file(root, runtime[key]).read_bytes()) != data:
+                raise ValueError(f"Installed navigation evidence differs for {key}")
     return {"spa_routes": len(routes), "sdlc_tabs": len(stages), "ui_inventory_rows": len(expected),
-            "tagged_source_files": len(report["baseline_definitions"])}
+            "tagged_source_files": len(report["baseline_definitions"]), "browser_scenarios": edition_count,
+            "inherited_close_behavior": runtime["decision"]}
 
 
 def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
@@ -2949,7 +3003,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
 
     coverage = document("feature-preservation-coverage.json")
     entries = coverage["surfaces"]
-    ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community)
+    ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community, verify_artifacts=verify_replay_artifacts)
     product_files = verify_product_file_authority(root, matrix, entries)
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)

@@ -1151,6 +1151,12 @@
     ],
     "output/playwright/r5-lineage-node-keyboard/lineage-node-430.png": [
       "output/playwright/r5-lineage-node-keyboard/lineage-node-430.png"
+    ],
+    "output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png": [
+      "output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png"
+    ],
+    "output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png": [
+      "output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png"
     ]
   },
   "screenshots": {
@@ -5533,6 +5539,16 @@
       "sha256": "d5f9e6eba061d5233f16561e4f3711112daac2a6fcc3edc2e91a68e9fc5204a5",
       "width": 430,
       "height": 932
+    },
+    "output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png": {
+      "sha256": "94f9ebede3d3cf458e47f185ef97338218f15df136ac69372b1f49bf8ca0617c",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png": {
+      "sha256": "5485823113121fff5767e98a3fdfbcb2d720af49cc3989e99d9773129995dc59",
+      "width": 390,
+      "height": 844
     }
   }
 }

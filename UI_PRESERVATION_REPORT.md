@@ -1092,3 +1092,15 @@ the revocation form moves focus to the document body. The comparison
 covered desktop and mobile on disposable stores. This inherited issue
 remains open under A62.
 [Browser evidence](inventory/r5-receipt-revocation-keyboard-verification.json).
+
+### Board, Analytics and Knowledge Graph history
+
+The installed tag and Lite both opened the four SPA routes directly and
+restored the matching view when navigating Back and Forward. Enter selected
+each of the five SDLC panels and opened the Cognitive Action Center from
+KG Health. Using the Action Center close button left KG Health visible at
+the Board URL in both editions. The screenshots show the remaining panel
+at 390 × 844. The replay logs record the URL.
+[Tagged capture](output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png) ·
+[Lite capture](output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png) ·
+[Browser evidence](inventory/r5-installed-navigation-verification.json).

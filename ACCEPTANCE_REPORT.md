@@ -8334,3 +8334,26 @@ condition or changed the Stories label.
 This adds source-level evidence for A02. Browser coverage of contextual
 links and keyboard navigation remains open.
 [Navigation inventory](inventory/r5-ui-navigation-inventory.json).
+
+### Installed browser navigation and Action Center close
+
+Chrome rendered the four direct URLs from both installed editions at
+1440 × 900 and 390 × 844. Enter activated all five SDLC panels, with Stories
+selected initially. Tab reached Analytics and KG Health in the Header menu.
+Browser Back and Forward restored the matching overlay, including the
+transition from KG Health into the Cognitive Action Center. Eight direct
+HTTP checks returned the SPA document. Both disposable SQLite stores
+passed integrity checks with the same board identities and domain counts
+after shutdown. The browser recorded no API 5xx responses.
+
+The tagged Header menu trigger has no accessible name. The initial
+name-based lookup timed out on the tag, and its rerun used the visible
+menu icon to locate the trigger before exercising the same keys.
+
+Closing the Action Center through its own close control after opening it
+from KG Health changed the URL to `/` while KG Health remained visible.
+Both editions behaved this way at both viewport sizes. The route entry,
+closing and `popstate` handler source blocks are identical. The finding
+remains `UNDECIDED_BLOCKING` for a change to the inherited route behavior.
+This replay adds evidence for A02, A03 and A62.
+[Installed navigation evidence](inventory/r5-installed-navigation-verification.json).

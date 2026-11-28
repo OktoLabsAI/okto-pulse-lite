@@ -1,0 +1,525 @@
+{
+  "scope": "Installed pinned Community and Lite SPA direct navigation, SDLC tabs and browser history in desktop and mobile Chrome.",
+  "tagged_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "original_stores_used": false,
+  "store_setup": "Separate disposable copies of prior test fixtures, with loopback listeners and stub embeddings.",
+  "documents": {
+    "tagged": {
+      "/": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+      },
+      "/analytics": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+      },
+      "/kg-health": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+      },
+      "/cognitive-action-center": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+      }
+    },
+    "lite": {
+      "/": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "25cc1df4b5aae3a392bd7c312a128de96bc20267d00cef4cea8f8ce6bf89a07c"
+      },
+      "/analytics": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "25cc1df4b5aae3a392bd7c312a128de96bc20267d00cef4cea8f8ce6bf89a07c"
+      },
+      "/kg-health": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "25cc1df4b5aae3a392bd7c312a128de96bc20267d00cef4cea8f8ce6bf89a07c"
+      },
+      "/cognitive-action-center": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "25cc1df4b5aae3a392bd7c312a128de96bc20267d00cef4cea8f8ce6bf89a07c"
+      }
+    }
+  },
+  "document_proof": {
+    "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/documents.json",
+    "sha256": "9c9fd3cde8b2711e33a9d281f0e0562058386b86ce3708c8ffdb50f8c5d6a124"
+  },
+  "server_proof": {
+    "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/server.json",
+    "sha256": "9222cf94abd9c06cd07ffcbf0725b2e54dfada96b9b581bb1ad0226ad3c4cbcb"
+  },
+  "handlers": {
+    "path": "frontend/src/App.tsx",
+    "handlers": {
+      "upstream/community/v0.4.3": {
+        "popstate": "e8fbb34ebc32d2aec48893e7a36abd02c4b67ff5c5d0c122c09927b10ee3ee18",
+        "entry": "431accd41085fff215eb639970ac1a736ecbf6f5e5e432d2c9e858ded8f44d77",
+        "exit": "70dbf3fa32080931992222b3328145e6ba192719b71939f9231563346f1d544f"
+      },
+      "HEAD": {
+        "popstate": "e8fbb34ebc32d2aec48893e7a36abd02c4b67ff5c5d0c122c09927b10ee3ee18",
+        "entry": "431accd41085fff215eb639970ac1a736ecbf6f5e5e432d2c9e858ded8f44d77",
+        "exit": "70dbf3fa32080931992222b3328145e6ba192719b71939f9231563346f1d544f"
+      }
+    }
+  },
+  "handler_proof": {
+    "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/unchanged-handlers.json",
+    "sha256": "d9c3b6befb9f0eac79d41da9abc0073602184f6634bf587fa9a3cdff4c3bb192"
+  },
+  "decision": "UNDECIDED_BLOCKING",
+  "finding": "Closing Cognitive Action Center opened from KG Health sets the URL to / and leaves KG Health mounted in both editions.",
+  "editions": {
+    "tagged": {
+      "browser": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "cases": {
+              "direct /": {
+                "route": "/",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /analytics": {
+                "route": "/analytics",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /kg-health": {
+                "route": "/kg-health",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /cognitive-action-center": {
+                "route": "/cognitive-action-center",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "SDLC tabs from Board": {
+                "selected": [
+                  "Stories",
+                  "Ideations",
+                  "Refinements",
+                  "Specs",
+                  "Tasks"
+                ],
+                "default_tab": "Stories",
+                "passed": true
+              },
+              "Analytics keyboard and browser history": {
+                "menu_tabs": 5,
+                "steps": [
+                  "/analytics",
+                  "/",
+                  "/analytics",
+                  "/"
+                ],
+                "passed": true
+              },
+              "KG and Action Center keyboard and browser history": {
+                "menu_tabs": 6,
+                "steps": [
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/"
+                ],
+                "passed": true
+              },
+              "Close Action Center opened from KG": {
+                "final_path": "/",
+                "kg_health_visible": true,
+                "board_focus": false,
+                "passed": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "cases": {
+              "direct /": {
+                "route": "/",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /analytics": {
+                "route": "/analytics",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /kg-health": {
+                "route": "/kg-health",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /cognitive-action-center": {
+                "route": "/cognitive-action-center",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "SDLC tabs from Board": {
+                "selected": [
+                  "Stories",
+                  "Ideations",
+                  "Refinements",
+                  "Specs",
+                  "Tasks"
+                ],
+                "default_tab": "Stories",
+                "passed": true
+              },
+              "Analytics keyboard and browser history": {
+                "menu_tabs": 3,
+                "steps": [
+                  "/analytics",
+                  "/",
+                  "/analytics",
+                  "/"
+                ],
+                "passed": true
+              },
+              "KG and Action Center keyboard and browser history": {
+                "menu_tabs": 6,
+                "steps": [
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/"
+                ],
+                "passed": true
+              },
+              "Close Action Center opened from KG": {
+                "final_path": "/",
+                "kg_health_visible": true,
+                "board_focus": false,
+                "passed": true
+              }
+            }
+          }
+        ],
+        "menu_label": null,
+        "writes": [
+          "POST /api/v1/boards/{id}/runtime/activate",
+          "POST /api/v1/workspace-revisions/query"
+        ],
+        "server_errors": []
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/browser-tagged-corrected.log",
+        "sha256": "d749ba384cc49f46ef0f6c587b606200e4b5a2866048f308e193c57e5253521c"
+      },
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/navigate-tagged.js",
+        "sha256": "80738048754f62802efae0967f1eae76effd7be01633ce9521674c6cc17697e0"
+      },
+      "server": {
+        "url": "http://127.0.0.1:60753",
+        "storage_before": {
+          "boards": [
+            {
+              "id": "7444bf11-bea3-4fa8-b578-f41d38f70d1e",
+              "name": "Card receipt policy control"
+            },
+            {
+              "id": "dd2f7e25-10f4-48fc-a13c-52f9b86ee54c",
+              "name": "Card receipt policy edited"
+            },
+            {
+              "id": "b3ea9699-8c12-416c-8081-22f7cf5d4f45",
+              "name": "My Board"
+            }
+          ],
+          "domain_counts": {
+            "boards": 3,
+            "stories": 0,
+            "specs": 2,
+            "cards": 2
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+          },
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+          }
+        ],
+        "installed_spa_members": 79,
+        "exit_code": 0,
+        "storage_after": {
+          "boards": [
+            {
+              "id": "7444bf11-bea3-4fa8-b578-f41d38f70d1e",
+              "name": "Card receipt policy control"
+            },
+            {
+              "id": "dd2f7e25-10f4-48fc-a13c-52f9b86ee54c",
+              "name": "Card receipt policy edited"
+            },
+            {
+              "id": "b3ea9699-8c12-416c-8081-22f7cf5d4f45",
+              "name": "My Board"
+            }
+          ],
+          "domain_counts": {
+            "boards": 3,
+            "stories": 0,
+            "specs": 2,
+            "cards": 2
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "serve_log": {
+          "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/serve-tagged.log",
+          "sha256": "0ded9a6b4bc8517375ebad8c2a2f765f203182ea6b1df298d9ba4666b960e10c"
+        }
+      },
+      "screenshot": {
+        "path": "output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png",
+        "sha256": "94f9ebede3d3cf458e47f185ef97338218f15df136ac69372b1f49bf8ca0617c"
+      }
+    },
+    "lite": {
+      "browser": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "cases": {
+              "direct /": {
+                "route": "/",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /analytics": {
+                "route": "/analytics",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /kg-health": {
+                "route": "/kg-health",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /cognitive-action-center": {
+                "route": "/cognitive-action-center",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "SDLC tabs from Board": {
+                "selected": [
+                  "Stories",
+                  "Ideations",
+                  "Refinements",
+                  "Specs",
+                  "Tasks"
+                ],
+                "default_tab": "Stories",
+                "passed": true
+              },
+              "Analytics keyboard and browser history": {
+                "menu_tabs": 5,
+                "steps": [
+                  "/analytics",
+                  "/",
+                  "/analytics",
+                  "/"
+                ],
+                "passed": true
+              },
+              "KG and Action Center keyboard and browser history": {
+                "menu_tabs": 6,
+                "steps": [
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/"
+                ],
+                "passed": true
+              },
+              "Close Action Center opened from KG": {
+                "final_path": "/",
+                "kg_health_visible": true,
+                "board_focus": false,
+                "passed": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "cases": {
+              "direct /": {
+                "route": "/",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /analytics": {
+                "route": "/analytics",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /kg-health": {
+                "route": "/kg-health",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "direct /cognitive-action-center": {
+                "route": "/cognitive-action-center",
+                "status": 200,
+                "rendered": true,
+                "passed": true
+              },
+              "SDLC tabs from Board": {
+                "selected": [
+                  "Stories",
+                  "Ideations",
+                  "Refinements",
+                  "Specs",
+                  "Tasks"
+                ],
+                "default_tab": "Stories",
+                "passed": true
+              },
+              "Analytics keyboard and browser history": {
+                "menu_tabs": 5,
+                "steps": [
+                  "/analytics",
+                  "/",
+                  "/analytics",
+                  "/"
+                ],
+                "passed": true
+              },
+              "KG and Action Center keyboard and browser history": {
+                "menu_tabs": 6,
+                "steps": [
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/kg-health",
+                  "/cognitive-action-center",
+                  "/"
+                ],
+                "passed": true
+              },
+              "Close Action Center opened from KG": {
+                "final_path": "/",
+                "kg_health_visible": true,
+                "board_focus": false,
+                "passed": true
+              }
+            }
+          }
+        ],
+        "writes": [
+          "POST /api/v1/boards/{id}/runtime/activate",
+          "POST /api/v1/workspace-revisions/query"
+        ],
+        "server_errors": []
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/browser-lite.log",
+        "sha256": "7c8ce42006b2b0da1b5bbdfe700cce6b5cd5596f3e328321fe91bc482429a6ae"
+      },
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/navigate.js",
+        "sha256": "134d9ea323f064b6f93406cf5d8491f0a6b82f0add52ef7c07b2e5de91a5badc"
+      },
+      "server": {
+        "url": "http://127.0.0.1:60759",
+        "storage_before": {
+          "boards": [
+            {
+              "id": "66e39042-a285-47ca-88b3-a9e757052e00",
+              "name": "Installed overlap policy"
+            },
+            {
+              "id": "8fdd2fa1-6ef8-4c4a-b0fb-7e036c9e6edb",
+              "name": "My Board"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 1,
+            "cards": 2
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+          }
+        ],
+        "installed_spa_members": 80,
+        "exit_code": 0,
+        "storage_after": {
+          "boards": [
+            {
+              "id": "66e39042-a285-47ca-88b3-a9e757052e00",
+              "name": "Installed overlap policy"
+            },
+            {
+              "id": "8fdd2fa1-6ef8-4c4a-b0fb-7e036c9e6edb",
+              "name": "My Board"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 1,
+            "cards": 2
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "serve_log": {
+          "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/serve-lite.log",
+          "sha256": "09807cf7628076aafb26ff277660f9edd8290be23600e0e73a5f6b08cf41dc8a"
+        }
+      },
+      "screenshot": {
+        "path": "output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png",
+        "sha256": "5485823113121fff5767e98a3fdfbcb2d720af49cc3989e99d9773129995dc59"
+      }
+    }
+  },
+  "initial_tagged_locator_failure": {
+    "path": "D:/tmp/r5qa-5ff971bc/browser-navigation-1c7c6f6f/browser-tagged.log",
+    "sha256": "9a12b180f6874a1173c2596d1a2958a2d2e04905fe542cc2a9a426a9b4eb3786"
+  }
+}
