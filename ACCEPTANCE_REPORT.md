@@ -7516,9 +7516,13 @@ available in both. The inventory still returned 503
 
 A separate diagnostic restart observed the installed digest parity
 collector receive `graph_health_deadline_exceeded` from the routed graph
-adapter in both editions. This isolates a candidate cause in the Global
-Discovery parity check after the local metrics became available. The
-collector still refused the inventory while that probe was unavailable.
+adapter in both editions. In an instrumented Lite restart, the deadline
+check raised before the Global Discovery reader acquired the Grafx lease
+for the digest parity query. In a separate run without the trace, a native
+Global search and the Board graph stats each returned 200 in both editions.
+The inventory returned 503 once before those reads and four times after
+them in each edition.
+
 All 20 focused cognitive and graph-health source tests passed. The
 materialized inventory's positive path remains unverified.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).

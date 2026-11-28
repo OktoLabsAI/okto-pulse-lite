@@ -222,7 +222,34 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
                     and tracked["health"]["digest_layer_parity"]
                     == {"status": "unavailable", "reason": "global_discovery_read_failed"},
                     f"Cognitive inventory did not preserve the parity failure in {edition}")
+    reader_probe = report["global_reader_admission_probe"]
+    require(reader_probe["global_search_status"] == reader_probe["graph_stats_status"] == 200
+            and reader_probe["inventory_statuses"] == [503] * 5
+            and set(reader_probe["warm_endpoints"]) == {"tagged", "lite"},
+            "Global reader admission probe needs matching native read controls")
     if verify_artifacts:
+        stack_capture = json.loads(verify_file(root, reader_probe["lite_stack"]).read_bytes())
+        stacks = [line for line in stack_capture if line.startswith("digest_parity_stack ")]
+        expected_stack = (
+            "digest_parity_stack GraphCapabilityUnavailable graph_health_deadline_exceeded "
+            "[('collect_digest_layer_mismatch_inputs', 192), ('execute', 521), "
+            "('_call_runtime', 438), ('__enter__', 141), ('read_factory', 1314), "
+            "('__enter__', 141), ('__call__', 418), ('database', 337), "
+            "('<lambda>', 1363), ('health_query_timeout', 437)]"
+        )
+        require(stacks == [expected_stack], "Installed Lite trace no longer ends before lease acquisition")
+        phase_names = ("before", "warmed_1", "warmed_2", "warmed_3", "warmed_4")
+        for edition, proof in reader_probe["warm_endpoints"].items():
+            endpoints = json.loads(verify_file(root, proof).read_bytes())
+            require(endpoints["global_search"]["status"] == reader_probe["global_search_status"]
+                    and endpoints["graph_stats"]["status"] == reader_probe["graph_stats_status"]
+                    and [endpoints[name]["inventory"]["status"] for name in phase_names]
+                    == reader_probe["inventory_statuses"]
+                    and all(endpoints[name]["inventory"]["body"]["detail"]["error"] == "kg_metric_unavailable"
+                            for name in phase_names),
+                    f"Warm-up control did not reproduce materialized inventory failure in {edition}")
+        for proof in reader_probe["runners"]:
+            verify_file(root, proof)
         for proof in (*report["runners"], report["wheel"]):
             verify_file(root, proof)
         cases = observe_junit(verify_file(root, report["focused_source_tests"]["junit"]))
@@ -230,7 +257,10 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
                 == {"passed": report["focused_source_tests"]["passed"]} == {"passed": 20},
                 "Focused cognitive source cases did not all pass")
     return {"paired_graph_reads": len(query_keys), "inventory_http_status": 503,
-            "reason": "graph_health_deadline_exceeded"}
+            "reason": "graph_health_deadline_exceeded",
+            "global_reader_admission": {"lite_trace": "before_grafx_lease",
+                                        "paired_warm_checks": len(reader_probe["inventory_statuses"]) - 1,
+                                        "native_global_search_http_status": reader_probe["global_search_status"]}}
 
 
 def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_artifacts):

@@ -420,6 +420,47 @@
         "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/cognitive-junit.xml",
         "sha256": "6179dc97d7e3417da298904833a9deac719d81cabd35a76638736e0e6d960cbe"
       }
+    },
+    "global_reader_admission_probe": {
+      "method": "A Lite-only instrumented restart captured the exception stack. The paired HTTP controls ran separately without tracing and used the same disposable Boards.",
+      "phase": "before_grafx_lease",
+      "global_search_status": 200,
+      "graph_stats_status": 200,
+      "inventory_statuses": [
+        503,
+        503,
+        503,
+        503,
+        503
+      ],
+      "lite_stack": {
+        "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/lite/profile-errors.json",
+        "sha256": "1e237880144abc246c145a7ef43f2ee3f84e05911c762bbe41535b37344af75b"
+      },
+      "warm_endpoints": {
+        "tagged": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/baseline/warm-endpoints.json",
+          "sha256": "fd81cd0c31687097077753e1f4e014cdb04dc79bf6005bd2a0728ddd7195ad67"
+        },
+        "lite": {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/lite/warm-endpoints.json",
+          "sha256": "429f316f30b6f32f9f97c74ea9bb8ea0ddecd599ee10f350379d79a0fe72d4b8"
+        }
+      },
+      "runners": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/stack_server.py",
+          "sha256": "03aa39ac966c268beefc1b6fcddf8900774f0ffacffd47c0b3385cdfdd602763"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/profile.py",
+          "sha256": "360d466f18ace915d5a3b1f4a13087db0409113c26bfb4d0c61f5bfc788076b8"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/materialized-inventory-4f325c8c/warm.py",
+          "sha256": "91004c2a84e43f16a5a3e8ed1380493471cf1a742179a606a15284187ed5fdce"
+        }
+      ]
     }
   }
 }

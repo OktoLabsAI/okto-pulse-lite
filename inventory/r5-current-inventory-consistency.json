@@ -142,7 +142,12 @@
       "current_materialized_diagnostic": {
         "paired_graph_reads": 22,
         "inventory_http_status": 503,
-        "reason": "graph_health_deadline_exceeded"
+        "reason": "graph_health_deadline_exceeded",
+        "global_reader_admission": {
+          "lite_trace": "before_grafx_lease",
+          "paired_warm_checks": 4,
+          "native_global_search_http_status": 200
+        }
       },
       "remaining_contract_only_operations": 5
     },
