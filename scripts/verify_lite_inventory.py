@@ -3466,7 +3466,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing preservation evidence: {name}")
     gate_sources = verify_gate_source_inventory(
-        root, gates, snapshots["gate_candidates"], snapshots["test_baseline"], entries,
+        root, gates, snapshots["gate_candidates"], snapshots["test_baseline"], entries, matrix,
         verify_artifacts=verify_replay_artifacts,
     )
     retained_pytest, observed_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)

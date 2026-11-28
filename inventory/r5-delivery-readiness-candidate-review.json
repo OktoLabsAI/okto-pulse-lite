@@ -1,0 +1,913 @@
+{
+  "scope": "Semantic review of native Delivery Readiness models, ports, services, cursor, relational reader and persisted store. The test results apply to the executed suites.",
+  "source_commit": "7531fd888bd3608d8b6a6e05c560b41d8acef077",
+  "semantics": {
+    "modules": {
+      "files:core:src/okto_pulse/core/models/delivery_readiness.py": {
+        "baseline_sha256": "49c3d151cebfc2cdd55b0ea2db537f90be495ca11f2b1e06604ec6e442747387",
+        "lite_path": "src/core/models/delivery_readiness.py",
+        "lite_sha256": "1c3a4a062a4c996f3cc022792a887dec7ceb746bdd8e3438b879c32ef0bb15d1"
+      },
+      "files:core:src/okto_pulse/core/ports/delivery_readiness.py": {
+        "baseline_sha256": "7489547dd1e674f05af134b65383916ada22fa976764ca9861566b0b7255fb19",
+        "lite_path": "src/core/ports/delivery_readiness.py",
+        "lite_sha256": "272eb62524ca1af2ba38b038ba200d32139bb4c9f7bbdff0770733d05e6427d2"
+      },
+      "files:core:src/okto_pulse/core/services/delivery_readiness.py": {
+        "baseline_sha256": "5b65c221bca95cd92249b1969b63a06f1d6470330c92351da977db5609f9e0c4",
+        "lite_path": "src/core/services/delivery_readiness.py",
+        "lite_sha256": "4635aa1d9f1b0c6436fa8af58d4d07413bee84e87000170e7f038e7f700e94ac",
+        "authorized_delta": {
+          "authority": "M01/M02/R08/K17",
+          "prior_evidence": "inventory/r5-readiness-rest-action-projection-verification.json",
+          "declarations": [
+            "DeliveryReadinessService.read_persisted_detail",
+            "PreparedDeliveryReadiness.__init__",
+            "PreparedDeliveryReadiness._fit"
+          ],
+          "old_imports": [],
+          "lite_imports": [
+            "from collections.abc import Callable"
+          ]
+        }
+      },
+      "files:core:src/okto_pulse/core/services/persisted_delivery_readiness.py": {
+        "baseline_sha256": "aeea383152cf764db3aea0635ebc96da77a6370cf41f79852404267692693a1b",
+        "lite_path": "src/core/services/persisted_delivery_readiness.py",
+        "lite_sha256": "86955eda3b1adf622723775509972c6e68e38b8a9c4b6577afef3c1503c1b855"
+      },
+      "files:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py": {
+        "baseline_sha256": "8885e3535fb6687b0f44de9c4066f08fac65f53547ad16411ced8a9e8e16fb23",
+        "lite_path": "src/pulse_lite/adapters/delivery_readiness_cursor.py",
+        "lite_sha256": "c74550e14e8121d1b24d56a5993f670e06c28c5f6a957787b7d98b849e734f01"
+      },
+      "files:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py": {
+        "baseline_sha256": "b12f9f78e91a2917502c9f5272f99315f07371720e4aacf4387ab0a301ea1335",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_delivery_readiness.py",
+        "lite_sha256": "6fa23d2a10472528d599fedaabce897a5f8f5c58178a867433a44a68c0a124f7",
+        "authorized_delta": {
+          "authority": "M14/R04",
+          "prior_evidence": "inventory/r5-boundary-and-adapter-qualification.json",
+          "declarations": [
+            "_resolve_readiness_policy",
+            "CommunityDeliveryReadinessReader._access",
+            "CommunityDeliveryReadinessReader._access_persisted"
+          ],
+          "old_imports": [
+            "from sqlalchemy import and_, case, event, or_, select"
+          ],
+          "lite_imports": [
+            "from sqlalchemy import and_, case, event, null, or_, select",
+            "from pulse_lite.auth import is_local_operator, local_operator_permissions"
+          ]
+        }
+      },
+      "files:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py": {
+        "baseline_sha256": "42121fc1d747017fa358fa2d08a7b4b19e6590473480a6ccd3a13c4d6f466c22",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_persisted_readiness.py",
+        "lite_sha256": "53b46ab4673f39d7bd70b845432d1a0c4bbb91ad8f3d16159775c18f3670627c"
+      }
+    },
+    "declarations": {
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.__init__": {
+        "role": "cursor_configuration",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec._binding": {
+        "role": "cursor_binding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec._signed_payload": {
+        "role": "cursor_binding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec._summary_binding": {
+        "role": "cursor_binding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.decode": {
+        "role": "cursor_encoding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.decode_projection": {
+        "role": "cursor_encoding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.decode_summary": {
+        "role": "cursor_encoding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.encode": {
+        "role": "cursor_encoding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.encode_projection": {
+        "role": "cursor_encoding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.encode_summary": {
+        "role": "cursor_encoding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.from_settings": {
+        "role": "cursor_configuration",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.peek_detail_generation": {
+        "role": "cursor_binding",
+        "git_blob": "c6d93cb15c65811252248f0fa5a8542a5ef8deb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader.__init__": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access": {
+        "role": "read_authority",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": true
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access_persisted": {
+        "role": "read_authority",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": true
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._capacity_snapshot": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._load_transaction": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._progress_record_rows": {
+        "role": "projection_facts",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._projection_record_rows": {
+        "role": "projection_facts",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._remember_projection_records": {
+        "role": "projection_facts",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._rows": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._snapshot_from_rows": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader.load": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader.load_delivery_summary": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader.load_for_projection": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader.load_persisted": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader.requeue_terminal": {
+        "role": "requeue",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityReadinessClock.now": {
+        "role": "relational_read",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#_BatchFacts._receipt_revocation": {
+        "role": "projection_facts",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#_resolve_readiness_policy": {
+        "role": "read_authority",
+        "git_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": true
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.__init__": {
+        "role": "storage_and_maintenance",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore._verify_generation": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.active_predecessor_revision": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.audit_active_generation": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.claim": {
+        "role": "queue_and_leases",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.eligible_pending_count": {
+        "role": "queue_and_leases",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.fail": {
+        "role": "queue_and_leases",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.gc_once": {
+        "role": "storage_and_maintenance",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.heartbeat": {
+        "role": "queue_and_leases",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.load_progress_delta_chain": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.load_verified_predecessor": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.publish": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.queue_status": {
+        "role": "queue_and_leases",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.read": {
+        "role": "storage_and_maintenance",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.reconcile_once": {
+        "role": "storage_and_maintenance",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.requeue_terminal": {
+        "role": "queue_and_leases",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.stage": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_persisted_readiness.py#CommunityPersistedReadinessStore.verify_stage": {
+        "role": "generation_integrity",
+        "git_blob": "35ce66b8fd77c5ea4699977d631ed90b6100fc51",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#DeliveryGate.effective_exceptions": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#DeliveryReadiness.coherent_snapshot": {
+        "role": "scope_and_snapshot",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#DeliveryReadinessBoardSummary.one_snapshot": {
+        "role": "scope_and_snapshot",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#DeliveryReadinessContext.utc_time": {
+        "role": "scope_and_snapshot",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#DeliveryReadinessDetail.entry_page": {
+        "role": "page_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessAction.action_surface": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessDetailEntry.closed_entry_shape": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessFact.contribution_source_is_complete": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessIssue.truthful_summary": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessPage.cursor_matches_page": {
+        "role": "page_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessPinpoint.factual_location": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessReadQuery.detail_requires_snapshot": {
+        "role": "scope_and_snapshot",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessRelation.edge_shape": {
+        "role": "projection_validation",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/delivery_readiness.py#ReadinessScope.card_scope": {
+        "role": "scope_and_snapshot",
+        "git_blob": "bcbc9c15a8197841f2f547e745a8b0661bf7b7c4",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessCursorPort.decode": {
+        "role": "cursor_port",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessCursorPort.decode_summary": {
+        "role": "cursor_port",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessCursorPort.encode": {
+        "role": "cursor_port",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessCursorPort.encode_summary": {
+        "role": "cursor_port",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessReadPort.load": {
+        "role": "read_port",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#ReadinessAccess.allows": {
+        "role": "read_authority",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#ReadinessAccess.require": {
+        "role": "read_authority",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#ReadinessAccessDenied.__init__": {
+        "role": "read_authority",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#ReadinessClock.now": {
+        "role": "read_port",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#ReadinessReadError.__init__": {
+        "role": "read_authority",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/delivery_readiness.py#resolve_readiness_access": {
+        "role": "read_authority",
+        "git_blob": "3e73ab06b41d752fb0c35ff4319e9804de75b986",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.__init__": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.board_summary": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.board_summary_persisted": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.delivery_summary": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.read": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.read_persisted": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.read_persisted_detail": {
+        "role": "read_orchestration",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": true
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.requeue_terminal": {
+        "role": "requeue",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.__init__": {
+        "role": "native_evaluation",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness._native_lifecycle": {
+        "role": "native_evaluation",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness._unavailable": {
+        "role": "native_evaluation",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.assessment": {
+        "role": "native_evaluation",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.context": {
+        "role": "native_evaluation",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.diagnostics": {
+        "role": "native_evaluation",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness.__init__": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": true
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._binding": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._detail_entries": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._detail_page": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._fit": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": true
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._page": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness.page": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#serialize_readiness_response": {
+        "role": "paging",
+        "git_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/persisted_delivery_readiness.py#build_readiness_generation": {
+        "role": "generation_build",
+        "git_blob": "974dd5c16a01205d2877d740e8992280d6369068",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/persisted_delivery_readiness.py#readiness_manifest_digest": {
+        "role": "generation_manifest",
+        "git_blob": "974dd5c16a01205d2877d740e8992280d6369068",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/persisted_delivery_readiness.py#readiness_manifest_digest_stored": {
+        "role": "generation_manifest",
+        "git_blob": "974dd5c16a01205d2877d740e8992280d6369068",
+        "gate_contracts": [],
+        "rest_routes": [],
+        "mcp_tools": [],
+        "modified": false
+      }
+    },
+    "counts": {
+      "modules": 7,
+      "declarations": 98,
+      "modified_declarations": 6,
+      "without_direct_binding": 98
+    }
+  },
+  "distribution_metadata": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tests": {
+    "core": {
+      "counts": {
+        "upstream.core.tests.test_delivery_readiness_contracts": 29,
+        "upstream.core.tests.test_delivery_readiness_gates": 23,
+        "upstream.core.tests.test_delivery_readiness_paging": 20,
+        "upstream.core.tests.test_persisted_delivery_readiness": 25
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-readiness-census-7531fd88/core.xml",
+        "sha256": "d4fc59d9b30b3b190d8baa82f70f46d860dfa9c29c93bff3c944263b2c93652d"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-readiness-census-7531fd88/core.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-readiness-census-7531fd88/core.log",
+        "sha256": "60340b14516e7920f98d78f83aa669afe87d91f5b226f24e03c93541ca4a8568"
+      }
+    },
+    "community": {
+      "counts": {
+        "tests.test_delivery_readiness_authorization": 51,
+        "tests.test_delivery_readiness_cursor": 32,
+        "tests.test_lite_readiness_rest_actions": 9,
+        "tests.test_readiness_gc": 2,
+        "tests.test_readiness_projection_access": 14,
+        "tests.test_readiness_projection_worker": 46,
+        "tests.test_readiness_requeue_route": 3
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-readiness-census-7531fd88/community.xml",
+        "sha256": "a7c7c2c1de09eec6b5e71b552becb65e2c0025f1eaf09cbe12dab29348d55312"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-readiness-census-7531fd88/community.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-readiness-census-7531fd88/community.log",
+        "sha256": "bfc0f4cface0701b92e913f99c1beadb85ae4c4e5734655cafbc675acbac5e8d"
+      }
+    }
+  }
+}

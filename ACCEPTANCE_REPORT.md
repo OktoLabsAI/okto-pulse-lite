@@ -8757,3 +8757,18 @@ cover completion refusals, inherited resource state, auto-propagation,
 metadata-only reads and public Spec planning. A02 remains partial across
 the wider candidate inventory.
 [Resource Gate declarations and test results](inventory/r5-resource-gate-candidate-review.json).
+
+### Delivery Readiness source review
+
+The review assigns roles to 98 pinned declarations in the Delivery
+Readiness models, ports, services, cursor, relational reader and store.
+Five modules match directly after package relocation. In the other two,
+the six changed declarations and supporting imports implement the
+approved REST action rendering and local operator authorization changes.
+The remaining source in both modules matches the tags.
+
+All 97 Core and 157 Community regression tests passed. The suites cover
+response budgets and paging, authorization, cursor binding, generation
+integrity, worker processing, cleanup, and retry actions. A02 remains
+partial across the wider inventory.
+[Delivery Readiness declarations and test results](inventory/r5-delivery-readiness-candidate-review.json).

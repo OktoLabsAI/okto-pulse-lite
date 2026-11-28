@@ -518,6 +518,13 @@
         "without_direct_binding": 94,
         "passing_tests": 64
       },
+      "delivery_readiness_review": {
+        "modules": 7,
+        "declarations": 98,
+        "modified_declarations": 6,
+        "without_direct_binding": 98,
+        "passing_tests": 254
+      },
       "direct_test_execution": {
         "contracts_with_exact_pytest_selectors": 63,
         "contracts_without_exact_pytest_selectors": 0,
@@ -852,7 +859,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 413,
+  "distinct_evidence_paths": 414,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

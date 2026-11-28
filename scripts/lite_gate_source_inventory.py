@@ -13,6 +13,7 @@ from zipfile import ZipFile
 from audit_lite_declarations import source_declarations
 from lite_baseline_inventory import BASELINES, FUNCTIONS, REVIEW_TERMS, git, tree_files, write_json
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS
+from lite_delivery_readiness_inventory import verify_delivery_readiness_inventory
 from lite_operational_gate_inventory import ARCHITECTURE_FIRST_START
 from lite_resource_gate_inventory import verify_resource_gate_inventory
 from lite_sdlc_transition_census import TRANSITION_GATE_PREFIX
@@ -429,7 +430,7 @@ def verify_architecture_first_start(root, gate_execution, entries, *, verify_art
     return sum(map(len, variants.values()))
 
 
-def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, verify_artifacts):
+def verify_gate_source_inventory(root, gates, candidates, tests, entries, matrix, *, verify_artifacts):
     schemas = json.loads((root / "inventory/baseline-openapi.json").read_bytes())["components"]["schemas"]
     actual = build_gate_source_inventory(gates, candidates, tests, schemas)
     recorded = json.loads((root / REPORT).read_bytes())
@@ -449,6 +450,9 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, ver
         "candidate_bindings": bindings["counts"],
         "resource_gate_review": verify_resource_gate_inventory(
             root, candidates, bindings, entries, verify_artifacts=verify_artifacts,
+        ),
+        "delivery_readiness_review": verify_delivery_readiness_inventory(
+            root, candidates, bindings, matrix, entries, verify_artifacts=verify_artifacts,
         ),
         "direct_test_execution": verify_gate_test_execution(
             root, actual, tests, entries, verify_artifacts=verify_artifacts,

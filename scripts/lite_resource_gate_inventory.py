@@ -1,13 +1,11 @@
 """Record the native Resource Gate declarations and their passing test suites."""
 
-from collections import Counter
 from hashlib import sha256
 import json
 
 from lite_baseline_inventory import BASELINES, git
+from lite_gate_review_tests import verify_gate_review_tests
 from verify_lite_file_delta import destination
-from verify_lite_standard_followups import verify_file
-from verify_lite_standard_qualification import observe_junit
 
 
 REPORT = "inventory/r5-resource-gate-candidate-review.json"
@@ -139,16 +137,6 @@ def resource_gate_semantics(candidates, bindings, source_commit):
     }
 
 
-def resource_gate_test_counts(path, edition):
-    observed = observe_junit(path)
-    if any(outcomes != ["passed"] for outcomes in observed.values()):
-        raise ValueError(f"Resource Gate tests contain a nonpassing variant for {edition}")
-    counts = Counter(owner for owner, _ in observed)
-    if counts.keys() != set(SUITES[edition]):
-        raise ValueError(f"Resource Gate test report does not cover the expected suites for {edition}")
-    return dict(sorted(counts.items()))
-
-
 def verify_resource_gate_inventory(root, candidates, bindings, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     source_commit = report["source_commit"]
@@ -158,18 +146,6 @@ def verify_resource_gate_inventory(root, candidates, bindings, entries, *, verif
     related = semantic["declarations"].keys() | semantic["modules"].keys() | RESOURCE_GATES
     if {key for key, row in entries.items() if REPORT in row["evidence"]} != related:
         raise ValueError("The Resource Gate review does not link to exactly its declarations, files and gates")
-    suites = report["tests"]
-    if suites.keys() != SUITES.keys() or any(run["counts"].keys() != set(SUITES[edition]) for edition, run in suites.items()):
-        raise ValueError("The Resource Gate report omits a reviewed suite")
     paths = [item["lite_path"] for item in semantic["modules"].values()]
-    paths.extend(owner.replace(".", "/") + ".py" for owners in SUITES.values() for owner in owners)
-    if git("diff", "--name-only", source_commit, "--", *paths).strip():
-        raise ValueError("The reviewed Resource Gate modules or tests differ from the tested revision")
-    if verify_artifacts:
-        verify_file(root, report["distribution_metadata"])
-        for edition, evidence in suites.items():
-            verify_file(root, evidence["log"])
-            terminal = verify_file(root, evidence["terminal"]).read_text(encoding="utf-8-sig")
-            if terminal.strip() != "0" or resource_gate_test_counts(verify_file(root, evidence["junit"]), edition) != evidence["counts"]:
-                raise ValueError(f"Resource Gate execution differs from the recorded passing tests: {edition}")
-    return {**semantic["counts"], "passing_tests": sum(sum(run["counts"].values()) for run in suites.values())}
+    passed = verify_gate_review_tests(root, report, SUITES, paths, verify_artifacts=verify_artifacts)
+    return {**semantic["counts"], "passing_tests": passed}
