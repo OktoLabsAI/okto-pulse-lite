@@ -616,9 +616,9 @@
       "added": 6,
       "total": 84
     },
-    "ui_baseline_capture_bindings": 97,
-    "ui_baseline_capture_files": 202,
-    "ui_baseline_additional_capture_bindings": 244,
+    "ui_baseline_capture_bindings": 98,
+    "ui_baseline_capture_files": 311,
+    "ui_baseline_additional_capture_bindings": 491,
     "rendered_baseline": {
       "populated_pairs": 48,
       "rendered_declarations": 19,
@@ -928,7 +928,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 421,
+  "distinct_evidence_paths": 422,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

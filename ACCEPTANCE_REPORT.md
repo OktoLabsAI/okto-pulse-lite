@@ -8884,3 +8884,15 @@ The inventory now accounts for all 1,166 tagged candidates. There are
 and 230 declarations in this batch. A02 remains partial across the wider
 UI and domain inventory.
 [Complete gate candidate source review](inventory/r5-gate-candidate-final-review.json).
+
+### Baseline desktop and mobile capture bindings
+
+The UI inventory now links 98 tagged declarations to 311 baseline PNGs.
+This review linked 109 more archived images across 41 declarations. It
+covers the five stage panels, Help and About, Card collaboration, Board
+configuration, Guidelines, Flow Health thresholds and Knowledge previews.
+The tagged inventory regenerated on Python 3.12 and 3.13. A changed
+screenshot checksum pointer was rejected. A02 remains partial for the
+remaining rendered views and domain semantics.
+[Tagged capture catalog](inventory/ui-baseline-captures.json) and
+[frontend replay](inventory/r5-tagged-frontend-inventory-replay.json).

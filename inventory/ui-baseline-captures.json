@@ -101,6 +101,14 @@
     "code_evidence": {
       "report": "inventory/r5-rendered-capture-coverage.json",
       "commit_pointer": "/baseline_community"
+    },
+    "help_stage_archive": {
+      "report": "inventory/r5-help-about-stage-parity.json",
+      "commit_pointer": "/baseline/community"
+    },
+    "guidelines_default_and_board": {
+      "report": "inventory/r5-guidelines-parity-verification.json",
+      "commit_pointer": "/upstream/community_commit"
     }
   },
   "entries": {
@@ -630,6 +638,11 @@
       "source": "installed_comparison",
       "path_pointer": "/pairs/light/desktop-design-system.png/baseline/path",
       "sha256_pointer": "/pairs/light/desktop-design-system.png/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/shared/MarkdownContent.tsx#MarkdownContent:MarkdownContent:84": {
+      "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help-bug.png",
+      "source": "help_stage_archive",
+      "sha256_pointer": "/captures/sha256/baseline/desktop-help-bug.png"
     }
   },
   "additional_captures": {
@@ -689,6 +702,18 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-stories-detail.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-stories-detail.png/baseline/sha256"
+      },
+      {
+        "view": "r5-entity-detail-resources/baseline/story-mockup-desktop",
+        "path": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.png",
+        "source": "entity_detail_resources",
+        "sha256_pointer": "/entity_detail_acceptance/captures/output~1playwright~1r5-entity-detail-resources~1baseline~1story-mockup-desktop.png"
+      },
+      {
+        "view": "r5-kanban-preservation/baseline/story-restored",
+        "path": "output/playwright/r5-kanban-preservation/baseline/story-restored.png",
+        "source": "kanban_types",
+        "sha256_pointer": "/screenshots/tagged/output~1playwright~1r5-kanban-preservation~1baseline~1story-restored.png"
       }
     ],
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": [
@@ -725,6 +750,13 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-specs-detail.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-specs-detail.png/baseline/sha256"
+      },
+      {
+        "view": "r5-spec-modal-coverage/baseline/spec-coverage-mobile",
+        "path": "output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-mobile.png",
+        "source": "spec_modal_coverage",
+        "sha256_pointer": "/screenshots/baseline/mobile/sha256",
+        "path_pointer": "/screenshots/baseline/mobile/path"
       }
     ],
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": [
@@ -790,6 +822,69 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-reviewer-policy.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-reviewer-policy.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-board-settings",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-board-settings.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-board-settings.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-reviewer-policy",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-reviewer-policy.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-reviewer-policy.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-board-settings",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-board-settings.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-board-settings.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-reviewer-policy",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-reviewer-policy.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-reviewer-policy.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-reviewer-policy",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-reviewer-policy.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-reviewer-policy.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-board-settings",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-board-settings.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-board-settings.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-reviewer-policy",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-reviewer-policy.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-reviewer-policy.png"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-unconfigured",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-unconfigured.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/0/sha256",
+        "path_pointer": "/editions/baseline/screenshots/0/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-reopened",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-reopened.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/2/sha256",
+        "path_pointer": "/editions/baseline/screenshots/2/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-deselected",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-deselected.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/3/sha256",
+        "path_pointer": "/editions/baseline/screenshots/3/path"
       }
     ],
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": [
@@ -995,6 +1090,191 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-reviewer-policy.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-reviewer-policy.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-about",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-about.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-about.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-board-settings",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-board-settings.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-board-settings.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-dark-header-menu",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-dark-header-menu.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-dark-header-menu.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-header-menu",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-header-menu.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-header-menu.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-reviewer-policy",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-reviewer-policy.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-reviewer-policy.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-about",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-about.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-about.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-board-settings",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-board-settings.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-board-settings.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-dark-header-menu",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-dark-header-menu.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-dark-header-menu.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-header-menu",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-header-menu.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-header-menu.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-reviewer-policy",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-reviewer-policy.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-reviewer-policy.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-about",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-about.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-about.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-board-settings",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-board-settings.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-board-settings.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-board-tabs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-board-tabs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-board-tabs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-dark-header-menu",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-header-menu.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-dark-header-menu.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-reviewer-policy",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-reviewer-policy.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-reviewer-policy.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-about",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-about.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-about.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-board-settings",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-board-settings.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-board-settings.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-board-tabs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-board-tabs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-board-tabs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-dark-header-menu",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-header-menu.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-dark-header-menu.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-header-menu",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-header-menu.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-header-menu.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-reviewer-policy",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-reviewer-policy.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-reviewer-policy.png"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-unconfigured",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-unconfigured.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/0/sha256",
+        "path_pointer": "/editions/baseline/screenshots/0/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-selected",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/1/sha256",
+        "path_pointer": "/editions/baseline/screenshots/1/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-reopened",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-reopened.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/2/sha256",
+        "path_pointer": "/editions/baseline/screenshots/2/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-deselected",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-deselected.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/3/sha256",
+        "path_pointer": "/editions/baseline/screenshots/3/path"
+      },
+      {
+        "view": "r5-board-tab-navigation/baseline/desktop-board-tabs",
+        "path": "output/playwright/r5-board-tab-navigation/baseline/desktop-board-tabs.png",
+        "source": "board_tabs",
+        "sha256_pointer": "/screenshots/baseline_desktop/sha256",
+        "path_pointer": "/screenshots/baseline_desktop/path"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698": [
@@ -1025,6 +1305,12 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-qa.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-qa.png/baseline/sha256"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-qa",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-qa.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-qa.png"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773": [
@@ -1055,6 +1341,12 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-comments.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-comments.png/baseline/sha256"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-comments",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-comments.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-comments.png"
       }
     ],
     "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365": [
@@ -1072,6 +1364,12 @@
         "path_pointer": "/paired_browser/tag/screenshots/1/path",
         "sha256_pointer": "/paired_browser/tag/screenshots/1/sha256",
         "path": "output/playwright/r5-native-activity/tag/native-card-activity.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-activity",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-activity.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-activity.png"
       }
     ],
     "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModal:CreateIdeationModal:18": [
@@ -1161,6 +1459,12 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-ideations-detail.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-ideations-detail.png/baseline/sha256"
+      },
+      {
+        "view": "r5-entity-detail-resources/baseline/ideation-knowledge-mobile",
+        "path": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.png",
+        "source": "entity_detail_resources",
+        "sha256_pointer": "/entity_detail_acceptance/captures/output~1playwright~1r5-entity-detail-resources~1baseline~1ideation-knowledge-mobile.png"
       }
     ],
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91": [
@@ -1219,6 +1523,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-ideations.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-ideations.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-ideations.png"
       }
     ],
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967": [
@@ -1249,6 +1571,48 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-refinements-detail.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-refinements-detail.png/baseline/sha256"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/desktop-preview",
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-preview.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/desktop-preview/sha256",
+        "path_pointer": "/screenshots/baseline/desktop-preview/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/desktop-qa",
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-qa.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/desktop-qa/sha256",
+        "path_pointer": "/screenshots/baseline/desktop-qa/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-details",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-details.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-details/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-details/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-preview-scrolled",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-preview-scrolled/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-preview-scrolled/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-preview",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-preview/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-preview/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-qa",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-qa.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-qa/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-qa/path"
       }
     ],
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65": [
@@ -1307,6 +1671,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-refinements.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-refinements.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-refinements.png"
       }
     ],
     "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41": [
@@ -1498,6 +1880,78 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-specs.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-specs.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-specs.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-specs.png"
       }
     ],
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111": [
@@ -1556,6 +2010,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-specs.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-specs.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-specs.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-specs.png"
       }
     ],
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": [
@@ -1642,6 +2114,48 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-stories.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-stories.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-stories",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-stories.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-stories.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-stories",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-stories.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-stories.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-stories",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-stories.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-stories.png"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": [
@@ -1672,6 +2186,66 @@
         "source": "installed_comparison",
         "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-detail.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-detail.png/baseline/sha256"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/desktop-activity",
+        "path": "output/playwright/r5-card-collaboration/baseline/desktop-activity.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1desktop-activity.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/desktop-comments",
+        "path": "output/playwright/r5-card-collaboration/baseline/desktop-comments.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1desktop-comments.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/desktop-dependencies",
+        "path": "output/playwright/r5-card-collaboration/baseline/desktop-dependencies.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1desktop-dependencies.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/desktop-qa",
+        "path": "output/playwright/r5-card-collaboration/baseline/desktop-qa.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1desktop-qa.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/desktop-references",
+        "path": "output/playwright/r5-card-collaboration/baseline/desktop-references.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1desktop-references.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-activity",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-activity.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-activity.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-comments",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-comments.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-comments.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-dependencies",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-dependencies.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-dependencies.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-qa",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-qa.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-qa.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-references",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-references.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-references.png"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": [
@@ -1730,6 +2304,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-tasks.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-tasks.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-tasks.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumn:KanbanColumn:107": [
@@ -1788,6 +2380,30 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-tasks.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-tasks.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-tasks.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44": [
@@ -1876,6 +2492,103 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-agents-key-setup.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-agents-key-setup.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-agents-board-access",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-agents-board-access.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-agents-board-access.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-agents-key-setup",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-agents-key-setup.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-agents-key-setup.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-agents-board-access",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-agents-board-access.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-agents-board-access.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-agents-key-setup",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-agents-key-setup.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-agents-key-setup.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-agents-board-access",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-agents-board-access.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-agents-board-access.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-agents-key-setup",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-agents-key-setup.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-agents-key-setup.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-agents-board-access",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-agents-board-access.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-agents-board-access.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-agents-key-setup",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-agents-key-setup.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-agents-key-setup.png"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/dark/desktop-agents-board-access",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-agents-board-access.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/0/images/baseline",
+        "path_pointer": "/image_pairs/0/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/dark/mobile-agents-board-access",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/dark/mobile-agents-board-access.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/3/images/baseline",
+        "path_pointer": "/image_pairs/3/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/dark/mobile-agents-key-setup",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/dark/mobile-agents-key-setup.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/4/images/baseline",
+        "path_pointer": "/image_pairs/4/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/light/desktop-agents-board-access",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/light/desktop-agents-board-access.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/6/images/baseline",
+        "path_pointer": "/image_pairs/6/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/light/desktop-agents-key-setup",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/light/desktop-agents-key-setup.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/7/images/baseline",
+        "path_pointer": "/image_pairs/7/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/light/mobile-agents-board-access",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/light/mobile-agents-board-access.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/9/images/baseline",
+        "path_pointer": "/image_pairs/9/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/light/mobile-agents-key-setup",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/light/mobile-agents-key-setup.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/10/images/baseline",
+        "path_pointer": "/image_pairs/10/paths/baseline"
       }
     ],
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205": [
@@ -1906,6 +2619,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-analytics.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-analytics.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-analytics",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-analytics.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-analytics.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-analytics",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-analytics.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-analytics.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-analytics",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-analytics.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-analytics.png"
       }
     ],
     "ui_components:community:frontend/src/App.tsx#App::154": [
@@ -2076,6 +2807,144 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-tasks.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-tasks.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-specs.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-stories",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-stories.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-stories.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-tasks.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-specs.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-stories",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-stories.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-stories.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-stories",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-stories.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-stories.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
       }
     ],
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49": [
@@ -2106,6 +2975,30 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-dark-board.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-dark-board.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-dark-board.png"
       }
     ],
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": [
@@ -2136,6 +3029,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-design-system.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-design-system.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-design-system",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-design-system.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-design-system.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-design-system",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-design-system.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-design-system.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-design-system",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-design-system.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-design-system.png"
       }
     ],
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85": [
@@ -2166,6 +3077,65 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-guidelines.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-guidelines.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-guidelines",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-guidelines.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-guidelines.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-guidelines",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-guidelines.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-guidelines.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-guidelines",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-guidelines.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-guidelines.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-guidelines",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-guidelines.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-guidelines.png"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/dark/mobile-guidelines",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/dark/mobile-guidelines.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/5/images/baseline",
+        "path_pointer": "/image_pairs/5/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/light/desktop-guidelines",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/light/desktop-guidelines.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/8/images/baseline",
+        "path_pointer": "/image_pairs/8/paths/baseline"
+      },
+      {
+        "view": "r5-settled-guidelines-agents/baseline/light/mobile-guidelines",
+        "path": "output/playwright/r5-settled-guidelines-agents/baseline/light/mobile-guidelines.png",
+        "source": "settled_dialogs",
+        "sha256_pointer": "/image_pairs/11/images/baseline",
+        "path_pointer": "/image_pairs/11/paths/baseline"
+      },
+      {
+        "view": "r5-guidelines-parity/baseline/guideline-board",
+        "path": "output/playwright/r5-guidelines-parity/baseline/guideline-board.png",
+        "source": "guidelines_default_and_board",
+        "sha256_pointer": "/screenshots/tagged/0/sha256",
+        "path_pointer": "/screenshots/tagged/0/path"
+      },
+      {
+        "view": "r5-guidelines-parity/baseline/guideline-default",
+        "path": "output/playwright/r5-guidelines-parity/baseline/guideline-default.png",
+        "source": "guidelines_default_and_board",
+        "sha256_pointer": "/screenshots/tagged/1/sha256",
+        "path_pointer": "/screenshots/tagged/1/path"
       }
     ],
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": [
@@ -2252,6 +3222,72 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-help-governance.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-help-governance.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-help-bug",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help-bug.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-help-bug.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-help-governance",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help-governance.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-help-governance.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-help",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-help.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-help-bug",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-help-bug.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-help-bug.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-help-governance",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-help-governance.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-help-governance.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-help",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-help.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-help.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-help-bug",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help-bug.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-help-bug.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-help-governance",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help-governance.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-help-governance.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-help-bug",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help-bug.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help-bug.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-help-governance",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help-governance.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help-governance.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-help",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help.png"
       }
     ],
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156": [
@@ -2282,6 +3318,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-knowledge-graph.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-knowledge-graph.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-knowledge-graph",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-knowledge-graph.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-knowledge-graph.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-knowledge-graph",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-knowledge-graph.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-knowledge-graph.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-knowledge-graph",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-knowledge-graph.png"
       }
     ],
     "ui_components:community:frontend/src/components/knowledge/GraphControlsPanel.tsx#GraphControlsPanel:GraphControlsPanel:95": [
@@ -2312,6 +3366,30 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-knowledge-graph.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-knowledge-graph.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-knowledge-graph",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-knowledge-graph.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-knowledge-graph.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-knowledge-graph",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-knowledge-graph.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-knowledge-graph.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-knowledge-graph",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-knowledge-graph.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-knowledge-graph",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-knowledge-graph.png"
       }
     ],
     "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#EmptyState:EmptyState:10": [
@@ -2342,6 +3420,24 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-knowledge-graph.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-knowledge-graph.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-knowledge-graph",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-knowledge-graph.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-knowledge-graph.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-knowledge-graph",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-knowledge-graph.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-knowledge-graph.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-knowledge-graph",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-knowledge-graph.png"
       }
     ],
     "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331": [
@@ -2365,6 +3461,30 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-analytics.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-analytics.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-analytics",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-analytics.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-analytics.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-analytics",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-analytics.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-analytics.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-analytics",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-analytics.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-analytics",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-analytics.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-analytics.png"
       }
     ],
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#BoardList::17": [
@@ -2388,6 +3508,30 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-dark-board.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-dark-board.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-dark-board.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-dark-board.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-dark-board.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-dark-board",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-dark-board.png"
       }
     ],
     "ui_components:community:frontend/src/components/shared/ImportExportButtons.tsx#ImportExportButtons:ImportExportButtons:41": [
@@ -2411,6 +3555,425 @@
         "source": "installed_comparison",
         "path_pointer": "/pairs/dark/mobile-design-system.png/baseline/path",
         "sha256_pointer": "/pairs/dark/mobile-design-system.png/baseline/sha256"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-design-system",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-design-system.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-design-system.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-design-system",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-design-system.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-design-system.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-design-system",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-design-system.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-design-system.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-design-system",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-design-system.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-design-system.png"
+      },
+      {
+        "view": "r5-global-default-responsive/baseline/template-actions-320",
+        "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-320.png",
+        "source": "global_template",
+        "sha256_pointer": "/screenshots/baseline_320/sha256",
+        "path_pointer": "/screenshots/baseline_320/path"
+      },
+      {
+        "view": "r5-global-default-responsive/baseline/template-actions-390",
+        "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-390.png",
+        "source": "global_template",
+        "sha256_pointer": "/screenshots/baseline_390/sha256",
+        "path_pointer": "/screenshots/baseline_390/path"
+      },
+      {
+        "view": "r5-global-default-responsive/baseline/template-actions-1440",
+        "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-1440.png",
+        "source": "global_template",
+        "sha256_pointer": "/screenshots/baseline_1440/sha256",
+        "path_pointer": "/screenshots/baseline_1440/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#FlowHealthSettingsPage:FlowHealthSettingsPage:31": [
+      {
+        "view": "r5-flow-health-policy/baseline/desktop-saved",
+        "path": "output/playwright/r5-flow-health-policy/baseline/desktop-saved.png",
+        "source": "flow_health_policy",
+        "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1desktop-saved.png"
+      },
+      {
+        "view": "r5-flow-health-policy/baseline/desktop-override",
+        "path": "output/playwright/r5-flow-health-policy/baseline/desktop-override.png",
+        "source": "flow_health_policy",
+        "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1desktop-override.png"
+      },
+      {
+        "view": "r5-flow-health-policy/baseline/mobile-restarted",
+        "path": "output/playwright/r5-flow-health-policy/baseline/mobile-restarted.png",
+        "source": "flow_health_policy",
+        "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1mobile-restarted.png"
+      },
+      {
+        "view": "r5-flow-health-policy/baseline/mobile-restored",
+        "path": "output/playwright/r5-flow-health-policy/baseline/mobile-restored.png",
+        "source": "flow_health_policy",
+        "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1mobile-restored.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#QueryTimeoutSetting::94": [
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-unconfigured",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-unconfigured.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/0/sha256",
+        "path_pointer": "/editions/baseline/screenshots/0/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-reopened",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-reopened.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/2/sha256",
+        "path_pointer": "/editions/baseline/screenshots/2/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-deselected",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-deselected.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/3/sha256",
+        "path_pointer": "/editions/baseline/screenshots/3/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsSection::63": [
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-unconfigured",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-unconfigured.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/0/sha256",
+        "path_pointer": "/editions/baseline/screenshots/0/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-reopened",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-reopened.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/2/sha256",
+        "path_pointer": "/editions/baseline/screenshots/2/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-deselected",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-deselected.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/3/sha256",
+        "path_pointer": "/editions/baseline/screenshots/3/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggle:SettingsToggle:37": [
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-unconfigured",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-unconfigured.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/0/sha256",
+        "path_pointer": "/editions/baseline/screenshots/0/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-reopened",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-reopened.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/2/sha256",
+        "path_pointer": "/editions/baseline/screenshots/2/path"
+      },
+      {
+        "view": "r5-lint-languages/baseline/lint-languages-deselected",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-deselected.png",
+        "source": "lint_settings",
+        "sha256_pointer": "/editions/baseline/screenshots/3/sha256",
+        "path_pointer": "/editions/baseline/screenshots/3/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24": [
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-specs.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-stories",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-stories.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-stories.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-tasks.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-ideations",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-ideations.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-ideations.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-refinements",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-refinements.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-refinements.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-specs",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-specs.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-specs.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-stories",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-stories.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-stories.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-tasks",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-tasks.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-tasks.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-ideations",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-ideations.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-refinements",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-refinements.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-specs",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-specs.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-stories",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-stories.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-stories.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-tasks",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207": [
+      {
+        "view": "r5-global-default-responsive/baseline/template-actions-320",
+        "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-320.png",
+        "source": "global_template",
+        "sha256_pointer": "/screenshots/baseline_320/sha256",
+        "path_pointer": "/screenshots/baseline_320/path"
+      },
+      {
+        "view": "r5-global-default-responsive/baseline/template-actions-390",
+        "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-390.png",
+        "source": "global_template",
+        "sha256_pointer": "/screenshots/baseline_390/sha256",
+        "path_pointer": "/screenshots/baseline_390/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845": [
+      {
+        "view": "r5-card-collaboration/baseline/desktop-references",
+        "path": "output/playwright/r5-card-collaboration/baseline/desktop-references.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1desktop-references.png"
+      },
+      {
+        "view": "r5-card-collaboration/baseline/mobile-references",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-references.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-references.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#DependenciesSection::3550": [
+      {
+        "view": "r5-card-collaboration/baseline/mobile-dependencies",
+        "path": "output/playwright/r5-card-collaboration/baseline/mobile-dependencies.png",
+        "source": "card_collaboration",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-dependencies.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/refinements/RefinementResourcesPanel.tsx#RefinementResourcesPanel:RefinementResourcesPanel:162": [
+      {
+        "view": "r5-refinement-detail/baseline/desktop-preview",
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-preview.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/desktop-preview/sha256",
+        "path_pointer": "/screenshots/baseline/desktop-preview/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-preview",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-preview/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-preview/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/resources/KnowledgeWorkspace.tsx#KnowledgeWorkspace:KnowledgeWorkspace:116": [
+      {
+        "view": "r5-knowledge-resources/baseline/spec-knowledge",
+        "path": "output/playwright/r5-knowledge-resources/baseline/spec-knowledge.png",
+        "source": "knowledge_workspace",
+        "sha256_pointer": "/screenshots/output~1playwright~1r5-knowledge-resources~1baseline~1spec-knowledge.png"
+      },
+      {
+        "view": "r5-entity-detail-resources/baseline/ideation-knowledge-desktop",
+        "path": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png",
+        "source": "entity_detail_resources",
+        "sha256_pointer": "/entity_detail_acceptance/captures/output~1playwright~1r5-entity-detail-resources~1baseline~1ideation-knowledge-desktop.png"
+      },
+      {
+        "view": "r5-entity-detail-resources/baseline/ideation-knowledge-mobile",
+        "path": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.png",
+        "source": "entity_detail_resources",
+        "sha256_pointer": "/entity_detail_acceptance/captures/output~1playwright~1r5-entity-detail-resources~1baseline~1ideation-knowledge-mobile.png"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/desktop-preview",
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-preview.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/desktop-preview/sha256",
+        "path_pointer": "/screenshots/baseline/desktop-preview/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-preview-scrolled",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-preview-scrolled/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-preview-scrolled/path"
+      },
+      {
+        "view": "r5-refinement-detail/baseline/mobile-preview",
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview.png",
+        "source": "refinement_detail_pair",
+        "sha256_pointer": "/screenshots/baseline/mobile-preview/sha256",
+        "path_pointer": "/screenshots/baseline/mobile-preview/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/shared/MarkdownContent.tsx#MarkdownContent:MarkdownContent:84": [
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-help-governance",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help-governance.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-help-governance.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/desktop-help",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/desktop-help.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-help-bug",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-help-bug.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-help-bug.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-help-governance",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-help-governance.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-help-governance.png"
+      },
+      {
+        "view": "r5-help-about-stage-parity/baseline/mobile-help",
+        "path": "output/playwright/r5-help-about-stage-parity/baseline/mobile-help.png",
+        "source": "help_stage_archive",
+        "sha256_pointer": "/captures/sha256/baseline/mobile-help.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-help-bug",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help-bug.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-help-bug.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-help-governance",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help-governance.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-help-governance.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/desktop-help",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-help.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-help-bug",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help-bug.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help-bug.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-help-governance",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help-governance.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help-governance.png"
+      },
+      {
+        "view": "r5-dark-theme-pair/baseline/mobile-help",
+        "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help.png",
+        "source": "dark_theme",
+        "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help.png"
       }
     ]
   }

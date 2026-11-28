@@ -1104,3 +1104,10 @@ at 390 × 844. The replay logs record the URL.
 [Tagged capture](output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png) ·
 [Lite capture](output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png) ·
 [Browser evidence](inventory/r5-installed-navigation-verification.json).
+
+### Archived tagged captures
+
+Desktop and mobile captures from the installed Community `v0.4.3` now
+link to the declarations that render the recorded stage, menu, dialog or
+panel. The catalog records the source report and checksum for every image.
+[Baseline capture catalog](inventory/ui-baseline-captures.json).
