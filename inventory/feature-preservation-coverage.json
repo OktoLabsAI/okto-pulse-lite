@@ -1665,7 +1665,8 @@
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-graph-browser-and-registry-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-lineage-board-runtime-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/metrics": {
@@ -2730,7 +2731,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-board-runtime-activation-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-kg-worker-recovery-replay.json"
+        "inventory/r5-kg-worker-recovery-replay.json",
+        "inventory/r5-lineage-board-runtime-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-assessments/v2": {

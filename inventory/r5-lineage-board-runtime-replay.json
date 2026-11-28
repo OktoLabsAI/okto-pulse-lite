@@ -1,0 +1,303 @@
+{
+  "scope": "Compare cold activation, graph and Topics reads on copied Lineage and freshly created Boards in the installed editions.",
+  "authority": [
+    "DEFAULT KEEP",
+    "M12",
+    "A62",
+    "A67",
+    "A92"
+  ],
+  "input_commit": "e9fce832a273f544eb6f0075f7b8f209315c3969",
+  "source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "routes": [
+    "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate",
+    "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph"
+  ],
+  "original_stores_used": false,
+  "fixture": "Each installed edition receives a filesystem copy of its previously recorded disposable keyboard fixture. A new Board is created through REST after the initial copied Board probe. Both Boards are read after the same process restart. A separate Lite copy retries on elapsed time only and checks that the store contains the same single Board.",
+  "editions": {
+    "tagged": {
+      "outcomes": {
+        "copied": {
+          "activation": [
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "fresh": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "copied_after_peer": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "fresh_restarted": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "copied_restarted": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        }
+      },
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/baseline/result.json",
+        "sha256": "a0fe859bea5f3f4e0e771cea5802666e25426745b4973062711e5920afd87da2"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/baseline/http.json",
+        "sha256": "501dd73e6bfdd64e1d3054ee9a4924a2844b9354d4c40deb2e8c8ae81ea08346"
+      }
+    },
+    "lite": {
+      "outcomes": {
+        "copied": {
+          "activation": [
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "fresh": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "copied_after_peer": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "fresh_restarted": {
+          "activation": [
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        },
+        "copied_restarted": {
+          "activation": [
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 503,
+              "code": "board_runtime_busy",
+              "retry_after": "1"
+            },
+            {
+              "status": 200,
+              "code": null,
+              "retry_after": null
+            }
+          ],
+          "graph": 200,
+          "topics": 200
+        }
+      },
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/lite/result.json",
+        "sha256": "f6768af3c6a409bc64aca4583713104d149d2c7bf7968a5015654c75f2bc59f3"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/lite/http.json",
+        "sha256": "8a44c8a4923c6780e7e3eec1e50a37c416c19a4e40c59d4129fbbc3f9e05335e"
+      }
+    }
+  },
+  "elapsed_control": {
+    "initial": [
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      }
+    ],
+    "probes": [
+      {
+        "scheduled_seconds": 15,
+        "elapsed_seconds": 20.213,
+        "status": 200
+      }
+    ],
+    "graph": 200,
+    "topics": 200,
+    "result": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/lite-elapsed/result.json",
+      "sha256": "767557a29d7117ef7b2a5fddbe947dde86f7e2fdbbb37df89feca5e0b0401a0b"
+    },
+    "http": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/lite-elapsed/http.json",
+      "sha256": "f978a6309ae4f5badd7a50e61d3cccc46ef7e11d987bd09059cff54d8119f699"
+    }
+  },
+  "installation_smoke": {
+    "result": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/smoke-release.log",
+      "sha256": "9364b6f465847615d2857cae678482a7a9350aa10a94613a76e480145f4c56a8"
+    },
+    "runner": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/scripts/smoke_lite_wheel.py",
+      "sha256": "f1ff121ee1ff88285c6eb63aa7f10e17f4ac9182c75a4fa3956e1779beffda0a"
+    },
+    "server_logs": {
+      "1": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/smoke-release/serve-1.log",
+        "sha256": "91db204191a1e2b3e329db43e04860739b13d384bd5650744d6ebb08b39c6815"
+      },
+      "2": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/smoke-release/serve-2.log",
+        "sha256": "a982b78cc182a653a8948e5c97a6fa97dbe4cd4e032778188e3c160fa772861d"
+      },
+      "3": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/smoke-release/serve-3.log",
+        "sha256": "86366ff3b24d73d2650c134da39ff4238f947aa8af4f537830e640e928fd71e9"
+      }
+    },
+    "manifest": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/smoke-release/backups/complete/manifest.json",
+      "sha256": "77c74d5e16fd782e8875ee7418de1c29c6981d621760e97ce4d16642809e7e99"
+    },
+    "restored_upload": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/smoke-release/recovered-home/uploads/local-smoke-fixture.bin",
+      "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/replay.py",
+      "sha256": "da3f44ff78ecc01bd5f8deccc63e9af8fba13891855a89b62fa6c3ff027dce0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-runtime-e9fce832/elapsed.py",
+      "sha256": "fadb18216111512870f530f2474ad3ec66d05afb02023acd3cca572e75a75018"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    },
+    {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/scripts/seed_lineage_fixture.py",
+      "sha256": "0cc03600429e4b617eb9b7d293b6bbab112ac1735cee470579aede24126423bc"
+    }
+  ]
+}

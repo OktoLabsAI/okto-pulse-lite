@@ -13,7 +13,7 @@ from verify_lite_frontend_test_qualification import (
     passing_cases, reconcile_case_timeouts, records, verify_terminal_log,
 )
 from verify_lite_standard_followups import require, verify_file
-from verify_lite_lineage_keyboard import FILES as LINEAGE_FILES, REPORT as LINEAGE_REPORT
+from verify_lite_lineage_keyboard import FILES as LINEAGE_FILES, NODE_REPORT, REPORT as LINEAGE_REPORT
 from verify_lite_standard_qualification import observe_junit
 from verify_lite_target_receipt_rest import MODULES as RECEIPT_MODULES, TEST as RECEIPT_TEST
 
@@ -24,6 +24,11 @@ LATEST = "inventory/r5-excalidraw-import-keyboard.json"
 QUALIFICATION = "inventory/r5-installed-release-qualification.json"
 LINEAGE_RELEASE = "inventory/r5-lineage-wheel-release-qualification.json"
 RESTORED_GRAPH = "inventory/r5-restored-graph-activation-replay.json"
+LINEAGE_RUNTIME = "inventory/r5-lineage-board-runtime-replay.json"
+LINEAGE_RUNTIME_ROUTES = (
+    "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate",
+    "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph",
+)
 DIST = "pulse_lite/frontend_dist/"
 DIST_INFO = "okto_pulse_lite-0.4.3.dist-info/"
 SOURCE_AUTHORITIES = {
@@ -381,6 +386,104 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
                 and diagrams["candidate_bundle_git_tree"] == git("rev-parse", f"{current}:src/pulse_lite/frontend_dist").decode().strip()
                 and len(diagrams["resources"]) == metrics["diagram_modules"], "Current pinned source or UI audit changed")
     return metrics
+
+
+def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
+    replay = read(root / LINEAGE_RUNTIME)
+    release = read(root / NODE_REPORT)
+    tagged = read(root / "inventory/r5-spec-missing-link-policy-restart.json")
+    require(replay["wheel"] == release["wheel"] and replay["source_commit"] == release["product_commit"]
+            and replay["tagged_wheels"] == tagged["tagged_wheels"] and replay["tagged_commits"] == tagged["tagged_commits"]
+            and replay["original_stores_used"] is False and set(replay["editions"]) == {"tagged", "lite"},
+            "Unexpected Lineage activation release or store")
+    require(replay["routes"] == list(LINEAGE_RUNTIME_ROUTES)
+            and all(matrix[identity]["disposition"] == "KEEP" and LINEAGE_RUNTIME in entries[identity]["evidence"]
+                    for identity in LINEAGE_RUNTIME_ROUTES), "Missing unchanged activation and graph route evidence")
+    ready = {"status": 200, "code": None, "retry_after": None}
+    busy = {"status": 503, "code": "board_runtime_busy", "retry_after": "1"}
+    success = {"activation": [ready], "graph": 200, "topics": 200}
+    for edition, capture in replay["editions"].items():
+        outcomes = {"copied": {**success, "activation": [busy] * 4}, "fresh": success,
+                    "copied_after_peer": success, "fresh_restarted": success,
+                    "copied_restarted": success if edition == "tagged" else {**success, "activation": [busy, busy, ready]}}
+        require(capture["outcomes"] == outcomes, f"Unexpected copied or fresh Board decisions in {edition}")
+        if verify_artifacts:
+            result = read(verify_file(root, capture["result"]))
+            raw = read(verify_file(root, capture["http"]))
+            packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
+            require([item["proof"] for item in result["packages"]] == packages
+                    and all(item["package_members"] > 0 for item in result["packages"])
+                    and result["original_stores_used"] is False and result["copied_graph_marker"]["generation"] == "generation-1"
+                    and result["copied_relational_before"] == result["copied_relational_after"] == result["source_relational_after"]
+                    and all(result[key] == expected for key, expected in outcomes.items()),
+                    f"Unexpected Lineage fixture, graph marker or results in {edition}")
+            require(raw["copied.board"]["status"] == 200 and raw["fresh.board"]["status"] == 201
+                    and raw["copied.board"]["body"]["id"] != raw["fresh.board"]["body"]["id"],
+                    f"Copied and fresh Board were not distinct in {edition}")
+            for phase, expected in outcomes.items():
+                board = raw["fresh.board" if phase.startswith("fresh") else "copied.board"]["body"]["id"]
+                for attempt, status in enumerate(expected["activation"], 1):
+                    response = raw[f"{phase}.activate.{attempt}"]
+                    require(response["status"] == status["status"] and response["retry_after"] == status["retry_after"],
+                            f"Activation wire status differs in {edition} {phase}")
+                    require(response["body"] == {"board_id": board, "state": "ready"} if status == ready else
+                            response["body"]["detail"]["code"] == busy["code"] and response["body"]["detail"]["retryable"] is True,
+                            f"Activation wire decision differs in {edition} {phase}")
+                graph, topics = raw[f"{phase}.graph"], raw[f"{phase}.topics"]
+                expected_nodes = 0 if phase.startswith("fresh") else 1
+                require(graph["status"] == topics["status"] == 200 and len(graph["body"]["nodes"]) == expected_nodes
+                        and graph["body"]["metadata"]["edge_read_status"] == "ok"
+                        and graph["body"]["metadata"]["edge_tables_failed"] == 0,
+                        f"Graph or Topics read changed in {edition} {phase}")
+    elapsed = replay["elapsed_control"]
+    require(elapsed["initial"] == [busy] * 4 and elapsed["graph"] == elapsed["topics"] == 200
+            and len(elapsed["probes"]) == 1 and elapsed["probes"][0]["scheduled_seconds"] == 15
+            and elapsed["probes"][0]["elapsed_seconds"] >= 15 and elapsed["probes"][0]["status"] == 200,
+            "The elapsed activation control did not recover within the observed probe")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        observed = read(verify_file(root, elapsed["result"]))
+        wire = read(verify_file(root, elapsed["http"]))
+        require(observed["original_stores_used"] is False and [item["proof"] for item in observed["packages"]] == [replay["wheel"]]
+                and observed["before_sha256"] == observed["after_sha256"] == observed["source_after_sha256"]
+                and all(observed[key] == elapsed[key] for key in ("initial", "probes", "graph", "topics")),
+                "The elapsed activation control changed the release, timings or copied records")
+        response = wire["copied.wait_15"]
+        board = wire["copied.board"]["body"]["id"]
+        expected_calls = {"copied.board", "copied.wait_15", "copied.graph", "copied.topics"}
+        expected_calls.update(f"copied.activate.{attempt}" for attempt in range(1, 5))
+        require(set(wire) == expected_calls and response["status"] == 200
+                and response["body"] == {"board_id": board, "state": "ready"}
+                and wire["copied.graph"]["status"] == wire["copied.topics"]["status"] == 200,
+                "The retry relied on a second Board or failed to recover graph reads")
+        smoke = replay["installation_smoke"]
+        installed = read(verify_file(root, smoke["result"]))
+        require(installed["provenance"]["wheel_sha256"] == replay["wheel"]["sha256"]
+                and all(installed[phase] is True for phase in ("init", "restart", "sqlite_backup_verified",
+                                                               "full_backup_verified", "full_backup_restored")),
+                "The current Lineage wheel did not pass init, restart and complete restore")
+        runtime = installed["runtime"]
+        require(len(set(runtime["boards"])) == 2 and runtime["tools"] == 19 and runtime["resources"] == 8
+                and all(runtime[field] is True for field in ("board_graph_ready", "created_project_graph_ready",
+                                                              "local_operator_topic_persisted", "authenticated_project_read")),
+                "The restored runtime did not recover both Boards, Topics and the authenticated MCP read")
+        manifest = read(verify_file(root, smoke["manifest"]))
+        upload = verify_file(root, smoke["restored_upload"])
+        require(manifest["sha256"][f"uploads/{upload.name}"] == smoke["restored_upload"]["sha256"]
+                and len(manifest["sha256"]) == installed["backup_source_files"],
+                "The restored upload does not match the complete backup manifest")
+        require(set(smoke["server_logs"]) == {"1", "2", "3"}, "Missing startup, restart or restored server log")
+        for phase, proof in smoke["server_logs"].items():
+            server = verify_file(root, proof).read_text(encoding="utf-8-sig", errors="replace")
+            activations = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" (\d+)', server)
+            reads = re.findall(r'GET /api/v1/kg/boards/([^/]+)/graph HTTP/1\.1" 200', server)
+            require({board for board, status in activations if status == "200"} == set(runtime["boards"])
+                    and set(reads) == set(runtime["boards"]), f"Missing successful installed graph reads at phase {phase}")
+        verify_file(root, smoke["runner"])
+    return {"editions": 2, "typed_busy_per_first_copied_board": 4, "fresh_first_attempt_ready": 2,
+            "successful_graph_reads_per_edition": 5, "elapsed_control_ready_seconds": elapsed["probes"][0]["elapsed_seconds"],
+            "fresh_restart_and_restore_verified": True}
 
 
 def verify_restored_graph_activation(root, *, verify_artifacts):

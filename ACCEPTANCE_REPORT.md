@@ -7978,3 +7978,25 @@ activation and proceeded through the existing fallback. Lineage and
 the selected entity still loaded through their REST routes.
 A62 remains partial across the wider interface.
 [Lineage node keyboard evidence](inventory/r5-lineage-node-keyboard-verification.json).
+
+### Cold activation of the Lineage fixture
+
+Both installed editions returned four `board_runtime_busy` responses
+with `Retry-After: 1` when opening filesystem copies of the Lineage
+Board. The graph and Topics reads were available during that sequence.
+A Board created through REST reached ready on its first activation in
+each edition, including after restart. After restarting, the copied
+Board was ready on the first attempt in the tag and on the third in Lite.
+
+In the Lite control, the copy still contained only the original Board.
+The retry scheduled 15 seconds after the first activation began
+returned ready at 20.2 seconds. Its graph and Topics remained readable,
+and both copies of the relational fixture retained the same digest.
+The initial four-attempt window can expire before the cold copy is ready.
+
+The latest Lite wheel also passed the installed check from a fresh home
+through restart and full backup restoration. Both Board graphs reopened
+on all three starts. The saved Topic, authenticated MCP read and restored
+upload matched the recorded results. The full backup manifest covered
+1,789 files. A92 remains pending.
+[Installed Board activation replay](inventory/r5-lineage-board-runtime-replay.json).
