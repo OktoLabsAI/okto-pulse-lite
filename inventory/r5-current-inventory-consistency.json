@@ -268,10 +268,18 @@
       "added": 6,
       "total": 84
     },
-    "ui_baseline_capture_bindings": 64,
-    "ui_baseline_capture_files": 44,
-    "ui_report_links": 128,
-    "ui_report_screenshots": 844,
+    "ui_baseline_capture_bindings": 82,
+    "ui_baseline_capture_files": 68,
+    "ui_baseline_additional_capture_bindings": 17,
+    "ui_report_links": 130,
+    "ui_report_screenshots": 864,
+    "stage_creation_visual_pair": {
+      "paired_forms": 5,
+      "viewports": 2,
+      "image_pairs": 10,
+      "identical_pairs": 9,
+      "identical_form_crops": 10
+    },
     "relational_models": 168,
     "relational_tables": 168,
     "relational_columns": 2250,

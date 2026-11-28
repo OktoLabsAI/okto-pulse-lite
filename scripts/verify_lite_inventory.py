@@ -84,6 +84,7 @@ from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_
 from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
 from verify_lite_bug_learning_board_policy import verify_bug_learning_board_policy
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
+from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
@@ -1396,7 +1397,18 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
     require_fields("UI capture catalog", catalog, {"baseline_commit": pinned})
     entries = catalog["entries"]
     same_ids("UI capture bindings", entries, (key for key, row in ui.items() if row["screenshot_baseline"]))
-    same_ids("UI capture reports", catalog["sources"], (row["source"] for row in entries.values()))
+    additional = catalog.get("additional_captures", {})
+    if missing := additional.keys() - entries.keys():
+        raise ValueError(f"Additional UI captures lack a primary declaration: {sorted(missing)}")
+    references = [(identity, entry) for identity, entry in entries.items()]
+    for identity, views in additional.items():
+        primary = entries[identity]["path"]
+        view_names = {entry["view"] for entry in views}
+        view_paths = {entry["path"] for entry in views}
+        if not views or "" in view_names or len(view_names) != len(views) or len(view_paths) != len(views) or primary in view_paths:
+            raise ValueError(f"Missing or duplicate UI views for {identity}")
+        references.extend((identity, entry) for entry in views)
+    same_ids("UI capture reports", catalog["sources"], (entry["source"] for _, entry in references))
 
     sources = {}
     for name, record in catalog["sources"].items():
@@ -1411,6 +1423,8 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
 
     hashes = {}
     for identity, entry in entries.items():
+        require_fields(identity, ui[identity], {"screenshot_baseline": entry["path"]})
+    for identity, entry in references:
         capture = entry["path"]
         relative = Path(capture)
         path = (root / relative).resolve()
@@ -1419,12 +1433,11 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         )
         tagged_capture = (
             relative.parent.name == "tag"
-            and entry.get("path_pointer", "").startswith("/screenshots/tag/")
+            and entry.get("path_pointer", "").startswith(("/screenshots/tag/", "/paired_browser/tag/screenshots/"))
         )
         if (not path.is_relative_to(root) or relative.parts[:2] != ("output", "playwright")
                 or not (baseline_folder or tagged_capture) or path.suffix != ".png"):
             raise ValueError(f"Invalid baseline screenshot path for {identity}: {capture}")
-        require_fields(identity, ui[identity], {"screenshot_baseline": capture})
         source = sources[entry["source"]]
         if "path_pointer" in entry and json_pointer(source, entry["path_pointer"]) != capture:
             raise ValueError(f"Screenshot differs from its tagged evidence path: {capture}")
@@ -1433,7 +1446,11 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
                 hashes[capture] = file_digest(image, "sha256").hexdigest()
         if hashes[capture] != json_pointer(source, entry["sha256_pointer"]):
             raise ValueError(f"Baseline UI screenshot checksum disagrees with its report: {capture}")
-    return {"ui_baseline_capture_bindings": len(entries), "ui_baseline_capture_files": len(hashes)}
+    return {
+        "ui_baseline_capture_bindings": len(entries),
+        "ui_baseline_capture_files": len(hashes),
+        "ui_baseline_additional_capture_bindings": len(references) - len(entries),
+    }
 
 
 def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
@@ -2715,7 +2732,12 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         file_id = f"files:community:{row['path']}"
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
     ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
-    ui_screenshots = verify_ui_report_screenshots(root, document("ui-screenshot-artifacts.json"))
+    ui_screenshot_index = document("ui-screenshot-artifacts.json")
+    ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
+    stage_creation_visual_pair = verify_stage_creation_visual_pair(
+        root, ui_screenshot_index["screenshots"], {"core": pinned, "community": pinned_community},
+        verify_artifacts=verify_replay_artifacts,
+    )
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
     domain_enums = verify_domain_enums(snapshots["domain"], matrix)
     additions = {key for key, row in matrix.items() if row["repository"] == "lite"}
@@ -2967,6 +2989,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "sdlc_transition_counts": sdlc_census["transition_counts"],
             **ui_captures,
             **ui_screenshots,
+            "stage_creation_visual_pair": stage_creation_visual_pair,
             **relational_domain,
             "domain_enums": domain_enums,
             "domain_pydantic": pydantic_domain,

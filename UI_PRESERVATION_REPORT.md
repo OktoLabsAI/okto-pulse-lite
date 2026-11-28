@@ -1006,3 +1006,18 @@ while open. At desktop and narrow widths, Tab stays in the confirmation,
 and Escape or Keep spec returns focus to Cancelled. The Spec state
 remains unchanged when the user dismisses the confirmation.
 [Browser results and screenshots](inventory/r5-spec-cancellation-keyboard-verification.json).
+
+
+### Stage creation forms
+
+Chromium opened and dismissed New Story, Ideation, Refinement, Spec and
+Card in the tagged and current installed applications at 1440 × 960 and
+390 × 844. Neither browser submitted a create operation. The five
+collections read back unchanged. All ten form crops matched pixel for
+pixel in light theme. Nine full screenshots matched. The desktop Card
+screenshot differed in the Kanban backdrop outside the dialog. The
+inventory also links the tagged dependency directions, revision
+history, lint language settings and About views to their declarations.
+[Tagged captures](output/playwright/r5-stage-creation-visual-pair/baseline) ·
+[Lite captures](output/playwright/r5-stage-creation-visual-pair/lite) ·
+[Comparison and test evidence](inventory/r5-stage-creation-visual-pair.json).

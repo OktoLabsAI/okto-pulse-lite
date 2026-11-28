@@ -69,6 +69,30 @@
     "legacy_architecture_pair": {
       "report": "inventory/r5-architecture-legacy-pair-verification.json",
       "commit_pointer": "/baseline/community_commit"
+    },
+    "installed_comparison": {
+      "report": "inventory/r5-installed-visual-comparison.json",
+      "commit_pointer": "/baseline/community"
+    },
+    "cross_references": {
+      "report": "inventory/r5-cross-reference-verification.json",
+      "commit_pointer": "/baseline/community"
+    },
+    "lint_settings": {
+      "report": "inventory/r5-lint-language-board-verification.json",
+      "commit_pointer": "/baseline/community"
+    },
+    "board_tabs": {
+      "report": "inventory/r5-board-tab-navigation-verification.json",
+      "commit_pointer": "/pinned/community_commit"
+    },
+    "native_activity": {
+      "report": "inventory/r5-native-activity-preservation.json",
+      "commit_pointer": "/baseline/community_v0.4.3"
+    },
+    "creation_forms": {
+      "report": "inventory/r5-stage-creation-visual-pair.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -408,6 +432,249 @@
       "source": "legacy_architecture_pair",
       "path_pointer": "/screenshots/tag/fullscreen-1440/path",
       "sha256_pointer": "/screenshots/tag/fullscreen-1440/sha256"
+    },
+    "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#IdeationReferencesPanel:IdeationReferencesPanel:218": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/ideation-references.png",
+      "path": "output/playwright/r5-cross-reference/baseline/ideation-references.png"
+    },
+    "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#ReferenceSection::48": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/ideation-references.png",
+      "path": "output/playwright/r5-cross-reference/baseline/ideation-references.png"
+    },
+    "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#StoryReference::77": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/ideation-references.png",
+      "path": "output/playwright/r5-cross-reference/baseline/ideation-references.png"
+    },
+    "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#RefinementReference::124": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/ideation-references.png",
+      "path": "output/playwright/r5-cross-reference/baseline/ideation-references.png"
+    },
+    "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#RefinementReferencesPanel:RefinementReferencesPanel:132": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/refinement-derived-spec.png",
+      "path": "output/playwright/r5-cross-reference/baseline/refinement-derived-spec.png"
+    },
+    "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#SpecReference::47": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/refinement-derived-spec.png",
+      "path": "output/playwright/r5-cross-reference/baseline/refinement-derived-spec.png"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/spec-prerequisite-link.png",
+      "path": "output/playwright/r5-cross-reference/baseline/spec-prerequisite-link.png"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#DependencyRow::664": {
+      "source": "cross_references",
+      "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/spec-prerequisite-link.png",
+      "path": "output/playwright/r5-cross-reference/baseline/spec-prerequisite-link.png"
+    },
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsSection::63": {
+      "source": "lint_settings",
+      "path_pointer": "/editions/baseline/screenshots/1/path",
+      "sha256_pointer": "/editions/baseline/screenshots/1/sha256",
+      "path": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png"
+    },
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#QueryTimeoutSetting::94": {
+      "source": "lint_settings",
+      "path_pointer": "/editions/baseline/screenshots/1/path",
+      "sha256_pointer": "/editions/baseline/screenshots/1/sha256",
+      "path": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png"
+    },
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggle:SettingsToggle:37": {
+      "source": "lint_settings",
+      "path_pointer": "/editions/baseline/screenshots/1/path",
+      "sha256_pointer": "/editions/baseline/screenshots/1/sha256",
+      "path": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecModal.tsx#HistoryTab::833": {
+      "source": "native_activity",
+      "path_pointer": "/paired_browser/tag/screenshots/0/path",
+      "sha256_pointer": "/paired_browser/tag/screenshots/0/sha256",
+      "path": "output/playwright/r5-native-activity/tag/native-spec-activity.png"
+    },
+    "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#ActivityHistoryList:ActivityHistoryList:69": {
+      "source": "native_activity",
+      "path_pointer": "/paired_browser/tag/screenshots/0/path",
+      "sha256_pointer": "/paired_browser/tag/screenshots/0/sha256",
+      "path": "output/playwright/r5-native-activity/tag/native-spec-activity.png"
+    },
+    "ui_components:community:frontend/src/components/shared/ActivityLogList.tsx#ActivityLogList:ActivityLogList:133": {
+      "source": "native_activity",
+      "path_pointer": "/paired_browser/tag/screenshots/1/path",
+      "sha256_pointer": "/paired_browser/tag/screenshots/1/sha256",
+      "path": "output/playwright/r5-native-activity/tag/native-card-activity.png"
+    },
+    "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModal:CreateIdeationModal:18": {
+      "source": "creation_forms",
+      "path_pointer": "/pairs/ideation/desktop/baseline/path",
+      "sha256_pointer": "/pairs/ideation/desktop/baseline/sha256",
+      "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png"
+    },
+    "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModal:CreateRefinementModal:88": {
+      "source": "creation_forms",
+      "path_pointer": "/pairs/refinement/desktop/baseline/path",
+      "sha256_pointer": "/pairs/refinement/desktop/baseline/sha256",
+      "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png"
+    },
+    "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModal:CreateSpecModal:87": {
+      "source": "creation_forms",
+      "path_pointer": "/pairs/spec/desktop/baseline/path",
+      "sha256_pointer": "/pairs/spec/desktop/baseline/sha256",
+      "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png"
+    },
+    "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44": {
+      "source": "creation_forms",
+      "path_pointer": "/pairs/card/desktop/baseline/path",
+      "sha256_pointer": "/pairs/card/desktop/baseline/sha256",
+      "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png"
     }
+  },
+  "additional_captures": {
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812": [
+      {
+        "view": "Required by",
+        "source": "cross_references",
+        "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/prerequisite-required-by.png",
+        "path": "output/playwright/r5-cross-reference/baseline/prerequisite-required-by.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModal:StoryModal:92": [
+      {
+        "view": "Linked Ideation",
+        "source": "cross_references",
+        "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/story-linked-ideation.png",
+        "path": "output/playwright/r5-cross-reference/baseline/story-linked-ideation.png"
+      },
+      {
+        "view": "Create Story desktop",
+        "source": "creation_forms",
+        "path_pointer": "/pairs/story/desktop/baseline/path",
+        "sha256_pointer": "/pairs/story/desktop/baseline/sha256",
+        "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-story.png"
+      },
+      {
+        "view": "Create Story mobile",
+        "source": "creation_forms",
+        "path_pointer": "/pairs/story/mobile/baseline/path",
+        "sha256_pointer": "/pairs/story/mobile/baseline/sha256",
+        "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": [
+      {
+        "view": "Spec dependency details",
+        "source": "cross_references",
+        "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/spec-prerequisite-link.png",
+        "path": "output/playwright/r5-cross-reference/baseline/spec-prerequisite-link.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": [
+      {
+        "view": "Requirement lint languages",
+        "source": "lint_settings",
+        "path_pointer": "/editions/baseline/screenshots/1/path",
+        "sha256_pointer": "/editions/baseline/screenshots/1/sha256",
+        "path": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": [
+      {
+        "view": "Board settings tabs on mobile",
+        "source": "board_tabs",
+        "path_pointer": "/screenshots/baseline_mobile/path",
+        "sha256_pointer": "/screenshots/baseline_mobile/sha256",
+        "path": "output/playwright/r5-board-tab-navigation/baseline/mobile-board-tabs.png"
+      },
+      {
+        "view": "About desktop",
+        "source": "installed_comparison",
+        "path_pointer": "/pairs/light/desktop-about.png/baseline/path",
+        "sha256_pointer": "/pairs/light/desktop-about.png/baseline/sha256",
+        "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-about.png"
+      },
+      {
+        "view": "About mobile",
+        "source": "installed_comparison",
+        "path_pointer": "/pairs/light/mobile-about.png/baseline/path",
+        "sha256_pointer": "/pairs/light/mobile-about.png/baseline/sha256",
+        "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-about.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698": [
+      {
+        "view": "Populated mobile view",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-qa.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-qa.png/baseline/sha256",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-qa.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773": [
+      {
+        "view": "Populated mobile view",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-comments.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-comments.png/baseline/sha256",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-comments.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365": [
+      {
+        "view": "Spec and policy readiness",
+        "source": "analytics",
+        "sha256_pointer": "/tagged/screenshots/output~1playwright~1r5-analytics-preservation~1baseline~1readiness.png",
+        "path": "output/playwright/r5-analytics-preservation/baseline/readiness.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ActivityTab::4537": [
+      {
+        "view": "Expanded revision history",
+        "source": "native_activity",
+        "path_pointer": "/paired_browser/tag/screenshots/1/path",
+        "sha256_pointer": "/paired_browser/tag/screenshots/1/sha256",
+        "path": "output/playwright/r5-native-activity/tag/native-card-activity.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModal:CreateIdeationModal:18": [
+      {
+        "view": "Create Ideation mobile",
+        "source": "creation_forms",
+        "path_pointer": "/pairs/ideation/mobile/baseline/path",
+        "sha256_pointer": "/pairs/ideation/mobile/baseline/sha256",
+        "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-ideation.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModal:CreateRefinementModal:88": [
+      {
+        "view": "Create Refinement mobile",
+        "source": "creation_forms",
+        "path_pointer": "/pairs/refinement/mobile/baseline/path",
+        "sha256_pointer": "/pairs/refinement/mobile/baseline/sha256",
+        "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-refinement.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModal:CreateSpecModal:87": [
+      {
+        "view": "Create Spec mobile",
+        "source": "creation_forms",
+        "path_pointer": "/pairs/spec/mobile/baseline/path",
+        "sha256_pointer": "/pairs/spec/mobile/baseline/sha256",
+        "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-spec.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44": [
+      {
+        "view": "Create Card mobile",
+        "source": "creation_forms",
+        "path_pointer": "/pairs/card/mobile/baseline/path",
+        "sha256_pointer": "/pairs/card/mobile/baseline/sha256",
+        "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png"
+      }
+    ]
   }
 }

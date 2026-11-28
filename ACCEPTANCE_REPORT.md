@@ -7455,3 +7455,18 @@ preserved the Spec revision and mockup list. An edit with evidence for
 the pinned revision persisted, and the Off control Board still admitted
 an unbound mockup. The wider A16 criterion remains partial.
 [Installed gate replay](inventory/r5-design-system-gate-restart-parity.json).
+
+
+### Tagged UI declaration captures
+
+Fourteen additional tagged declarations now have reviewed primary captures
+from the dependency and reference views, revision history and Board
+settings. The inventory records distinct views for existing declarations,
+including desktop and mobile About and the reverse dependency direction.
+The paired creation form captures show all five forms at both widths.
+The browser opened and dismissed them without writing entities. The screenshots
+are linked to the original declaration and checked against the tagged
+evidence and capture hash. A02 remains partial for the rest of the
+rendered inventory.
+[Tagged declaration captures](inventory/ui-baseline-captures.json) ·
+[Creation form comparison](inventory/r5-stage-creation-visual-pair.json).

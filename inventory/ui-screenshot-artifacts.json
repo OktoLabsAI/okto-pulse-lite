@@ -1103,6 +1103,30 @@
       "output/playwright/r5-architecture-legacy-pair/lite/embedded-390.png",
       "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-1440.png",
       "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-390.png"
+    ],
+    "output/playwright/r5-stage-creation-visual-pair/baseline": [
+      "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-story.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-ideation.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-refinement.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-spec.png",
+      "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png"
+    ],
+    "output/playwright/r5-stage-creation-visual-pair/lite": [
+      "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-card.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-ideation.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-refinement.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-spec.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-story.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-card.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-ideation.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-refinement.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-spec.png",
+      "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-story.png"
     ]
   },
   "screenshots": {
@@ -5323,6 +5347,106 @@
     },
     "output/playwright/r5-architecture-legacy-pair/lite/details-390.png": {
       "sha256": "1b40f58114fe633d9c36e30c206b7fe7ef7d858a5175a092ad91d361562b28a0",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-story.png": {
+      "sha256": "b8532185a3255a133e0772655926571abb8667d586680f45b8a0f69fe94a3707",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png": {
+      "sha256": "83f587b13d41a687c1887ef78d11a5c4fd6051cfaa53694d4fa0fe8bea0cd277",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png": {
+      "sha256": "bdee50f51ed3c332ce474fc390269e8350d8abf64e689dc415f01615cd622efd",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-ideation.png": {
+      "sha256": "f5b42160df3640291be39e967e63bf090719f52dee25e5ecad66f6887359cef2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png": {
+      "sha256": "43cb03110cce78db7fe73fe4e09e02da46eba074b0526b148cd6513b8d97dfac",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-refinement.png": {
+      "sha256": "773af960ce1cce025edd63c41bc4fe6d877e08f4548525d34c6b367ba77eeab1",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png": {
+      "sha256": "ff2cb671c33746fa1deaae3ec227e9bb67de05c51eaed9f2be8019aa8cfe56a1",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-spec.png": {
+      "sha256": "511f8a6207c9cde8be02bec918e6eb3337d67b0555b06ba844cc9322ac5b7f1a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png": {
+      "sha256": "7eb170679df09b10bf499c7945c2d7eae23226d2b91ef585a98b1e1219b3c2d6",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png": {
+      "sha256": "25c330e72effb83c59b8e1043f4390817c4cfd17bfc78e26f8be1cf99ce01ad5",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-story.png": {
+      "sha256": "b8532185a3255a133e0772655926571abb8667d586680f45b8a0f69fe94a3707",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-story.png": {
+      "sha256": "83f587b13d41a687c1887ef78d11a5c4fd6051cfaa53694d4fa0fe8bea0cd277",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-ideation.png": {
+      "sha256": "bdee50f51ed3c332ce474fc390269e8350d8abf64e689dc415f01615cd622efd",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-ideation.png": {
+      "sha256": "f5b42160df3640291be39e967e63bf090719f52dee25e5ecad66f6887359cef2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-refinement.png": {
+      "sha256": "43cb03110cce78db7fe73fe4e09e02da46eba074b0526b148cd6513b8d97dfac",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-refinement.png": {
+      "sha256": "773af960ce1cce025edd63c41bc4fe6d877e08f4548525d34c6b367ba77eeab1",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-spec.png": {
+      "sha256": "ff2cb671c33746fa1deaae3ec227e9bb67de05c51eaed9f2be8019aa8cfe56a1",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-spec.png": {
+      "sha256": "511f8a6207c9cde8be02bec918e6eb3337d67b0555b06ba844cc9322ac5b7f1a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-card.png": {
+      "sha256": "b403df7c478ac2eb114dfb264c39db09adc9510170da3c4e0f24ed9580b3a93d",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-card.png": {
+      "sha256": "25c330e72effb83c59b8e1043f4390817c4cfd17bfc78e26f8be1cf99ce01ad5",
       "width": 390,
       "height": 844
     }
