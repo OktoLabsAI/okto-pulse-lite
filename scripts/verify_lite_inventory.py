@@ -139,6 +139,7 @@ UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 UI_NAVIGATION = "inventory/r5-ui-navigation-inventory.json"
 UI_NAVIGATION_RUNTIME = "inventory/r5-installed-navigation-verification.json"
+FRONTEND_INVENTORY_REPLAY = "inventory/r5-tagged-frontend-inventory-replay.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verification.json"
@@ -1614,6 +1615,53 @@ def json_pointer(document, pointer: str):
         key = part.replace("~1", "/").replace("~0", "~")
         document = document[int(key)] if isinstance(document, list) else document[key]
     return document
+
+
+def verify_frontend_inventory_replay(root, ui, entries, *, verify_artifacts):
+    report = json.loads((root / FRONTEND_INVENTORY_REPLAY).read_bytes())
+    runner = "scripts/verify_lite_frontend_inventory.py"
+    workflow = ".github/workflows/ci.yml"
+    same_ids("Tagged frontend replay evidence links", {f"files:lite:{runner}", f"files:community:{workflow}"},
+             (identity for identity, entry in entries.items() if FRONTEND_INVENTORY_REPLAY in entry["evidence"]))
+    pinned = BASELINES["community"]
+    replay = report["replay"]
+    require_fields("Tagged frontend inventory", replay, {
+        "community_commit": pinned[1], "community_git_tree": pinned[2],
+        "frontend_git_tree": git("rev-parse", f"{pinned[1]}:frontend").decode().strip(),
+    })
+    require_fields("Tagged frontend declarations", replay["extractor"], {
+        "ui_surfaces": len(ui), "baseline_capture_bindings": sum(bool(row["screenshot_baseline"]) for row in ui.values()),
+        "test_declarations": replay["counts"]["frontend_tests.csv"],
+    })
+    require_fields("UI catalog", replay["counts"], {"ui_components.csv": len(ui)})
+    for name, files in (("source_hashes", report["source_hashes"]),
+                        ("artifact_hashes", {f"inventory/{path}": value for path, value in report["artifact_hashes"].items()})):
+        for path, checksum in files.items():
+            raw = (root / path).read_bytes().replace(b"\r\n", b"\n")
+            if sha256(raw).hexdigest() != checksum:
+                raise ValueError(f"Tagged frontend replay {name} is stale for {path}")
+    build = (root / workflow).read_text(encoding="utf-8")
+    if (f'          bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"\n'
+            f"          python -B {runner}\n") not in build:
+        raise ValueError("CI must replay the tagged frontend inventory after installing its TypeScript toolchain")
+    same_ids("Frontend replay artifacts", replay["counts"], report["artifact_hashes"])
+    failures = report["negative_cases"]
+    same_ids("Tagged frontend omission controls", ("omitted_declaration", "changed_call_site", "omitted_api_module"), failures)
+    if verify_artifacts:
+        if json.loads(verify_file(root, report["positive_log"]).read_bytes()) != replay:
+            raise ValueError("Raw tagged frontend extraction differs from the report")
+        negative = json.loads(verify_file(root, report["negative_log"]).read_bytes())
+        require_fields("Tagged frontend negative replay", negative, {"positive_counts": replay["counts"], "rejections": failures})
+        if json.loads(verify_file(root, report["python312_log"]).read_bytes()) != replay:
+            raise ValueError("The CI Python version produced a different frontend inventory")
+        shell = json.loads(verify_file(root, report["workflow_shell_replay"]).read_bytes())
+        check = f"python -B {runner}"
+        success_commands = shell["pass"]["commands"]
+        if (shell["fail"]["step_exit"], shell["pass"]["step_exit"]) != (31, 0) or (
+            shell["fail"]["commands"] != success_commands[:success_commands.index(check) + 1]
+        ):
+            raise ValueError("The frontend inventory failure did not stop the CI build and test step")
+    return {"modules": replay["extractor"]["modules"], "artifacts": replay["counts"], "omission_controls": len(failures)}
 
 
 def verify_ui_navigation(root, ui, entries, pinned_community, *, verify_artifacts):
@@ -3196,6 +3244,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     coverage = document("feature-preservation-coverage.json")
     entries = coverage["surfaces"]
     ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community, verify_artifacts=verify_replay_artifacts)
+    frontend_inventory_replay = verify_frontend_inventory_replay(root, ui, entries, verify_artifacts=verify_replay_artifacts)
     product_files = verify_product_file_authority(root, matrix, entries)
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3432,6 +3481,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             "ui_navigation": ui_navigation,
+            "frontend_inventory_replay": frontend_inventory_replay,
             "gate_source_references": gate_sources,
             "normalized_gate_contracts": len(native_rows),
             "spec_planning_gate_components": planning_gate_count,

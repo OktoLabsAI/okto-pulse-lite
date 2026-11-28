@@ -1715,6 +1715,10 @@ LITE_FILE_DELTAS = {
         "", "M01/A03/A04/A68/A92",
         "Verify packaged KEEP diagram modules after resolving generated chunk names and compare the committed evidence.",
     ),
+    "scripts/verify_lite_frontend_inventory.py": (
+        "verify_frontend_inventory", "M01/A02/A03/A04/A68/A92",
+        "Regenerate the tagged frontend catalogs and reject missing or changed declarations, tests, or API references in CI.",
+    ),
     "scripts/measure_lite_ui_bundle.mjs": (
         "", "M01/A02/A03/A04/A68/A92",
         "Measure source module membership, rendered exports and final asset hashes in the Vite production bundle.",

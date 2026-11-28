@@ -1,0 +1,67 @@
+{
+  "scope": "Regenerate the frontend source inventories from pinned Community Git blobs and compare their source columns. The inventory and matrix reconcile classifications.",
+  "replay": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "community_git_tree": "57b9a204414dbbaf015e63895bf7bdad27fb12ef",
+    "frontend_git_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+    "extractor": {
+      "modules": 772,
+      "ui_surfaces": 3762,
+      "test_declarations": 2614,
+      "baseline_capture_bindings": 97
+    },
+    "counts": {
+      "ui_components.csv": 3762,
+      "frontend_tests.csv": 2614,
+      "frontend_api_calls.csv": 302,
+      "frontend-api-reference-candidates.json": 25,
+      "frontend-api-by-module.json": 725
+    }
+  },
+  "positive_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/frontend-inventory-replay.json",
+    "sha256": "2b89042cf2a8a41b735445fb1e166ffb0ad81c8abbcfff421a354acc5a92adf6"
+  },
+  "negative_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/inventory-negative-replay.json",
+    "sha256": "4af0fd2b25b8a769b211d69aaa15e01a605cf36d25106a4d38a271f59232a059"
+  },
+  "negative_cases": {
+    "omitted_declaration": {
+      "artifact": "ui_components.csv",
+      "mutated_identity": "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34",
+      "diagnostic": "ui_components.csv differs from the tagged frontend at row 33. Expected 3762 data rows, found 3761."
+    },
+    "changed_call_site": {
+      "artifact": "frontend_api_calls.csv",
+      "mutated_identity": "/api/v1/metrics/local/events",
+      "diagnostic": "frontend_api_calls.csv differs from the tagged frontend at row 2. Expected 302 data rows, found 302."
+    },
+    "omitted_api_module": {
+      "artifact": "frontend-api-by-module.json",
+      "mutated_identity": "frontend/src/components/analytics/AnalyticsPage.tsx",
+      "diagnostic": "frontend-api-by-module.json differs from the tagged frontend references"
+    }
+  },
+  "source_hashes": {
+    ".github/workflows/ci.yml": "7d7640e91a3b97fad6ef1d95ed2d2468f3c926ca6247f4a37e1266a110afaf1d",
+    "scripts/lite_baseline_ui.mjs": "0f39807a22f535ae87bcab4997da6ef09d9e4f9215cc01ce608243a2d3779a6c",
+    "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
+    "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
+  },
+  "artifact_hashes": {
+    "ui_components.csv": "047028d52f03427fa32fafb3433f81cb616679c4013ceae7de3e412ffbe19a97",
+    "frontend_tests.csv": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c",
+    "frontend_api_calls.csv": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2",
+    "frontend-api-reference-candidates.json": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628",
+    "frontend-api-by-module.json": "6f397bd522df2e6a7e9f93c5aa2a47cf4416549d4a3b49bba562c8f4ede8c7d8"
+  },
+  "python312_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/frontend-inventory-python312.json",
+    "sha256": "2b89042cf2a8a41b735445fb1e166ffb0ad81c8abbcfff421a354acc5a92adf6"
+  },
+  "workflow_shell_replay": {
+    "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/workflow-shell-replay.json",
+    "sha256": "2547f2168851b580bc0d538af66ba21d9613fd8dfc3ee045fa5a9cd932a94aa8"
+  }
+}

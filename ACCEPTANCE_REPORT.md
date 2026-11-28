@@ -8423,3 +8423,20 @@ Both editions refused an occupied output, the source as output and an
 already-current input format. The input copies and the occupied file
 kept their checksums. This adds migration evidence to A02, A04, A40, A66
 and A92. [Installed migration chain](inventory/r5-installed-storage-migration-chain.json).
+
+### Tagged frontend inventory regeneration in CI
+
+The inventory replay extracted the Community 0.4.3 frontend from its
+pinned Git tree and verified the source bytes before parsing with the
+locked TypeScript toolchain. It reproduced 772 modules, 3,762 UI rows,
+2,614 test declarations and 302 REST call sites. It also matched both
+API reference maps, including the transitive references for 725 modules.
+
+The comparison rejected a missing Analytics declaration, a changed REST
+call and an omitted API-reference module. The repository workflow now
+runs this check after building with the locked dependencies, before the
+existing source, resource and frontend tests. The check produced identical
+reports under Python 3.12 and 3.13. A local shell replay confirmed that an
+inventory error stops the step before the later tests. This adds inventory
+evidence for A02 and A68.
+[Tagged frontend replay evidence](inventory/r5-tagged-frontend-inventory-replay.json).
