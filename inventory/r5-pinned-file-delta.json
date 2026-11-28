@@ -187,5 +187,868 @@
     "files:community:tests/test_spec_planning_lint_parity.py"
   ],
   "stale_file_review_ids": [],
-  "scope": "Git modes and blobs at the pinned source paths and established destinations. Namespace rewrites are checked against the existing relocation manifest. Semantic equivalence and authorized changes beyond those rewrites require separate evidence."
+  "scope": "Git modes and blobs at the pinned source paths and established destinations. Namespace rewrites are checked against the existing relocation manifest. Semantic equivalence and authorized changes beyond those rewrites require separate evidence.",
+  "completed_m01_review": {
+    "prior_candidate_commit": "4633c9a1ab1d93afcc7a0a7eb788f8bdae02986b",
+    "verified_files": 84,
+    "specific_authority_assignments": 58,
+    "evidence": "inventory/r5-m01-file-review.json"
+  },
+  "retained_test_delta_review": {
+    "prior_candidate_commit": "8c95b340b703599a81f458862d1d8c62cff354a1",
+    "reviewed_file_count": 34,
+    "modified_matrix_ids": [
+      "files:community:tests/conftest.py",
+      "files:community:tests/test_af09_mcp_trace_sink_adapter.py",
+      "files:community:tests/test_af41_serving_boundary.py",
+      "files:community:tests/test_amendment_storage_upgrade.py",
+      "files:community:tests/test_c5_list_routes_pagination.py",
+      "files:community:tests/test_cli_storage_guidance.py",
+      "files:community:tests/test_code_traceability_persistence.py",
+      "files:community:tests/test_code_traceability_rest.py",
+      "files:community:tests/test_community_cold_start_atomic_publication.py",
+      "files:community:tests/test_f16_saas_closure.py",
+      "files:community:tests/test_joint_recovery_snapshot.py",
+      "files:community:tests/test_kg_power_rest_authorization.py",
+      "files:community:tests/test_kg_query_policy_transports.py",
+      "files:community:tests/test_lineage_dependency_graph.py",
+      "files:community:tests/test_lineage_query_transport.py",
+      "files:community:tests/test_r08a_mcp_auth_adapter.py",
+      "files:community:tests/test_readiness_schema_upgrade.py",
+      "files:community:tests/test_recovery_storage_references.py",
+      "files:community:tests/test_reflective_query_adapters.py",
+      "files:community:tests/test_skm_spec_dependency_persistence.py",
+      "files:community:tests/test_skm_spec_dependency_schema.py",
+      "files:community:tests/test_spec_evaluation_reopen_characterization.py",
+      "files:community:tests/test_spec_planning_policy_parity.py",
+      "files:community:tests/test_sqlalchemy_checklist.py",
+      "files:community:tests/test_storage_upgrade_v043.py",
+      "files:community:tests/test_test_card_creation_surfaces.py",
+      "files:core:tests/conftest.py",
+      "files:core:tests/r2_scenario_helpers.py",
+      "files:core:tests/test_activity_log_cursor_pagination.py",
+      "files:core:tests/test_e2e043_contracts.py",
+      "files:core:tests/test_kg_03a_3_outcome_validator.py",
+      "files:core:tests/test_project_structure_agent_protocol.py",
+      "files:core:tests/test_r17_core_settings_defaults_gate.py",
+      "files:core:tests/test_spec_takedown_ts1_ts8.py",
+      "test_baseline:community:tests/test_af09_mcp_trace_sink_adapter.py#test_community_main_injects_env_built_trace_sink",
+      "test_baseline:community:tests/test_af41_serving_boundary.py#test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import",
+      "test_baseline:community:tests/test_af41_serving_boundary.py#test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace",
+      "test_baseline:community:tests/test_amendment_storage_upgrade.py#test_existing406_conversion_keeps_frozen407_destination",
+      "test_baseline:community:tests/test_amendment_storage_upgrade.py#test_failed_verification_never_publishes_partial_copy",
+      "test_baseline:community:tests/test_amendment_storage_upgrade.py#test_verified_copy_preserves_all_authoritative_rows_and_invalidates_readiness",
+      "test_baseline:community:tests/test_cli_storage_guidance.py#test_incompatible_storage_guidance",
+      "test_baseline:community:tests/test_code_traceability_persistence.py#test_adapter_source_has_no_local_code_acquisition_capability",
+      "test_baseline:community:tests/test_community_cold_start_atomic_publication.py#test_failed_community_cold_start_publishes_nothing_atomically",
+      "test_baseline:community:tests/test_f16_saas_closure.py#test_f16_real_core_community_closure_is_terminal",
+      "test_baseline:community:tests/test_kg_power_rest_authorization.py#test_retired_board_read_is_denied",
+      "test_baseline:community:tests/test_lineage_dependency_graph.py#test_lineage_scope_batches_every_lineage_seed_and_external_closure",
+      "test_baseline:community:tests/test_r08a_mcp_auth_adapter.py#test_ts_75846b3a_valid_key_authenticates_without_touching_last_used",
+      "test_baseline:community:tests/test_readiness_schema_upgrade.py#test_legacy_upgrade_retains405_and_runtime043_requires_explicit_copy",
+      "test_baseline:community:tests/test_reflective_query_adapters.py#test_community_registry_mcp_real_retrieval_reaches_rejected_terminal",
+      "test_baseline:community:tests/test_skm_spec_dependency_schema.py#test_global_revision_census_includes_dependency_authority_once",
+      "test_baseline:community:tests/test_storage_upgrade_v043.py#test_verified_copy_preserves_all_business_rows_and_never_opens_old_database_at_startup",
+      "test_baseline:community:tests/test_test_card_creation_surfaces.py#test_public_create_enters_planning_once",
+      "test_baseline:core:tests/test_kg_03a_3_outcome_validator.py#test_only_one_update_tool_definition_exists"
+    ],
+    "files": [
+      {
+        "id": "files:core:tests/conftest.py",
+        "candidate_path": "upstream/core/tests/conftest.py",
+        "authority": "M01/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "89ac16d7e878000a63ce72eb0761239351b7b0a1",
+        "candidate_blob": "bfa122d009aac13be87dfae8c1569ef579992778",
+        "reviewed_delta": "Resolve the Core suite source directory from its retained upstream/core harness.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:core:tests/r2_scenario_helpers.py",
+        "candidate_path": "upstream/core/tests/r2_scenario_helpers.py",
+        "authority": "M01/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "210a6f565d8c249af1173b341bccbafa2d2b294b",
+        "candidate_blob": "b9cc1f362a3ed0e8c9e397bcd65b482388bfef8f",
+        "reviewed_delta": "Materialize stable native requirement and criterion IDs in the retained scenario fixtures.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:core:tests/test_activity_log_cursor_pagination.py",
+        "candidate_path": "upstream/core/tests/test_activity_log_cursor_pagination.py",
+        "authority": "M02/M14/R08/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "094ccd1dd51c7db89eafbe148f2ad9c95f52f520",
+        "candidate_blob": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+        "reviewed_delta": "Compare Board activity REST filtering, cursor order and scope with native activity reads.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_board_activity_rest_matches_native_filters_and_cursor"
+        ]
+      },
+      {
+        "id": "files:core:tests/test_e2e043_contracts.py",
+        "candidate_path": "upstream/core/tests/test_e2e043_contracts.py",
+        "authority": "M01/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "f089addd2247ce3bd2e8964787a2c7b6d7a4d03b",
+        "candidate_blob": "35595e6e30d2202ea0149eaa7f52c24a1616a5ae",
+        "reviewed_delta": "Resolve the retained native MCP tool documentation from the monorepo source root.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:core:tests/test_kg_03a_3_outcome_validator.py",
+        "candidate_path": "upstream/core/tests/test_kg_03a_3_outcome_validator.py",
+        "authority": "M01/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "28b99da4762c30635be5dde35e1eb99d74c013d1",
+        "candidate_blob": "a17736ce392788737d580d2a405ccc1c782dca5d",
+        "reviewed_delta": "Scan the relocated Core service tree for the unique outcome update command.",
+        "modified_baseline_tests": [
+          "test_only_one_update_tool_definition_exists"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:core:tests/test_project_structure_agent_protocol.py",
+        "candidate_path": "upstream/core/tests/test_project_structure_agent_protocol.py",
+        "authority": "M01/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "b5b058ec81225d9d101521136f79379b143d3264",
+        "candidate_blob": "40b06e34ab2e5bf1359b7e1f23dd9c5245274a2f",
+        "reviewed_delta": "Resolve the native project-structure tool and protocol files in the relocated Core.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:core:tests/test_r17_core_settings_defaults_gate.py",
+        "candidate_path": "upstream/core/tests/test_r17_core_settings_defaults_gate.py",
+        "authority": "M01/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "d9025b3419af2dbf7c8d86e17b28ba3ae1576d87",
+        "candidate_blob": "fed7599cb2ba27440429c525dddd9fed3258850e",
+        "reviewed_delta": "Read effective Core settings declarations from the consolidated source tree.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:core:tests/test_spec_takedown_ts1_ts8.py",
+        "candidate_path": "upstream/core/tests/test_spec_takedown_ts1_ts8.py",
+        "authority": "M01/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "2cb872586c84d3f79e85babeb4e6a1e80a2e3f32",
+        "candidate_blob": "1c6fbe49a247e08e3038123f32bc891b7b20fab8",
+        "reviewed_delta": "Use canonical structured criteria for the original Spec take-down fixtures.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/conftest.py",
+        "candidate_path": "tests/conftest.py",
+        "authority": "M01/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "baa45f0cbce4c2304cd07b359420d006fa3845e0",
+        "candidate_blob": "98d4c2a44fe12a5692ada79a6aaf1bf12d09a3b2",
+        "reviewed_delta": "Default the Community suite to the merged source root and retain explicit Core checkout configuration.",
+        "modified_baseline_tests": [],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_af09_mcp_trace_sink_adapter.py",
+        "candidate_path": "tests/test_af09_mcp_trace_sink_adapter.py",
+        "authority": "M02/R08/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "e91d97380c0d2b8513f8fea831d1e4d0c91ca8d1",
+        "candidate_blob": "a1d4f8d0a98e87317a8c90b8e7f4ff8d5392ae7f",
+        "reviewed_delta": "Check that the Lite serving entry point still forwards its MCP trace sink.",
+        "modified_baseline_tests": [
+          "test_community_main_injects_env_built_trace_sink"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_af41_serving_boundary.py",
+        "candidate_path": "tests/test_af41_serving_boundary.py",
+        "authority": "M01/M02/R08/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "1431edddeb8c98bd3675221efa128c52583f42bd",
+        "candidate_blob": "493731372870c44a558c0b8276cb37388101e410",
+        "reviewed_delta": "Exercise dual listeners, claimed data home and trace admission through the Lite host.",
+        "modified_baseline_tests": [
+          "test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import",
+          "test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_amendment_storage_upgrade.py",
+        "candidate_path": "tests/test_amendment_storage_upgrade.py",
+        "authority": "M01/M08/R07/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "97ccd666a4988fab2b0df60f38f0b8ee3b47afc4",
+        "candidate_blob": "22b99a5f6e3df39ec34ec02d02a69a637869f982",
+        "reviewed_delta": "Keep the frozen SQLite conversion contracts and test the explicit Lite progress copy.",
+        "modified_baseline_tests": [
+          "test_existing406_conversion_keeps_frozen407_destination",
+          "test_failed_verification_never_publishes_partial_copy",
+          "test_verified_copy_preserves_all_authoritative_rows_and_invalidates_readiness"
+        ],
+        "added_tests": [
+          "test_lite_progress_copy_preserves_every_existing_object_and_row"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_c5_list_routes_pagination.py",
+        "candidate_path": "tests/test_c5_list_routes_pagination.py",
+        "authority": "M02/R08/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "b84760ca8e4afd67c2a32a6eaadf11a9c075bc3a",
+        "candidate_blob": "9d9523df432ded85946656f428055e8939a95cd0",
+        "reviewed_delta": "Compare the Lite Story page to the native REST order, search and Board scope.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_lite_story_page_matches_the_existing_rest_order_and_scope"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_cli_storage_guidance.py",
+        "candidate_path": "tests/test_cli_storage_guidance.py",
+        "authority": "M01/R07/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "21d7e179992153649a852fc3214a0cae136f1caf",
+        "candidate_blob": "f1bfa601ec0b6c709d9990e13bf163a8f8297097",
+        "reviewed_delta": "Check the Lite data-home guard and incompatibility guidance on disposable installations.",
+        "modified_baseline_tests": [
+          "test_incompatible_storage_guidance"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_code_traceability_persistence.py",
+        "candidate_path": "tests/test_code_traceability_persistence.py",
+        "authority": "M01/K09/K17/A1-01",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "61da4a0e980c2bf494606a788b436a114254ca12",
+        "candidate_blob": "cabb886e68158b47207ab82320d73202ea924424",
+        "reviewed_delta": "Scan the installed Code Traceability adapter for the unchanged local-acquisition boundary.",
+        "modified_baseline_tests": [
+          "test_adapter_source_has_no_local_code_acquisition_capability"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_code_traceability_rest.py",
+        "candidate_path": "tests/test_code_traceability_rest.py",
+        "authority": "M14/R08/K15/K17/A1-01",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "9e4a5ff667515a988db539191054529ae162ba81",
+        "candidate_blob": "4b912f00a8f22d37d766408d5534347642c2683d",
+        "reviewed_delta": "Verify native Code Evidence writes with agent credentials and Board membership.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_code_evidence_rest_authenticates_active_agent_and_checks_board"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_community_cold_start_atomic_publication.py",
+        "candidate_path": "tests/test_community_cold_start_atomic_publication.py",
+        "authority": "M01/M02/R08/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "3c8879d7857d83af29c95960b22d6bcd6848edcb",
+        "candidate_blob": "205a1d9aa05f41b85b930146763a86754b803ada",
+        "reviewed_delta": "Inject the Lite host startup failure at the retained atomic publication boundary.",
+        "modified_baseline_tests": [
+          "test_failed_community_cold_start_publishes_nothing_atomically"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_f16_saas_closure.py",
+        "candidate_path": "tests/test_f16_saas_closure.py",
+        "authority": "M01/R07/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "5ef5ea69fceb8c1cc1218f373f837b6d3e8fbefa",
+        "candidate_blob": "c1868ae3ffe293e4e6927e958786d365edaed46b",
+        "reviewed_delta": "Assert the distribution audit scans every source file in the relocated Core package.",
+        "modified_baseline_tests": [
+          "test_f16_real_core_community_closure_is_terminal"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_joint_recovery_snapshot.py",
+        "candidate_path": "tests/test_joint_recovery_snapshot.py",
+        "authority": "M01/R07/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "a348b52395caf080b9d8d8242e774373d5a2d4e1",
+        "candidate_blob": "93e3f9d3ea7ff5e57340da94283f7461adfe7756",
+        "reviewed_delta": "Verify the complete backup carries Grafx generations, SQLite and attachment bytes.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_lite_full_backup_keeps_native_graphs_and_committed_sqlite"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_kg_power_rest_authorization.py",
+        "candidate_path": "tests/test_kg_power_rest_authorization.py",
+        "authority": "M02/M11/M14/R08/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "210161d665ff0c7b6ee38200c85bebd2ccf90c13",
+        "candidate_blob": "862ffedb7c0b675844b4f5ddaf7a79f0739aad23",
+        "reviewed_delta": "Extend retired-Board denial coverage to the retained Knowledge power reads.",
+        "modified_baseline_tests": [
+          "test_retired_board_read_is_denied"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_kg_query_policy_transports.py",
+        "candidate_path": "tests/test_kg_query_policy_transports.py",
+        "authority": "M11/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "f0aa1e7ece806db6fc3235590f1c9ddc83296150",
+        "candidate_blob": "f020e88a8edb919556c8ad293e8a8cfc3c3c4987",
+        "reviewed_delta": "Verify rounded query budgets remain within the board-scoped deadline.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_remaining_time_never_rounds_above_the_board_budget"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_lineage_dependency_graph.py",
+        "candidate_path": "tests/test_lineage_dependency_graph.py",
+        "authority": "M02/R08/K03/K04/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "8d9e6f0fe847575acb5e211bea76846a5b70dda9",
+        "candidate_blob": "3a8d04530b06b9558e6d5822fad45f816a0c49f4",
+        "reviewed_delta": "Verify Lite lineage batching through the same native relationship graph.",
+        "modified_baseline_tests": [
+          "test_lineage_scope_batches_every_lineage_seed_and_external_closure"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_lineage_query_transport.py",
+        "candidate_path": "tests/test_lineage_query_transport.py",
+        "authority": "M02/R08/K03/K04/K09/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "b738b928962819e58640b7ddcd8bd2153ea55846",
+        "candidate_blob": "1de673db08e3f4b4051bf4196051958d1e3ee9b4",
+        "reviewed_delta": "Compare paged lineage, scoped reads and operational guides through native projections.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_lite_board_context_preserves_effective_policies_and_exact_resource_revisions",
+          "test_lite_entity_reads_use_bounded_board_and_story_projections",
+          "test_lite_read_guides_uses_same_versioned_content_with_board_access",
+          "test_lite_read_lineage_preserves_rest_page_and_relation_direction"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_r08a_mcp_auth_adapter.py",
+        "candidate_path": "tests/test_r08a_mcp_auth_adapter.py",
+        "authority": "M14/R04/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "c51ab59c6c52a6e4ebe9d314c9f8001aa8bd74bd",
+        "candidate_blob": "2c5b323e02371190a1a6bbbc39b54fcb6dd7fb5a",
+        "reviewed_delta": "Verify the local credential projection authenticates without changing key usage or returning role permissions.",
+        "modified_baseline_tests": [
+          "test_ts_75846b3a_valid_key_authenticates_without_touching_last_used"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_readiness_schema_upgrade.py",
+        "candidate_path": "tests/test_readiness_schema_upgrade.py",
+        "authority": "M01/M08/R07/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "2d9f4a09fda7690c19d7b35dcf11032d2e9d84d2",
+        "candidate_blob": "224aa3470cc9f46c46ce2ae3e12901b4480de231",
+        "reviewed_delta": "Verify the explicit copy chain preserves the original database and only admits the current schema.",
+        "modified_baseline_tests": [
+          "test_legacy_upgrade_retains405_and_runtime043_requires_explicit_copy"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_recovery_storage_references.py",
+        "candidate_path": "tests/test_recovery_storage_references.py",
+        "authority": "M01/R07/K09/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "8963be8a96d9e4c1acafe7facf6d52dec9e08b72",
+        "candidate_blob": "e7ff49f57fe551db688f04fa27d0bc7675de717f",
+        "reviewed_delta": "Restore and rebase attachment references without changing the source home or verified backup.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_restore_copy_rebases_attached_files_without_changing_the_original_or_backup"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_reflective_query_adapters.py",
+        "candidate_path": "tests/test_reflective_query_adapters.py",
+        "authority": "M11/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "670d4ea50e3d2b187fc39c5c927761a69c3373f0",
+        "candidate_blob": "02f54608f748e758683395687089b125ae439e9f",
+        "reviewed_delta": "Exercise the declared reflective query deadline while retaining the rejected terminal result.",
+        "modified_baseline_tests": [
+          "test_community_registry_mcp_real_retrieval_reaches_rejected_terminal"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_skm_spec_dependency_persistence.py",
+        "candidate_path": "tests/test_skm_spec_dependency_persistence.py",
+        "authority": "M02/R08/K04/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "ed83e006e5ddcac494772cbb28b7b5ea67ff6df9",
+        "candidate_blob": "0b00cf87d8638ff44c80ec83c1bcda4ab37efdc5",
+        "reviewed_delta": "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts",
+          "test_rest_spec_dependency_ledger_matches_native"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_skm_spec_dependency_schema.py",
+        "candidate_path": "tests/test_skm_spec_dependency_schema.py",
+        "authority": "M05/M08/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "0e0c47bbf8ff3e0b57042681be804842472685f3",
+        "candidate_blob": "6bf71e0553156fc63a206c8c454f2a57e7f897f3",
+        "reviewed_delta": "Check the dependency census remains unique in the revised trigger manifest.",
+        "modified_baseline_tests": [
+          "test_global_revision_census_includes_dependency_authority_once"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_spec_evaluation_reopen_characterization.py",
+        "candidate_path": "tests/test_spec_evaluation_reopen_characterization.py",
+        "authority": "M03/M05/M08/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "f473471ae97ce4de647ab14291106c08fede31d4",
+        "candidate_blob": "db2d09180ce231b21234e70c0719a33535ead1d0",
+        "reviewed_delta": "Exercise resuming a completed Spec while retaining its own review evidence.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_completed_spec_can_resume_execution_and_preserve_its_review"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_spec_planning_policy_parity.py",
+        "candidate_path": "tests/test_spec_planning_policy_parity.py",
+        "authority": "M03/M08/K07/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "4ac5322400efd4ae68504944f5d0e220e5a5d671",
+        "candidate_blob": "f8ef3fcbef00c191e8325fa2d91669ef16a7c125",
+        "reviewed_delta": "Verify the optional Review transition freezes and enforces the native guideline scope.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_review_freezes_and_enforces_the_native_guideline_scope"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_sqlalchemy_checklist.py",
+        "candidate_path": "tests/test_sqlalchemy_checklist.py",
+        "authority": "M02/R08/K15/K17",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "3d84908d66e971679fb2025520e551913e1ce97d",
+        "candidate_blob": "0d89e08779f779126229538619fa1140805b931f",
+        "reviewed_delta": "Compare native checklist bindings, writes and receipts through the retained REST surface.",
+        "modified_baseline_tests": [],
+        "added_tests": [
+          "test_checklist_retained_rest_matches_native_mcp_over_sqlite"
+        ]
+      },
+      {
+        "id": "files:community:tests/test_storage_upgrade_v043.py",
+        "candidate_path": "tests/test_storage_upgrade_v043.py",
+        "authority": "M01/M08/R07/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "b7658efc1c909fc5db235725a1ca263a5794dc50",
+        "candidate_blob": "2e5165dc93c883b3a9ec8e940701e1d05670ea33",
+        "reviewed_delta": "Keep the frozen SQLite 405-to-406 conversion and require the explicit later upgrades.",
+        "modified_baseline_tests": [
+          "test_verified_copy_preserves_all_business_rows_and_never_opens_old_database_at_startup"
+        ],
+        "added_tests": []
+      },
+      {
+        "id": "files:community:tests/test_test_card_creation_surfaces.py",
+        "candidate_path": "tests/test_test_card_creation_surfaces.py",
+        "authority": "M03/M05/K11/K15",
+        "observed": "further_changes_after_namespace_rewrite",
+        "baseline_blob": "fed29df1eb4161745d1ba58039511527aee2bac7",
+        "candidate_blob": "048286da1a96086535773f71d7766cb612b9da19",
+        "reviewed_delta": "Verify Test creation works under both Approved and execution states with one planning entry.",
+        "modified_baseline_tests": [
+          "test_public_create_enters_planning_once"
+        ],
+        "added_tests": []
+      }
+    ],
+    "scope": "Compare test sources after the recorded namespace rewrite. This review classified edits and found no removed test declarations in these 34 files."
+  },
+  "ci_check": {
+    "baseline_candidate": "58b02d5fb7bbcb643bad01b97732086bf9b5d6ca",
+    "sources": {
+      ".github/workflows/ci.yml": "a6e230de67ddccad6cca175ecc9e18959559b051",
+      "scripts/verify_lite_file_delta.py": "05504826223696a642d57b5e656e698192ba32ab"
+    },
+    "committed_candidate_exit_code": 0,
+    "pinned_files": 5338,
+    "verified_file_reviews": 84,
+    "negative_controls": {
+      "keep_mode_changed": {
+        "baseline_candidate": "58b02d5fb7bbcb643bad01b97732086bf9b5d6ca",
+        "isolated_commit": "1c07687e241537cab027bbfe8b9a466ec50fbc7d",
+        "file_id": "files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx",
+        "only_git_mode_changed": true,
+        "check_exit_code": 1,
+        "report_field": "keep_files_requiring_review",
+        "report_sha256": "0acbd122f7468de9ce372fafbb09b26f4f58a52987a8c5c8977454ffd390af9d"
+      },
+      "namespace_review_missing": {
+        "baseline_candidate": "58b02d5fb7bbcb643bad01b97732086bf9b5d6ca",
+        "isolated_commit": "42a314776a89ce577b2dd8feff3603e2a7ac97a4",
+        "file_id": "files:core:src/okto_pulse/core/__init__.py",
+        "only_git_mode_changed": true,
+        "check_exit_code": 1,
+        "report_field": "m01_files_requiring_review_beyond_namespace_rewrite",
+        "report_sha256": "212d26e963a91d3d782a1e0b0967a6d0c0ed8993f2dfa4024037dac33e563e8f"
+      },
+      "stale_review": {
+        "baseline_candidate": "58b02d5fb7bbcb643bad01b97732086bf9b5d6ca",
+        "isolated_commit": "bf27a1ccbb69a989c3bef45571f3fafdde4020cb",
+        "file_id": "files:core:src/okto_pulse/core/application/use_cases/admin_catalog.py",
+        "only_git_mode_changed": true,
+        "check_exit_code": 1,
+        "report_field": "stale_file_review_ids",
+        "report_sha256": "243cb5bfe61c4379e8aab75f7054eea9cf8c615f2d773c290d3f36da9472a26a"
+      }
+    },
+    "scope": "Strict CLI behavior on one real candidate and three isolated Git-mode changes created through a separate index. Each negative control preserved its report.",
+    "shallow_checkout_replay": {
+      "candidate_commit": "58b02d5fb7bbcb643bad01b97732086bf9b5d6ca",
+      "both_public_tags_fetched_by_workflow_refspec": true,
+      "inventory_exit_code": 0,
+      "strict_file_check_exit_code": 0,
+      "matrix_rows": 30358,
+      "file_audit_sha256": "bac86905098a4cc085b2eee4371ae32c2afdd9cf9ac1faf404a09798fd173498",
+      "pinned_files": 5338,
+      "verified_file_reviews": 84
+    }
+  },
+  "current_lineage_bundle_replay": {
+    "candidate_commit": "90c165d5f1db95be7939652bff9ccebc67be3b79",
+    "change_matrix_git_blob": "d4878a770d4abfafe02c39009f32862d5a65a334",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 84,
+    "stale_file_reviews": 0,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review": 0,
+    "embedded_frontend_git_tree": "7a43c024814188eae375fcf70f7a3d517336ed90",
+    "result_sha256": "6b2027827ce86ee1bfa9757bbf95aa6b3e8510d81863c89aa763abd94c6c0202",
+    "report": "inventory/r5-lineage-narrow-verification.json"
+  },
+  "lineage_overlay_bundle_replay": {
+    "candidate_commit": "0296ee76d869597814b441ed0122e03921f3000c",
+    "change_matrix_git_blob": "a66402a4a43b2f5b1fc587ca8ade05bfdf69d864",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 84,
+    "stale_file_reviews": 0,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review": 0,
+    "embedded_frontend_git_tree": "5509306a91a4cfbca1675bca1f8aa18cf81e6bb8",
+    "result_sha256": "4bd9da1b398c5d5974f91cfe8ee34fc1ffba23691e2a1d303c74cafcd72344f1",
+    "report": "inventory/r5-lineage-overlays-verification.json"
+  },
+  "board_tab_bundle_replay": {
+    "candidate_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
+    "change_matrix_git_blob": "b2267483166e263ba3590b73fe8d68c08f874407",
+    "embedded_frontend_git_tree": "6fff8773b37c72b433390c024571d85affbda8a4",
+    "verified_file_reviews": 86,
+    "pinned_git_files": 5338,
+    "result_sha256": "7615dc8fc2b1a4464e22d9e37876a09bd5d517aa9a4ca6cae973f554a9080b52",
+    "report": "inventory/r5-board-tab-navigation-verification.json"
+  },
+  "global_default_bundle_replay": {
+    "candidate_commit": "765d4be0e95aa1e61c651d9bfde2952a31803361",
+    "change_matrix_git_blob": "f7a5ad9f66fc61c00f9689febb0a28bfd0dec00f",
+    "embedded_frontend_git_tree": "d8f83dab59830b025264fb5c4b9867e4ed13153a",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 86,
+    "result_sha256": "011de7d96f5422e11624af596663710178cf238b75249a7765caf72abf97dc32",
+    "report": "inventory/r5-global-default-responsive-verification.json"
+  },
+  "design_system_bundle_replay": {
+    "report": "inventory/r5-design-system-layout-verification.json",
+    "embedded_frontend_git_tree": "5248f52d92e3ff94b03509b04a6de30a25a22ed7",
+    "verified_file_reviews": 167,
+    "verified_ui_keep_declarations": 850
+  },
+  "agents_bundle_replay": {
+    "candidate_commit": "3170b9f6d0b9d72b8829b1461bb0cc0828cac57c",
+    "change_matrix_git_blob": "994ff9bbcd5170fd795ce02c28861f157d493147",
+    "embedded_frontend_git_tree": "baebc6b4f25bd69a2b6ff692ff94d758b3dc9d9c",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 167,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review_beyond_namespace_rewrite": 0,
+    "stale_file_reviews": 0,
+    "result_sha256": "6d463fda473e6b84957fea70acfa0281488102c3c498b32d909471023cd1da32",
+    "report": "inventory/r5-agents-keyboard-verification.json"
+  },
+  "current_spec_cancellation_bundle_replay": {
+    "scope": "Refresh only stale generated frontend review bindings. Product content, matrix classifications and declaration evidence are identical between the invalid review and the passing strict audit.",
+    "prior_published_audit_commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+    "current_checkout_before_review": "1d69bbc483abbd9852af0b7a386ec1ee8ce39dfd",
+    "previous_dist_git_tree": "bd6de34d3b862e98df3674fd27fd82b93bae6a23",
+    "dist_git_tree": "093fee07e01fb94281e81ffe722a4f134fe68933",
+    "reviewed_source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+    },
+    "live_assets": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/installed.json",
+      "sha256": "514aeec160465319ea2a671853ad31384a75f0cc57f51c693b60cf6ed0454852"
+    },
+    "diagram_source": {
+      "path": "D:/tmp/r5qa-5ff971bc/final-inventory-1d69bbc4/diagram-source.json",
+      "sha256": "0638055e3c309e068f718e73410b6696dfa9e24c8d0acdce9873ddc9c830aa82"
+    },
+    "strict_audit_before": {
+      "path": "D:/tmp/r5qa-5ff971bc/final-inventory-1d69bbc4/file-audit.json",
+      "sha256": "1b1b0db52e14533930f90e1e7aedd4673c19f3d5653a068924e9f3846c7c961b"
+    },
+    "domain_and_gate_replay": {
+      "path": "D:/tmp/r5qa-5ff971bc/final-inventory-1d69bbc4/declarations.csv",
+      "sha256": "3b1bf9736933db660b8db31fb4a56aff060b6418288e29d7cdd391ef6cd7963a"
+    },
+    "wheel_frontend_members": 80,
+    "served_manifest_entries": 79,
+    "verified_pinned_diagram_modules": 27,
+    "review_rows": {
+      "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-YuokpYL5.js",
+        "archive_sha256": "4200c24e266ec974574730fa3b75b60963d32e24b829006324ffcd34c0735d7b",
+        "git_blob": "058f11894654ec4a093517c027bd6325504bea48",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/chunk-727SXJPM-DKsJkcoB.js",
+        "archive_sha256": "c256da532897b825be511c15715c7cf9fc213c82c3dd9fcae07ca579590cbcdd",
+        "git_blob": "8a7dfa796b823abc17fc5b29afde3e96e2e5d301",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-BhHoAYI-.js",
+        "archive_sha256": "999a591af5a1dcde9b0fdb69eb9709d5b0b9a3f0609700b32c952719e270f460",
+        "git_blob": "e245a8b4b646526ac3ca0f779baec02ea9c6d916",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-CA99YHjz.js",
+        "archive_sha256": "f922cf75c815803b14e103c9e6dab6fb1a08f97fee285bcf354d5ae7d02c3276",
+        "git_blob": "d53badc2ddfae29a7ef8984269869325dcbac9a2",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-CA99YHjz.js",
+        "archive_sha256": "f922cf75c815803b14e103c9e6dab6fb1a08f97fee285bcf354d5ae7d02c3276",
+        "git_blob": "d53badc2ddfae29a7ef8984269869325dcbac9a2",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/dagre-BM42HDAG-CQtNeTfh.js",
+        "archive_sha256": "8f769d76cecd32d9aebb731b1bf7a4fa6622fa07b128a054b5be9c589dbfe691",
+        "git_blob": "f58c89538bcacabecfa284b5f24bf3d730be95c5",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-BlEmEgA5.js",
+        "archive_sha256": "17996b72cf0ac6fbbeee8566953f4439654aa5923a7eed7d2ab462ab03713a6f",
+        "git_blob": "924a506f58bb61a3214aa97e2e23723f44f1b9c3",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-CLdqL4JT.js",
+        "archive_sha256": "048819803bbdedacd2bffc86a171a79f156f38718536c835193b6b2b49c2a3f5",
+        "git_blob": "7a9d9cfa863efe69a7cbdc60eb73d61e4d717fa9",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/diagram-LMA3HP47-Cte0VqcG.js",
+        "archive_sha256": "19a2d26857154d4464525133ffa2731ba726f6ccd067628389b4c3721afb824b",
+        "git_blob": "badadd9a16f538eb2c97ff4caf63c9b923b28ddb",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-BHwrFKpt.js",
+        "archive_sha256": "d2e48f042cefd45001d9e73f74d0aeda8b2992ac2ed0bfd4a0ce4e74597a04d0",
+        "git_blob": "680fab01d1ea590a76f5acdbcf306169435af30d",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-LPD9mi38.js",
+        "archive_sha256": "d5d85925cd35f38209936e1232b796c37ee66788dcb6cebbbde98441cb9fac0a",
+        "git_blob": "61eb64e1c14fd7f0a1e72a0cb0149fd47b679c7c",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-C7xX2TPI.js",
+        "archive_sha256": "1cf3165054fb4407a38f77dad292a726a91b6cc462d70dbffd8592c9261ddc6a",
+        "git_blob": "db21953008935710dd58be01e3e7563429e5e1c3",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-CMh_PWjp.js",
+        "archive_sha256": "3030a01a0102cac3ea53b441c462f3e81b2943fd82732598e1beb945d852990d",
+        "git_blob": "e70c117fbf4f78e3322b5d54bef83ccb1e0365eb",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/index-BtZ-TMB1.css",
+        "archive_sha256": "2c9cc504833868c4c2c8990592fb7607d0902b41a3ebc001aee44d8eb85b7cfa",
+        "git_blob": "a0a2a689eaa069e8b3d748e54a79de5bfe08bf18",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/index-Dco1Gizv.js",
+        "archive_sha256": "acaa97ef526b8c062d90f5c2f278c552ea050242f4259586c7ba1e277f4fce51",
+        "git_blob": "8faae15f049f247afc7c4128acf7493fdb2d6a5b",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-DUor61Rx.js",
+        "archive_sha256": "6d6ea8d15f4d4968fec1bd12036e3cd73fd7d3a6e317fe1aa34a2e3a63af7344",
+        "git_blob": "a2265bfdbc238d7297ead1c703c1be113e2babc4",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-CfZSyy_c.js",
+        "archive_sha256": "8686769e5ea3edcd868fa9e73b98be4f5b0b0bdc03872a92b496971435da72aa",
+        "git_blob": "31a1e38294e35ff28884eedad9a66c0e0af10d77",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-C7DMio64.js",
+        "archive_sha256": "948a326d5d39ab419179997afa69f7046046b013fd7b9d8c71dc0da63a888335",
+        "git_blob": "7caeace2178dc33cdc7a0f9f98194512ba2eb8c6",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-DN20xVHi.js",
+        "archive_sha256": "f00783a6fc18138e977e3f3d8c61be67a4ddd79bb968a05863e4cf9b7539229c",
+        "git_blob": "4fa561220d4dc27a147095c5c0c556498a0b4cd0",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-8hiGAqRF.js",
+        "archive_sha256": "dcbd5eeeb2607aa3e3aebd11eb1cb5c654abc5eb0642849f20b3816febe3b0da",
+        "git_blob": "d01422b52a379b583f2c9fe0711855be4604c932",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-0hOx9v3q.js",
+        "archive_sha256": "0776365719801934de377faf1943d81d3887c80fdc6854f34a31e800265e8477",
+        "git_blob": "dacc2e5f1c3f84ba7442a5b7a27e2ad8a301350e",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-Dag3vwFR.js",
+        "archive_sha256": "7ddf58e82410aef958145e47cf5971a5e489ce15ae7c78f606f4fa457ae6c84e",
+        "git_blob": "32f56fe3e3e84b9e94ae903326f8f3c939d65912",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-X-2VohYC.js",
+        "archive_sha256": "f1d66f0f5db315028595c92523ed310ca88d9cce1f576e11671445ef59413412",
+        "git_blob": "7888fbe47e2191dbd1d510ef81ac66d7b5525556",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DR4Mvzy1.js",
+        "archive_sha256": "7d20b21d6f51bfde2f02e6cb41c50607c3e346f6cca9de1dcab884370fd3909c",
+        "git_blob": "01d9b343c43a40cba3143315374b53fd819d0af1",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-CxeXN7GY.js",
+        "archive_sha256": "810563749948a029834636ef0571defb706e4747c6562634ecda3c5becd4d007",
+        "git_blob": "fa5fe617f60be4e98316eedc4df83fc6a36ec6a4",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-Bo3mhhvP.js",
+        "archive_sha256": "d98f353314019a0eea993c8da9905eeb32410c4125fc790beebbd108ef464421",
+        "git_blob": "71ce8fde4258ca9d6bae780584e62e5cd3e12c75",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-C-M6mZuj.js",
+        "archive_sha256": "8ae22eabf271670bcacc30bf373aff2451994c6e5cbb26556f9327cf139b02cc",
+        "git_blob": "ad7c257b40f8c8173113350dcdf38a19a36b9b2d",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-CAGjqjud.js",
+        "archive_sha256": "ab0e21cdafe3f4812bb47a372b60b57add6ab21d2b1a510e36ed76cb0d3ec04f",
+        "git_blob": "2ff9328eee9cb0f35082cdeb4c2f592cbc477e47",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-Df5Dl_bk.js",
+        "archive_sha256": "76956527d96c124dd5e661dc8dcf9d94025b9a7732b7bf782a73c98ee005782e",
+        "git_blob": "51653143665fefd72fa65ce82e502777202cf269",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "current_path": "src/pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-DZ8hKK0n.js",
+        "archive_sha256": "6c3645d6ba939c853463615e1c02b93100a52a8390c57c1bfc0c19bf43485360",
+        "git_blob": "0ae1dc0d4e7763bcf082632b5d716ed871ab53c1",
+        "recorded_comparison": "destination_missing"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/index.html": {
+        "current_path": "src/pulse_lite/frontend_dist/index.html",
+        "archive_sha256": "dfffe33892be2e8c52124c10fce4f6856558334933a6c7bb9cf3aee0be894623",
+        "git_blob": "0186eac25c9b2cbd346399fd4c7848577f31244b",
+        "recorded_comparison": "changed"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
+        "current_path": "src/pulse_lite/frontend_dist/pulse-frontend-contract.json",
+        "archive_sha256": "78fef87d7c088768ad6a1fb3339c5024f4597c9d33b82d8e865b264690769288",
+        "git_blob": "d7de659fcc85d0436074d12336fa3771d56ed56a",
+        "recorded_comparison": "changed"
+      }
+    },
+    "refresh_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/final-inventory-1d69bbc4/refresh.py",
+      "sha256": "721461b3d04291e5b3e55ad0b482ee65a64ccec2b7c95eef1d38287515388c16"
+    },
+    "strict_audit_after": {
+      "path": "D:/tmp/r5qa-5ff971bc/final-inventory-1d69bbc4/file-audit-after.json",
+      "sha256": "3ab528147ed74fc4b7d8a93ac60e31be1b63c3aeefd2c4d308cf9096bdab7428"
+    },
+    "unchanged_pinned_source_proofs": {
+      "path": "D:/tmp/r5qa-5ff971bc/final-inventory-1d69bbc4/source-proofs-after.csv",
+      "sha256": "18d0f98159ffce4a717653cf612727900cd6741fa76ee77ea393d1c5e583c6a9"
+    },
+    "strict_audit_exit_code": 0,
+    "prior_strict_audit_exit_code": 1,
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 167,
+    "stale_file_reviews": 0
+  },
+  "current_story_form_replay": {
+    "report": "inventory/r5-story-form-accessibility-verification.json",
+    "reviewed_files": 5338,
+    "verified_file_reviews": 167,
+    "stale_file_reviews": 0
+  }
 }
