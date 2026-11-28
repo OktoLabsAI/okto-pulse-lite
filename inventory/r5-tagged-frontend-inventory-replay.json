@@ -8,7 +8,7 @@
       "modules": 772,
       "ui_surfaces": 3762,
       "test_declarations": 2614,
-      "baseline_capture_bindings": 118
+      "baseline_capture_bindings": 121
     },
     "counts": {
       "ui_components.csv": 3762,
@@ -19,8 +19,8 @@
     }
   },
   "positive_log": {
-    "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/frontend-inventory-python313.json",
-    "sha256": "f045f3dd50c22cfa49b570686377887aa2096c85dc6dcfeb5cbb50fa6fcd27ff"
+    "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/frontend-inventory-python313.json",
+    "sha256": "2fdbed9f3e43a968337a0d36345272bfe813c193baa177ed38cfd69311a38d49"
   },
   "negative_log": {
     "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/inventory-negative-replay.json",
@@ -50,15 +50,15 @@
     "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
   },
   "artifact_hashes": {
-    "ui_components.csv": "93b7fc242bd35110ad42487f69f54b4411de1d1144fc787c9faf40e5cff02555",
+    "ui_components.csv": "acf08f7fde36750b289b4e3f27570c9192cdef78664777d37ad9966adab9d727",
     "frontend_tests.csv": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c",
     "frontend_api_calls.csv": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2",
     "frontend-api-reference-candidates.json": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628",
     "frontend-api-by-module.json": "6f397bd522df2e6a7e9f93c5aa2a47cf4416549d4a3b49bba562c8f4ede8c7d8"
   },
   "python312_log": {
-    "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/frontend-inventory-python312.json",
-    "sha256": "f045f3dd50c22cfa49b570686377887aa2096c85dc6dcfeb5cbb50fa6fcd27ff"
+    "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/frontend-inventory-python312.json",
+    "sha256": "2fdbed9f3e43a968337a0d36345272bfe813c193baa177ed38cfd69311a38d49"
   },
   "workflow_shell_replay": {
     "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/workflow-shell-replay.json",

@@ -1173,6 +1173,24 @@ untouched.
 [Lite captures](output/playwright/r5-standalone-editor-comparison/lite) ·
 [Installed comparison](inventory/r5-standalone-editor-comparison.json).
 
+### Spec cancellation, planning validation and Excalidraw import
+
+Community v0.4.3 and Lite opened all three dialogs at 1440 × 900 and
+390 × 844. The cancellation form kept confirmation disabled with a blank
+reason. In Lite, the reason field had an accessible name and Escape
+returned focus to the launcher. The Specs and their validation records
+were identical before and after the runs.
+
+Planning validation reached the ready state with the same assessment
+fields. Community opened the form from Approved and Lite opened it from
+Review under R01. In the settled mobile capture, all 236 changed pixels
+fall within the close button's focus indicator. The Excalidraw JSON editor
+measured 44 px wide on mobile in Community and 324 px in Lite. Both
+editions recorded a transient HTTP 503 during Board graph activation.
+[Tagged captures](output/playwright/r5-installed-spec-dialogs/baseline) ·
+[Lite captures](output/playwright/r5-installed-spec-dialogs/lite) ·
+[Installed comparison](inventory/r5-installed-spec-dialogs.json).
+
 The archived graph captures show the Help dialog and the Sigma node detail
 sidebar. Both are tied to the declarations that rendered them.
 [Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·

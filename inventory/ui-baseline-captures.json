@@ -125,6 +125,10 @@
     "paired_standalone_editors": {
       "report": "inventory/r5-standalone-editor-comparison.json",
       "commit_pointer": "/baseline/community"
+    },
+    "paired_spec_dialogs": {
+      "report": "inventory/r5-installed-spec-dialogs.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -778,6 +782,24 @@
       "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
       "path_pointer": "/captures/desktop-preset-editor/baseline/path",
       "sha256_pointer": "/captures/desktop-preset-editor/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26": {
+      "source": "paired_spec_dialogs",
+      "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png",
+      "path_pointer": "/pairs/desktop-cancel-spec/baseline/path",
+      "sha256_pointer": "/pairs/desktop-cancel-spec/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35": {
+      "source": "paired_spec_dialogs",
+      "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png",
+      "path_pointer": "/pairs/desktop-excalidraw-import/baseline/path",
+      "sha256_pointer": "/pairs/desktop-excalidraw-import/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133": {
+      "source": "paired_spec_dialogs",
+      "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
+      "path_pointer": "/pairs/desktop-spec-validation/baseline/path",
+      "sha256_pointer": "/pairs/desktop-spec-validation/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -4322,6 +4344,33 @@
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png",
         "path_pointer": "/captures/mobile-preset-editor/baseline/path",
         "sha256_pointer": "/captures/mobile-preset-editor/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26": [
+      {
+        "view": "mobile-cancel-spec",
+        "source": "paired_spec_dialogs",
+        "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-cancel-spec.png",
+        "path_pointer": "/pairs/mobile-cancel-spec/baseline/path",
+        "sha256_pointer": "/pairs/mobile-cancel-spec/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35": [
+      {
+        "view": "mobile-excalidraw-import",
+        "source": "paired_spec_dialogs",
+        "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-excalidraw-import.png",
+        "path_pointer": "/pairs/mobile-excalidraw-import/baseline/path",
+        "sha256_pointer": "/pairs/mobile-excalidraw-import/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133": [
+      {
+        "view": "mobile-spec-validation",
+        "source": "paired_spec_dialogs",
+        "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-spec-validation.png",
+        "path_pointer": "/pairs/mobile-spec-validation/baseline/path",
+        "sha256_pointer": "/pairs/mobile-spec-validation/baseline/sha256"
       }
     ]
   }

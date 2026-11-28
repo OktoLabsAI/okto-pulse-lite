@@ -16,6 +16,7 @@ CODE_EVIDENCE = "inventory/r5-code-evidence-verification.json"
 KG_ROUTE_COMPARISON = "inventory/r5-kg-route-comparison.json"
 DIALOG_ANALYTICS_CAPTURES = "inventory/r5-retained-dialog-analytics-captures.json"
 STANDALONE_EDITOR_CAPTURES = "inventory/r5-standalone-editor-comparison.json"
+SPEC_DIALOG_CAPTURES = "inventory/r5-installed-spec-dialogs.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -295,6 +296,107 @@ def verify_standalone_editor_captures(root, ui, catalog, screenshots, entries, *
                 "The preserved permission component tests changed")
     return {"captures": len(captures), "identical_kanban_pairs": len(sizes),
             "standalone_share_controls": 0, "permission_component_tests": tests["passed"]}
+
+
+def verify_spec_dialog_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / SPEC_DIALOG_CAPTURES)
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    pinned = {name: baseline[1] for name, baseline in BASELINES.items()}
+    server = report["server"]
+    require(report["baseline"] == server["baseline"] == pinned
+            and report["lite_source_commit"] == release["source_commit"]
+            and server["editions"]["lite"]["wheels"] == [release["wheel"]]
+            and server["original_stores_used"] is False and server["source_fixture_db_hashes_unchanged"] > 0
+            and not git("diff", "--name-only", release["source_commit"], "--", "src", "frontend", "pyproject.toml", "uv.lock"),
+            "The Spec dialog comparison used different packages or storage")
+    views = {
+        "cancel-spec": ("shared/CancellationReasonDialog.tsx", "CancellationReasonDialog", "Cancellation reason required"),
+        "spec-validation": ("specs/SubmitSpecValidationModal.tsx", "SubmitSpecValidationModal", "Conclude planning validation"),
+        "excalidraw-import": ("architecture/ExcalidrawImportDialog.tsx", "ExcalidrawImportDialog", "Import Excalidraw"),
+    }
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    pairs = report["pairs"]
+    require(pairs.keys() == {f"{size}-{view}" for size in sizes for view in views},
+            "The Spec dialog comparison omitted a dialog or viewport")
+    require(report["browser"].keys() == {"baseline", "lite"}, "An installed Spec dialog edition is missing")
+    observations = {}
+    for edition, run in report["browser"].items():
+        result = run["observations"]
+        status = "approved" if edition == "baseline" else "review"
+        require(result["fixture"] == {"statuses": {"draft": "draft", "review": status},
+                                      "validationSetup": {"status": status}, "specStateUnchanged": True,
+                                      "validationsUnchanged": True}
+                and set(result["writes"]) <= {"POST /api/v1/boards/{id}/runtime/activate",
+                                              "POST /api/v1/workspace-revisions/query"}
+                and set(result["serverErrors"]) <= {"503 /api/v1/boards/{id}/runtime/activate"}
+                and len(result["cases"]) == len(pairs),
+                f"The {edition} Spec dialog run changed fixture records or transport behavior")
+        observations[edition] = {case["label"]: case for case in result["cases"]}
+        if verify_artifacts:
+            lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+            require(lines[0] == "### Result" and json.loads(lines[1]) == result
+                    and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The {edition} Spec dialog replay changed")
+            verify_file(root, run["runner"])
+    tag_mobile = report["tagged_mobile_validation"]
+    additional_server = tag_mobile["server"]
+    supplemental = tag_mobile["observations"]
+    require(additional_server["baseline"] == pinned and additional_server["original_stores_used"] is False
+            and additional_server["source_fixture_db_hashes_unchanged"] > 0
+            and additional_server["editions"]["baseline"]["wheels"] == server["editions"]["baseline"]["wheels"]
+            and supplemental["fixture"] == report["browser"]["baseline"]["observations"]["fixture"]
+            and set(supplemental["writes"]) <= {"POST /api/v1/boards/{id}/runtime/activate",
+                                               "POST /api/v1/workspace-revisions/query"}
+            and set(supplemental["serverErrors"]) <= {"503 /api/v1/boards/{id}/runtime/activate"}
+            and tag_mobile["ready_panel_green_pixels_per_edition"] == 6,
+            "The tagged mobile validation replay changed its fixture, package or readiness evidence")
+    case, = supplemental["cases"]
+    require(case["label"] == "mobile-spec-validation", "The settled tagged mobile validation case is missing")
+    observations["baseline"][case["label"]] = case
+    if verify_artifacts:
+        lines = verify_file(root, tag_mobile["log"]).read_text(encoding="utf-8-sig").splitlines()
+        require(lines[0] == "### Result" and json.loads(lines[1]) == supplemental
+                and read_json(verify_file(root, tag_mobile["server_evidence"])) == additional_server
+                and verify_file(root, tag_mobile["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "The settled tagged mobile validation replay changed")
+        verify_file(root, tag_mobile["runner"])
+    linked = set()
+    for label, pair in pairs.items():
+        size, view = label.split("-", 1)
+        module, symbol, title = views[view]
+        identity = declaration_id(ui, (module, symbol))
+        viewport = sizes[size]
+        linked.add(identity)
+        require(pair["viewport"] == viewport and pair["declaration"] == identity,
+                f"The Spec dialog declaration or viewport differs: {label}")
+        bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+        require(any(binding.get("source") == "paired_spec_dialogs"
+                    and binding.get("path_pointer") == f"/pairs/{label}/baseline/path" for binding in bindings),
+                f"Missing tagged Spec dialog capture: {label}")
+        for edition, cases in observations.items():
+            case, image = cases[label], pair[edition]
+            lite = edition == "lite"
+            require(case["passed"] is True and case["title"] == title and case["light"] is True
+                    and case["viewport"] == viewport and case["shape"]["contained"] is True and case["childModal"] == lite
+                    and screenshots[image["path"]] == {"sha256": image["sha256"], "width": viewport[0],
+                                                       "height": viewport[1]},
+                    f"The {edition} Spec dialog render differs: {label}")
+            if view == "cancel-spec":
+                require(case["confirmDisabled"] is True and case["namedReason"] == case["restoredFocus"] == lite,
+                        f"The {edition} cancellation control behavior differs: {label}")
+            if view == "spec-validation":
+                require(case["named"] == lite and case["submitDisabled"] is True
+                        and case["readiness"] == "Current edition is ready",
+                        f"The {edition} validation form did not reach a settled state: {label}")
+            if view == "excalidraw-import":
+                require(case["jsonEditor"] is True and case["restoredFocus"] is True
+                        and (not lite or case["editorWidth"] >= 240),
+                        f"The {edition} Excalidraw editor differs: {label}")
+    require(linked == {identity for identity, row in entries.items() if SPEC_DIALOG_CAPTURES in row["evidence"]},
+            "Spec dialog evidence links differ from the reviewed declarations")
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["server_evidence"])) == server, "The Spec dialog server record changed")
+    return {"pairs": len(pairs), "rendered_declarations": len(linked), "settled_validation_pairs": len(sizes)}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

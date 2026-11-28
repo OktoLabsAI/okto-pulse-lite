@@ -1247,6 +1247,22 @@
       "output/playwright/r5-standalone-editor-comparison/lite/desktop-kanban-expanded.png",
       "output/playwright/r5-standalone-editor-comparison/lite/mobile-guideline-editor.png",
       "output/playwright/r5-standalone-editor-comparison/lite/mobile-kanban-expanded.png"
+    ],
+    "output/playwright/r5-installed-spec-dialogs/baseline": [
+      "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png",
+      "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png",
+      "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
+      "output/playwright/r5-installed-spec-dialogs/baseline/mobile-cancel-spec.png",
+      "output/playwright/r5-installed-spec-dialogs/baseline/mobile-excalidraw-import.png",
+      "output/playwright/r5-installed-spec-dialogs/baseline/mobile-spec-validation.png"
+    ],
+    "output/playwright/r5-installed-spec-dialogs/lite": [
+      "output/playwright/r5-installed-spec-dialogs/lite/desktop-cancel-spec.png",
+      "output/playwright/r5-installed-spec-dialogs/lite/desktop-excalidraw-import.png",
+      "output/playwright/r5-installed-spec-dialogs/lite/desktop-spec-validation.png",
+      "output/playwright/r5-installed-spec-dialogs/lite/mobile-cancel-spec.png",
+      "output/playwright/r5-installed-spec-dialogs/lite/mobile-excalidraw-import.png",
+      "output/playwright/r5-installed-spec-dialogs/lite/mobile-spec-validation.png"
     ]
   },
   "screenshots": {
@@ -5902,6 +5918,66 @@
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png": {
       "sha256": "c46830983b50599126b2442b08d405becb649dc9ddd95bec916ba7046adae8d2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png": {
+      "sha256": "329803d0ea5c3251d441f1e4d6604b17301bd15ddeaacdb79731df8a85886580",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-installed-spec-dialogs/lite/desktop-cancel-spec.png": {
+      "sha256": "cea485919fc02f359ef123a7a836d8068068b264d1666faad7091df9187c1cd1",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png": {
+      "sha256": "66684c5636fcc229a389b48b5a81c8f5c5e7222b1dd35d441ddcb66cd1bdf619",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-installed-spec-dialogs/lite/desktop-excalidraw-import.png": {
+      "sha256": "41a96ddd5b314bf059cec471e186e9179ae9c2727d1ac6746045355d440174ea",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png": {
+      "sha256": "f9a8fbb9b7ab493527ebe237476bd236f6758331911c2c609a7c0bc98126962c",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-installed-spec-dialogs/lite/desktop-spec-validation.png": {
+      "sha256": "755cfc298496f34b636429ac22f850cb9d92d3b0b592ad4afcdd3560cf154074",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-installed-spec-dialogs/baseline/mobile-cancel-spec.png": {
+      "sha256": "f12aa52b90929abecae5fd7453196837e4237794621ac6994df884a549d6fc1a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-spec-dialogs/lite/mobile-cancel-spec.png": {
+      "sha256": "7b7003f0907a555366ab22fd51bbec09daed899d2c67f854b1389d1cb8a299c0",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-spec-dialogs/baseline/mobile-excalidraw-import.png": {
+      "sha256": "6d80b74e6c32e4a484ae6f45dd94e861b38a813c7c0cddbc1419ed3e6e0b56c0",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-spec-dialogs/lite/mobile-excalidraw-import.png": {
+      "sha256": "212dc8b48c6981ce3e4a0afe133aa34ca9aa66212384140ee296c59d628dbbe6",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-spec-dialogs/baseline/mobile-spec-validation.png": {
+      "sha256": "16b9c5fc8dbae9fe5373862d26f98997b1e4ca4fe730db92b00812a5584beb1c",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-installed-spec-dialogs/lite/mobile-spec-validation.png": {
+      "sha256": "1e71ed5818bd69ebbeb6a28c1be118e334a86c401057c7825526958ec83bfa6b",
       "width": 390,
       "height": 844
     }

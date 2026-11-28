@@ -19,6 +19,13 @@ R04 menu change. The standalone adapter left Share out of both menus.
 The census now binds 118 reviewed UI declarations to 340 tagged captures.
 [Standalone editor and menu evidence](inventory/r5-standalone-editor-comparison.json).
 
+The installed comparison added desktop and mobile captures for Spec
+cancellation, planning validation and Excalidraw import. The forms opened
+and closed without altering the disposable Specs or their validation
+records. The census now binds 121 reviewed UI declarations to 346 tagged
+captures.
+[Installed Spec dialog comparison](inventory/r5-installed-spec-dialogs.json).
+
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
 against the R5 source and the installed release wheel. They cover continued
