@@ -91,6 +91,7 @@ from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import verify_current_release_delta
 from verify_lite_agent_guidance import verify_installed_agent_guidance
+from verify_lite_rendered_baseline import verify_rendered_baseline
 from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
@@ -2744,7 +2745,8 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     for row in ui.values():
         file_id = f"files:community:{row['path']}"
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
-    ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
+    ui_catalog = document("ui-baseline-captures.json")
+    ui_captures = verify_ui_captures(root, ui, ui_catalog)
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
     ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
@@ -2802,6 +2804,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
 
     coverage = document("feature-preservation-coverage.json")
     entries = coverage["surfaces"]
+    rendered_baseline = verify_rendered_baseline(root, ui, ui_catalog, entries)
     same_ids("Preservation coverage index", matrix, entries)
     dispositions = Counter()
     evidence_paths: set[str] = set()
@@ -3013,6 +3016,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "operational_gate_declarations": len(operational_sources),
             "sdlc_transition_counts": sdlc_census["transition_counts"],
             **ui_captures,
+            "rendered_baseline": rendered_baseline,
             **ui_screenshots,
             "stage_creation_visual_pair": stage_creation_visual_pair,
             "story_form_accessibility": story_form_accessibility,

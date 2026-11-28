@@ -1,0 +1,52 @@
+{
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Existing populated-stage and Code Evidence screenshots mapped to pinned declarations.",
+  "populated_comparison": "inventory/r5-installed-visual-comparison.json",
+  "populated_pixel_replay": {
+    "dark": {
+      "desktop": {
+        "pairs": 12,
+        "identical": 5
+      },
+      "mobile": {
+        "pairs": 12,
+        "identical": 7
+      }
+    },
+    "light": {
+      "desktop": {
+        "pairs": 12,
+        "identical": 6
+      },
+      "mobile": {
+        "pairs": 12,
+        "identical": 6
+      }
+    }
+  },
+  "code_evidence": {
+    "capture_commit": "1fe6aa716ad7196f1c243a72f15d6fa6cb9bcb62",
+    "screenshots": {
+      "baseline": {
+        "investigation-receipt.png": {
+          "path": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
+          "sha256": "1dc1a3d1320dd249c1d9aed97ead9c55522a960cc28944b3794bfc95ad906bdb"
+        },
+        "refinement-code-evidence.png": {
+          "path": "output/playwright/r5-code-evidence/baseline/refinement-code-evidence.png",
+          "sha256": "dd142b2992baab0a8fb5df6a2e961ed1d7f09c03ecfe9e8e4955266643a582e1"
+        }
+      },
+      "candidate": {
+        "investigation-receipt.png": {
+          "path": "output/playwright/r5-code-evidence/candidate/investigation-receipt.png",
+          "sha256": "2dc79ca0c2ab3e7b444c53a26965c179e77a31b9d58c47fd92a7319c236face2"
+        },
+        "refinement-code-evidence.png": {
+          "path": "output/playwright/r5-code-evidence/candidate/refinement-code-evidence.png",
+          "sha256": "a0f858b82cb47db0695783898520bf78315ec0de39602fbed4f2c70895f72545"
+        }
+      }
+    }
+  }
+}

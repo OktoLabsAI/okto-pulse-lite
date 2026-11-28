@@ -7664,3 +7664,18 @@ the live OpenAPI paths, published guides and Lite tool contracts. All
 frontend files, and the 27 pinned diagram modules matched after resolving
 regenerated imports. This is focused evidence for A04, A22, A62 and A92.
 [Installed agent guidance evidence](inventory/r5-installed-agent-guidance.json).
+
+### Tagged populated screens and Code Evidence
+
+All 48 archived screenshot pairs for the populated Board were verified
+from the PNGs and connected to the pinned lists, modal details, Task
+comments and Q&A. The mappings include both layouts and both themes.
+The RGB replay reproduced the original comparison in all 48 pairs.
+Twenty-four were pixel-identical. The Code Evidence and Investigation
+Receipt screenshots were verified against their original Git blobs.
+
+The catalog has 94 primary declaration bindings and 89 additional
+views. The A02 evidence added here covers 19 declarations, including
+the shared paginator, Kanban cards and columns, and receipt indicators.
+The rest of the rendered inventory remains open.
+[Rendered capture audit](inventory/r5-rendered-capture-coverage.json).

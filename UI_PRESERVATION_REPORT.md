@@ -1055,3 +1055,10 @@ pair differed by 644 pixels, and the two mobile previews differed by
 [Tagged captures](output/playwright/r5-entity-export/baseline) ·
 [Lite captures](output/playwright/r5-entity-export/lite) ·
 [Installed comparison](inventory/r5-entity-export-browser-verification.json).
+
+### Populated stage views and Code Evidence
+
+The capture catalog links the populated Stories, Ideations, Refinements,
+Specs and Tasks views to their declarations in the tagged source. It also
+includes Task comments, Q&A, Code Evidence and the Investigation Receipt.
+[Rendered capture audit](inventory/r5-rendered-capture-coverage.json).

@@ -97,6 +97,10 @@
     "entity_export": {
       "report": "inventory/r5-entity-export-browser-verification.json",
       "commit_pointer": "/baseline/community"
+    },
+    "code_evidence": {
+      "report": "inventory/r5-rendered-capture-coverage.json",
+      "commit_pointer": "/baseline_community"
     }
   },
   "entries": {
@@ -578,6 +582,36 @@
       "path_pointer": "/screenshots/tagged/preview-spec-390.png/path",
       "sha256_pointer": "/screenshots/tagged/preview-spec-390.png/sha256",
       "path": "output/playwright/r5-entity-export/baseline/preview-spec-390.png"
+    },
+    "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461": {
+      "path": "output/playwright/r5-code-evidence/baseline/refinement-code-evidence.png",
+      "source": "code_evidence",
+      "path_pointer": "/code_evidence/screenshots/baseline/refinement-code-evidence.png/path",
+      "sha256_pointer": "/code_evidence/screenshots/baseline/refinement-code-evidence.png/sha256"
+    },
+    "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41": {
+      "path": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
+      "source": "code_evidence",
+      "path_pointer": "/code_evidence/screenshots/baseline/investigation-receipt.png/path",
+      "sha256_pointer": "/code_evidence/screenshots/baseline/investigation-receipt.png/sha256"
+    },
+    "ui_components:community:frontend/src/components/code-traceability/TraceabilityDisclosure.tsx#TraceabilityDisclosure:TraceabilityDisclosure:6": {
+      "path": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
+      "source": "code_evidence",
+      "path_pointer": "/code_evidence/screenshots/baseline/investigation-receipt.png/path",
+      "sha256_pointer": "/code_evidence/screenshots/baseline/investigation-receipt.png/sha256"
+    },
+    "ui_components:community:frontend/src/components/code-traceability/TraceabilityDisclosure.tsx#TraceabilityBadge:TraceabilityBadge:26": {
+      "path": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
+      "source": "code_evidence",
+      "path_pointer": "/code_evidence/screenshots/baseline/investigation-receipt.png/path",
+      "sha256_pointer": "/code_evidence/screenshots/baseline/investigation-receipt.png/sha256"
+    },
+    "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41": {
+      "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-list.png",
+      "source": "installed_comparison",
+      "path_pointer": "/populated_native_views/pairs/light/desktop-ideations-list.png/baseline/path",
+      "sha256_pointer": "/populated_native_views/pairs/light/desktop-ideations-list.png/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -609,6 +643,34 @@
         "path_pointer": "/pairs/story/mobile/baseline/path",
         "sha256_pointer": "/pairs/story/mobile/baseline/sha256",
         "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png"
+      },
+      {
+        "view": "Populated stories detail desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-stories-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-stories-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-stories-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories detail mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-stories-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-stories-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-stories-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories detail desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-stories-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-stories-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-stories-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories detail mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-stories-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-stories-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-stories-detail.png/baseline/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": [
@@ -617,6 +679,34 @@
         "source": "cross_references",
         "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/spec-prerequisite-link.png",
         "path": "output/playwright/r5-cross-reference/baseline/spec-prerequisite-link.png"
+      },
+      {
+        "view": "Populated specs detail desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-specs-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-specs-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-specs-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs detail mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-specs-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-specs-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-specs-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs detail desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-specs-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-specs-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-specs-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs detail mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-specs-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-specs-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-specs-detail.png/baseline/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": [
@@ -658,6 +748,27 @@
         "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-qa.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-qa.png/baseline/sha256",
         "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-qa.png"
+      },
+      {
+        "view": "Populated tasks qa desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-qa.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-qa.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-qa.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks qa desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-qa.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-tasks-qa.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-tasks-qa.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks qa mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-qa.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-qa.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-qa.png/baseline/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773": [
@@ -667,6 +778,27 @@
         "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-comments.png/baseline/path",
         "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-comments.png/baseline/sha256",
         "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-comments.png"
+      },
+      {
+        "view": "Populated tasks comments desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-comments.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-comments.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-comments.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks comments desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-comments.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-tasks-comments.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-tasks-comments.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks comments mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-comments.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-comments.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-comments.png/baseline/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365": [
@@ -743,6 +875,413 @@
         "path_pointer": "/screenshots/tagged/preview-spec-390.png/path",
         "sha256_pointer": "/screenshots/tagged/preview-spec-390.png/sha256",
         "path": "output/playwright/r5-entity-export/baseline/preview-spec-390.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970": [
+      {
+        "view": "Populated ideations detail desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-ideations-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-ideations-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations detail mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-ideations-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-ideations-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-ideations-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations detail desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-ideations-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-ideations-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-ideations-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations detail mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-ideations-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-ideations-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-ideations-detail.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91": [
+      {
+        "view": "Populated ideations list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-ideations-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-ideations-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-ideations-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-ideations-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967": [
+      {
+        "view": "Populated refinements detail desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-refinements-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-refinements-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-refinements-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements detail mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-refinements-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-refinements-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-refinements-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements detail desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-refinements-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-refinements-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-refinements-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements detail mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-refinements-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-refinements-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-refinements-detail.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65": [
+      {
+        "view": "Populated refinements list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-refinements-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41": [
+      {
+        "view": "Populated refinements list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-stories-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-ideations-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-stories-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-ideations-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-stories-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated ideations list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-ideations-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-ideations-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-ideations-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated refinements list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-refinements-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-refinements-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-refinements-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-stories-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111": [
+      {
+        "view": "Populated specs list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-specs-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated specs list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-specs-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-specs-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-specs-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": [
+      {
+        "view": "Populated stories list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-stories-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-stories-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-stories-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated stories list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-stories-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-stories-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-stories-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": [
+      {
+        "view": "Populated tasks detail desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks detail mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks detail desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-tasks-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-tasks-detail.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks detail mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-detail.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-detail.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-detail.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": [
+      {
+        "view": "Populated tasks list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumn:KanbanColumn:107": [
+      {
+        "view": "Populated tasks list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-list.png/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44": [
+      {
+        "view": "Populated tasks list desktop light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list mobile light",
+        "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list desktop dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/desktop-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/desktop-tasks-list.png/baseline/sha256"
+      },
+      {
+        "view": "Populated tasks list mobile dark",
+        "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-list.png",
+        "source": "installed_comparison",
+        "path_pointer": "/populated_native_views/pairs/dark/mobile-tasks-list.png/baseline/path",
+        "sha256_pointer": "/populated_native_views/pairs/dark/mobile-tasks-list.png/baseline/sha256"
       }
     ]
   }
