@@ -1090,3 +1090,11 @@ dialog is open. The parent resumes its modal state when the user dismisses
 the child. The original cancellation request, required justification,
 layout and status rules are preserved.
 [Spec cancellation keyboard verification](../inventory/r5-spec-cancellation-keyboard-verification.json).
+
+### New Story field labels
+
+A62 and K01 cover the association between visible labels and their inputs
+in the original Story dialog. The three required controls expose their
+required state. The shared Topic and Status selectors keep distinct IDs
+within each dialog, and Status references the existing conversion
+explanation. The layout and save payload use the original controls.

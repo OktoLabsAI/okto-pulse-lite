@@ -4003,12 +4003,12 @@ FILE_DELTAS = {
         for folder, panel in (("ideations", "IdeationsPanel"), ("refinements", "RefinementsPanel"), ("stories", "StoriesPanel"))
     },
     ("community", "frontend/src/components/stories/StoryModal.tsx"): (
-        "K01/A62", "Give the Story dialog a name and manage focus during opening, navigation and dismissal.",
+        "K01/A62", "Name the Story dialog and creation fields and preserve focus during opening, navigation and dismissal.",
     ),
     **{
         ("community", f"frontend/src/components/{folder}/__tests__/{test}.test.tsx"): (
             "K01/A62", "Verify the native detail dialog's name, initial focus and focus restoration."
-            + (" Verify disclosures in Activity and Versions." if folder != "stories" else ""),
+            + (" Verify disclosures in Activity and Versions." if folder != "stories" else " Verify the New Story control labels and required fields."),
         )
         for folder, test in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"), ("stories", "StoriesPanel"))
     },

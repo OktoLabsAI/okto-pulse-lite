@@ -889,7 +889,7 @@
     },
     "frontend/src/components/stories/StoryModal.tsx": {
       "baseline_blob": "1fa61250f9ca731790a1ff34eeb913be034b1868",
-      "candidate_blob": "988b2b0fbd66655c843a78d54d0de8e4ad8e5cca",
+      "candidate_blob": "4566967d6777a60b1f4da3536d597389ab0ad22f",
       "declarations": {
         "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalProps::42": "3e91905ad9f43c740094e4be790fce3433ec6fcf766c1838dfad33d79be0d4cd",
         "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalTab::52": "7b2e976b40b15e68e9ac5361bbdcabe1e03e502bf2f362082bd94df843684ef5",

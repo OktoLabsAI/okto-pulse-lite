@@ -229,7 +229,16 @@ describe('StoriesPanel', () => {
     expect(screen.getAllByText('Agent onboarding').length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole('button', { name: /New Story/i }));
-    await waitFor(() => expect(screen.getAllByText('New Story').length).toBeGreaterThan(1));
+    const dialog = within(await screen.findByRole('dialog', { name: 'New Story' }));
+    expect(dialog.getByRole('textbox', { name: 'Title *' })).toBeRequired();
+    expect(dialog.getByRole('combobox', { name: 'Topic *' })).toBeRequired();
+    expect(dialog.getByRole('combobox', { name: 'Status' })).toHaveAccessibleDescription(
+      'Converted is set when an ideation is linked through the conversion workflow.',
+    );
+    for (const name of ['Actor', 'Goal', 'Benefit', 'Labels']) {
+      expect(dialog.getByRole('textbox', { name })).toBeVisible();
+    }
+    expect(dialog.getByRole('textbox', { name: 'Description *' })).toBeRequired();
 
     fireEvent.click(screen.getByText('Mockups'));
     expect(screen.getByText('No screen mockups yet')).toBeInTheDocument();
