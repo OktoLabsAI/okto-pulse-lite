@@ -446,7 +446,8 @@
       "planning_component": "requirement_lint",
       "existing_evidence": [
         "tests/test_spec_planning_lint_parity.py",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "gate_contract:spec_planning_policy_compliance": {

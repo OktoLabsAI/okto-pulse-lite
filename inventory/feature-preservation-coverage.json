@@ -2038,7 +2038,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings": {
@@ -2318,7 +2319,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-lint-language-board-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/validations": {
@@ -2346,7 +2348,8 @@
         "inventory/r5-spec-planning-authority-unavailable.json",
         "inventory/r5-decomposition-policy-origin-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit": {
@@ -3721,7 +3724,8 @@
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-code-evidence-remediation-verification.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-spec-completion-coverage-restart.json"
+        "inventory/r5-spec-completion-coverage-restart.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
@@ -3764,7 +3768,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-quality-and-publish-health-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute": {
@@ -12156,7 +12161,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "board_setting:require_task_validation": {
@@ -72468,7 +72474,8 @@
         "tests/test_spec_planning_lint_parity.py",
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-requirement-lint-edition-restart.json"
       ]
     },
     "gate_contract:spec_planning_resource_coverage": {

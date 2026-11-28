@@ -332,6 +332,11 @@
         "typed_diagnostics": 2,
         "completed_per_edition": 2
       },
+      "spec_requirement_lint_editions": {
+        "paired_decisions": 10,
+        "restarts_per_edition": 2,
+        "historical_edition_refused": true
+      },
       "spec_missing_link_closeout": {
         "paired_cases": 5,
         "blocked_writes_per_edition": 4,
@@ -797,7 +802,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 403,
+  "distinct_evidence_paths": 404,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

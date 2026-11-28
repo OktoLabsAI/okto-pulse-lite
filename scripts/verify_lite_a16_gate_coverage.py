@@ -7,6 +7,7 @@ import re
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
+from lite_baseline_matrix import REQUIREMENT_LINT_RESTART
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
@@ -18,6 +19,7 @@ from lite_sdlc_transition_census import (
 )
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
+from verify_lite_current_release_delta import PROGRESS_PAGINATION
 
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
@@ -37,6 +39,13 @@ SCENARIO_POLICY_ROUTES = {
 }
 SPEC_COMPLETION_ROUTES = {
     "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
+}
+REQUIREMENT_LINT_ROUTES = {
+    "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle",
+    "api_routes:community:GET:/api/v1/specs/{spec_id}/requirement-lint/preflight",
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/requirement-lint",
+    "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}",
     "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
 }
 NATIVE_PLANNING = {
@@ -278,6 +287,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     cognitive_closeout = verify_refinement_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_closeout = verify_spec_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_coverage_closeout = verify_spec_completion_coverage(root, gates, entries, verify_artifacts=verify_artifacts)
+    requirement_lint = verify_requirement_lint_restart(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_references = verify_missing_link_policy(
         root, gates, entries, SPEC_MISSING_LINK_POLICY, verify_artifacts=verify_artifacts,
     )
@@ -303,6 +313,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
             "spec_coverage_closeout": spec_coverage_closeout,
+            "spec_requirement_lint_editions": requirement_lint,
             "spec_missing_link_closeout": spec_references,
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
@@ -389,6 +400,97 @@ def verify_two_restarts(root, logs, edition):
         require(len(started) == 1 and started == stopped, f"Missing clean shutdown in the installed {edition} run")
         processes.update(started)
     require(len(logs) == len(processes) == 3, f"Expected three installed {edition} processes")
+
+
+def verify_requirement_lint_restart(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / REQUIREMENT_LINT_RESTART)
+    gate = GATE_PREFIX + "spec_planning_requirement_lint"
+    field = "require_spec_validation"
+    related = {gate, SETTING_PREFIX + field}
+    require(set(report["gate_ids"]) == related
+            and {key for key, row in gates.items() if REQUIREMENT_LINT_RESTART in row["test_evidence"].split("; ")} == related
+            and {key for key, row in entries.items() if REQUIREMENT_LINT_RESTART in row["evidence"]}
+            == related | REQUIREMENT_LINT_ROUTES, "Requirement Lint evidence differs from its Board and route scope")
+    contract = json.loads(gates[gate]["baseline_contract"])
+    require(contract["board_settings"][field] is True, "Requirement Lint lost the pinned Spec Validation switch")
+    product = read_json(root / PROGRESS_PAGINATION)
+    tagged = read_json(root / SCENARIO_BOARD_POLICIES)
+    require(report["lite_wheel"] == product["wheel"] and report["lite_source_commit"] == product["source_commit"]
+            and report["tagged_wheels"] == tagged["tagged_wheels"] and report["tagged_commits"] == tagged["tagged_commits"]
+            and report["original_stores_used"] is False, "Requirement Lint replay provenance differs")
+    baseline = git("show", f"{tagged['tagged_commits']['core']}:src/okto_pulse/core/services/main.py")
+    installed = git("show", f"{product['source_commit']}:src/core/services/main.py")
+    original_source = SourceDeclarations(lambda _: baseline.replace(b"from okto_pulse.core.", b"from core."), "core")
+    installed_source = SourceDeclarations(lambda _: installed, "core")
+    predicate = "SpecService._enforce_spec_requirement_lint_gate"
+    require(ast.dump(original_source.declaration("services/main.py", predicate)[1])
+            == ast.dump(installed_source.declaration("services/main.py", predicate)[1]),
+            "The installed Requirement Lint edition predicate has a source delta")
+
+    missing = ["blocked", "blocking", "failed", ["requirement_lint_required"]]
+    accepted = ["ready", "blocking", "accepted", []]
+    disabled = ["ready", "off", "off", ["spec_validation_disabled_by_board_policy"]]
+    off_reasons = {"tagged": [], "lite": disabled[3]}
+    submission_states = {"tagged": "approved", "lite": "review"}
+    expected = {
+        "missing": (missing, 1), "disabled": (disabled, 1), "findings_accepted": (accepted, 1),
+        "current_after_restart": (accepted, 1), "old_edition_missing": (missing, 2), "override_off": (disabled, 2),
+        "off_after_restart": (disabled, 2), "restored_requires_current": (missing, 2),
+        "new_edition_accepted": (accepted, 2), "control_still_off": (disabled, 1),
+    }
+    require(report["outcomes"] == {
+        name: {"decision": decision, "edition": edition, "receipt_selected": decision == accepted}
+        for name, (decision, edition) in expected.items()
+    } and report["off_reason_codes"] == off_reasons and report["submission_states"] == submission_states
+            and report["editions"].keys() == off_reasons.keys(), "Requirement Lint state or current edition differs")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, evidence in report["editions"].items():
+            replay = read_json(verify_file(root, evidence["observed"]))
+            packages = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
+            edition_off = disabled[:3] + [off_reasons[edition]]
+            edition_outcomes = {
+                name: {**outcome, "decision": edition_off} if outcome["decision"] == disabled else outcome
+                for name, outcome in report["outcomes"].items()
+            }
+            require(replay["outcomes"] == edition_outcomes and replay["original_stores_used"] is False
+                    and [record["proof"] for record in replay["packages"]] == list(packages)
+                    and all(record["package_members"] > 0 for record in replay["packages"]),
+                    f"Installed Requirement Lint replay differs for {edition}")
+            raw = read_json(verify_file(root, evidence["http"]))
+            first, second = (raw[f"{label}.submit"]["body"]["result_id"] for label in ("first", "second"))
+            require(all(raw[f"{label}.before"]["body"]["status"] == submission_states[edition]
+                        for label in ("findings_accepted", "new_edition_accepted")),
+                    f"Unexpected admission stage for Requirement Lint in {edition}")
+            if edition == "tagged":
+                review_attempt = raw["review_lint_admission"]
+                require(review_attempt["status"] == 409
+                        and review_attempt["body"]["detail"]["details"]["reason_code"] == "requirement_lint_subject_not_approved",
+                        "Expected the tagged package to require Approved for Requirement Lint")
+            for name, (decision, subject_edition) in expected.items():
+                before, cycle, after = (raw[f"{name}.{step}"] for step in ("before", "cycle", "after"))
+                result, = [row for row in cycle["body"]["planning_readiness"]["components"]
+                           if row["key"] == "requirement_lint"]
+                ids = [first if subject_edition == 1 else second] if decision == accepted else []
+                require(cycle["status"] == 200 and before["body"] == after["body"]
+                        and before["body"]["edition"] == subject_edition and result["result_ids"] == ids
+                        and [result[key] for key in ("state", "mode", "native_result", "reason_codes")]
+                        == edition_outcomes[name]["decision"],
+                        f"Requirement Lint read changed subject or selected the wrong receipt: {edition} {name}")
+            prior = raw["prior_receipt"]["body"]
+            conflict = raw["old_fence"]
+            original = raw["edited.initial"]["body"]["settings"]
+            require(first != second and prior["receipt"]["id"] == first and prior["receipt"]["score"] == 1
+                    and prior["currentness"] == "previous" and prior["stale_reasons"] == ["subject_edition_changed"]
+                    and conflict["status"] == 409
+                    and conflict["body"]["detail"]["details"]["reason_code"] == "requirement_lint_submission_fence_conflict"
+                    and original[field] is True and raw["edited.reloaded"]["body"]["settings"] == {**original, field: False}
+                    and raw["restore"]["body"]["settings"] == original
+                    and raw["control.reloaded"]["body"]["settings"] == raw["control.initial"]["body"]["settings"],
+                    f"Requirement Lint history or Board persistence differs for {edition}")
+            verify_two_restarts(root, evidence["process_logs"], edition)
+    return {"paired_decisions": len(expected), "restarts_per_edition": 2, "historical_edition_refused": True}
 
 
 def verify_spec_completion_coverage(root, gates, entries, *, verify_artifacts):

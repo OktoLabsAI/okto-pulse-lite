@@ -5033,6 +5033,7 @@ PLANNING_GATE_ALIASES = {
     "curated_checklist": "gate_contract:spec_checklist",
 }
 INSTALLED_PLANNING_GATES_EVIDENCE = "inventory/r5-installed-planning-gate-census.json"
+REQUIREMENT_LINT_RESTART = "inventory/r5-requirement-lint-edition-restart.json"
 
 
 def pinned_planning_components(source: bytes) -> dict[str, int]:
@@ -5474,6 +5475,10 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:require_spec_validation", "gate_contract:spec_validation", "gate_contract:spec_checklist",
         }:
             row["test_evidence"] += "; inventory/r5-native-spec-validation-policy-verification.json"
+        if row["id"] in {"board_setting:require_spec_validation", "gate_contract:spec_planning_requirement_lint"}:
+            row["test_evidence"] += f"; {REQUIREMENT_LINT_RESTART}"
+        if row["id"] == "gate_contract:spec_planning_requirement_lint":
+            row["resulting_rule"] += " Name the effective Board policy in the Lite Off diagnostic."
         if row["id"] == "gate_contract:spec_validation":
             row["test_evidence"] += "; inventory/r5-spec-validation-race-and-replay-verification.json"
         if row["id"] in {

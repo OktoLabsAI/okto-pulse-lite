@@ -8599,3 +8599,23 @@ All 333 Code Traceability tests passed. The installed wheel served all
 non-frontend members from the previous wheel, including package metadata.
 The browser used a disposable Board with 26 Specs.
 [Pagination replay](inventory/r5-scope-progress-pagination-keyboard.json).
+
+### Requirement Lint after a new Spec edition
+
+The tagged installation and the current Lite wheel matched ten gate
+decisions after two restarts in each edition. The native predicate still
+requires a receipt for the current Spec edition when the Board requires
+Spec Validation. Both accepted a submission containing one advisory
+finding and retained the result after restart. After reopening the Spec,
+the previous receipt remained readable in history and the new edition was blocked.
+Submitting the old fence returned HTTP 409. Submitting against the new
+edition recorded a separate receipt and passed the gate.
+
+The Board's Off setting persisted across the second restart. Restoring
+the setting made the new edition require its own receipt again. The
+control Board stayed Off. The tag admitted submissions in Approved.
+Lite admitted them in Review and named the Board policy when the gate
+was Off. All fixture writes used REST in disposable stores. A04 still
+needs to reconcile the Review admission authority on the preflight
+and submission route rows.
+[Requirement Lint replay](inventory/r5-requirement-lint-edition-restart.json).
