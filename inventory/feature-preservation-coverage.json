@@ -38474,7 +38474,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-m01-file-review.json",
-        "inventory/r5-runtime-storage-architecture-qualification.json"
+        "inventory/r5-runtime-storage-architecture-qualification.json",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/board_rebuild_ingestion.py": {
@@ -38571,7 +38572,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-m01-file-review.json",
-        "inventory/r5-runtime-storage-architecture-qualification.json"
+        "inventory/r5-runtime-storage-architecture-qualification.json",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/current_schema_guards.py": {
@@ -39057,7 +39059,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-m01-file-review.json",
-        "inventory/r5-runtime-storage-architecture-qualification.json"
+        "inventory/r5-runtime-storage-architecture-qualification.json",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/human_task_submissions.py": {
@@ -39937,7 +39940,8 @@
     "files:community:src/okto_pulse/community/adapters/storage_upgrade_v043.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/task_requirement_allocation.py": {
@@ -40015,7 +40019,8 @@
     "files:community:src/okto_pulse/community/adapters/verification_storage_upgrade.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/worker_runners.py": {
@@ -40462,7 +40467,8 @@
     "files:community:src/okto_pulse/community/cli.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-runtime-storage-architecture-qualification.json"
+        "inventory/r5-runtime-storage-architecture-qualification.json",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:src/okto_pulse/community/commands/__init__.py": {
@@ -41345,7 +41351,8 @@
     "files:community:tests/fixtures/v042_relational_schema.json.gz": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:community:tests/global_discovery_recovery_installed_e2e_manifest.json": {
@@ -201148,7 +201155,8 @@
     "files:lite:src/pulse_lite/adapters/lite_progress_storage_upgrade.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-product-file-authority.json"
+        "inventory/r5-product-file-authority.json",
+        "inventory/r5-installed-storage-migration-chain.json"
       ]
     },
     "files:lite:src/pulse_lite/adapters/sqlalchemy_board_overview.py": {

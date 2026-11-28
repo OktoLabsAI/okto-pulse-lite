@@ -146,6 +146,7 @@ SPEC_VALIDATION_KEYBOARD_EVIDENCE = INVENTORY / "r5-spec-validation-keyboard-ver
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 ANALYTICS_FILE_EVIDENCE = INVENTORY / "r5-analytics-file-review.json"
+STORAGE_MIGRATION_EVIDENCE = INVENTORY / "r5-installed-storage-migration-chain.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
 BOARD_STAGE_PAGINATION_EVIDENCE = INVENTORY / "r5-board-stage-pagination-replay.json"
 STAGE_QA_MUTATION_EVIDENCE = INVENTORY / "r5-stage-qa-mutation-history-replay.json"
@@ -488,6 +489,117 @@ def verify_framework_http_replay(root: Path, entries: dict) -> int:
     }
     same_ids("Framework HTTP replay links", (f"api_routes:dependency:{key}" for key in expected), links)
     return len(links)
+
+
+def storage_upgrade_handlers(source: bytes, versions) -> dict[str, str]:
+    entry, = [node for node in ast.parse(source).body
+              if isinstance(node, ast.FunctionDef) and node.name == "cmd_storage_upgrade"]
+    imports = {alias.asname or alias.name: f"{node.module.rsplit('.', 1)[-1]}:{alias.name}"
+               for node in ast.walk(entry) if isinstance(node, ast.ImportFrom) and node.module
+               for alias in node.names}
+    branch, = [statement for block in entry.body if isinstance(block, ast.Try) for statement in block.body
+               if isinstance(statement, ast.If) and isinstance(statement.test, ast.Compare)
+               and isinstance(statement.test.left, ast.Name) and statement.test.left.id == "version"]
+
+    def handler(statements):
+        value, = [statement.value for statement in statements if isinstance(statement, ast.Assign)
+                  and any(isinstance(target, ast.Name) and target.id == "result" for target in statement.targets)]
+        return imports[value.func.id]
+
+    handlers = {}
+    while True:
+        operation, = branch.test.ops
+        argument, = branch.test.comparators
+        selected = ast.literal_eval(argument)
+        if isinstance(operation, ast.Eq):
+            selected = [selected]
+        elif not isinstance(operation, ast.In):
+            raise ValueError("Unsupported storage version dispatch")
+        handlers.update({str(version): handler(branch.body) for version in selected})
+        if len(branch.orelse) == 1 and isinstance(branch.orelse[0], ast.If):
+            branch = branch.orelse[0]
+        else:
+            fallback = handler(branch.orelse)
+            return {str(version): handlers.get(str(version), fallback) for version in versions}
+
+
+def verify_storage_migration_chain(root, matrix, entries, *, verify_artifacts):
+    evidence = STORAGE_MIGRATION_EVIDENCE.as_posix()
+    report = json.loads((root / evidence).read_bytes())
+    replay = report["replay"]
+    pinned = BASELINES["community"][1]
+    release = json.loads((root / INVENTORY / "r5-task-threshold-labels-verification.json").read_bytes())
+    require_fields("Storage migration wheel", report, {
+        "tagged_community": pinned, "wheel": release["wheel"], "wheel_source_commit": release["source_commit"],
+    })
+    require_fields("Migration replay", replay, {"original_stores_used": False})
+    ids = {row["id"] for row in report["source_files"]}
+    same_ids("Storage migration evidence links", ids,
+             (identity for identity, entry in entries.items() if evidence in entry["evidence"]))
+    for row in report["source_files"]:
+        classified = matrix[row["id"]]
+        require_fields(row["id"], row, {"candidate_path": destination(classified["repository"], classified["path"])})
+        if classified["repository"] == "community":
+            require_fields(row["id"], row, {"pinned_blob": git("rev-parse", f"{pinned}:{classified['path']}").decode().strip()})
+        require_fields(row["id"], row, {"candidate_blob": git("rev-parse", f"HEAD:{row['candidate_path']}").decode().strip()})
+    fixture = replay["fixture_schema"]
+    if sha256(git("show", f"{pinned}:{fixture['pinned_path']}")).hexdigest() != fixture["sha256"]:
+        raise ValueError("The format 405 fixture is not the pinned Community schema")
+    same_ids("SQLite migration formats", (str(version) for version in range(405, 412)), replay["contracts"])
+    same_ids("Populated migration tables", ("boards", "specs", "cards", "app_settings"), replay["logical_rows"])
+    for edition, ref, path, latest in (("tagged", pinned, "src/okto_pulse/community/cli.py", 408),
+                                      ("lite", "HEAD", "src/pulse_lite/cli.py", 411)):
+        versions = range(405, latest)
+        handlers = storage_upgrade_handlers(git("show", f"{ref}:{path}"), versions)
+        require_fields(edition, report["cli_handlers"], {edition: handlers})
+        observed = replay["public_cli_runs"][edition]
+        if [(row["from"], row["to"]) for row in observed["steps"]] != [(v, v + 1) for v in versions]:
+            raise ValueError(f"Unexpected public migration chain for {edition}")
+        require_fields(edition, observed, {"rows_verified": replay["logical_rows"]})
+        for step in observed["steps"]:
+            require_fields(edition, step, {"schema": replay["contracts"][str(step["to"])], "installation_switched": False})
+            if step["from"] >= 408 and (step["delta"]["removed"] or step["delta"]["modified"]):
+                raise ValueError("A Lite copy upgrade changed a predecessor SQLite object")
+            if verify_artifacts:
+                log = json.loads(verify_file(root, step["log"]).read_bytes())
+                receipt = json.loads(log["stdout"])
+                require_fields("Public storage CLI", log, {"exit": 0})
+                require_fields("Migration receipt", receipt, {"source_schema_version": step["from"],
+                               "target_schema_version": step["to"], "target_schema_sha256": step["schema"]["sha256"],
+                               "preserved_tables_sha256": step["preservation_sha256"],
+                               "source_database_unchanged": True, "installation_switched": False})
+                if len(receipt["preserved_tables"]) != step["preserved_tables"]:
+                    raise ValueError("Preserved table count differs from the CLI receipt")
+                verify_file(root, step["output_database"])
+        reasons = {"existing-output": "unused_output_file_required", "same-file": "unused_output_file_required",
+                   "current-format": "source_version"}
+        same_ids(f"{edition} migration rejections", reasons, observed["rejections"])
+        for case, reason in reasons.items():
+            rejection = observed["rejections"][case]
+            require_fields(case, rejection, {"exit": 2, "reason": reason})
+            if verify_artifacts:
+                log = json.loads(verify_file(root, rejection["log"]).read_bytes())
+                if log["exit"] != 2 or reason not in log["stderr"]:
+                    raise ValueError(f"Unexpected CLI rejection for {edition} {case}")
+    if verify_artifacts:
+        if json.loads(verify_file(root, report["runtime"]).read_bytes()) != replay:
+            raise ValueError("Raw storage migration chronology differs from the inventory")
+        for proof in (report["wheel"], report["runner"], replay["fixture_database"], *replay["tagged_wheels"]):
+            verify_file(root, proof)
+    paired = replay["paired_migrations"]
+    if [row["from"] for row in paired] != [405, 406, 407]:
+        raise ValueError("Missing a paired tagged storage migration")
+    tagged, lite = (replay["public_cli_runs"][edition]["steps"] for edition in ("tagged", "lite"))
+    for comparison, baseline, candidate in zip(paired, tagged, lite[:3], strict=True):
+        require_fields("Tagged and Lite schema parity", candidate,
+                       {key: baseline[key] for key in ("from", "to", "schema", "delta", "preserved_tables")})
+        require_fields("Paired migration evidence", comparison, {"to": baseline["to"], "retained_tables": baseline["preserved_tables"]})
+        if set(comparison["volatile_fence_fields"]) - {"mutation_nonce", "updated_at"} or set(
+            comparison["varying_receipt_tables"]
+        ) - {"global_discovery_source_revision"}:
+            raise ValueError("Unexplained retained-row differences in the tagged and Lite migration chains")
+    return {"formats": len(replay["contracts"]), "tagged_steps": 3, "lite_steps": 6,
+            "rejected_writes": 6, "linked_source_files": len(ids)}
 
 
 def analytics_route_bindings(source: bytes) -> set[tuple[str, str, str]]:
@@ -3171,6 +3283,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     analytics_file_review = verify_analytics_file_review(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    storage_migration_chain = verify_storage_migration_chain(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_qa_mutation = verify_stage_qa_mutation(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     story_intake = verify_story_intake_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
@@ -3276,6 +3389,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
             "analytics_file_review": analytics_file_review,
+            "storage_migration_chain": storage_migration_chain,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "rest_stage_qa_mutation_history": stage_qa_mutation,
             "rest_story_intake": story_intake,

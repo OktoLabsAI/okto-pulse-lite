@@ -8400,3 +8400,26 @@ All 114 Analytics and scope-progress frontend tests passed. The CI file
 audit now rejects an Analytics source delta without an exact file review.
 This adds A04 evidence for the scoped Analytics changes.
 [Analytics source and transport evidence](inventory/r5-analytics-file-review.json).
+
+### Installed SQLite copy upgrades from format 405
+
+The public `storage upgrade-copy` command ran the six supported Lite
+migrations from format 405 through 411. The Community 0.4.3 wheels ran
+the three inherited steps through 408. Both editions used disposable
+copies of a populated fixture built from the pinned format 405 schema.
+Each output passed SQLite integrity and foreign key checks. The Board,
+completed Spec, Task and settings rows matched the fixture, including
+the Spec version, Unicode text and a Task detail containing a NUL byte.
+
+The paired schemas and schema deltas matched through format 408. The
+receipt hashes for `global_discovery_source_revision` varied from format
+406 onward because the 405 conversion generated a nonce and timestamp
+in each run. All other retained table fingerprints matched. The three
+Lite steps added 15 schema objects and preserved all 1,043 format 408
+definitions. The CLI dispatch and exact files are linked to the recorded
+versions, schema objects and receipts.
+
+Both editions refused an occupied output, the source as output and an
+already-current input format. The input copies and the occupied file
+kept their checksums. This adds migration evidence to A02, A04, A40, A66
+and A92. [Installed migration chain](inventory/r5-installed-storage-migration-chain.json).
