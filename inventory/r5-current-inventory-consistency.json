@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "06c8eb1c69d48351d18260eda55460c32a133ec37664821097c9f2869ffd3ac4",
+  "matrix_sha256": "98795c015a1a0cf803a2b012e344fddc554399d0487cbe6b35b6c24aaf1fda87",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -279,6 +279,13 @@
       "image_pairs": 10,
       "identical_pairs": 9,
       "identical_form_crops": 10
+    },
+    "story_form_accessibility": {
+      "viewports": 2,
+      "named_controls": 8,
+      "stories_read_back": 2,
+      "focused_tests": 19,
+      "served_assets": 79
     },
     "relational_models": 168,
     "relational_tables": 168,

@@ -264,8 +264,14 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
         if verify_file(root, storage["grafx_terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
             raise ValueError("The installed Grafx preservation comparison failed")
         declarations = json.loads(verify_file(root, frontend["current_declarations"]).read_bytes())
-        if declarations != json.loads((root / INVENTORY / "r5-ui-declaration-source-evidence.json").read_bytes()):
-            raise ValueError("The installed frontend report has stale declaration evidence")
+        declaration_reference = frontend["declaration_reference_commit"]
+        expected_declarations = json.loads(git(
+            "show", f"{declaration_reference}:inventory/r5-ui-declaration-source-evidence.json",
+        ))
+        if declarations != expected_declarations or any(
+            source_blobs[path] != entry["candidate_blob"] for path, entry in declarations["files"].items()
+        ):
+            raise ValueError("The installed frontend report does not match the wheel's source declarations")
         diagram = json.loads(verify_file(root, frontend["current_diagrams"]).read_bytes())
         live_assets = json.loads(verify_file(root, frontend["live_bundle_assets"]).read_bytes())
         require_fields("Packaged diagram tree", diagram, {
@@ -2733,7 +2739,6 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         file_id = f"files:community:{row['path']}"
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
     ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
-    story_form_accessibility = verify_story_form_accessibility(root, matrix, verify_artifacts=verify_replay_artifacts)
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
     ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
@@ -2748,6 +2753,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             raise ValueError(f"Declared Lite addition does not resolve to a source file: {identity}")
     expected_ids = source.keys() | tools.keys() | routes.keys() | resources.keys() | ui.keys() | gates.keys() | addendum.keys()
     same_ids("Change matrix", expected_ids | additions, matrix)
+    story_form_accessibility = verify_story_form_accessibility(root, matrix, verify_artifacts=verify_replay_artifacts)
 
     replayed = build_matrix(
         root / INVENTORY, list(routes.values()), list(crosswalk.values()), list(gates.values()),

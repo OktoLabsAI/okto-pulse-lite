@@ -6,7 +6,7 @@
     "A68",
     "A92"
   ],
-  "scope": "Preservation report for the current installed wheel and pinned tags, with linked behavioral tests and remaining acceptance work.",
+  "scope": "Full preservation replay of the installed wheel identified below and the pinned tags, with linked behavioral tests and remaining acceptance work.",
   "baseline": {
     "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
     "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
@@ -64,6 +64,7 @@
       "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/ui-paths.json",
       "sha256": "2e9176e55005a8f0d7a36dc6f36c144d096c41efcea798d899916046e1a5402f"
     },
+    "declaration_reference_commit": "f453828dde62e870ece068d08f922b5308e17071",
     "current_declarations": {
       "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/ui-declarations.json",
       "sha256": "876e41842aeff366ec26d12bb14d32c1d5c9bcf043c50a18f9fa376d0b83c37c"
