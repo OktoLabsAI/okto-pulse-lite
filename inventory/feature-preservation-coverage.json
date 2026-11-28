@@ -172460,13 +172460,15 @@
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#ENTITY_TYPE_LABELS::62": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialogProps::109": {
@@ -172478,19 +172480,22 @@
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#STATE_LABELS::44": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#STATE_TONES::53": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#SummaryCard::549": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#TechnicalMetadata::532": {
@@ -180124,7 +180129,8 @@
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabListProps:AccessibleTabListProps:22": {
@@ -180142,7 +180148,8 @@
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-ui-declaration-source-evidence.json",
+        "inventory/r5-entity-export-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanelProps:AccessibleTabPanelProps:33": {

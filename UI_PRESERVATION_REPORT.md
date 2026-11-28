@@ -1041,3 +1041,17 @@ the Architecture toolbar after saving.
 [Desktop](output/playwright/r5-excalidraw-import-keyboard/import-1440.png) ·
 [Mobile](output/playwright/r5-excalidraw-import-keyboard/import-390.png) ·
 [Installed import results](inventory/r5-excalidraw-import-keyboard.json).
+
+### Entity Export settings and preview
+
+The tagged and Lite exports opened from Story and Spec and kept keyboard
+focus inside the dialog. Both editions rendered the selected structural
+preview and downloaded the report for the current scope. The HTML preview
+used a sandbox, and the downloaded HTML contained the original Spec
+description. The capture comparison includes the visible background.
+The Story settings capture matched pixel for pixel. The Spec settings
+pair differed by 644 pixels, and the two mobile previews differed by
+16,132 and 16,138 pixels.
+[Tagged captures](output/playwright/r5-entity-export/baseline) ·
+[Lite captures](output/playwright/r5-entity-export/lite) ·
+[Installed comparison](inventory/r5-entity-export-browser-verification.json).

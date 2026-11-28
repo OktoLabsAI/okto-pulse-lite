@@ -1,0 +1,120 @@
+"""Verify tagged Entity Export inventory bindings and paired browser behavior."""
+
+import json
+from pathlib import Path
+import re
+from xml.etree import ElementTree
+
+from lite_baseline_inventory import git
+from verify_lite_standard_followups import require, verify_file
+
+
+REPORT = "inventory/r5-entity-export-browser-verification.json"
+CAPTURE_SOURCE = "entity_export"
+CAPTURE_NAMES = {"settings-story-1440.png", "settings-spec-1440.png",
+                 "preview-story-390.png", "preview-spec-390.png"}
+SUBJECTS = {
+    "story": ("markdown", ".md", "The operator can retrieve a stable fixture report."),
+    "spec": ("html", ".html", "The preview report must preserve this exact Spec description."),
+}
+CHECKPOINTS = {
+    "modalNamed", "focusEntered", "tabWrap", "previewKeyboard", "previewTitle",
+    "closesAfterDownload", "restoredFocus", "restoredParentModal", "downloadBodyVerified",
+}
+LAUNCHERS = {
+    "story": "stories/StoryModal.tsx",
+    "ideation": "ideations/IdeationModal.tsx",
+    "refinement": "refinements/RefinementModal.tsx",
+    "spec": "specs/SpecModal.tsx",
+    "card": "kanban/CardModal.tsx",
+}
+
+
+def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
+    report = json.loads((root / REPORT).read_bytes())
+    latest = json.loads((root / "inventory/r5-excalidraw-import-keyboard.json").read_bytes())
+    tagged = json.loads((root / "inventory/r5-bug-learning-board-restart-verification.json").read_bytes())
+    require(report["baseline"] == tagged["tagged_commits"] and report["tagged_wheels"] == tagged["tagged_wheels"]
+            and report["lite_source_commit"] == latest["source_commit"] and report["lite_wheel"] == latest["wheel"],
+            "Entity Export used the wrong pinned or current installed edition")
+    sources = report["export_source_blobs"]
+    require(set(sources) == {
+        "frontend/src/components/export/EntityExportButton.tsx",
+        "frontend/src/components/export/EntityExportDialog.tsx",
+    }, "Entity Export source identities are incomplete")
+    for path, blob in sources.items():
+        require(blob == git("rev-parse", f"{report['baseline']['community']}:{path}").decode().strip()
+                == git("rev-parse", f"{report['lite_source_commit']}:{path}").decode().strip(),
+                f"Tagged and installed entity export source differs for {path}")
+    require(report["launcher_sources"] == LAUNCHERS, "Entity Export must retain the five tagged UI launchers")
+    for entity, module in LAUNCHERS.items():
+        path = f"frontend/src/components/{module}"
+        for commit in (report["baseline"]["community"], report["lite_source_commit"]):
+            source = git("show", f"{commit}:{path}").decode()
+            require(re.search(rf'<EntityExportButton\b[^>]*\bentityType="{entity}"', source) is not None,
+                    f"The {entity} export launcher was missing at {commit}")
+    captures = json.loads((root / "inventory/ui-baseline-captures.json").read_bytes())
+    bound = {key for key, row in captures["entries"].items() if row["source"] == CAPTURE_SOURCE}
+    require(bound == set(report["ui_bindings"])
+            and {identity for identity, row in entries.items() if REPORT in row["evidence"]} == bound
+            and all(ui[identity]["screenshot_baseline"] == report["ui_bindings"][identity] for identity in bound),
+            "Entity Export declarations and tagged captures are not linked")
+
+    editions = {"tagged", "lite"}
+    require(set(report["browser"]) == set(report["screenshots"]) == editions,
+            "Entity Export requires both installed editions")
+    outcomes = {}
+    for edition, capture in report["browser"].items():
+        runs = capture["runs"]
+        require(capture["subject_state_unchanged"]
+                and capture["provenance"]["original_stores_used"] is False
+                and capture["provenance"]["installed_package_members"] > 0
+                and capture["provenance"]["artifacts"] == (
+                    {"lite": latest["wheel"]} if edition == "lite" else tagged["tagged_wheels"]
+                )
+                and [(row["entity"], row["width"]) for row in runs]
+                == [(subject, width) for width in (1440, 390) for subject in SUBJECTS]
+                and capture["preflight"] == {subject: {"complete": True, "formats": ["html", "markdown"]}
+                                              for subject in SUBJECTS},
+                f"Entity Export {edition} missed a subject, viewport or scope")
+        require(set(report["screenshots"][edition]) == CAPTURE_NAMES, f"Missing Entity Export screenshots for {edition}")
+        outcomes[edition] = []
+        for row in runs:
+            format_name, extension, text = SUBJECTS[row["entity"]]
+            require(all(row[key] is True for key in CHECKPOINTS)
+                    and row["format"] == format_name and row["scope"] == "current"
+                    and row["downloadStatus"] == 200 and row["filename"].endswith(extension)
+                    and row["sandboxed"] is (True if format_name == "html" else None),
+                    f"Entity Export {edition} lost a native browser or download checkpoint")
+            outcomes[edition].append(row)
+            if verify_artifacts:
+                evidence = report["downloads"][edition][f"{row['entity']}-{row['width']}"]
+                raw = verify_file(root, evidence).read_bytes()
+                require(f"Export audit {row['entity'].capitalize()}".encode() in raw
+                        and text.encode() in raw and evidence["path"].endswith(extension)
+                        and (format_name != "html" or
+                             (b"<!doctype html" in raw.lower() and b"<script" not in raw.lower())),
+                        f"Downloaded Entity Export contents differ for {edition}")
+        if verify_artifacts:
+            require(json.loads(verify_file(root, report["captures"][edition]).read_bytes()) == capture,
+                    f"Raw Entity Export observations differ for {edition}")
+            for image in report["screenshots"][edition].values():
+                verify_file(root, image)
+    require(outcomes["lite"] == outcomes["tagged"], "Entity Export browser outcomes diverged between editions")
+    comparison = report["visual_comparison"]
+    require({row["image"] for row in comparison["pairs"]} == CAPTURE_NAMES
+            and len(comparison["pairs"]) == len(CAPTURE_NAMES)
+            and not comparison["unpaired_baseline"]
+            and all(0 <= row["pixels_changed"] <= row["pixels_total"]
+                    and row["pixels_total"] == row["viewport"][0] * row["viewport"][1] for row in comparison["pairs"]),
+            "Entity Export visual comparison omitted a viewport or a measured capture")
+    if verify_artifacts:
+        for witness in (report["lite_wheel"], *report["tagged_wheels"].values(), *report["runners"]):
+            verify_file(root, witness)
+        testcases = ElementTree.parse(verify_file(root, report["vitest"]["junit"])).findall(".//testcase")
+        require(len(testcases) == report["vitest"]["passed"] == 21
+                and all(child.tag not in {"failure", "error", "skipped"} for case in testcases for child in case),
+                "Entity Export focused tests did not all pass")
+    return {"tagged_ui_bindings": len(bound), "retained_launcher_bindings": len(LAUNCHERS),
+            "paired_browser_cases": len(outcomes["tagged"]),
+            "verified_downloads": sum(map(len, outcomes.values())), "focused_tests": report["vitest"]["passed"]}

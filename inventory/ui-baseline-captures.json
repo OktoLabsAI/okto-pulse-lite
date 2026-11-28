@@ -93,6 +93,10 @@
     "creation_forms": {
       "report": "inventory/r5-stage-creation-visual-pair.json",
       "commit_pointer": "/baseline/community"
+    },
+    "entity_export": {
+      "report": "inventory/r5-entity-export-browser-verification.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -532,6 +536,48 @@
       "path_pointer": "/pairs/card/desktop/baseline/path",
       "sha256_pointer": "/pairs/card/desktop/baseline/sha256",
       "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png"
+    },
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/settings-story-1440.png/path",
+      "sha256_pointer": "/screenshots/tagged/settings-story-1440.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/settings-story-1440.png"
+    },
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#ENTITY_TYPE_LABELS::62": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/settings-spec-1440.png/path",
+      "sha256_pointer": "/screenshots/tagged/settings-spec-1440.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png"
+    },
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#STATE_LABELS::44": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/settings-story-1440.png/path",
+      "sha256_pointer": "/screenshots/tagged/settings-story-1440.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/settings-story-1440.png"
+    },
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#STATE_TONES::53": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/settings-story-1440.png/path",
+      "sha256_pointer": "/screenshots/tagged/settings-story-1440.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/settings-story-1440.png"
+    },
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#SummaryCard::549": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/preview-story-390.png/path",
+      "sha256_pointer": "/screenshots/tagged/preview-story-390.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/preview-story-390.png"
+    },
+    "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/settings-spec-1440.png/path",
+      "sha256_pointer": "/screenshots/tagged/settings-spec-1440.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png"
+    },
+    "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251": {
+      "source": "entity_export",
+      "path_pointer": "/screenshots/tagged/preview-spec-390.png/path",
+      "sha256_pointer": "/screenshots/tagged/preview-spec-390.png/sha256",
+      "path": "output/playwright/r5-entity-export/baseline/preview-spec-390.png"
     }
   },
   "additional_captures": {
@@ -674,6 +720,29 @@
         "path_pointer": "/pairs/card/mobile/baseline/path",
         "sha256_pointer": "/pairs/card/mobile/baseline/sha256",
         "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118": [
+      {
+        "view": "Spec authoring settings on desktop",
+        "source": "entity_export",
+        "path_pointer": "/screenshots/tagged/settings-spec-1440.png/path",
+        "sha256_pointer": "/screenshots/tagged/settings-spec-1440.png/sha256",
+        "path": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png"
+      },
+      {
+        "view": "Story Markdown preview on mobile",
+        "source": "entity_export",
+        "path_pointer": "/screenshots/tagged/preview-story-390.png/path",
+        "sha256_pointer": "/screenshots/tagged/preview-story-390.png/sha256",
+        "path": "output/playwright/r5-entity-export/baseline/preview-story-390.png"
+      },
+      {
+        "view": "Spec HTML preview on mobile",
+        "source": "entity_export",
+        "path_pointer": "/screenshots/tagged/preview-spec-390.png/path",
+        "sha256_pointer": "/screenshots/tagged/preview-spec-390.png/sha256",
+        "path": "output/playwright/r5-entity-export/baseline/preview-spec-390.png"
       }
     ]
   }

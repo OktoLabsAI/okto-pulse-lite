@@ -1133,6 +1133,18 @@
     ],
     "output/playwright/r5-excalidraw-import-keyboard/import-390.png": [
       "output/playwright/r5-excalidraw-import-keyboard/import-390.png"
+    ],
+    "output/playwright/r5-entity-export/baseline": [
+      "output/playwright/r5-entity-export/baseline/preview-spec-390.png",
+      "output/playwright/r5-entity-export/baseline/preview-story-390.png",
+      "output/playwright/r5-entity-export/baseline/settings-spec-1440.png",
+      "output/playwright/r5-entity-export/baseline/settings-story-1440.png"
+    ],
+    "output/playwright/r5-entity-export/lite": [
+      "output/playwright/r5-entity-export/lite/preview-spec-390.png",
+      "output/playwright/r5-entity-export/lite/preview-story-390.png",
+      "output/playwright/r5-entity-export/lite/settings-spec-1440.png",
+      "output/playwright/r5-entity-export/lite/settings-story-1440.png"
     ]
   },
   "screenshots": {
@@ -5465,6 +5477,46 @@
       "sha256": "37e850fe28b7ffd81d25d7edcaf59822d016ce535dbf6d6dfd9200589302368c",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-entity-export/baseline/preview-spec-390.png": {
+      "sha256": "16484e73b65ef267e9ed1d3c85a549335525b3664b3780c1d3cbc14ce4e8e948",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-entity-export/baseline/preview-story-390.png": {
+      "sha256": "b74c545fbada89e7a4150c6e994c73800d361536a70cb0c13192e77c540a1fa9",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-entity-export/baseline/settings-spec-1440.png": {
+      "sha256": "13d99985e5d490340433a34d381f6640bd890ca68342f2047e506be7830d0a81",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-entity-export/baseline/settings-story-1440.png": {
+      "sha256": "9bb025243dac847207cad2ee0dd9af305cb9eef1d91f1c23f9e12fb1a1fa8ae9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-entity-export/lite/preview-spec-390.png": {
+      "sha256": "7cb68ea06a4f65c289e34f20d9e557b68a9420316f9289655c8a2bff84748259",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-entity-export/lite/preview-story-390.png": {
+      "sha256": "8e3390e2aed792e7e9188fb0fede2a7b0085a52bb5c22f71ed12c09dff63719d",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-entity-export/lite/settings-spec-1440.png": {
+      "sha256": "7de2d3b114274893b259b321889ab22b35c49393f5996189ee3b8c7cb793010d",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-entity-export/lite/settings-story-1440.png": {
+      "sha256": "9bb025243dac847207cad2ee0dd9af305cb9eef1d91f1c23f9e12fb1a1fa8ae9",
+      "width": 1440,
+      "height": 960
     }
   }
 }

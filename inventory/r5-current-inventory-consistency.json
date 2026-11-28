@@ -249,6 +249,13 @@
       "stable_readbacks": 7,
       "remaining_contract_only_lite_operations": 0
     },
+    "entity_export_browser": {
+      "tagged_ui_bindings": 7,
+      "retained_launcher_bindings": 5,
+      "paired_browser_cases": 4,
+      "verified_downloads": 8,
+      "focused_tests": 21
+    },
     "design_system_gate_restart": {
       "paired_cases": 9,
       "restart_cases_per_edition": 6,
@@ -297,11 +304,11 @@
       "added": 6,
       "total": 84
     },
-    "ui_baseline_capture_bindings": 82,
-    "ui_baseline_capture_files": 68,
-    "ui_baseline_additional_capture_bindings": 17,
-    "ui_report_links": 132,
-    "ui_report_screenshots": 866,
+    "ui_baseline_capture_bindings": 89,
+    "ui_baseline_capture_files": 72,
+    "ui_baseline_additional_capture_bindings": 20,
+    "ui_report_links": 134,
+    "ui_report_screenshots": 874,
     "stage_creation_visual_pair": {
       "paired_forms": 5,
       "viewports": 2,
@@ -419,7 +426,7 @@
     "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 358,
+  "distinct_evidence_paths": 359,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

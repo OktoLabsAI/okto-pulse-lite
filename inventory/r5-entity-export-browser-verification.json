@@ -1,0 +1,411 @@
+{
+  "input_commit": "52dd6042",
+  "authority": [
+    "A02",
+    "A62",
+    "DEFAULT KEEP"
+  ],
+  "scope": "Entity Export for a Story and Spec in the pinned and current installed editions, with one authoring fixture per entity.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+  },
+  "export_source_blobs": {
+    "frontend/src/components/export/EntityExportButton.tsx": "fe1e085c9c0d3f731ec6ceec1461134a08ed45e7",
+    "frontend/src/components/export/EntityExportDialog.tsx": "074030b50391000b13ab1cc374e7dc3092f70362"
+  },
+  "launcher_sources": {
+    "story": "stories/StoryModal.tsx",
+    "ideation": "ideations/IdeationModal.tsx",
+    "refinement": "refinements/RefinementModal.tsx",
+    "spec": "specs/SpecModal.tsx",
+    "card": "kanban/CardModal.tsx"
+  },
+  "browser": {
+    "tagged": {
+      "runs": [
+        {
+          "entity": "story",
+          "width": 1440,
+          "format": "markdown",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": null,
+          "downloadStatus": 200,
+          "filename": "story_Export-audit-Story_current.md",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        },
+        {
+          "entity": "spec",
+          "width": 1440,
+          "format": "html",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": true,
+          "downloadStatus": 200,
+          "filename": "spec_Export-audit-Spec_current.html",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        },
+        {
+          "entity": "story",
+          "width": 390,
+          "format": "markdown",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": null,
+          "downloadStatus": 200,
+          "filename": "story_Export-audit-Story_current.md",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        },
+        {
+          "entity": "spec",
+          "width": 390,
+          "format": "html",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": true,
+          "downloadStatus": 200,
+          "filename": "spec_Export-audit-Spec_current.html",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        }
+      ],
+      "subject_state_unchanged": true,
+      "preflight": {
+        "story": {
+          "complete": true,
+          "formats": [
+            "html",
+            "markdown"
+          ]
+        },
+        "spec": {
+          "complete": true,
+          "formats": [
+            "html",
+            "markdown"
+          ]
+        }
+      },
+      "provenance": {
+        "artifacts": {
+          "core": {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+          },
+          "community": {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+          }
+        },
+        "installed_package_members": 1380,
+        "original_stores_used": false,
+        "edition": "baseline"
+      }
+    },
+    "lite": {
+      "runs": [
+        {
+          "entity": "story",
+          "width": 1440,
+          "format": "markdown",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": null,
+          "downloadStatus": 200,
+          "filename": "story_Export-audit-Story_current.md",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        },
+        {
+          "entity": "spec",
+          "width": 1440,
+          "format": "html",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": true,
+          "downloadStatus": 200,
+          "filename": "spec_Export-audit-Spec_current.html",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        },
+        {
+          "entity": "story",
+          "width": 390,
+          "format": "markdown",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": null,
+          "downloadStatus": 200,
+          "filename": "story_Export-audit-Story_current.md",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        },
+        {
+          "entity": "spec",
+          "width": 390,
+          "format": "html",
+          "scope": "current",
+          "modalNamed": true,
+          "focusEntered": true,
+          "tabWrap": true,
+          "previewKeyboard": true,
+          "previewTitle": true,
+          "sandboxed": true,
+          "downloadStatus": 200,
+          "filename": "spec_Export-audit-Spec_current.html",
+          "closesAfterDownload": true,
+          "restoredFocus": true,
+          "restoredParentModal": true,
+          "downloadBodyVerified": true
+        }
+      ],
+      "subject_state_unchanged": true,
+      "preflight": {
+        "story": {
+          "complete": true,
+          "formats": [
+            "html",
+            "markdown"
+          ]
+        },
+        "spec": {
+          "complete": true,
+          "formats": [
+            "html",
+            "markdown"
+          ]
+        }
+      },
+      "provenance": {
+        "artifacts": {
+          "lite": {
+            "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+          }
+        },
+        "installed_package_members": 1485,
+        "original_stores_used": false,
+        "edition": "lite"
+      }
+    }
+  },
+  "captures": {
+    "tagged": {
+      "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/baseline/observations.json",
+      "sha256": "b936083ea182ad99f814034c41ed68402c445bdc8fa1ad5afb1c271fb40c690e"
+    },
+    "lite": {
+      "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/lite/observations.json",
+      "sha256": "72b75df65b5f554ced68c810099406c55a0db094eddb8893c02ea665893057aa"
+    }
+  },
+  "screenshots": {
+    "tagged": {
+      "preview-spec-390.png": {
+        "path": "output/playwright/r5-entity-export/baseline/preview-spec-390.png",
+        "sha256": "16484e73b65ef267e9ed1d3c85a549335525b3664b3780c1d3cbc14ce4e8e948"
+      },
+      "preview-story-390.png": {
+        "path": "output/playwright/r5-entity-export/baseline/preview-story-390.png",
+        "sha256": "b74c545fbada89e7a4150c6e994c73800d361536a70cb0c13192e77c540a1fa9"
+      },
+      "settings-spec-1440.png": {
+        "path": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png",
+        "sha256": "13d99985e5d490340433a34d381f6640bd890ca68342f2047e506be7830d0a81"
+      },
+      "settings-story-1440.png": {
+        "path": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
+        "sha256": "9bb025243dac847207cad2ee0dd9af305cb9eef1d91f1c23f9e12fb1a1fa8ae9"
+      }
+    },
+    "lite": {
+      "preview-spec-390.png": {
+        "path": "output/playwright/r5-entity-export/lite/preview-spec-390.png",
+        "sha256": "7cb68ea06a4f65c289e34f20d9e557b68a9420316f9289655c8a2bff84748259"
+      },
+      "preview-story-390.png": {
+        "path": "output/playwright/r5-entity-export/lite/preview-story-390.png",
+        "sha256": "8e3390e2aed792e7e9188fb0fede2a7b0085a52bb5c22f71ed12c09dff63719d"
+      },
+      "settings-spec-1440.png": {
+        "path": "output/playwright/r5-entity-export/lite/settings-spec-1440.png",
+        "sha256": "7de2d3b114274893b259b321889ab22b35c49393f5996189ee3b8c7cb793010d"
+      },
+      "settings-story-1440.png": {
+        "path": "output/playwright/r5-entity-export/lite/settings-story-1440.png",
+        "sha256": "9bb025243dac847207cad2ee0dd9af305cb9eef1d91f1c23f9e12fb1a1fa8ae9"
+      }
+    }
+  },
+  "visual_comparison": {
+    "pairs": [
+      {
+        "image": "preview-spec-390.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 16132,
+        "pixels_total": 329160,
+        "fraction_changed": 0.049009600194434316
+      },
+      {
+        "image": "preview-story-390.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 16138,
+        "pixels_total": 329160,
+        "fraction_changed": 0.049027828411714665
+      },
+      {
+        "image": "settings-spec-1440.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 644,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.0004658564814814815
+      },
+      {
+        "image": "settings-story-1440.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.0
+      }
+    ],
+    "unpaired_baseline": [],
+    "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+  },
+  "downloads": {
+    "tagged": {
+      "story-1440": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/baseline/report-story-1440.md",
+        "sha256": "a96b896ae360c2951dba788903d0815f03b6b70cdd173454b8896c7e5832ee90"
+      },
+      "spec-1440": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/baseline/report-spec-1440.html",
+        "sha256": "464527fee2f3050c62debb864b8440672f2eb1756062d92998b549a041725d00"
+      },
+      "story-390": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/baseline/report-story-390.md",
+        "sha256": "065c123652d9a0fe60060c0984d429090a18e4cadff67ffa33dd7bda7f5ee548"
+      },
+      "spec-390": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/baseline/report-spec-390.html",
+        "sha256": "6b06df09ab6c7ae5fe4c10cbe81c4ef5c84796e90493dc3085821ffb6c577191"
+      }
+    },
+    "lite": {
+      "story-1440": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/lite/report-story-1440.md",
+        "sha256": "a23dc25dc514b29020debb7d6bfa7c3ce97aa9803e6c6d50499feb4662e6394e"
+      },
+      "spec-1440": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/lite/report-spec-1440.html",
+        "sha256": "7845fb5db4c349669451dbafdb719d719cb170204783986780751c7d4eb493f5"
+      },
+      "story-390": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/lite/report-story-390.md",
+        "sha256": "00915b57b4e68557ba139bbb61e75ed6384e500bb6fe072737bc74ef3d0517e4"
+      },
+      "spec-390": {
+        "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/lite/report-spec-390.html",
+        "sha256": "f02eb3cfa9f8aa79d93c58b878061695e6d9ee2f0797d2d59a13624d4d8d02d0"
+      }
+    }
+  },
+  "ui_bindings": {
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#ENTITY_TYPE_LABELS::62": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png",
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#STATE_LABELS::44": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#STATE_TONES::53": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#SummaryCard::549": "output/playwright/r5-entity-export/baseline/preview-story-390.png",
+    "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png",
+    "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251": "output/playwright/r5-entity-export/baseline/preview-spec-390.png"
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/browser.js",
+      "sha256": "eaaa87fcf8e47837012eab09613203ee031538c51ea94947d430cf2b914d2e87"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/replay.py",
+      "sha256": "4873e0133d1b90a0bfeb940d889f7915338de589200e7000a8da0ee301e3514e"
+    }
+  ],
+  "vitest": {
+    "passed": 21,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/entity-export-52dd6042/vitest.xml",
+      "sha256": "0106a923fef6436552b3ec8f134c2d9440c4167e410c14cd4525be35c7dcb840"
+    }
+  }
+}

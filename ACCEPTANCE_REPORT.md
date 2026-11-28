@@ -7586,3 +7586,23 @@ The matrix now links behavioral evidence to all eleven Lite-only routes
 that previously had contract evidence alone. Five inherited Community
 routes still lack a qualifying positive replay, so A03 remains partial.
 [Installed Lite REST evidence](inventory/r5-lite-added-rest-replay.json).
+
+### Entity Export tagged captures
+
+Chromium opened the native Entity Export dialog for a Story and a Spec
+at 1440 × 960 and 390 × 844 on both installed editions. Keyboard focus
+entered the named dialog and wrapped with Tab and Shift+Tab. ArrowRight
+and Enter selected Preview & manifest. Escape and the successful download
+both restored the invoking control's focus and the parent's original
+modal state.
+
+The four Story downloads contained Markdown. The four Spec downloads
+contained passive HTML and the authored Spec description. The current
+scope was sealed before each attachment request. Source entity records
+matched their pre-export reads. All 21 focused frontend tests passed.
+
+The rendered inventory links seven declarations to tagged settings and
+preview captures. Source checks verified all five original launchers.
+The browser replay covered Story and Spec. A02 and A62 remain partial
+across their wider scopes.
+[Entity Export evidence](inventory/r5-entity-export-browser-verification.json).
