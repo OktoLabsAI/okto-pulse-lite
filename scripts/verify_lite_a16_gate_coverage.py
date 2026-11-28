@@ -5,7 +5,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
+from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_qualification import read_json
 
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
@@ -250,7 +252,78 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "A16 regression replay is missing from the gate and Board Settings inventory")
     bug_threshold = verify_bug_threshold(root, report["bug_regression_threshold"], contracts,
                                          verify_artifacts=verify_artifacts)
+    cognitive_closeout = verify_refinement_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
+            "refinement_cognitive_closeout": cognitive_closeout,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_refinement_cognitive_policy(root, gates, entries, *, verify_artifacts):
+    replay = read_json(root / REFINEMENT_COGNITIVE_POLICY)
+    field = "skip_cognitive_consolidation"
+    gate = "gate_contract:sdlc_refinement_done"
+    related = {gate, f"board_setting:{field}"}
+    require(set(replay["gate_ids"]) == related and {identity for identity, row in gates.items()
+             if REFINEMENT_COGNITIVE_POLICY in row["test_evidence"].split("; ")} == related
+            and all(REFINEMENT_COGNITIVE_POLICY in entries[identity]["evidence"] for identity in related),
+            "The Refinement replay must qualify its Board control and native gate contract")
+    contract = json.loads(gates[gate]["baseline_contract"])
+    require(contract["board_controls"][field] is False and "refinement:approved->done" in contract["retained_edges"],
+            "The paired Refinement policy replay changed the tagged gate identity")
+
+    current = read_json(root / "inventory/r5-excalidraw-import-keyboard.json")
+    tagged = read_json(root / "inventory/r5-bug-learning-board-restart-verification.json")
+    require(replay["lite_wheel"] == current["wheel"] and replay["lite_source_commit"] == current["source_commit"]
+            and replay["tagged_wheels"] == tagged["tagged_wheels"] and replay["tagged_commits"] == tagged["tagged_commits"]
+            and replay["original_stores_used"] is False, "The paired Refinement replay used unexpected packages")
+    outcomes = replay["outcomes"]
+    policy = {"initial": False, "edited_after_restart": True, "control_after_restart": False,
+              "restored": False, "unrelated_preserved": True}
+    require(outcomes["settings"] == policy, "The Refinement Board setting did not persist and restore")
+
+    def decisions():
+        for phase, action in (("before", "initial"), ("after_restart", "restarted")):
+            for board in ("edited", "control"):
+                yield f"{board}.{action}", outcomes[phase][board], phase == "after_restart" and board == "edited"
+        yield "edited.restored", outcomes["restored"], False
+
+    blocker = "cognitive_consolidation_pending"
+    for name, result, allowed in decisions():
+        require(result == {"preview_blocked": not allowed, "reason": None if allowed else blocker,
+                           "move_http": 200 if allowed else 400, "status": "done" if allowed else "approved",
+                           "snapshots": int(allowed), "pending_ledger_preserved": True},
+                f"Unexpected Refinement gate decision for {name}")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["lite_wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        require(replay["editions"].keys() == {"tagged", "lite"}, "Missing installed Refinement comparison")
+        for kind, capture in replay["editions"].items():
+            actual = read_json(verify_file(root, capture["result"]))
+            packages = replay["tagged_wheels"].values() if kind == "tagged" else [replay["lite_wheel"]]
+            require({**outcomes, "packages": actual["packages"], "original_stores_used": False} == actual
+                    and [row["proof"] for row in actual["packages"]] == list(packages)
+                    and all(row["package_members"] > 0 for row in actual["packages"]),
+                    f"Unexpected installed Refinement results for {kind}")
+            raw = read_json(verify_file(root, capture["http"]))
+            for name, result, allowed in decisions():
+                preview, move, before, after = (raw[f"{name}.{step}"] for step in ("preview", "move", "before", "after"))
+                edge, = [item for item in preview["body"]["allowed_transitions"] if item["to_status"] == "done"]
+                require(preview["method"] == "GET" and preview["status"] == 200 and move["method"] == "POST"
+                        and move["status"] == result["move_http"] and before["body"]["status"] == "approved"
+                        and after["body"]["status"] == result["status"] and (edge["blocked_reason"] is None) == allowed,
+                        f"The raw Refinement transport evidence changed for {kind} {name}")
+                if not allowed:
+                    require(blocker in edge["blocked_reason"] and blocker in str(move["body"]["detail"])
+                            and before["body"] == after["body"], f"The blocked Refinement changed in {kind} {name}")
+            settings = {name: raw[f"{name}.read"]["body"]["settings"]
+                        for name in ("edited.initial", "control.initial", "edited.restarted",
+                                     "control.restarted", "edited.disable")}
+            require(settings["edited.initial"][field] is False and settings["control.initial"][field] is False
+                    and settings["edited.restarted"] == {**settings["edited.initial"], field: True}
+                    and settings["control.restarted"] == settings["control.initial"]
+                    and settings["edited.disable"] == settings["edited.initial"],
+                    f"The raw Refinement policy readbacks changed in {kind}")
+    return {"paired_cases": 5, "decisions_after_restart_per_edition": 3, "blocked_writes_per_edition": 4,
+            "completed_writes_per_edition": 1}

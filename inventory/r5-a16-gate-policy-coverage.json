@@ -853,7 +853,8 @@
       "planning_component": null,
       "existing_evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-refinement-cognitive-policy-restart.json"
       ]
     },
     "gate_contract:sdlc_refinement_scope": {

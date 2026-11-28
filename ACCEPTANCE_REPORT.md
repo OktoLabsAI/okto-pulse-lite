@@ -7530,6 +7530,22 @@ requires that rollout and is outside the typed Board Settings API in both
 editions. A16 remains partial for the decisions outside this live replay.
 [Board policy coverage and native observations](inventory/r5-a16-gate-policy-coverage.json).
 
+### Refinement cognitive closeout after restart
+
+The tagged and current Lite installations matched in five native REST cases
+per edition. Pending consolidation blocked the Approved to Done transition
+on both disposable Boards. After restarting, the Board with the saved
+consolidation skip allowed the transition and wrote one Refinement snapshot.
+The control Board remained blocked. Restoring the original setting blocked
+a second pending Refinement on the edited Board.
+
+The transition preview agreed with every write. Blocked writes preserved the
+Refinement and created no snapshot. Pending ledger bytes matched throughout,
+including after the successful closeout. This qualifies the Board setting
+and the retained Refinement gate for A16. Wider gate verification remains
+open.
+[Installed Refinement policy evidence](inventory/r5-refinement-cognitive-policy-restart.json).
+
 ### Materialized cognitive inventory diagnostic
 
 The tagged and latest Lite installations returned the same results for

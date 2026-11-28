@@ -11810,6 +11810,7 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-refinement-cognitive-policy-restart.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
@@ -71524,7 +71525,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-refinement-cognitive-policy-restart.json"
       ]
     },
     "gate_contract:sdlc_refinement_scope": {

@@ -239,6 +239,12 @@
         "tagged_cases": 8,
         "tagged_preview_move_disagreements": 6
       },
+      "refinement_cognitive_closeout": {
+        "paired_cases": 5,
+        "decisions_after_restart_per_edition": 3,
+        "blocked_writes_per_edition": 4,
+        "completed_writes_per_edition": 1
+      },
       "board_settings_frontend_tests": 134
     },
     "added_rest_replay": {
@@ -434,7 +440,7 @@
     "openapi_operations": 463,
     "guides_checked": 8
   },
-  "distinct_evidence_paths": 359,
+  "distinct_evidence_paths": 360,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
