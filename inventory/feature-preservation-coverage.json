@@ -2439,7 +2439,8 @@
         "inventory/r5-refinement-receipt-policy-restart.json",
         "inventory/r5-refinement-receipt-mode-restart.json",
         "inventory/r5-spec-disposition-policy-restart.json",
-        "inventory/r5-card-observed-state-restart.json"
+        "inventory/r5-card-observed-state-restart.json",
+        "inventory/r5-impact-evidence-paired-restart.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
@@ -3263,7 +3264,8 @@
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-card-observed-state-restart.json"
+        "inventory/r5-card-observed-state-restart.json",
+        "inventory/r5-impact-evidence-paired-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks": {
@@ -12025,7 +12027,8 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-impact-evidence-board-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-impact-evidence-paired-restart.json"
       ]
     },
     "board_setting:kg_query_timeout_ms": {
@@ -74451,7 +74454,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-impact-evidence-paired-restart.json"
       ]
     },
     "gate_contract:missing_link_gate": {

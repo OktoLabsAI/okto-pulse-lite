@@ -41,6 +41,7 @@ REFINEMENT_RECEIPT_ROUTES = {
 }
 SPEC_CYCLE_REVIEW = "inventory/r5-spec-validation-cycle-review-projection.json"
 COGNITIVE = "inventory/r5-cognitive-readiness-rollout-verification.json"
+IMPACT_RESTART = "inventory/r5-impact-evidence-paired-restart.json"
 AMBIGUITY = "inventory/r5-public-ambiguity-gate-verification.json"
 TASK_VALIDATION = "inventory/r5-task-validation-thresholds-verification.json"
 GATE_PREFIX = "gate_contract:"
@@ -330,6 +331,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
+    impact_evidence = verify_impact_evidence_restart(root, gates, entries)
     gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
     without_literal_reference = sorted(
         field for field in gate_fields
@@ -344,6 +346,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
             "scenario_board_policies": scenario_policies,
+            "impact_evidence_restart": impact_evidence,
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
@@ -362,6 +365,43 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_impact_evidence_restart(root, gates, entries):
+    report = read_json(root / IMPACT_RESTART)
+    release = read_json(root / CARD_OBSERVED_STATE_POLICY)
+    related = {SETTING_PREFIX + "impact_evidence_mode", GATE_PREFIX + "impact_evidence"}
+    routes = {
+        "api_routes:community:PATCH:/api/v1/boards/{board_id}",
+        "api_routes:community:POST:/api/v1/cards/{card_id}/move",
+    }
+    require(report["tags"] == release["tags"] and report["lite_source_commit"] == release["lite_source_commit"]
+            and report["original_stores_used"] is False and set(report["editions"]) == {"baseline", "lite"}
+            and related | routes == set(report["coverage_bindings"])
+            and all(IMPACT_RESTART in entries[identity]["evidence"] for identity in related | routes)
+            and all(IMPACT_RESTART in gates[identity]["test_evidence"].split("; ") for identity in related),
+            "Impact evidence replay differs from the release or inventory bindings")
+    expected = {"required.missing": 409, "required.invalid": 422, "required.admitted": 200,
+                "off.admitted": 200, "advisory.admitted": 200, "restored.missing": 409}
+    for edition, observed in report["editions"].items():
+        packages = release["tagged_wheels"] if edition == "baseline" else {"lite": release["lite_wheel"]}
+        require({name: {key: proof[key] for key in ("path", "sha256")}
+                 for name, proof in observed["packages"].items()} == packages, f"Unexpected impact replay wheels in {edition}")
+        modes = observed["observed_board_modes"]
+        require(observed["restarts"] == 2 and modes["restart.required.read"] == modes["restore.required.read"] == "require"
+                and modes["restart.advisory.read"] == "advisory" and modes["restart.control_again.read"] == "off"
+                and observed["advisory_audit"] == {"required": 0, "advisory": 1, "restored": 0, "off": 0},
+                f"Impact evidence policy persistence differs in {edition}")
+        cases = observed["cases"]
+        require({name: case["http"] for name, case in cases.items()} == expected
+                and all(case["before"] == "in_progress" and (
+                    case["after"] == "validation" and case["conclusions"] == 1 if case["http"] == 200
+                    else case["after"] == "in_progress" and case["conclusions"] == 0
+                    and case["before_sha256"] == case["after_sha256"]) for case in cases.values())
+                and cases["required.admitted"]["stored_impact"]["files"][0]["path"] == "src/notes.py"
+                and cases["off.admitted"]["stored_impact"] is cases["advisory.admitted"]["stored_impact"] is None,
+                f"Native impact evidence decisions or report storage differ in {edition}")
+    return {"editions": len(report["editions"]), "cases_per_edition": len(expected)}
 
 
 def verify_scenario_board_policies(root, gates, entries, *, verify_artifacts):

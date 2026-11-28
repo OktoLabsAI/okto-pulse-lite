@@ -324,6 +324,10 @@
         "paired_decisions": 8,
         "restarts_per_edition": 2
       },
+      "impact_evidence_restart": {
+        "editions": 2,
+        "cases_per_edition": 6
+      },
       "bug_regression_threshold": {
         "lite_cases": 7,
         "tagged_cases": 8,
@@ -1080,7 +1084,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 431,
+  "distinct_evidence_paths": 432,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

@@ -649,6 +649,7 @@
       "existing_evidence": [
         "inventory/r5-impact-evidence-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-impact-evidence-paired-restart.json",
         "inventory/r5-operational-gate-verification.json"
       ]
     },

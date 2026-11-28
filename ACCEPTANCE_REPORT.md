@@ -7,6 +7,14 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 A92 is pending. The four remaining REST operations that need positive
 replays are listed under [Remaining A03 positive REST paths](#remaining-a03-positive-rest-paths).
 
+The inventory replay with `--verify-replay-artifacts` stopped on a missing
+architecture closeout log under `D:/tmp/r5-architecture-closeout-60281dc4`.
+The 28 November 2026 filesystem check found 1,811 missing files among the
+3,528 unique `D:/tmp` paths with SHA-256 references in the R5 JSON reports.
+Those references span 188 reports. The existing consistency snapshot
+records inventory and evidence-link consistency. A fresh full replay
+requires the referenced artifacts to be available again.
+
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
 [R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).
@@ -64,6 +72,20 @@ and Lite fixture stores ran separately and the six source fixture
 database hashes stayed unchanged. Existing installed evidence covers
 the successful linked report and audit readback.
 [Installed human delivery report](inventory/r5-installed-human-delivery-verification.json).
+
+The installed Community and Lite packages retained their Board impact
+evidence settings after two restarts. Required mode returned HTTP 409
+for a missing declaration and the schema returned 422 for an invalid
+path. Both refusals preserved the Card. A valid declaration persisted
+with the execution report. Advisory mode admitted the report and wrote
+one warning to the activity log. The off-mode control admitted the
+report without a warning. Restoring required mode blocked a fresh Card
+again. The fixture seeded execution status in isolated databases before
+the first restart. All policy changes and observed moves used native REST.
+The tagged installation files matched their installed RECORD checksums.
+The previous installed comparison checked those same packages against
+the tagged wheels before the archives disappeared from the build folder.
+[Impact evidence restart comparison](inventory/r5-impact-evidence-paired-restart.json).
 
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
