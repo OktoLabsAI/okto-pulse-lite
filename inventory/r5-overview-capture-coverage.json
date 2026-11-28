@@ -1,0 +1,112 @@
+{
+  "scope": "Reviewed tagged overview, menu, panel and dialog renderers in existing installed Chromium captures.",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "capture_candidate": "252d2136",
+  "comparison": "inventory/r5-installed-visual-comparison.json",
+  "renderers": {
+    "about": [
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
+    ],
+    "agents-board-access": [
+      "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91"
+    ],
+    "agents-key-setup": [
+      "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91"
+    ],
+    "analytics": [
+      "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205",
+      "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331"
+    ],
+    "board-settings": [
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+      "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231"
+    ],
+    "board-tabs": [
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
+    ],
+    "dark-board": [
+      "ui_components:community:frontend/src/App.tsx#App::154",
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+      "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49",
+      "ui_components:community:frontend/src/components/layout/Sidebar.tsx#BoardList::17",
+      "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75"
+    ],
+    "dark-header-menu": [
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
+    ],
+    "design-system": [
+      "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75",
+      "ui_components:community:frontend/src/components/shared/ImportExportButtons.tsx#ImportExportButtons:ImportExportButtons:41"
+    ],
+    "guidelines": [
+      "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
+    ],
+    "header-menu": [
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
+    ],
+    "help": [
+      "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818"
+    ],
+    "help-bug": [
+      "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818"
+    ],
+    "help-governance": [
+      "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818"
+    ],
+    "ideations": [
+      "ui_components:community:frontend/src/App.tsx#App::154",
+      "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
+      "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41"
+    ],
+    "knowledge-graph": [
+      "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156",
+      "ui_components:community:frontend/src/components/knowledge/GraphControlsPanel.tsx#GraphControlsPanel:GraphControlsPanel:95",
+      "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#EmptyState:EmptyState:10"
+    ],
+    "refinements": [
+      "ui_components:community:frontend/src/App.tsx#App::154",
+      "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
+      "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41"
+    ],
+    "reviewer-policy": [
+      "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+      "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231"
+    ],
+    "specs": [
+      "ui_components:community:frontend/src/App.tsx#App::154",
+      "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111",
+      "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41"
+    ],
+    "stories": [
+      "ui_components:community:frontend/src/App.tsx#App::154",
+      "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75"
+    ],
+    "tasks": [
+      "ui_components:community:frontend/src/App.tsx#App::154",
+      "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
+      "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumn:KanbanColumn:107"
+    ]
+  },
+  "pixel_replay": {
+    "light": {
+      "desktop": {
+        "pairs": 21,
+        "identical": 11
+      },
+      "mobile": {
+        "pairs": 21,
+        "identical": 9
+      }
+    },
+    "dark": {
+      "desktop": {
+        "pairs": 21,
+        "identical": 11
+      },
+      "mobile": {
+        "pairs": 21,
+        "identical": 9
+      }
+    }
+  }
+}

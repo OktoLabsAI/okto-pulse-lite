@@ -1062,3 +1062,14 @@ The capture catalog links the populated Stories, Ideations, Refinements,
 Specs and Tasks views to their declarations in the tagged source. It also
 includes Task comments, Q&A, Code Evidence and the Investigation Receipt.
 [Rendered capture audit](inventory/r5-rendered-capture-coverage.json).
+
+### Overview, menus and dialogs in both themes
+
+The installed comparison captures the five stage overviews and the
+original Board navigation, Help, About, Agents, Analytics, Knowledge
+Graph, Guidelines, Design System and Board settings. The catalog maps
+each tagged desktop and mobile image to its visible renderers. The RGB
+replay confirmed the recorded comparison for all 84 pairs, including
+40 pixel-identical pairs.
+[Tagged declaration bindings](inventory/ui-baseline-captures.json) ·
+[Overview capture audit](inventory/r5-overview-capture-coverage.json).

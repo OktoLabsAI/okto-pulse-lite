@@ -321,13 +321,19 @@
       "added": 6,
       "total": 84
     },
-    "ui_baseline_capture_bindings": 94,
-    "ui_baseline_capture_files": 120,
-    "ui_baseline_additional_capture_bindings": 89,
+    "ui_baseline_capture_bindings": 97,
+    "ui_baseline_capture_files": 202,
+    "ui_baseline_additional_capture_bindings": 244,
     "rendered_baseline": {
       "populated_pairs": 48,
       "rendered_declarations": 19,
-      "code_evidence_pairs": 2
+      "code_evidence_pairs": 2,
+      "overview": {
+        "pairs": 84,
+        "identical_pairs": 40,
+        "rendered_declarations": 22,
+        "declaration_capture_links": 160
+      }
     },
     "ui_report_links": 134,
     "ui_report_screenshots": 874,
@@ -494,7 +500,7 @@
     "browser_runs": 4,
     "served_assets": 79
   },
-  "distinct_evidence_paths": 365,
+  "distinct_evidence_paths": 366,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

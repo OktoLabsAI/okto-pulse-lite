@@ -7796,3 +7796,18 @@ Both graph reads and the saved Topic were verified. Nine focused
 checks covered retry limits and failure handling. The complete
 installed smoke passed restart, backup and restored startup.
 [Restored graph replay](inventory/r5-restored-graph-activation-replay.json).
+
+### Tagged overview, menus and dialogs
+
+All 84 archived desktop and mobile pairs were matched to the pinned
+renderers for 21 views. They cover the five stages, Board navigation,
+the Header menu, About, Help, Agents, Board settings, Guidelines, Design
+System, Analytics and Knowledge Graph. The RGB replay reproduced every
+recorded pixel count and bounding box. Forty pairs matched pixel for
+pixel.
+
+The inventory now links these captures to 22 declarations. The Global
+Analytics dashboard, Board list and Design System import and export
+controls gained their first tagged screenshots. The Lite capture commit
+is `252d2136`. A02 remains partial across the wider inventory.
+[Overview capture audit](inventory/r5-overview-capture-coverage.json).

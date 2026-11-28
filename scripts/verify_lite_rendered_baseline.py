@@ -1,4 +1,4 @@
-"""Verify the declaration bindings for reviewed populated Board and Code Evidence captures."""
+"""Verify the declaration bindings for reviewed tagged UI captures."""
 
 from hashlib import sha256
 import json
@@ -10,6 +10,7 @@ from verify_lite_standard_qualification import read_json
 
 
 REPORT = "inventory/r5-rendered-capture-coverage.json"
+OVERVIEW_REPORT = "inventory/r5-overview-capture-coverage.json"
 VISUAL_COMPARISON = "inventory/r5-installed-visual-comparison.json"
 CODE_EVIDENCE = "inventory/r5-code-evidence-verification.json"
 COMPONENTS = "frontend/src/components/"
@@ -36,12 +37,45 @@ CODE_VIEWS = {
     ("TraceabilityDisclosure.tsx", "TraceabilityDisclosure"): "investigation-receipt.png",
     ("TraceabilityDisclosure.tsx", "TraceabilityBadge"): "investigation-receipt.png",
 }
+APP = ("frontend/src/App.tsx", "App")
+HEADER = ("layout/Header.tsx", "Header")
+AGENTS = ("layout/AgentsModal.tsx", "AgentsModal")
+SETTINGS = (HEADER, ("board/BoardSettingsForm.tsx", "BoardSettingsForm"))
+HELP = ("help/HelpPanel.tsx", "HelpPanel")
+OVERVIEW_VIEWS = {
+    "about": (HEADER,),
+    "agents-board-access": (AGENTS,),
+    "agents-key-setup": (AGENTS,),
+    "analytics": (("analytics/AnalyticsPage.tsx", "AnalyticsPage"), ("analytics/OverviewDashboard.tsx", "OverviewDashboard")),
+    "board-settings": SETTINGS,
+    "board-tabs": (HEADER,),
+    "dark-board": (APP, HEADER, ("layout/Sidebar.tsx", "Sidebar"), ("layout/Sidebar.tsx", "BoardList"),
+                   ("stories/StoriesPanel.tsx", "StoriesPanel")),
+    "dark-header-menu": (HEADER,),
+    "design-system": (("board/DesignSystemPanel.tsx", "DesignSystemPanel"),
+                      ("shared/ImportExportButtons.tsx", "ImportExportButtons")),
+    "guidelines": (("guidelines/GuidelinesPanel.tsx", "GuidelinesPanel"),),
+    "header-menu": (HEADER,),
+    "help": (HELP,),
+    "help-bug": (HELP,),
+    "help-governance": (HELP,),
+    "ideations": (APP, ("ideations/IdeationsPanel.tsx", "IdeationsPanel"), PAGINATOR),
+    "knowledge-graph": (("knowledge/KnowledgeGraphPage.tsx", "KnowledgeGraphPage"),
+                        ("knowledge/GraphControlsPanel.tsx", "GraphControlsPanel"), ("knowledge/EmptyState.tsx", "EmptyState")),
+    "refinements": (APP, ("refinements/RefinementsPanel.tsx", "RefinementsPanel"), PAGINATOR),
+    "reviewer-policy": SETTINGS,
+    "specs": (APP, ("specs/SpecsPanel.tsx", "SpecsPanel"), PAGINATOR),
+    "stories": (APP, ("stories/StoriesPanel.tsx", "StoriesPanel")),
+    "tasks": (APP, ("kanban/KanbanBoard.tsx", "KanbanBoard"), ("kanban/KanbanColumn.tsx", "KanbanColumn")),
+}
 
 
 def declaration_id(ui, component):
     path, symbol = component
+    if not path.startswith("frontend/"):
+        path = COMPONENTS + path
     matches = [identity for identity, row in ui.items()
-               if row["path"] == COMPONENTS + path and row["symbol"] == symbol and row["exported_as"] != "default"]
+               if row["path"] == path and row["symbol"] == symbol and row["exported_as"] != "default"]
     require(len(matches) == 1, f"Could not identify the pinned renderer for {component}")
     return matches[0]
 
@@ -119,4 +153,55 @@ def verify_rendered_baseline(root, ui, catalog, entries):
     require(eligible == {identity for identity, row in entries.items() if REPORT in row["evidence"]},
             "The capture report is linked outside the reviewed declarations or has missing inventory links")
     return {"populated_pairs": total_pairs, "rendered_declarations": len(eligible),
-            "code_evidence_pairs": len(set(CODE_VIEWS.values()))}
+            "code_evidence_pairs": len(set(CODE_VIEWS.values())),
+            "overview": verify_rendered_overview(root, ui, catalog, entries, recorded)}
+
+
+def verify_rendered_overview(root, ui, catalog, entries, recorded):
+    report = read_json(root / OVERVIEW_REPORT)
+    pinned = BASELINES["community"][1]
+    require(report["baseline_community"] == recorded["baseline"]["community"] == pinned
+            and report["capture_candidate"] == recorded["candidate"]
+            and report["comparison"] == VISUAL_COMPARISON,
+            "Overview evidence used an unexpected comparison or revision")
+    pairs = recorded["pairs"]
+    require(set(pairs) == {"light", "dark"}, "Overview comparison is missing a theme")
+    identities = {name: [declaration_id(ui, component) for component in renderers]
+                  for name, renderers in OVERVIEW_VIEWS.items()}
+    require(report["renderers"] == identities, "Overview declarations differ from the tagged renderer review")
+    bindings = {identity: {capture["path"]: capture for capture in
+                           (catalog["entries"][identity], *catalog["additional_captures"].get(identity, []))}
+                for identity in {key for group in identities.values() for key in group}}
+    summary = {}
+    path_count = 0
+    for theme, by_name in pairs.items():
+        require(set(by_name) == {f"{viewport}-{name}.png" for viewport in ("desktop", "mobile") for name in identities},
+                f"Overview comparison is missing a viewport capture in {theme}")
+        summary[theme] = {}
+        for viewport in ("desktop", "mobile"):
+            stats = {"pairs": 0, "identical": 0}
+            for name, renderers in identities.items():
+                capture = f"{viewport}-{name}.png"
+                pair = by_name[capture]
+                pointer = f"/pairs/{theme}/{capture}/baseline"
+                path = pair["baseline"]["path"]
+                for identity in renderers:
+                    binding = bindings[identity].get(path, {})
+                    require(binding.get("source") == "installed_comparison"
+                            and binding.get("path_pointer") == f"{pointer}/path"
+                            and binding.get("sha256_pointer") == f"{pointer}/sha256",
+                            f"Missing {viewport} {theme} overview capture for {identity}")
+                    path_count += 1
+                for edition in ("baseline", "lite"):
+                    proof = pair[edition]
+                    require(sha256((root / proof["path"]).read_bytes()).hexdigest() == proof["sha256"],
+                            f"Changed {edition} overview screenshot for {theme} {capture}")
+                stats["pairs"] += 1
+                stats["identical"] += int(pair["pixels_changed"] == 0)
+            summary[theme][viewport] = stats
+    require(summary == report["pixel_replay"], "The overview screenshot summary differs from the RGB replay")
+    require(set(bindings) == {identity for identity, row in entries.items() if OVERVIEW_REPORT in row["evidence"]},
+            "Overview capture evidence has missing or unrelated declaration links")
+    return {"pairs": sum(row["pairs"] for theme in summary.values() for row in theme.values()),
+            "identical_pairs": sum(row["identical"] for theme in summary.values() for row in theme.values()),
+            "rendered_declarations": len(bindings), "declaration_capture_links": path_count}
