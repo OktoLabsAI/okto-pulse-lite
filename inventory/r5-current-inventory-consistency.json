@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "9aa026dd12531a5c6b203716aca7e11c67f02d224abcb5bfbcd60a895b85b5ed",
+  "matrix_sha256": "381bd0c61c5065d681edebd2d7069b63bf9b7ac622a9902ee93c7ff4ea4c077e",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -383,27 +383,27 @@
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 27715,
-    "MODIFY": 4631,
+    "KEEP": 27709,
+    "MODIFY": 4637,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 27715,
-    "MODIFY": 4631,
+    "KEEP": 27709,
+    "MODIFY": 4637,
     "REMOVE": 4
   },
   "pinned_source_results": {
     "qualified_files_by_kind": {
-      "identical": 2160,
+      "identical": 2158,
       "recorded_namespace_rewrite": 2360
     },
     "linked_surfaces_by_inventory": {
       "architecture": 1034,
       "domain": 2955,
-      "files": 4520,
+      "files": 4518,
       "gate_candidates": 685,
       "resource_candidates": 316,
-      "ui_components": 2480
+      "ui_components": 2475
     }
   },
   "pinned_declaration_results": {
@@ -416,8 +416,8 @@
     "keep_deltas_requiring_semantic_review": 0
   },
   "pinned_ui_declaration_sources": {
-    "checked_files": 86,
-    "checked_declarations": 1003,
+    "checked_files": 88,
+    "checked_declarations": 1005,
     "checked_modules": 12
   },
   "reviewed_ui_declaration_absences": 22,
@@ -440,7 +440,13 @@
     "openapi_operations": 463,
     "guides_checked": 8
   },
-  "distinct_evidence_paths": 360,
+  "installed_agent_guidance": {
+    "identical_backend_members": 1405,
+    "frontend_passes": 45,
+    "browser_runs": 4,
+    "served_assets": 79
+  },
+  "distinct_evidence_paths": 361,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

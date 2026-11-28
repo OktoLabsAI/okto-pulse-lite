@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 86,
-  "checked_declarations": 1003,
+  "checked_files": 88,
+  "checked_declarations": 1005,
   "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -185,12 +185,26 @@
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#Metric::17": "b41b80f70961c950dbae3c1e3b35bc182f1dc03b2d92af432d916d445b6809af"
       }
     },
+    "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx": {
+      "baseline_blob": "cedc2ac46f2afc114f833d022a1647a7519e128d",
+      "candidate_blob": "9a1206998d5af9e2049e61ef8c4a918cb3826f35",
+      "declarations": {
+        "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#Props::6": "d330a8838c4e4887159c06d4c7998bb31328936ef44ad5a47879319b2ac61d7d"
+      }
+    },
     "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx": {
       "baseline_blob": "64ca5803c63cca2130750f76ee564857de331e0a",
       "candidate_blob": "675a16894d97f3eb337bbf5720a8e70fcd61491f",
       "declarations": {
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseNextStep::7": "c574c085a1d590e6176d37edc4d1d27b87e3f7b6d1b1c4740124a20a7f5069a0",
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseState::17": "8927ef51552fe74ab2484b3be1983fc7751617d5efb3f9387b6775b7a3b49a5b"
+      }
+    },
+    "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {
+      "baseline_blob": "0f286f6ec3209942ec39278876776e573c688fa7",
+      "candidate_blob": "ab2ac2ce1184b9733afef49883f8162df938f927",
+      "declarations": {
+        "ui_components:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx#NestedReceiptHarness::298": "bf09aaaf34e15e4a2e5629e2fe897ffd15e41714c87bc5f9dd4c2d468c371b85"
       }
     },
     "frontend/src/components/code-traceability/readinessDiagnostic.ts": {
@@ -354,7 +368,7 @@
     },
     "frontend/src/components/help/HelpPanel.tsx": {
       "baseline_blob": "ed907ad643468517680c8659579988169407c2fc",
-      "candidate_blob": "4a1c8737c69246d76602faf1d3fa61ce5377107f",
+      "candidate_blob": "d4e03d02a0bbbc15e85a1e9be7b857e1f5b82873",
       "declarations": {
         "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_BASE_URL::16": "5180b42e5c6d0f8e9fbe2c2efb7c90f0da759035b0d07e5678656b480b0ac2d0",
         "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE::17": "b577370149898bfb56b04daf2a5f5adf7c36bbb4bc8334cdc7552a66cdc6aa4c",
@@ -367,7 +381,7 @@
     },
     "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
       "baseline_blob": "9cec12228f4776049eacddc71071414d3d4bab5b",
-      "candidate_blob": "eace7fc40e5ce21783aac0f155e3d9535ef8ac36",
+      "candidate_blob": "e10f128386a31019883ab152c3734fdb9e342387",
       "declarations": {
         "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#NestedHelpHarness::8": "dfbe2df37955a711d195a5382ff6ed0e4198eb0bfc6b441e26b99a747733064c"
       }

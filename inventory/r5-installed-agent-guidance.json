@@ -1,0 +1,63 @@
+{
+  "scope": "Code Traceability operator guidance for Refinement and Task and the Policy Governance Help topic.",
+  "baseline_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+  "product_commit": "c46c9df3086b5c56a693f43a82490befa95a14ad",
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a"
+  },
+  "identical_backend_members": 1405,
+  "frontend_passes": 45,
+  "browser_runs": 4,
+  "served_assets": 79,
+  "captures": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/guide-tests.xml",
+      "sha256": "01327e0d2a9b224d009e7b64d95d2e57c4b63e341a0f71edfe2bcd9dad23ab02"
+    },
+    "frontend_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/guide-tests.log",
+      "sha256": "ce72308fc1e39738a6d38007acbcc1706e27d4c787c9b2dd4d3e4a23719354b0"
+    },
+    "build_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/build.log",
+      "sha256": "f6b84036ae5949edd5bcebc9c853fbd051b1d0fde3f7571b355933e924fcd341"
+    },
+    "browser_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/browser-proof.log",
+      "sha256": "def14b056bf64b84ce988fa4f7c6f92987b8b421396a90744b083360da75c859"
+    },
+    "server_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/serve.py",
+      "sha256": "bd84b55f1dd9448dff37d8d5a85a39089a39d7ebdac989e6087f0b4a2246b8f7"
+    },
+    "browser_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/browser.js",
+      "sha256": "6373bb2465b241ce246ee415a4362620e43807d170cb34e5d4c8fa9c7d0241d6"
+    },
+    "fixture": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/ready.json",
+      "sha256": "14481f4a91010de4f7f81da2aa29bfe2a183324cdb72094de8e6b419f1d11eb5"
+    },
+    "browser": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/browser-result.json",
+      "sha256": "9bd70cc63ebee2628fa4f1c0dd5dd920fc6485915a9acff41ce9fa73b446850b"
+    },
+    "openapi": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/openapi.json",
+      "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+    },
+    "served_assets": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/served-assets.json",
+      "sha256": "7f50b8cd9c753706c7aa3910223f7f227ac90a00b2f196f0173fabf278617f28"
+    },
+    "browser_launcher": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/run-browser.py",
+      "sha256": "458bac02422db27ecc2fd755d6940f8c4672ee0e1767a47e7239507c69e7d784"
+    }
+  }
+}

@@ -90,6 +90,7 @@ from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import verify_current_release_delta
+from verify_lite_agent_guidance import verify_installed_agent_guidance
 from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
@@ -2953,6 +2954,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
     current_release_delta = verify_current_release_delta(root, matrix, verify_artifacts=verify_replay_artifacts)
+    agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -3037,6 +3039,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "packaged_diagram_resources": packaged_diagrams,
         "installed_wheel_preservation": wheel_preservation,
         "current_release_delta": current_release_delta,
+        "installed_agent_guidance": agent_guidance,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

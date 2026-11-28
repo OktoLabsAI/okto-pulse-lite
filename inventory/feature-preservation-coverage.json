@@ -32331,7 +32331,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx": {
@@ -32448,7 +32449,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx": {
@@ -33047,7 +33049,8 @@
         "inventory/r5-help-keyboard-verification.json",
         "inventory/r5-knowledge-mcp-guidance-verification.json",
         "inventory/r5-ui-bundle-module-verification.json",
-        "inventory/r5-board-settings-help-keyboard-verification.json"
+        "inventory/r5-board-settings-help-keyboard-verification.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
@@ -33108,7 +33111,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx": {
@@ -62264,7 +62268,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx": {
@@ -62547,7 +62552,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx": {
@@ -171451,15 +171457,21 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-agent-guidance.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#Props::6": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#SubmissionGuideDialog:SubmissionGuideDialog:73": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-agent-guidance.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -171661,11 +171673,15 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-agent-guidance.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx#NestedReceiptHarness::298": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -173848,7 +173864,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-help-keyboard-verification.json",
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": {
@@ -173862,7 +173879,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-help-keyboard-verification.json",
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": {
@@ -173895,7 +173913,8 @@
         "inventory/r5-remaining-ui-declaration-qualification.json",
         "inventory/r5-ui-declaration-absences.json",
         "inventory/r5-help-keyboard-verification.json",
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": {
@@ -173955,7 +173974,8 @@
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-installed-agent-guidance.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#NestedHelpHarness::8": {

@@ -7646,3 +7646,21 @@ preview captures. Source checks verified all five original launchers.
 The browser replay covered Story and Spec. A02 and A62 remain partial
 across their wider scopes.
 [Entity Export evidence](inventory/r5-entity-export-browser-verification.json).
+
+### Installed agent guidance
+
+The Refinement and Task Submission guides now name the published Lite
+resources and copy Board-scoped `pulse_read` and `pulse_next` calls.
+Refinement shows the retained optional Code Evidence REST paths. Task
+points to `pulse_report_progress` for criteria and scenario results.
+Policy Governance Help points to the published Project Resources guide
+and local OpenAPI for policy evaluation and waivers.
+
+Four Chromium runs on the installed wheel covered both workflows at
+1440 and 390 px. Enter opened and copied each guide, and Escape
+returned focus to the invoking control. The copied instructions matched
+the live OpenAPI paths, published guides and Lite tool contracts. All
+45 focused frontend tests passed. The installed package served all 79
+frontend files, and the 27 pinned diagram modules matched after resolving
+regenerated imports. This is focused evidence for A04, A22, A62 and A92.
+[Installed agent guidance evidence](inventory/r5-installed-agent-guidance.json).

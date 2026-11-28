@@ -1098,3 +1098,15 @@ in the original Story dialog. The three required controls expose their
 required state. The shared Topic and Status selectors keep distinct IDs
 within each dialog, and Status references the existing conversion
 explanation. The layout and save payload use the original controls.
+
+### Agent submission and policy guidance
+
+`SubmissionGuideDialog.tsx` previously gave Refinement and Task operators
+copyable instructions for the upstream MCP catalog and its formal receipt
+workflow. M02, M13, R03 and R08 authorize the guidance to use published
+Lite resources and the 19-tool catalog. The same dialog and contextual
+launchers now copy Board-scoped reads and point to the applicable native
+REST evidence paths and Lite progress operation. `HelpPanel.tsx` directs
+Policy Governance readers to the published Project Resources guide and
+local OpenAPI.
+[Installed agent guidance evidence](../inventory/r5-installed-agent-guidance.json).
