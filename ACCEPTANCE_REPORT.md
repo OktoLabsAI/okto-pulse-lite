@@ -7486,3 +7486,22 @@ The rebuilt wheel served its 79 manifest entries, and 27 diagram modules
 matched the pinned comparison after resolving generated imports.
 The wider A62 acceptance remains partial.
 [Installed Story form evidence](inventory/r5-story-form-accessibility-verification.json).
+
+
+### Board policy coverage on the installed wheel
+
+The replay wrote and read back all 58 typed Board Settings paths after
+restart in a disposable home. Partial edits preserved unrelated values.
+On the same Spec fixtures, REST and pulse_next agreed across 17 planning
+components. Board edits changed the decisions of 13 components, including
+coverage, Task links, validation, lint, architecture, resource coverage
+and Code Evidence. The edited and control Boards kept their respective
+decisions after restart. The three Board settings frontend suites passed
+134 cases.
+
+The coverage record maps all 59 gate contracts to their configuration and
+existing evidence. It records the supplementary cognitive readiness gate
+under its own earlier rollout replay. The stored cognitive policy still
+requires that rollout and is outside the typed Board Settings API in both
+editions. A16 remains partial for the decisions outside this live replay.
+[Board policy coverage and native observations](inventory/r5-a16-gate-policy-coverage.json).

@@ -244,7 +244,10 @@ GATE_TEST_EVIDENCE = {
     ),
     "gate_contract:human_control_required": NATIVE_GATE_OUTCOMES_EVIDENCE,
     "gate_contract:test_card_completion": f"{GATE_POLICY_VERIFICATION}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}",
-    "gate_contract:cognitive_readiness": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
+    "gate_contract:cognitive_readiness": (
+        f"{COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; "
+        "inventory/r5-cognitive-readiness-rollout-verification.json"
+    ),
     "gate_contract:resource_gate": (
         f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}; {RESOURCE_COVERAGE_BOARD_EVIDENCE}"
     ),

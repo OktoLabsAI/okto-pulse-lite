@@ -86,6 +86,7 @@ from verify_lite_bug_learning_board_policy import verify_bug_learning_board_poli
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
+from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
@@ -2927,6 +2928,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     design_system_keyboard = verify_design_system_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     spec_validation_keyboard = verify_spec_validation_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     spec_cancellation_keyboard = verify_spec_cancellation_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    a16_gate_policy_coverage = verify_a16_gate_coverage(
+        root, gates, entries, verify_artifacts=verify_replay_artifacts,
+    )
     bug_learning_board_policy = verify_bug_learning_board_policy(
         root, gates, entries, verify_artifacts=verify_replay_artifacts,
     )
@@ -2982,6 +2986,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "spec_validation_keyboard": spec_validation_keyboard,
             "spec_cancellation_keyboard": spec_cancellation_keyboard,
             "bug_learning_board_policy": bug_learning_board_policy,
+            "a16_gate_policy_coverage": a16_gate_policy_coverage,
             "design_system_gate_restart": design_system_gate_restart,
             "board_settings_help_keyboard": board_settings_help_keyboard,
             **rest_contracts,

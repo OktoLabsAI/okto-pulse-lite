@@ -1,0 +1,1975 @@
+{
+  "scope": "Coverage of every pinned gate contract, live Board Settings persistence, and the Spec planning decisions with observed policy effects.",
+  "authority": [
+    "A16",
+    "A17",
+    "K06",
+    "M08",
+    "A1-06",
+    "A1-07"
+  ],
+  "input_commit": "f355a69a",
+  "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "42c2c79a35523f2b9c4ec9019783580d21dcc332c3f320036a00fbf1c425b598"
+  },
+  "runtime_capture": {
+    "path": "D:/tmp/r5qa-5ff971bc/gates-f355a69a/results.json",
+    "sha256": "9023fcd621b197219eda188588ec3716df856826dcd6baff423e68629803c22f"
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/gates-f355a69a/run.py",
+      "sha256": "6f531b68ad2be6dc1b086307c55b1aec95b75d978cd4d1a15ee5108d728bc41b"
+    },
+    {
+      "path": "scripts/verify_lite_board_settings_runtime.py",
+      "sha256": "c04f1888c8a50e8a05ceca7f4df2dcc595f5f4b1b7cc76f1672f0d8a0d148623"
+    }
+  ],
+  "typed_paths_after_restart": [
+    "allow_agent_self_answering",
+    "analytics",
+    "analytics.flow_health",
+    "analytics.flow_health.general_stale_hours",
+    "analytics.flow_health.overrides",
+    "analytics.flow_health.rejected_stale_hours",
+    "analytics.flow_health.version",
+    "analytics.version",
+    "auto_derive_spec_resource_types",
+    "auto_derive_spec_resources_enabled",
+    "bug_learning_closeout",
+    "bug_test_gate_min_severity",
+    "code_traceability",
+    "code_traceability.accepted_attestor_policy",
+    "code_traceability.evidence_attestation",
+    "code_traceability.minimum_trust",
+    "code_traceability.mode",
+    "code_traceability.observed_state_policy",
+    "code_traceability.overlap_policy",
+    "code_traceability.preflight_freshness_seconds",
+    "code_traceability.receipt_content",
+    "code_traceability.target_resolution",
+    "delivery_evidence_gate",
+    "design_system_gate_mode",
+    "impact_evidence_mode",
+    "kg_query_timeout_ms",
+    "lint_languages",
+    "max_drift",
+    "max_ideation_ambiguity",
+    "max_refinement_ambiguity",
+    "max_scenarios_per_card",
+    "max_spec_ambiguity",
+    "min_completeness",
+    "min_confidence",
+    "min_spec_assertiveness",
+    "min_spec_clarity",
+    "min_spec_confidence",
+    "min_spec_decidability",
+    "missing_link_gate",
+    "require_full_context_for_critical_actions",
+    "require_ideation_ambiguity_gate",
+    "require_refinement_ambiguity_gate",
+    "require_spec_resource_task_coverage",
+    "require_spec_validation",
+    "require_task_validation",
+    "require_test_task_for_bug",
+    "reviewer_separation_mode",
+    "skip_code_evidence_coverage_global",
+    "skip_cognitive_consolidation",
+    "skip_contract_coverage_global",
+    "skip_decisions_coverage_global",
+    "skip_ir_coverage_global",
+    "skip_or_coverage_global",
+    "skip_rules_coverage_global",
+    "skip_task_requirement_link_gate_global",
+    "skip_test_coverage_global",
+    "skip_test_evidence_global",
+    "skip_trs_coverage_global"
+  ],
+  "contracts": {
+    "gate_contract:spec_validation": {
+      "typed_board_paths": [
+        "max_spec_ambiguity",
+        "min_spec_assertiveness",
+        "min_spec_clarity",
+        "min_spec_confidence",
+        "min_spec_decidability",
+        "require_spec_validation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": "spec_validation",
+      "existing_evidence": [
+        "tests/test_lite_completion.py",
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_planning_policy_parity.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-checklist-gate-board-settings-verification.json",
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-native-spec-validation-replay.json",
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-native-spec-validation-policy-verification.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
+      ]
+    },
+    "gate_contract:spec_checklist": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": "versioned_checklist_binding",
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-checklist-gate-board-settings-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
+      ]
+    },
+    "gate_contract:spec_qualitative_evaluation": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {
+        "auto_validate": false,
+        "validation_threshold_global": 70
+      },
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json",
+        "inventory/r5-compact-board-settings-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
+    "gate_contract:test_card_completion": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
+    "gate_contract:resource_gate": {
+      "typed_board_paths": [
+        "auto_derive_spec_resource_types",
+        "auto_derive_spec_resources_enabled",
+        "require_spec_resource_task_coverage"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-a1-resource-gate-verification.json",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
+      ]
+    },
+    "gate_contract:cognitive_readiness": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {
+        "cognitive_readiness_policy": "advisory"
+      },
+      "global_defaults": {
+        "cognitive_readiness_blocking_enabled": false
+      },
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-cognitive-readiness-rollout-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
+    "gate_contract:state_transition": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
+    "gate_contract:spec_dependencies": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": "spec_prerequisite_relationships",
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-installed-spec-dependency-gate-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
+    "gate_contract:human_control_required": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
+    "gate_contract:bug_regression": {
+      "typed_board_paths": [
+        "bug_test_gate_min_severity",
+        "require_test_task_for_bug"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-bug-regression-severity-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_acceptance_coverage": {
+      "typed_board_paths": [
+        "skip_test_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_test_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "acceptance_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_test_card_coverage": {
+      "typed_board_paths": [
+        "skip_test_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_test_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "test_card_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-spec-planning-structural-gate-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_business_coverage": {
+      "typed_board_paths": [
+        "skip_rules_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_rules_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "business_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_technical_coverage": {
+      "typed_board_paths": [
+        "skip_trs_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_trs_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "technical_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_contract_coverage": {
+      "typed_board_paths": [
+        "skip_contract_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_contract_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "contract_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_integration_coverage": {
+      "typed_board_paths": [
+        "skip_ir_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_ir_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "integration_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_observability_coverage": {
+      "typed_board_paths": [
+        "skip_or_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_or_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "observability_coverage",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_task_requirement_links": {
+      "typed_board_paths": [
+        "skip_task_requirement_link_gate_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Task",
+        "field": "skip_task_requirement_link_gate"
+      },
+      "configuration_source": null,
+      "planning_component": "task_requirement_links",
+      "existing_evidence": [
+        "inventory/r5-spec-planning-structural-gate-verification.json",
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_decision_verification": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": "decision_verification_plan",
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-spec-planning-structural-gate-verification.json",
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-current-decision-planning-policy-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_code_evidence": {
+      "typed_board_paths": [
+        "skip_code_evidence_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": {
+        "entity": "Spec",
+        "field": "skip_code_evidence_coverage"
+      },
+      "configuration_source": null,
+      "planning_component": "code_evidence",
+      "existing_evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-code-evidence-skip-restart-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_requirement_lint": {
+      "typed_board_paths": [
+        "lint_languages",
+        "require_spec_validation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": "requirement_lint",
+      "existing_evidence": [
+        "tests/test_spec_planning_lint_parity.py",
+        "inventory/r5-installed-planning-gate-census.json"
+      ]
+    },
+    "gate_contract:spec_planning_policy_compliance": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": "versioned_guideline_binding",
+      "planning_component": null,
+      "existing_evidence": [
+        "tests/test_spec_planning_policy_parity.py",
+        "inventory/r5-mcp-planning-board-read-verification.json",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "inventory/r5-spec-planning-resource-status-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_architecture": {
+      "typed_board_paths": [
+        "auto_derive_spec_resource_types",
+        "auto_derive_spec_resources_enabled"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": "architecture",
+      "existing_evidence": [
+        "tests/test_spec_planning_resource_parity.py",
+        "inventory/r5-installed-planning-gate-census.json",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "inventory/r5-spec-planning-resource-status-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_resource_coverage": {
+      "typed_board_paths": [
+        "require_spec_resource_task_coverage",
+        "require_spec_validation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": "resource_coverage",
+      "existing_evidence": [
+        "tests/test_spec_planning_resource_parity.py",
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-installed-planning-gate-census.json",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "inventory/r5-spec-planning-resource-status-verification.json"
+      ]
+    },
+    "gate_contract:code_traceability_refinement_evidence": {
+      "typed_board_paths": [
+        "code_traceability.evidence_attestation",
+        "code_traceability.minimum_trust",
+        "code_traceability.mode",
+        "code_traceability.observed_state_policy",
+        "code_traceability.preflight_freshness_seconds",
+        "code_traceability.receipt_content"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
+    },
+    "gate_contract:code_traceability_spec_evidence_disposition": {
+      "typed_board_paths": [
+        "code_traceability.mode",
+        "skip_code_evidence_coverage_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": "Spec.skip_code_evidence_coverage",
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "inventory/r5-board-coverage-override-verification.json",
+        "tests/test_spec_validation_lifecycle_gate.py",
+        "inventory/r5-code-evidence-skip-restart-verification.json"
+      ]
+    },
+    "gate_contract:code_traceability_card_target": {
+      "typed_board_paths": [
+        "code_traceability.minimum_trust",
+        "code_traceability.mode",
+        "code_traceability.observed_state_policy",
+        "code_traceability.overlap_policy",
+        "code_traceability.preflight_freshness_seconds",
+        "code_traceability.receipt_content",
+        "code_traceability.target_resolution"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
+    },
+    "gate_contract:code_traceability_card_execution": {
+      "typed_board_paths": [
+        "code_traceability.minimum_trust",
+        "code_traceability.mode",
+        "code_traceability.observed_state_policy",
+        "code_traceability.preflight_freshness_seconds",
+        "code_traceability.receipt_content"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "upstream/core/tests/test_code_traceability_gate.py",
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
+    },
+    "gate_contract:ideation_ambiguity": {
+      "typed_board_paths": [
+        "max_ideation_ambiguity",
+        "require_ideation_ambiguity_gate"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:refinement_ambiguity": {
+      "typed_board_paths": [
+        "max_refinement_ambiguity",
+        "require_refinement_ambiguity_gate"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:missing_link_gate": {
+      "typed_board_paths": [
+        "missing_link_gate"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-missing-reference-closeout-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-relational-reference-gate-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:impact_evidence": {
+      "typed_board_paths": [
+        "impact_evidence_mode"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-impact-evidence-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:critical_context": {
+      "typed_board_paths": [
+        "require_full_context_for_critical_actions"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-critical-context-policy-restart.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:mockup_design_system": {
+      "typed_board_paths": [
+        "design_system_gate_mode"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-design-system-gate-settings-verification.json",
+        "inventory/r5-design-system-gate-restart-parity.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:delivery_evidence": {
+      "typed_board_paths": [
+        "delivery_evidence_gate"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-lite-declared-scenario-authority.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-evidence-v2-currentness-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:task_validation_thresholds": {
+      "typed_board_paths": [
+        "max_drift",
+        "min_completeness",
+        "min_confidence",
+        "require_task_validation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": [
+        "require_task_validation",
+        "validation_min_confidence",
+        "validation_min_completeness",
+        "validation_max_drift"
+      ],
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-task-validation-thresholds-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:test_scenario_evidence": {
+      "typed_board_paths": [
+        "skip_test_evidence_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-board-scenario-evidence-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:test_card_scenario_limit": {
+      "typed_board_paths": [
+        "max_scenarios_per_card"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-scenario-limit-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_cancellation_reason": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_completion": {
+      "typed_board_paths": [
+        "skip_cognitive_consolidation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_completion_rejection": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_coverage_and_tasks": {
+      "typed_board_paths": [
+        "skip_cognitive_consolidation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_execution_readiness": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_ideation_done": {
+      "typed_board_paths": [
+        "max_ideation_ambiguity",
+        "require_ideation_ambiguity_gate"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_legacy_migration_return": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_refinement_done": {
+      "typed_board_paths": [
+        "max_refinement_ambiguity",
+        "require_refinement_ambiguity_gate",
+        "skip_cognitive_consolidation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_refinement_scope": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_reopen": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_resume": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_rework_handoff": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_spec_evaluation": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_spec_validation": {
+      "typed_board_paths": [
+        "require_spec_validation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_task_validation": {
+      "typed_board_paths": [
+        "require_task_validation"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_test_rework": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_test_scenario_progression": {
+      "typed_board_paths": [
+        "skip_test_evidence_global"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_unlock_content": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:bug_learning_closeout": {
+      "typed_board_paths": [
+        "bug_learning_closeout"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-bug-learning-board-restart-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:guideline_semantic_transition": {
+      "typed_board_paths": [],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": "versioned_guideline_binding",
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-guideline-binding-policy-verification.json",
+        "inventory/r5-guideline-review-admission-verification.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
+      ]
+    },
+    "gate_contract:code_attestor_admission": {
+      "typed_board_paths": [
+        "code_traceability.accepted_attestor_policy"
+      ],
+      "stored_board_defaults": {},
+      "global_defaults": {},
+      "entity_override": null,
+      "configuration_source": null,
+      "planning_component": null,
+      "existing_evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    }
+  },
+  "public_settings_write_and_restart": true,
+  "pulse_next_matches_rest": true,
+  "changed_planning_components": {
+    "spec_validation": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "missing",
+          [
+            "spec_validation_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "missing",
+          [
+            "spec_validation_required"
+          ]
+        ]
+      },
+      "disable_spec_validation": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "missing",
+          [
+            "spec_validation_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "missing",
+          [
+            "spec_validation_required"
+          ]
+        ]
+      },
+      "after_restoring_policies": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "missing",
+          [
+            "spec_validation_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "missing",
+          [
+            "spec_validation_required"
+          ]
+        ]
+      }
+    },
+    "acceptance_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "acceptance_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "acceptance_coverage_required"
+          ]
+        ]
+      },
+      "skip_test_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "acceptance_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "acceptance_coverage_required"
+          ]
+        ]
+      }
+    },
+    "test_card_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "test_card_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "test_card_coverage_required"
+          ]
+        ]
+      },
+      "skip_test_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "test_card_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "test_card_coverage_required"
+          ]
+        ]
+      }
+    },
+    "business_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "business_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "business_coverage_required"
+          ]
+        ]
+      },
+      "skip_rules_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "business_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "business_coverage_required"
+          ]
+        ]
+      }
+    },
+    "technical_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "technical_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "technical_coverage_required"
+          ]
+        ]
+      },
+      "skip_trs_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "technical_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "technical_coverage_required"
+          ]
+        ]
+      }
+    },
+    "contract_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "contract_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "contract_coverage_required"
+          ]
+        ]
+      },
+      "skip_contract_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "contract_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "contract_coverage_required"
+          ]
+        ]
+      }
+    },
+    "integration_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "integration_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "integration_coverage_required"
+          ]
+        ]
+      },
+      "skip_ir_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "integration_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "integration_coverage_required"
+          ]
+        ]
+      }
+    },
+    "observability_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "observability_coverage_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "observability_coverage_required"
+          ]
+        ]
+      },
+      "skip_or_coverage_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "observability_coverage_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "observability_coverage_required"
+          ]
+        ]
+      }
+    },
+    "task_requirement_links": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ]
+      },
+      "skip_task_requirement_link_gate_global": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ]
+      },
+      "after_clearing_task_link_override": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ]
+      },
+      "after_adding_task_link": {
+        "edited": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "task_requirement_links_required"
+          ]
+        ]
+      }
+    },
+    "code_evidence": {
+      "initial": {
+        "edited": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ],
+        "control": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ]
+      },
+      "skip_code_evidence": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ]
+      },
+      "after_restoring_policies": {
+        "edited": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ],
+        "control": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ]
+      }
+    },
+    "requirement_lint": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "requirement_lint_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "requirement_lint_required"
+          ]
+        ]
+      },
+      "disable_spec_validation": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "requirement_lint_required"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "requirement_lint_required"
+          ]
+        ]
+      },
+      "after_restoring_policies": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "requirement_lint_required"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "requirement_lint_required"
+          ]
+        ]
+      }
+    },
+    "architecture": {
+      "initial": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ],
+        "control": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      },
+      "require_architecture": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_missing_architecture"
+          ]
+        ],
+        "control": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      },
+      "derive_mockups_only": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ],
+        "control": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ],
+        "control": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      },
+      "after_restoring_policies": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_missing_architecture"
+          ]
+        ],
+        "control": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      },
+      "after_architecture_not_applicable": {
+        "edited": [
+          "ready",
+          "blocking",
+          "not_applicable",
+          [
+            "architecture_marked_not_applicable"
+          ]
+        ],
+        "control": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      }
+    },
+    "resource_coverage": {
+      "initial": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      },
+      "disable_resource_coverage": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "resource_task_coverage_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      },
+      "reenable_resource_coverage": {
+        "edited": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      },
+      "derive_mockups_only": {
+        "edited": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      },
+      "disable_spec_validation": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      },
+      "after_restart": {
+        "edited": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      },
+      "after_restoring_policies": {
+        "edited": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "failed",
+          [
+            "resource_gate_spec_task_coverage"
+          ]
+        ]
+      }
+    }
+  },
+  "legacy_cognitive_policy_write": {
+    "patch_http": 200,
+    "field_in_response": false,
+    "value_persisted_by_patch": null,
+    "observed_in_both_editions": true
+  },
+  "frontend": {
+    "passed": 134,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/gates-f355a69a/board-settings-junit.xml",
+      "sha256": "8153660b1ac4c30130291b8eb04d8863cc937a2c53792716aeede16b9dee1481"
+    }
+  },
+  "a16_status": "PARTIAL"
+}

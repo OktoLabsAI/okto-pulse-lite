@@ -71354,6 +71354,7 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-cognitive-readiness-rollout-verification.json",
         "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
