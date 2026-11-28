@@ -6793,14 +6793,15 @@ to 3,178 cases across 309 files.
 [Frontend run and isolated replay](inventory/r5-current-wheel-preservation.json#frontend).
 
 The 28 Python test files changed since frozen qualification ran 388
-standard cases. The selection included all 347 frozen cases and 41
-additional cases. Of these, 387 passed. The KG health case failed in the
-group run after reconciliation and again in isolation before
-reconciliation. The routed trace recorded `graph_health_deadline_exceeded`
-on the global read before the next probe passed both assertions.
-A subsequent ordinary isolated run passed in both the pinned pair and
-that candidate. The intermittent observation was resolved by the KG
-health follow-up below.
+standard cases, including all 347 frozen cases and 41 additional cases.
+The initial run passed 387. The KG health case failed in the group after
+reconciliation and in isolation before reconciliation. The routed trace
+recorded `graph_health_deadline_exceeded` before a later probe passed both
+assertions. The correction passed all 56 cases in the original group.
+The current source passed all 13 focused cases, including the one that
+had failed. The audit now accounts for all 388 standard cases across the
+initial run and follow-ups.
+[Current KG health recheck](inventory/r5-kg-health-parity-probe-verification.json).
 
 The installed Delivery replay used an existing disposable fixture. Both
 browser cases passed, preserved four prior records, and recorded one new

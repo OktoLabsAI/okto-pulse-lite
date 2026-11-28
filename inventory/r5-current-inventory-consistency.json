@@ -186,6 +186,8 @@
     "kg_health_parity": {
       "focused_passes": 13,
       "historical_group_passes": 56,
+      "current_source_passes": 13,
+      "resolved_standard_node": "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
       "preserved_declarations": 11
     },
     "traceability_policy_restart": {
@@ -676,9 +678,11 @@
   },
   "current_changed_test_replay": {
     "files": 28,
-    "standard_passes": 387,
+    "initial_standard_passes": 387,
+    "standard_passes_with_followups": 388,
     "frozen_variants_retained": 347,
-    "open_standard_variants": 1,
+    "resolved_standard_variants": 1,
+    "open_standard_variants": 0,
     "installed_opt_in_passes": 1,
     "linked_declarations": 224
   },

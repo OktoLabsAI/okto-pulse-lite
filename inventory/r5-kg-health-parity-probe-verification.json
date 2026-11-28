@@ -155,5 +155,37 @@
     "test_baseline:core:tests/test_kg_health.py#test_each_blocking_health_probe_respects_endpoint_budget",
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_health_surfaces_mismatch_with_fields_then_clears",
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt"
-  ]
+  ],
+  "current_source_recheck": {
+    "source_commit": "15c6e4fb10a8fbd4fd9a0216a52548914d5efb7f",
+    "source_blobs": {
+      "src/core/kg/global_discovery/layer_parity.py": "e0fb978a1555609ae91b9888ec218fb745478938",
+      "src/core/services/kg_health_service.py": "f5543e1b6ae6b72e2982f35299639bc8fef666ef",
+      "src/pulse_lite/adapters/routed_board_graph_composition.py": "f65e9da55ee8a13034876cffcaf3060ca5a07d70",
+      "upstream/core/tests/test_kg_health.py": "c7e38a6d8e23d36e831bcd01dd80965378b4f246",
+      "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5"
+    },
+    "resolved_standard_node": "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
+    "passed": 13,
+    "source": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-current-focused-15c6e4fb/source.json",
+      "sha256": "97173a66a92a11491e742732102bc6996f394ba96a0c83bf360cad8874d339cf"
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-current-focused-15c6e4fb/run.py",
+      "sha256": "c1cae8b264f1d9ffac0b375cceea6bd548c16dd244e13815f4dd688c61fd1310"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-current-focused-15c6e4fb/focused.xml",
+      "sha256": "f03d47d687582e0bd44d3be73547f7d743e1639da9e30597654e395520ee8f06"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-current-focused-15c6e4fb/focused.log",
+      "sha256": "8f43c4b835b500a31e05ecc078e0942c624fbf447d10c9fc5ba9587af2ead132"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-current-focused-15c6e4fb/focused.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
 }

@@ -1726,6 +1726,19 @@ def verify_kg_health_parity(root: Path, matrix: dict, entries: dict, *, verify_a
     same_ids("KG health runs", outcomes, report["verified_tests"])
     for name, expected in outcomes.items():
         require_fields(name, report["verified_tests"][name], {"outcomes": expected})
+    recheck = report["current_source_recheck"]
+    node = "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears"
+    require_fields("Current KG health recheck", recheck, {"resolved_standard_node": node, "passed": 13})
+    paths = {
+        source, "src/core/kg/global_discovery/layer_parity.py",
+        "src/pulse_lite/adapters/routed_board_graph_composition.py",
+        "upstream/core/tests/test_kg_health.py", node.partition("::")[0],
+    }
+    same_ids("Current KG health sources", paths, recheck["source_blobs"])
+    for commit in (recheck["source_commit"], report["candidate_commit"], "HEAD"):
+        files = tree_files(commit)
+        if any(recheck["source_blobs"][path] != files[path][1] for path in paths):
+            raise ValueError(f"KG health qualification needs a new recheck at {commit}")
     if verify_artifacts:
         wheel = report["wheel"]
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
@@ -1755,10 +1768,24 @@ def verify_kg_health_parity(root: Path, matrix: dict, entries: dict, *, verify_a
         for name in ("red", "before"):
             if any(observed["after"].get(identity) != ["passed"] for identity in observed[name]):
                 raise ValueError(f"KG health correction did not replay all {name} tests")
-    return {"focused_passes": 13, "historical_group_passes": 56, "preserved_declarations": len(report["preserved_declarations"])}
+        current = observe_junit(verify_file(root, recheck["junit"]))
+        if current != observed["after"] or current.get(junit_identity(node)) != ["passed"]:
+            raise ValueError("Current KG health recheck did not replay every focused case")
+        require_fields("Current KG health source capture",
+                       json.loads(verify_file(root, recheck["source"]).read_bytes()), {
+                           "commit": recheck["source_commit"], "blobs": recheck["source_blobs"],
+                       })
+        verify_file(root, recheck["runner"])
+        verify_file(root, recheck["log"])
+        if verify_file(root, recheck["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+            raise ValueError("Current KG health recheck did not exit successfully")
+    return {"focused_passes": 13, "historical_group_passes": 56, "current_source_passes": recheck["passed"],
+            "resolved_standard_node": node, "preserved_declarations": len(report["preserved_declarations"])}
 
 
-def verify_changed_test_replay(root: Path, declarations: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+def verify_changed_test_replay(
+    root: Path, declarations: dict, entries: dict, *, resolved_standard_node: str, verify_artifacts: bool,
+) -> dict:
     report = json.loads((root / CHANGED_TEST_EVIDENCE).read_bytes())
     census = json.loads((root / INVENTORY / "r5-current-pytest-collection-census.json").read_bytes())
     require_fields("Current changed test comparison", report, {
@@ -1789,6 +1816,9 @@ def verify_changed_test_replay(root: Path, declarations: dict, entries: dict, *,
     }
     if len(open_variants) != len(report["open_standard_variants"]):
         raise ValueError("Duplicate open changed test variants")
+    resolved = junit_identity(resolved_standard_node)
+    if resolved not in open_variants:
+        raise ValueError("KG health recheck does not match a previously failing standard variant")
     cases = {}
     covered_paths = set()
     measured = Counter()
@@ -1910,8 +1940,10 @@ def verify_changed_test_replay(root: Path, declarations: dict, entries: dict, *,
             raise ValueError(f"Incorrect changed test selectors for {identity}")
         if verify_artifacts and any(cases[proof["run"]].get((module, variant)) != ["passed"] for variant in variants):
             raise ValueError(f"Missing passing evidence for {identity}")
-    return {"files": len(recorded), "standard_passes": measured["passed"], "frozen_variants_retained": expected_frozen,
-            "open_standard_variants": len(open_variants), "installed_opt_in_passes": 1, "linked_declarations": len(linked)}
+    return {"files": len(recorded), "initial_standard_passes": measured["passed"],
+            "standard_passes_with_followups": measured["passed"] + 1, "frozen_variants_retained": expected_frozen,
+            "resolved_standard_variants": 1, "open_standard_variants": len(open_variants) - 1,
+            "installed_opt_in_passes": 1, "linked_declarations": len(linked)}
 
 
 def verify_retained_pytest_results(
@@ -2921,10 +2953,11 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, snapshots["test_baseline"], entries, (*observed_pytest, *observed_rechecks),
         verify_artifacts=verify_replay_artifacts,
     )
-    changed_test_replay = verify_changed_test_replay(
-        root, snapshots["test_baseline"], entries, verify_artifacts=verify_replay_artifacts,
-    )
     kg_health_parity = verify_kg_health_parity(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    changed_test_replay = verify_changed_test_replay(
+        root, snapshots["test_baseline"], entries, resolved_standard_node=kg_health_parity["resolved_standard_node"],
+        verify_artifacts=verify_replay_artifacts,
+    )
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
