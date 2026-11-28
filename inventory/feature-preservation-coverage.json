@@ -185181,7 +185181,9 @@
     "ui_components:community:frontend/src/components/specs/DecisionVerificationEditor.tsx#DecisionVerificationEditor:DecisionVerificationEditor:16": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-spec-verification-editors.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionVerificationEditor.tsx#decisionObligationOptions:decisionObligationOptions:4": {
@@ -185673,7 +185675,9 @@
     "ui_components:community:frontend/src/components/specs/ScenarioVerificationMethodEditor.tsx#ScenarioVerificationMethodEditor:ScenarioVerificationMethodEditor:10": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-spec-verification-editors.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecChecklistPanel.tsx#<module>::1": {

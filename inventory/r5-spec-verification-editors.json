@@ -1,0 +1,381 @@
+{
+  "scope": "Native Decision verification and Scenario verification method editors in a disposable Draft Spec.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "server": {
+    "baseline": {
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+    },
+    "original_stores_used": false,
+    "editions": {
+      "baseline": {
+        "url": "http://127.0.0.1:54931",
+        "api_port": 54931,
+        "mcp_port": 54932,
+        "routes": {
+          "/kg-health": {
+            "status": 200,
+            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+          },
+          "/cognitive-action-center": {
+            "status": 200,
+            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+          }
+        },
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+          },
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+          }
+        ],
+        "server_log": {
+          "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/baseline-server.log",
+          "sha256": "7b99a32ec08acf8a705192791aad22eb706bd5913aba77c4e311334709015b50"
+        }
+      },
+      "lite": {
+        "url": "http://127.0.0.1:54934",
+        "api_port": 54934,
+        "mcp_port": 54935,
+        "routes": {
+          "/kg-health": {
+            "status": 200,
+            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+          },
+          "/cognitive-action-center": {
+            "status": 200,
+            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+          }
+        },
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+          }
+        ],
+        "server_log": {
+          "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/lite-server.log",
+          "sha256": "71bddca355f48ae63013c082244b12545b5abf6298acc19d89f78a6a6137e1e2"
+        }
+      }
+    },
+    "source_fixture_db_hashes_unchanged": 6
+  },
+  "server_evidence": {
+    "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/server.json",
+    "sha256": "a38586ad6f8f262559a555d2e995dccab9b1618d5e6627f4b4be89484718b7a5"
+  },
+  "browser": {
+    "baseline": {
+      "log": {
+        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-baseline/run.log",
+        "sha256": "f5571bdf611381b43291a24a6698adba080186d4a4e69ebad5d13cff8a007dc6"
+      },
+      "terminal": {
+        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-baseline/exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner": {
+        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/verify-baseline.js",
+        "sha256": "5a61b5bd485f045479eb09dc90038e044be839bafaafb3f6b12f928822021f5b"
+      },
+      "observations": {
+        "cases": [
+          {
+            "size": "desktop",
+            "view": "decision-verification",
+            "viewport": [
+              1440,
+              900
+            ],
+            "passed": true,
+            "obligation": "fr:fr_retrieve",
+            "condition": "The saved note is available after reopening.",
+            "scope": "__spec",
+            "draftDiscarded": true
+          },
+          {
+            "size": "desktop",
+            "view": "scenario-method",
+            "viewport": [
+              1440,
+              900
+            ],
+            "passed": true,
+            "previous": "",
+            "selected": "inspection",
+            "choices": [
+              "",
+              "automated_test",
+              "static_analysis",
+              "inspection",
+              "demonstration"
+            ],
+            "saveEnabled": true
+          },
+          {
+            "size": "mobile",
+            "view": "decision-verification",
+            "viewport": [
+              390,
+              844
+            ],
+            "passed": true,
+            "obligation": "fr:fr_retrieve",
+            "condition": "The saved note is available after reopening.",
+            "scope": "__spec",
+            "draftDiscarded": true
+          },
+          {
+            "size": "mobile",
+            "view": "scenario-method",
+            "viewport": [
+              390,
+              844
+            ],
+            "passed": true,
+            "previous": "",
+            "selected": "inspection",
+            "choices": [
+              "",
+              "automated_test",
+              "static_analysis",
+              "inspection",
+              "demonstration"
+            ],
+            "saveEnabled": true
+          }
+        ],
+        "actions": [
+          "POST /api/v1/boards/{id}/runtime/activate",
+          "POST /api/v1/workspace-revisions/query"
+        ],
+        "serverErrors": [
+          "503 /api/v1/boards/{id}/runtime/activate"
+        ],
+        "fixture": {
+          "status": "draft",
+          "storedUnchanged": true,
+          "savedMethod": null,
+          "decisionCount": 0
+        }
+      }
+    },
+    "lite": {
+      "log": {
+        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-lite/run.log",
+        "sha256": "46ba01cffa7a7c39d4ae02f08ffb43578c99f572b8923c6b839f4796da67aad4"
+      },
+      "terminal": {
+        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-lite/exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner": {
+        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/verify-lite.js",
+        "sha256": "ec9ab8bc6ce373048b6814c58a4d945c7f2a416d6196e235534ac6b56cd4fb2b"
+      },
+      "observations": {
+        "cases": [
+          {
+            "size": "desktop",
+            "view": "decision-verification",
+            "viewport": [
+              1440,
+              900
+            ],
+            "passed": true,
+            "obligation": "fr:fr_retrieve",
+            "condition": "The saved note is available after reopening.",
+            "scope": "__spec",
+            "draftDiscarded": true
+          },
+          {
+            "size": "desktop",
+            "view": "scenario-method",
+            "viewport": [
+              1440,
+              900
+            ],
+            "passed": true,
+            "previous": "",
+            "selected": "inspection",
+            "choices": [
+              "",
+              "automated_test",
+              "static_analysis",
+              "inspection",
+              "demonstration"
+            ],
+            "saveEnabled": true
+          },
+          {
+            "size": "mobile",
+            "view": "decision-verification",
+            "viewport": [
+              390,
+              844
+            ],
+            "passed": true,
+            "obligation": "fr:fr_retrieve",
+            "condition": "The saved note is available after reopening.",
+            "scope": "__spec",
+            "draftDiscarded": true
+          },
+          {
+            "size": "mobile",
+            "view": "scenario-method",
+            "viewport": [
+              390,
+              844
+            ],
+            "passed": true,
+            "previous": "",
+            "selected": "inspection",
+            "choices": [
+              "",
+              "automated_test",
+              "static_analysis",
+              "inspection",
+              "demonstration"
+            ],
+            "saveEnabled": true
+          }
+        ],
+        "actions": [
+          "POST /api/v1/boards/{id}/runtime/activate",
+          "POST /api/v1/workspace-revisions/query"
+        ],
+        "serverErrors": [
+          "503 /api/v1/boards/{id}/runtime/activate"
+        ],
+        "fixture": {
+          "status": "draft",
+          "storedUnchanged": true,
+          "savedMethod": null,
+          "decisionCount": 0
+        }
+      }
+    }
+  },
+  "pairs": {
+    "desktop-decision-verification": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/specs/DecisionVerificationEditor.tsx#DecisionVerificationEditor:DecisionVerificationEditor:16",
+      "baseline": {
+        "path": "output/playwright/r5-spec-verification-editors/baseline/desktop-decision-verification.png",
+        "sha256": "1926bcea79ec2cab47a0ae56cd0db798be52d2b1c0bd8058705aa44c674de654",
+        "size": [
+          694,
+          510
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-spec-verification-editors/lite/desktop-decision-verification.png",
+        "sha256": "1926bcea79ec2cab47a0ae56cd0db798be52d2b1c0bd8058705aa44c674de654",
+        "size": [
+          694,
+          510
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "desktop-scenario-method": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/specs/ScenarioVerificationMethodEditor.tsx#ScenarioVerificationMethodEditor:ScenarioVerificationMethodEditor:10",
+      "baseline": {
+        "path": "output/playwright/r5-spec-verification-editors/baseline/desktop-scenario-method.png",
+        "sha256": "a48f4f3056c5bfffda8b96de5c7e89eccba1b30628f95100bf04d4c467c701c9",
+        "size": [
+          694,
+          128
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-spec-verification-editors/lite/desktop-scenario-method.png",
+        "sha256": "b1e4d9f510660e05ba32c2572c79bfd5d693ed996bd9dca4b51fe01b0496bf3d",
+        "size": [
+          694,
+          128
+        ]
+      },
+      "changed_pixels": 884,
+      "bounds_xyxy": [
+        9,
+        83,
+        199,
+        119
+      ]
+    },
+    "mobile-decision-verification": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/specs/DecisionVerificationEditor.tsx#DecisionVerificationEditor:DecisionVerificationEditor:16",
+      "baseline": {
+        "path": "output/playwright/r5-spec-verification-editors/baseline/mobile-decision-verification.png",
+        "sha256": "c384a3e6ea0529745ecaf37f63513022457b2821ff46791a06e3d2e5c6bfc234",
+        "size": [
+          284,
+          527
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-spec-verification-editors/lite/mobile-decision-verification.png",
+        "sha256": "c384a3e6ea0529745ecaf37f63513022457b2821ff46791a06e3d2e5c6bfc234",
+        "size": [
+          284,
+          527
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-scenario-method": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/specs/ScenarioVerificationMethodEditor.tsx#ScenarioVerificationMethodEditor:ScenarioVerificationMethodEditor:10",
+      "baseline": {
+        "path": "output/playwright/r5-spec-verification-editors/baseline/mobile-scenario-method.png",
+        "sha256": "ffbed53ebeb8aff012aa56688cb0cf10075cada1a9fef5fcb52d2805b9fc6e2b",
+        "size": [
+          284,
+          161
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-spec-verification-editors/lite/mobile-scenario-method.png",
+        "sha256": "68dcac7714e5250e76ccf62f4b603bf54a357fa9b6512b89e306d42abc3a067c",
+        "size": [
+          284,
+          161
+        ]
+      },
+      "changed_pixels": 2053,
+      "bounds_xyxy": [
+        9,
+        115,
+        199,
+        151
+      ]
+    }
+  },
+  "comparison": "Unmasked RGB of the rendered editor. The user dismisses the draft or leaves without submitting."
+}

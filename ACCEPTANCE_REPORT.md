@@ -41,6 +41,13 @@ captures.
 [Installed node details](inventory/r5-installed-node-detail-modal.json) ·
 [Expanded Kanban](inventory/r5-standalone-editor-comparison.json).
 
+The installed Spec comparison added four pairs for decision verification
+and scenario methods. The decision editor matched exactly at both
+viewports. Both installations offered the same method options and
+preserved the stored Draft Spec. The UI inventory now links 128
+declarations to 360 tagged captures.
+[Spec verification editor comparison](inventory/r5-spec-verification-editors.json).
+
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
 against the R5 source and the installed release wheel. They cover continued

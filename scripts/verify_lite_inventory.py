@@ -118,6 +118,7 @@ from verify_lite_rendered_baseline import (
     verify_node_detail_captures,
     verify_rendered_baseline,
     verify_spec_dialog_captures,
+    verify_spec_editor_captures,
     verify_standalone_editor_captures,
     verify_terms_and_guideline_captures,
 )
@@ -3453,6 +3454,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     rendered_baseline["node_detail"] = verify_node_detail_captures(
+        root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
+    )
+    rendered_baseline["spec_verification_editors"] = verify_spec_editor_captures(
         root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     same_ids("Preservation coverage index", matrix, entries)

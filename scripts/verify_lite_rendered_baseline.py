@@ -19,6 +19,7 @@ STANDALONE_EDITOR_CAPTURES = "inventory/r5-standalone-editor-comparison.json"
 SPEC_DIALOG_CAPTURES = "inventory/r5-installed-spec-dialogs.json"
 TERMS_GUIDELINE_CAPTURES = "inventory/r5-terms-guideline-configuration.json"
 NODE_DETAIL_CAPTURES = "inventory/r5-installed-node-detail-modal.json"
+SPEC_EDITOR_CAPTURES = "inventory/r5-spec-verification-editors.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -573,6 +574,77 @@ def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, veri
                         f"The {edition} node detail observations changed")
                 verify_file(root, run["runner"])
     return {"pairs": len(report["pairs"]), "viewports": len(sizes), "resolved_source_pairs": len(sizes)}
+
+
+def verify_spec_editor_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / SPEC_EDITOR_CAPTURES)
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
+    current = release["source_commit"]
+    server = report["server"]
+    require(report["baseline"] == server["baseline"] == pinned and report["lite_source_commit"] == current
+            and server["original_stores_used"] is False and server["source_fixture_db_hashes_unchanged"] > 0
+            and server["editions"]["lite"]["wheels"] == [release["wheel"]]
+            and not git("diff", "--name-only", current, "--", "src", "frontend", "pyproject.toml", "uv.lock"),
+            "The Spec editor comparison used a different package or store")
+    views = {
+        "decision-verification": ("specs/DecisionVerificationEditor.tsx", "DecisionVerificationEditor"),
+        "scenario-method": ("specs/ScenarioVerificationMethodEditor.tsx", "ScenarioVerificationMethodEditor"),
+    }
+    for path, _ in views.values():
+        require(git("show", f"{pinned['community']}:{COMPONENTS}{path}") == git("show", f"{current}:{COMPONENTS}{path}"),
+                f"The retained editor source changed: {path}")
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    expected = {f"{size}-{view}" for size in sizes for view in views}
+    require(report["pairs"].keys() == expected and report["browser"].keys() == {"baseline", "lite"},
+            "A Spec editor comparison is missing")
+    linked = {declaration_id(ui, renderer) for renderer in views.values()}
+    require(linked == {identity for identity, row in entries.items() if SPEC_EDITOR_CAPTURES in row["evidence"]},
+            "Spec editor evidence links differ from the reviewed declarations")
+    for edition, run in report["browser"].items():
+        result = run["observations"]
+        require(result["fixture"] == {"status": "draft", "storedUnchanged": True, "savedMethod": None, "decisionCount": 0}
+                and set(result["actions"]) <= {"POST /api/v1/boards/{id}/runtime/activate",
+                                               "POST /api/v1/workspace-revisions/query"}
+                and set(result["serverErrors"]) <= {"503 /api/v1/boards/{id}/runtime/activate"}
+                and len(result["cases"]) == len(expected)
+                and {f"{case['size']}-{case['view']}" for case in result["cases"]} == expected,
+                f"The {edition} Spec editor run changed the fixture or omitted a view")
+        for case in result["cases"]:
+            size, view = case["size"], case["view"]
+            label = f"{size}-{view}"
+            pair = report["pairs"][label]
+            identity = declaration_id(ui, views[view])
+            image = pair[edition]
+            width, height = image["size"]
+            require(case["passed"] is True and pair["declaration"] == identity
+                    and pair["viewport"] == case["viewport"] == sizes[size]
+                    and 0 < width <= sizes[size][0] and 0 < height <= sizes[size][1]
+                    and screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
+                    f"The {edition} Spec editor capture differs: {label}")
+            if view == "decision-verification":
+                require(case["obligation"] == "fr:fr_retrieve" and case["scope"] == "__spec"
+                        and case["condition"] == "The saved note is available after reopening."
+                        and case["draftDiscarded"] is True and pair["changed_pixels"] == 0
+                        and pair["baseline"]["sha256"] == pair["lite"]["sha256"],
+                        f"The {edition} decision draft comparison differs: {label}")
+            else:
+                require(case["previous"] == "" and case["selected"] == "inspection" and case["saveEnabled"] is True
+                        and case["choices"] == ["", "automated_test", "static_analysis", "inspection", "demonstration"],
+                        f"The {edition} scenario method editor differs: {label}")
+            bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+            require(any(binding.get("source") == "paired_spec_verification_editors"
+                        and binding.get("path_pointer") == f"/pairs/{label}/baseline/path" for binding in bindings),
+                    f"Missing tagged Spec editor binding: {label}")
+        if verify_artifacts:
+            raw = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+            require(raw[0] == "### Result" and json.loads(raw[1]) == result
+                    and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The {edition} Spec editor observations changed")
+            verify_file(root, run["runner"])
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["server_evidence"])) == server, "Spec editor server evidence changed")
+    return {"pairs": len(expected), "identical_decision_pairs": len(sizes), "retained_editors": len(linked)}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

@@ -1227,6 +1227,24 @@ desktop and 22 pixels on mobile.
 [Lite captures](output/playwright/r5-installed-node-detail-modal/lite) ·
 [Installed node comparison](inventory/r5-installed-node-detail-modal.json).
 
+### Spec decision and scenario verification editors
+
+The Community and Lite decision editors selected the same functional
+obligation and added an observable inspection condition for the entire
+Spec. Both desktop and mobile pairs matched pixel for pixel. Cancel
+discarded the draft in both installations.
+
+The scenario editor offered the same four verification methods. In
+both installations, selecting Inspection enabled Save without changing
+the stored method. Community expanded the scenario by clicking its
+title. Lite used Enter on the scenario button. The paired editor crops
+had the same dimensions at each width, with 884 changed pixels on
+desktop and 2,053 on mobile. REST confirmed the fixture Spec was
+unchanged after the browser runs.
+[Tagged captures](output/playwright/r5-spec-verification-editors/baseline) ·
+[Lite captures](output/playwright/r5-spec-verification-editors/lite) ·
+[Installed comparison](inventory/r5-spec-verification-editors.json).
+
 The archived graph captures show the Help dialog and the Sigma node detail
 sidebar. Both are tied to the declarations that rendered them.
 [Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·
