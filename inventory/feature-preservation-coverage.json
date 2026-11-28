@@ -32335,7 +32335,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-ui-bundle-module-verification.json",
-        "inventory/r5-installed-agent-guidance.json"
+        "inventory/r5-installed-agent-guidance.json",
+        "inventory/r5-guide-clipboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx": {
@@ -32453,7 +32454,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-installed-agent-guidance.json"
+        "inventory/r5-installed-agent-guidance.json",
+        "inventory/r5-guide-clipboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx": {
@@ -62275,7 +62277,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-installed-agent-guidance.json"
+        "inventory/r5-installed-agent-guidance.json",
+        "inventory/r5-guide-clipboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx": {
@@ -171467,7 +171470,8 @@
     "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-agent-guidance.json"
+        "inventory/r5-installed-agent-guidance.json",
+        "inventory/r5-guide-clipboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#Props::6": {
@@ -171479,7 +171483,8 @@
     "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#SubmissionGuideDialog:SubmissionGuideDialog:73": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-agent-guidance.json"
+        "inventory/r5-installed-agent-guidance.json",
+        "inventory/r5-guide-clipboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx#<module>::1": {
@@ -171685,7 +171690,8 @@
     "ui_components:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-agent-guidance.json"
+        "inventory/r5-installed-agent-guidance.json",
+        "inventory/r5-guide-clipboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx#NestedReceiptHarness::298": {

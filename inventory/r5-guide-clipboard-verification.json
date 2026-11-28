@@ -1,0 +1,71 @@
+{
+  "scope": "Clipboard refusal, manual text selection and successful retry in the installed Refinement and Task guides.",
+  "previous_product": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+  "product_commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "identical_backend_members": 1405,
+  "frontend_passes": 46,
+  "browser_runs": 4,
+  "served_assets": 79,
+  "captures": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/guide-tests.xml",
+      "sha256": "d211790abf9357c45f8e77dd6f5376b56bd1bbf77b82ff7839f7d20a2edcc8cd"
+    },
+    "frontend_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/guide-tests.log",
+      "sha256": "f0b8fed0c4bd9a3c92d50b9e8554643df1a21cfaeabc05db358a29b4f861e848"
+    },
+    "before_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/before.log",
+      "sha256": "bf124a5b159c6d01fc9ac80020fcd41e7f8777c1422068943559a05e351f6c48"
+    },
+    "build_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/build.log",
+      "sha256": "863b059fdb08ee3050a928ac6e225076f79d1700470c96900182a561c22dc10f"
+    },
+    "wheel_build_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel-build.log",
+      "sha256": "a8de7aa407b6d5423b72c0d7c7f4ae018a72d9f9116316f8f19a237cb9e3ef0f"
+    },
+    "browser_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/browser-proof.log",
+      "sha256": "7542a21e0e54c8d25d2969bf354ed016f14eb70ce43f3cc45c71c942eb6511b7"
+    },
+    "server_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/serve.py",
+      "sha256": "e7b09d0091883a6e9be0b229c044e876217856c2d1bdb22f25b7d346277d54ce"
+    },
+    "browser_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/browser.js",
+      "sha256": "a6d19f2949fb6ff7a9a133d80e5f0c23eab8d0a86d8ed873a1c59b0bcde263ee"
+    },
+    "browser_launcher": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/run-browser.py",
+      "sha256": "011221cf31457e2de5acd054ee37bf56c038bd4b34586be172c9528c74b6f852"
+    },
+    "fixture": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/ready.json",
+      "sha256": "8e38e9c2926c45db541b4315fb1a433ec306f56005a8537afa01fb1181acfbb1"
+    },
+    "browser": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/browser-result.json",
+      "sha256": "70bf87095730ab0191db2cc6c1cb2ad0fd2549d18944eceb6dca321ea48a6275"
+    },
+    "openapi": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/openapi.json",
+      "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+    },
+    "served_assets": {
+      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/served-assets.json",
+      "sha256": "182ee516ba04360cba3a7c136cc14edd3d2b712ef02f44237f366de7cf3bbd3e"
+    }
+  }
+}

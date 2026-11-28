@@ -1120,3 +1120,12 @@ the existing agent admission check refused. Their request schemas,
 revision checks and persistent audit events use the original Core
 contracts. The ordinary Lite progress workflow keeps receipts optional.
 [Installed REST evidence](../inventory/r5-target-receipt-rest-admission.json).
+
+### Agent guide clipboard feedback
+
+The Submission guide confirms a copy after the browser accepts it. If
+clipboard access is denied or unavailable, the guide provides the same
+workflow in a read-only field and announces the failure. Keyboard focus
+stays on Copy and can move to the field to select the text. Both variants
+use the Board-scoped workflow already defined under M02.
+[Installed clipboard evidence](../inventory/r5-guide-clipboard-verification.json).

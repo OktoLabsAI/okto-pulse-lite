@@ -90,7 +90,7 @@ from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import verify_current_release_delta
-from verify_lite_agent_guidance import verify_installed_agent_guidance
+from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
 from verify_lite_rendered_baseline import verify_rendered_baseline
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
 from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
@@ -2961,6 +2961,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
     current_release_delta = verify_current_release_delta(root, matrix, verify_artifacts=verify_replay_artifacts)
     agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    guide_clipboard = verify_submission_guide_clipboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -3048,6 +3049,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "installed_wheel_preservation": wheel_preservation,
         "current_release_delta": current_release_delta,
         "installed_agent_guidance": agent_guidance,
+        "submission_guide_clipboard": guide_clipboard,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

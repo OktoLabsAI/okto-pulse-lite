@@ -7735,3 +7735,19 @@ The raw REST captures and the final isolated stores confirmed seven
 rejections and two completions per edition. A16 remains partial across
 the remaining gate policies.
 [Spec cognitive closeout evidence](inventory/r5-spec-cognitive-policy-restart.json).
+
+### Agent submission guide clipboard refusal
+
+The installed Refinement and Task guides display a selectable read-only
+workflow when Chromium denies clipboard access. The focused test
+reproduced the missing fallback before the correction. At 1440 and
+390 pixels, all four browser cases reached the fallback by keyboard,
+selected the full text, and copied the same workflow after permission
+was restored. Escape returned focus to the guide launcher.
+
+All 46 focused frontend tests passed. The installed wheel served all 79
+manifest assets, and the 27 diagram modules matched the pinned bundle
+after resolving regenerated import paths. The backend payload and live
+OpenAPI matched the preceding release candidate. This covers clipboard
+access for these two guides. A62 remains partial across the rest of the UI.
+[Installed clipboard evidence](inventory/r5-guide-clipboard-verification.json).

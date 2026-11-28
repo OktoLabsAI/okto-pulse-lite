@@ -187,7 +187,7 @@
     },
     "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx": {
       "baseline_blob": "cedc2ac46f2afc114f833d022a1647a7519e128d",
-      "candidate_blob": "9a1206998d5af9e2049e61ef8c4a918cb3826f35",
+      "candidate_blob": "9c17b53b40b223a95aa065f8def91fe6910239c5",
       "declarations": {
         "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#Props::6": "d330a8838c4e4887159c06d4c7998bb31328936ef44ad5a47879319b2ac61d7d"
       }
@@ -202,7 +202,7 @@
     },
     "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {
       "baseline_blob": "0f286f6ec3209942ec39278876776e573c688fa7",
-      "candidate_blob": "ab2ac2ce1184b9733afef49883f8162df938f927",
+      "candidate_blob": "2fe0fe7911d31691d3d82c6079b7dac3cce4eaf4",
       "declarations": {
         "ui_components:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx#NestedReceiptHarness::298": "bf09aaaf34e15e4a2e5629e2fe897ffd15e41714c87bc5f9dd4c2d468c371b85"
       }

@@ -12,6 +12,7 @@ from verify_lite_standard_qualification import read_json
 
 
 REPORT = "inventory/r5-installed-agent-guidance.json"
+CLIPBOARD_REPORT = "inventory/r5-guide-clipboard-verification.json"
 SOURCE = "frontend/src/components/"
 CHANGED = {
     SOURCE + "code-traceability/SubmissionGuideDialog.tsx": "M02/M13/R03/R08/A1-01",
@@ -21,6 +22,7 @@ CHANGED = {
 }
 RETIRED = re.compile(r"okto_pulse_|okto-pulse://reference|execution-receipts")
 GUIDES = {"refinement": "discovery", "task": "execution"}
+CLIPBOARD_FILES = {path for path in CHANGED if path.startswith(SOURCE + "code-traceability/")}
 
 
 def compare_backend(before, after):
@@ -33,6 +35,24 @@ def compare_backend(before, after):
         require(retained == payload(candidate) and all(original.read(name) == candidate.read(name) for name in retained),
                 "The guidance change modified the backend payload")
         return len(retained)
+
+
+def verify_served_frontend(wheel, served):
+    prefix = "pulse_lite/frontend_dist/"
+    with ZipFile(wheel) as package:
+        manifest = json.loads(package.read(prefix + "pulse-frontend-contract.json"))
+        expected = {}
+        for entry in manifest["files"]:
+            path = entry["path"]
+            data = package.read(prefix + path)
+            require(sha256(data).hexdigest() == entry["sha256"], f"Unexpected {path} bytes in the guidance wheel")
+            if path == "index.html":
+                data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n").replace(
+                    b"</head>", b'  <script src="/config.js"></script>\n</head>',
+                )
+            expected[path] = {"status": 200, "size": len(data), "manifest_sha256": entry["sha256"],
+                              "served_sha256": sha256(data).hexdigest()}
+        require(served["served_files"] == expected and len(expected) == 79, "Unexpected served guidance assets")
 
 
 def check_copy(run, fixture, tools, paths):
@@ -95,9 +115,53 @@ def verify_installed_agent_guidance(root, matrix, entries, *, verify_artifacts):
         for run in runs:
             check_copy(run, fixture, tools, openapi["paths"])
         served = read_json(verify_file(root, captures["served_assets"]))
-        packaged = read_json(root / "inventory/r5-packaged-diagram-resources.json")
-        require(len(served["served_files"]) == report["served_assets"] and served == packaged["served"]["lite"],
-                "The installed agent guidance frontend did not match the current bundle evidence")
+        verify_served_frontend(new, served)
         for label in ("build_log", "browser_log", "server_runner", "browser_runner", "browser_launcher"):
+            verify_file(root, captures[label])
+    return {key: report[key] for key in ("identical_backend_members", "frontend_passes", "browser_runs", "served_assets")}
+
+
+def verify_submission_guide_clipboard(root, matrix, entries, *, verify_artifacts):
+    report = read_json(root / CLIPBOARD_REPORT)
+    previous = read_json(root / "inventory/r5-target-receipt-rest-admission.json")
+    require(report["previous_wheel"] == previous["wheel"] and report["previous_product"] == previous["source_commit"],
+            "The clipboard proof used the wrong product predecessor")
+    changed = git("diff", "--name-only", report["previous_product"], report["product_commit"], "--",
+                  "frontend", "src", "tests", "pyproject.toml", "uv.lock", ":!src/pulse_lite/frontend_dist")
+    require(set(changed.decode().splitlines()) == CLIPBOARD_FILES, "Unexpected source changes in the clipboard replay")
+    for path in CLIPBOARD_FILES:
+        identity = f"files:community:{path}"
+        require(matrix[identity]["authority"] == CHANGED[path] and matrix[identity]["disposition"] == "MODIFY"
+                and CLIPBOARD_REPORT in entries[identity]["evidence"], f"Missing clipboard evidence for {path}")
+    require(report["frontend_passes"] == 46 and report["browser_runs"] == 4 and report["served_assets"] == 79,
+            "Incomplete clipboard replay")
+    if verify_artifacts:
+        old, new = (verify_file(root, report[label]) for label in ("previous_wheel", "wheel"))
+        require(compare_backend(old, new) == report["identical_backend_members"], "Unexpected backend member count")
+        captures = report["captures"]
+        files, cases = passing_cases(verify_file(root, captures["junit"]))
+        verify_terminal_log(verify_file(root, captures["frontend_log"]), len(files), cases.total())
+        require(files == {path for path in CHANGED if "/__tests__/" in path}
+                and cases.total() == report["frontend_passes"], "Wrong clipboard regression tests")
+        fixture = read_json(verify_file(root, captures["fixture"]))
+        require(fixture["original_stores_used"] is False and fixture["wheel"]["wheel_sha256"] == report["wheel"]["sha256"],
+                "The clipboard browser replay used an unexpected wheel or store")
+        openapi = read_json(verify_file(root, captures["openapi"]))
+        contract = read_json(root / "inventory/r5-current-release-delta-audit.json")
+        require(sha256(json.dumps(openapi, sort_keys=True).encode()).hexdigest()
+                == contract["rest"]["canonical_openapi_sha256"], "REST changed with the clipboard fallback")
+        tools = {file.name.split(".", 1)[0] for file in (root / "contracts/migration").glob("pulse_*.input.schema.json")}
+        runs = read_json(verify_file(root, captures["browser"]))["runs"]
+        require(len(runs) == report["browser_runs"] and {(run["entity"], run["width"]) for run in runs}
+                == {(kind, width) for kind in GUIDES for width in (1440, 390)}, "Incomplete clipboard browser matrix")
+        for run in runs:
+            check_copy(run, fixture, tools, openapi["paths"])
+            require(run["deniedFallbackSelected"] and run["retryMatched"], "Clipboard fallback or retry was unverified")
+        served = read_json(verify_file(root, captures["served_assets"]))
+        verify_served_frontend(new, served)
+        packaged = read_json(root / "inventory/r5-packaged-diagram-resources.json")
+        require(served == packaged["served"]["lite"], "Clipboard replay differs from the packaged frontend audit")
+        for label in ("before_log", "build_log", "wheel_build_log", "browser_log", "server_runner",
+                      "browser_runner", "browser_launcher"):
             verify_file(root, captures[label])
     return {key: report[key] for key in ("identical_backend_members", "frontend_passes", "browser_runs", "served_assets")}
