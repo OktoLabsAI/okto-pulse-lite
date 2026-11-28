@@ -646,5 +646,49 @@
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       }
     }
+  },
+  "native_scenarios": {
+    "initial": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/core.xml",
+        "sha256": "424416e1a15ed00598e2b5f2bdbb6b5b970f84f1a924612e98e30602530a406b"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/core.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/core.log",
+        "sha256": "89dee2d06b86f6096de624ebc33e083aaa31653d5cd0c7187054b8f266fff667"
+      }
+    },
+    "database_fixture": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/scenarios-locked.xml",
+        "sha256": "becb10eb32a084dc612d884fcaa2f2687ee6a8575c955144c899e253080211ef"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/scenarios-locked.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/scenarios-locked.log",
+        "sha256": "070c3bd5bf0fdfccf7d17a194faba7ff474d721de38dc6543e9c6ca677a36175"
+      }
+    },
+    "predecessor_pair": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/sc24-locked.xml",
+        "sha256": "b40d066651fec92f025e35321296b2939d59d2976a3aeb723bce15ae0bd1d064"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/sc24-locked-terminal.json",
+        "sha256": "e2f3dec0db25210921141fe9d67b6fc3e3409707690d5c9a0838bd00a1d50ac8"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/sc24-locked.log",
+        "sha256": "de2b6ba5013d307699289a0479c48e92d2c75d97bb56c74b1d10db9d4f616435"
+      }
+    }
   }
 }

@@ -8850,4 +8850,10 @@ and blockers for a Spec and Card. All 112 focused tests passed. The 46
 prior worker cases apply to identical product source, tests, and
 dependency inputs. This leaves 304 candidates outside the recorded
 bindings and source reviews.
+
+All 27 native readiness scenarios passed across the first run and the
+targeted reruns. The first run passed 21 scenarios. Five reruns passed
+with the locked pytest and pytest-asyncio versions applied to the parent
+and child processes. The predecessor scenario passed with the verified
+Community and Core 0.4.2 wheel pair.
 [Readiness projection declaration evidence](inventory/r5-projection-gate-candidate-review.json).

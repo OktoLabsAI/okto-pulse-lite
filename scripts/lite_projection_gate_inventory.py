@@ -16,6 +16,7 @@ from lite_relocate_sources import transform
 from lite_validation_gate_inventory import REPORT as VALIDATION_REVIEW
 from verify_lite_file_delta import read_blobs
 from verify_lite_standard_followups import verify_file
+from verify_lite_standard_qualification import observe_junit
 
 
 REPORT = "inventory/r5-projection-gate-candidate-review.json"
@@ -49,6 +50,7 @@ SUITES = {
     "lifecycle": ("upstream.core.tests.test_delivery_readiness_lifecycle", "tests.test_lite_completion"),
 }
 WORKER_SUITE = "tests.test_readiness_projection_worker"
+NATIVE_SCENARIO_SUITE = "upstream.core.tests.test_readiness_native_scenarios.PersistedReadinessNativeScenarios"
 PROBE_CASES = {
     "native_blocker": {"status": "blocked", "codes": ["cards_incomplete"], "store_reads": 0,
                        "progress_checks": 0, "traceability_reads": 0},
@@ -153,6 +155,35 @@ def worker_test_evidence(root, commit, *, verify_artifacts):
     return {"report": DELIVERY_REVIEW, "source_commit": source, "suite": WORKER_SUITE, "passed": count}
 
 
+def verify_native_scenarios(root, evidence):
+    def cases(proof):
+        return {name: outcomes for (owner, name), outcomes in observe_junit(verify_file(root, proof)).items()
+                if owner == NATIVE_SCENARIO_SUITE}
+
+    def terminal(proof):
+        return verify_file(root, proof).read_text(encoding="utf-8-sig").strip()
+
+    initial = cases(evidence["initial"]["junit"])
+    retries = cases(evidence["database_fixture"]["junit"])
+    predecessor = cases(evidence["predecessor_pair"]["junit"])
+    failures = {name for name, outcomes in initial.items() if outcomes == ["failure"]}
+    pair = json.loads(verify_file(root, evidence["predecessor_pair"]["terminal"]).read_bytes())
+    expected_pair = json.loads((root / "inventory/r5-current-historical-failure-replay.json").read_bytes())[
+        "sc24_predecessor_pair"
+    ]
+    observed_ids = sorted(name.removeprefix("test_sc").partition("_")[0] for name in initial)
+    if (observed_ids != [f"{index:02d}" for index in range(1, 28)] or len(failures) != 6
+            or any(outcome not in (["passed"], ["failure"]) for outcome in initial.values())
+            or failures != retries.keys() | predecessor.keys() or retries.keys() & predecessor.keys()
+            or any(outcome != ["passed"] for outcome in (*retries.values(), *predecessor.values()))
+            or len(predecessor) != 1 or not next(iter(predecessor)).startswith("test_sc24_")
+            or terminal(evidence["initial"]["terminal"]) != "1"
+            or terminal(evidence["database_fixture"]["terminal"]) != "0" or pair != expected_pair):
+        raise ValueError("The native readiness replay does not reconcile all 27 scenarios")
+    for run in evidence.values():
+        verify_file(root, run["log"])
+
+
 def verify_projection_gate_inventory(root, candidates, bindings, matrix, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     review = projection_gate_review(root, candidates, bindings, matrix, entries, report["source_commit"])
@@ -178,5 +209,6 @@ def verify_projection_gate_inventory(root, candidates, bindings, matrix, entries
                     or path.parts[-3:] != ("core", "services", "delivery_readiness_lifecycle.py")
                     or (edition == "installed" and "site-packages" not in path.parts)):
                 raise ValueError(f"The {edition} readiness scope probe disagrees with the review")
+        verify_native_scenarios(root, report["native_scenarios"])
     return {**review["counts"], "passing_tests": passed, "reused_worker_tests": worker["passed"],
             "scope_cases_per_environment": len(PROBE_CASES)}
