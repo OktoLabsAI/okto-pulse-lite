@@ -799,7 +799,7 @@
     },
     "frontend/src/components/specs/SpecModal.tsx": {
       "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
-      "candidate_blob": "c00b1b2542ae9de90519d3ba9ba05ba8b0f34283",
+      "candidate_blob": "f8e87cc92ead4860fc28ec9282404f3dda8934cd",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": "7d53729e2ed416a36ad6ba5e255c36fa29fc31a7407d5c7b2eb052eb76525228",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": "93fd710958d94edbef3d530c0b280931293f9a65dbfa3a9b822927af65b00e43",

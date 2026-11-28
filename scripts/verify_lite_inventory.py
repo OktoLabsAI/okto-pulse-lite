@@ -67,7 +67,9 @@ from verify_lite_file_delta import (
     source_evidence_ids,
     source_preservation_scope,
 )
-from verify_lite_frontend_test_qualification import passing_cases, reconcile_case_timeouts
+from verify_lite_frontend_test_qualification import (
+    frontend_blobs, passing_cases, reconcile_case_timeouts, verify_reviews,
+)
 from verify_lite_agent_rest_replay import verify_agent_admin_rest, verify_cold_board_delete_fix
 from verify_lite_catalog_gate_replay import verify_catalog_gate_replay
 from verify_lite_exploration_rest_replay import verify_exploration_replay
@@ -199,6 +201,40 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
             verify_file(root, recheck["log"])
             if verify_file(root, recheck["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
                 raise ValueError("The frontend timeout replay did not pass")
+        else:
+            test_files, cases = passing_cases(verify_file(root, unit_tests["current_evidence"]))
+            require_fields("Current frontend results", unit_tests, {
+                "current_passes": cases.total(), "current_files": len(test_files),
+            })
+        baseline_files, baseline_cases = passing_cases(verify_file(root, unit_tests["baseline_evidence"]))
+        reviewed = json.loads(verify_file(root, unit_tests["case_review"]).read_bytes())
+        source_blobs = frontend_blobs(root, report["wheel_source_commit"])
+        original_blobs = frontend_blobs(root, report["baseline"]["community"])
+        spec_tests = "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx"
+        same_ids("Refreshed frontend test reviews", unit_tests["case_review_overrides"], (spec_tests,))
+        override = unit_tests["case_review_overrides"][spec_tests]
+        spec_case = reviewed["files"][spec_tests]
+        require_fields("Spec test review provenance", override, {
+            "before": spec_case["lite_test_blob"], "after": source_blobs[spec_tests],
+        })
+        before, after = (git("cat-file", "blob", override[step]) for step in ("before", "after"))
+        inserted = after.index(b"  it('exposes only the cancellation dialog as modal until it closes'")
+        next_test = after.index(b"  it('refreshes real Coverage in the Spec modal", inserted)
+        if after[:inserted] + after[next_test:] != before:
+            raise ValueError("The refreshed Spec test review changes an earlier test")
+        spec_case["lite_test_blob"] = override["after"]
+        reviews, unverified = verify_reviews(
+            reviewed, indexed_csv(root, Path("CHANGE_MATRIX.csv")), original_blobs,
+            source_blobs, baseline_cases - cases, cases,
+        )
+        require_fields("Paired frontend cases", unit_tests, {
+            "baseline_passes": baseline_cases.total(), "baseline_files": len(baseline_files),
+            "shared_cases": (baseline_cases & cases).total(),
+            "new_case_titles": (cases - baseline_cases).total(),
+            "reviewed_baseline_cases_by_outcome": dict(reviews),
+        })
+        if unverified:
+            raise ValueError("The current frontend has unresolved pinned tests")
         wheel = report["wheel"]
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
         for section, key in ((rest, "registrations"), (mcp, "installed_crosswalk"), (storage, "sqlite_copy_comparison")):
@@ -206,6 +242,40 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
             require_fields(key, observed, {
                 "wheel_source_commit": report["wheel_source_commit"], "wheel_sha256": wheel["wheel_sha256"],
             })
+        graph = json.loads(verify_file(root, storage["grafx_comparison"]).read_bytes())
+        require_fields("Installed Grafx catalog comparison", graph, {
+            "baseline_community_commit": report["baseline"]["community"],
+            "wheel_source_commit": report["wheel_source_commit"], "wheel_sha256": wheel["wheel_sha256"],
+        })
+        same_ids("Compared Grafx homes", graph["homes"], ("baseline", "installed", "initialized", "restored"))
+        baseline_catalogs = graph["homes"]["baseline"]
+        same_ids("Pinned Grafx schema scopes", baseline_catalogs, ("board", "global_discovery"))
+        for name in ("installed", "initialized", "restored"):
+            same_ids(f"{name} Grafx schema scopes", graph["homes"][name], baseline_catalogs)
+            for scope, catalog in graph["homes"][name].items():
+                require_fields(f"{name} Grafx {scope} schema", catalog, {
+                    key: baseline_catalogs[scope][key]
+                    for key in ("catalog_sha256", "logical_schema_sha256", "tables", "embedding_spaces")
+                })
+        verify_file(root, storage["grafx_log"])
+        if verify_file(root, storage["grafx_terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+            raise ValueError("The installed Grafx preservation comparison failed")
+        declarations = json.loads(verify_file(root, frontend["current_declarations"]).read_bytes())
+        if declarations != json.loads((root / INVENTORY / "r5-ui-declaration-source-evidence.json").read_bytes()):
+            raise ValueError("The installed frontend report has stale declaration evidence")
+        diagram = json.loads(verify_file(root, frontend["current_diagrams"]).read_bytes())
+        live_assets = json.loads(verify_file(root, frontend["live_bundle_assets"]).read_bytes())
+        require_fields("Packaged diagram tree", diagram, {
+            "candidate_bundle_git_tree": git("rev-parse", f"{report['wheel_source_commit']}:src/pulse_lite/frontend_dist")
+            .decode("ascii").strip(),
+        })
+        require_fields("Verified frontend package", live_assets["candidate_installed"], {"wheel_sha256": wheel["wheel_sha256"]})
+        if (not len(diagram["resources"]) == frontend["diagram_modules_compared"] == 27
+                or not len(live_assets["assets"]) == frontend["bundle_entries_served"] == 79
+                or any(live_assets["assets"][row["candidate"]["path"]]["served_sha256"] != row["candidate"]["sha256"]
+                       for row in diagram["resources"].values())):
+            raise ValueError("The installed frontend observations disagree with the compiled diagrams")
+        verify_file(root, report["wheel_comparison"]["prior_wheel"])
         smoke = json.loads(verify_file(root, storage["restart_and_restore"]).read_bytes())
         require_fields("Installed smoke", smoke, {"full_backup_restored": True, "restart": True})
         require_fields("Installed smoke wheel", smoke["provenance"], {"wheel_sha256": wheel["wheel_sha256"]})
@@ -1116,9 +1186,14 @@ def verify_code_evidence_skip_restart(root: Path, gates: dict, *, verify_artifac
             raise ValueError(f"Missing installed Code Evidence replay link for {key}")
 
     wheel = report["wheel"]
-    latest = json.loads((root / WHEEL_PRESERVATION_EVIDENCE).read_bytes())
-    if report["wheel_source_commit"] != latest["wheel_source_commit"] or wheel["wheel_sha256"] != latest["wheel"]["wheel_sha256"]:
-        raise ValueError("Code Evidence replay did not use the current preservation wheel")
+    reference = report["wheel_preservation_reference"]
+    archived = git("show", f"{reference['commit']}:{WHEEL_PRESERVATION_EVIDENCE.as_posix()}")
+    if sha256(archived).hexdigest() != reference["sha256"]:
+        raise ValueError("The historical Code Evidence preservation report differs")
+    tested = json.loads(archived)
+    if (report["wheel_source_commit"] != tested["wheel_source_commit"]
+            or wheel["wheel_sha256"] != tested["wheel"]["wheel_sha256"]):
+        raise ValueError("Code Evidence replay did not use its recorded preservation wheel")
     runs = report["runs"]
     same_ids("Code Evidence replay runs", runs, ("policy", "transition", "source", "frontend"))
     if verify_artifacts:

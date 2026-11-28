@@ -7411,3 +7411,32 @@ legacy Bugs without a Spec link to isolate Learning from independent Spec
 delivery gates. It tested the requirement and optionality through REST.
 The wider A16 acceptance remains partial.
 [Installed Bug Learning policy replay](inventory/r5-bug-learning-board-restart-verification.json).
+
+
+### Current installed release preservation replay
+
+The current wheel passed the full frontend suite with 3,182 tests in
+309 files. The test replay accounts for all 40 original case titles
+that changed, with 28 authorized differences and 12 passing counterparts.
+All 736 original frontend paths remain present. The 1,001 retained
+declarations checked by the syntax comparison match their tagged
+definitions. The two Spec modal evidence records now reference the current
+source and test blobs.
+
+The installed app retained all 425 tagged application registrations,
+including the readiness requeue outside OpenAPI. The 424 public tagged
+operations remain present. The resolved OpenAPI comparison classified
+all 34 changed operations against the matrix and found no removals.
+The authenticated MCP replay read all eight guides directly and through
+`pulse_read` and confirmed the 19 public tools.
+
+A clean installation, restart, full backup and restore-copy passed.
+The restored copy validated 1,789 files. The SQLite comparison preserved
+1,043 tagged schema objects through three copy upgrades. The 97-table
+Board and 11-table Global Discovery Grafx catalogs matched across the
+pinned, initialized, served and restored test homes. The graph comparison
+worked on copies. The earlier Code Evidence replay stays tied to the
+wheel that ran it via its committed preservation record. The wider
+A02, A03, A04, A16, A62 and A92 criteria remain
+open.
+[Current installed wheel replay](inventory/r5-current-wheel-preservation.json).

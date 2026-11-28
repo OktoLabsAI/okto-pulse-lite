@@ -1,6 +1,10 @@
 {
   "scope": "Native Spec inherits one active item from a public authenticated Refinement attestation. The same pending item is observed after Board and Spec exceptions are saved and the installed app restarts. A separate installed replay checks the Draft-to-Review REST mutation and public REST/MCP preview.",
   "wheel_source_commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+  "wheel_preservation_reference": {
+    "commit": "29516247d56fb0852f8641bf27e69e68b663497f",
+    "sha256": "c3071c35f14973de5b8deb55ac2500f94687756257222fcd66e78819cfd64bef"
+  },
   "wheel": {
     "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
     "name": "okto-pulse-lite",
