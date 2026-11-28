@@ -578,7 +578,12 @@
     "auxiliary_transport_sites_per_edition": 35,
     "auxiliary_routes_per_edition": 65,
     "frontend_routes_tagged": 323,
-    "frontend_routes_lite": 324
+    "frontend_routes_lite": 324,
+    "ui_declarations_tagged": 152,
+    "ui_declarations_lite": 153,
+    "ui_rest_sites_tagged": 518,
+    "ui_rest_sites_lite": 514,
+    "ui_declarations_with_changed_rest_operations": 3
   },
   "installed_agent_guidance": {
     "identical_backend_members": 1405,

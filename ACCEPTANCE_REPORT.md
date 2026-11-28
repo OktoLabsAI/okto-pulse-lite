@@ -8073,3 +8073,19 @@ The replay prepared the three parent Spec statuses in disposable SQLite
 and used native REST for each Task move. A16 remains partial across the
 wider gate inventory.
 [Installed Task Validation evidence](inventory/r5-task-validation-thresholds-verification.json).
+
+### REST dependencies by frontend declaration
+
+The TypeScript replay linked each matched transport call or reference to
+its enclosing UI declaration or module record. The index covers 152 tagged
+declarations and 153 Lite declarations and ties the tagged entries to the
+pinned UI inventory.
+
+Three declarations have different operation sets. The removal of the Agent
+permission and preset editors accounts for the modal's two PATCH calls and
+its preset list call. The Card detail gained the amendment coverage
+confirmation operation. The Lite progress panel calls the Board and Spec
+scope-progress endpoints. The other declaration-level operation sets
+matched. These bindings describe source usage. A02 remains partial across
+the wider inventory.
+[Frontend declaration and REST operation bindings](inventory/r5-frontend-rest-consumer-bindings.json).

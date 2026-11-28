@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { topLevelSymbols } from './lite_ui_symbols.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const frontend = resolve(root, 'frontend');
@@ -109,7 +110,7 @@ function matchRoute(installed, method, path) {
 }
 
 const testPath = /(?:\.(?:test|spec)\.[cm]?[jt]sx?$|\/(?:__tests__|__mocks__|test|tests)\/)/;
-function scan(commit, registered) {
+function scan(commit, registered, repository) {
   const { program, sourcePath, sources } = editionProgram(commit);
   const checker = program.getTypeChecker();
   const api = program.getSourceFile(join(frontend, 'src/services/api.ts'));
@@ -255,6 +256,54 @@ function scan(commit, registered) {
     return `frontend/${sourcePath(source.fileName)}:${start.line + 1}:${start.character + 1}`;
   }
 
+  const declarationBySite = new Map();
+  const declarationsByModule = new Map();
+  function consumerSite(node) {
+    const site = siteOf(node);
+    if (declarationBySite.has(site)) return site;
+    const source = node.getSourceFile();
+    const path = `frontend/${sourcePath(source.fileName)}`;
+    if (!declarationsByModule.has(source)) {
+      const declarations = topLevelSymbols(ts, source).map(({ node, symbol, exported_as, line }) =>
+        [node, `ui_components:${repository}:${path}#${symbol}:${exported_as}:${line}`]);
+      declarationsByModule.set(source, new Map(declarations));
+    }
+    const declarations = declarationsByModule.get(source);
+    let declaration = `ui_components:${repository}:${path}#<module>::1`;
+    for (let owner = node; owner !== source; owner = owner.parent) {
+      if (declarations.has(owner)) {
+        declaration = declarations.get(owner);
+        break;
+      }
+    }
+    declarationBySite.set(site, declaration);
+    return site;
+  }
+
+  function uiRouteDependencies(methods, auxiliary) {
+    const dependencies = new Map();
+    const add = (site, routes) => {
+      const declaration = declarationBySite.get(site);
+      if (!declaration || !routes.length) throw new Error(`Missing REST dependency for ${site}`);
+      if (!dependencies.has(declaration)) dependencies.set(declaration, { operations: new Set(), sites: new Set() });
+      const binding = dependencies.get(declaration);
+      binding.sites.add(site);
+      for (const route of routes) binding.operations.add(route);
+    };
+    for (const member of methods) {
+      if (member.effective_routes.length) {
+        for (const site of [...member.calls, ...member.references]) add(site, member.effective_routes);
+      }
+    }
+    for (const { chain, operations } of auxiliary.resolved) {
+      for (const site of chain) add(site, operations);
+    }
+    return Object.fromEntries([...dependencies.keys()].sort().map((id) => {
+      const { operations, sites } = dependencies.get(id);
+      return [id, { operations: [...operations].sort(), sites: [...sites].sort() }];
+    }));
+  }
+
   function directTransport(declaration) {
     if (!declaration?.name) return null;
     const path = sourcePath(declaration.getSourceFile().fileName);
@@ -310,7 +359,7 @@ function scan(commit, registered) {
     const unresolved = [];
     const outsideApi = [];
     for (const { node, transport } of transports) {
-      const origin = siteOf(node);
+      const origin = consumerSite(node);
       const owner = callableOwner(node);
       const start = { bindings: new Map(), chain: [origin], visited: new Set([node]), owner };
       const queue = [start];
@@ -339,7 +388,7 @@ function scan(commit, registered) {
           for (const call of sites) {
             queue.push({
               bindings: bindArguments(context.owner, call, context.bindings),
-              chain: [...context.chain, siteOf(call)],
+              chain: [...context.chain, consumerSite(call)],
               visited: new Set([...context.visited, call]),
               owner: callableOwner(call),
             });
@@ -397,7 +446,7 @@ function scan(commit, registered) {
     visit(source, (node) => {
       if (ts.isCallExpression(node)) {
         const declaration = checker.getResolvedSignature(node)?.getDeclaration();
-        members.get(declaration)?.calls.push(siteOf(node));
+        members.get(declaration)?.calls.push(consumerSite(node));
         if (declaration) {
           if (!callers.has(declaration)) callers.set(declaration, []);
           callers.get(declaration).push(node);
@@ -408,7 +457,7 @@ function scan(commit, registered) {
       if (ts.isPropertyAccessExpression(node) && !(ts.isCallExpression(node.parent) && node.parent.expression === node)) {
         const declarations = checker.getSymbolAtLocation(node.name)?.getDeclarations() ?? [];
         const related = new Set(declarations.map((declaration) => members.get(declaration)).filter(Boolean));
-        for (const method of related) method.references.push(siteOf(node));
+        for (const method of related) method.references.push(consumerSite(node));
       }
     });
   }
@@ -435,6 +484,7 @@ function scan(commit, registered) {
       consumersByRoute.get(route).push(member.name);
     }
   }
+  const auxiliary = resolveOutsideDashboard(auxiliaryTransports, callers);
   return {
     source_commit: commit,
     modules_inspected: inspected,
@@ -448,7 +498,8 @@ function scan(commit, registered) {
       [route, consumersByRoute.get(route)])),
     unresolved_transport_calls: methods.reduce((total, member) => total + member.unresolved_transport.length, 0),
     methods,
-    outside_dashboard: resolveOutsideDashboard(auxiliaryTransports, callers),
+    outside_dashboard: auxiliary,
+    ui_route_dependencies: uiRouteDependencies(methods, auxiliary),
   };
 }
 
@@ -468,10 +519,10 @@ if (output) {
   }
   installedOperations = operations(JSON.parse(serviced));
 }
-const tagged = scan(pinned, operations(baseline));
-const lite = scan(release.product_commit, installedOperations);
+const tagged = scan(pinned, operations(baseline), 'community');
+const lite = scan(release.product_commit, installedOperations, 'lite');
 const result = {
-  scope: 'Typed Dashboard API consumers and auxiliary browser and authenticated REST transports from non-test frontend source. Direct and delegated calls are matched to the installed OpenAPI method and path template. Runtime reachability is outside this source comparison.',
+  scope: 'Typed Dashboard API consumers and auxiliary browser and authenticated REST transports from non-test frontend source. Direct and delegated calls are matched to the installed OpenAPI method and path template. The UI index assigns each site to its enclosing inventoried declaration, falling back to the module record. Runtime reachability is outside this source comparison.',
   typescript: ts.version,
   release_evidence: releasePath,
   wheel_sha256: release.wheel.sha256,
@@ -486,8 +537,9 @@ if (output) {
   throw new Error('Dashboard API consumer evidence differs from the pinned source and installed OpenAPI');
 }
 console.log(JSON.stringify(Object.fromEntries(Object.entries(result.editions).map(
-  ([name, { methods, registered_operations, routes_with_typed_consumers, outside_dashboard, ...summary }]) =>
+  ([name, { methods, registered_operations, routes_with_typed_consumers, outside_dashboard, ui_route_dependencies, ...summary }]) =>
     [name, { ...summary, routes_with_typed_consumers: Object.keys(routes_with_typed_consumers).length,
       auxiliary_transport_sites: outside_dashboard.direct_transport_sites,
-      auxiliary_routes: outside_dashboard.routes.length, unbound_auxiliary_calls: outside_dashboard.unresolved.length }],
+      auxiliary_routes: outside_dashboard.routes.length, unbound_auxiliary_calls: outside_dashboard.unresolved.length,
+      ui_declarations_with_typed_routes: Object.keys(ui_route_dependencies).length }],
 ))));

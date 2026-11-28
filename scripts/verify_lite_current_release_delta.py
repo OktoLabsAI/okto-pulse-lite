@@ -389,6 +389,42 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
     return metrics
 
 
+def frontend_ui_dependencies(data, repository):
+    operations_by_site = {}
+    for member in data["methods"]:
+        if member["effective_routes"]:
+            for site in (*member["calls"], *member["references"]):
+                operations_by_site.setdefault(site, set()).update(member["effective_routes"])
+    for binding in data["outside_dashboard"]["resolved"]:
+        for site in binding["chain"]:
+            operations_by_site.setdefault(site, set()).update(binding["operations"])
+
+    claims = data["ui_route_dependencies"]
+    owned_sites = set()
+    by_declaration = {}
+    for identity, binding in claims.items():
+        owner = re.fullmatch(rf"ui_components:{repository}:(frontend/src/[^:]+)#(.+):([1-9]\d*)", identity)
+        require(owner is not None, f"Unexpected UI inventory identifier: {identity}")
+        path, name, declaration_line = owner.groups()
+        sites = binding["sites"]
+        require(sites and sites == sorted(set(sites)) and not owned_sites.intersection(sites),
+                f"Missing or repeated REST sites for {identity}")
+        operations = set()
+        for site in sites:
+            location = re.fullmatch(r"(frontend/src/[^:]+):([1-9]\d*):[1-9]\d*", site)
+            require(location is not None and location[1] == path
+                    and int(location[2]) >= int(declaration_line) and site in operations_by_site,
+                    f"Unknown REST site claimed by {identity}: {site}")
+            operations.update(operations_by_site[site])
+        require(binding["operations"] == sorted(operations), f"REST route bindings differ for {identity}")
+        key = f"{path}#{name}"
+        require(key not in by_declaration, f"Ambiguous UI declaration across releases: {key}")
+        by_declaration[key] = operations
+        owned_sites.update(sites)
+    require(owned_sites == operations_by_site.keys(), f"REST consumer sites are missing UI owners in {repository}")
+    return by_declaration, len(owned_sites)
+
+
 def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
     catalog = read(root / FRONTEND_REST_CONSUMERS)
     release = read(root / NODE_REPORT)
@@ -503,8 +539,35 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
     require(changed == {policy_client} and matrix[f"files:community:{policy_client}"]["disposition"] == "MODIFY"
             and matrix[f"files:community:{policy_client}"]["authority"] == "A1-13",
             "An auxiliary transport module changed outside the Guidelines import authority")
+
+    tagged_ui, tagged_sites = frontend_ui_dependencies(editions["tagged"], "community")
+    lite_ui, lite_sites = frontend_ui_dependencies(editions["lite"], "lite")
+    ui_delta = {}
+    for key in tagged_ui.keys() | lite_ui.keys():
+        previous, current = tagged_ui.get(key, set()), lite_ui.get(key, set())
+        if previous != current:
+            ui_delta[key] = (previous - current, current - previous)
+    card_modal = "frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal"
+    agent_modal = f"{agents}#AgentsModal:AgentsModal"
+    progress_panel = "frontend/src/components/code-traceability/ScopeProgressPanel.tsx"
+    require(ui_delta == {
+        card_modal: (set(), {"POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"}),
+        agent_modal: (set(removed_editor_methods) | {"GET:/api/v1/presets"}, set()),
+        f"{progress_panel}#ScopeProgressPanel:ScopeProgressPanel": (set(), {
+            "GET:/api/v1/boards/{board_id}/scope-progress",
+            "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress",
+        }),
+    }, "Unexpected typed REST operation change for a frontend declaration")
+    ui_links = set(editions["tagged"]["ui_route_dependencies"])
+    progress_file = f"files:lite:{progress_panel}"
+    require(ui_links <= matrix.keys() and matrix[progress_file]["disposition"] == "MODIFY"
+            and "A1-05" in matrix[progress_file]["authority"].split("/")
+            and all(matrix[identity]["disposition"] == "MODIFY"
+                    for identity in ui_links if identity.rsplit(":", 1)[0] in {
+                        f"ui_components:community:{card_modal}", f"ui_components:community:{agent_modal}",
+                    }), "The changed UI declarations are missing their approved scope")
     expected_links = {f"api_routes:community:{operation}" for operation in tagged | auxiliary_routes} | {
-        f"api_routes:lite:{operation}" for operation in added}
+        f"api_routes:lite:{operation}" for operation in added} | ui_links | {progress_file}
     require({identity for identity, entry in entries.items() if FRONTEND_REST_CONSUMERS in entry["evidence"]} == expected_links
             and expected_links <= matrix.keys()
             and all(matrix[f"api_routes:lite:{operation}"]["disposition"] == "MODIFY" for operation in added),
@@ -514,7 +577,10 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
             "unmatched_methods_without_consumers_per_edition": 1,
             "auxiliary_transport_sites_per_edition": tagged_aux["direct_transport_sites"],
             "auxiliary_routes_per_edition": len(auxiliary_routes),
-            "frontend_routes_tagged": len(tagged | auxiliary_routes), "frontend_routes_lite": len(lite | auxiliary_routes)}
+            "frontend_routes_tagged": len(tagged | auxiliary_routes), "frontend_routes_lite": len(lite | auxiliary_routes),
+            "ui_declarations_tagged": len(tagged_ui), "ui_declarations_lite": len(lite_ui),
+            "ui_rest_sites_tagged": tagged_sites, "ui_rest_sites_lite": lite_sites,
+            "ui_declarations_with_changed_rest_operations": len(ui_delta)}
 
 
 def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
