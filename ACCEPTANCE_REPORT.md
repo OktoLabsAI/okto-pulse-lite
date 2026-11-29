@@ -7,9 +7,9 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 A92 is pending. The four remaining REST operations that need positive
 replays are listed under [Remaining A03 positive REST paths](#remaining-a03-positive-rest-paths).
 
-The 28 November 2026 filesystem check found 1,811 missing files among
-3,528 unique `D:/tmp` paths with SHA-256 references in the R5 JSON reports.
-Those references span 188 reports. The architecture closeout rerun
+The latest 28 November 2026 filesystem check found `D:/tmp` absent.
+The R5 JSON reports still contain 3,411 unique SHA-256 references to
+that location across 242 reports. The architecture closeout rerun
 replaced its missing logs and JUnit files with verified copies committed
 under `inventory/evidence/architecture-closeout`. The consistency
 snapshot records inventory and evidence-link consistency. The stage
@@ -124,6 +124,10 @@ differed by six pixels. Both Guideline editors closed with Escape. The
 retained permission component suite passed 28 cases. The disposable
 databases passed integrity checks and retained all 11 fixture cards.
 [Standalone editor evidence](inventory/r5-standalone-editor-comparison.json).
+
+Strict inventory verification passed those replays and reached the
+missing historical browser transcript for the paired Spec dialog
+comparison. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
 [Dialog and Analytics comparison](inventory/r5-retained-dialog-analytics-captures.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
