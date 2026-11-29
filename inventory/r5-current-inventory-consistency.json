@@ -420,7 +420,7 @@
         "completed_moves_per_edition": 5,
         "mcp_previews_matched": 7
       },
-      "board_settings_frontend_tests": 134
+      "board_settings_frontend_tests": 137
     },
     "added_rest_replay": {
       "qualified_lite_operations": 11,

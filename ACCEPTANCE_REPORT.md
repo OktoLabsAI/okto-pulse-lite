@@ -128,6 +128,15 @@ databases passed integrity checks and retained all 11 fixture cards.
 Strict inventory verification passed those replays and reached the
 missing historical browser transcript for the paired Spec dialog
 comparison. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
+
+The qualified Lite wheel passed all 213 bound gate cases across 74
+selectors and 63 gate contracts. The Core fixtures resolved both
+packages from the isolated installation and used disposable databases.
+The three Board Settings frontend suites passed 137 cases. Their current
+JUnit reports and test inputs are linked in the inventory. A16 remains
+partial for the wider persisted policy decisions.
+[Gate replay](inventory/r5-gate-test-execution.json) ·
+[Board policy coverage](inventory/r5-a16-gate-policy-coverage.json).
 [Dialog and Analytics comparison](inventory/r5-retained-dialog-analytics-captures.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
@@ -9148,12 +9157,11 @@ disposable databases passed SQLite integrity checks.
 ### Retained dialogs and Analytics full views
 
 Playwright captured 14 desktop and mobile pairs for Onboarding, Create
-Board, and the five native Analytics full views. Eight pairs matched
-pixel for pixel. Both disposable installations rendered the five
-Analytics routes and reported a Board graph activation HTTP 503 during
-the run. The report records the approved mobile Flow Health date layout
-change and differences from timestamps, the activation notice and the
-dialog backgrounds or edges.
+Board, and the five native Analytics full views. Ten pairs matched
+pixel for pixel. The five Analytics routes rendered in both installations
+with HTTP 200 and without visible alerts. The report records the approved
+mobile Flow Health date layout and differences in timestamps, graph
+diagnostics and the blurred Board list behind mobile Onboarding.
 
 The archived graph Help capture is linked, and the existing Sigma node
 detail binding points to the sidebar renderer. The catalog now links

@@ -1,0 +1,9 @@
+{
+  "community": [
+    "tests/test_architecture_start_transition.py::test_pending_architecture_blocks_actual_start_without_workflow_mutation",
+    "tests/test_delivery_inline_execution.py::test_replay_rechecks_current_attestor_allowlist",
+    "tests/test_spec_planning_lint_parity.py::test_native_lint_readiness_and_public_promotions",
+    "tests/test_spec_planning_policy_parity.py::test_native_policy_readiness_and_public_promotions",
+    "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions"
+  ]
+}

@@ -346,6 +346,10 @@ def planning_gate_variants(contracts, variants):
 
 def verify_gate_test_execution(root, source_report, tests, entries, *, verify_artifacts):
     report = json.loads((root / TEST_EXECUTION).read_bytes())
+    release = json.loads((root / "inventory/r5-stage-creation-visual-pair.json").read_bytes())
+    if (report["source_commit"] != release["lite_source_commit"] or report["wheel"] != release["lite_wheel"]
+            or report["runner"] != "scripts/replay_lite_gate_matrix.py"):
+        raise ValueError("Gate test execution used a different qualified release or runner")
     contracts, bindings = gate_test_bindings(source_report, tests, report["source_commit"])
     if report["contracts"] != contracts or report["bindings"] != bindings:
         raise ValueError("Gate test execution does not match the pinned test selectors and tested blobs")
@@ -374,6 +378,7 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
         ):
             raise ValueError(f"Reused gate test evidence has different product or test inputs: {edition}")
     if verify_artifacts:
+        verify_file(root, report["wheel"])
         junit = {}
         for edition, run in report["runs"].items():
             selection = json.loads(verify_file(root, run["selection"]).read_bytes())
@@ -382,8 +387,13 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
                 raise ValueError(f"The replay used a different gate test selection for {edition}")
             if verify_file(root, run["exit"]).read_text().strip() != "0":
                 raise ValueError(f"Gate test replay did not exit successfully for {edition}")
-            if "distribution_metadata" in run:
-                verify_file(root, run["distribution_metadata"])
+            installation = json.loads(verify_file(root, run["installation"]).read_bytes())
+            if (installation["original_stores_used"] is not False or installation["edition"] != edition
+                    or installation["source_commit"] != report["source_commit"] or installation["wheel"] != report["wheel"]
+                    or installation["installed"]["wheel_sha256"] != report["wheel"]["sha256"]
+                    or installation["installed"]["installed_member_count"] <= installation["installed"]["source_member_count"]):
+                raise ValueError(f"Gate test replay used an unexpected installation for {edition}")
+            verify_file(root, run["log"])
             junit[edition] = verify_file(root, run["junit"])
         if gate_test_variants(bindings, junit) != variants:
             raise ValueError("Gate test results differ from the JUnit evidence")
@@ -406,7 +416,6 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
 
 def verify_architecture_first_start(root, gate_execution, entries, *, verify_artifacts):
     report = json.loads((root / ARCHITECTURE_FIRST_START).read_bytes())
-    release = json.loads((root / "inventory/r5-task-threshold-labels-verification.json").read_bytes())
     gate = "gate_contract:spec_architecture_classification"
     test_ids = gate_execution["contracts"][gate]
     variants = {identity: gate_execution["passing_variants"][identity] for identity in test_ids}
@@ -415,7 +424,7 @@ def verify_architecture_first_start(root, gate_execution, entries, *, verify_art
     if (report["gate_id"] != gate or linked != {gate, *test_ids}
             or report["baseline_commits"] != {edition: ref[1] for edition, ref in BASELINES.items()}
             or report["source_commit"] != source_commit or report["original_stores_used"] is not False
-            or report["wheel_source_commit"] != release["source_commit"] or report["wheel"] != release["wheel"]
+            or report["wheel_source_commit"] != source_commit or report["wheel"] != gate_execution["wheel"]
             or report["passing_variants"] != variants):
         raise ValueError("Architecture first-start evidence differs from its gate, sources, or replay")
     symbols = {
@@ -432,8 +441,19 @@ def verify_architecture_first_start(root, gate_execution, entries, *, verify_art
             for path, source in sources.items():
                 if wheel.read(path) != source:
                     raise ValueError(f"Architecture first-start wheel member differs from the tested source: {path}")
-        for key in ("core_runner", "community_runner", "core_conftest", "core_log", "community_log"):
-            verify_file(root, report["installed_harness"][key])
+        harness = report["installed_harness"]
+        if (harness["runner"] != gate_execution["runner"]
+                or any(harness[f"{edition}_log"] != gate_execution["runs"][edition]["log"]
+                       for edition in ("core", "community"))):
+            raise ValueError("Architecture first-start evidence is detached from the Gate Matrix replay")
+        fixture = verify_file(root, harness["core_conftest"]).read_text(encoding="utf-8")
+        original = git("show", f"{source_commit}:upstream/core/tests/conftest.py").decode("utf-8")
+        adjusted = original.replace('_CORE_SRC = Path(__file__).resolve().parents[3] / "src"',
+                                    '_CORE_SRC = Path(importlib_util.find_spec("core").origin).resolve().parent.parent')
+        adjusted = adjusted.replace('if checkout.edition == "community"\n    ),\n    None,\n)',
+                                    'if checkout.edition == "community"\n    ),\n    _CORE_SRC,\n)')
+        if fixture != adjusted:
+            raise ValueError("The archived Core harness changed more than the installed module origins")
     return sum(map(len, variants.values()))
 
 

@@ -2043,10 +2043,24 @@
     "observed_in_both_editions": true
   },
   "frontend": {
-    "passed": 134,
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "sources": {
+      "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "1e104b5f5b29c823d53edca9d312d90b00adf793",
+      "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": "4b80bf7ea08ca9129431e84fc8f538f8c67ab307",
+      "frontend/src/components/layout/Header.board-settings.test.tsx": "6291d74aaa73c0d96cd9be2bb667c418b682866e"
+    },
+    "passed": 137,
     "junit": {
-      "path": "D:/tmp/r5qa-5ff971bc/gates-f355a69a/board-settings-junit.xml",
-      "sha256": "8153660b1ac4c30130291b8eb04d8863cc937a2c53792716aeede16b9dee1481"
+      "path": "inventory/evidence/gate-matrix/board-settings.xml",
+      "sha256": "96e8de4c744541b80d7f6a1251c23aded1e9f4008b44f67bb2b88246c27f74d7"
+    },
+    "log": {
+      "path": "inventory/evidence/gate-matrix/board-settings.log",
+      "sha256": "b74bedab1e4c5788a3f1b7abdc82a3f07661e07947e75891d50e3b8de6b63f6e"
+    },
+    "exit": {
+      "path": "inventory/evidence/gate-matrix/board-settings-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     }
   },
   "a16_status": "PARTIAL",

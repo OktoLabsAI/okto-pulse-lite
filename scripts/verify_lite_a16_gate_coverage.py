@@ -291,6 +291,21 @@ def verify_board_settings_runtime(root, report, fields, *, verify_artifacts):
         verify_file(root, proof["wheel"])
 
 
+def verify_board_settings_frontend(root, frontend):
+    release = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
+    junit = ElementTree.parse(verify_file(root, frontend["junit"])).findall(".//testcase")
+    sources = {f"frontend/{case.attrib['classname']}" for case in junit}
+    commit = release["lite_source_commit"]
+    require(len(junit) == frontend["passed"] and frontend["source_commit"] == commit
+            and sources == frontend["sources"].keys()
+            and all(git("rev-parse", f"{commit}:{path}").decode().strip() == blob
+                    for path, blob in frontend["sources"].items())
+            and verify_file(root, frontend["exit"]).read_text(encoding="utf-8").strip() == "0"
+            and all(child.tag not in {"failure", "error", "skipped"} for case in junit for child in case),
+            "A16 Board settings frontend evidence is incomplete")
+    verify_file(root, frontend["log"])
+
+
 def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     fields, contracts = gate_coverage(gates)
@@ -310,10 +325,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "A16 scope or installed decision witness is missing")
     verify_board_settings_runtime(root, report, fields, verify_artifacts=verify_artifacts)
     if verify_artifacts:
-        junit = ElementTree.parse(verify_file(root, report["frontend"]["junit"])).findall(".//testcase")
-        require(len(junit) == report["frontend"]["passed"]
-                and all(child.tag not in {"failure", "error", "skipped"} for case in junit for child in case),
-                "A16 Board settings frontend evidence is incomplete")
+        verify_board_settings_frontend(root, report["frontend"])
     regression_gate_ids = {
         "gate_contract:bug_regression",
         SETTING_PREFIX + BUG_TEST_THRESHOLD,

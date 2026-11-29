@@ -5,11 +5,11 @@
     "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
     "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
   },
-  "source_commit": "9eb813cb802860e52ea85089af548f65c394c0e5",
-  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
   "wheel": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
   },
   "original_stores_used": false,
   "installed_members": {
@@ -32,26 +32,19 @@
     ]
   },
   "installed_harness": {
-    "core_runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/run-replay.py",
-      "sha256": "045525ac0d244d138e417af515f3e747fcfe499c98faeeefb7f5c99ee3f3185c"
-    },
-    "community_runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/run.py",
-      "sha256": "26f8adfb9c80a529de4a4c6aab0658e665ebae6e0ca7e77181e73f22d5e76a18"
-    },
+    "runner": "scripts/replay_lite_gate_matrix.py",
     "core_conftest": {
-      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/checkout/upstream/core/tests/conftest.py",
-      "sha256": "873a9f82ff0da9480c66e522411126924ed7e357c6ca61c6a63ec01166871694"
+      "path": "inventory/evidence/gate-matrix/core-installed-conftest.py",
+      "sha256": "02c58a43b0cf570de8ae7c46cf71de8fe54952d66b358493dc76c25c95847b20"
     },
-    "fixture_adjustment": "Use the actual installed Core and Community packages for origin and schema composition. The selected test declarations were kept from the Git archive.",
+    "fixture_adjustment": "Resolve the Core and Community fixture modules from the isolated site-packages directory. Keep the pinned test declarations.",
     "core_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/core-replay-pytest.log",
-      "sha256": "853da5b9f9ddd69910515592963f80e81837a83e03ce17c86f72370481cf96e1"
+      "path": "inventory/evidence/gate-matrix/core-pytest.log",
+      "sha256": "dc2bf44af36c509469e04bd4dc1e8375a768e545e2ca6a4af38d3f4685649766"
     },
     "community_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/architecture-first-start-9eb813cb/community-pytest.log",
-      "sha256": "1b1f69fcd7a6f35aafb14a705978d982ebefdfd175f5fbcb5f98725512776181"
+      "path": "inventory/evidence/gate-matrix/community-pytest.log",
+      "sha256": "90dfdae333790a7cdc9b1bc6f22519403ae143ace8c1c2293d6232c6090a70ce"
     }
   }
 }

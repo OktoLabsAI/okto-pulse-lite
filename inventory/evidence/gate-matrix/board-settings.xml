@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="137" failures="0" errors="0" time="44.2657572">
+    <testsuite name="src/components/layout/Header.board-settings.test.tsx" timestamp="2026-11-29T02:28:42.569Z" hostname="Alienware_m15" tests="50" failures="0" errors="0" skipped="0" time="25.9461866">
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps the collapsed Board sidebar out of navigation and returns focus to its control" time="0.8733255">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; reads the Bug regression policy from the current Board and patches only the edited field" time="0.9564943">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; synchronizes Board dialog state for the menu, keyboard and banner entry point" time="1.7770411">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows Grafx attribution in About independently of graph loading" time="0.5340596">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows Grafx attribution in Knowledge Graph independently of graph loading" time="0.4077163">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; announces the menu state and returns keyboard focus after dismissal" time="0.7651932">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps keyboard focus inside Board and returns it to the Header menu" time="2.4100762">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps keyboard focus inside About and returns it to the Header menu" time="0.6033953">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps keyboard focus inside Knowledge Graph and returns it to the Header menu" time="0.5332096">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; returns focus from Help to the Header menu that opened it" time="0.4868996">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps focus inside Agents and returns it to the Header menu after Escape" time="0.6761395">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows the Guidelines entry for an authorized revision reader" time="0.0729379">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows the Guidelines entry for an authorized revision creator" time="0.075878">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows the Guidelines entry for an authorized waiver reader" time="0.0758768">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;loading&apos;" time="0.0675783">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;permission error&apos;" time="0.0732703">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;owner review&apos;" time="0.0624425">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;explicit deny&apos;" time="0.0654423">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; does not read board guidelines when revision-read authority is denied" time="0.0504417">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; enabling automation with no selected types sends all resource types" time="0.0654471">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; loads saved closeout and graph query policies and patches only the changed control" time="1.6154342">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; opens board settings in the standard modal shell" time="0.610022">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; separates board config and global defaults into dedicated tabs" time="1.380225">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; navigates Board settings tabs with arrows before loading the selected panel" time="2.2004734">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; opens the requested Help section through the typed contextual event" time="0.1723097">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; opens contextual checklist help without discarding an unsaved mode" time="2.151916">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; does not send an invalid payload when removing the last active resource type" time="0.0609336">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists selected resource types while automation is active" time="0.0592014">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the board-level cognitive closeout skip without changing other settings" time="0.0536506">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; renders Agent Governance controls inside the board settings modal" time="1.5546212">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the independent reviewer policy through the board update flow" time="0.0529595">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; preserves historical self-answering settings when another policy changes" time="0.052206">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists full-context critical action enforcement without blocking an empty board warning" time="1.0986392">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the ideation ambiguity gate toggle through the existing board update flow" time="0.0501115">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; renders the ideation ambiguity threshold as five discrete buttons and persists selection" time="0.0684032">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; renders and persists the Design System mockup gate mode" time="0.0538693">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; refuses incompatible Code Traceability response null" time="0.0779765">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; refuses incompatible Code Traceability response {&quot;mode&quot;:&quot;off&quot;}" time="0.0801792">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; preserves stored Blocking policy" time="0.1498763">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the Board-wide Code Evidence Matrix coverage skip" time="1.9177723">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists ideation ambiguity threshold 1 without using free-text input" time="0.0540147">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the ideation ambiguity threshold selector until the gate is enabled" time="0.0525355">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the refinement ambiguity policy and its bounded 1..5 threshold" time="0.065159">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps the refinement threshold hidden until its policy is enabled" time="0.0580052">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; ignores retired runtime handoff for graphdb even with the old permission" time="0.005647">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; ignores retired runtime handoff for eventqueue even with the old permission" time="0.0030067">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; ignores retired runtime handoff for decaytick even with the old permission" time="0.0030214">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps Board and Metrics in the menu without runtime tuning" time="0.3829455">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; does not update board settings without board.admin.edit" time="0.0439206">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; disables board admin and agent menu actions when their exact leaves are denied" time="1.1779202">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/board/__tests__/BoardSettingsForm.test.tsx" timestamp="2026-11-29T02:28:42.598Z" hostname="Alienware_m15" tests="43" failures="0" errors="0" skipped="0" time="9.0307738">
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Task Validation threshold labels &gt; announces Min Confidence and saves its value from the keyboard" time="0.7359466">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Task Validation threshold labels &gt; announces Min Completeness and saves its value from the keyboard" time="0.3074077">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Task Validation threshold labels &gt; announces Max Drift and saves its value from the keyboard" time="0.5038977">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — missing reference policy &gt; defaults to advisory without writing and saves only the human selection" time="0.4589079">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; shows the legacy default without writing and follows Board/template changes" time="0.1437653">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout " time="0.1701831">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 0" time="0.2728321">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 30001" time="0.2452936">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 1.5" time="0.1458522">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug Learning policy &gt; reads omission as advisory without writing a default" time="0.2979281">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug Learning policy &gt; patches only the selected policy and follows the current Board/template" time="0.3033746">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug regression policy &gt; uses the native defaults and sends only the changed setting" time="0.6775119">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — coverage overrides &gt; configures the Board-wide Code Evidence Matrix skip independently" time="0.4177308">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; shows a legacy enforce setting as a warning and offers both advisory modes" time="0.0378485">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; patches reviewer_separation_mode when a policy is selected" time="0.034569">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; uses the creation default and refuses an unknown policy" time="0.0511761">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; renders the five supported languages with none selected by default" time="0.0440021">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; selecting a language patches lint_languages with the added code" time="0.0372602">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; deselecting a language removes only that code, preserving order" time="0.0312491">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; renders the five canonical thresholds without the legacy completeness threshold" time="0.0512406">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_confidence on blur" time="0.0450677">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_clarity on blur" time="0.0433004">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_assertiveness on blur" time="0.0574283">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_decidability on blur" time="0.0447314">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-max_spec_ambiguity on blur" time="0.0410731">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; defaults to off and offers the three modes" time="0.0286558">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; selecting a mode patches impact_evidence_mode" time="0.0308738">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; the shortcut toggle flips between require and off" time="0.046505">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; refuses invalid Impact Evidence policy &quot;banana&quot; without editing" time="0.0171592">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; refuses invalid Impact Evidence policy null without editing" time="0.0282701">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; renders the permanent source-blind disclosure without repository controls" time="0.4613464">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; offers only Advisory and Blocking, with Advisory as the safe default" time="0.0563554">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible policy null without a write" time="0.0183167">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible policy {&quot;mode&quot;:&quot;off&quot;} without a write" time="0.0167766">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; explains the current-coverage requirement in Blocking mode" time="0.0281472">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits receipt resolution, freshness in minutes and minimum trust" time="0.5488688">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Accepted attestor policy and preserves the other saved policy values" time="0.5240853">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Evidence receipt requirement and preserves the other saved policy values" time="0.4821362">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Implementation overlap policy and preserves the other saved policy values" time="0.528196">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Observed source state policy and preserves the other saved policy values" time="0.482841">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Receipt content retention and preserves the other saved policy values" time="0.4842909">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible Delivery Evidence null without a write" time="0.0199313">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible Delivery Evidence &quot;off&quot; without a write" time="0.0189123">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" timestamp="2026-11-29T02:28:42.615Z" hostname="Alienware_m15" tests="44" failures="0" errors="0" skipped="0" time="9.2887968">
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is &apos;loading&apos; and keeps Help visible" time="0.0673557">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is &apos;permission error&apos; and keeps Help visible" time="0.1479408">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is &apos;owner review&apos; and keeps Help visible" time="0.0992623">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is &apos;explicit deny&apos; and keeps Help visible" time="0.0873096">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; loads exact pins for a read-only actor but disables every adoption affordance" time="0.1029598">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; enables guideline-default management only with both capabilities and opens canonical Help" time="0.0754793">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; renders active template, defaults, design system, and override diff from REAL api data" time="0.0738852">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; loads each administrative projection only through its exact read leaf" time="0.0579033">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; does not dispatch denied create, activate, or deactivate operations" time="0.0653141">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; allows ordinary version creation without granting Design System mutation" time="0.9524044">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; persists the Board-wide Code Evidence Matrix skip in a new default version" time="0.6289938">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; uses Lite authorship defaults when saving the first template" time="0.5702843">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; composes guideline edit authority with lifecycle actions that change exact pins" time="0.0524618">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; admin activate action hits the real API and reloads" time="0.1150963">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; paginates version history at 5 per page" time="0.1006691">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; hides version pagination when there are 5 or fewer versions" time="0.0516882">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; shows the native no-template state when the board has no applied snapshot" time="0.045236">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; shows no-active-template state gracefully" time="0.051001">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; stages guideline default changes and commits them in one version on Save" time="0.1567261">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; does not silently promote an existing default when its guideline has a newer head" time="0.1569032">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; shows pinned and latest versions separately and updates the pin only after explicit Use latest plus Save" time="0.1427154">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; requires a retired default to be unset before another default is added" time="0.0725047">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; unsetting a default stages an empty ref list, committed on Save" time="0.1430441">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; keeps the board settings UI visible when guideline candidates fail to load" time="0.0718399">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; preserves authoritative exact guideline pins when candidates are unavailable" time="0.5709099">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; creates the first template with the staged guideline default on Save when none exists" time="0.1249265">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; stages gate edits in a draft and creates ONE version only on Save" time="0.5786908">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses incompatible template policy null without saving" time="0.0227493">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses incompatible template policy {&quot;mode&quot;:&quot;off&quot;} without saving" time="0.0194014">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the stored Bug regression policy and severity together in Global Default" time="0.8037485">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the reviewer attribution setting in Global Default" time="0.1485511">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the refinement ambiguity policy and bounded threshold in Global Default" time="0.1727081">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the curated checklist default and applies it only on Save" time="0.1288781">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; opens contextual checklist help from Global Default" time="0.0471519">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; stages task requirement link gate skip in the default board config payload" time="0.5412238">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; discards staged gate edits without creating a version" time="0.5174792">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; commits a numeric gate default change on Save" time="0.1503813">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; keeps the Design System default ref gate mirrored when the default gate mode changes" time="0.1276742">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Impact Evidence &quot;banana&quot;" time="0.0220743">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Impact Evidence null" time="0.0264832">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; projects and preserves required Impact Evidence when saving another setting" time="0.569042">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Delivery Evidence null" time="0.0249318">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Delivery Evidence &quot;off&quot;" time="0.0226543">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; projects and preserves advisory Delivery Evidence when saving another setting" time="0.5721391">
+        </testcase>
+    </testsuite>
+</testsuites>
