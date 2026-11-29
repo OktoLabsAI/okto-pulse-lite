@@ -125,9 +125,11 @@ retained permission component suite passed 28 cases. The disposable
 databases passed integrity checks and retained all 11 fixture cards.
 [Standalone editor evidence](inventory/r5-standalone-editor-comparison.json).
 
-Strict inventory verification passed those replays and reached the
-missing historical browser transcript for the paired Spec dialog
-comparison. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
+The installed Spec dialog replay covered six desktop and mobile pairs.
+Both editions reached the planning readiness state. Lite returned keyboard
+focus to the cancellation and Excalidraw launchers and to Close spec
+after dismissing planning validation. Both fixtures retained their Specs
+and validation records. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
 
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both

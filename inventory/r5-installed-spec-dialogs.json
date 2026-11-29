@@ -7,209 +7,233 @@
   "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
   "server": {
     "baseline": {
-      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
     },
     "original_stores_used": false,
     "editions": {
       "baseline": {
-        "url": "http://127.0.0.1:59390",
-        "api_port": 59390,
-        "mcp_port": 59391,
-        "routes": {
-          "/kg-health": {
-            "status": 200,
-            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+        "terminal": {
+          "url": "http://127.0.0.1:60192",
+          "edition": "baseline",
+          "board_id": "1abc5568-83db-4c2b-a252-ba228ba88b18",
+          "board_name": "Stage creation fixture",
+          "wheels": {
+            "core": {
+              "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+              "members": 948
+            },
+            "community": {
+              "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+              "members": 432
+            }
           },
-          "/cognitive-action-center": {
-            "status": 200,
-            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-          }
+          "original_stores_used": false
         },
-        "wheels": [
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+        "storage": {
+          "boards": [
+            {
+              "id": "0ff3d893-e95d-48c4-8ba7-32143ea20edd",
+              "name": "My Board"
+            },
+            {
+              "id": "0b34c024-71e7-4bbd-a5e5-0bade7fbf2be",
+              "name": "Spec dialog fixture"
+            },
+            {
+              "id": "1abc5568-83db-4c2b-a252-ba228ba88b18",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 3,
+            "stories": 0,
+            "specs": 2,
+            "cards": 0
           },
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-          }
-        ],
-        "server_log": {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/baseline-server.log",
-          "sha256": "97c70652b45a45959dafdba7509e34b4e66af6884b1c00bdbf925387ae42a361"
+          "sqlite_quick_check": "ok"
+        },
+        "terminal_record": {
+          "path": "inventory/evidence/spec-dialogs/baseline-server.json",
+          "sha256": "30cdd9455635bc77114381dff79bdbc48f3151213dcc1c1aebb674c23d68a6f8"
+        },
+        "after": {
+          "path": "inventory/evidence/spec-dialogs/baseline-navigation-after.json",
+          "sha256": "4081d9272f17db0b069bbbe55d0d0d4da05ae14cd7226fb67838f52e877865ff"
         }
       },
       "lite": {
-        "url": "http://127.0.0.1:59394",
-        "api_port": 59394,
-        "mcp_port": 59395,
-        "routes": {
-          "/kg-health": {
-            "status": 200,
-            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+        "terminal": {
+          "url": "http://127.0.0.1:59943",
+          "edition": "lite",
+          "board_id": "a32c7cbc-ec56-4c69-b34d-59138f83e199",
+          "board_name": "Stage creation fixture",
+          "wheels": {
+            "lite": {
+              "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+              "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+              "members": 1485
+            }
           },
-          "/cognitive-action-center": {
-            "status": 200,
-            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-          }
+          "original_stores_used": false
         },
-        "wheels": [
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
-          }
-        ],
-        "server_log": {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/lite-server.log",
-          "sha256": "e79c8aad489b90758cef97b918346506c69a64e0017d14fc8b60be808fc91322"
+        "storage": {
+          "boards": [
+            {
+              "id": "cf826f5b-cdc7-44bc-8148-43fa728fc706",
+              "name": "My Board"
+            },
+            {
+              "id": "7c99bfeb-5c07-4234-9768-5a220306da52",
+              "name": "Spec dialog fixture"
+            },
+            {
+              "id": "a32c7cbc-ec56-4c69-b34d-59138f83e199",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 3,
+            "stories": 0,
+            "specs": 2,
+            "cards": 0
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "terminal_record": {
+          "path": "inventory/evidence/spec-dialogs/lite-server.json",
+          "sha256": "37349e2c9419edf3164a1b244cee3f06d5d75db3001695e3b8e7f6ac0c4ab527"
+        },
+        "after": {
+          "path": "inventory/evidence/spec-dialogs/lite-navigation-after.json",
+          "sha256": "a8236c37e5fa02740bf07ac22bfb690507e337c207f9804827d3dde3e964a5b0"
         }
       }
-    },
-    "source_fixture_db_hashes_unchanged": 6
-  },
-  "server_evidence": {
-    "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/server.json",
-    "sha256": "f3aeb41137cc7a382e993ea4ceb34fa47b70e70e7bcb478a93c01ca6e4f35de2"
+    }
   },
   "browser": {
     "baseline": {
-      "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/browser-baseline/run.log",
-        "sha256": "674b35f92c62118fbe7179637dec029a9d945f384f3e8f833f15af6c2e79b31e"
-      },
-      "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/browser-baseline/exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-      },
-      "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/verify-baseline.js",
-        "sha256": "43b097519a56e9a7e7c59faf149c0b7cd54443eac47b8f00d010b7922340a74d"
-      },
       "observations": {
         "cases": [
           {
             "label": "desktop-cancel-spec",
+            "title": "Cancellation reason required",
             "viewport": [
               1440,
               900
             ],
-            "title": "Cancellation reason required",
             "light": true,
+            "childModal": false,
             "shape": {
               "width": 512,
               "height": 330,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": false,
             "namedReason": false,
             "confirmDisabled": true,
             "restoredFocus": false
           },
           {
-            "label": "desktop-spec-validation",
-            "viewport": [
-              1440,
-              900
-            ],
-            "title": "Conclude planning validation",
-            "light": true,
-            "shape": {
-              "width": 768,
-              "height": 810,
-              "contained": true
-            },
-            "graphNotice": true,
-            "passed": true,
-            "childModal": false,
-            "named": false,
-            "submitDisabled": true,
-            "readiness": "Current edition is ready",
-            "restoredFocus": false
-          },
-          {
             "label": "desktop-excalidraw-import",
+            "title": "Import Excalidraw",
             "viewport": [
               1440,
               900
             ],
-            "title": "Import Excalidraw",
             "light": true,
+            "childModal": false,
             "shape": {
               "width": 896,
               "height": 650,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": false,
             "jsonEditor": true,
             "editorWidth": 582,
-            "restoredFocus": true
+            "restoredFocus": false
+          },
+          {
+            "label": "desktop-spec-validation",
+            "title": "Conclude planning validation",
+            "viewport": [
+              1440,
+              900
+            ],
+            "light": true,
+            "childModal": false,
+            "shape": {
+              "width": 768,
+              "height": 810,
+              "contained": true
+            },
+            "passed": true,
+            "named": false,
+            "readiness": "Current edition is ready",
+            "submitDisabled": true,
+            "restoredFocus": false,
+            "restoredParentClose": false
           },
           {
             "label": "mobile-cancel-spec",
+            "title": "Cancellation reason required",
             "viewport": [
               390,
               844
             ],
-            "title": "Cancellation reason required",
             "light": true,
+            "childModal": false,
             "shape": {
               "width": 358,
               "height": 350,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": false,
             "namedReason": false,
             "confirmDisabled": true,
             "restoredFocus": false
           },
           {
-            "label": "mobile-spec-validation",
-            "viewport": [
-              390,
-              844
-            ],
-            "title": "Conclude planning validation",
-            "light": true,
-            "shape": {
-              "width": 358,
-              "height": 760,
-              "contained": true
-            },
-            "graphNotice": false,
-            "passed": true,
-            "childModal": false,
-            "named": false,
-            "submitDisabled": true,
-            "readiness": "Current edition is ready",
-            "restoredFocus": false
-          },
-          {
             "label": "mobile-excalidraw-import",
+            "title": "Import Excalidraw",
             "viewport": [
               390,
               844
             ],
-            "title": "Import Excalidraw",
             "light": true,
+            "childModal": false,
             "shape": {
               "width": 358,
               "height": 650,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": false,
             "jsonEditor": true,
             "editorWidth": 44,
-            "restoredFocus": true
+            "restoredFocus": false
+          },
+          {
+            "label": "mobile-spec-validation",
+            "title": "Conclude planning validation",
+            "viewport": [
+              390,
+              844
+            ],
+            "light": true,
+            "childModal": false,
+            "shape": {
+              "width": 358,
+              "height": 759.59375,
+              "contained": true
+            },
+            "passed": true,
+            "named": false,
+            "readiness": "Current edition is ready",
+            "submitDisabled": true,
+            "restoredFocus": false,
+            "restoredParentClose": false
           }
         ],
         "fixture": {
@@ -223,151 +247,203 @@
           "specStateUnchanged": true,
           "validationsUnchanged": true
         },
+        "spec_readback": {
+          "before": [
+            {
+              "id": "df684189-2c2f-4566-bf47-5aa77a95c9aa",
+              "title": "Draft for dialog comparison",
+              "status": "draft",
+              "version": 1,
+              "edition": 1
+            },
+            {
+              "id": "78c16357-d1c4-49c4-beaf-f11472eb3d78",
+              "title": "Planning validation fixture",
+              "status": "approved",
+              "version": 2,
+              "edition": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "df684189-2c2f-4566-bf47-5aa77a95c9aa",
+              "title": "Draft for dialog comparison",
+              "status": "draft",
+              "version": 1,
+              "edition": 1
+            },
+            {
+              "id": "78c16357-d1c4-49c4-beaf-f11472eb3d78",
+              "title": "Planning validation fixture",
+              "status": "approved",
+              "version": 2,
+              "edition": 1
+            }
+          ]
+        },
+        "validation_readback": {
+          "before": {
+            "spec_id": "78c16357-d1c4-49c4-beaf-f11472eb3d78",
+            "current_validation_id": null,
+            "current_edition": 1,
+            "current_validation": null,
+            "previous_count": 0,
+            "total": 0,
+            "limit": 50,
+            "offset": 0,
+            "lifecycle_state": "all",
+            "has_more": false,
+            "validations": []
+          },
+          "after": {
+            "spec_id": "78c16357-d1c4-49c4-beaf-f11472eb3d78",
+            "current_validation_id": null,
+            "current_edition": 1,
+            "current_validation": null,
+            "previous_count": 0,
+            "total": 0,
+            "limit": 50,
+            "offset": 0,
+            "lifecycle_state": "all",
+            "has_more": false,
+            "validations": []
+          }
+        },
         "writes": [
           "POST /api/v1/boards/{id}/runtime/activate",
           "POST /api/v1/workspace-revisions/query"
         ],
-        "serverErrors": [
-          "503 /api/v1/boards/{id}/runtime/activate"
-        ]
+        "serverErrors": []
+      },
+      "log": {
+        "path": "inventory/evidence/spec-dialogs/baseline-spec-dialog-settled.log",
+        "sha256": "5a6892ddb90f48aef464f9b5a042f388c953a74a46fbbcebe2a8d6dd9d939069"
+      },
+      "terminal": {
+        "path": "inventory/evidence/spec-dialogs/baseline-spec-dialog-settled.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     },
     "lite": {
-      "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/browser-lite/run.log",
-        "sha256": "dbf6f79eb2e5050cecf501732023f913ae9f4834d29e11eeae678f6af101f01a"
-      },
-      "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/browser-lite/exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-      },
-      "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-settled-03bbdae7/verify-lite.js",
-        "sha256": "6e275d4494f2a24aef31b69ba624c5063aac1ad63913fd020d69158b25ff18a2"
-      },
       "observations": {
         "cases": [
           {
             "label": "desktop-cancel-spec",
+            "title": "Cancellation reason required",
             "viewport": [
               1440,
               900
             ],
-            "title": "Cancellation reason required",
             "light": true,
+            "childModal": true,
             "shape": {
               "width": 512,
               "height": 330,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": true,
             "namedReason": true,
             "confirmDisabled": true,
             "restoredFocus": true
           },
           {
-            "label": "desktop-spec-validation",
-            "viewport": [
-              1440,
-              900
-            ],
-            "title": "Conclude planning validation",
-            "light": true,
-            "shape": {
-              "width": 768,
-              "height": 810,
-              "contained": true
-            },
-            "graphNotice": true,
-            "passed": true,
-            "childModal": true,
-            "named": true,
-            "submitDisabled": true,
-            "readiness": "Current edition is ready",
-            "restoredFocus": false
-          },
-          {
             "label": "desktop-excalidraw-import",
+            "title": "Import Excalidraw",
             "viewport": [
               1440,
               900
             ],
-            "title": "Import Excalidraw",
             "light": true,
+            "childModal": true,
             "shape": {
               "width": 896,
               "height": 650,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": true,
             "jsonEditor": true,
             "editorWidth": 582,
             "restoredFocus": true
           },
           {
+            "label": "desktop-spec-validation",
+            "title": "Conclude planning validation",
+            "viewport": [
+              1440,
+              900
+            ],
+            "light": true,
+            "childModal": true,
+            "shape": {
+              "width": 768,
+              "height": 810,
+              "contained": true
+            },
+            "passed": true,
+            "named": true,
+            "readiness": "Current edition is ready",
+            "submitDisabled": true,
+            "restoredFocus": false,
+            "restoredParentClose": true
+          },
+          {
             "label": "mobile-cancel-spec",
+            "title": "Cancellation reason required",
             "viewport": [
               390,
               844
             ],
-            "title": "Cancellation reason required",
             "light": true,
+            "childModal": true,
             "shape": {
               "width": 358,
               "height": 350,
               "contained": true
             },
-            "graphNotice": false,
             "passed": true,
-            "childModal": true,
             "namedReason": true,
             "confirmDisabled": true,
             "restoredFocus": true
           },
           {
-            "label": "mobile-spec-validation",
-            "viewport": [
-              390,
-              844
-            ],
-            "title": "Conclude planning validation",
-            "light": true,
-            "shape": {
-              "width": 358,
-              "height": 760,
-              "contained": true
-            },
-            "graphNotice": false,
-            "passed": true,
-            "childModal": true,
-            "named": true,
-            "submitDisabled": true,
-            "readiness": "Current edition is ready",
-            "restoredFocus": false
-          },
-          {
             "label": "mobile-excalidraw-import",
+            "title": "Import Excalidraw",
             "viewport": [
               390,
               844
             ],
-            "title": "Import Excalidraw",
             "light": true,
+            "childModal": true,
             "shape": {
               "width": 358,
               "height": 796,
               "contained": true
             },
-            "graphNotice": true,
             "passed": true,
-            "childModal": true,
             "jsonEditor": true,
             "editorWidth": 324,
             "restoredFocus": true
+          },
+          {
+            "label": "mobile-spec-validation",
+            "title": "Conclude planning validation",
+            "viewport": [
+              390,
+              844
+            ],
+            "light": true,
+            "childModal": true,
+            "shape": {
+              "width": 358,
+              "height": 759.59375,
+              "contained": true
+            },
+            "passed": true,
+            "named": true,
+            "readiness": "Current edition is ready",
+            "submitDisabled": true,
+            "restoredFocus": false,
+            "restoredParentClose": true
           }
         ],
         "fixture": {
@@ -381,13 +457,81 @@
           "specStateUnchanged": true,
           "validationsUnchanged": true
         },
+        "spec_readback": {
+          "before": [
+            {
+              "id": "22e0edba-0139-48db-995c-e0829bcfdcad",
+              "title": "Draft for dialog comparison",
+              "status": "draft",
+              "version": 1,
+              "edition": 1
+            },
+            {
+              "id": "3c5bb292-1579-4965-9e47-c5de11775603",
+              "title": "Planning validation fixture",
+              "status": "review",
+              "version": 1,
+              "edition": 1
+            }
+          ],
+          "after": [
+            {
+              "id": "22e0edba-0139-48db-995c-e0829bcfdcad",
+              "title": "Draft for dialog comparison",
+              "status": "draft",
+              "version": 1,
+              "edition": 1
+            },
+            {
+              "id": "3c5bb292-1579-4965-9e47-c5de11775603",
+              "title": "Planning validation fixture",
+              "status": "review",
+              "version": 1,
+              "edition": 1
+            }
+          ]
+        },
+        "validation_readback": {
+          "before": {
+            "spec_id": "3c5bb292-1579-4965-9e47-c5de11775603",
+            "current_validation_id": null,
+            "current_edition": 1,
+            "current_validation": null,
+            "previous_count": 0,
+            "total": 0,
+            "limit": 50,
+            "offset": 0,
+            "lifecycle_state": "all",
+            "has_more": false,
+            "validations": []
+          },
+          "after": {
+            "spec_id": "3c5bb292-1579-4965-9e47-c5de11775603",
+            "current_validation_id": null,
+            "current_edition": 1,
+            "current_validation": null,
+            "previous_count": 0,
+            "total": 0,
+            "limit": 50,
+            "offset": 0,
+            "lifecycle_state": "all",
+            "has_more": false,
+            "validations": []
+          }
+        },
         "writes": [
           "POST /api/v1/boards/{id}/runtime/activate",
           "POST /api/v1/workspace-revisions/query"
         ],
-        "serverErrors": [
-          "503 /api/v1/boards/{id}/runtime/activate"
-        ]
+        "serverErrors": []
+      },
+      "log": {
+        "path": "inventory/evidence/spec-dialogs/lite-spec-dialog-settled.log",
+        "sha256": "82232b440073900c07538a05709e387f7f152d9c5b873bcf776bcaaac955ca22"
+      },
+      "terminal": {
+        "path": "inventory/evidence/spec-dialogs/lite-spec-dialog-settled.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     }
   },
@@ -400,16 +544,16 @@
       "declaration": "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26",
       "baseline": {
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png",
-        "sha256": "329803d0ea5c3251d441f1e4d6604b17301bd15ddeaacdb79731df8a85886580"
+        "sha256": "13a9680cc67caf8daa77da13dd5c82c8493389b5dcfd9902da61270677b6d20d"
       },
       "lite": {
         "path": "output/playwright/r5-installed-spec-dialogs/lite/desktop-cancel-spec.png",
-        "sha256": "cea485919fc02f359ef123a7a836d8068068b264d1666faad7091df9187c1cd1"
+        "sha256": "c6606c1e8f419ccc32494dd6659a95915bd41e084e4ecccb1fb41debb7d1cd13"
       },
-      "changed_pixels": 15564,
+      "changed_pixels": 13692,
       "bounds_xyxy": [
-        21,
-        193,
+        289,
+        221,
         1080,
         588
       ]
@@ -422,18 +566,18 @@
       "declaration": "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35",
       "baseline": {
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png",
-        "sha256": "66684c5636fcc229a389b48b5a81c8f5c5e7222b1dd35d441ddcb66cd1bdf619"
+        "sha256": "58a78c12167a3d03ed440772d4a166e375a9f42e67634b0ab6cda5970e294f8c"
       },
       "lite": {
         "path": "output/playwright/r5-installed-spec-dialogs/lite/desktop-excalidraw-import.png",
-        "sha256": "41a96ddd5b314bf059cec471e186e9179ae9c2727d1ac6746045355d440174ea"
+        "sha256": "dc3e3d6a79f91f56e07212eee869b0df1c2d92aebc7da4d2d1c18501ce91140c"
       },
-      "changed_pixels": 2682,
+      "changed_pixels": 248,
       "bounds_xyxy": [
-        21,
+        1120,
         150,
         1152,
-        286
+        182
       ]
     },
     "desktop-spec-validation": {
@@ -444,18 +588,18 @@
       "declaration": "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133",
       "baseline": {
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
-        "sha256": "f9a8fbb9b7ab493527ebe237476bd236f6758331911c2c609a7c0bc98126962c"
+        "sha256": "872ee1023ef7e3ac5d17f5ce081ceceaed9e00aba7dd85d9c49aa334b7c43ad4"
       },
       "lite": {
         "path": "output/playwright/r5-installed-spec-dialogs/lite/desktop-spec-validation.png",
-        "sha256": "755cfc298496f34b636429ac22f850cb9d92d3b0b592ad4afcdd3560cf154074"
+        "sha256": "3c1d905eb5893337c4b4b953274ab55d741fc144fc0433f54e44748e0decb69c"
       },
-      "changed_pixels": 44127,
+      "changed_pixels": 1142,
       "bounds_xyxy": [
-        21,
-        61,
-        1440,
-        286
+        289,
+        69,
+        1082,
+        250
       ]
     },
     "mobile-cancel-spec": {
@@ -466,11 +610,11 @@
       "declaration": "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26",
       "baseline": {
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-cancel-spec.png",
-        "sha256": "f12aa52b90929abecae5fd7453196837e4237794621ac6994df884a549d6fc1a"
+        "sha256": "ebbb210460e1991458d2f841902e1c45c91c7d0f33b2ecf84bd24e3ff79ddd64"
       },
       "lite": {
         "path": "output/playwright/r5-installed-spec-dialogs/lite/mobile-cancel-spec.png",
-        "sha256": "7b7003f0907a555366ab22fd51bbec09daed899d2c67f854b1389d1cb8a299c0"
+        "sha256": "4b81ef18c93f0347e9366c740096f21b76c55e6cb2fd401d9da86fbee902334b"
       },
       "changed_pixels": 2589,
       "bounds_xyxy": [
@@ -488,17 +632,17 @@
       "declaration": "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35",
       "baseline": {
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-excalidraw-import.png",
-        "sha256": "6d80b74e6c32e4a484ae6f45dd94e861b38a813c7c0cddbc1419ed3e6e0b56c0"
+        "sha256": "e59000caa74768491b383f41dd4aa0725696f4d754171ca60b171443699f8788"
       },
       "lite": {
         "path": "output/playwright/r5-installed-spec-dialogs/lite/mobile-excalidraw-import.png",
-        "sha256": "212dc8b48c6981ce3e4a0afe133aa34ca9aa66212384140ee296c59d628dbbe6"
+        "sha256": "cceefbdd488385acc106297015261a8b68b74a9bd5210f17794bbd743fbab9d4"
       },
-      "changed_pixels": 190339,
+      "changed_pixels": 204267,
       "bounds_xyxy": [
         2,
         32,
-        390,
+        388,
         844
       ]
     },
@@ -510,11 +654,11 @@
       "declaration": "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133",
       "baseline": {
         "path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-spec-validation.png",
-        "sha256": "16b9c5fc8dbae9fe5373862d26f98997b1e4ca4fe730db92b00812a5584beb1c"
+        "sha256": "c5f306a1fe17b136b93ff95d7af294fd0ebd77fec210f2a6ca08ea01611ac295"
       },
       "lite": {
         "path": "output/playwright/r5-installed-spec-dialogs/lite/mobile-spec-validation.png",
-        "sha256": "1e71ed5818bd69ebbeb6a28c1be118e334a86c401057c7825526958ec83bfa6b"
+        "sha256": "f2c382167f345bc2c84b8f845073429a5e8e7129c036a8e65d6fdc938cd69153"
       },
       "changed_pixels": 236,
       "bounds_xyxy": [
@@ -525,105 +669,6 @@
       ]
     }
   },
-  "comparison": "Unmasked full-viewport RGB. The observations record containment, keyboard focus, and graph notifications.",
-  "tagged_mobile_validation": {
-    "scope": "Replayed at 390 × 844 after the readiness indicator held the ready state for 1800 ms.",
-    "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-mobile-tag-03bbdae7/verify-baseline.js",
-      "sha256": "6d8db3adb8af0cadf210e814565a6c33b547562336e7339e0a757aba9c08f340"
-    },
-    "log": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-mobile-tag-03bbdae7/browser-baseline/run.log",
-      "sha256": "6fc421db8f72662a5c2596b891990de96afd1d470051f1169e225fcef75da0d7"
-    },
-    "terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-mobile-tag-03bbdae7/browser-baseline/exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-    },
-    "server": {
-      "baseline": {
-        "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-        "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
-      },
-      "original_stores_used": false,
-      "editions": {
-        "baseline": {
-          "url": "http://127.0.0.1:55124",
-          "api_port": 55124,
-          "mcp_port": 55125,
-          "routes": {
-            "/kg-health": {
-              "status": 200,
-              "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-            },
-            "/cognitive-action-center": {
-              "status": 200,
-              "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-            }
-          },
-          "wheels": [
-            {
-              "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
-            },
-            {
-              "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-            }
-          ],
-          "server_log": {
-            "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-mobile-tag-03bbdae7/baseline-server.log",
-            "sha256": "556b1a7beb01b276fd1b20c91505fdeb58a87bc25479133062764300f3b68ac0"
-          }
-        }
-      },
-      "source_fixture_db_hashes_unchanged": 3
-    },
-    "server_evidence": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-dialogs-mobile-tag-03bbdae7/server.json",
-      "sha256": "2719acf1db08e830af7deb8d0ac1ee7fa9d87d0e3e5fcb1cdab9da831271cc83"
-    },
-    "observations": {
-      "cases": [
-        {
-          "label": "mobile-spec-validation",
-          "viewport": [
-            390,
-            844
-          ],
-          "title": "Conclude planning validation",
-          "light": true,
-          "shape": {
-            "width": 358,
-            "height": 760,
-            "contained": true
-          },
-          "graphNotice": false,
-          "passed": true,
-          "childModal": false,
-          "named": false,
-          "submitDisabled": true,
-          "readiness": "Current edition is ready",
-          "restoredFocus": false
-        }
-      ],
-      "fixture": {
-        "statuses": {
-          "draft": "draft",
-          "review": "approved"
-        },
-        "validationSetup": {
-          "status": "approved"
-        },
-        "specStateUnchanged": true,
-        "validationsUnchanged": true
-      },
-      "writes": [
-        "POST /api/v1/boards/{id}/runtime/activate",
-        "POST /api/v1/workspace-revisions/query"
-      ],
-      "serverErrors": []
-    },
-    "ready_panel_green_pixels_per_edition": 6
-  }
+  "comparison": "Unmasked full-viewport RGB. Both planning validation captures are settled. Browser records include containment, focus and native readbacks.",
+  "runner": "scripts/replay_lite_spec_dialogs.js"
 }
