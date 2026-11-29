@@ -32,8 +32,9 @@ def main():
             name = entry["path"]
             path = "/" if name == "index.html" else "/" + name
             with OPENER.open(origin + path, timeout=30) as response:
-                served[name] = {"status": response.status, "manifest_sha256": entry["sha256"],
-                                "served_sha256": sha256(response.read()).hexdigest()}
+                content = response.read()
+                served[name] = {"status": response.status, "size": len(content),
+                                "manifest_sha256": entry["sha256"], "served_sha256": sha256(content).hexdigest()}
         verify_served_assets(archive, served, len(manifest["files"]))
     write(fixture / "served-assets.json", {"wheel": release["wheel"], "original_stores_used": False,
                                           "server": server, "served_files": served})

@@ -1,7 +1,7 @@
 {
-  "url": "http://127.0.0.1:55498",
+  "url": "http://127.0.0.1:52454",
   "edition": "lite",
-  "board_id": "2fb666c5-8700-47b3-8b4b-3ea13c670362",
+  "board_id": "cae4537d-d469-4da7-801d-2660b9570fa3",
   "board_name": "Stage creation fixture",
   "wheels": {
     "lite": {

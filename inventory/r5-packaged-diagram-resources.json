@@ -1414,8 +1414,8 @@
     "sha256": "c1f14b85a7f2007587e84afb65ebe8f0211100dea2b2c2eff45db2068489f215"
   },
   "current_lite_http_probe": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/served-assets.json",
-    "sha256": "98af569badece947dabfafdb9d66ca966467f1781fa568f9ecf30d7b72aa4581",
-    "script": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/serve-assets.py"
+    "path": "inventory/evidence/current-generated-frontend/served-assets.json",
+    "sha256": "8a0daa0d5ea1b140c9ffd408261fb7169bda1fe1277e246f22a4748d90ef17b1",
+    "script": "scripts/replay_lite_generated_assets.py"
   }
 }

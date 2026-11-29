@@ -56,7 +56,7 @@
   },
   "runner": {
     "path": "scripts/replay_lite_generated_assets.py",
-    "sha256_lf": "add5681e3719647c2e95f1f8a6fca2de6541d89f3bd6d8c431a7affd752fde17"
+    "sha256_lf": "48e5ce1d9615c58478d1825e9bdfec4aea537bd7298dd3cecb5eaf49419cea6a"
   },
   "log": {
     "path": "inventory/evidence/current-generated-frontend/runner-output.txt",
@@ -68,10 +68,10 @@
   },
   "served": {
     "path": "inventory/evidence/current-generated-frontend/served-assets.json",
-    "sha256": "4c97830d9c8cbc0848868b0384d83fca72563fc5b6a043ade6ce2125540b048d"
+    "sha256": "8a0daa0d5ea1b140c9ffd408261fb7169bda1fe1277e246f22a4748d90ef17b1"
   },
   "fixture_terminal": {
     "path": "inventory/evidence/current-generated-frontend/server.json",
-    "sha256": "494185bbc8a4b09a26b7aaac96116f4c5a0a0be2db06c1e0c4bfd1fcaedcfc89"
+    "sha256": "4367091196f302de640e2e51a607b77ae817f843256458743cfe1d0d6c91eada"
   }
 }
