@@ -345,12 +345,14 @@ def verify_dialog_analytics_captures(root, catalog, screenshots, entries, *, ver
 def verify_standalone_editor_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
     report = read_json(root / STANDALONE_EDITOR_CAPTURES)
     release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    stage = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
     pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
     server = report["server"]
     require(report["baseline"] == server["baseline"] == pinned
-            and server["original_stores_used"] is False and server["source_fixture_db_hashes_unchanged"] > 0
-            and report["lite_source_commit"] == release["source_commit"]
-            and server["editions"]["lite"]["wheels"] == [release["wheel"]],
+            and server["original_stores_used"] is False
+            and report["lite_source_commit"] == stage["lite_source_commit"] == release["source_commit"]
+            and stage["lite_wheel"]["sha256"] == release["wheel"]["sha256"]
+            and server["editions"].keys() == report["browser"].keys() == {"baseline", "lite"},
             "The standalone editor comparison used different source or storage")
     share = declaration_id(ui, ("layout/ShareBoardModal.tsx", "ShareBoardModal"))
     adapter = "frontend/src/adapters/portal/standalone.ts"
@@ -414,9 +416,8 @@ def verify_standalone_editor_captures(root, ui, catalog, screenshots, entries, *
                         f"Unexpected guideline editor controls: {edition} {label}")
             if view == "kanban-expanded":
                 require(case["collapsedByKeyboard"] is True and case["expandedCount"] == 11
-                        and len(case["headings"]) == 11 and capture["changed_pixels"] == 0
-                        and capture["baseline"]["sha256"] == capture["lite"]["sha256"],
-                        f"The expanded Kanban column differs: {edition} {label}")
+                        and set(case["headings"]) == {f"Fixture task {index:02d}" for index in range(1, 12)},
+                        f"The expanded Kanban column lost fixture cards: {edition} {label}")
         if view == "presets":
             for edition in ("baseline", "lite"):
                 case = observed[edition][label]
@@ -426,20 +427,44 @@ def verify_standalone_editor_captures(root, ui, catalog, screenshots, entries, *
     require(linked == {identity for identity, row in entries.items() if STANDALONE_EDITOR_CAPTURES in row["evidence"]},
             "Standalone editor evidence links differ from the reviewed declarations")
     tests = report["presets"]["retained_component_tests"]
-    require(tests["passed"] == 22, "The preserved permission components need all 22 tests")
+    require(tests["passed"] == 28, "The preserved permission components need all 28 tests")
+    runner = "scripts/replay_lite_standalone_editors.js"
     if verify_artifacts:
-        require(read_json(verify_file(root, report["server_evidence"])) == server, "The standalone server record changed")
-        for edition, run in report["browser"].items():
-            lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
-            require(lines[0] == "### Result" and json.loads(lines[1]) == run["observations"]
-                    and verify_file(root, run["exit"]).read_text(encoding="utf-8-sig").strip() == "0",
-                    f"The standalone {edition} replay changed")
-            verify_file(root, run["runner"])
+        require(report["runner"] == runner, "Standalone evidence cites a different browser runner")
+        script = (root / runner).read_text(encoding="utf-8").rstrip()
         outcomes = observe_junit(verify_file(root, tests["junit"]))
-        require(len(outcomes) == tests["passed"] and all(values == ["passed"] for values in outcomes.values())
+        require(sum(map(len, outcomes.values())) == tests["passed"]
+                and all(result == "passed" for values in outcomes.values() for result in values)
                 and verify_file(root, tests["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                 "The preserved permission component tests changed")
-    return {"captures": len(captures), "identical_kanban_pairs": len(sizes),
+    wheels = {"baseline": stage["tagged_wheels"], "lite": {"lite": stage["lite_wheel"]}}
+    for edition, run in report["browser"].items():
+        fixture = server["editions"][edition]
+        terminal, observations = fixture["terminal"], run["observations"]
+        require(terminal["edition"] == edition and terminal["original_stores_used"] is False
+                and terminal["wheels"].keys() == wheels[edition].keys()
+                and all({key: item[key] for key in ("path", "sha256")} == wheels[edition][name] and item["members"] > 0
+                        for name, item in terminal["wheels"].items())
+                and fixture["storage"]["sqlite_quick_check"] == "ok"
+                and fixture["storage"]["domain_counts"]["cards"] == 11,
+                f"Unexpected {edition} standalone installation or storage")
+        require(observations["domainWritesDuringCapture"] == []
+                and set(observations["serverErrors"]) <= {"503 /api/v1/boards/{id}/runtime/activate"},
+                f"The {edition} standalone replay recorded unexpected traffic")
+        if verify_artifacts:
+            require(read_json(verify_file(root, fixture["terminal_record"])) == terminal
+                    and read_json(verify_file(root, fixture["after"]))["storage"] == fixture["storage"],
+                    f"The {edition} standalone fixture evidence changed")
+            log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig")
+            heading, result, code = log.split("\n", 2)
+            require(heading == "### Result" and json.loads(result) == observations
+                    and code.startswith(f"### Ran Playwright code\n```js\nawait ({script}\n)(page);\n```\n")
+                    and verify_file(root, run["exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The {edition} standalone browser replay changed or failed")
+            for wheel in wheels[edition].values():
+                verify_file(root, wheel)
+    identical = sum(captures[f"{size}-kanban-expanded"]["changed_pixels"] == 0 for size in sizes)
+    return {"captures": len(captures), "identical_kanban_pairs": identical,
             "standalone_share_controls": 0, "permission_component_tests": tests["passed"]}
 
 

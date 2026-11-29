@@ -1191,18 +1191,21 @@ counts before and after each run.
 ### Standalone Guideline editor, Kanban and permission presets
 
 In installed Community and Lite, the expanded Kanban column showed all
-11 fixture cards, opened and closed with Enter, and matched pixel for pixel
-at 1440 × 900 and 390 × 844. The Guideline editor loaded the same draft text
-and revision history, then closed with Enter. Community showed the custom
-metric authoring action. Lite applied the A1-13 restriction and showed a
-transient graph activation retry notice in the captures. Both installations
-recorded HTTP 503 from graph activation.
+11 fixture cards and opened and closed with Enter at 1440 × 900 and
+390 × 844. The Community desktop capture showed an update status under
+card progress and differed by 37,539 pixels. The mobile crop differed
+by six pixels near the bottom edge. The Guideline editor loaded the same
+draft text and closed with Escape. Community showed custom metric
+authoring. Lite applied the A1-13 restriction and retained the
+system-owned Confidence metric.
 
 Community exposed Presets and its editor at both viewports. Lite removed
-the menu entry under R04. The 22 focused tests passed for the retained
+the menu entry under R04. The 28 focused tests passed for the retained
 permission components. Share was absent from both standalone menus because
-both editions use the standalone adapter. The original databases were
-untouched.
+both editions use the standalone adapter. The Lite browser run observed
+one type of operational error, HTTP 503 from Board graph activation.
+Both disposable databases passed integrity checks and retained all 11
+fixture cards.
 [Tagged captures](output/playwright/r5-standalone-editor-comparison/baseline) ·
 [Lite captures](output/playwright/r5-standalone-editor-comparison/lite) ·
 [Installed comparison](inventory/r5-standalone-editor-comparison.json).

@@ -659,9 +659,9 @@
       },
       "standalone_editors": {
         "captures": 8,
-        "identical_kanban_pairs": 2,
+        "identical_kanban_pairs": 0,
         "standalone_share_controls": 0,
-        "permission_component_tests": 22
+        "permission_component_tests": 28
       },
       "spec_dialogs": {
         "pairs": 6,

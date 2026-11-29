@@ -116,6 +116,14 @@ date layout. Mobile Onboarding differed behind the overlay and desktop
 KG Effectiveness showed different graph diagnostics. Both disposable
 fixtures passed SQLite integrity checks and retained the same domain
 counts. [Paired dialog and Analytics captures](inventory/r5-retained-dialog-analytics-captures.json).
+
+Both installed editions opened and collapsed the expanded Kanban column
+with Enter and rendered the same 11 card titles. The desktop Community
+capture showed a card progress update status and the mobile crops
+differed by six pixels. Both Guideline editors closed with Escape. The
+retained permission component suite passed 28 cases. The disposable
+databases passed integrity checks and retained all 11 fixture cards.
+[Standalone editor evidence](inventory/r5-standalone-editor-comparison.json).
 [Dialog and Analytics comparison](inventory/r5-retained-dialog-analytics-captures.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four

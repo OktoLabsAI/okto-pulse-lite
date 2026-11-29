@@ -5918,32 +5918,32 @@
       "height": 844
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png": {
-      "sha256": "11b67f8f81db4001bd2af5464b3678e22fd27158a102b85ebc01d0e0929fdc93",
+      "sha256": "3a4ecfc3c9d5903a77bb231efcee83d9bc339c820bacb4e00a9fd8353c472ac9",
       "width": 1280,
       "height": 846
     },
     "output/playwright/r5-standalone-editor-comparison/lite/desktop-guideline-editor.png": {
-      "sha256": "6a49768861d3e8bbd484472f59d57e6bcc62a112dd5fc1e9ee684bcc79784e66",
+      "sha256": "eabee184d0234ef6128e812b48730d9b582e0fb554c3b367151013df2c7d0029",
       "width": 1280,
       "height": 846
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png": {
-      "sha256": "d3dd0efcb11a31d7cdc43d8e46dfc7afe043b5d7256124744258e79583797a34",
-      "width": 256,
-      "height": 610
+      "sha256": "f3fdea0f615dc58eafe4631c1946254281c02b2380d0adf04b57e0177e82d5fa",
+      "width": 280,
+      "height": 701
     },
     "output/playwright/r5-standalone-editor-comparison/lite/desktop-kanban-expanded.png": {
-      "sha256": "d3dd0efcb11a31d7cdc43d8e46dfc7afe043b5d7256124744258e79583797a34",
-      "width": 256,
-      "height": 610
+      "sha256": "ba611f9b33ad87e44e52484d4f836ee3be989fa27d50f87677433ed1961e4f4f",
+      "width": 280,
+      "height": 701
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png": {
-      "sha256": "c03169ca4e80291c2cc81dace239e975803ed0e60bcf816f7881b205beb1db30",
+      "sha256": "083605f3fd187cee79837ce59c1ee4ad4fcfe626a5fe0f82c531f6eb1084e596",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png": {
-      "sha256": "9bb1265b6929278d108504eda3339cadccb37d927b3de520805c2708e81cb138",
+      "sha256": "154c6b1aab8e0e8a205f9bcd24aabc3d1077468a731def69050bc1dd657a043a",
       "width": 1440,
       "height": 900
     },
@@ -5953,27 +5953,27 @@
       "height": 794
     },
     "output/playwright/r5-standalone-editor-comparison/lite/mobile-guideline-editor.png": {
-      "sha256": "3045739a1079fab039ec9c4b6d259455372e3e9b51526531d9646c20258959b3",
+      "sha256": "f8e2ca554cb6ff2438b2297ebf72c9a13e1df14be994a76e9a4131d60b866d59",
       "width": 358,
       "height": 794
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png": {
-      "sha256": "12e41dde2016f646467ef59afbc1f9b026f3f14c9802829a68f6f88fd281fc95",
-      "width": 256,
-      "height": 458
+      "sha256": "788f82db599f44c3e0449518c6d64526dd3ff1e121334b3e634afe00c16ed5d7",
+      "width": 280,
+      "height": 549
     },
     "output/playwright/r5-standalone-editor-comparison/lite/mobile-kanban-expanded.png": {
-      "sha256": "12e41dde2016f646467ef59afbc1f9b026f3f14c9802829a68f6f88fd281fc95",
-      "width": 256,
-      "height": 458
+      "sha256": "fa65c6827d98fc1254b1e70cd72c254eeeddc20fa8ed0bb7cad691d149a9dae2",
+      "width": 280,
+      "height": 549
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/mobile-presets.png": {
-      "sha256": "8c754e9db5df8958af1224872de2418b05f3aa61a64d477cb6641c88cf21721f",
+      "sha256": "75bdb82d02f6c24a2b6ebcc4d2d2ba8e93b743eccb023a149f0c385f4bde3f4d",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png": {
-      "sha256": "c46830983b50599126b2442b08d405becb649dc9ddd95bec916ba7046adae8d2",
+      "sha256": "2016fa5bfb6d029ab41a099232893074e6a95547c31b7d4379eb35e1ee95d334",
       "width": 390,
       "height": 844
     },

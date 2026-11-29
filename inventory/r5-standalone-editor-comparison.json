@@ -7,85 +7,121 @@
   "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
   "server": {
     "baseline": {
-      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
     },
     "original_stores_used": false,
     "editions": {
       "baseline": {
-        "url": "http://127.0.0.1:58568",
-        "api_port": 58568,
-        "mcp_port": 58569,
-        "routes": {
-          "/kg-health": {
-            "status": 200,
-            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+        "terminal": {
+          "url": "http://127.0.0.1:57904",
+          "edition": "baseline",
+          "board_id": "5be4962e-3ecf-4cbe-86a5-41cc5f51bc4a",
+          "board_name": "Stage creation fixture",
+          "wheels": {
+            "core": {
+              "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+              "members": 948
+            },
+            "community": {
+              "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+              "members": 432
+            }
           },
-          "/cognitive-action-center": {
-            "status": 200,
-            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-          }
+          "original_stores_used": false
         },
-        "wheels": [
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+        "terminal_record": {
+          "path": "inventory/evidence/standalone-editors/baseline-server.json",
+          "sha256": "4b083552eb7040a9015c4c7b1ac2b37f28e2cebee9032ca861beaf0e0486b2f1"
+        },
+        "after": {
+          "path": "inventory/evidence/standalone-editors/baseline-navigation-after.json",
+          "sha256": "4f3cfdd005f99b8ef79b45bdf73e4be204dca70e0e45ed1fe6a9c652eece8807"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "e512098e-3ad4-42db-a53f-a9238a884614",
+              "name": "My Board"
+            },
+            {
+              "id": "2e70f4e6-d25f-4844-ac93-cec77d1e7b1c",
+              "name": "R5 retained UI fixture"
+            },
+            {
+              "id": "5be4962e-3ecf-4cbe-86a5-41cc5f51bc4a",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 3,
+            "stories": 0,
+            "specs": 1,
+            "cards": 11
           },
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-          }
-        ],
-        "server_log": {
-          "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/baseline-server.log",
-          "sha256": "1c613c8d6efed2ec400d1c2bd82e7214b1a00f3165ed0f03c95b3b75442b37ce"
+          "sqlite_quick_check": "ok"
         }
       },
       "lite": {
-        "url": "http://127.0.0.1:58571",
-        "api_port": 58571,
-        "mcp_port": 58572,
-        "routes": {
-          "/kg-health": {
-            "status": 200,
-            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+        "terminal": {
+          "url": "http://127.0.0.1:57767",
+          "edition": "lite",
+          "board_id": "da623f3d-e4f1-4f0a-a59b-1548bc4c07d0",
+          "board_name": "Stage creation fixture",
+          "wheels": {
+            "lite": {
+              "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+              "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+              "members": 1485
+            }
           },
-          "/cognitive-action-center": {
-            "status": 200,
-            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-          }
+          "original_stores_used": false
         },
-        "wheels": [
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
-          }
-        ],
-        "server_log": {
-          "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/lite-server.log",
-          "sha256": "7c4aef69b91ed841e89f03ed51a4ee482d920fba39d313823e5ee9d3b35834e7"
+        "terminal_record": {
+          "path": "inventory/evidence/standalone-editors/lite-server.json",
+          "sha256": "715052fbfd18ab6015b826ff12139abfe7371a2d844915a24d5ab345f484913a"
+        },
+        "after": {
+          "path": "inventory/evidence/standalone-editors/lite-navigation-after.json",
+          "sha256": "2186be58a1a34eff1bf57de9406409cb3e294e87f6231f547ca77799279815ad"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "0510b120-aba5-460a-a12e-1f8f183dfc23",
+              "name": "My Board"
+            },
+            {
+              "id": "66dd31be-4015-470f-b5e8-04420511a6e3",
+              "name": "R5 retained UI fixture"
+            },
+            {
+              "id": "da623f3d-e4f1-4f0a-a59b-1548bc4c07d0",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 3,
+            "stories": 0,
+            "specs": 1,
+            "cards": 11
+          },
+          "sqlite_quick_check": "ok"
         }
       }
-    },
-    "source_fixture_db_hashes_unchanged": 6
-  },
-  "server_evidence": {
-    "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/server.json",
-    "sha256": "d857655e369743135413648f50814695e6a28893525b53ddeb927f0b7128bccc"
+    }
   },
   "browser": {
     "baseline": {
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/browser-baseline/run.log",
-        "sha256": "4005455a1d201f9ac49b43baee696a4b15c0a6e285ac41fe5a401784c85ec672"
+        "path": "inventory/evidence/standalone-editors/baseline-standalone-final.log",
+        "sha256": "23e3a4776852fe07033e3a0d1430349e1e3297c1d9a84c63f24122eee3c31ba8"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/browser-baseline/exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-      },
-      "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/verify-baseline.js",
-        "sha256": "a336473524fb0075ad1ffabe777891745846cef8e3d537d9e5ca0177d9f11bb1"
+        "path": "inventory/evidence/standalone-editors/baseline-standalone-final.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "observations": {
         "cases": [
@@ -96,20 +132,6 @@
               900
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Permission Presets\" [level=2]",
-              "- heading \"Built-in Presets\" [level=3]",
-              "- heading \"Executor\" [level=4]",
-              "- heading \"Full Control\" [level=4]",
-              "- heading \"QA\" [level=4]",
-              "- heading \"Reporter\" [level=4]",
-              "- heading \"Spec\" [level=4]",
-              "- heading \"Validator\" [level=4]",
-              "- heading \"Custom Presets\" [level=3]",
-              "- heading \"New Preset\" [level=2]",
-              "- heading \"Boards\" [level=2]",
-              "- heading \"My Boards\" [level=3]"
-            ],
             "presetControls": 1,
             "share": 0
           },
@@ -120,20 +142,6 @@
               900
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Permission Presets\" [level=2]",
-              "- heading \"Built-in Presets\" [level=3]",
-              "- heading \"Executor\" [level=4]",
-              "- heading \"Full Control\" [level=4]",
-              "- heading \"QA\" [level=4]",
-              "- heading \"Reporter\" [level=4]",
-              "- heading \"Spec\" [level=4]",
-              "- heading \"Validator\" [level=4]",
-              "- heading \"Custom Presets\" [level=3]",
-              "- heading \"Boards\" [level=2]",
-              "- heading \"My Boards\" [level=3]",
-              "- heading \"Stories\" [level=2]"
-            ],
             "presetControls": 1,
             "share": 0
           },
@@ -144,15 +152,9 @@
               900
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Edit guideline\" [level=2]",
-              "- heading \"New revision\" [level=3]",
-              "- heading \"Semantic metrics\" [level=3]",
-              "- heading \"Confidence\" [level=4]"
-            ],
+            "closedByKeyboard": true,
             "standaloneShareControls": 0,
-            "canAddMetric": 1,
-            "closedByKeyboard": true
+            "canAddMetric": 1
           },
           {
             "label": "desktop-kanban-expanded",
@@ -161,20 +163,20 @@
               900
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Fixture task 01\" [level=4]",
-              "- heading \"Fixture task 02\" [level=4]",
-              "- heading \"Fixture task 03\" [level=4]",
-              "- heading \"Fixture task 04\" [level=4]",
-              "- heading \"Fixture task 05\" [level=4]",
-              "- heading \"Fixture task 06\" [level=4]",
-              "- heading \"Fixture task 07\" [level=4]",
-              "- heading \"Fixture task 08\" [level=4]",
-              "- heading \"Fixture task 09\" [level=4]",
-              "- heading \"Fixture task 10\" [level=4]",
-              "- heading \"Fixture task 11\" [level=4]"
-            ],
             "expandedCount": 11,
+            "headings": [
+              "Fixture task 01",
+              "Fixture task 02",
+              "Fixture task 03",
+              "Fixture task 04",
+              "Fixture task 05",
+              "Fixture task 06",
+              "Fixture task 07",
+              "Fixture task 08",
+              "Fixture task 09",
+              "Fixture task 10",
+              "Fixture task 11"
+            ],
             "collapsedByKeyboard": true
           },
           {
@@ -184,20 +186,6 @@
               844
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Permission Presets\" [level=2]",
-              "- heading \"Built-in Presets\" [level=3]",
-              "- heading \"Executor\" [level=4]",
-              "- heading \"Full Control\" [level=4]",
-              "- heading \"QA\" [level=4]",
-              "- heading \"Reporter\" [level=4]",
-              "- heading \"Spec\" [level=4]",
-              "- heading \"Validator\" [level=4]",
-              "- heading \"Custom Presets\" [level=3]",
-              "- heading \"New Preset\" [level=2]",
-              "- heading \"Boards\" [level=2]",
-              "- heading \"My Boards\" [level=3]"
-            ],
             "presetControls": 1,
             "share": 0
           },
@@ -208,20 +196,6 @@
               844
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Permission Presets\" [level=2]",
-              "- heading \"Built-in Presets\" [level=3]",
-              "- heading \"Executor\" [level=4]",
-              "- heading \"Full Control\" [level=4]",
-              "- heading \"QA\" [level=4]",
-              "- heading \"Reporter\" [level=4]",
-              "- heading \"Spec\" [level=4]",
-              "- heading \"Validator\" [level=4]",
-              "- heading \"Custom Presets\" [level=3]",
-              "- heading \"Boards\" [level=2]",
-              "- heading \"My Boards\" [level=3]",
-              "- heading \"Stories\" [level=2]"
-            ],
             "presetControls": 1,
             "share": 0
           },
@@ -232,15 +206,9 @@
               844
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Edit guideline\" [level=2]",
-              "- heading \"New revision\" [level=3]",
-              "- heading \"Semantic metrics\" [level=3]",
-              "- heading \"Confidence\" [level=4]"
-            ],
+            "closedByKeyboard": true,
             "standaloneShareControls": 0,
-            "canAddMetric": 1,
-            "closedByKeyboard": true
+            "canAddMetric": 1
           },
           {
             "label": "mobile-kanban-expanded",
@@ -249,98 +217,36 @@
               844
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Fixture task 01\" [level=4]",
-              "- heading \"Fixture task 02\" [level=4]",
-              "- heading \"Fixture task 03\" [level=4]",
-              "- heading \"Fixture task 04\" [level=4]",
-              "- heading \"Fixture task 05\" [level=4]",
-              "- heading \"Fixture task 06\" [level=4]",
-              "- heading \"Fixture task 07\" [level=4]",
-              "- heading \"Fixture task 08\" [level=4]",
-              "- heading \"Fixture task 09\" [level=4]",
-              "- heading \"Fixture task 10\" [level=4]",
-              "- heading \"Fixture task 11\" [level=4]"
-            ],
             "expandedCount": 11,
+            "headings": [
+              "Fixture task 01",
+              "Fixture task 02",
+              "Fixture task 03",
+              "Fixture task 04",
+              "Fixture task 05",
+              "Fixture task 06",
+              "Fixture task 07",
+              "Fixture task 08",
+              "Fixture task 09",
+              "Fixture task 10",
+              "Fixture task 11"
+            ],
             "collapsedByKeyboard": true
           }
         ],
-        "fixturePosts": [
-          [
-            "/boards",
-            201
-          ],
-          [
-            "/boards/{id}/specs",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/guidelines",
-            201
-          ]
-        ],
-        "serverErrors": [
-          "503 /api/v1/boards/{id}/runtime/activate"
-        ]
+        "fixturePosts": [],
+        "serverErrors": [],
+        "domainWritesDuringCapture": []
       }
     },
     "lite": {
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/browser-lite/run.log",
-        "sha256": "cc6475aa40fd6761b2556262dbc796acacc2a35a99af24b84be71ba54e1d19dd"
+        "path": "inventory/evidence/standalone-editors/lite-standalone-final.log",
+        "sha256": "e9bf0ef6015818b54aabc1d085586e3ceac857d8456d1eabc2d81d0123fb1f4c"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/browser-lite/exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-      },
-      "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-settled-9ef0047b/verify-lite.js",
-        "sha256": "e0e1da316b334fd45e4d7fd3e374ae4b1665bb2e23d183be9a9fdaab674e8b43"
+        "path": "inventory/evidence/standalone-editors/lite-standalone-final.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "observations": {
         "cases": [
@@ -361,15 +267,9 @@
               900
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Edit guideline\" [level=2]",
-              "- heading \"New revision\" [level=3]",
-              "- heading \"Semantic metrics\" [level=3]",
-              "- heading \"Confidence\" [level=4]"
-            ],
+            "closedByKeyboard": true,
             "standaloneShareControls": 0,
-            "canAddMetric": 0,
-            "closedByKeyboard": true
+            "canAddMetric": 0
           },
           {
             "label": "desktop-kanban-expanded",
@@ -378,20 +278,20 @@
               900
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Fixture task 01\" [level=4]:",
-              "- heading \"Fixture task 02\" [level=4]:",
-              "- heading \"Fixture task 03\" [level=4]:",
-              "- heading \"Fixture task 04\" [level=4]:",
-              "- heading \"Fixture task 05\" [level=4]:",
-              "- heading \"Fixture task 06\" [level=4]:",
-              "- heading \"Fixture task 07\" [level=4]:",
-              "- heading \"Fixture task 08\" [level=4]:",
-              "- heading \"Fixture task 09\" [level=4]:",
-              "- heading \"Fixture task 10\" [level=4]:",
-              "- heading \"Fixture task 11\" [level=4]:"
-            ],
             "expandedCount": 11,
+            "headings": [
+              "Fixture task 01",
+              "Fixture task 02",
+              "Fixture task 03",
+              "Fixture task 04",
+              "Fixture task 05",
+              "Fixture task 06",
+              "Fixture task 07",
+              "Fixture task 08",
+              "Fixture task 09",
+              "Fixture task 10",
+              "Fixture task 11"
+            ],
             "collapsedByKeyboard": true
           },
           {
@@ -411,15 +311,9 @@
               844
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Edit guideline\" [level=2]",
-              "- heading \"New revision\" [level=3]",
-              "- heading \"Semantic metrics\" [level=3]",
-              "- heading \"Confidence\" [level=4]"
-            ],
+            "closedByKeyboard": true,
             "standaloneShareControls": 0,
-            "canAddMetric": 0,
-            "closedByKeyboard": true
+            "canAddMetric": 0
           },
           {
             "label": "mobile-kanban-expanded",
@@ -428,84 +322,28 @@
               844
             ],
             "passed": true,
-            "headings": [
-              "- heading \"Fixture task 01\" [level=4]:",
-              "- heading \"Fixture task 02\" [level=4]:",
-              "- heading \"Fixture task 03\" [level=4]:",
-              "- heading \"Fixture task 04\" [level=4]:",
-              "- heading \"Fixture task 05\" [level=4]:",
-              "- heading \"Fixture task 06\" [level=4]:",
-              "- heading \"Fixture task 07\" [level=4]:",
-              "- heading \"Fixture task 08\" [level=4]:",
-              "- heading \"Fixture task 09\" [level=4]:",
-              "- heading \"Fixture task 10\" [level=4]:",
-              "- heading \"Fixture task 11\" [level=4]:"
-            ],
             "expandedCount": 11,
+            "headings": [
+              "Fixture task 01",
+              "Fixture task 02",
+              "Fixture task 03",
+              "Fixture task 04",
+              "Fixture task 05",
+              "Fixture task 06",
+              "Fixture task 07",
+              "Fixture task 08",
+              "Fixture task 09",
+              "Fixture task 10",
+              "Fixture task 11"
+            ],
             "collapsedByKeyboard": true
           }
         ],
-        "fixturePosts": [
-          [
-            "/boards",
-            201
-          ],
-          [
-            "/boards/{id}/specs",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/cards",
-            201
-          ],
-          [
-            "/boards/{id}/guidelines",
-            201
-          ]
-        ],
+        "fixturePosts": [],
         "serverErrors": [
           "503 /api/v1/boards/{id}/runtime/activate"
-        ]
+        ],
+        "domainWritesDuringCapture": []
       }
     }
   },
@@ -520,7 +358,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png",
-        "sha256": "11b67f8f81db4001bd2af5464b3678e22fd27158a102b85ebc01d0e0929fdc93",
+        "sha256": "3a4ecfc3c9d5903a77bb231efcee83d9bc339c820bacb4e00a9fd8353c472ac9",
         "size": [
           1280,
           846
@@ -528,13 +366,13 @@
       },
       "lite": {
         "path": "output/playwright/r5-standalone-editor-comparison/lite/desktop-guideline-editor.png",
-        "sha256": "6a49768861d3e8bbd484472f59d57e6bcc62a112dd5fc1e9ee684bcc79784e66",
+        "sha256": "eabee184d0234ef6128e812b48730d9b582e0fb554c3b367151013df2c7d0029",
         "size": [
           1280,
           846
         ]
       },
-      "changed_pixels": 294454,
+      "changed_pixels": 294544,
       "bounds_xyxy": [
         344,
         130,
@@ -553,22 +391,27 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png",
-        "sha256": "d3dd0efcb11a31d7cdc43d8e46dfc7afe043b5d7256124744258e79583797a34",
+        "sha256": "f3fdea0f615dc58eafe4631c1946254281c02b2380d0adf04b57e0177e82d5fa",
         "size": [
-          256,
-          610
+          280,
+          701
         ]
       },
       "lite": {
         "path": "output/playwright/r5-standalone-editor-comparison/lite/desktop-kanban-expanded.png",
-        "sha256": "d3dd0efcb11a31d7cdc43d8e46dfc7afe043b5d7256124744258e79583797a34",
+        "sha256": "ba611f9b33ad87e44e52484d4f836ee3be989fa27d50f87677433ed1961e4f4f",
         "size": [
-          256,
-          610
+          280,
+          701
         ]
       },
-      "changed_pixels": 0,
-      "bounds_xyxy": null
+      "changed_pixels": 37539,
+      "bounds_xyxy": [
+        12,
+        156,
+        266,
+        689
+      ]
     },
     "desktop-presets": {
       "viewport": [
@@ -580,7 +423,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png",
-        "sha256": "c03169ca4e80291c2cc81dace239e975803ed0e60bcf816f7881b205beb1db30",
+        "sha256": "083605f3fd187cee79837ce59c1ee4ad4fcfe626a5fe0f82c531f6eb1084e596",
         "size": [
           1440,
           900
@@ -598,7 +441,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
-        "sha256": "9bb1265b6929278d108504eda3339cadccb37d927b3de520805c2708e81cb138",
+        "sha256": "154c6b1aab8e0e8a205f9bcd24aabc3d1077468a731def69050bc1dd657a043a",
         "size": [
           1440,
           900
@@ -623,17 +466,17 @@
       },
       "lite": {
         "path": "output/playwright/r5-standalone-editor-comparison/lite/mobile-guideline-editor.png",
-        "sha256": "3045739a1079fab039ec9c4b6d259455372e3e9b51526531d9646c20258959b3",
+        "sha256": "f8e2ca554cb6ff2438b2297ebf72c9a13e1df14be994a76e9a4131d60b866d59",
         "size": [
           358,
           794
         ]
       },
-      "changed_pixels": 63905,
+      "changed_pixels": 48382,
       "bounds_xyxy": [
-        0,
-        39,
-        358,
+        24,
+        23,
+        333,
         793
       ]
     },
@@ -648,22 +491,27 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png",
-        "sha256": "12e41dde2016f646467ef59afbc1f9b026f3f14c9802829a68f6f88fd281fc95",
+        "sha256": "788f82db599f44c3e0449518c6d64526dd3ff1e121334b3e634afe00c16ed5d7",
         "size": [
-          256,
-          458
+          280,
+          549
         ]
       },
       "lite": {
         "path": "output/playwright/r5-standalone-editor-comparison/lite/mobile-kanban-expanded.png",
-        "sha256": "12e41dde2016f646467ef59afbc1f9b026f3f14c9802829a68f6f88fd281fc95",
+        "sha256": "fa65c6827d98fc1254b1e70cd72c254eeeddc20fa8ed0bb7cad691d149a9dae2",
         "size": [
-          256,
-          458
+          280,
+          549
         ]
       },
-      "changed_pixels": 0,
-      "bounds_xyxy": null
+      "changed_pixels": 6,
+      "bounds_xyxy": [
+        72,
+        546,
+        75,
+        548
+      ]
     },
     "mobile-presets": {
       "viewport": [
@@ -675,7 +523,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-presets.png",
-        "sha256": "8c754e9db5df8958af1224872de2418b05f3aa61a64d477cb6641c88cf21721f",
+        "sha256": "75bdb82d02f6c24a2b6ebcc4d2d2ba8e93b743eccb023a149f0c385f4bde3f4d",
         "size": [
           390,
           844
@@ -693,7 +541,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png",
-        "sha256": "c46830983b50599126b2442b08d405becb649dc9ddd95bec916ba7046adae8d2",
+        "sha256": "2016fa5bfb6d029ab41a099232893074e6a95547c31b7d4379eb35e1ee95d334",
         "size": [
           390,
           844
@@ -712,16 +560,22 @@
       "inventory/r5-ui-bundle-module-verification.json"
     ],
     "retained_component_tests": {
-      "passed": 22,
+      "passed": 28,
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-9ef0047b/standalone-regression.xml",
-        "sha256": "76ca72f6e19ed07f540cced816155dcfb35854bb03b77fbad02a77f112f3b528"
+        "path": "inventory/evidence/standalone-editors/permission-tests.xml",
+        "sha256": "6630ebbbb12cefa899d8c54bd7831c9e4a7e3a2c5adfac09fd48a15ad8ea53f3"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/standalone-ui-9ef0047b/standalone-regression.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/standalone-editors/permission-tests.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     }
   },
-  "comparison": "Unmasked RGB, cropped to the dialog or Kanban column for paired views; full viewport for the tagged Presets surfaces."
+  "comparison": "Unmasked RGB, cropped to the dialog or Kanban column for paired views; full viewport for the tagged Presets surfaces.",
+  "runner": "scripts/replay_lite_standalone_editors.js",
+  "visual_observations": {
+    "desktop-kanban-expanded": "Community displayed Updating - previous generation below card progress. Lite did not show that status during the capture.",
+    "mobile-kanban-expanded": "Six pixels differ near the bottom of the column crop.",
+    "guideline-editor": "Community provides custom metric authoring. Lite retains system-owned Confidence and the context-only guideline."
+  }
 }
