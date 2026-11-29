@@ -131,6 +131,11 @@ focus to the cancellation and Excalidraw launchers and to Close spec
 after dismissing planning validation. Both fixtures retained their Specs
 and validation records. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
 
+Strict inventory verification passed the Spec dialog comparison and
+reached the missing server record for the paired first-access Terms
+and Guideline configuration comparison.
+[Terms and Guideline capture record](inventory/r5-terms-guideline-configuration.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.
