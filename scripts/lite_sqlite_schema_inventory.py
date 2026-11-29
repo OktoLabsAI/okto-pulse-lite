@@ -5,7 +5,10 @@ from contextlib import closing
 import csv
 from hashlib import sha256
 import json
+from pathlib import Path
 import sqlite3
+from tempfile import NamedTemporaryFile
+from zipfile import ZipFile
 
 from verify_lite_standard_followups import require, verify_file
 
@@ -64,25 +67,36 @@ def sqlite_matrix_rows(inventory):
     ]
 
 
+def inspect_schema(connection, name):
+    version, = connection.execute("PRAGMA main.user_version").fetchone()
+    app_id, = connection.execute("PRAGMA main.application_id").fetchone()
+    integrity = connection.execute("PRAGMA quick_check").fetchall()
+    foreign_keys = connection.execute("PRAGMA foreign_key_check").fetchall()
+    objects = [list(row) for row in connection.execute(
+        "SELECT type, name, tbl_name, sql FROM main.sqlite_schema "
+        "WHERE name NOT GLOB 'sqlite_*' ORDER BY type, name",
+    )]
+    require(app_id == 0x4F50554C and integrity == [("ok",)] and not foreign_keys,
+            f"Invalid SQLite fixture {name}")
+    digest = sha256(json.dumps(objects, ensure_ascii=True).encode()).hexdigest()
+    return {"version": version, "sha256": digest, "objects": len(objects)}, objects
+
+
 def inspect_disposable_schema(database):
     original = sha256(database.read_bytes()).hexdigest()
     for suffix in ("-wal", "-journal"):
         sidecar = database.with_name(database.name + suffix)
         require(not sidecar.exists() or not sidecar.stat().st_size, f"Uncheckpointed SQLite fixture: {database.name}")
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro&immutable=1", uri=True)) as connection:
-        version, = connection.execute("PRAGMA main.user_version").fetchone()
-        app_id, = connection.execute("PRAGMA main.application_id").fetchone()
-        integrity = connection.execute("PRAGMA quick_check").fetchall()
-        foreign_keys = connection.execute("PRAGMA foreign_key_check").fetchall()
-        objects = [list(row) for row in connection.execute(
-            "SELECT type, name, tbl_name, sql FROM main.sqlite_schema "
-            "WHERE name NOT GLOB 'sqlite_*' ORDER BY type, name",
-        )]
-    require(app_id == 0x4F50554C and integrity == [("ok",)] and not foreign_keys,
-            f"Invalid SQLite fixture {database.name}")
+        schema = inspect_schema(connection, database.name)
     require(sha256(database.read_bytes()).hexdigest() == original, f"SQLite fixture changed: {database.name}")
-    digest = sha256(json.dumps(objects, ensure_ascii=True).encode()).hexdigest()
-    return {"version": version, "sha256": digest, "objects": len(objects)}, objects
+    return schema
+
+
+def read_storage_artifact(archive, proof):
+    data = archive.read(proof["member"])
+    require(sha256(data).hexdigest() == proof["sha256"], f"Changed SQLite evidence: {proof['member']}")
+    return data
 
 
 def verify_sqlite_schema_inventory(root, descriptors, matrix, entries, *, verify_artifacts):
@@ -132,21 +146,41 @@ def verify_sqlite_schema_inventory(root, descriptors, matrix, entries, *, verify
         require(capture["schema"] == {"version": version, **replay["contracts"][str(version)]},
                 f"SQLite object capture disagrees with the contract for {name}")
     if verify_artifacts:
-        manifest = verify_file(root, latest["release_qualification"]["installation_smoke"]["manifest"])
-        backup = verify_file(root, captures["backup"]["database"])
-        require(backup == manifest.parent / "home/data/pulse.db"
-                and captures["backup"]["database"]["sha256"] == read_json(manifest)["sha256"]["data/pulse.db"],
-                "Backed up SQLite census disagrees with the full backup manifest")
-        pinned = {(kind, name): (table, sql) for kind, name, table, sql in catalog["schema_objects"]}
-        for name, capture in captures.items():
-            observed, objects = inspect_disposable_schema(verify_file(root, capture["database"]))
-            require(observed == capture["schema"], f"The archived schema does not match {name}")
-            current = {(kind, name): (table, sql) for kind, name, table, sql in objects}
-            require(all(current.get(key) == value for key, value in pinned.items()),
-                    f"A pinned SQLite definition changed in {name}")
-            added = {schema_identity("lite", kind, key): (table, sha256(sql.encode()).hexdigest())
-                     for (kind, key), (table, sql) in current.items() if (kind, key) not in pinned}
-            expected = {identity: (row["table"], row["sql_sha256"]) for identity, row in indexed.items()
-                        if row["introduced_in"] and int(row["introduced_in"]) <= observed["version"]}
-            require(added == expected, f"SQLite additions differ from the authorized objects in {name}")
+        require(report["artifact_bundle"] == migration["artifact_bundle"], "The SQLite reports cite different archives")
+        with ZipFile(verify_file(root, report["artifact_bundle"])) as archive:
+            smoke = report["backup_smoke"]
+            manifest = json.loads(read_storage_artifact(archive, smoke["manifest"]))
+            result = json.loads(read_storage_artifact(archive, smoke["result"]))
+            upload = read_storage_artifact(archive, smoke["restored_upload"])
+            backup = captures["backup"]["database"]
+            require(manifest["database"] == "data/pulse.db"
+                    and backup["member"] == "smoke/backup/home/data/pulse.db"
+                    and backup["sha256"] == manifest["sha256"][manifest["database"]]
+                    and sha256(upload).hexdigest() == manifest["sha256"]["uploads/local-smoke-fixture.bin"]
+                    and result["provenance"]["wheel_sha256"] == replay["wheel"]["sha256"]
+                    and result["runtime"]["tools"] == 19 and result["runtime"]["resources"] == 8
+                    and result["backup_source_files"] == len(manifest["sha256"])
+                    and all(result[key] for key in ("init", "restart", "preserved_unmarked_store",
+                                                    "sqlite_backup_verified", "full_backup_verified", "full_backup_restored")),
+                    "SQLite capture differs from the verified backup and restore manifest")
+            pinned = {(kind, name): (table, sql) for kind, name, table, sql in catalog["schema_objects"]}
+            for name, capture in captures.items():
+                data = read_storage_artifact(archive, capture["database"])
+                # SQLite WAL headers require a file even for a checkpointed snapshot.
+                with NamedTemporaryFile(suffix=".db", delete=False) as stream:
+                    temporary = Path(stream.name)
+                    stream.write(data)
+                try:
+                    observed, objects = inspect_disposable_schema(temporary)
+                finally:
+                    temporary.unlink()
+                require(observed == capture["schema"], f"The archived schema does not match {name}")
+                current = {(kind, name): (table, sql) for kind, name, table, sql in objects}
+                require(all(current.get(key) == value for key, value in pinned.items()),
+                        f"A pinned SQLite definition changed in {name}")
+                added = {schema_identity("lite", kind, key): (table, sha256(sql.encode()).hexdigest())
+                         for (kind, key), (table, sql) in current.items() if (kind, key) not in pinned}
+                expected = {identity: (row["table"], row["sql_sha256"]) for identity, row in indexed.items()
+                            if row["introduced_in"] and int(row["introduced_in"]) <= observed["version"]}
+                require(added == expected, f"SQLite additions differ from the authorized objects in {name}")
     return {"by_disposition": metrics, "database_captures": len(captures), "rows": len(indexed)}

@@ -54,7 +54,9 @@ from lite_baseline_matrix import (
 )
 from lite_relational_domain_inventory import verify_relational_domain
 from lite_grafx_schema_inventory import schema_rows as grafx_schema_rows, verify_grafx_schema_inventory
-from lite_sqlite_schema_inventory import PREFIX as SQLITE_SCHEMA_PREFIX, schema_descriptors, verify_sqlite_schema_inventory
+from lite_sqlite_schema_inventory import (
+    PREFIX as SQLITE_SCHEMA_PREFIX, read_storage_artifact, schema_descriptors, verify_sqlite_schema_inventory,
+)
 from lite_relocate_sources import transform
 from lite_pydantic_inventory import compare_openapi_models, scan_pydantic_models
 from lite_typing_inventory import OPTIONAL_PORT_PARAMETERS, TYPING_KINDS, optional_port_extension, scan_typing_contracts
@@ -587,32 +589,14 @@ def verify_storage_migration_chain(root, matrix, entries, *, verify_artifacts):
             require_fields(edition, step, {"schema": replay["contracts"][str(step["to"])], "installation_switched": False})
             if step["from"] >= 408 and (step["delta"]["removed"] or step["delta"]["modified"]):
                 raise ValueError("A Lite copy upgrade changed a predecessor SQLite object")
-            if verify_artifacts:
-                log = json.loads(verify_file(root, step["log"]).read_bytes())
-                receipt = json.loads(log["stdout"])
-                require_fields("Public storage CLI", log, {"exit": 0})
-                require_fields("Migration receipt", receipt, {"source_schema_version": step["from"],
-                               "target_schema_version": step["to"], "target_schema_sha256": step["schema"]["sha256"],
-                               "preserved_tables_sha256": step["preservation_sha256"],
-                               "source_database_unchanged": True, "installation_switched": False})
-                if len(receipt["preserved_tables"]) != step["preserved_tables"]:
-                    raise ValueError("Preserved table count differs from the CLI receipt")
-                verify_file(root, step["output_database"])
         reasons = {"existing-output": "unused_output_file_required", "same-file": "unused_output_file_required",
                    "current-format": "source_version"}
         same_ids(f"{edition} migration rejections", reasons, observed["rejections"])
         for case, reason in reasons.items():
             rejection = observed["rejections"][case]
             require_fields(case, rejection, {"exit": 2, "reason": reason})
-            if verify_artifacts:
-                log = json.loads(verify_file(root, rejection["log"]).read_bytes())
-                if log["exit"] != 2 or reason not in log["stderr"]:
-                    raise ValueError(f"Unexpected CLI rejection for {edition} {case}")
     if verify_artifacts:
-        if json.loads(verify_file(root, report["runtime"]).read_bytes()) != replay:
-            raise ValueError("Raw storage migration chronology differs from the inventory")
-        for proof in (report["wheel"], report["runner"], replay["fixture_database"], *replay["tagged_wheels"]):
-            verify_file(root, proof)
+        verify_storage_migration_artifacts(root, report)
     paired = replay["paired_migrations"]
     if [row["from"] for row in paired] != [405, 406, 407]:
         raise ValueError("Missing a paired tagged storage migration")
@@ -627,6 +611,43 @@ def verify_storage_migration_chain(root, matrix, entries, *, verify_artifacts):
             raise ValueError("Unexplained retained-row differences in the tagged and Lite migration chains")
     return {"formats": len(replay["contracts"]), "tagged_steps": 3, "lite_steps": 6,
             "rejected_writes": 6, "linked_source_files": len(ids)}
+
+
+def verify_storage_migration_artifacts(root, report):
+    replay = report["replay"]
+    release = json.loads((root / PROGRESS_PAGINATION).read_bytes())
+    require_fields("Installed migration replay", replay, {"wheel_source_commit": release["source_commit"]})
+    require_fields("Installed migration wheel", replay["wheel"], {"sha256": release["wheel"]["sha256"]})
+    for proof in (replay["wheel"], *replay["tagged_wheels"]):
+        verify_file(root, proof)
+    runner = (root / report["runner"]["path"]).read_text(encoding="utf-8")
+    if sha256(runner.encode()).hexdigest() != report["runner"]["sha256_lf"]:
+        raise ValueError("The native storage replay runner changed")
+    with ZipFile(verify_file(root, report["artifact_bundle"])) as archive:
+        if json.loads(read_storage_artifact(archive, report["runtime"])) != replay:
+            raise ValueError("Raw storage migration chronology differs from the inventory")
+        read_storage_artifact(archive, replay["fixture_database"])
+        for edition, observed in replay["public_cli_runs"].items():
+            prior = replay["fixture_database"]
+            for step in observed["steps"]:
+                log = json.loads(read_storage_artifact(archive, step["log"]))
+                receipt = json.loads(log["stdout"])
+                require_fields("Public storage CLI", log, {"exit": 0})
+                require_fields("Migration receipt", receipt, {
+                    "source_schema_version": step["from"], "target_schema_version": step["to"],
+                    "target_schema_sha256": step["schema"]["sha256"],
+                    "preserved_tables_sha256": step["preservation_sha256"],
+                    "source_database_unchanged": True, "installation_switched": False,
+                })
+                if (len(receipt["preserved_tables"]) != step["preserved_tables"]
+                        or prior["sha256"] != step["source_sha256_before_after"]):
+                    raise ValueError("The native receipt differs from the predecessor or retained table census")
+                prior = step["output_database"]
+                read_storage_artifact(archive, prior)
+            for case, rejection in observed["rejections"].items():
+                log = json.loads(read_storage_artifact(archive, rejection["log"]))
+                if log["exit"] != 2 or rejection["reason"] not in log["stderr"]:
+                    raise ValueError(f"Unexpected CLI rejection for {edition} {case}")
 
 
 def analytics_route_bindings(source: bytes) -> set[tuple[str, str, str]]:

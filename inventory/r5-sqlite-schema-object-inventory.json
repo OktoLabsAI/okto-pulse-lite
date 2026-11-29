@@ -22,8 +22,8 @@
   "databases": {
     "tagged": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/tagged/version408.db",
-        "sha256": "053390221802c15daa328871ea57615da3888069de4ebb56d4c833a69fb06601"
+        "member": "migrations/tagged/version408.db",
+        "sha256": "03000daccfdbe3cabca83ef5407d4e5f52aeda1470f34aff21dfe730c572a070"
       },
       "schema": {
         "version": 408,
@@ -33,8 +33,8 @@
     },
     "408": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version408.db",
-        "sha256": "aa8852f0857259c2d2041740a1d54276bb1a4e8887cb15da8fda78d2e8c9043e"
+        "member": "migrations/lite/version408.db",
+        "sha256": "595a48d3178fe66b825ec4b61968c746d9b43002d07655951ff0ba9812a61111"
       },
       "schema": {
         "version": 408,
@@ -44,8 +44,8 @@
     },
     "409": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version409.db",
-        "sha256": "9510b9d1d5bd2515ca093dd28d0cc387caee50f3f793eb651b3da99492daa556"
+        "member": "migrations/lite/version409.db",
+        "sha256": "6afff548802482a77acbf6386fa33d497738ffc050f4fc7ba1088b3d0589bfa0"
       },
       "schema": {
         "version": 409,
@@ -55,8 +55,8 @@
     },
     "410": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version410.db",
-        "sha256": "6be427ab83a7925e67ebc77ef594391ba3a7987facdb0bb3a9377b8510138a4c"
+        "member": "migrations/lite/version410.db",
+        "sha256": "313d9a9f853479a83bc358630d145918f6cc3986cc7d990ee24e02a155280661"
       },
       "schema": {
         "version": 410,
@@ -66,8 +66,8 @@
     },
     "411": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/storage-chain-37e4b8a5-02/lite/version411.db",
-        "sha256": "3bfd0e602e6cf12886d18cf3195ac3adc263014eb75543bfd95bcb44178047a1"
+        "member": "migrations/lite/version411.db",
+        "sha256": "cbdd2af1c9ff5f1536185656499f5644b98234c60098e0d1e98ee3b30cae955d"
       },
       "schema": {
         "version": 411,
@@ -77,8 +77,8 @@
     },
     "initialized": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/serve-home/data/pulse.db",
-        "sha256": "88b0e4b14c902a8b526b77cd3a0111d98ac2e46a18287656c1ff7a5546be1133"
+        "member": "smoke/initialized/pulse.db",
+        "sha256": "0926fe581524dc06da75bd20557e036ce100e21279debdd93e97e89f78333bee"
       },
       "schema": {
         "version": 411,
@@ -88,8 +88,8 @@
     },
     "backup": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/backups/complete/home/data/pulse.db",
-        "sha256": "ccfcb50ae53c8132d89ac06840ae91c85f1341703040b29106c874c484993e8d"
+        "member": "smoke/backup/home/data/pulse.db",
+        "sha256": "39946f113e501c95afe51ee81d07c02652141be10bfd462a758b4be97c8e5eae"
       },
       "schema": {
         "version": 411,
@@ -99,8 +99,8 @@
     },
     "restored": {
       "database": {
-        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/recovered-home/data/pulse.db",
-        "sha256": "30f99310985cd3639cd7e52e1e07d11967d2753af5f0b0a2673a1545ae671fcc"
+        "member": "smoke/restored/pulse.db",
+        "sha256": "27b068636a7d8e3ad07f4ab0d0a2eb2abd8b606c2384eb3fc5f8bbda18847099"
       },
       "schema": {
         "version": 411,
@@ -108,5 +108,23 @@
         "objects": 1058
       }
     }
+  },
+  "backup_smoke": {
+    "manifest": {
+      "member": "smoke/backup/manifest.json",
+      "sha256": "75ecbf0eb785407fe05f354617de5c6e78915b3c5c4f4e8e0a2cabf6a7a0948c"
+    },
+    "result": {
+      "member": "smoke/result.json",
+      "sha256": "b4ed7c697692d022a478651fa1443a963e9036e6edccbd696d912ae260871e32"
+    },
+    "restored_upload": {
+      "member": "smoke/restored/local-smoke-fixture.bin",
+      "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+    }
+  },
+  "artifact_bundle": {
+    "path": "inventory/evidence/storage-replay/sqlite-replay.zip",
+    "sha256": "91a094015c3d8b557e668dd2ed5c9ecf46c139ce3015460d0c7e941c467e6a8b"
   }
 }

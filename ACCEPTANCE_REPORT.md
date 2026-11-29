@@ -24,8 +24,19 @@ The keyboard import replay in Excalidraw also has fresh captures,
 observations and test results in the repository. Both native imports
 retained their diagram metadata and JSON payload after restart. The
 strict inventory verification passes the recovered Story and Excalidraw
-sections and now stops on a missing SQLite backup manifest from the
-previous installation smoke run.
+sections.
+
+The installed tagged and Lite CLIs replayed all nine SQLite copy
+migrations from the pinned 0.4.2 schema. Six rejection checks preserved
+their source and output paths. The qualified Lite wheel also verified a
+full backup of 1,789 files and restarted with the restored copy. The
+SQLite verifier checked eight archived databases against 1,043 tagged
+schema definitions and 15 authorized additions. The archive contains
+disposable databases, native migration receipts and the backup manifest.
+The strict inventory check passed the SQLite schema section and stopped
+at the missing Grafx schema replay runner.
+[Migration evidence](inventory/r5-installed-storage-migration-chain.json) ·
+[Schema and backup evidence](inventory/r5-sqlite-schema-object-inventory.json).
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
