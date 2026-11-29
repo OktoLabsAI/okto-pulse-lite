@@ -256,13 +256,17 @@ def verify_dialog_analytics_captures(root, catalog, screenshots, entries, *, ver
     report = read_json(root / DIALOG_ANALYTICS_CAPTURES)
     pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
     release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    stage = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
     server = report["server"]
     require(report["baseline"] == server["baseline"] == pinned and server["original_stores_used"] is False
-            and server["source_fixture_db_hashes_unchanged"] > 0 and report["lite_source_commit"] == release["source_commit"]
-            and server["editions"]["lite"]["wheels"] == [release["wheel"]],
+            and report["lite_source_commit"] == stage["lite_source_commit"] == release["source_commit"]
+            and stage["lite_wheel"]["sha256"] == release["wheel"]["sha256"]
+            and server["editions"].keys() == report["browser"].keys() == {"baseline", "lite"},
             "Dialog and Analytics captures used different source or storage")
-    views = {"onboarding", "create-board", "canonical-coverage", "delivery-intelligence",
-             "flow-health", "kg-effectiveness", "bug-clusters"}
+    views = {"onboarding": "Welcome to Okto Pulse", "create-board": "New Board",
+             "canonical-coverage": "Coverage & Traceability", "delivery-intelligence": "Delivery Intelligence",
+             "flow-health": "Flow Health & Governed Rework", "kg-effectiveness": "KG Health & Cognitive Effectiveness",
+             "bug-clusters": "Bug clusters"}
     sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
     pairs = report["pairs"]
     require(pairs.keys() == {f"{size}-{view}" for size in sizes for view in views},
@@ -271,6 +275,8 @@ def verify_dialog_analytics_captures(root, catalog, screenshots, entries, *, ver
     require(len(bound) == len(views)
             and bound == {identity for identity, row in entries.items() if DIALOG_ANALYTICS_CAPTURES in row["evidence"]},
             "Dialog and Analytics evidence does not match the inventory links")
+    observed = {edition: {case["label"]: case for case in run["observations"]["cases"]}
+                for edition, run in report["browser"].items()}
     for label, pair in pairs.items():
         size, view = label.split("-", 1)
         group = "dialogs" if view in {"onboarding", "create-board"} else "analytics"
@@ -285,26 +291,53 @@ def verify_dialog_analytics_captures(root, catalog, screenshots, entries, *, ver
             width, height = image["size"]
             require(screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
                     f"Screenshot index differs for {edition} {label}")
-            case = report["browser"][edition][group]["cases"][label]
-            require(case["passed"] is True and case["viewport"] == sizes[size] and case["theme"] == "light",
+            case = observed[edition][label]
+            require(case["passed"] is True and case["viewport"] == sizes[size] and case["theme"] == "light"
+                    and case["document_status"] == 200 and views[view] in case["headings"],
                     f"Browser capture did not settle for {edition} {label}")
             if group == "analytics":
                 require(case["path"] == f"/analytics/boards/{{id}}/{view}"
-                        and case["document_status"] == 200 and not case["alerts"],
+                        and case["board"] == "My Board" and case["stage"] == "page" and case["alerts"] == [],
                         f"Native Analytics view failed for {edition} {label}")
+            else:
+                require(case["path"] == "/" and case["stage"] == "modal",
+                        f"Native modal failed for {edition} {label}")
+                if view == "create-board":
+                    require(case["submitted"] is False and case["fields"] == report["fixture"]["form_fields"],
+                            f"Create Board used different input or submitted the form: {edition} {label}")
+    runner = "scripts/replay_lite_dialog_analytics.js"
     if verify_artifacts:
-        require(read_json(verify_file(root, report["server_evidence"])) == server, "The paired server record changed")
-        for edition, runs in report["browser"].items():
-            for run in runs.values():
-                log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
-                observed = json.loads(log[1])
-                expected = {case["label"]: case for case in observed["cases"] if case["label"] in run["cases"]}
-                require(log[0] == "### Result" and expected == run["cases"]
-                        and all(observed[key] == run[key] for key in ("writes", "server_errors")),
-                        f"The {edition} dialog and Analytics observations changed")
-                verify_file(root, run["runner"])
-                require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
-                        f"The {edition} browser replay failed")
+        require(report["runner"] == runner, "Dialog and Analytics evidence cites a different browser runner")
+        script = (root / runner).read_text(encoding="utf-8").rstrip()
+    wheels = {"baseline": stage["tagged_wheels"], "lite": {"lite": stage["lite_wheel"]}}
+    for edition, run in report["browser"].items():
+        fixture = server["editions"][edition]
+        terminal, observations = fixture["terminal"], run["observations"]
+        require(terminal["edition"] == edition and terminal["original_stores_used"] is False
+                and terminal["wheels"].keys() == wheels[edition].keys()
+                and all({key: item[key] for key in ("path", "sha256")} == wheels[edition][name] and item["members"] > 0
+                        for name, item in terminal["wheels"].items())
+                and fixture["storage"]["sqlite_quick_check"] == "ok"
+                and any(board["name"] == "My Board" for board in fixture["storage"]["boards"]),
+                f"Unexpected {edition} Analytics installation or storage")
+        require(len(observations["cases"]) == len(pairs) and observed[edition].keys() == pairs.keys()
+                and observations["writes"] == observations["server_errors"] == []
+                and set(observations["activation_errors"]) <= {"503 /api/v1/boards/{id}/runtime/activate"},
+                f"The {edition} dialog and Analytics replay recorded unexpected traffic")
+        if verify_artifacts:
+            before = read_json(verify_file(root, fixture["before"]))
+            after = read_json(verify_file(root, fixture["after"]))
+            require(read_json(verify_file(root, fixture["terminal_record"])) == terminal
+                    and before["storage"] == after["storage"] == fixture["storage"],
+                    f"The {edition} Analytics fixture evidence changed")
+            log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig")
+            heading, result, code = log.split("\n", 2)
+            require(heading == "### Result" and json.loads(result) == observations
+                    and code.startswith(f"### Ran Playwright code\n```js\nawait ({script}\n)(page);\n```\n")
+                    and verify_file(root, run["exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The {edition} dialog and Analytics browser replay changed or failed")
+            for wheel in wheels[edition].values():
+                verify_file(root, wheel)
     return {"pairs": len(pairs), "identical_pairs": sum(pair["changed_pixels"] == 0 for pair in pairs.values()),
             "rendered_declarations": len(bound), "archived_bindings": len(report["archives"])}
 

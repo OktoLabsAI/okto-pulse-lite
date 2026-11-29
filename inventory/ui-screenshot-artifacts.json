@@ -5778,142 +5778,142 @@
       "height": 816
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-bug-clusters.png": {
-      "sha256": "175a90cba0572a4f531fccb9ba909e409f97c9e154e9186753f0e27e2b16fdab",
+      "sha256": "06ecf42e5532daf9c4cc8b69f77b43aa9ec92a1df2d07e9506586f939e962983",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-bug-clusters.png": {
-      "sha256": "175a90cba0572a4f531fccb9ba909e409f97c9e154e9186753f0e27e2b16fdab",
+      "sha256": "06ecf42e5532daf9c4cc8b69f77b43aa9ec92a1df2d07e9506586f939e962983",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-canonical-coverage.png": {
-      "sha256": "0cffc716d81e13bf91ab59208f45775b9a920e05de05ceb2494f11b63ef375b1",
+      "sha256": "7f7304c3d875286c2afa06bf7253efa029007aaf4f4f686dcfda7c26f4f2c5f6",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-canonical-coverage.png": {
-      "sha256": "0cffc716d81e13bf91ab59208f45775b9a920e05de05ceb2494f11b63ef375b1",
+      "sha256": "7f7304c3d875286c2afa06bf7253efa029007aaf4f4f686dcfda7c26f4f2c5f6",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png": {
-      "sha256": "16995f1f12ed7770c21d08eb0a15592d8423b122b8e6d7634395def99a45b822",
+      "sha256": "e8891cfce856336f40a449e65786699390ae4b6343d2171758657587a1f66506",
       "width": 896,
       "height": 810
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-create-board.png": {
-      "sha256": "16995f1f12ed7770c21d08eb0a15592d8423b122b8e6d7634395def99a45b822",
+      "sha256": "e8891cfce856336f40a449e65786699390ae4b6343d2171758657587a1f66506",
       "width": 896,
       "height": 810
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-delivery-intelligence.png": {
-      "sha256": "5692a9f887c2f6b17cebfd7e39f7a145a144a53a13894f90a1f69cfe411ca445",
+      "sha256": "edf2fab86174f177e577a8b17c6c0a13f899913209467409783ffa344f72c58f",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-delivery-intelligence.png": {
-      "sha256": "5692a9f887c2f6b17cebfd7e39f7a145a144a53a13894f90a1f69cfe411ca445",
+      "sha256": "edf2fab86174f177e577a8b17c6c0a13f899913209467409783ffa344f72c58f",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-flow-health.png": {
-      "sha256": "d60af1f764db440c23793424e5c60ed2ce19cbcd0ecd701da17a6b756adfae83",
+      "sha256": "418807593794d54a9fda7eb2a7ba483ec7de9714d759366c5a734c00a64f25c9",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-flow-health.png": {
-      "sha256": "cb43b847232ee5b08cc881cceb909efd0647363c295635c473e8fb0ae3de5819",
+      "sha256": "6dbbf2e08f5e3a953dd92cb3c64ade409ecef7e44c693be9cd508bff6115be18",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-kg-effectiveness.png": {
-      "sha256": "feb839faca61b4cf22900c6a21fd9cea1fed47b3440a26c776e4bf51c5a1157c",
+      "sha256": "f16fe292c0f247c86972f58a5c0267ab63d05ab658dd023c480215b586419088",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-kg-effectiveness.png": {
-      "sha256": "437a53a199768fb9fee8573f2376be9797ba3fafadeaf8905974ad7ed342d1cd",
+      "sha256": "87b9aa498baad591c5280d702ae8e3a778d20d4249c144bbeb130d2044c7ace0",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png": {
-      "sha256": "27720b4c24016f7c5c2802e2efa7591243721534f2c5f5908e46cf9c6b9d8cee",
+      "sha256": "1a56c18f629c36eccf889048b731ead56d7dbbc151473b6a34452d56c7b9b3eb",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/lite/desktop-onboarding.png": {
-      "sha256": "2073f610a883ba2a64c8d5aa82bde973e6a6b9e2ee9cbda8c8e3bfbb9bd8d18f",
+      "sha256": "1a56c18f629c36eccf889048b731ead56d7dbbc151473b6a34452d56c7b9b3eb",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-bug-clusters.png": {
-      "sha256": "d8d57baeb0dbe99ec00e6aea9ca4d9516e448c4dcbf633cc33bbed6992529f9d",
+      "sha256": "86b054d537b3afe6075cc4c0f3c29a12297c7a4190384dcb22ac034f7a758618",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-bug-clusters.png": {
-      "sha256": "d8d57baeb0dbe99ec00e6aea9ca4d9516e448c4dcbf633cc33bbed6992529f9d",
+      "sha256": "86b054d537b3afe6075cc4c0f3c29a12297c7a4190384dcb22ac034f7a758618",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-canonical-coverage.png": {
-      "sha256": "faface800d13fc8d0952624b1bc380bd93c39c92a07df9431c9c98177f758cee",
+      "sha256": "80e2060e20131d4e442462cc66e21fccfc7e5e40716739e3b6681497effaab14",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-canonical-coverage.png": {
-      "sha256": "faface800d13fc8d0952624b1bc380bd93c39c92a07df9431c9c98177f758cee",
+      "sha256": "80e2060e20131d4e442462cc66e21fccfc7e5e40716739e3b6681497effaab14",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-create-board.png": {
-      "sha256": "e18a7b55579affe3eede9293d32d27e6a6cf9233d77d09cd65541a4f47775767",
+      "sha256": "3719817a697ac8b009b864682add0a4646de3e86a2f0719ec42e4d1f1090de42",
       "width": 390,
       "height": 760
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-create-board.png": {
-      "sha256": "1e11d432fb3b800236031b522d8e3b03ad5d96332c7d4f4374f628c517d078f5",
+      "sha256": "3719817a697ac8b009b864682add0a4646de3e86a2f0719ec42e4d1f1090de42",
       "width": 390,
       "height": 760
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-delivery-intelligence.png": {
-      "sha256": "bcbd9891062543b66c12297cbb042d4436547fa0d00a1a2dc82a7f63bf52e8bd",
+      "sha256": "e073aef34f276c17255790c27fa2a899c71593f9e5903a4fdfa0a0fb68c5b372",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-delivery-intelligence.png": {
-      "sha256": "bcbd9891062543b66c12297cbb042d4436547fa0d00a1a2dc82a7f63bf52e8bd",
+      "sha256": "e073aef34f276c17255790c27fa2a899c71593f9e5903a4fdfa0a0fb68c5b372",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-flow-health.png": {
-      "sha256": "d42fd2a26bc0cf822295dfb3288b8ad9aeebc6ab7b4b337668addac74cffd833",
+      "sha256": "c5577cfa948d3d31f04fbd94d55ce08c7dcfb832c5b9068c5656c048431d6e01",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-flow-health.png": {
-      "sha256": "f8b46074128e29dc48959003362a65f8b845062db2c1aee8ad89ec8d0c23e4d4",
+      "sha256": "d99a2890b3ae5854b2c5f61d264918b9a3238e3536070a6dd4a0aa95de5de31a",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-kg-effectiveness.png": {
-      "sha256": "3dda4bb99e55755cd38efd837081499a8fc2fd055140778d5beaaf529f5fdd48",
+      "sha256": "c9fc0c3d29d1c6a3065da6163cadd9d26b6e9ec06d1a3e6c33b3035c6b41e224",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-kg-effectiveness.png": {
-      "sha256": "3dda4bb99e55755cd38efd837081499a8fc2fd055140778d5beaaf529f5fdd48",
+      "sha256": "c9fc0c3d29d1c6a3065da6163cadd9d26b6e9ec06d1a3e6c33b3035c6b41e224",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png": {
-      "sha256": "48b7484bc05069c85bc3ba4a10cbc5bbb68b8d69fc193edea029cf05bf5b570f",
+      "sha256": "1e474966ff5aa7d0e7b07535ad8dc4e700235385b5c2089e073b15fd56865156",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-onboarding.png": {
-      "sha256": "f7eed194853c246e008f48660ebfbaebfb665f655c6c032ea78b90c55e154f16",
+      "sha256": "cda293897166a8573c5ba7afec4b83a6b82b8ca22e96f6d087f7a5be0a01f4bc",
       "width": 390,
       "height": 844
     },

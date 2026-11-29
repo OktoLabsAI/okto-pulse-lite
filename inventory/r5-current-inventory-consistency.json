@@ -653,7 +653,7 @@
       },
       "dialogs_and_analytics": {
         "pairs": 14,
-        "identical_pairs": 8,
+        "identical_pairs": 10,
         "rendered_declarations": 7,
         "archived_bindings": 2
       },

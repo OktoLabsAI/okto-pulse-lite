@@ -1171,14 +1171,18 @@ KG Effectiveness and Bug clusters. Create Board used the same field values
 in both editions and the test cancelled the form. The Analytics views opened
 on the empty My Board fixture.
 
-Eight of the 14 pairs matched pixel for pixel. Onboarding differences are
-in the background and around the rounded edge. The differences in mobile
-Create Board are confined to the edges. Desktop Flow Health shows a graph
-activation notice and different run metadata. On mobile, Lite also wraps
-the period controls according to the approved responsive change. Desktop
-KG Effectiveness differs in its update timestamp. Both runs observed
-HTTP 503 on Board graph activation. The five Analytics views rendered and
-returned clean browser assertions.
+Ten of the 14 pairs matched pixel for pixel, including both Create Board
+captures. Mobile Onboarding differed in the blurred Board list behind
+the overlay. Flow Health displayed different timestamps and Board policy
+identifiers. On mobile, Lite also wrapped the date controls according to
+the approved responsive change. Desktop KG Effectiveness differed in
+the graph diagnostics and update timestamp. Lite rendered an extra
+Active Queue heading outside the captured viewport on mobile.
+
+All five Analytics documents returned HTTP 200 without visible alerts.
+Both final runs recorded zero domain writes and zero server errors.
+Read-only SQLite checks confirmed the same Board identities and domain
+counts before and after each run.
 [Tagged captures](output/playwright/r5-retained-dialog-analytics/baseline) ·
 [Lite captures](output/playwright/r5-retained-dialog-analytics/lite) ·
 [Measured comparison](inventory/r5-retained-dialog-analytics-captures.json) ·

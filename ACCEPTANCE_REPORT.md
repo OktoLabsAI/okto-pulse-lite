@@ -109,8 +109,13 @@ The Diagnostics captures record the displayed scheduler and graph
 health states.
 [KG route comparison](inventory/r5-kg-route-comparison.json).
 
-The strict inventory check passed the KG replay and reached the missing
-server record for the paired dialog and Analytics captures.
+The installed dialog and Analytics replay exercised 14 Community and
+Lite pairs. Ten pairs matched pixel for pixel. Flow Health differed in
+its recorded timestamps, Board policy identifiers and approved mobile
+date layout. Mobile Onboarding differed behind the overlay and desktop
+KG Effectiveness showed different graph diagnostics. Both disposable
+fixtures passed SQLite integrity checks and retained the same domain
+counts. [Paired dialog and Analytics captures](inventory/r5-retained-dialog-analytics-captures.json).
 [Dialog and Analytics comparison](inventory/r5-retained-dialog-analytics-captures.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
