@@ -39,11 +39,29 @@ disposable databases, native migration receipts and the backup manifest.
 The Grafx replay opened read-only copies of 11 catalogs from the tagged,
 initialized, installed and restored fixtures. All 123 physical
 definitions matched the pinned catalog. The restored fixture comes
-from the verified backup run described above. Strict inventory
-verification now stops at the missing tagged browser log for the earlier
-installed navigation test. The TypeScript navigation extractor ran
-again and found no differences across 1,005 checked declarations.
+from the verified backup run described above. The TypeScript navigation
+extractor ran again and found no differences across 1,005 checked
+declarations.
 [Grafx schema replay](inventory/r5-grafx-schema-object-inventory.json).
+
+Installed Community and Lite passed 32 navigation scenarios across the
+two viewports. Both left KG Health visible at the Board URL after closing
+the Cognitive Action Center. Both fixture databases passed integrity
+checks and retained their recorded Boards and domain counts. A62 remains
+partial for the inherited behavior.
+[Installed navigation evidence](inventory/r5-installed-navigation-verification.json).
+
+Python 3.12 and 3.13 regenerated the same five tagged frontend
+inventories. Three controls rejected an omitted declaration, a changed
+API call, and an omitted API module. A shell replay of the CI step
+confirmed that a failed inventory command stops the step. The shell
+replay stubbed the build and test commands.
+[Tagged frontend evidence](inventory/r5-tagged-frontend-inventory-replay.json).
+
+The qualified Lite wheel served all 79 manifest assets over HTTP in a
+disposable installation. The verifier compared the served bytes with the
+wheel and all 80 packaged frontend files with the reviewed Git tree.
+[Installed asset evidence](inventory/r5-current-generated-frontend-review.json).
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the

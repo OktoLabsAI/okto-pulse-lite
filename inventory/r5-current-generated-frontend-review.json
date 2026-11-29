@@ -55,19 +55,23 @@
     "refreshed_file_reviews": 32
   },
   "runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/serve-assets.py",
-    "sha256": "9e809fd6ab52ab5386878b146b54bd37673ebad8ea9bcf34338d485b550784fb"
+    "path": "scripts/replay_lite_generated_assets.py",
+    "sha256_lf": "add5681e3719647c2e95f1f8a6fca2de6541d89f3bd6d8c431a7affd752fde17"
   },
   "log": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/serve-assets.log",
-    "sha256": "7462e0471f7bcaaca6aab16e2c1a5974f4772cc83dff2807e091a5fcb34dea78"
+    "path": "inventory/evidence/current-generated-frontend/runner-output.txt",
+    "sha256": "95b093c049b405bca75e57dad62db3a2e1b0b80228b0de8631004553433ace7a"
   },
   "terminal": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/serve-assets.exit",
-    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    "path": "inventory/evidence/current-generated-frontend/runner-exit.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
   },
   "served": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/served-assets.json",
-    "sha256": "98af569badece947dabfafdb9d66ca966467f1781fa568f9ecf30d7b72aa4581"
+    "path": "inventory/evidence/current-generated-frontend/served-assets.json",
+    "sha256": "4c97830d9c8cbc0848868b0384d83fca72563fc5b6a043ade6ce2125540b048d"
+  },
+  "fixture_terminal": {
+    "path": "inventory/evidence/current-generated-frontend/server.json",
+    "sha256": "494185bbc8a4b09a26b7aaac96116f4c5a0a0be2db06c1e0c4bfd1fcaedcfc89"
   }
 }

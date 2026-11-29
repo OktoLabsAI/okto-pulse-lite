@@ -1,0 +1,21 @@
+{
+  "storage": {
+    "boards": [
+      {
+        "id": "d464a252-fb0f-40b1-a6af-ec5cf310aa32",
+        "name": "My Board"
+      },
+      {
+        "id": "1777df15-b601-450d-8e7d-7d63d7ce68d3",
+        "name": "Stage creation fixture"
+      }
+    ],
+    "domain_counts": {
+      "boards": 2,
+      "stories": 0,
+      "specs": 0,
+      "cards": 0
+    },
+    "sqlite_quick_check": "ok"
+  }
+}

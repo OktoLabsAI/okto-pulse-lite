@@ -19,12 +19,12 @@
     }
   },
   "positive_log": {
-    "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/frontend-inventory-python313.json",
-    "sha256": "692a6e00bd1aa534b946163202615fb24a4f802b7e5e5e669d80ac8a5ffd83e9"
+    "path": "inventory/evidence/tagged-frontend-inventory/frontend-inventory-python313.json",
+    "sha256": "fadd2dc917145e76604fcac4edbf935ca939d987bc56f6b9710da258bfb89391"
   },
   "negative_log": {
-    "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/inventory-negative-replay.json",
-    "sha256": "4af0fd2b25b8a769b211d69aaa15e01a605cf36d25106a4d38a271f59232a059"
+    "path": "inventory/evidence/tagged-frontend-inventory/inventory-negative-replay.json",
+    "sha256": "6622cf0d597f5508d637d808f16e7283ed43b6d8dffd0489d4498ba6336ec49d"
   },
   "negative_cases": {
     "omitted_declaration": {
@@ -57,11 +57,11 @@
     "frontend-api-by-module.json": "6f397bd522df2e6a7e9f93c5aa2a47cf4416549d4a3b49bba562c8f4ede8c7d8"
   },
   "python312_log": {
-    "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/frontend-inventory-python312.json",
-    "sha256": "692a6e00bd1aa534b946163202615fb24a4f802b7e5e5e669d80ac8a5ffd83e9"
+    "path": "inventory/evidence/tagged-frontend-inventory/frontend-inventory-python312.json",
+    "sha256": "fadd2dc917145e76604fcac4edbf935ca939d987bc56f6b9710da258bfb89391"
   },
   "workflow_shell_replay": {
-    "path": "D:/tmp/r5qa-5ff971bc/ui-census-fca3d1c6/workflow-shell-replay.json",
-    "sha256": "2547f2168851b580bc0d538af66ba21d9613fd8dfc3ee045fa5a9cd932a94aa8"
+    "path": "inventory/evidence/tagged-frontend-inventory/workflow-shell-replay.json",
+    "sha256": "0f6a549a97d5e0ef50029ebd997f192020cabaead468f2fbfa31e57c0aae9e0e"
   }
 }

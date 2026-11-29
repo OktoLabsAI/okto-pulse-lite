@@ -1741,21 +1741,37 @@ def verify_ui_navigation(root, ui, entries, pinned_community, *, verify_artifact
     same_ids("Installed UI navigation evidence links", expected,
              (identity for identity, entry in entries.items() if UI_NAVIGATION_RUNTIME in entry["evidence"]))
     runtime = json.loads((root / UI_NAVIGATION_RUNTIME).read_bytes())
-    wheel = json.loads((root / "inventory/r5-task-threshold-labels-verification.json").read_bytes())
+    wheel = json.loads((root / "inventory/r5-stage-creation-visual-pair.json").read_bytes())
     require_fields("Installed UI navigation", runtime, {"tagged_commit": pinned_community,
-                   "lite_source_commit": wheel["source_commit"], "original_stores_used": False,
+                   "lite_source_commit": wheel["lite_source_commit"], "original_stores_used": False,
                    "decision": "UNDECIDED_BLOCKING"})
+    wheel_roles = {"tagged": wheel["tagged_wheels"], "lite": {"lite": wheel["lite_wheel"]}}
+    menu_labels = {"tagged": "tagged menu icon", "lite": "Board and application menu"}
     paths = [row["path"] for row in routes]
     labels = [row["label"] for row in stages]
+    if verify_artifacts:
+        from replay_lite_navigation_fixture import handler_fingerprints
+
+        tagged_handlers = handler_fingerprints(pinned_community)
+        require_fields("Installed navigation handlers", runtime["handlers"],
+                       {"tagged": tagged_handlers, "lite": handler_fingerprints(runtime["lite_source_commit"])})
+        if runtime["handlers"]["lite"] != tagged_handlers:
+            raise ValueError("Lite changed the inherited navigation handlers")
+        browser_source = (root / "scripts/replay_lite_installed_navigation.js").read_text(encoding="utf-8").rstrip()
     edition_count = 0
     for edition in ("tagged", "lite"):
         observed = runtime["editions"][edition]
         server = observed["server"]
         browser = observed["browser"]
-        require_fields(f"{edition} shutdown", server, {"exit_code": 0, "storage_after": server["storage_before"]})
-        if edition == "lite":
-            require_fields("Installed navigation wheel", server, {"wheels": [wheel["wheel"]]})
-        require_fields(f"{edition} browser responses", browser, {"server_errors": []})
+        require_fields(f"{edition} fixture storage", observed["storage"], {"sqlite_quick_check": "ok"})
+        require_fields(f"{edition} fixture isolation", server, {"original_stores_used": False})
+        same_ids(f"{edition} installed wheel roles", wheel_roles[edition], server["wheels"])
+        for role, proof in wheel_roles[edition].items():
+            require_fields(f"{edition} installed {role}", server["wheels"][role], proof)
+            if server["wheels"][role]["members"] <= 0:
+                raise ValueError(f"No installed members were compared for {edition} {role}")
+        require_fields(f"{edition} browser responses", browser,
+                       {"server_errors": [], "writes": [], "menu_label": menu_labels[edition]})
         documents = runtime["documents"][edition]
         same_ids(f"{edition} direct SPA routes", paths, documents)
         for path, result in documents.items():
@@ -1776,20 +1792,28 @@ def verify_ui_navigation(root, ui, entries, pinned_community, *, verify_artifact
                            {"steps": ["/kg-health", "/cognitive-action-center", "/kg-health", "/cognitive-action-center", "/"],
                             "passed": True})
             require_fields(edition, cases["Close Action Center opened from KG"],
-                           {"final_path": "/", "kg_health_visible": True, "passed": True})
+                           {"final_path": "/", "kg_health_visible": True, "board_focus": False, "passed": True})
             edition_count += len(cases)
         if verify_artifacts:
-            raw = verify_file(root, observed["browser_log"]).read_text(encoding="utf-8-sig").splitlines()
-            if raw[0] != "### Result" or json.loads(raw[1]) != browser:
+            raw = verify_file(root, observed["browser_log"]).read_text(encoding="utf-8-sig")
+            heading, result, command = raw.split("\n", 2)
+            code, fence, _ = command.partition("\n```\n")
+            if heading != "### Result" or json.loads(result) != browser or (
+                not fence or code != f"### Ran Playwright code\n```js\nawait ({browser_source}\n)(page);"
+            ):
                 raise ValueError(f"Installed browser observations differ for {edition}")
-            for proof in (observed["runner"], observed["screenshot"], server["serve_log"], *server["wheels"]):
+            for key, expected_proof in (
+                ("fixture_terminal", server),
+                ("storage_before", {"storage": observed["storage"], "documents": documents}),
+                ("storage_after", {"storage": observed["storage"]}),
+            ):
+                if json.loads(verify_file(root, observed[key]).read_bytes()) != expected_proof:
+                    raise ValueError(f"Installed navigation evidence differs for {edition} {key}")
+            shutdown = verify_file(root, observed["shutdown_log"]).read_text(encoding="utf-8")
+            if shutdown.count("Application shutdown complete.") != 2 or shutdown.count("Finished server process") != 2:
+                raise ValueError(f"Installed navigation listener shutdown is incomplete for {edition}")
+            for proof in (observed["screenshot"], *server["wheels"].values()):
                 verify_file(root, proof)
-    if verify_artifacts:
-        verify_file(root, runtime["initial_tagged_locator_failure"])
-        for key, data in (("document_proof", runtime["documents"]), ("handler_proof", runtime["handlers"]),
-                          ("server_proof", {edition: proof["server"] for edition, proof in runtime["editions"].items()})):
-            if json.loads(verify_file(root, runtime[key]).read_bytes()) != data:
-                raise ValueError(f"Installed navigation evidence differs for {key}")
     replay = json.loads((root / UI_NAVIGATION_EXTRACTOR).read_bytes())
     extractor = f"files:lite:{NAVIGATION_EXTRACTOR}"
     same_ids("UI navigation extractor evidence link", (extractor,),

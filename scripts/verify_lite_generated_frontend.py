@@ -1,6 +1,7 @@
 """Reconcile generated frontend replacements with tagged files and the installed wheel."""
 
 from collections import defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -88,12 +89,20 @@ def verify_generated_frontend(root, matrix, entries, *, verify_artifacts):
             and rebuild["superseded_asset_paths"] == sorted(changes["renamed"]),
             "Generated asset totals or file-review reference differ")
     if verify_artifacts:
-        verify_file(root, report["runner"])
-        verify_file(root, report["log"])
+        runner = report["runner"]
+        source = (root / runner["path"]).read_text(encoding="utf-8")
+        require(sha256(source.encode()).hexdigest() == runner["sha256_lf"], "The installed asset replay runner changed")
+        log = verify_file(root, report["log"]).read_text(encoding="utf-8")
+        require(log.strip() == f"Verified {counts['served_files']} assets over HTTP from the installed Lite wheel",
+                "The installed asset replay log does not confirm the manifest count")
         require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                 "The generated asset replay did not finish")
         response = json.loads(verify_file(root, report["served"]).read_bytes())
+        server = json.loads(verify_file(root, report["fixture_terminal"]).read_bytes())
+        installed = server["wheels"]["lite"]
         require(response["wheel"] == release["wheel"] and response["original_stores_used"] is False
+                and response["server"] == server and server["original_stores_used"] is False
+                and installed["sha256"] == release["wheel"]["sha256"] and installed["members"] > 0
                 and all(record["status"] == 200 for record in response["served_files"].values()),
                 "The asset responses did not come from the reviewed installed release")
         blobs = read_blobs({entry[1] for entry in current.values()})

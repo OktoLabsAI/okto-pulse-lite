@@ -1,0 +1,1 @@
+Verified 79 assets over HTTP from the installed Lite wheel
