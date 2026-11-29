@@ -96,9 +96,10 @@ def main() -> None:
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--catalog-output", type=Path, help="Write the complete catalog definitions from each home")
     args = parser.parse_args()
-    definitions = {name: {} for name in ("baseline", "installed", "initialized", "restored")}
-    homes = {name: measure_home(getattr(args, name), definitions=definitions[name] if args.catalog_output else None)
-             for name in ("baseline", "installed", "initialized", "restored")}
+    inputs = {name: getattr(args, name).resolve() for name in ("baseline", "installed", "initialized", "restored")}
+    definitions = {name: {} for name in inputs}
+    homes = {name: measure_home(home, definitions=definitions[name] if args.catalog_output else None)
+             for name, home in inputs.items()}
     expected = catalog_definitions(homes["baseline"])
     if set(expected) != {"board", "global_discovery"}:
         raise ValueError("The baseline must have board and Global Discovery catalogs")
@@ -121,6 +122,7 @@ def main() -> None:
         "wheel_sha256": wheel_digest,
         "grafx_version": okto_grafx.__version__,
         "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
+        "inputs": {name: home.as_posix() for name, home in inputs.items()},
         "homes": homes,
     }
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

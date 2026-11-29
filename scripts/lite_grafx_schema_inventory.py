@@ -2,11 +2,14 @@
 
 from collections import Counter
 import csv
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 from lite_baseline_inventory import BASELINES, git
+from lite_sqlite_schema_inventory import read_storage_artifact
 from verify_lite_standard_followups import require, verify_file
 
 
@@ -74,10 +77,19 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
     report = read_json(root / REPORT)
     locked = read_json(root / "inventory/r5-installed-grafx-preservation.json")
     current = read_json(root / "inventory/r5-task-threshold-labels-verification.json")
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    creation = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
+    sqlite = read_json(root / "inventory/r5-sqlite-schema-object-inventory.json")
+    replay = report["replay"]
     pinned = BASELINES["community"][1]
     require(report["baseline_community_commit"] == locked["baseline_community_commit"] == pinned
             and report["wheel"] == current["wheel"] and report["wheel_source_commit"] == current["source_commit"]
             and report["original_stores_used"] is False, "Grafx inventory used another tag, wheel or store")
+    require(replay["wheel_source_commit"] == release["source_commit"]
+            and replay["wheel"]["sha256"] == release["wheel"]["sha256"]
+            and replay["baseline_fixture"] == creation["raw_observations"]["baseline"]
+            and creation["baseline"]["community"] == pinned and replay["storage_fixture"] == sqlite["artifact_bundle"],
+            "Grafx replay is not bound to the tagged fixture and qualified backup run")
     expected = {row["id"]: row for row in grafx_matrix_rows(root / "inventory")}
     linked = {identity for identity, entry in entries.items() if REPORT in entry["evidence"]}
     require(linked == rows.keys() and all(matrix[key] == expected[key] and OBJECTS in entries[key]["evidence"] for key in linked),
@@ -89,6 +101,8 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
             "pinned_path": path, "pinned_blob": git("rev-parse", f"{pinned}:{path}").decode().strip(),
             "installed_path": installed, "installed_blob": git("rev-parse", f"{current['source_commit']}:{installed}").decode().strip(),
         }, f"Grafx catalog source differs for {scope}")
+        require(git("rev-parse", f"{release['source_commit']}:{installed}").decode().strip() ==
+                report["schema_sources"][scope]["installed_blob"], f"Grafx replay uses another {scope} schema source")
 
     catalogs = catalog_definitions(rows)
     objects_by_scope = {scope: dict(sorted(Counter(row["kind"] for row in rows.values() if row["scope"] == scope).items()))
@@ -109,7 +123,8 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
         "installed": (smoke_home / "serve-home").as_posix(),
         "initialized": (smoke_home / "init-home").as_posix(),
         "restored": (smoke_home / "recovered-home").as_posix(),
-    }, "Grafx captures do not use the tagged and current release test homes")
+    }, "Original Grafx home references differ from the earlier qualification")
+    require(replay["inputs"].keys() == homes.keys(), "Missing Grafx replay input directory")
     for home, reports in homes.items():
         require(reports.keys() == SOURCES.keys(), f"Missing Grafx scope in {home}")
         for scope, info in reports.items():
@@ -118,13 +133,26 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
                 "tables", "node_tables", "relationship_tables", "embedding_spaces", "catalog_sha256", "logical_schema_sha256",
             )), f"Grafx {scope} schema changed in {home}")
     if verify_artifacts:
-        artifacts = {name: verify_file(root, proof) for name, proof in report["artifacts"].items()}
-        measured = read_json(artifacts["measurement"])
+        verify_file(root, replay["wheel"])
+        verify_file(root, replay["baseline_fixture"])
+        for wheel in creation["tagged_wheels"].values():
+            verify_file(root, wheel)
+        with ZipFile(verify_file(root, replay["storage_fixture"])) as archive:
+            smoke_result = json.loads(read_storage_artifact(archive, sqlite["backup_smoke"]["result"]))
+            require(smoke_result["full_backup_restored"]
+                    and smoke_result["provenance"]["wheel_sha256"] == replay["wheel"]["sha256"],
+                    "The Grafx restore fixture comes from a different backup run")
+        artifacts = report["artifacts"]
+        runner = (root / artifacts["runner"]["path"]).read_text(encoding="utf-8")
+        require(sha256(runner.encode()).hexdigest() == artifacts["runner"]["sha256_lf"], "The Grafx replay runner changed")
+        measured = read_json(verify_file(root, artifacts["measurement"]))
         require(measured["homes"] == homes and measured["baseline_community_commit"] == pinned
-                and measured["wheel_sha256"] == current["wheel"]["sha256"]
-                and measured["wheel_source_commit"] == current["source_commit"] and measured["grafx_version"] == locked["grafx_version"],
+                and measured["inputs"] == replay["inputs"] and measured["wheel_sha256"] == replay["wheel"]["sha256"]
+                and measured["wheel_source_commit"] == replay["wheel_source_commit"]
+                and measured["grafx_version"] == locked["grafx_version"],
                 "Grafx measurement provenance differs from the installed release")
-        require(read_json(artifacts["catalogs"]) == {name: catalogs for name in homes},
+        definitions = json.loads(gzip.decompress(verify_file(root, artifacts["catalogs"]).read_bytes()))
+        require(definitions == {name: catalogs for name in homes},
                 "Physical Grafx definitions differ between the measured homes")
     return {"rows": len(rows), "by_scope": objects_by_scope,
             "catalogs_checked": sum(info["catalogs_checked"] for home in homes.values() for info in home.values())}

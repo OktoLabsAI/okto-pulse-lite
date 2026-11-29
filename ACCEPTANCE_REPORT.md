@@ -33,10 +33,17 @@ full backup of 1,789 files and restarted with the restored copy. The
 SQLite verifier checked eight archived databases against 1,043 tagged
 schema definitions and 15 authorized additions. The archive contains
 disposable databases, native migration receipts and the backup manifest.
-The strict inventory check passed the SQLite schema section and stopped
-at the missing Grafx schema replay runner.
 [Migration evidence](inventory/r5-installed-storage-migration-chain.json) ·
 [Schema and backup evidence](inventory/r5-sqlite-schema-object-inventory.json).
+
+The Grafx replay opened read-only copies of 11 catalogs from the tagged,
+initialized, installed and restored fixtures. All 123 physical
+definitions matched the pinned catalog. The restored fixture comes
+from the verified backup run described above. Strict inventory
+verification now stops at the missing tagged browser log for the earlier
+installed navigation test. The TypeScript navigation extractor ran
+again and found no differences across 1,005 checked declarations.
+[Grafx schema replay](inventory/r5-grafx-schema-object-inventory.json).
 
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
@@ -8655,7 +8662,7 @@ including column types and the directed endpoints of relationship tables.
 The four `precedes` combinations between Entity and Bug are listed
 individually.
 
-Twelve catalogs matched the locked physical definitions and logical
+Eleven catalogs matched the locked physical definitions and logical
 recovery schema fingerprints across the tagged, initialized, served and
 restored homes. Two Global Discovery copies needed a checkpoint before
 read-only inspection. Both checkpoints used temporary copies. This adds

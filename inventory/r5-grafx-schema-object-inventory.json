@@ -36,7 +36,7 @@
   "homes": {
     "baseline": {
       "board": {
-        "catalogs_checked": 3,
+        "catalogs_checked": 2,
         "copies_checkpointed": 0,
         "tables": 97,
         "node_tables": 12,
@@ -131,16 +131,37 @@
   },
   "artifacts": {
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/grafx-schema-c9f9e82a/grafx-preservation-runner.py",
-      "sha256": "85ed6efeef5786ba3f1a395161cc8c2b27e9bd6b81c6b90667f4b9228d18b107"
+      "path": "scripts/verify_lite_grafx_preservation.py",
+      "sha256_lf": "43a2c66aae67a65d87db2d9e4b545415cec56b8f144c55bd3eadd892977986bb"
     },
     "measurement": {
-      "path": "D:/tmp/r5qa-5ff971bc/grafx-schema-c9f9e82a/grafx.json",
-      "sha256": "9419403a407fdd171f7516207c1940f3521a2b41eddf55dcf9b9410017576abe"
+      "path": "inventory/evidence/grafx-schema/measurement.json",
+      "sha256": "d2ee17396f6573df8ebf5d1a33a6edc1305383b288e25e2ec7fc248cd9ec5294"
     },
     "catalogs": {
-      "path": "D:/tmp/r5qa-5ff971bc/grafx-schema-c9f9e82a/catalogs.json",
-      "sha256": "e65b4668e5e7012d994d28b0f348496190b8a5e777feec03f20aaf38e6c198c7"
+      "path": "inventory/evidence/grafx-schema/catalogs.json.gz",
+      "sha256": "257acf2f8305d5abd9402a72595492ecf9994f5076ef7b97db153b8e3afda8ac"
+    }
+  },
+  "replay": {
+    "wheel_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "wheel": {
+      "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+    },
+    "inputs": {
+      "baseline": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-stage-recovery-015820b4/server-baseline/home",
+      "installed": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-sqlite-recovery-9c1f3a45/smoke/serve-home",
+      "initialized": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-sqlite-recovery-9c1f3a45/smoke/init-home",
+      "restored": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-sqlite-recovery-9c1f3a45/smoke/recovered-home"
+    },
+    "baseline_fixture": {
+      "path": "inventory/evidence/stage-creation/baseline.json",
+      "sha256": "83887f82df885114f9dd6ebb1c7cce65cd9741847824dfa49def98be6a973613"
+    },
+    "storage_fixture": {
+      "path": "inventory/evidence/storage-replay/sqlite-replay.zip",
+      "sha256": "91a094015c3d8b557e668dd2ed5c9ecf46c139ce3015460d0c7e941c467e6a8b"
     }
   }
 }

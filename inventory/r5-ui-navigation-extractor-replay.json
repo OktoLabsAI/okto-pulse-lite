@@ -18,11 +18,11 @@
     "differences": []
   },
   "log": {
-    "path": "D:/tmp/r5qa-5ff971bc/spec-cycle-review-377b16c9/navigation.log",
-    "sha256": "b49891c74749b292f32f7f59b438b499c80739b8e2e69e2c9f3644641562d566"
+    "path": "inventory/evidence/ui-navigation-source/navigation.json",
+    "sha256": "a33d8580fd9e34c02f8eb6eb929bb674159714b317948f8e8712da43f988ae89"
   },
   "terminal": {
-    "path": "D:/tmp/r5qa-5ff971bc/spec-cycle-review-377b16c9/navigation.exit",
-    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    "path": "inventory/evidence/ui-navigation-source/exit.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
   }
 }
