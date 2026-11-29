@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from lite_baseline_inventory import git
 from verify_lite_standard_qualification import junit_identity, observe_junit, read_json, reconcile
 
 
@@ -31,6 +32,15 @@ def verify_file(lab: Path, proof: dict) -> Path:
     with path.open("rb") as stream:
         require(file_digest(stream, "sha256").hexdigest() == proof["sha256"], f"Changed evidence: {path}")
     return path
+
+
+def verify_replay_source(root: Path, proof: dict) -> None:
+    path = proof["path"]
+    if commit := proof.get("commit"):
+        source = git("show", f"{commit}:{path}").replace(b"\r\n", b"\n")
+    else:
+        source = (root / path).read_text(encoding="utf-8").encode()
+    require(sha256(source).hexdigest() == proof["sha256_lf"], f"Replay source differs from recorded evidence: {path}")
 
 
 def require_pass(lab: Path, proof: dict, node: str) -> None:

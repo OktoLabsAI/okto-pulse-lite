@@ -1,13 +1,12 @@
 """Verify the installed Excalidraw import keyboard and data round trip."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from lite_baseline_inventory import git
-from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_followups import require, verify_file, verify_replay_source
 from verify_lite_story_form_accessibility import CONTRACT, FRONTEND, verify_served_frontend
 
 
@@ -71,9 +70,7 @@ def verify_excalidraw_import_keyboard(root, matrix, *, verify_artifacts):
             "Persistent readback or bundled resources are missing from the installed import evidence")
     if verify_artifacts:
         for proof in report["runners"]:
-            source = (root / proof["path"]).read_text(encoding="utf-8")
-            require(sha256(source.encode()).hexdigest() == proof["sha256_lf"],
-                    f"Excalidraw runner changed: {proof['path']}")
+            verify_replay_source(root, proof)
         for proof in report["screenshots"].values():
             verify_file(root, proof)
         diagram_source = json.loads(verify_file(root, package["diagram_source"]).read_bytes())

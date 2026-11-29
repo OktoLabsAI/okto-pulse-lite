@@ -1,11 +1,9 @@
 """Verify the installed desktop and mobile stage creation comparisons."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 
-from lite_baseline_inventory import git
-from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_followups import require, verify_file, verify_replay_source
 
 
 REPORT = Path("inventory/r5-stage-creation-visual-pair.json")
@@ -25,9 +23,7 @@ def verify_stage_creation_visual_pair(root, screenshots, pinned, *, verify_artif
     observed = {}
     if verify_artifacts:
         for proof in report["runners"]:
-            source = git("show", f"{proof['commit']}:{proof['path']}").replace(b"\r\n", b"\n")
-            require(sha256(source).hexdigest() == proof["sha256_lf"],
-                    f"The archived stage creation runner does not match: {proof['path']}")
+            verify_replay_source(root, proof)
         for proof in (*report["tagged_wheels"].values(), report["lite_wheel"]):
             verify_file(root, proof)
         for edition in EDITIONS:

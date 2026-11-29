@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from lite_baseline_inventory import git
-from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_followups import require, verify_file, verify_replay_source
 
 
 EVIDENCE = Path("inventory/r5-story-form-accessibility-verification.json")
@@ -61,8 +61,7 @@ def verify_story_form_accessibility(root, matrix, *, verify_artifacts):
             "Packaged Story evidence does not match the installed build")
     if verify_artifacts:
         for item in report["runners"]:
-            source = (root / item["path"]).read_text(encoding="utf-8")
-            require(sha256(source.encode()).hexdigest() == item["sha256_lf"], f"Story runner changed: {item['path']}")
+            verify_replay_source(root, item)
         diagrams = json.loads(verify_file(root, package["diagram_source"]).read_bytes())
         require(diagrams["candidate_bundle_git_tree"] == package["frontend_tree"]
                 and len(diagrams["resources"]) == package["diagram_modules"],
