@@ -1143,16 +1143,20 @@ panel. The catalog records the source report and checksum for every image.
 Both installed editions opened KG Health from the Board menu. Enter
 scrolled to Diagnostics and opened Cognitive Action Center on the empty
 My Board fixture. Community `v0.4.3` and Lite showed the same headings in
-all six pairs. The desktop diagnostics pixels differ at the displayed
-next-run time. The mobile KG Health differences are confined to the hover
-states of the header buttons.
+all six pairs. The desktop Diagnostics captures show an unavailable graph
+schema and a scheduler that had never run in Community. Lite shows graph
+schema `0.8.0` and a completed tick. The desktop health signal counts
+were three and two. The mobile counts were four and two. These captures
+record the diagnostic state at the time of each run. The three frontend
+renderer blobs match the Community tag. The scheduler diagnostics
+function matches the Core tag when parsed as Python source.
 
 | View | Community | Lite | Changed pixels |
 | --- | --- | --- | ---: |
 | KG Health desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-health.png) | 0 |
-| KG Health mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png) | 11,675 |
-| Diagnostics desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-diagnostics.png) | 152 |
-| Diagnostics mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-diagnostics.png) | 11,675 |
+| KG Health mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png) | 0 |
+| Diagnostics desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-diagnostics.png) | 61,539 |
+| Diagnostics mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-diagnostics.png) | 50 |
 | Cognitive Action Center desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-cognitive-action-center.png) | 0 |
 | Cognitive Action Center mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-cognitive-action-center.png) | 0 |
 

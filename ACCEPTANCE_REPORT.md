@@ -102,8 +102,11 @@ startup and shutdown cycles. The strict Task Validation check now
 validates the frontend, browser and recovery evidence together.
 [Historical installation and recovery evidence](inventory/r5-task-threshold-labels-verification.json).
 
-The full strict inventory replay now reaches the missing historical
-server record for the paired KG routes.
+The paired KG route replay replaced the missing server and browser
+records. Both wheels completed the six view and viewport cases through
+keyboard navigation. Four screenshot pairs match pixel for pixel.
+The Diagnostics captures record the displayed scheduler and graph
+health states.
 [KG route comparison](inventory/r5-kg-route-comparison.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
@@ -9114,10 +9117,11 @@ dependency, review, scenario, readiness and knowledge workflows.
 Playwright ran KG Health, its Diagnostics anchor, and Cognitive Action
 Center at 1440 × 900 and 390 × 844 in both installed editions. Selecting
 the empty My Board fixture produced matching headings in all 12 runs.
-Three screenshot pairs were identical. The remaining differences were
-limited to a scheduler timestamp and mobile button hover states. The
-catalog now links 317 baseline images to 106 tagged declarations. The
-source fixture database hashes matched before and after the replay.
+Four screenshot pairs were identical. The desktop Diagnostics captures
+differ in the graph schema, scheduler readout and health signal count.
+Only the signal count differs in mobile Diagnostics. Board identities
+and recorded domain counts matched before and after the replay. Both
+disposable databases passed SQLite integrity checks.
 [Installed route captures and measurements](inventory/r5-kg-route-comparison.json).
 
 ### Retained dialogs and Analytics full views

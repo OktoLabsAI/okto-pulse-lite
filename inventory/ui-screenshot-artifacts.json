@@ -5713,22 +5713,22 @@
       "height": 844
     },
     "output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png": {
-      "sha256": "358e09fdad455fd4dd18f68557fc60168d24c73134540a0b12fd27d6b4301ed2",
+      "sha256": "52c41c8d505b790d2fffa3aca166bf3e79b11afd71fa20a15d2f5c791355c17d",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-kg-route-comparison/lite/desktop-cognitive-action-center.png": {
-      "sha256": "358e09fdad455fd4dd18f68557fc60168d24c73134540a0b12fd27d6b4301ed2",
+      "sha256": "52c41c8d505b790d2fffa3aca166bf3e79b11afd71fa20a15d2f5c791355c17d",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png": {
-      "sha256": "86da75d62a93121ccd8e679a221072828d9901c50f65d1e1541af4bb3177b773",
+      "sha256": "b07a15667b3d106ece76e15a09e67dc2f8f99c55f64ce2eb2a541ae7d1232d4f",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-kg-route-comparison/lite/desktop-kg-diagnostics.png": {
-      "sha256": "b754eef4b6cf44540fb3196beb05c8c2a80f04cf9ffd27b2dc77406f6ed24c2b",
+      "sha256": "598abe0eafe2a2450c15635f9e7ef23bbef5b46bf15b900c13012ce7dc7c170b",
       "width": 1440,
       "height": 900
     },
@@ -5743,32 +5743,32 @@
       "height": 900
     },
     "output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png": {
-      "sha256": "9663a7f47139af0f43a469d29c75160a0f95b04d98ac180a5face03aaf36b2d3",
+      "sha256": "f3a49c719a3e488f4b04a96eb0783d0bc378d1b636b48ea250be2fead0ff50ca",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-kg-route-comparison/lite/mobile-cognitive-action-center.png": {
-      "sha256": "9663a7f47139af0f43a469d29c75160a0f95b04d98ac180a5face03aaf36b2d3",
+      "sha256": "f3a49c719a3e488f4b04a96eb0783d0bc378d1b636b48ea250be2fead0ff50ca",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png": {
-      "sha256": "b03c6c382608730606ed05f1a77bac2098cca8274a17562f1407a62a94394861",
+      "sha256": "e85d6ba1acf9f8d94126af58d7772f92aa3e0fc842c68e70b7fe0e694312f5a0",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-kg-route-comparison/lite/mobile-kg-diagnostics.png": {
-      "sha256": "51b13fe2cc59abb4318b138de841697348fa0f5d461008dbd4f2ca14fa1762aa",
+      "sha256": "606998ed54adf1b64ecaed1ab1bb76b7ef30e56f388eedfd75ba224206e21745",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png": {
-      "sha256": "01362a88ede5a2ce29480a3083f21489f111a9d7ec0c7447df4de2f7b4d408b0",
+      "sha256": "e757a322998602fb0f206a987bbf3ce3f614e8183b825af1cf03fe26dc668480",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png": {
-      "sha256": "bc3656b9b5dc20362df91f9420accd4f73689b1271a27ccdfef50a1a014b75a6",
+      "sha256": "e757a322998602fb0f206a987bbf3ce3f614e8183b825af1cf03fe26dc668480",
       "width": 390,
       "height": 844
     },
