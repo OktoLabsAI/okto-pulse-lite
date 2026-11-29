@@ -136,6 +136,77 @@
           "sha256": "ddfe57c28573c8ec7d96a24d4fc4a7c117d9e88f1d9ba9fa597fe45cbb834537"
         }
       ]
+    },
+    "frontend_replay": {
+      "reference_checkout": "cc36d2ae444ff626cca8f7e360fd434263a164f7",
+      "loader": {
+        "path": "inventory/evidence/task-threshold-labels/release/vite-loader.txt",
+        "sha256": "5b42c94a11d1f25eedb589e7a541248f0410f428e7ffcfe51b3d31194290ffbb"
+      },
+      "timeout_ms": 30000,
+      "working_directories": {
+        "full": ".",
+        "cwd_recheck": "frontend"
+      },
+      "xml_normalization": "Machine hostnames, console output and failure bodies were removed. Case identities, result types and first-line failure messages were preserved.",
+      "runs": {
+        "lineage": {
+          "commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+          "overrides": {
+            "frontend/src/components/board/BoardSettingsForm.tsx": "83b10cc082f6c6488c2a60f0aaf2c0b3fa6aa881",
+            "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "0dfd845c9e90bcec79b98f608da5612e61ab2ee6",
+            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": "38f4f892aca749423d1f001f0edd9e523ec6bd92",
+            "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "d623062ceef1256b8f18263ad130944470af67e5"
+          },
+          "full": {
+            "junit": {
+              "path": "inventory/evidence/task-threshold-labels/release/lineage-full-frontend.xml.gz",
+              "sha256": "c4d0f5bbd5913075c26288642b886ce7bd9d374911b4cb438a44222a3d433f3b"
+            },
+            "terminal": {
+              "path": "inventory/evidence/task-threshold-labels/release/lineage-full-frontend-exit.txt",
+              "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+            }
+          },
+          "cwd_recheck": {
+            "junit": {
+              "path": "inventory/evidence/task-threshold-labels/release/lineage-cwd-recheck.xml.gz",
+              "sha256": "e7ad8925f9cb2609c4d23258a1f720eced73d97e627c36a9286d2dab7adf1898"
+            },
+            "terminal": {
+              "path": "inventory/evidence/task-threshold-labels/release/lineage-cwd-recheck-exit.txt",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            }
+          }
+        },
+        "threshold": {
+          "commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+          "overrides": {
+            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": "38f4f892aca749423d1f001f0edd9e523ec6bd92",
+            "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "d623062ceef1256b8f18263ad130944470af67e5"
+          },
+          "full": {
+            "junit": {
+              "path": "inventory/evidence/task-threshold-labels/release/threshold-full-frontend.xml.gz",
+              "sha256": "c93058a9661ae5db95d8cf499bd77c3bb265cd57357dcb37ea6c803ef2729aee"
+            },
+            "terminal": {
+              "path": "inventory/evidence/task-threshold-labels/release/threshold-full-frontend-exit.txt",
+              "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+            }
+          },
+          "cwd_recheck": {
+            "junit": {
+              "path": "inventory/evidence/task-threshold-labels/release/threshold-cwd-recheck.xml.gz",
+              "sha256": "70772cf45afb9391d391e296509a2e6a3945e73a5cca35f0d1bf6d5f786e990c"
+            },
+            "terminal": {
+              "path": "inventory/evidence/task-threshold-labels/release/threshold-cwd-recheck-exit.txt",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            }
+          }
+        }
+      }
     }
   },
   "source_replay": {

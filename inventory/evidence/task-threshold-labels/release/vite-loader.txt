@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs'
+import config from './vite.config.ts'
+const overrides = JSON.parse(readFileSync(process.env.PULSE_R5_FRONTEND_OVERRIDES!, 'utf8'))
+export default {
+  ...config,
+  plugins: [{
+    name: 'pulse-historical-frontend',
+    enforce: 'pre',
+    load(id) {
+      return overrides[id.replaceAll('\\', '/')]
+    },
+  }, ...(config.plugins ?? [])],
+}

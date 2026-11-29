@@ -54,6 +54,60 @@ def verify_threshold_source_replay(root, report):
             "The three old name failures or the 87 focused passing cases are missing")
 
 
+def read_frontend_suites(root, proof):
+    archive = gzip.decompress(verify_file(root, proof["junit"]).read_bytes())
+    xml = ElementTree.fromstring(archive)
+    elements = list(xml.iter("testsuite"))
+    suites = {suite.attrib["name"]: list(suite.findall("testcase")) for suite in elements}
+    require(len(suites) == len(elements), "The frontend report repeats a test file")
+    terminal = verify_file(root, proof["terminal"]).read_text(encoding="utf-8-sig").strip()
+    return suites, terminal
+
+
+def verify_full_frontend_replay(root, replay, commits, expected_counts, file_count):
+    require(set(replay["runs"]) == set(commits), "Historical frontend replay requires both revisions")
+    require(replay["working_directories"] == {"full": ".", "cwd_recheck": "frontend"},
+            "Historical frontend replay lacks the corrected working directory")
+    verify_file(root, replay["loader"])
+    selection = {}
+
+    def identity(case):
+        return case.attrib["classname"], case.attrib["name"]
+
+    for role, commit in commits.items():
+        run = replay["runs"][role]
+        reference = replay["reference_checkout"]
+        paths = git("diff", "--name-only", commit, reference, "--", "frontend").decode().splitlines()
+        require(run["commit"] == commit and run["overrides"] == {
+            path: git("rev-parse", f"{commit}:{path}").decode().strip() for path in paths
+        } and all(path.endswith(".tsx") for path in paths),
+                f"Historical {role} replay has stale source overrides")
+        full, terminal = read_frontend_suites(root, run["full"])
+        recheck, recheck_terminal = read_frontend_suites(root, run["cwd_recheck"])
+        failed = {name for name, cases in full.items() if any(
+            child.tag in FAILED for case in cases for child in case
+        )}
+        require(terminal == "1" and recheck_terminal == "0" and failed == recheck.keys(),
+                f"Historical {role} recheck must target exactly the failed files")
+        for name, cases in recheck.items():
+            # Vitest emits a synthetic testcase named after a file if collection fails.
+            previous = Counter(identity(case) for case in full[name]
+                               if case.attrib["name"] != name or case.find("failure") is None)
+            require(not (previous - Counter(map(identity, cases))),
+                    f"Historical {role} recheck lost original tests in {name}")
+        suites = full | recheck
+        cases = [case for suite in suites.values() for case in suite]
+        require(len(suites) == file_count and len(cases) == expected_counts[role]
+                and all(child.tag not in FAILED for case in cases for child in case),
+                f"Historical {role} frontend replay has a missing or failed test")
+        selection[role] = Counter(map(identity, cases))
+    before, after = selection["lineage"], selection["threshold"]
+    new = after - before
+    require(not (before - after) and sum(new.values()) == len(FIELDS)
+            and all(any(f"announces {label}" in test for _, test in new) for label in FIELDS),
+            "The threshold revision must retain every Lineage test and add the three named input cases")
+
+
 def verify_release_qualification(root, report, *, verify_artifacts):
     release = report["release_qualification"]
     previous = json.loads((root / "inventory/r5-lineage-node-keyboard-verification.json").read_bytes())
@@ -66,39 +120,14 @@ def verify_release_qualification(root, report, *, verify_artifacts):
     require(smoke["tools"] == 19 and smoke["resources"] == 8 and smoke["backup_source_files"] > 0,
             "Threshold release smoke lacks the expected catalog and backup")
     if verify_artifacts:
-        before_xml = ElementTree.parse(verify_file(root, prior_frontend["junit"]))
-        current_xml = ElementTree.parse(verify_file(root, frontend["junit"]))
-        def identity(case):
-            return case.attrib["classname"], case.attrib["name"]
-
-        before = Counter(map(identity, before_xml.iter("testcase")))
-        tests = list(current_xml.iter("testcase"))
-        current = Counter(map(identity, tests))
-        new = current - before
-        require(not (before - current) and sum(new.values()) == 3
-                and all(any(f"announces {name}" in test for _, test in new) for name in FIELDS)
-                and len(tests) == frontend["passed"] and len(list(current_xml.iter("testsuite"))) == frontend["files"],
-                "The full frontend run lost coverage")
-        unresolved = {identity(case): case for case in tests if any(child.tag in FAILED for child in case)}
-        require(len(unresolved) == frontend["resolved_timeouts"]
-                and frontend["initial_passed"] == frontend["passed"] - len(unresolved)
-                and all(case.find("failure") is not None and case.find("skipped") is None and case.find("error") is None
-                        and "Test timed out in 5000ms" in case.find("failure").get("message", "")
-                        for case in unresolved.values()), "The full frontend run had unexplained failures or skips")
-        if unresolved:
-            isolated = frontend["timeout_recheck"]
-            replay = ElementTree.parse(verify_file(root, isolated["junit"]))
-            executed = [case for case in replay.iter("testcase") if case.find("skipped") is None]
-            require(Counter(map(identity, executed)) == Counter(unresolved.keys())
-                    and all(child.tag not in FAILED for case in executed for child in case),
-                    "The isolated frontend replay did not pass the exact timed-out cases")
-            verify_file(root, isolated["log"])
-            require(verify_file(root, isolated["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
-                    "The isolated frontend replay did not finish successfully")
-        verify_file(root, frontend["log"])
-        for job, status in ((frontend, str(int(bool(unresolved)))), (smoke, "0")):
-            require(verify_file(root, job["terminal"]).read_text(encoding="utf-8-sig").strip() == status,
-                    "A Threshold release qualification process exited unexpectedly")
+        verify_full_frontend_replay(
+            root, release["frontend_replay"],
+            {"lineage": previous["product_commit"], "threshold": report["source_commit"]},
+            {"lineage": prior_frontend["passed"], "threshold": frontend["passed"]},
+            frontend["files"],
+        )
+        require(verify_file(root, smoke["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "Threshold release smoke exited unexpectedly")
 
         initial = smoke["initial_timeout"]
         timeout = verify_file(root, initial["log"]).read_text(encoding="utf-8-sig")

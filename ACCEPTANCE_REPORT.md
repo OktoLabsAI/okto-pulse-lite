@@ -84,6 +84,16 @@ showed both saved values. The strict replay now verifies these browser
 artifacts and reaches the historical full-suite reports.
 [Installed threshold evidence](inventory/r5-task-threshold-labels-verification.json).
 
+The historical Lineage and Task Validation frontend replays covered the
+same 309 test files. The full commands ran from the checkout root, so
+six files in each run used the wrong working directory for source
+reads. Those six files passed all 63 cases when rerun from `frontend/`
+with the same revision overrides. The verifier replaces only those
+failed file results and checks their collected case identities. It
+qualifies 3,188 Lineage cases and 3,191 Task Validation cases. The only
+additions are the three threshold accessibility tests.
+[Historical full-suite evidence](inventory/r5-task-threshold-labels-verification.json).
+
 The installed Metrics opt-in and Board menu panel comparison added four
 tagged screenshots for one renderer. Both editions ran the keyboard
 dismissal and the settings refresh on desktop and mobile. Consent stayed
