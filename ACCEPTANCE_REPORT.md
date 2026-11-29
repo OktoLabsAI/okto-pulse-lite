@@ -109,6 +109,10 @@ The Diagnostics captures record the displayed scheduler and graph
 health states.
 [KG route comparison](inventory/r5-kg-route-comparison.json).
 
+The strict inventory check passed the KG replay and reached the missing
+server record for the paired dialog and Analytics captures.
+[Dialog and Analytics comparison](inventory/r5-retained-dialog-analytics-captures.json).
+
 The installed Metrics opt-in and Board menu panel comparison added four
 tagged screenshots for one renderer. Both editions ran the keyboard
 dismissal and the settings refresh on desktop and mobile. Consent stayed
