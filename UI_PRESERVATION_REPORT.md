@@ -1121,6 +1121,16 @@ accounted for all 248 differing pixels in each pair.
 [Paired screenshots](output/playwright/r5-metrics-panel) ·
 [Browser and consent evidence](inventory/r5-metrics-panel-visual-pair.json).
 
+### Task Validation thresholds
+
+The historical Lite wheel exposed all three Task Validation inputs by
+their visible names. The desktop keyboard replay saved Min Confidence
+in Board Config and saved Max Drift in a new Global Default version.
+The mobile browser reopened both forms and displayed the saved values.
+Native REST confirmed the values and the preceding template version.
+[Desktop and mobile screenshots](output/playwright/r5-task-threshold-replay) ·
+[Installed threshold evidence](inventory/r5-task-threshold-labels-verification.json).
+
 ### Archived tagged captures
 
 Desktop and mobile captures from the installed Community `v0.4.3` now

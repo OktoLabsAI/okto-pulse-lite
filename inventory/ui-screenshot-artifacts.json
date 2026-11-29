@@ -1313,6 +1313,12 @@
       "output/playwright/r5-metrics-panel/lite/mobile-opt-in.png",
       "output/playwright/r5-metrics-panel/baseline/mobile-settings.png",
       "output/playwright/r5-metrics-panel/lite/mobile-settings.png"
+    ],
+    "output/playwright/r5-task-threshold-replay": [
+      "output/playwright/r5-task-threshold-replay/task-validation-board.png",
+      "output/playwright/r5-task-threshold-replay/task-validation-global.png",
+      "output/playwright/r5-task-threshold-replay/task-validation-board-mobile.png",
+      "output/playwright/r5-task-threshold-replay/task-validation-global-mobile.png"
     ]
   },
   "screenshots": {
@@ -6208,6 +6214,26 @@
     },
     "output/playwright/r5-metrics-panel/lite/mobile-settings.png": {
       "sha256": "69c6d68bd8c54b1475a5dcc676378d7cb5b8e0fd29b523ae252fb22d71128c72",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-task-threshold-replay/task-validation-board.png": {
+      "sha256": "7631a805d3f881a8331e2abde0e4d09a30b4dfbc0bbe4fa558a76962a59dbf02",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-task-threshold-replay/task-validation-global.png": {
+      "sha256": "7f1b320296d27a020ca5dd92b7df976491ac80cde2ed0e7b7a565efba271ebb2",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-task-threshold-replay/task-validation-board-mobile.png": {
+      "sha256": "7de6b5b796ce3b0e2c4b72a2e8544431d084b5ad196f3c33028c87896140ca86",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-task-threshold-replay/task-validation-global-mobile.png": {
+      "sha256": "3c7083dd62822b5f42e6126a975253dff3267a19d5a1cabbf823381d4e05f972",
       "width": 390,
       "height": 844
     }

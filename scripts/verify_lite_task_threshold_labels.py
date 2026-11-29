@@ -2,8 +2,11 @@
 
 from collections import Counter
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
+from struct import unpack
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -141,6 +144,61 @@ def verify_release_qualification(root, report, *, verify_artifacts):
             "backup_source_files": smoke["backup_source_files"], "tools": smoke["tools"], "resources": smoke["resources"]}
 
 
+def verify_threshold_browser_replay(root, report):
+    verify_file(root, report["wheel"])
+    ready = json.loads(verify_file(root, report["installed"]).read_bytes())
+    stored = json.loads(verify_file(root, report["readback"]).read_bytes())
+    require(ready["wheel"]["wheel_sha256"] == report["wheel"]["sha256"]
+            and ready["identical_backend_members"] == report["identical_nonfrontend_members"]
+            and ready["installed_package_members"] > 0 and ready["served_assets"] == 79
+            and ready["source_commit"] == report["source_commit"]
+            and urlsplit(ready["url"]).hostname == "127.0.0.1"
+            and ready["original_stores_used"] is False and stored["original_stores_used"] is False,
+            "Installed Task threshold replay used unexpected source or storage")
+    runners = report["runners"]
+    expected_paths = {"fixture": "scripts/replay_lite_task_thresholds.py",
+                      "browser": "scripts/replay_lite_task_thresholds.js"}
+    require(set(runners) == set(expected_paths), "Task threshold replay needs both runners")
+    for role, path in expected_paths.items():
+        source = (root / path).read_text(encoding="utf-8")
+        require(runners[role] == {"path": path, "sha256_lf": sha256(source.encode()).hexdigest()},
+                f"Task threshold {role} runner differs from its replay")
+    browser = verify_file(root, report["browser"]).read_text(encoding="utf-8-sig")
+    heading, result, code = browser.split("\n", 2)
+    runner = (root / expected_paths["browser"]).read_text(encoding="utf-8").rstrip()
+    require(heading == "### Result" and code.startswith(f"### Ran Playwright code\n```js\nawait ({runner}\n)(page);\n```\n"),
+            "Task threshold log does not contain the installed browser script and its result")
+    observed = json.loads(result)
+
+    def from_labels(values):
+        return {"require_task_validation": True, **{key: values[name] for name, key in FIELDS.items()}}
+
+    for surface, label, saved in (
+        ("board", "Min Confidence", stored["board"]),
+        ("template", "Max Drift", stored["active_template"]["settings"]),
+    ):
+        before, after = observed[surface + "Before"], observed[surface + "Settings"]
+        require(before.keys() == FIELDS.keys() and observed[surface + "Save"] == 200
+                and ready["before"][surface] == from_labels(before)
+                and after == before | {label: before[label] + 1} and saved == from_labels(after)
+                and observed["mobile" + surface.title()] == after,
+                f"Task threshold keyboard action, mobile display or readback differs for {surface}")
+    prior, active = stored["prior_template"], stored["active_template"]
+    require(observed["writes"] == ["board", "template"] and stored["unrelated_board_settings_preserved"]
+            and prior["id"] == ready["initial_template"] != active["id"]
+            and active["version"] == prior["version"] + 1
+            and prior["settings"] == ready["before"]["template"],
+            "Task threshold replay changed unrelated Board or prior template data")
+    for name, (width, height) in {
+        "task-validation-board": (1440, 900), "task-validation-global": (1440, 900),
+        "task-validation-board-mobile": (390, 844), "task-validation-global-mobile": (390, 844),
+    }.items():
+        proof = report["screenshots"][name]
+        header = verify_file(root, proof).read_bytes()[:24]
+        require(header[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR" and unpack(">II", header[16:]) == (width, height),
+                f"Unexpected Task threshold capture dimensions: {name}")
+
+
 def verify_task_threshold_labels(root, matrix, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     commit, previous = report["source_commit"], report["preceding_checkout"]
@@ -159,27 +217,7 @@ def verify_task_threshold_labels(root, matrix, entries, *, verify_artifacts):
             "Task threshold wheel provenance or disposable store did not match")
     verify_threshold_source_replay(root, report)
     if verify_artifacts:
-        for proof in (report["wheel"], *report["runner_artifacts"], *report["screenshots"]):
-            verify_file(root, proof)
-        ready = json.loads(verify_file(root, report["installed"]).read_bytes())
-        require(ready["wheel"]["wheel_sha256"] == report["wheel"]["sha256"]
-                and ready["identical_backend_members"] == report["identical_nonfrontend_members"],
-                "Task threshold wheel readback differs")
-        browser = json.loads(verify_file(root, report["browser"]).read_bytes())
-        require(not browser.get("isError"), "Installed Task threshold keyboard interactions failed")
-        observed = json.loads(browser["result"])
-        stored = json.loads(verify_file(root, report["readback"]).read_bytes())
-        for surface, label, saved in (
-            ("board", "Min Confidence", stored["board"]),
-            ("template", "Max Drift", stored["active_template"]["settings"]),
-        ):
-            before, after = observed[surface + "Before"], observed[surface + "Settings"]
-            require(before.keys() == FIELDS.keys() and observed[surface + "Save"] == 200
-                    and after == before | {label: before[label] + 1}
-                    and saved == {"require_task_validation": True, **{key: after[name] for name, key in FIELDS.items()}},
-                    f"Task threshold keyboard action or readback differs for {surface}")
-        require(stored["active_template"]["id"] != ready["initial_template"] and stored["original_stores_used"] is False,
-                "Task threshold template was not versioned in the disposable store")
+        verify_threshold_browser_replay(root, report)
     return {"named_thresholds": len(FIELDS), "installed_forms": 2, "focused_tests": 87,
             "identical_nonfrontend_members": report["identical_nonfrontend_members"],
             "release": verify_release_qualification(root, report, verify_artifacts=verify_artifacts)}

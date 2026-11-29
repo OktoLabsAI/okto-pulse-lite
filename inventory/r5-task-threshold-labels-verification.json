@@ -14,16 +14,16 @@
   "identical_nonfrontend_members": 1409,
   "original_stores_used": false,
   "installed": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/ready.json",
-    "sha256": "ad1ec4326ed789476cd9e75696cd9c3edeeb4adf6d9067bbc68b0af4b7cf9755"
+    "path": "inventory/evidence/task-threshold-labels/server.json",
+    "sha256": "43a807fb229713b7720735c345d0b4682920ab0ca42b5659c0c0ada362393bd7"
   },
   "browser": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/browser.log",
-    "sha256": "fd8d61442b83a081b35529aa994416fbe1a91aa3423e1c5f61b9056f2d12a60c"
+    "path": "inventory/evidence/task-threshold-labels/browser.log",
+    "sha256": "6aa115c712e7e2187367fe5624d092752f7c5846dd2e1adeae9e4363688bc91a"
   },
   "readback": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/browser-readback.json",
-    "sha256": "d54ca3257ed2dd99f0dbaa2b794619b90a09262f7a8db8593a9549e378680642"
+    "path": "inventory/evidence/task-threshold-labels/readback.json",
+    "sha256": "bcdf0254a1d70f9ef67a7773094c0782e5519c916043b4be094ca3b75a909008"
   },
   "before_junit": {
     "path": "inventory/evidence/task-threshold-labels/before.xml.gz",
@@ -33,30 +33,24 @@
     "path": "inventory/evidence/task-threshold-labels/after.xml.gz",
     "sha256": "e9c28fabc83e8cb2b440f0edc50413f5c21f9b051edd71a14019fbfaabae766f"
   },
-  "runner_artifacts": [
-    {
-      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/serve.py",
-      "sha256": "b39678e3b49c673db98e175015184290ffff0b0c0c4b028e1ecd69af53b61ca3"
+  "screenshots": {
+    "task-validation-board": {
+      "path": "output/playwright/r5-task-threshold-replay/task-validation-board.png",
+      "sha256": "7631a805d3f881a8331e2abde0e4d09a30b4dfbc0bbe4fa558a76962a59dbf02"
     },
-    {
-      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/browser-check.js",
-      "sha256": "e687f44f6e53f7ca3177a40166948196369bdad0c05e8f95293dfcaf4cde656e"
+    "task-validation-global": {
+      "path": "output/playwright/r5-task-threshold-replay/task-validation-global.png",
+      "sha256": "7f1b320296d27a020ca5dd92b7df976491ac80cde2ed0e7b7a565efba271ebb2"
     },
-    {
-      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/frontend-build.log",
-      "sha256": "b1f8436351b661e019c69e2ed682ff419cc20a749d7ab7a451b7227de572226a"
+    "task-validation-board-mobile": {
+      "path": "output/playwright/r5-task-threshold-replay/task-validation-board-mobile.png",
+      "sha256": "7de6b5b796ce3b0e2c4b72a2e8544431d084b5ad196f3c33028c87896140ca86"
+    },
+    "task-validation-global-mobile": {
+      "path": "output/playwright/r5-task-threshold-replay/task-validation-global-mobile.png",
+      "sha256": "3c7083dd62822b5f42e6126a975253dff3267a19d5a1cabbf823381d4e05f972"
     }
-  ],
-  "screenshots": [
-    {
-      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/output/playwright/task-validation-board.png",
-      "sha256": "639e76a8abd44c9d44ce2d38ffce6b92eef563e1955e36f9f554ac004919ecfb"
-    },
-    {
-      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/output/playwright/task-validation-global.png",
-      "sha256": "2790ed7bffbbfe248d2f55c27e0ca46d33fa4759938c6d3e055f410d67531011"
-    }
-  ],
+  },
   "release_qualification": {
     "prior_wheel": {
       "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
@@ -153,5 +147,15 @@
     ],
     "method": "Vitest used the same threshold test file with the preceding Git form blob as the only module replacement. The full focused run loaded the current checkout and exercised both form suites.",
     "xml_normalization": "The test machine hostname was removed from the archived suite attributes."
+  },
+  "runners": {
+    "fixture": {
+      "path": "scripts/replay_lite_task_thresholds.py",
+      "sha256_lf": "731a55c5fe5ca14cac40ab7a1784973fa7d1c79153ddb7979b5c7407758f94c2"
+    },
+    "browser": {
+      "path": "scripts/replay_lite_task_thresholds.js",
+      "sha256_lf": "761c4dfc7c2540060b3e1f55dd4aee20c312b954342d147d7a57267a3ee2f143"
+    }
   }
 }

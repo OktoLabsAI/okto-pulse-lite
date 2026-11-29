@@ -66,9 +66,7 @@ wheel and all 80 packaged frontend files with the reviewed Git tree.
 The historical Task Validation wheel from `c8bc8195` and Lineage wheel
 from `16946546` were rebuilt with their original SHA-256 digests. Their
 1,409 non-frontend members match byte for byte. The reconstruction used
-the qualified backend payload and the committed frontend trees. Strict
-verification now reaches the missing original Task Validation browser
-fixture launcher.
+the qualified backend payload and the committed frontend trees.
 [Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json).
 
 The same threshold tests reproduced the three missing accessible field
@@ -76,6 +74,15 @@ names with the preceding form blob. All 87 tests in the current Board
 Settings and Global Default suites passed. The focused JUnit evidence
 is stored in the repository.
 [Threshold source replay](inventory/r5-task-threshold-labels-verification.json).
+
+The reconstructed Task Validation wheel served the recorded frontend
+assets and exposed all three named inputs. Keyboard saves changed Board
+Min Confidence from 74 to 75 and Global Default Max Drift from 39 to 40.
+Native REST confirmed the changes, preserved the preceding template
+version and retained the unrelated Board settings. The mobile browser
+showed both saved values. The strict replay now verifies these browser
+artifacts and reaches the historical full-suite reports.
+[Installed threshold evidence](inventory/r5-task-threshold-labels-verification.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
 tagged screenshots for one renderer. Both editions ran the keyboard
