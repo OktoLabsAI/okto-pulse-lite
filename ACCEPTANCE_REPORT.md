@@ -131,9 +131,11 @@ focus to the cancellation and Excalidraw launchers and to Close spec
 after dismissing planning validation. Both fixtures retained their Specs
 and validation records. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
 
-Strict inventory verification passed the Spec dialog comparison and
-reached the missing server record for the paired first-access Terms
-and Guideline configuration comparison.
+The installed first-access Terms and Guideline replay captured six pairs.
+Both editions enabled Terms acceptance after scrolling, and their
+disposable homes contained zero acceptance files after shutdown. Both
+Guideline dialogs displayed the active v1.0.0 revision, disabled saving
+the existing configuration, and retained the same stored binding.
 [Terms and Guideline capture record](inventory/r5-terms-guideline-configuration.json).
 
 The qualified Lite wheel passed all 213 bound gate cases across 74

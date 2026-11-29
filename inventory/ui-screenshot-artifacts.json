@@ -6038,62 +6038,62 @@
       "height": 844
     },
     "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png": {
-      "sha256": "a724c867fadc58f7647f53e1a3dbcdfd2ccdfddc3bc6c0fc1d70afec666501de",
+      "sha256": "df8b9fd32be13b6c0a86289cf0f7e9641cec308d66db457d04475a8d589cb243",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-initial.png": {
-      "sha256": "81a98eb4505c56ac2f3d8b17ccac2efe59446d75787c045a00c135d4a069555e",
+      "sha256": "e01060ff9de65c6ee112781b74b36c1a56d04b29dcdc947e71938d2ad244c60a",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png": {
-      "sha256": "6aed6d1087477efe23f5ca1a04e25c960d2f8c6e50e36cfed82ce272100509b4",
+      "sha256": "20982faa964be6d32f5a962f810e17e7ae279f4ea1cc11f228cab7c5dfad33fa",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-end.png": {
-      "sha256": "5d5bbd65583666024894432f543f4318495f84b3b15ea14a516567bfd49a1f55",
+      "sha256": "c0f1001e21eb0e11a92bd500ba5901187b6f39da5fff272b531043f53a276475",
       "width": 1440,
       "height": 900
     },
     "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png": {
-      "sha256": "776988c84e9048060a89e06be3f36c6d438a9f10f4111c5ded84604c98933f53",
+      "sha256": "9b77544fe8b150287fdbea6d66cd6e721f0500a6347af6492f8a86077a7f1dad",
       "width": 1152,
       "height": 846
     },
     "output/playwright/r5-terms-guideline-configuration/lite/desktop-guideline-configuration.png": {
-      "sha256": "7f3fde1853fa1adea49204953a5ea5f28cec71f1dfa69a0e0db4c211505a146b",
+      "sha256": "81f62552b25a1efd71cc9ecb0cd4fdf8851e1fb350a634686f59ea4f63d30133",
       "width": 1152,
       "height": 846
     },
     "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png": {
-      "sha256": "b7dad2cc611e721310ce0f1ec93afff1ac5fef018b741b719d4bc5a4f425d9e7",
+      "sha256": "9427622ec1f7eee810f36bbfa1fe945e20262edc9316dfdea8891ac2b56e37ab",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png": {
-      "sha256": "eb94b2daae43a78cd080eb1a4b9e487f6a220334ce4b17d25094451c89aed888",
+      "sha256": "2b3e538ec7ed87a2cc4b6de5d4f475bea976cf9aa336c80a6551efead22554fc",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png": {
-      "sha256": "95311e2728b324d554856a67d7a2785de7c410e8ebc5f3927c02cfa2dcfb539c",
+      "sha256": "17f60c7a273b7a976a3720b8a58f112d55495d35eb3056857a27d917ac9c4e37",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png": {
-      "sha256": "733ccd76eb39318374e425d55c51662b5d98aeb6878c4ced41541877321fedaf",
+      "sha256": "53d5ec80d73198ac346dc3057c7b036ce470d1063a1aa0b20f381ee143113ad3",
       "width": 390,
       "height": 844
     },
     "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png": {
-      "sha256": "f6fe33191b57289a414ce6c97749c37ec4d8e05348477cf5ec94d6acc26b6e89",
+      "sha256": "c6fb22e16a40100e0bdd5bbd4b78127d38f737f43ec71c929c6c75a448f5da91",
       "width": 358,
       "height": 794
     },
     "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png": {
-      "sha256": "e3420c3ed7de2d3389330cdc82d59a5e8ae0db1738106bce4ec0a7a43a25bc70",
+      "sha256": "3e330a52d20f66d49641569f1ff964fd0585441f1fc3d68184d9c89aba7dea61",
       "width": 358,
       "height": 794
     },

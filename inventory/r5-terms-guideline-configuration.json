@@ -9,87 +9,98 @@
     "terms": {
       "server": {
         "baseline": {
-          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
         },
         "original_stores_used": false,
         "editions": {
           "baseline": {
-            "url": "http://127.0.0.1:65285",
-            "api_port": 65285,
-            "mcp_port": 65286,
-            "routes": {
-              "/kg-health": {
-                "status": 200,
-                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+            "terminal": {
+              "url": "http://127.0.0.1:51430",
+              "edition": "baseline",
+              "wheels": {
+                "core": {
+                  "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+                  "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+                  "members": 948
+                },
+                "community": {
+                  "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+                  "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+                  "members": 432
+                }
               },
-              "/cognitive-action-center": {
-                "status": 200,
-                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-              }
+              "original_stores_used": false,
+              "persisted_acceptance_files": 0
             },
-            "wheels": [
-              {
-                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-                "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+            "storage": {
+              "boards": [
+                {
+                  "id": "eba9a057-e8f2-4ba6-9f79-1c88353ad3ec",
+                  "name": "My Board"
+                }
+              ],
+              "domain_counts": {
+                "boards": 1,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
               },
-              {
-                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-                "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-              }
-            ],
-            "server_log": {
-              "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/baseline-server.log",
-              "sha256": "ac5b0e6a0e017365a4474d609732e56c4e2d7a8e339a06eac0fd0aeb00470f8b"
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/terms-baseline-server.json",
+              "sha256": "3c58d944b095dacb13f0647b1673013ad54780ac10fb79cdcfd671328449c74e"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/terms-baseline-navigation-after.json",
+              "sha256": "b9362b412e716b494755376c5d095569c369003e9c0472a2b2647e641396636d"
             }
           },
           "lite": {
-            "url": "http://127.0.0.1:65293",
-            "api_port": 65293,
-            "mcp_port": 65294,
-            "routes": {
-              "/kg-health": {
-                "status": 200,
-                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+            "terminal": {
+              "url": "http://127.0.0.1:60644",
+              "edition": "lite",
+              "wheels": {
+                "lite": {
+                  "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+                  "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+                  "members": 1485
+                }
               },
-              "/cognitive-action-center": {
-                "status": 200,
-                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-              }
+              "original_stores_used": false,
+              "persisted_acceptance_files": 0
             },
-            "wheels": [
-              {
-                "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-                "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
-              }
-            ],
-            "server_log": {
-              "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/lite-server.log",
-              "sha256": "14bef22a8b66a6ada297d0c0e16ded5ad1990f0234aa88e0d406f93d754473a5"
+            "storage": {
+              "boards": [
+                {
+                  "id": "2a6d6510-d7bc-4d8b-885f-5e0d62ccdb3b",
+                  "name": "My Board"
+                }
+              ],
+              "domain_counts": {
+                "boards": 1,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
+              },
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/terms-lite-server.json",
+              "sha256": "c16743a227923a24f552ae1c04b58df93d5b14ac0dac0c11049943ba69daa1d4"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/terms-lite-navigation-after.json",
+              "sha256": "2e4bed7f2bfeaa978072a0bc5507cfc512fe576cfcfbf0e8455938d70477508f"
             }
           }
-        },
-        "source_fixture_db_hashes_unchanged": 6
-      },
-      "server_evidence": {
-        "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/server.json",
-        "sha256": "0ef5e159a7fde7184a0837ffad7b24264b9bb1b7ca5f2991e801c02fc72daead"
+        }
       },
       "browser": {
         "baseline": {
-          "log": {
-            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-baseline/run.log",
-            "sha256": "df5f9131d860d93f01501c90ea2305a7084ea0fdb45f9e45e84d2a2d87254d2e"
-          },
-          "terminal": {
-            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-baseline/exit",
-            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-          },
-          "runner": {
-            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/verify-baseline.js",
-            "sha256": "cc798463b4717439e14590dc3f36b35a51066f1c4b68e34b29bf648a7b5aed9e"
-          },
           "observations": {
+            "group": "terms",
             "before": {
               "pre_accepted": false,
               "source": null,
@@ -138,24 +149,21 @@
             ],
             "writes": [
               "POST /api/v1/boards/{id}/runtime/activate"
-            ]
+            ],
+            "serverErrors": []
           },
-          "persisted_acceptance_files": 0
+          "log": {
+            "path": "inventory/evidence/terms-guideline/terms-baseline-settled.log",
+            "sha256": "1e10069fc386581518090341f9b841a431a8c7855693a8e6573a2ce45de75ed8"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/terms-baseline-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
         },
         "lite": {
-          "log": {
-            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-lite/run.log",
-            "sha256": "e745c273975adbd3c70dee7e8e71c046db5903cde4b72e48bcf014a58422b339"
-          },
-          "terminal": {
-            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/browser-lite/exit",
-            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-          },
-          "runner": {
-            "path": "D:/tmp/r5qa-5ff971bc/terms-dda136f2/verify-lite.js",
-            "sha256": "95341741496ecc384e0c3192a797f2f3da7a44bf875fff959e092e0d3cfe4319"
-          },
           "observations": {
+            "group": "terms",
             "before": {
               "pre_accepted": false,
               "source": null,
@@ -204,104 +212,142 @@
             ],
             "writes": [
               "POST /api/v1/boards/{id}/runtime/activate"
-            ]
+            ],
+            "serverErrors": []
           },
-          "persisted_acceptance_files": 0
+          "log": {
+            "path": "inventory/evidence/terms-guideline/terms-lite-settled.log",
+            "sha256": "18ac47465663e6ca7edaef0aca4dd51ed2589763ba0c5c4ee30dccc453c7bb83"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/terms-lite-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
         }
       }
     },
     "guideline": {
       "server": {
         "baseline": {
-          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
         },
         "original_stores_used": false,
         "editions": {
           "baseline": {
-            "url": "http://127.0.0.1:65284",
-            "api_port": 65284,
-            "mcp_port": 65287,
-            "routes": {
-              "/kg-health": {
-                "status": 200,
-                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+            "terminal": {
+              "url": "http://127.0.0.1:51434",
+              "edition": "baseline",
+              "wheels": {
+                "core": {
+                  "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+                  "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+                  "members": 948
+                },
+                "community": {
+                  "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+                  "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+                  "members": 432
+                }
               },
-              "/cognitive-action-center": {
-                "status": 200,
-                "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-              }
+              "original_stores_used": false,
+              "board_id": "391a5f20-2684-4c70-89bb-073a77f70d47",
+              "board_name": "Stage creation fixture"
             },
-            "wheels": [
-              {
-                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-                "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+            "storage": {
+              "boards": [
+                {
+                  "id": "5ca08a35-7e86-4d43-a727-28f254dc28ec",
+                  "name": "Guideline configuration fixture"
+                },
+                {
+                  "id": "7fa2a428-36b1-4e51-8f5b-e477f3f09e05",
+                  "name": "My Board"
+                },
+                {
+                  "id": "391a5f20-2684-4c70-89bb-073a77f70d47",
+                  "name": "Stage creation fixture"
+                }
+              ],
+              "domain_counts": {
+                "boards": 3,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
               },
-              {
-                "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-                "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-              }
-            ],
-            "server_log": {
-              "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/baseline-server.log",
-              "sha256": "c67c4272cdbba80b2eb4b3abfd4d4672fc814d95f81b20f30871e4bb16395ad2"
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/guideline-baseline-server.json",
+              "sha256": "2b0fe4ad2562da775e15edff599620fa8631d10b583172034dccd33f6ca0f643"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/guideline-baseline-navigation-after.json",
+              "sha256": "f85e67bd890ac857f2943aecb9743e355e2c43e676ad972565c10a2de8d5ee42"
             }
           },
           "lite": {
-            "url": "http://127.0.0.1:65291",
-            "api_port": 65291,
-            "mcp_port": 65292,
-            "routes": {
-              "/kg-health": {
-                "status": 200,
-                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+            "terminal": {
+              "url": "http://127.0.0.1:60645",
+              "edition": "lite",
+              "wheels": {
+                "lite": {
+                  "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+                  "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+                  "members": 1485
+                }
               },
-              "/cognitive-action-center": {
-                "status": 200,
-                "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-              }
+              "original_stores_used": false,
+              "board_id": "899053b4-c8ce-445b-bca5-ac9ea7f5557f",
+              "board_name": "Stage creation fixture"
             },
-            "wheels": [
-              {
-                "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-                "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
-              }
-            ],
-            "server_log": {
-              "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/lite-server.log",
-              "sha256": "f30c26ce48266a938be06ec143ffd412cf77daaf208f952be915a61ecd92b495"
+            "storage": {
+              "boards": [
+                {
+                  "id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+                  "name": "Guideline configuration fixture"
+                },
+                {
+                  "id": "c3b94088-861d-4112-9fcc-10b79a515305",
+                  "name": "My Board"
+                },
+                {
+                  "id": "899053b4-c8ce-445b-bca5-ac9ea7f5557f",
+                  "name": "Stage creation fixture"
+                }
+              ],
+              "domain_counts": {
+                "boards": 3,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
+              },
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/guideline-lite-server.json",
+              "sha256": "3a5f8b0f29b61960e0a907ef6cc97e226df172a2548bb888a76862a38bed4e51"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/guideline-lite-navigation-after.json",
+              "sha256": "6a77187f97fadb8828a78f0cb82d8584e652c215cf78d1df98493eb4e73d1fdb"
             }
           }
-        },
-        "source_fixture_db_hashes_unchanged": 6
-      },
-      "server_evidence": {
-        "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/server.json",
-        "sha256": "8d093be0f89f656b67f922c0d784ade55b996de91bfbf1d312cb42be21c84ec9"
+        }
       },
       "browser": {
         "baseline": {
-          "log": {
-            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-baseline/retry.log",
-            "sha256": "aae3762cd331b0ed694c76a405afe63c5e46a92d43253039e59849f09e938df8"
-          },
-          "terminal": {
-            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-baseline/retry.exit",
-            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-          },
-          "runner": {
-            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/retry-baseline.js",
-            "sha256": "05cee3005cd35c181aae3516d216694bc3c19a408d96bc12c3f5f7647eebf5e2"
-          },
           "observations": {
+            "group": "guideline",
             "cases": [
               {
-                "size": "desktop",
                 "viewport": [
                   1440,
                   900
                 ],
+                "size": "desktop",
                 "passed": true,
+                "modal": true,
                 "adopted": "v1.0.0",
                 "latest": "v1.0.0",
                 "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
@@ -309,16 +355,16 @@
                 "previewAction": "Preview changes",
                 "applyDisabled": true,
                 "advisoryDisabled": true,
-                "modal": true,
                 "closedByKeyboard": true
               },
               {
-                "size": "mobile",
                 "viewport": [
                   390,
                   844
                 ],
+                "size": "mobile",
                 "passed": true,
+                "modal": true,
                 "adopted": "v1.0.0",
                 "latest": "v1.0.0",
                 "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
@@ -326,40 +372,94 @@
                 "previewAction": "Preview changes",
                 "applyDisabled": true,
                 "advisoryDisabled": true,
-                "modal": true,
                 "closedByKeyboard": true
               }
             ],
             "adoptedRowsUnchanged": true,
+            "adoptedBefore": [
+              {
+                "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                "guideline": {
+                  "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "5ca08a35-7e86-4d43-a727-28f254dc28ec",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:51.227034+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "9098f3ca-f6cd-4ded-b772-f32b5fd629a8",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:51.227034+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "334921d4-69d5-4a39-8036-126c28ee24e9",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
+            "adoptedAfter": [
+              {
+                "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                "guideline": {
+                  "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "5ca08a35-7e86-4d43-a727-28f254dc28ec",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:51.227034+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "9098f3ca-f6cd-4ded-b772-f32b5fd629a8",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:51.227034+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "334921d4-69d5-4a39-8036-126c28ee24e9",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
             "actions": [
               "POST /api/v1/boards/{id}/runtime/activate"
             ],
-            "actionStatus": [],
             "serverErrors": []
+          },
+          "log": {
+            "path": "inventory/evidence/terms-guideline/guideline-baseline-settled.log",
+            "sha256": "194380139793f12a132825a3dc8ca6d0b7fdf7ed88e8179e2d2206da8a30f0f5"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/guideline-baseline-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
           }
         },
         "lite": {
-          "log": {
-            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-lite/retry.log",
-            "sha256": "55cf124d01446740b55a7862cd47246122f2d376744fd5e1c5cf54cfbb875b6c"
-          },
-          "terminal": {
-            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/browser-lite/retry.exit",
-            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-          },
-          "runner": {
-            "path": "D:/tmp/r5qa-5ff971bc/guideline-config-dda136f2/retry-lite.js",
-            "sha256": "5f8e2099b93776d419748d36ca616b0ed83fcd00a2e41edfe71d4923e0ca30e4"
-          },
           "observations": {
+            "group": "guideline",
             "cases": [
               {
-                "size": "desktop",
                 "viewport": [
                   1440,
                   900
                 ],
+                "size": "desktop",
                 "passed": true,
+                "modal": true,
                 "adopted": "v1.0.0",
                 "latest": "v1.0.0",
                 "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
@@ -367,16 +467,16 @@
                 "previewAction": "Preview changes",
                 "applyDisabled": true,
                 "advisoryDisabled": true,
-                "modal": true,
                 "closedByKeyboard": true
               },
               {
-                "size": "mobile",
                 "viewport": [
                   390,
                   844
                 ],
+                "size": "mobile",
                 "passed": true,
+                "modal": true,
                 "adopted": "v1.0.0",
                 "latest": "v1.0.0",
                 "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
@@ -384,33 +484,80 @@
                 "previewAction": "Preview changes",
                 "applyDisabled": true,
                 "advisoryDisabled": true,
-                "modal": true,
                 "closedByKeyboard": true
               }
             ],
             "adoptedRowsUnchanged": true,
+            "adoptedBefore": [
+              {
+                "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                "guideline": {
+                  "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:50.279814+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "e051176d-f362-4c0e-be57-4613d07dd66a",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:50.279814+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "9d65c2a4-640f-4c85-9846-5ea41decdc75",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
+            "adoptedAfter": [
+              {
+                "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                "guideline": {
+                  "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:50.279814+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "e051176d-f362-4c0e-be57-4613d07dd66a",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:50.279814+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "9d65c2a4-640f-4c85-9846-5ea41decdc75",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
             "actions": [
               "POST /api/v1/boards/{id}/runtime/activate"
             ],
-            "actionStatus": [
-              [
-                "/api/v1/boards/{id}/runtime/activate",
-                200
-              ],
-              [
-                "/api/v1/boards/{id}/runtime/activate",
-                200
-              ],
-              [
-                "/api/v1/boards/{id}/runtime/activate",
-                200
-              ],
-              [
-                "/api/v1/boards/{id}/runtime/activate",
-                200
-              ]
-            ],
             "serverErrors": []
+          },
+          "log": {
+            "path": "inventory/evidence/terms-guideline/guideline-lite-settled.log",
+            "sha256": "b93a5abc0249dd90373596aee4d7172cd3a414631decda75250350843f6fbd52"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/guideline-lite-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
           }
         }
       }
@@ -425,7 +572,7 @@
       "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
       "baseline": {
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
-        "sha256": "a724c867fadc58f7647f53e1a3dbcdfd2ccdfddc3bc6c0fc1d70afec666501de",
+        "sha256": "df8b9fd32be13b6c0a86289cf0f7e9641cec308d66db457d04475a8d589cb243",
         "size": [
           1440,
           900
@@ -433,16 +580,16 @@
       },
       "lite": {
         "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-initial.png",
-        "sha256": "81a98eb4505c56ac2f3d8b17ccac2efe59446d75787c045a00c135d4a069555e",
+        "sha256": "e01060ff9de65c6ee112781b74b36c1a56d04b29dcdc947e71938d2ad244c60a",
         "size": [
           1440,
           900
         ]
       },
-      "changed_pixels": 20343,
+      "changed_pixels": 5720,
       "bounds_xyxy": [
-        11,
-        11,
+        338,
+        124,
         1102,
         792
       ]
@@ -455,7 +602,7 @@
       "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
       "baseline": {
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png",
-        "sha256": "6aed6d1087477efe23f5ca1a04e25c960d2f8c6e50e36cfed82ce272100509b4",
+        "sha256": "20982faa964be6d32f5a962f810e17e7ae279f4ea1cc11f228cab7c5dfad33fa",
         "size": [
           1440,
           900
@@ -463,16 +610,16 @@
       },
       "lite": {
         "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-end.png",
-        "sha256": "5d5bbd65583666024894432f543f4318495f84b3b15ea14a516567bfd49a1f55",
+        "sha256": "c0f1001e21eb0e11a92bd500ba5901187b6f39da5fff272b531043f53a276475",
         "size": [
           1440,
           900
         ]
       },
-      "changed_pixels": 20343,
+      "changed_pixels": 5720,
       "bounds_xyxy": [
-        11,
-        11,
+        338,
+        124,
         1102,
         792
       ]
@@ -485,7 +632,7 @@
       "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
       "baseline": {
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
-        "sha256": "776988c84e9048060a89e06be3f36c6d438a9f10f4111c5ded84604c98933f53",
+        "sha256": "9b77544fe8b150287fdbea6d66cd6e721f0500a6347af6492f8a86077a7f1dad",
         "size": [
           1152,
           846
@@ -493,7 +640,7 @@
       },
       "lite": {
         "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-guideline-configuration.png",
-        "sha256": "7f3fde1853fa1adea49204953a5ea5f28cec71f1dfa69a0e0db4c211505a146b",
+        "sha256": "81f62552b25a1efd71cc9ecb0cd4fdf8851e1fb350a634686f59ea4f63d30133",
         "size": [
           1152,
           846
@@ -515,7 +662,7 @@
       "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
       "baseline": {
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png",
-        "sha256": "b7dad2cc611e721310ce0f1ec93afff1ac5fef018b741b719d4bc5a4f425d9e7",
+        "sha256": "9427622ec1f7eee810f36bbfa1fe945e20262edc9316dfdea8891ac2b56e37ab",
         "size": [
           390,
           844
@@ -523,17 +670,17 @@
       },
       "lite": {
         "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png",
-        "sha256": "eb94b2daae43a78cd080eb1a4b9e487f6a220334ce4b17d25094451c89aed888",
+        "sha256": "2b3e538ec7ed87a2cc4b6de5d4f475bea976cf9aa336c80a6551efead22554fc",
         "size": [
           390,
           844
         ]
       },
-      "changed_pixels": 20796,
+      "changed_pixels": 9551,
       "bounds_xyxy": [
-        0,
-        4,
-        390,
+        18,
+        137,
+        384,
         838
       ]
     },
@@ -545,7 +692,7 @@
       "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
       "baseline": {
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png",
-        "sha256": "95311e2728b324d554856a67d7a2785de7c410e8ebc5f3927c02cfa2dcfb539c",
+        "sha256": "17f60c7a273b7a976a3720b8a58f112d55495d35eb3056857a27d917ac9c4e37",
         "size": [
           390,
           844
@@ -553,18 +700,18 @@
       },
       "lite": {
         "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png",
-        "sha256": "733ccd76eb39318374e425d55c51662b5d98aeb6878c4ced41541877321fedaf",
+        "sha256": "53d5ec80d73198ac346dc3057c7b036ce470d1063a1aa0b20f381ee143113ad3",
         "size": [
           390,
           844
         ]
       },
-      "changed_pixels": 20760,
+      "changed_pixels": 3736,
       "bounds_xyxy": [
-        0,
-        4,
-        390,
-        838
+        18,
+        137,
+        372,
+        719
       ]
     },
     "mobile-guideline-configuration": {
@@ -575,7 +722,7 @@
       "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
       "baseline": {
         "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png",
-        "sha256": "f6fe33191b57289a414ce6c97749c37ec4d8e05348477cf5ec94d6acc26b6e89",
+        "sha256": "c6fb22e16a40100e0bdd5bbd4b78127d38f737f43ec71c929c6c75a448f5da91",
         "size": [
           358,
           794
@@ -583,7 +730,7 @@
       },
       "lite": {
         "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png",
-        "sha256": "e3420c3ed7de2d3389330cdc82d59a5e8ae0db1738106bce4ec0a7a43a25bc70",
+        "sha256": "3e330a52d20f66d49641569f1ff964fd0585441f1fc3d68184d9c89aba7dea61",
         "size": [
           358,
           794
@@ -598,5 +745,6 @@
       ]
     }
   },
-  "comparison": "Unmasked RGB. Terms use the viewport and guideline configuration is cropped to the whole dialog."
+  "comparison": "Full viewport RGB for first-access Terms. Compare the dialog crop for Guideline configuration.",
+  "runner": "scripts/replay_lite_terms_guideline.js"
 }

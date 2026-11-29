@@ -1236,6 +1236,8 @@ and 390 × 844. The acceptance button enabled after scrolling to the end.
 Escape kept the dialog open. Lite focused the text region so End could
 complete the scroll. The Community run used the mouse wheel. Neither
 fixture recorded acceptance in the browser or installed server.
+Both disposable first-access homes contained zero acceptance files after
+shutdown.
 
 The Board guideline dialog showed the active context-only revision
 v1.0.0, a disabled save button and the message confirming that the exact
@@ -1243,6 +1245,7 @@ settings were already active. Enter closed the dialog in both editions.
 The stored binding matched its initial readback. The Community capture
 includes Add semantic metrics. Lite applies the A1-13 restriction to
 that authoring control and retains the revision and Board policy summary.
+All four disposable databases passed SQLite integrity checks.
 [Tagged captures](output/playwright/r5-terms-guideline-configuration/baseline) ·
 [Lite captures](output/playwright/r5-terms-guideline-configuration/lite) ·
 [Installed comparison](inventory/r5-terms-guideline-configuration.json).

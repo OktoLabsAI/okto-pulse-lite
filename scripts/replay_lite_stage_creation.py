@@ -77,6 +77,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", choices=("baseline", "lite"), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--first-access", action="store_true", help="Leave Terms acceptance unset in the disposable home.")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True)
@@ -86,7 +87,7 @@ def main():
         "API_KEY", "DATA_DIR", "DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR",
         "PYTHONHOME", "PYTHONPATH", "PORT", "MCP_PORT", "PUBLIC_API_PORT", "PUBLIC_MCP_PORT", "PUBLIC_HOST",
         "MCP_TRACE_ENABLED", "MCP_TRACE_DIR", "OKTO_PULSE_DATA_HOME", "OKTO_PULSE_DATA_DIR",
-        "OKTO_PULSE_CREDENTIALS", "OKTO_PULSE_API_KEY", "DEEPLINK_URL",
+        "OKTO_PULSE_CREDENTIALS", "OKTO_PULSE_API_KEY", "OKTO_PULSE_TERMS_ACCEPTED", "DEEPLINK_URL",
     }}
     env.update(DATA_DIR=str(home), OKTO_PULSE_DATA_HOME=str(home), HOST="127.0.0.1", MCP_HOST="127.0.0.1",
                KG_EMBEDDING_MODE="stub", KG_CLEANUP_ENABLED="false", OKTO_PULSE_SKIP_DEMO_SEED="1",
@@ -103,22 +104,27 @@ def main():
         mcp_port = port()
     origin = f"http://127.0.0.1:{api_port}"
     home_args = [] if baseline else ["--home", str(home)]
-    command.extend(("serve", *home_args, "--api-port", str(api_port), "--mcp-port", str(mcp_port), "--accept-terms"))
+    command.extend(("serve", *home_args, "--api-port", str(api_port), "--mcp-port", str(mcp_port)))
+    if not args.first_access:
+        command.append("--accept-terms")
     logfile = output / "server.log"
     with logfile.open("wb") as log:
         process = subprocess.Popen(command, cwd=output, env=env, stdout=log, stderr=subprocess.STDOUT,
                                    creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0)
         try:
             wait_for_api(process, OPENER, origin, logfile, startup_timeout=240)
-            board = create(origin, "/boards", {"name": BOARD})
-            path = f"/boards/{board['id']}"
-            create(origin, path + "/topics", {"name": "Fixture topic"})
-            create(origin, path + "/ideations", {"title": "Fixture idea", "description": "Disposable idea."})
+            metadata = {"url": origin, "edition": args.edition, "wheels": wheels, "original_stores_used": False}
+            if not args.first_access:
+                board = create(origin, "/boards", {"name": BOARD})
+                path = f"/boards/{board['id']}"
+                create(origin, path + "/topics", {"name": "Fixture topic"})
+                create(origin, path + "/ideations", {"title": "Fixture idea", "description": "Disposable idea."})
+                metadata.update(board_id=board["id"], board_name=BOARD)
             database, = home.rglob("pulse.db")
             if not database.resolve().is_relative_to(home):
                 raise ValueError("Fixture database is outside its disposable data directory")
-            metadata = {"url": origin, "edition": args.edition, "board_id": board["id"], "board_name": BOARD,
-                        "wheels": wheels, "original_stores_used": False}
+            if args.first_access and any(home.rglob(".terms-accepted.json")):
+                raise ValueError("First access requires an unaccepted fixture")
             write(output / "ready.json", metadata)
             deadline = time.monotonic() + 540
             while not (output / "stop").exists() and time.monotonic() < deadline and process.poll() is None:
@@ -127,6 +133,10 @@ def main():
                 raise TimeoutError("Browser replay did not signal completion")
         finally:
             stop(process)
+    if args.first_access:
+        metadata["persisted_acceptance_files"] = sum(1 for _ in home.rglob(".terms-accepted.json"))
+        if metadata["persisted_acceptance_files"]:
+            raise ValueError("First-access replay unexpectedly persisted acceptance")
     write(output / "server.json", metadata)
 
 

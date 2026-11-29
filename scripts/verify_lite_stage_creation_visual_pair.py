@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from lite_baseline_inventory import git
 from verify_lite_standard_followups import require, verify_file
 
 
@@ -24,9 +25,9 @@ def verify_stage_creation_visual_pair(root, screenshots, pinned, *, verify_artif
     observed = {}
     if verify_artifacts:
         for proof in report["runners"]:
-            source = (root / proof["path"]).read_text(encoding="utf-8")
-            require(sha256(source.encode()).hexdigest() == proof["sha256_lf"],
-                    f"Stage creation runner changed: {proof['path']}")
+            source = git("show", f"{proof['commit']}:{proof['path']}").replace(b"\r\n", b"\n")
+            require(sha256(source).hexdigest() == proof["sha256_lf"],
+                    f"The archived stage creation runner does not match: {proof['path']}")
         for proof in (*report["tagged_wheels"].values(), report["lite_wheel"]):
             verify_file(root, proof)
         for edition in EDITIONS:

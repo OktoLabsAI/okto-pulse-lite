@@ -30,10 +30,12 @@
   "runners": [
     {
       "path": "scripts/replay_lite_stage_creation.js",
+      "commit": "76a3390546a0d81002a3b07ed9dabb696e1e7b6d",
       "sha256_lf": "da01d71319d67f25f644f8046d736b6bc5ee035259e2848d57c0433f965af0aa"
     },
     {
       "path": "scripts/replay_lite_stage_creation.py",
+      "commit": "76a3390546a0d81002a3b07ed9dabb696e1e7b6d",
       "sha256_lf": "2ba570bb3866713389d11eab23614b31864da310eeea394e90fd948ffbd2630f"
     }
   ],

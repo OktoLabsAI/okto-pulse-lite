@@ -1,0 +1,17 @@
+{
+  "storage": {
+    "boards": [
+      {
+        "id": "eba9a057-e8f2-4ba6-9f79-1c88353ad3ec",
+        "name": "My Board"
+      }
+    ],
+    "domain_counts": {
+      "boards": 1,
+      "stories": 0,
+      "specs": 0,
+      "cards": 0
+    },
+    "sqlite_quick_check": "ok"
+  }
+}

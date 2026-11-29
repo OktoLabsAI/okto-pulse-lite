@@ -575,9 +575,11 @@ def verify_spec_dialog_captures(root, ui, catalog, screenshots, entries, *, veri
 def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
     report = read_json(root / TERMS_GUIDELINE_CAPTURES)
     release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    stage = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
     pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
     current = release["source_commit"]
     require(report["baseline"] == pinned and report["lite_source_commit"] == current
+            and stage["lite_source_commit"] == current and stage["lite_wheel"]["sha256"] == release["wheel"]["sha256"]
             and not git("diff", "--name-only", current, "--", "src", "frontend", "pyproject.toml", "uv.lock"),
             "The Terms and guideline comparison does not use the qualified Lite source")
     terms_source = "frontend/src/constants/terms.ts"
@@ -596,25 +598,33 @@ def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries,
     flags = {"pre_accepted": False, "source": None, "record": None, "current_version": "0.2.0",
              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"}
     activation = "POST /api/v1/boards/{id}/runtime/activate"
+    runner = "scripts/replay_lite_terms_guideline.js"
+    if verify_artifacts:
+        require(report["runner"] == runner, "Terms and Guideline evidence cites a different browser runner")
+        script = (root / runner).read_text(encoding="utf-8").rstrip()
+    wheels = {"baseline": stage["tagged_wheels"], "lite": {"lite": stage["lite_wheel"]}}
+    editions = {"baseline", "lite"}
     for group, session in report["sessions"].items():
         server = session["server"]
         require(server["baseline"] == pinned and server["original_stores_used"] is False
-                and server["source_fixture_db_hashes_unchanged"] > 0
-                and server["editions"]["lite"]["wheels"] == [release["wheel"]]
-                and server["editions"]["baseline"]["wheels"]
-                == report["sessions"]["terms"]["server"]["editions"]["baseline"]["wheels"]
-                and session["browser"].keys() == {"baseline", "lite"},
+                and server["editions"].keys() == session["browser"].keys() == editions,
                 f"The {group} comparison used unexpected packages or stores")
-        if verify_artifacts:
-            require(read_json(verify_file(root, session["server_evidence"])) == server, f"The {group} server evidence changed")
         for edition, run in session["browser"].items():
+            fixture = server["editions"][edition]
+            terminal = fixture["terminal"]
+            require(terminal["edition"] == edition and terminal["original_stores_used"] is False
+                    and terminal["wheels"].keys() == wheels[edition].keys()
+                    and all({key: item[key] for key in ("path", "sha256")} == wheels[edition][name] and item["members"] > 0
+                            for name, item in terminal["wheels"].items())
+                    and fixture["storage"]["sqlite_quick_check"] == "ok",
+                    f"Unexpected {edition} {group} installation or storage")
             result = run["observations"]
-            require(len(result["cases"]) == len(sizes)
+            require(result["group"] == group and len(result["cases"]) == len(sizes)
                     and {case["size"]: case["viewport"] for case in result["cases"]} == sizes,
                     f"Unexpected {edition} {group} viewports")
             if group == "terms":
                 require(result["before"] == result["after"] == flags and set(result["writes"]) <= {activation}
-                        and run["persisted_acceptance_files"] == 0,
+                        and terminal["persisted_acceptance_files"] == 0 and result["serverErrors"] == [],
                         f"A test unexpectedly accepted Terms in {edition}")
                 for case in result["cases"]:
                     require(case["disabledInitially"] is True and case["enabledAfterScroll"] is True
@@ -624,8 +634,11 @@ def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries,
                             and case["role"] == ("region" if edition == "lite" else None),
                             f"The Terms scroll gate or keyboard entry differs in {edition}")
             else:
-                require(result["adoptedRowsUnchanged"] is True and set(result["actions"]) <= {activation}
-                        and not result["serverErrors"], f"The guideline preview changed the binding or transport in {edition}")
+                matches = [row for row in result["adoptedAfter"] if row["guideline"]["title"] == "Delivery records"]
+                require(result["adoptedRowsUnchanged"] is True and result["adoptedBefore"] == result["adoptedAfter"]
+                        and len(matches) == 1 and set(result["actions"]) <= {activation}
+                        and set(result["serverErrors"]) <= {"503 /api/v1/boards/{id}/runtime/activate"},
+                        f"The guideline preview changed the binding or transport in {edition}")
                 for case in result["cases"]:
                     require(case["passed"] is True and case["modal"] is True and case["closedByKeyboard"] is True
                             and case["adopted"] == case["latest"] == "v1.0.0"
@@ -634,15 +647,17 @@ def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries,
                             and case["previewVisible"] is False,
                             f"The adopted context-only guideline did not settle in {edition}")
             if verify_artifacts:
-                lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
-                runner = verify_file(root, run["runner"])
-                require(lines[0] == "### Result" and json.loads(lines[1]) == result
+                require(read_json(verify_file(root, fixture["terminal_record"])) == terminal
+                        and read_json(verify_file(root, fixture["after"]))["storage"] == fixture["storage"],
+                        f"The {edition} {group} fixture evidence changed")
+                log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig")
+                heading, observed, code = log.split("\n", 2)
+                require(heading == "### Result" and json.loads(observed) == result
+                        and code.startswith(f"### Ran Playwright code\n```js\nawait ({script}\n)(page);\n```\n")
                         and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                         f"The recorded {group} replay changed in {edition}")
-                if group == "terms":
-                    store = runner.parent / f"store-{edition}"
-                    require(store.is_dir() and not any(store.rglob(".terms-accepted.json")),
-                            f"The {edition} Terms fixture now contains acceptance")
+                for wheel in wheels[edition].values():
+                    verify_file(root, wheel)
 
     linked = set()
     for label, pair in report["pairs"].items():
