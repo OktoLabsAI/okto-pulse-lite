@@ -63,6 +63,12 @@ disposable installation. The verifier compared the served bytes with the
 wheel and all 80 packaged frontend files with the reviewed Git tree.
 [Installed asset evidence](inventory/r5-current-generated-frontend-review.json).
 
+Strict verification next requires the historical Task Validation
+threshold wheel from `c8bc8195`. The available qualified wheel has a
+different digest. Rebuilds from the historical Git source also produced
+different digests, so they cannot establish the original archive identity.
+[Threshold qualification evidence](inventory/r5-task-threshold-labels-verification.json).
+
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
 [R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).
