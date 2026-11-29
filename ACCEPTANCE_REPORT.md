@@ -102,6 +102,10 @@ startup and shutdown cycles. The strict Task Validation check now
 validates the frontend, browser and recovery evidence together.
 [Historical installation and recovery evidence](inventory/r5-task-threshold-labels-verification.json).
 
+The full strict inventory replay now reaches the missing historical
+server record for the paired KG routes.
+[KG route comparison](inventory/r5-kg-route-comparison.json).
+
 The installed Metrics opt-in and Board menu panel comparison added four
 tagged screenshots for one renderer. Both editions ran the keyboard
 dismissal and the settings refresh on desktop and mobile. Consent stayed
