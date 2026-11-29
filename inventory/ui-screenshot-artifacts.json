@@ -1303,6 +1303,16 @@
       "output/playwright/r5-spec-verification-editors/lite/desktop-scenario-method.png",
       "output/playwright/r5-spec-verification-editors/lite/mobile-decision-verification.png",
       "output/playwright/r5-spec-verification-editors/lite/mobile-scenario-method.png"
+    ],
+    "output/playwright/r5-metrics-panel": [
+      "output/playwright/r5-metrics-panel/baseline/desktop-opt-in.png",
+      "output/playwright/r5-metrics-panel/lite/desktop-opt-in.png",
+      "output/playwright/r5-metrics-panel/baseline/desktop-settings.png",
+      "output/playwright/r5-metrics-panel/lite/desktop-settings.png",
+      "output/playwright/r5-metrics-panel/baseline/mobile-opt-in.png",
+      "output/playwright/r5-metrics-panel/lite/mobile-opt-in.png",
+      "output/playwright/r5-metrics-panel/baseline/mobile-settings.png",
+      "output/playwright/r5-metrics-panel/lite/mobile-settings.png"
     ]
   },
   "screenshots": {
@@ -6160,6 +6170,46 @@
       "sha256": "68dcac7714e5250e76ccf62f4b603bf54a357fa9b6512b89e306d42abc3a067c",
       "width": 284,
       "height": 161
+    },
+    "output/playwright/r5-metrics-panel/baseline/desktop-opt-in.png": {
+      "sha256": "b73730baf00e6e84144e8b5a862b86324c2469c52082c36a3c36de2fa5b0e8f5",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-metrics-panel/lite/desktop-opt-in.png": {
+      "sha256": "f4a2fb18d18f07f287624a3e5cff903eb9cd8aa4c463af2e321514299aecdc7b",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-metrics-panel/baseline/desktop-settings.png": {
+      "sha256": "29c3ab7936cf98c65cbecf4bbc620c2d966184d69c7d5a1401f73323655e8f22",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-metrics-panel/lite/desktop-settings.png": {
+      "sha256": "ba3c6be9a45cb17b1cb56485de9ceba8d331c5ae34de7e55ce91574110c55938",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-metrics-panel/baseline/mobile-opt-in.png": {
+      "sha256": "92e42a5c8c61b9edd153a48c8ba9205177fbeb82f1b16fa4ec66f1423c5a25d7",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-metrics-panel/lite/mobile-opt-in.png": {
+      "sha256": "5ae592887446ed1cbe2a3532fb101b86d8003877b8dac66eb5d1bcce8ccd47a3",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-metrics-panel/baseline/mobile-settings.png": {
+      "sha256": "bb927346bf24aa257ae48ceb9c5b27adc1aa59a7bb4aaa73dbb54546ddc13323",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-metrics-panel/lite/mobile-settings.png": {
+      "sha256": "69c6d68bd8c54b1475a5dcc676378d7cb5b8e0fd29b523ae252fb22d71128c72",
+      "width": 390,
+      "height": 844
     }
   }
 }

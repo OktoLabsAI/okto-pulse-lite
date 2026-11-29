@@ -141,6 +141,10 @@
     "paired_spec_verification_editors": {
       "report": "inventory/r5-spec-verification-editors.json",
       "commit_pointer": "/baseline/community"
+    },
+    "paired_metrics_panel": {
+      "report": "inventory/r5-metrics-panel-visual-pair.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -854,6 +858,12 @@
       "path": "output/playwright/r5-spec-verification-editors/baseline/desktop-scenario-method.png",
       "path_pointer": "/pairs/desktop-scenario-method/baseline/path",
       "sha256_pointer": "/pairs/desktop-scenario-method/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanel:MetricsSettingsPanel:60": {
+      "path": "output/playwright/r5-metrics-panel/baseline/desktop-settings.png",
+      "source": "paired_metrics_panel",
+      "path_pointer": "/pairs/desktop-settings/baseline/path",
+      "sha256_pointer": "/pairs/desktop-settings/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -4516,6 +4526,29 @@
         "path": "output/playwright/r5-spec-verification-editors/baseline/mobile-scenario-method.png",
         "path_pointer": "/pairs/mobile-scenario-method/baseline/path",
         "sha256_pointer": "/pairs/mobile-scenario-method/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanel:MetricsSettingsPanel:60": [
+      {
+        "view": "desktop-opt-in",
+        "path": "output/playwright/r5-metrics-panel/baseline/desktop-opt-in.png",
+        "source": "paired_metrics_panel",
+        "path_pointer": "/pairs/desktop-opt-in/baseline/path",
+        "sha256_pointer": "/pairs/desktop-opt-in/baseline/sha256"
+      },
+      {
+        "view": "mobile-opt-in",
+        "path": "output/playwright/r5-metrics-panel/baseline/mobile-opt-in.png",
+        "source": "paired_metrics_panel",
+        "path_pointer": "/pairs/mobile-opt-in/baseline/path",
+        "sha256_pointer": "/pairs/mobile-opt-in/baseline/sha256"
+      },
+      {
+        "view": "mobile-settings",
+        "path": "output/playwright/r5-metrics-panel/baseline/mobile-settings.png",
+        "source": "paired_metrics_panel",
+        "path_pointer": "/pairs/mobile-settings/baseline/path",
+        "sha256_pointer": "/pairs/mobile-settings/baseline/sha256"
       }
     ]
   }

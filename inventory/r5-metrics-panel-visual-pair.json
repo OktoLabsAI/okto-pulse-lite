@@ -1,0 +1,326 @@
+{
+  "scope": "Both native Metrics entry points in installed tagged and Lite editions at desktop and mobile sizes, with keyboard dismissal and unchanged consent.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "runner": "scripts/replay_lite_metrics_panel.js",
+  "source_blobs": {
+    "baseline": "1bbf386bca2b5896ad19ee1532c04205a3ff11b7",
+    "lite": "bf48dcb1ebee0d331141a9ad190aaae6a9be6f92"
+  },
+  "editions": {
+    "baseline": {
+      "server": {
+        "url": "http://127.0.0.1:64458",
+        "edition": "baseline",
+        "board_id": "238bbe9a-9221-4fc5-95d1-814437760a64",
+        "board_name": "Stage creation fixture",
+        "wheels": {
+          "core": {
+            "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+            "members": 948
+          },
+          "community": {
+            "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+            "members": 432
+          }
+        },
+        "original_stores_used": false
+      },
+      "browser": {
+        "cases": [
+          {
+            "size": "desktop",
+            "viewport": [
+              1440,
+              900
+            ],
+            "startup": {
+              "title": "Metrics opt-in",
+              "mode": "off",
+              "dialog": false,
+              "switch_named": false,
+              "initial_focus_on_close": false,
+              "screenshot": "desktop-opt-in.png",
+              "dismissed": true,
+              "dismissal_survives_reload": true
+            },
+            "settings": {
+              "title": "Metrics",
+              "mode": "off",
+              "dialog": false,
+              "switch_named": false,
+              "initial_focus_on_close": false,
+              "screenshot": "desktop-settings.png",
+              "refreshed_status": 200,
+              "dismissed": true
+            }
+          },
+          {
+            "size": "mobile",
+            "viewport": [
+              390,
+              844
+            ],
+            "startup": {
+              "title": "Metrics opt-in",
+              "mode": "off",
+              "dialog": false,
+              "switch_named": false,
+              "initial_focus_on_close": false,
+              "screenshot": "mobile-opt-in.png",
+              "dismissed": true,
+              "dismissal_survives_reload": true
+            },
+            "settings": {
+              "title": "Metrics",
+              "mode": "off",
+              "dialog": false,
+              "switch_named": false,
+              "initial_focus_on_close": false,
+              "screenshot": "mobile-settings.png",
+              "refreshed_status": 200,
+              "dismissed": true
+            }
+          }
+        ],
+        "before": {
+          "source": "default",
+          "mode": "off",
+          "consent": {
+            "source": null,
+            "changed_at": null,
+            "policy_version": null,
+            "schema_version": null,
+            "acknowledged_items": []
+          },
+          "schema_version": "1.1.0"
+        },
+        "after": {
+          "source": "default",
+          "mode": "off",
+          "consent": {
+            "source": null,
+            "changed_at": null,
+            "policy_version": null,
+            "schema_version": null,
+            "acknowledged_items": []
+          },
+          "schema_version": "1.1.0"
+        },
+        "metric_writes": [],
+        "metric_errors": []
+      },
+      "fixture_terminal": {
+        "path": "inventory/evidence/metrics-panel/baseline-server.json",
+        "sha256": "bf8b44864b756512de9aabff4f8a443b3acab482470b78e696ca201dd5efdf55"
+      },
+      "browser_log": {
+        "path": "inventory/evidence/metrics-panel/baseline-browser.log",
+        "sha256": "3f0a93a2c59ef69e2254a6340f4d6228e9618947b74eed385a7046c8e926f749"
+      }
+    },
+    "lite": {
+      "server": {
+        "url": "http://127.0.0.1:57352",
+        "edition": "lite",
+        "board_id": "7b94bfe7-a0bb-42f7-8b0b-b28886e38e62",
+        "board_name": "Stage creation fixture",
+        "wheels": {
+          "lite": {
+            "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+            "members": 1485
+          }
+        },
+        "original_stores_used": false
+      },
+      "browser": {
+        "cases": [
+          {
+            "size": "desktop",
+            "viewport": [
+              1440,
+              900
+            ],
+            "startup": {
+              "title": "Metrics opt-in",
+              "mode": "off",
+              "dialog": true,
+              "switch_named": true,
+              "initial_focus_on_close": true,
+              "screenshot": "desktop-opt-in.png",
+              "dismissed": true,
+              "dismissal_survives_reload": true
+            },
+            "settings": {
+              "title": "Metrics",
+              "mode": "off",
+              "dialog": true,
+              "switch_named": true,
+              "initial_focus_on_close": true,
+              "screenshot": "desktop-settings.png",
+              "refreshed_status": 200,
+              "dismissed": true
+            }
+          },
+          {
+            "size": "mobile",
+            "viewport": [
+              390,
+              844
+            ],
+            "startup": {
+              "title": "Metrics opt-in",
+              "mode": "off",
+              "dialog": true,
+              "switch_named": true,
+              "initial_focus_on_close": true,
+              "screenshot": "mobile-opt-in.png",
+              "dismissed": true,
+              "dismissal_survives_reload": true
+            },
+            "settings": {
+              "title": "Metrics",
+              "mode": "off",
+              "dialog": true,
+              "switch_named": true,
+              "initial_focus_on_close": true,
+              "screenshot": "mobile-settings.png",
+              "refreshed_status": 200,
+              "dismissed": true
+            }
+          }
+        ],
+        "before": {
+          "source": "default",
+          "mode": "off",
+          "consent": {
+            "source": null,
+            "changed_at": null,
+            "policy_version": null,
+            "schema_version": null,
+            "acknowledged_items": []
+          },
+          "schema_version": "1.1.0"
+        },
+        "after": {
+          "source": "default",
+          "mode": "off",
+          "consent": {
+            "source": null,
+            "changed_at": null,
+            "policy_version": null,
+            "schema_version": null,
+            "acknowledged_items": []
+          },
+          "schema_version": "1.1.0"
+        },
+        "metric_writes": [],
+        "metric_errors": []
+      },
+      "fixture_terminal": {
+        "path": "inventory/evidence/metrics-panel/lite-server.json",
+        "sha256": "565be1543f1005b0f17e8fcd7ef39553ab029d823e8ec14c69bbfe31b99b4e60"
+      },
+      "browser_log": {
+        "path": "inventory/evidence/metrics-panel/lite-browser.log",
+        "sha256": "8747257b7224b74fd49c93eab1dfcdff6a7c8b35c46080d7ce5fff191b37d9f4"
+      }
+    }
+  },
+  "pairs": {
+    "desktop-opt-in": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-metrics-panel/baseline/desktop-opt-in.png",
+        "sha256": "b73730baf00e6e84144e8b5a862b86324c2469c52082c36a3c36de2fa5b0e8f5"
+      },
+      "lite": {
+        "path": "output/playwright/r5-metrics-panel/lite/desktop-opt-in.png",
+        "sha256": "f4a2fb18d18f07f287624a3e5cff903eb9cd8aa4c463af2e321514299aecdc7b"
+      },
+      "changed_pixels": 248,
+      "changed_fraction": 0.00019135802469135801,
+      "change_bounds": [
+        1376,
+        75,
+        1408,
+        107
+      ]
+    },
+    "desktop-settings": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-metrics-panel/baseline/desktop-settings.png",
+        "sha256": "29c3ab7936cf98c65cbecf4bbc620c2d966184d69c7d5a1401f73323655e8f22"
+      },
+      "lite": {
+        "path": "output/playwright/r5-metrics-panel/lite/desktop-settings.png",
+        "sha256": "ba3c6be9a45cb17b1cb56485de9ceba8d331c5ae34de7e55ce91574110c55938"
+      },
+      "changed_pixels": 248,
+      "changed_fraction": 0.00019135802469135801,
+      "change_bounds": [
+        1376,
+        75,
+        1408,
+        107
+      ]
+    },
+    "mobile-opt-in": {
+      "viewport": [
+        390,
+        844
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-metrics-panel/baseline/mobile-opt-in.png",
+        "sha256": "92e42a5c8c61b9edd153a48c8ba9205177fbeb82f1b16fa4ec66f1423c5a25d7"
+      },
+      "lite": {
+        "path": "output/playwright/r5-metrics-panel/lite/mobile-opt-in.png",
+        "sha256": "5ae592887446ed1cbe2a3532fb101b86d8003877b8dac66eb5d1bcce8ccd47a3"
+      },
+      "changed_pixels": 248,
+      "changed_fraction": 0.0007534329809211326,
+      "change_bounds": [
+        326,
+        75,
+        358,
+        107
+      ]
+    },
+    "mobile-settings": {
+      "viewport": [
+        390,
+        844
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-metrics-panel/baseline/mobile-settings.png",
+        "sha256": "bb927346bf24aa257ae48ceb9c5b27adc1aa59a7bb4aaa73dbb54546ddc13323"
+      },
+      "lite": {
+        "path": "output/playwright/r5-metrics-panel/lite/mobile-settings.png",
+        "sha256": "69c6d68bd8c54b1475a5dcc676378d7cb5b8e0fd29b523ae252fb22d71128c72"
+      },
+      "changed_pixels": 248,
+      "changed_fraction": 0.0007534329809211326,
+      "change_bounds": [
+        326,
+        75,
+        358,
+        107
+      ]
+    }
+  }
+}

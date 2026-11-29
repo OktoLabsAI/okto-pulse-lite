@@ -20,6 +20,7 @@ SPEC_DIALOG_CAPTURES = "inventory/r5-installed-spec-dialogs.json"
 TERMS_GUIDELINE_CAPTURES = "inventory/r5-terms-guideline-configuration.json"
 NODE_DETAIL_CAPTURES = "inventory/r5-installed-node-detail-modal.json"
 SPEC_EDITOR_CAPTURES = "inventory/r5-spec-verification-editors.json"
+METRICS_PANEL_CAPTURES = "inventory/r5-metrics-panel-visual-pair.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -94,6 +95,71 @@ def populated_components(view):
     if view.endswith("-list"):
         return direct, PAGINATOR
     return (direct,)
+
+
+def verify_metrics_panel_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / METRICS_PANEL_CAPTURES)
+    stage = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
+    panel_path = "frontend/src/components/layout/MetricsSettingsPanel.tsx"
+    renderer = declaration_id(ui, (panel_path, "MetricsSettingsPanel"))
+    require(report["baseline"] == {edition: baseline[1] for edition, baseline in BASELINES.items()}
+            and report["lite_source_commit"] == stage["lite_source_commit"]
+            and report["source_blobs"] == {
+                edition: git("rev-parse", f"{commit}:{panel_path}").decode().strip()
+                for edition, commit in (("baseline", report["baseline"]["community"]),
+                                        ("lite", report["lite_source_commit"]))
+            }
+            and git("rev-parse", f"HEAD:{panel_path}").decode().strip() == report["source_blobs"]["lite"],
+            "The Metrics panel replay has stale product sources")
+    require({identity for identity, row in entries.items() if METRICS_PANEL_CAPTURES in row["evidence"]} == {renderer},
+            "Metrics capture evidence has a missing or unrelated declaration link")
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    views = {"startup": ("opt-in", "Metrics opt-in"), "settings": ("settings", "Metrics")}
+    expected_cases = {f"{size}-{capture}" for size in sizes for capture, _ in views.values()}
+    require(report["pairs"].keys() == expected_cases and set(report["editions"]) == {"baseline", "lite"},
+            "The Metrics panel capture pairs are incomplete")
+    expected_wheels = {"baseline": stage["tagged_wheels"], "lite": {"lite": stage["lite_wheel"]}}
+    for edition, replay in report["editions"].items():
+        server, browser = replay["server"], replay["browser"]
+        require(server["edition"] == edition and server["original_stores_used"] is False
+                and expected_wheels[edition] == {role: {key: item[key] for key in ("path", "sha256")}
+                                                 for role, item in server["wheels"].items()}
+                and all(item["members"] > 0 for item in server["wheels"].values())
+                and browser["before"] == browser["after"]
+                and browser["before"]["mode"] == "off" and browser["before"]["source"] == "default"
+                and browser["metric_writes"] == browser["metric_errors"] == []
+                and [case["size"] for case in browser["cases"]] == list(sizes),
+                f"The {edition} Metrics replay changed consent, installation or viewport count")
+        for case in browser["cases"]:
+            size, viewport = case["size"], case["viewport"]
+            for key, (capture, title) in views.items():
+                item = case[key]
+                name = f"{size}-{capture}"
+                proof = report["pairs"][name][edition]
+                require(viewport == sizes[size] and screenshots[proof["path"]] == {
+                    "sha256": proof["sha256"], "width": viewport[0], "height": viewport[1],
+                } and item["screenshot"] == f"{name}.png" and item["title"] == title and item["mode"] == "off"
+                    and item["dismissed"] and item["dialog"] == item["switch_named"] == (edition == "lite")
+                    and (edition == "baseline" or item["initial_focus_on_close"])
+                    and (item["dismissal_survives_reload"] if key == "startup" else item["refreshed_status"] == 200),
+                    f"Invalid {edition} Metrics evidence for {name}")
+        if verify_artifacts:
+            require(read_json(verify_file(root, replay["fixture_terminal"])) == server,
+                    f"The {edition} Metrics fixture terminal record differs")
+            command = (root / report["runner"]).read_text(encoding="utf-8").rstrip()
+            transcript = verify_file(root, replay["browser_log"]).read_text(encoding="utf-8-sig")
+            heading, result, code = transcript.split("\n", 2)
+            require(heading == "### Result" and json.loads(result) == browser
+                    and code.startswith(f"### Ran Playwright code\n```js\nawait ({command}\n)(page);\n```\n"),
+                    f"The {edition} Metrics browser replay differs from the recorded observations")
+            for item in server["wheels"].values():
+                verify_file(root, item)
+    captures = [catalog["entries"][renderer], *catalog["additional_captures"][renderer]]
+    require({item["path"] for item in captures} == {pair["baseline"]["path"] for pair in report["pairs"].values()},
+            "The Metrics renderer does not link all four tagged captures")
+    return {"pairs": len(expected_cases), "identical_pairs": sum(pair["changed_pixels"] == 0
+                                                                for pair in report["pairs"].values()),
+            "rendered_declarations": 1}
 
 
 def verify_kg_route_comparison(root, catalog, screenshots, entries, *, verify_artifacts):

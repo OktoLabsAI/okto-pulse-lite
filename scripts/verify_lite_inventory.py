@@ -119,6 +119,7 @@ from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage
 from verify_lite_rendered_baseline import (
     verify_dialog_analytics_captures,
     verify_kg_route_comparison,
+    verify_metrics_panel_captures,
     verify_node_detail_captures,
     verify_rendered_baseline,
     verify_spec_dialog_captures,
@@ -3512,6 +3513,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     rendered_baseline["spec_verification_editors"] = verify_spec_editor_captures(
+        root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
+    )
+    rendered_baseline["metrics_panel"] = verify_metrics_panel_captures(
         root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     same_ids("Preservation coverage index", matrix, entries)

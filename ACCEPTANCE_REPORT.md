@@ -69,6 +69,14 @@ different digest. Rebuilds from the historical Git source also produced
 different digests, so they cannot establish the original archive identity.
 [Threshold qualification evidence](inventory/r5-task-threshold-labels-verification.json).
 
+The installed Metrics opt-in and Board menu panel comparison added four
+tagged screenshots for one renderer. Both editions ran the keyboard
+dismissal and the settings refresh on desktop and mobile. Consent stayed
+Off, and the four visual pairs differed only in the Lite Close focus
+outline. The screenshot inventory now binds 129 declarations to 364
+tagged captures.
+[Installed Metrics panel evidence](inventory/r5-metrics-panel-visual-pair.json).
+
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
 [R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).

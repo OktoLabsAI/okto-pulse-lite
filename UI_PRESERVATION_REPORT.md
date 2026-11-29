@@ -1108,6 +1108,19 @@ at 390 × 844. The replay logs record the URL.
 [Lite capture](output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png) ·
 [Browser evidence](inventory/r5-installed-navigation-verification.json).
 
+### Metrics opt-in and settings
+
+The installed editions rendered the startup Metrics prompt and the Metrics
+panel from the Board menu at 1440 × 900 and 390 × 844. Enter dismissed the
+startup prompt through Not now, and the dismissal survived reload.
+The menu reopened Metrics by keyboard. Refresh returned the native
+local summary, and Escape closed the panel. Both fixture summaries
+reported Metrics Off before and after the run. Lite exposed a named
+dialog and switch and initially focused Close. The focus outline
+accounted for all 248 differing pixels in each pair.
+[Paired screenshots](output/playwright/r5-metrics-panel) ·
+[Browser and consent evidence](inventory/r5-metrics-panel-visual-pair.json).
+
 ### Archived tagged captures
 
 Desktop and mobile captures from the installed Community `v0.4.3` now
