@@ -6098,42 +6098,42 @@
       "height": 794
     },
     "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png": {
-      "sha256": "3f5cbaff286ccf183418ecc7135e5949742017c47e4b832910327bce954af788",
+      "sha256": "22fccf71b7eb2bbcd1c6dfe45ddf028c4b8b66c93f18ca1d81f1722c220d3ad3",
       "width": 512,
       "height": 452
     },
     "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-modal.png": {
-      "sha256": "f996643a1d0d146245e9e5d03f09f787a985bfa861d02985cd950c05e728de12",
+      "sha256": "22fccf71b7eb2bbcd1c6dfe45ddf028c4b8b66c93f18ca1d81f1722c220d3ad3",
       "width": 512,
       "height": 452
     },
     "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png": {
-      "sha256": "ff6562e1f48f51c221aebf6fe1111cc2e9502b1acec5670ebe0ef96cc57bffa4",
+      "sha256": "3740ae7ab03f7a0c69517372d786d04b977a0eb7ffb2f7544bf698e48e271c9d",
       "width": 358,
       "height": 452
     },
     "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-modal.png": {
-      "sha256": "0aa7ccc8c23542579f84f004516c97ceb0cce82aa031012c53ac05aaf2c7e63c",
+      "sha256": "e1d400e058afe75ef28e66148140d5f750875837710bfda2f87f8d9b6b3688ac",
       "width": 358,
       "height": 452
     },
     "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png": {
-      "sha256": "9ffb8239cf32faaf3343819e13d46ed058a4b41796fdeb3bcc6c548544c60b6a",
+      "sha256": "dcab569fc5f44d1339c8cc2ebb2b4ad26b4cd2804b277c2f4fa6e0e177ae1e83",
       "width": 512,
       "height": 556
     },
     "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-source.png": {
-      "sha256": "9d4a4218c55a7d10bed756363b0698f0cfcef52f2418f57314c67a6d26773d4d",
+      "sha256": "29ceac45c69df80fb3cadaf7c5587d51a718a89bbc979332299a6a9b10dbb5b5",
       "width": 512,
       "height": 556
     },
     "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png": {
-      "sha256": "23872ccc093db5b43b372c44e4d035b8473e1945bb7204e85b567228f50c817c",
+      "sha256": "8436e9d1be6671cd6db6a5311647e20500ffd060bd99bf92a0ce1ea4383c95c6",
       "width": 358,
       "height": 556
     },
     "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-source.png": {
-      "sha256": "d00e3c512b325e97631a12e7a4e3db4ca77ccf2e2f8ec1669d51ef35ca8a6668",
+      "sha256": "46a7252516a0e9a17e5f0428b7d64e2ff36f64db0819ec9f085fd03d7f89c2b4",
       "width": 358,
       "height": 556
     },

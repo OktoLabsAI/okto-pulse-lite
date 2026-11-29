@@ -144,6 +144,13 @@ match their recorded hashes. Both Decision editor pairs matched pixel
 for pixel. The Scenario method preview left the stored method unchanged.
 [Spec verification editors](inventory/r5-spec-verification-editors.json).
 
+The installed Global Discovery replay exercised four pairs of node
+dialogs with controlled GET responses for the graph, search, node and
+source. Lite opened the result with Enter and Community used the result
+row. Escape preserved the search term. The disposable databases passed
+integrity checks and retained their recorded Boards and domain counts.
+[Global Discovery evidence](inventory/r5-installed-node-detail-modal.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.

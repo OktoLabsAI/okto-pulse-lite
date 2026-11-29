@@ -1,6 +1,6 @@
 {
   "scope": "The installed Global Discovery view opens the full Node detail modal.",
-  "fixture": "Identical deterministic GET responses for graph, global search, node detail and source resolution. Browser actions and rendering use the installed editions.",
+  "fixture": "Deterministic read-only graph, search, node and source responses. Both installed frontends open the renderer for missing and resolved source states.",
   "baseline": {
     "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
     "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
@@ -8,243 +8,339 @@
   "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
   "server": {
     "baseline": {
-      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
     },
     "original_stores_used": false,
     "editions": {
       "baseline": {
-        "url": "http://127.0.0.1:56308",
-        "api_port": 56308,
-        "mcp_port": 56309,
-        "routes": {
-          "/kg-health": {
-            "status": 200,
-            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+        "terminal": {
+          "url": "http://127.0.0.1:54242",
+          "edition": "baseline",
+          "wheels": {
+            "core": {
+              "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+              "members": 948
+            },
+            "community": {
+              "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+              "members": 432
+            }
           },
-          "/cognitive-action-center": {
-            "status": 200,
-            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-          }
+          "original_stores_used": false,
+          "board_id": "25c9c577-d585-4f99-a1d9-b6c9329240a4",
+          "board_name": "Stage creation fixture"
         },
-        "wheels": [
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+        "terminal_record": {
+          "path": "inventory/evidence/discovery-node/baseline-server.json",
+          "sha256": "e6730cdc6a8b27fc8528d10bd1e1264237cc15a1262b345b1daa028ceb1ed6cb"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "3d4030ea-bd8d-43de-b6ca-fc285efee695",
+              "name": "My Board"
+            },
+            {
+              "id": "25c9c577-d585-4f99-a1d9-b6c9329240a4",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 0,
+            "cards": 0
           },
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-          }
-        ],
-        "server_log": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/baseline-server.log",
-          "sha256": "2bbf342b99dc022369ebc0c35cd3c7fe2d3a5152249e7a92621099164c7f13d3"
+          "sqlite_quick_check": "ok"
+        },
+        "before": {
+          "path": "inventory/evidence/discovery-node/baseline-navigation-before.json",
+          "sha256": "f867f77d0c3b753aba6763dc14f00f560af57d9b390d3e465b0bf44e34d1c49b"
+        },
+        "after": {
+          "path": "inventory/evidence/discovery-node/baseline-navigation-after.json",
+          "sha256": "c7756d2cf9cfc8d62d7196a59e4a4be82119675f5398a8093aaacdd4c34ac77f"
         }
       },
       "lite": {
-        "url": "http://127.0.0.1:56314",
-        "api_port": 56314,
-        "mcp_port": 56315,
-        "routes": {
-          "/kg-health": {
-            "status": 200,
-            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+        "terminal": {
+          "url": "http://127.0.0.1:54053",
+          "edition": "lite",
+          "wheels": {
+            "lite": {
+              "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+              "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+              "members": 1485
+            }
           },
-          "/cognitive-action-center": {
-            "status": 200,
-            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-          }
+          "original_stores_used": false,
+          "board_id": "06afdc34-8d8e-4f99-8af0-8aac9fc56fab",
+          "board_name": "Stage creation fixture"
         },
-        "wheels": [
-          {
-            "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
-          }
-        ],
-        "server_log": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/lite-server.log",
-          "sha256": "daec477883111b433ee95f9f8fa890428c39cca21401d961283601ce4ed9e8db"
+        "terminal_record": {
+          "path": "inventory/evidence/discovery-node/lite-server.json",
+          "sha256": "0e52cf9d746c499efb75dc041a4a1f9001c208e8082d8cd83fcb280dfc2620b3"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "18774382-6218-49ef-abd8-2b1dac268770",
+              "name": "My Board"
+            },
+            {
+              "id": "06afdc34-8d8e-4f99-8af0-8aac9fc56fab",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "before": {
+          "path": "inventory/evidence/discovery-node/lite-navigation-before.json",
+          "sha256": "d4b1e75909d3e2f75476df06b963d8f4ea585fb3c4cd0c8f7c080ffba4cf2c2a"
+        },
+        "after": {
+          "path": "inventory/evidence/discovery-node/lite-navigation-after.json",
+          "sha256": "6e00251eb13e26d52164413ae03342ce991d9fa5d1e3ae0c3891c52dcbb9c4de"
         }
       }
-    },
-    "source_fixture_db_hashes_unchanged": 6
-  },
-  "server_evidence": {
-    "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/server.json",
-    "sha256": "c23dfc18d13504181cc09ebaed2a9673a3af9a18cb7115efe4cc29d280ebe86e"
+    }
   },
   "browser": {
     "baseline": {
-      "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/browser-baseline/tagged.log",
-        "sha256": "4277e64351976cd3d25eb744b977ef780373e1be4afbd8a9c608803cd78a6f79"
-      },
-      "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/browser-baseline/tagged.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-      },
-      "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/tagged-baseline.js",
-        "sha256": "6d634c9824abda657fd06d54569c133554af25bbbfbfb2c02e21f7f2539dbaca"
-      },
       "observations": {
-        "cases": [
-          {
-            "size": "desktop",
-            "viewport": [
-              1440,
-              900
-            ],
-            "passed": true,
-            "node": "Retained Bug",
-            "modal": true,
-            "panelHeading": "Retained Bug",
-            "source": "global-search",
-            "closedByEscape": true,
-            "searchRemains": true
-          },
-          {
-            "size": "mobile",
-            "viewport": [
-              390,
-              844
-            ],
-            "passed": true,
-            "node": "Retained Bug",
-            "modal": true,
-            "panelHeading": "Retained Bug",
-            "source": "global-search",
-            "closedByEscape": true,
-            "searchRemains": true
-          }
-        ],
         "graphFixture": "global-search:Retained Bug",
-        "readResponses": [
-          "graph",
-          "search",
-          "node",
-          "graph",
-          "search",
-          "node"
-        ],
-        "wire": [
-          [
-            "/api/v1/kg/boards/{id}/graph",
-            200
+        "states": {
+          "node-detail-modal": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
           ],
-          [
-            "/api/v1/kg/global/search",
-            200
-          ],
-          [
-            "/api/v1/kg/boards/{id}/nodes/bug",
-            200
-          ],
-          [
-            "/api/v1/kg/boards/{id}/nodes/bug/source",
-            404
-          ],
-          [
-            "/api/v1/kg/boards/{id}/graph",
-            200
-          ],
-          [
-            "/api/v1/kg/global/search",
-            200
-          ],
-          [
-            "/api/v1/kg/boards/{id}/nodes/bug",
-            200
+          "node-detail-source": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
           ]
-        ],
+        },
         "activity": [
           "POST /api/v1/boards/{id}/runtime/activate"
         ]
+      },
+      "log": {
+        "path": "inventory/evidence/discovery-node/baseline-browser.log",
+        "sha256": "863400c9a4474b0320a85b8b6f3fdc695785e7ee1528a6e47a0cc6e70bd00786"
+      },
+      "terminal": {
+        "path": "inventory/evidence/discovery-node/baseline-browser.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     },
     "lite": {
-      "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/browser-lite/run.log",
-        "sha256": "35f650f538efa04f34cabb783462bc918520f5bee176203f0731f444be98c492"
-      },
-      "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/browser-lite/exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-      },
-      "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/node-discovery-fa12390d/verify-lite.js",
-        "sha256": "663bc6e12049973813c05f3bb8d4b65ece8507038caa51aeb818acc864843ce6"
-      },
       "observations": {
-        "cases": [
-          {
-            "size": "desktop",
-            "viewport": [
-              1440,
-              900
-            ],
-            "passed": true,
-            "node": "Retained Bug",
-            "modal": true,
-            "panelHeading": "Retained Bug",
-            "source": "global-search",
-            "closedByEscape": true,
-            "searchRemains": true
-          },
-          {
-            "size": "mobile",
-            "viewport": [
-              390,
-              844
-            ],
-            "passed": true,
-            "node": "Retained Bug",
-            "modal": true,
-            "panelHeading": "Retained Bug",
-            "source": "global-search",
-            "closedByEscape": true,
-            "searchRemains": true
-          }
-        ],
         "graphFixture": "global-search:Retained Bug",
-        "readResponses": [
-          "graph",
-          "search",
-          "node",
-          "graph",
-          "search",
-          "node"
-        ],
-        "wire": [
-          [
-            "/api/v1/kg/boards/{id}/graph",
-            200
+        "states": {
+          "node-detail-modal": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
           ],
-          [
-            "/api/v1/kg/global/search",
-            200
-          ],
-          [
-            "/api/v1/kg/boards/{id}/nodes/bug",
-            200
-          ],
-          [
-            "/api/v1/kg/boards/{id}/graph",
-            200
-          ],
-          [
-            "/api/v1/kg/global/search",
-            200
-          ],
-          [
-            "/api/v1/kg/boards/{id}/nodes/bug",
-            200
+          "node-detail-source": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
           ]
-        ],
+        },
         "activity": [
           "POST /api/v1/boards/{id}/runtime/activate"
         ]
+      },
+      "log": {
+        "path": "inventory/evidence/discovery-node/lite-browser.log",
+        "sha256": "1d0c4f2d75d680e855b5f6891326da4b4bd9b2912cc52b6c474cc66edead3cc1"
+      },
+      "terminal": {
+        "path": "inventory/evidence/discovery-node/lite-browser.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     }
   },
@@ -257,7 +353,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
-        "sha256": "3f5cbaff286ccf183418ecc7135e5949742017c47e4b832910327bce954af788",
+        "sha256": "22fccf71b7eb2bbcd1c6dfe45ddf028c4b8b66c93f18ca1d81f1722c220d3ad3",
         "size": [
           512,
           452
@@ -265,19 +361,14 @@
       },
       "lite": {
         "path": "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-modal.png",
-        "sha256": "f996643a1d0d146245e9e5d03f09f787a985bfa861d02985cd950c05e728de12",
+        "sha256": "22fccf71b7eb2bbcd1c6dfe45ddf028c4b8b66c93f18ca1d81f1722c220d3ad3",
         "size": [
           512,
           452
         ]
       },
-      "changed_pixels": 74,
-      "bounds_xyxy": [
-        0,
-        0,
-        512,
-        452
-      ]
+      "changed_pixels": 0,
+      "bounds_xyxy": null
     },
     "mobile-node-detail-modal": {
       "viewport": [
@@ -286,7 +377,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
-        "sha256": "ff6562e1f48f51c221aebf6fe1111cc2e9502b1acec5670ebe0ef96cc57bffa4",
+        "sha256": "3740ae7ab03f7a0c69517372d786d04b977a0eb7ffb2f7544bf698e48e271c9d",
         "size": [
           358,
           452
@@ -294,17 +385,17 @@
       },
       "lite": {
         "path": "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-modal.png",
-        "sha256": "0aa7ccc8c23542579f84f004516c97ceb0cce82aa031012c53ac05aaf2c7e63c",
+        "sha256": "e1d400e058afe75ef28e66148140d5f750875837710bfda2f87f8d9b6b3688ac",
         "size": [
           358,
           452
         ]
       },
-      "changed_pixels": 17,
+      "changed_pixels": 14,
       "bounds_xyxy": [
-        352,
+        3,
         0,
-        358,
+        353,
         452
       ]
     },
@@ -315,7 +406,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
-        "sha256": "9ffb8239cf32faaf3343819e13d46ed058a4b41796fdeb3bcc6c548544c60b6a",
+        "sha256": "dcab569fc5f44d1339c8cc2ebb2b4ad26b4cd2804b277c2f4fa6e0e177ae1e83",
         "size": [
           512,
           556
@@ -323,18 +414,18 @@
       },
       "lite": {
         "path": "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-source.png",
-        "sha256": "9d4a4218c55a7d10bed756363b0698f0cfcef52f2418f57314c67a6d26773d4d",
+        "sha256": "29ceac45c69df80fb3cadaf7c5587d51a718a89bbc979332299a6a9b10dbb5b5",
         "size": [
           512,
           556
         ]
       },
-      "changed_pixels": 21,
+      "changed_pixels": 63,
       "bounds_xyxy": [
         0,
         0,
         512,
-        7
+        556
       ]
     },
     "mobile-node-detail-source": {
@@ -344,7 +435,7 @@
       ],
       "baseline": {
         "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png",
-        "sha256": "23872ccc093db5b43b372c44e4d035b8473e1945bb7204e85b567228f50c817c",
+        "sha256": "8436e9d1be6671cd6db6a5311647e20500ffd060bd99bf92a0ce1ea4383c95c6",
         "size": [
           358,
           556
@@ -352,288 +443,21 @@
       },
       "lite": {
         "path": "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-source.png",
-        "sha256": "d00e3c512b325e97631a12e7a4e3db4ca77ccf2e2f8ec1669d51ef35ca8a6668",
+        "sha256": "46a7252516a0e9a17e5f0428b7d64e2ff36f64db0819ec9f085fd03d7f89c2b4",
         "size": [
           358,
           556
         ]
       },
-      "changed_pixels": 22,
+      "changed_pixels": 19,
       "bounds_xyxy": [
+        3,
         0,
-        0,
-        358,
+        357,
         556
       ]
     }
   },
-  "resolved_source": {
-    "browser": {
-      "baseline": {
-        "log": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/browser-baseline/run.log",
-          "sha256": "d8161d05ff1a2e190c288965935548685cbf5693164b50f58adf112692bbcbdb"
-        },
-        "terminal": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/browser-baseline/exit",
-          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-        },
-        "runner": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/verify-baseline.js",
-          "sha256": "1d74e666f3bd1158ff913eb95505ecdfb95890b4ac68a0d5f93d6e0320ca4a38"
-        },
-        "observations": {
-          "cases": [
-            {
-              "size": "desktop",
-              "viewport": [
-                1440,
-                900
-              ],
-              "passed": true,
-              "node": "Retained Bug",
-              "modal": true,
-              "panelHeading": "Retained Bug",
-              "source": "global-search",
-              "resolvedSource": "Fixture bug report",
-              "recordedVersion": 7,
-              "closedByEscape": true,
-              "searchRemains": true
-            },
-            {
-              "size": "mobile",
-              "viewport": [
-                390,
-                844
-              ],
-              "passed": true,
-              "node": "Retained Bug",
-              "modal": true,
-              "panelHeading": "Retained Bug",
-              "source": "global-search",
-              "resolvedSource": "Fixture bug report",
-              "recordedVersion": 7,
-              "closedByEscape": true,
-              "searchRemains": true
-            }
-          ],
-          "graphFixture": "global-search:Retained Bug",
-          "readResponses": [
-            "graph",
-            "search",
-            "node",
-            "source",
-            "graph",
-            "search",
-            "node",
-            "source"
-          ],
-          "wire": [
-            [
-              "/api/v1/kg/boards/{id}/graph",
-              200
-            ],
-            [
-              "/api/v1/kg/global/search",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug/source",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/graph",
-              200
-            ],
-            [
-              "/api/v1/kg/global/search",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug/source",
-              200
-            ]
-          ],
-          "activity": [
-            "POST /api/v1/boards/{id}/runtime/activate"
-          ]
-        }
-      },
-      "lite": {
-        "log": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/browser-lite/run.log",
-          "sha256": "b25d0bd60078e9eb291c3eb3e97f40730453d3af82e78a1e862b23c61d3aca44"
-        },
-        "terminal": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/browser-lite/exit",
-          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
-        },
-        "runner": {
-          "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/verify-lite.js",
-          "sha256": "a476953257be8c70cdeca971fc5c828a02c977f7711f7d899f00af92eab2d4dc"
-        },
-        "observations": {
-          "cases": [
-            {
-              "size": "desktop",
-              "viewport": [
-                1440,
-                900
-              ],
-              "passed": true,
-              "node": "Retained Bug",
-              "modal": true,
-              "panelHeading": "Retained Bug",
-              "source": "global-search",
-              "resolvedSource": "Fixture bug report",
-              "recordedVersion": 7,
-              "closedByEscape": true,
-              "searchRemains": true
-            },
-            {
-              "size": "mobile",
-              "viewport": [
-                390,
-                844
-              ],
-              "passed": true,
-              "node": "Retained Bug",
-              "modal": true,
-              "panelHeading": "Retained Bug",
-              "source": "global-search",
-              "resolvedSource": "Fixture bug report",
-              "recordedVersion": 7,
-              "closedByEscape": true,
-              "searchRemains": true
-            }
-          ],
-          "graphFixture": "global-search:Retained Bug",
-          "readResponses": [
-            "graph",
-            "search",
-            "node",
-            "source",
-            "graph",
-            "search",
-            "node",
-            "source"
-          ],
-          "wire": [
-            [
-              "/api/v1/kg/boards/{id}/graph",
-              200
-            ],
-            [
-              "/api/v1/kg/global/search",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug/source",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/graph",
-              200
-            ],
-            [
-              "/api/v1/kg/global/search",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug",
-              200
-            ],
-            [
-              "/api/v1/kg/boards/{id}/nodes/bug/source",
-              200
-            ]
-          ],
-          "activity": [
-            "POST /api/v1/boards/{id}/runtime/activate"
-          ]
-        }
-      }
-    },
-    "server": {
-      "baseline": {
-        "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-        "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
-      },
-      "original_stores_used": false,
-      "editions": {
-        "baseline": {
-          "url": "http://127.0.0.1:50603",
-          "api_port": 50603,
-          "mcp_port": 50604,
-          "routes": {
-            "/kg-health": {
-              "status": 200,
-              "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-            },
-            "/cognitive-action-center": {
-              "status": 200,
-              "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
-            }
-          },
-          "wheels": [
-            {
-              "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
-              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
-            },
-            {
-              "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
-              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
-            }
-          ],
-          "server_log": {
-            "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/baseline-server.log",
-            "sha256": "d0843bb22535d5cd2e39f8e14326b6c10bb75f84222ce438b18cffaff0abd34a"
-          }
-        },
-        "lite": {
-          "url": "http://127.0.0.1:50607",
-          "api_port": 50607,
-          "mcp_port": 50608,
-          "routes": {
-            "/kg-health": {
-              "status": 200,
-              "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-            },
-            "/cognitive-action-center": {
-              "status": 200,
-              "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
-            }
-          },
-          "wheels": [
-            {
-              "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-              "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
-            }
-          ],
-          "server_log": {
-            "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/lite-server.log",
-            "sha256": "c2de1ab20b773197081e8f7d8c9e2ae8649bb8048a37e3860375c1ccdebc12f3"
-          }
-        }
-      },
-      "source_fixture_db_hashes_unchanged": 6
-    },
-    "server_evidence": {
-      "path": "D:/tmp/r5qa-5ff971bc/node-source-fa12390d/server.json",
-      "sha256": "b76b40fe69c9b2781e26df01ad220da407456f0412275671f132f367f54b21a3"
-    }
-  },
-  "source_declaration": "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9"
+  "source_declaration": "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9",
+  "runner": "scripts/replay_lite_discovery_node.js"
 }

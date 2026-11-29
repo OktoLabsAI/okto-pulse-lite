@@ -685,9 +685,11 @@ def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries,
 def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
     report = read_json(root / NODE_DETAIL_CAPTURES)
     release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    stage = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
     pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
     current = release["source_commit"]
     require(report["baseline"] == pinned and report["lite_source_commit"] == current
+            and stage["lite_source_commit"] == current and stage["lite_wheel"]["sha256"] == release["wheel"]["sha256"]
             and not git("diff", "--name-only", current, "--", "src", "frontend", "pyproject.toml", "uv.lock"),
             "The node modal comparison used a different revision")
     for commit in (pinned["community"], current):
@@ -703,33 +705,40 @@ def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, veri
             and {identity for identity, row in entries.items() if NODE_DETAIL_CAPTURES in row["evidence"]}
             == {modal, source}, "The node captures have missing or unrelated declaration links")
     sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
-    states = {"node-detail-modal": report, "node-detail-source": report["resolved_source"]}
+    states = {"node-detail-modal", "node-detail-source"}
     require(report["pairs"].keys() == {f"{size}-{state}" for size in sizes for state in states},
             "A node modal or resolved source capture is missing")
-    for state, group in states.items():
-        resolved = state == "node-detail-source"
-        server = group["server"]
-        require(server["baseline"] == pinned and server["original_stores_used"] is False
-                and server["source_fixture_db_hashes_unchanged"] > 0
-                and server["editions"]["lite"]["wheels"] == [release["wheel"]]
-                and server["editions"]["baseline"]["wheels"] == report["server"]["editions"]["baseline"]["wheels"]
-                and group["browser"].keys() == {"baseline", "lite"},
-                f"The {state} replay used a different package or store")
-        if verify_artifacts:
-            require(read_json(verify_file(root, group["server_evidence"])) == server,
-                    f"The {state} server evidence changed")
-        for edition, run in group["browser"].items():
-            result = run["observations"]
-            expected_reads = ["graph", "search", "node", "source"] if resolved else ["graph", "search", "node"]
-            require(result["graphFixture"] == "global-search:Retained Bug"
-                    and result["readResponses"] == expected_reads * len(sizes)
-                    and set(result["activity"]) <= {"POST /api/v1/boards/{id}/runtime/activate"}
-                    and len(result["cases"]) == len(sizes)
-                    and {case["size"]: case["viewport"] for case in result["cases"]} == sizes,
+    server = report["server"]
+    require(server["baseline"] == pinned and server["original_stores_used"] is False
+            and server["editions"].keys() == report["browser"].keys() == {"baseline", "lite"},
+            "The node detail replay used different installations or stores")
+    runner = "scripts/replay_lite_discovery_node.js"
+    if verify_artifacts:
+        require(report["runner"] == runner, "Node detail evidence cites a different browser runner")
+        script = (root / runner).read_text(encoding="utf-8").rstrip()
+    wheels = {"baseline": stage["tagged_wheels"], "lite": {"lite": stage["lite_wheel"]}}
+    for edition, run in report["browser"].items():
+        fixture = server["editions"][edition]
+        terminal = fixture["terminal"]
+        require(terminal["edition"] == edition and terminal["original_stores_used"] is False
+                and terminal["wheels"].keys() == wheels[edition].keys()
+                and all({key: item[key] for key in ("path", "sha256")} == wheels[edition][name] and item["members"] > 0
+                        for name, item in terminal["wheels"].items())
+                and fixture["storage"]["sqlite_quick_check"] == "ok",
+                f"Unexpected {edition} node detail installation or storage")
+        result = run["observations"]
+        require(result["graphFixture"] == "global-search:Retained Bug" and result["states"].keys() == states
+                and set(result["activity"]) <= {"POST /api/v1/boards/{id}/runtime/activate"},
+                f"Unexpected {edition} discovery fixture or activity")
+        for state, cases in result["states"].items():
+            resolved = state == "node-detail-source"
+            require(len(cases) == len(sizes) and {case["size"]: case["viewport"] for case in cases} == sizes,
                     f"Unexpected {edition} graph fixture traffic for {state}")
-            for case in result["cases"]:
+            for case in cases:
                 require(case["passed"] is True and case["modal"] is True and case["closedByEscape"] is True
-                        and case["searchRemains"] is True and case["source"] == "global-search"
+                        and case["searchRemains"] is True and case["queryPreserved"] is True and case["source"] == "global-search"
+                        and case["reads"] == ["graph", "search", "node", "source"]
+                        and case["openedBy"] == ("keyboard" if edition == "lite" else "pointer")
                         and case["node"] == case["panelHeading"] == "Retained Bug"
                         and (not resolved or (case["resolvedSource"] == "Fixture bug report" and case["recordedVersion"] == 7)),
                         f"The {edition} node detail dialog did not complete {state}")
@@ -746,12 +755,19 @@ def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, veri
                     require(any(item.get("source") == "paired_installed_node_detail"
                                 and item.get("path_pointer") == f"/pairs/{label}/baseline/path" for item in bindings),
                             f"Missing tagged node detail binding: {label}")
-            if verify_artifacts:
-                lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
-                require(lines[0] == "### Result" and json.loads(lines[1]) == result
-                        and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
-                        f"The {edition} node detail observations changed")
-                verify_file(root, run["runner"])
+        if verify_artifacts:
+            require(read_json(verify_file(root, fixture["terminal_record"])) == terminal
+                    and read_json(verify_file(root, fixture["before"]))["storage"]
+                    == read_json(verify_file(root, fixture["after"]))["storage"] == fixture["storage"],
+                    f"The {edition} node detail fixture evidence changed")
+            log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig")
+            heading, observed, code = log.split("\n", 2)
+            require(heading == "### Result" and json.loads(observed) == result
+                    and code.startswith(f"### Ran Playwright code\n```js\nawait ({script}\n)(page);\n```\n")
+                    and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The {edition} node detail observations changed")
+            for wheel in wheels[edition].values():
+                verify_file(root, wheel)
     return {"pairs": len(report["pairs"]), "viewports": len(sizes), "resolved_source_pairs": len(sizes)}
 
 
