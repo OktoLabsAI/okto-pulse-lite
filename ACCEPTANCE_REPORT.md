@@ -63,11 +63,19 @@ disposable installation. The verifier compared the served bytes with the
 wheel and all 80 packaged frontend files with the reviewed Git tree.
 [Installed asset evidence](inventory/r5-current-generated-frontend-review.json).
 
-Strict verification next requires the historical Task Validation
-threshold wheel from `c8bc8195`. The available qualified wheel has a
-different digest. Rebuilds from the historical Git source also produced
-different digests, so they cannot establish the original archive identity.
-[Threshold qualification evidence](inventory/r5-task-threshold-labels-verification.json).
+The historical Task Validation wheel from `c8bc8195` and Lineage wheel
+from `16946546` were rebuilt with their original SHA-256 digests. Their
+1,409 non-frontend members match byte for byte. The reconstruction used
+the qualified backend payload and the committed frontend trees. Strict
+verification now reaches the missing original Task Validation browser
+fixture launcher.
+[Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json).
+
+The same threshold tests reproduced the three missing accessible field
+names with the preceding form blob. All 87 tests in the current Board
+Settings and Global Default suites passed. The focused JUnit evidence
+is stored in the repository.
+[Threshold source replay](inventory/r5-task-threshold-labels-verification.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
 tagged screenshots for one renderer. Both editions ran the keyboard

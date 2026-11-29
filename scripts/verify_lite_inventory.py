@@ -106,6 +106,7 @@ from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE
 from verify_lite_product_file_authority import verify_product_file_authority
 from replay_lite_architecture_closeout import installed_fixture
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
+from verify_lite_transplant import TRANSPLANT, verify as verify_transplant
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
     PROGRESS_PAGINATION,
@@ -3207,6 +3208,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     same_ids("Pinned editions", BASELINES, origins)
     for edition, (_, commit, tree) in BASELINES.items():
         require_fields(edition, origins[edition], {"git_commit": commit, "git_tree": tree, "version": "0.4.3"})
+    git("merge-base", "--is-ancestor", TRANSPLANT, "HEAD")
+    require_fields("Pinned transplant", document("transplant-blob-coverage.json"),
+                   verify_transplant(TRANSPLANT, root / INVENTORY / "files.csv"))
 
     snapshots = {
         name: indexed_csv(root, INVENTORY / f"{name}.csv") for name in SOURCE_TABLES

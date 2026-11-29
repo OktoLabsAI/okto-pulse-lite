@@ -26,12 +26,12 @@
     "sha256": "d54ca3257ed2dd99f0dbaa2b794619b90a09262f7a8db8593a9549e378680642"
   },
   "before_junit": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/before.xml",
-    "sha256": "3e82817aa520e163f0ff5190c5ac5454283a19b95b7ab3d344d5d3e08ac6ec3a"
+    "path": "inventory/evidence/task-threshold-labels/before.xml.gz",
+    "sha256": "978b5a2c78a7ec8241577aecee6fbf68db3aaa019b2de1407c2e38b7166d0e49"
   },
   "after_junit": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/after.xml",
-    "sha256": "6b1eb6201575d149d443545d9709f8244c6da7a5c2a48159f3c59234d891b89d"
+    "path": "inventory/evidence/task-threshold-labels/after.xml.gz",
+    "sha256": "e9c28fabc83e8cb2b440f0edc50413f5c21f9b051edd71a14019fbfaabae766f"
   },
   "runner_artifacts": [
     {
@@ -143,5 +143,15 @@
         }
       ]
     }
+  },
+  "source_replay": {
+    "candidate": "a6c9db99d20150b05b012b65d48ec7f0cd3e062f",
+    "control_form_blob": "83b10cc082f6c6488c2a60f0aaf2c0b3fa6aa881",
+    "test_files": [
+      "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"
+    ],
+    "method": "Vitest used the same threshold test file with the preceding Git form blob as the only module replacement. The full focused run loaded the current checkout and exercised both form suites.",
+    "xml_normalization": "The test machine hostname was removed from the archived suite attributes."
   }
 }

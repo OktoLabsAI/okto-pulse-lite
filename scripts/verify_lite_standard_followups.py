@@ -5,6 +5,7 @@ from collections import Counter
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
+import re
 
 from verify_lite_standard_qualification import junit_identity, observe_junit, read_json, reconcile
 
@@ -17,13 +18,15 @@ def require(condition, reason: str) -> None:
 def verify_file(lab: Path, proof: dict) -> Path:
     path = lab / proof["path"]
     if path.suffix == ".whl" and not path.exists():
-        # Several test reports cite the same built wheel from different runs.
-        # A local release copy is interchangeable only after the hash check.
-        for folder in (lab / "dist", lab / "dist" / "baseline"):
+        digest = proof["sha256"]
+        require(re.fullmatch(r"[a-f0-9]{64}", digest), f"Invalid wheel checksum: {path}")
+        dist = lab / "dist"
+        for folder in (dist / "historical" / digest, dist, dist / "baseline"):
             candidate = folder / path.name
             if candidate.is_file():
-                path = candidate
-                break
+                with candidate.open("rb") as stream:
+                    if file_digest(stream, "sha256").hexdigest() == digest:
+                        return candidate.resolve()
     path = path.resolve(strict=True)
     with path.open("rb") as stream:
         require(file_digest(stream, "sha256").hexdigest() == proof["sha256"], f"Changed evidence: {path}")

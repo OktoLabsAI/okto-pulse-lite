@@ -17,6 +17,13 @@ was captured in `archive/pulse-lite-r4-before-r5` at
 `6b88dcb4b267b16637ce4778e429a9c62ead5266`. The original working tree and index
 were preserved. All probes use isolated stores.
 
+The preservation matrix check confirms that the current branch descends from
+the transplant at `4fa92dea` and rechecks all 5,338 tagged blobs at that
+commit. The Core tag is its second parent. The original Community frontend
+source tree matches the tag through the transplant verification commit
+`459cfe51`, before the Lite distribution changes.
+[Transplant blob evidence](inventory/transplant-blob-coverage.json).
+
 [R5-A1](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md) uses the same two
 tags. The supplied source has SHA-256
 `1e14c53467af2b57d7c4df9535d84b28ee08725457347636f0752e5e68feec0f`.
@@ -188,6 +195,18 @@ uv build --wheel --out-dir <artifact-directory>
 uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file <runtime-requirements>
 python -m pip download --require-hashes --only-binary=:all: --dest <wheelhouse> --requirement <runtime-requirements>
 python -B scripts/verify_lite_offline_install.py --wheel <lite-wheel> --wheelhouse <wheelhouse> --output-dir <new-directory>
+~~~
+
+The two historical wheels used in the Task Validation and Lineage
+comparisons can be reconstructed from the qualified Lite wheel in
+`dist/` and the embedded frontend trees in Git. The reconstruction
+was verified using Windows CPython 3.14.3 with zlib-ng. It checks all three
+original archive digests and writes by SHA-256 under `dist/historical/`.
+The strict verifier can resolve those archives by digest.
+[Historical wheel checksums](inventory/evidence/historical-wheels/rebuild.json).
+
+~~~sh
+python -B scripts/rebuild_lite_historical_wheels.py threshold lineage
 ~~~
 
 The inventory records declarations and registrations. Runtime test outcomes,

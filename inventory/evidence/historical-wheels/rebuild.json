@@ -1,0 +1,28 @@
+{
+  "reference": {
+    "source": "inventory/r5-stage-creation-visual-pair.json",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "runner": "scripts/rebuild_lite_historical_wheels.py",
+  "rebuilds": {
+    "threshold": {
+      "role": "threshold",
+      "commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+      "path": "dist/historical/43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7",
+      "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "python": "3.14.3",
+      "zlib": "1.3.1.zlib-ng"
+    },
+    "lineage": {
+      "role": "lineage",
+      "commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+      "path": "dist/historical/7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
+      "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "python": "3.14.3",
+      "zlib": "1.3.1.zlib-ng"
+    }
+  },
+  "matching_nonfrontend_members": 1409
+}

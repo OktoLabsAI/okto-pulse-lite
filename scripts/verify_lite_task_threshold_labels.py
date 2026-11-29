@@ -1,6 +1,7 @@
 """Verify keyboard use of Task Validation thresholds on the installed wheel."""
 
 from collections import Counter
+import gzip
 import json
 from pathlib import Path
 from xml.etree import ElementTree
@@ -17,6 +18,37 @@ FILES = {
 }
 FIELDS = {"Min Confidence": "min_confidence", "Min Completeness": "min_completeness", "Max Drift": "max_drift"}
 FAILED = {"failure", "error", "skipped"}
+
+
+def verify_threshold_source_replay(root, report):
+    form = "frontend/src/components/board/BoardSettingsForm.tsx"
+    test_files = sorted(path for path in FILES if path != form) + [
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+    ]
+    replay = report["source_replay"]
+    require(replay["control_form_blob"] == git(
+                "rev-parse", f"{report['preceding_checkout']}:{form}").decode().strip()
+            and replay["test_files"] == test_files
+            and not git("diff", "--name-only", replay["candidate"], "HEAD", "--", form, *test_files)
+            and not git("diff", "--name-only", report["source_commit"], replay["candidate"], "--", form, *test_files),
+            "Task threshold source replay has stale form or test content")
+
+    cases = {}
+    for phase in ("before", "after"):
+        raw = verify_file(root, report[f"{phase}_junit"]).read_bytes()
+        cases[phase] = ElementTree.fromstring(gzip.decompress(raw)).findall(".//testcase")
+    before, after = cases["before"], cases["after"]
+    failures = {case.attrib["name"]: error.get("message", "") for case in before
+                if (error := case.find("failure")) is not None}
+    require(len(before) == 43 and len(failures) == 3
+            and all(case.find("skipped") is None and case.find("error") is None for case in before)
+            and {case.attrib["classname"] for case in before} == {test_files[0].removeprefix("frontend/")}
+            and all(any(f"announces {label}" in name and f'with the role "spinbutton" and name "{label}"' in message
+                        for name, message in failures.items()) for label in FIELDS)
+            and len(after) == 87 and all(child.tag not in FAILED for case in after for child in case)
+            and {case.attrib["name"] for case in before} <= {case.attrib["name"] for case in after}
+            and {case.attrib["classname"] for case in after} == {path.removeprefix("frontend/") for path in test_files},
+            "The three old name failures or the 87 focused passing cases are missing")
 
 
 def verify_release_qualification(root, report, *, verify_artifacts):
@@ -125,6 +157,7 @@ def verify_task_threshold_labels(root, matrix, entries, *, verify_artifacts):
     require(report["frontend_tree"] == git("rev-parse", f"{commit}:src/pulse_lite/frontend_dist").decode().strip()
             and report["identical_nonfrontend_members"] == 1409 and report["original_stores_used"] is False,
             "Task threshold wheel provenance or disposable store did not match")
+    verify_threshold_source_replay(root, report)
     if verify_artifacts:
         for proof in (report["wheel"], *report["runner_artifacts"], *report["screenshots"]):
             verify_file(root, proof)
@@ -147,13 +180,6 @@ def verify_task_threshold_labels(root, matrix, entries, *, verify_artifacts):
                     f"Task threshold keyboard action or readback differs for {surface}")
         require(stored["active_template"]["id"] != ready["initial_template"] and stored["original_stores_used"] is False,
                 "Task threshold template was not versioned in the disposable store")
-        before = ElementTree.parse(verify_file(root, report["before_junit"])).findall(".//testcase")
-        after = ElementTree.parse(verify_file(root, report["after_junit"])).findall(".//testcase")
-        failures = [case.attrib["name"] for case in before if case.find("failure") is not None]
-        require(len(failures) == 3 and all(any(f"announces {name}" in case for case in failures) for name in FIELDS)
-                and len(after) == 87 and all(child.tag not in FAILED for case in after for child in case)
-                and set(failures) <= {case.attrib["name"] for case in after},
-                "Task threshold labels were not reproduced and verified in the focused tests")
     return {"named_thresholds": len(FIELDS), "installed_forms": 2, "focused_tests": 87,
             "identical_nonfrontend_members": report["identical_nonfrontend_members"],
             "release": verify_release_qualification(root, report, verify_artifacts=verify_artifacts)}
