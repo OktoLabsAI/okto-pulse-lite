@@ -207,6 +207,42 @@
           }
         }
       }
+    },
+    "installation_smoke_replay": {
+      "terminal": {
+        "path": "inventory/evidence/task-threshold-labels/release/smoke-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "result": {
+        "path": "inventory/evidence/task-threshold-labels/release/smoke-result.json",
+        "sha256": "da69db71d8b55bcf66dc0f459bcdcaab719be605e429984adb65fd647bb976dd"
+      },
+      "manifest": {
+        "path": "inventory/evidence/task-threshold-labels/release/backup-manifest.json.gz",
+        "sha256": "b9a0fdc2250a658beaac191f3c4ccfb47f4344f5911f96295c24b987304c6030"
+      },
+      "restored_upload": {
+        "path": "inventory/evidence/task-threshold-labels/release/local-smoke-fixture.bin",
+        "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+      },
+      "runner": {
+        "path": "scripts/replay_lite_task_threshold_smoke.py",
+        "sha256_lf": "0ee5656bcc30775a9197c1414949f871d6103b11adaa6c9eb1aa663a46c4c32b"
+      },
+      "server_logs": [
+        {
+          "path": "inventory/evidence/task-threshold-labels/release/serve-1-listeners.txt",
+          "sha256": "2e68b0695ef93652df6ad21c0cc43dba12f72b7e29dcd5fb8712900e5dd5d491"
+        },
+        {
+          "path": "inventory/evidence/task-threshold-labels/release/serve-2-listeners.txt",
+          "sha256": "43bd2e32d6ed0c1b72e0a4a8f566e9286a952c5de51f31431ddd4abf483f6c9c"
+        },
+        {
+          "path": "inventory/evidence/task-threshold-labels/release/serve-3-listeners.txt",
+          "sha256": "f98af61e7a9d9c1eab1d22d1eb603970989ba9c589ab868c631861eaa2a22044"
+        }
+      ]
     }
   },
   "source_replay": {

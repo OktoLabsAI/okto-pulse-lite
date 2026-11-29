@@ -126,14 +126,10 @@ def verify_release_qualification(root, report, *, verify_artifacts):
             {"lineage": prior_frontend["passed"], "threshold": frontend["passed"]},
             frontend["files"],
         )
-        require(verify_file(root, smoke["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+        replay = release["installation_smoke_replay"]
+        require(verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                 "Threshold release smoke exited unexpectedly")
 
-        initial = smoke["initial_timeout"]
-        timeout = verify_file(root, initial["log"]).read_text(encoding="utf-8-sig")
-        require("opener.open(create_board, timeout=30)" in timeout and "TimeoutError: timed out" in timeout
-                and verify_file(root, initial["terminal"]).read_text(encoding="utf-8-sig").strip() == "1",
-                "The archived initial installation timeout differs from the rerun rationale")
         prior_wheel = verify_file(root, release["prior_wheel"])
         wheel = verify_file(root, report["wheel"])
         with ZipFile(prior_wheel) as prior_zip, ZipFile(wheel) as current_zip:
@@ -145,8 +141,12 @@ def verify_release_qualification(root, report, *, verify_artifacts):
             require(len(members) == report["identical_nonfrontend_members"] and members == nonfrontend(prior_zip)
                     and all(current_zip.read(name) == prior_zip.read(name) for name in members),
                     "Wheel members outside the generated frontend changed")
-        run = json.loads(verify_file(root, smoke["result"]).read_bytes())
-        require(run["provenance"]["wheel_sha256"] == report["wheel"]["sha256"]
+        run = json.loads(verify_file(root, replay["result"]).read_bytes())
+        provenance = run["provenance"]
+        require(provenance["wheel_sha256"] == report["wheel"]["sha256"]
+                and provenance["source_commit"] == report["source_commit"]
+                and provenance["installed_package_members"] > 0
+                and provenance["original_stores_used"] is False and provenance["node_available_on_smoke_path"] is False
                 and all(run[key] is True for key in (
                     "init", "restart", "cold_board_deletion_verified", "preserved_unmarked_store",
                     "sqlite_backup_verified", "full_backup_verified", "full_backup_restored",
@@ -158,16 +158,22 @@ def verify_release_qualification(root, report, *, verify_artifacts):
                     "authenticated_project_read", "board_graph_ready",
                     "created_project_graph_ready", "local_operator_topic_persisted",
                 )), "The installed wheel did not retain both graphs, the saved Topic and authenticated reads")
-        manifest = json.loads(verify_file(root, smoke["manifest"]).read_bytes())
+        manifest = json.loads(gzip.decompress(verify_file(root, replay["manifest"]).read_bytes()))
         require(manifest["format"] == "pulse-lite-home-backup/1"
                 and len(manifest["sha256"]) == run["backup_source_files"] == smoke["backup_source_files"]
-                and manifest["sha256"]["uploads/local-smoke-fixture.bin"] == smoke["restored_upload"]["sha256"],
+                and manifest["sha256"]["uploads/local-smoke-fixture.bin"] == replay["restored_upload"]["sha256"],
                 "The restored upload does not match the full-backup manifest")
-        verify_file(root, smoke["restored_upload"])
-        verify_file(root, smoke["runner"])
-        require(len(smoke["server_logs"]) == 3, "Missing an installed startup log")
-        for log in smoke["server_logs"]:
-            verify_file(root, log)
+        verify_file(root, replay["restored_upload"])
+        runner = "scripts/replay_lite_task_threshold_smoke.py"
+        source = (root / runner).read_text(encoding="utf-8")
+        require(replay["runner"] == {"path": runner, "sha256_lf": sha256(source.encode()).hexdigest()},
+                "The installed threshold smoke runner differs from its replay")
+        require(len(replay["server_logs"]) == 3, "Missing an installed startup log")
+        for log in replay["server_logs"]:
+            listeners = verify_file(root, log).read_text(encoding="utf-8")
+            require(listeners.count("Uvicorn running on http://127.0.0.1:") == 2
+                    and listeners.count("Application shutdown complete.") == 2,
+                    "Each threshold smoke phase needs both local listener lifecycle records")
     return {"full_frontend_passed": frontend["passed"], "full_frontend_files": frontend["files"],
             "frontend_timeouts_rechecked": frontend["resolved_timeouts"],
             "backup_source_files": smoke["backup_source_files"], "tools": smoke["tools"], "resources": smoke["resources"]}

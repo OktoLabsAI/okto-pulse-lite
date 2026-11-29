@@ -80,8 +80,7 @@ assets and exposed all three named inputs. Keyboard saves changed Board
 Min Confidence from 74 to 75 and Global Default Max Drift from 39 to 40.
 Native REST confirmed the changes, preserved the preceding template
 version and retained the unrelated Board settings. The mobile browser
-showed both saved values. The strict replay now verifies these browser
-artifacts and reaches the historical full-suite reports.
+showed both saved values.
 [Installed threshold evidence](inventory/r5-task-threshold-labels-verification.json).
 
 The historical Lineage and Task Validation frontend replays covered the
@@ -93,6 +92,15 @@ failed file results and checks their collected case identities. It
 qualifies 3,188 Lineage cases and 3,191 Task Validation cases. The only
 additions are the three threshold accessibility tests.
 [Historical full-suite evidence](inventory/r5-task-threshold-labels-verification.json).
+
+The exact historical Task Validation wheel also passed the installed
+restart and recovery sequence. The environment was provisioned offline
+from the lockfile. The local runtime served 19 MCP tools and eight
+resources without Node on its runtime path. The restore verified all
+1,789 files, both Board graphs and the synthetic upload through the three
+startup and shutdown cycles. The strict Task Validation check now
+validates the frontend, browser and recovery evidence together.
+[Historical installation and recovery evidence](inventory/r5-task-threshold-labels-verification.json).
 
 The installed Metrics opt-in and Board menu panel comparison added four
 tagged screenshots for one renderer. Both editions ran the keyboard

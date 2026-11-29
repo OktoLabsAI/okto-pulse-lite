@@ -1,0 +1,32 @@
+{
+  "version": "pulse-lite 0.4.3",
+  "runtime": {
+    "boards": [
+      "a2cff342-b69c-4001-81fd-78fee859916a",
+      "d187ec3e-28a4-50ad-8281-83b6498ef606"
+    ],
+    "html_sha256": "25cc1df4b5aae3a392bd7c312a128de96bc20267d00cef4cea8f8ce6bf89a07c",
+    "tools": 19,
+    "resources": 8,
+    "authenticated_project_read": true,
+    "board_graph_ready": true,
+    "created_project_id": "d187ec3e-28a4-50ad-8281-83b6498ef606",
+    "created_project_graph_ready": true,
+    "local_operator_topic_persisted": true
+  },
+  "restart": true,
+  "init": true,
+  "cold_board_deletion_verified": true,
+  "preserved_unmarked_store": true,
+  "sqlite_backup_verified": true,
+  "full_backup_verified": true,
+  "full_backup_restored": true,
+  "backup_source_files": 1789,
+  "provenance": {
+    "wheel_sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7",
+    "source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+    "installed_package_members": 1485,
+    "original_stores_used": false,
+    "node_available_on_smoke_path": false
+  }
+}
