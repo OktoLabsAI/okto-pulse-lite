@@ -77,6 +77,14 @@ outline. The screenshot inventory now binds 129 declarations to 364
 tagged captures.
 [Installed Metrics panel evidence](inventory/r5-metrics-panel-visual-pair.json).
 
+The qualified Lite wheel also replayed all 58 typed Board Settings paths
+across a restart. REST and MCP agreed on the policy effects for all 13
+tracked planning components. Partial edits preserved unrelated values
+and the control Board. The installed service rejected a stale Flow
+Health revision and both invalid setting values. A16 remains partial
+across the wider gate set.
+[Installed Board policy evidence](inventory/r5-a16-gate-policy-coverage.json).
+
 The [acceptance register](inventory/acceptance-cases.csv) covers the 68
 initial requirements and the 24 cases from the
 [R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).

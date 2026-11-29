@@ -2308,5 +2308,17 @@
         "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
       }
     ]
+  },
+  "current_installed_runtime": {
+    "wheel": {
+      "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+    },
+    "runner": "scripts/verify_lite_board_settings_runtime.py",
+    "runner_blob": "340e7e78199d90001cc5deb22c8338cbd7f365af",
+    "capture": {
+      "path": "inventory/evidence/board-settings/installed-runtime.json.gz",
+      "sha256": "5f17be42fad17c2b2efa9c4bae1c2da10fd42a72515a107b280ee640aea91e0a"
+    }
   }
 }

@@ -1,6 +1,7 @@
 """Reconcile Board settings and installed planning decisions with the gate matrix."""
 
 import ast
+import gzip
 import json
 from pathlib import Path
 import re
@@ -263,6 +264,33 @@ def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
     }
 
 
+def verify_board_settings_runtime(root, report, fields, *, verify_artifacts):
+    proof = report["current_installed_runtime"]
+    release = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
+    replay = json.loads(gzip.decompress(verify_file(root, proof["capture"]).read_bytes()))
+    runner = "scripts/verify_lite_board_settings_runtime.py"
+    require(proof["runner"] == runner
+            and proof["runner_blob"] == git("rev-parse", f"HEAD:{runner}").decode().strip()
+            and proof["wheel"] == release["lite_wheel"]
+            and replay["source_commit"] == release["lite_source_commit"]
+            and replay["installed_wheel"]["wheel_sha256"] == proof["wheel"]["sha256"]
+            and replay["installed_wheel"]["source_member_count"] > 0
+            and replay["installed_wheel"]["installed_member_count"] > replay["installed_wheel"]["source_member_count"],
+            "The current Board Settings proof has stale installation or runner provenance")
+    require(replay["paths_verified_after_restart"] == fields
+            and all(replay[key] is True for key in (
+                "pulse_next_matches_rest", "task_link_remediation_accepted", "control_board_unchanged",
+                "partial_edit_preserved_other_fields", "board_settings_patch_and_readback",
+            ))
+            and replay["rejected_flow_health_revision"] == "flow_health_settings_version_conflict"
+            and replay["rejected_invalid_values"] == ["impact_evidence_mode", "code_traceability.preflight_freshness_seconds"],
+            "The installed Board Settings replay did not exercise persisted values and rejection controls")
+    require(planning_summary(replay) == report["changed_planning_components"],
+            "Current installed planning decisions differ from the qualified Board policy witness")
+    if verify_artifacts:
+        verify_file(root, proof["wheel"])
+
+
 def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     fields, contracts = gate_coverage(gates)
@@ -280,18 +308,8 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             and report["public_settings_write_and_restart"] and report["pulse_next_matches_rest"]
             and report["a16_status"] == "PARTIAL",
             "A16 scope or installed decision witness is missing")
+    verify_board_settings_runtime(root, report, fields, verify_artifacts=verify_artifacts)
     if verify_artifacts:
-        verify_file(root, report["wheel"])
-        for proof in report["runners"]:
-            verify_file(root, proof)
-        replay = json.loads(verify_file(root, report["runtime_capture"]).read_bytes())
-        require(replay["wheel"] == report["wheel"] and replay["wheel_source_commit"] == report["source_commit"]
-                and replay["paths_verified_after_restart"] == fields and replay["pulse_next_matches_rest"]
-                and replay["control_board_unchanged"] and replay["partial_edit_preserved_other_fields"]
-                and replay["board_settings_patch_and_readback"],
-                "A16 installed settings proof did not exercise the declared artifact and isolation")
-        require(planning_summary(replay) == report["changed_planning_components"],
-                "A16 planning evidence disagrees with the live Board replay")
         junit = ElementTree.parse(verify_file(root, report["frontend"]["junit"])).findall(".//testcase")
         require(len(junit) == report["frontend"]["passed"]
                 and all(child.tag not in {"failure", "error", "skipped"} for case in junit for child in case),
