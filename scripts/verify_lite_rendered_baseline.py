@@ -816,11 +816,13 @@ def verify_spec_editor_captures(root, ui, catalog, screenshots, entries, *, veri
                         and binding.get("path_pointer") == f"/pairs/{label}/baseline/path" for binding in bindings),
                     f"Missing tagged Spec editor binding: {label}")
         if verify_artifacts:
-            raw = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
-            require(raw[0] == "### Result" and json.loads(raw[1]) == result
+            transcript = verify_file(root, run["log"]).read_text(encoding="utf-8-sig")
+            heading, raw, code = transcript.split("\n", 2)
+            script = verify_file(root, run["runner"]).read_text(encoding="utf-8").rstrip()
+            require(heading == "### Result" and json.loads(raw) == result
+                    and code.startswith(f"### Ran Playwright code\n```js\nawait ({script})(page);\n```\n")
                     and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                     f"The {edition} Spec editor observations changed")
-            verify_file(root, run["runner"])
     if verify_artifacts:
         require(read_json(verify_file(root, report["server_evidence"])) == server, "Spec editor server evidence changed")
     return {"pairs": len(expected), "identical_decision_pairs": len(sizes), "retained_editors": len(linked)}

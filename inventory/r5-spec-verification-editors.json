@@ -70,21 +70,21 @@
     "source_fixture_db_hashes_unchanged": 6
   },
   "server_evidence": {
-    "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/server.json",
+    "path": "inventory/evidence/spec-verification-editors/server.json",
     "sha256": "a38586ad6f8f262559a555d2e995dccab9b1618d5e6627f4b4be89484718b7a5"
   },
   "browser": {
     "baseline": {
       "log": {
-        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-baseline/run.log",
+        "path": "inventory/evidence/spec-verification-editors/baseline.log",
         "sha256": "f5571bdf611381b43291a24a6698adba080186d4a4e69ebad5d13cff8a007dc6"
       },
       "terminal": {
-        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-baseline/exit",
+        "path": "inventory/evidence/spec-verification-editors/baseline.exit",
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       },
       "runner": {
-        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/verify-baseline.js",
+        "path": "inventory/evidence/spec-verification-editors/baseline.js",
         "sha256": "5a61b5bd485f045479eb09dc90038e044be839bafaafb3f6b12f928822021f5b"
       },
       "observations": {
@@ -171,15 +171,15 @@
     },
     "lite": {
       "log": {
-        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-lite/run.log",
+        "path": "inventory/evidence/spec-verification-editors/lite.log",
         "sha256": "46ba01cffa7a7c39d4ae02f08ffb43578c99f572b8923c6b839f4796da67aad4"
       },
       "terminal": {
-        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/browser-lite/exit",
+        "path": "inventory/evidence/spec-verification-editors/lite.exit",
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       },
       "runner": {
-        "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-spec-editors-ef5c1f6d/settled/verify-lite.js",
+        "path": "inventory/evidence/spec-verification-editors/lite.js",
         "sha256": "ec9ab8bc6ce373048b6814c58a4d945c7f2a416d6196e235534ac6b56cd4fb2b"
       },
       "observations": {

@@ -138,6 +138,12 @@ Guideline dialogs displayed the active v1.0.0 revision, disabled saving
 the existing configuration, and retained the same stored binding.
 [Terms and Guideline capture record](inventory/r5-terms-guideline-configuration.json).
 
+The four Spec verification editor comparisons now have their original
+server and browser evidence stored in Git. All seven archived files
+match their recorded hashes. Both Decision editor pairs matched pixel
+for pixel. The Scenario method preview left the stored method unchanged.
+[Spec verification editors](inventory/r5-spec-verification-editors.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.
