@@ -639,5 +639,59 @@
         }
       }
     }
+  },
+  "populated_graph": {
+    "scope": "Current installed editions on disposable graphs with authored Spec dependencies. Checkpoint after runtime restart and activation while the last Spec projection was claimed.",
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "installations": {
+      "tagged": {
+        "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "lite": {
+        "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      }
+    },
+    "runners": [
+      {
+        "path": "inventory/evidence/populated-cognitive-inventory-checkpoint/installed-graph.py",
+        "sha256": "c6aa3036eb82c1506c847af1da91a8f683f07316decc6d401e17443e2adf80a2"
+      },
+      {
+        "path": "inventory/evidence/populated-cognitive-inventory-checkpoint/graph-retry.py",
+        "sha256": "9dbfccb5a39d7126dab0ac01e819ee8e9d98431ef2469edce25f4efb1274fd35"
+      },
+      {
+        "path": "inventory/evidence/populated-cognitive-inventory-checkpoint/checkpoint.py",
+        "sha256": "8fdf895131a0834159607a4563b1f97b1553eb1486577ba6a8412fb0ac7205d7"
+      }
+    ],
+    "editions": {
+      "baseline": {
+        "path": "inventory/evidence/populated-cognitive-inventory-checkpoint/baseline.json",
+        "sha256": "aff6a39cea0a5a0131b9e35f040f7613262e73c9cef0f9facf1799f2f08ed54c"
+      },
+      "lite": {
+        "path": "inventory/evidence/populated-cognitive-inventory-checkpoint/lite.json",
+        "sha256": "09fd3fcef2008ec5d91fa48396137530a1a8aaee4dc1407cd734cb38f2a6c7ea"
+      }
+    },
+    "observations": {
+      "baseline": {
+        "relational_precedes": 3,
+        "projected_precedes": 1,
+        "projected_nodes": 3,
+        "pending_destination": true,
+        "cognitive_inventory_http": 503
+      },
+      "lite": {
+        "relational_precedes": 3,
+        "projected_precedes": 1,
+        "projected_nodes": 3,
+        "pending_destination": true,
+        "cognitive_inventory_http": 503
+      }
+    }
   }
 }

@@ -321,6 +321,64 @@ def verify_materialized_inventory_diagnostic(root, report, tagged_wheels, *, ver
                                         "native_global_search_http_status": reader_probe["global_search_status"]}}
 
 
+def populated_graph_observation(record):
+    source, middle, destination = "R5 proof source", "R5 proof middle", "R5 proof destination"
+    pairs = sorted([[source, middle], [source, destination], [middle, destination]])
+    board = record["board"]
+    specs = record["specs"]
+    require(record["original_stores_used"] is False and record["integrity"] == "ok"
+            and record["spec_rows_preserved"] and specs.keys() == {source, middle, destination},
+            "The populated graph evidence does not identify its unchanged REST fixture")
+    writes = record["writes"]
+    require(len(writes) == 3 and all(f"POST /api/v1/boards/{board}/specs/" in line
+                and "/dependencies HTTP/1.1" in line and "201 Created" in line for line in writes),
+            "Expected three native dependency writes in the populated graph fixture")
+    reads = record["native"]
+    require({name: result["status"] for name, result in reads.items()} ==
+            {"relational": 200, "physical": 200, "stats": 200, "health": 200, "inventory": 503},
+            "Unexpected native status for the populated graph checkpoint")
+    by_reference = {f"spec:{spec_id}": title for title, spec_id in specs.items()}
+    relational = sorted([[by_reference[edge["source"]], by_reference[edge["target"]]]
+                         for edge in reads["relational"]["body"]["edges"] if edge["relationship"] == "precedes"])
+    graph = reads["physical"]["body"]
+    nodes = {row["id"]: row["title"] for row in graph["nodes"] if row["node_type"] == "Entity"}
+    projected = [[nodes[edge["source"]], nodes[edge["target"]]] for edge in graph["edges"]
+                 if edge["edge_type"] == "precedes"]
+    health = reads["health"]["body"]
+    stats = reads["stats"]["body"]
+    require(relational == pairs and projected == [[source, middle]]
+            and set(nodes.values()) == {source, middle, f"Board {board}"}
+            and len(nodes) == len(graph["nodes"]) == 3 and graph["next_cursor"] is None
+            and graph["metadata"]["graph_layer"] == "all" and graph["metadata"]["edge_read_status"] == "ok"
+            and graph["metadata"]["edge_tables_failed"] == 0 and stats["node_counts_by_type"]["Entity"] > 0
+            and len(record["queue"]) == 1 and record["queue"][0][:2] == [specs[destination], "claimed"]
+            and health["materialization_state"] == "materialized" and health["metric_status"] == "unavailable"
+            and reads["inventory"]["body"]["detail"]["error"] == "kg_metric_unavailable",
+            "The materialized graph checkpoint changed its observed topology, queue or inventory response")
+    return {"relational_precedes": len(relational), "projected_precedes": len(projected),
+            "projected_nodes": len(nodes), "pending_destination": True, "cognitive_inventory_http": 503}
+
+
+def verify_populated_graph_replay(root, replay, *, verify_artifacts):
+    release = json.loads((root / "inventory/r5-current-generated-frontend-review.json").read_bytes())
+    writer = json.loads((root / "inventory/r5-retained-writer-adapter-verification.json").read_bytes())["current_installed_pair"]
+    require(replay["lite_source_commit"] == release["source_commit"]
+            and replay["lite_source_commit"] == writer["source_commit"]
+            and replay["editions"].keys() == replay["observations"].keys() == {"baseline", "lite"}
+            and replay["installations"] == {
+                role: edition["artifacts"]["installed.json"] for role, edition in writer["editions"].items()
+            },
+            "The populated graph replay omitted an installed edition or used an unexpected Lite wheel")
+    if verify_artifacts:
+        for runner in replay["runners"]:
+            verify_file(root, runner)
+        for edition, proof in replay["editions"].items():
+            raw = json.loads(verify_file(root, proof).read_bytes())
+            require(populated_graph_observation(raw) == replay["observations"][edition],
+                    f"The {edition} populated graph observations changed")
+    return replay["observations"]
+
+
 def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_artifacts):
     evidence = Path("inventory/r5-cognitive-inventory-rest-replay.json")
     report = json.loads((root / evidence).read_bytes())
@@ -397,6 +455,7 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
         "current_materialized_diagnostic": verify_materialized_inventory_diagnostic(
             root, report["current_materialized_diagnostic"], report["tagged_wheels"], verify_artifacts=verify_artifacts,
         ),
+        "populated_graph": verify_populated_graph_replay(root, report["populated_graph"], verify_artifacts=verify_artifacts),
         "remaining_contract_only_operations": sum(
             key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
             for key, entry in entries.items()

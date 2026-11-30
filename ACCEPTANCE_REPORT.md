@@ -8161,6 +8161,17 @@ wheel rebuilt from the recorded source commit and verified all 1,489
 installed Lite members. The rebuilt archive has its own digest. All 20
 focused cognitive and graph-health source tests passed again. Positive
 inventory of a materialized graph remains unverified.
+
+The current installed Community and Lite wheels were also checked with
+nonempty graphs. Both accepted all three Spec dependencies and returned
+them through relational Lineage. After restart and activation, both Grafx
+reads returned the Board root, two Spec roots and the source-to-middle
+`precedes` edge. The destination projection was still claimed in the
+consolidation queue. KG Health identified the graphs as materialized and
+reported unavailable metrics. The inventory returned HTTP 503
+`kg_metric_unavailable` in both editions. All three Spec rows stayed
+unchanged during those reads and both disposable databases passed their
+integrity checks.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
 
 ### Excalidraw import keyboard navigation
