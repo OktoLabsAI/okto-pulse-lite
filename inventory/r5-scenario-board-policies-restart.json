@@ -34,65 +34,49 @@
   "editions": {
     "tagged": {
       "observed": {
-        "path": "inventory/evidence/scenario-board-policies-replay/tagged-observed.json",
-        "sha256": "6183c6236959b96ac63751db5d571bdb6721631752e1e3e204f90f2afd53e1c7"
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/observed.json",
+        "sha256": "d2bb579a2a1d5a9a53a3ed0234150b99351434b964a4d954a08b2e71804d8db0"
       },
       "provenance": {
-        "path": "inventory/evidence/scenario-board-policies-replay/tagged-provenance.json",
-        "sha256": "8cc926324ae8efedd0d4549f9a274633107f57d2db6f7e7561db2a4076553120"
-      },
-      "terminal": {
-        "path": "inventory/evidence/scenario-board-policies-replay/baseline.exit",
-        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
-      },
-      "log": {
-        "path": "inventory/evidence/scenario-board-policies-replay/baseline.stdout",
-        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/provenance.json",
+        "sha256": "72cf6d1d2d4f82450aef8a1b1a11e8412e09e9f0c18d6adc547518b6283466ba"
       },
       "logs": [
         {
-          "path": "inventory/evidence/scenario-board-policies-replay/tagged-serve-1.stdout",
-          "sha256": "1abe3d520343c5a001e2ea99d44bdde7564d31ed4a164a46e6671f5dd63b4282"
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/serve-1.log",
+          "sha256": "d00383efe50db62d050a8ba3cd131efedca1358b19837c07efb6379d6bb3b872"
         },
         {
-          "path": "inventory/evidence/scenario-board-policies-replay/tagged-serve-2.stdout",
-          "sha256": "e041dd8e394c277536d3310a49dc9a708e9dd1e1c2436a9409a22aec60842d8a"
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/serve-2.log",
+          "sha256": "80ebfe7ef3dc649b5737ed8b5f145a73f79a9720a6c179ed8faa8378eec9572d"
         },
         {
-          "path": "inventory/evidence/scenario-board-policies-replay/tagged-serve-3.stdout",
-          "sha256": "eda5336a787da1ee4ce90e2ca88e918baf9d6c6430c5b54ecd020dce1fb88efb"
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/serve-3.log",
+          "sha256": "60f9718ca1157fc691adf05570a6df0d4f893bb04664c3acb3504be77651c10c"
         }
       ]
     },
     "lite": {
       "observed": {
-        "path": "inventory/evidence/scenario-board-policies-replay/lite-observed.json",
-        "sha256": "6183c6236959b96ac63751db5d571bdb6721631752e1e3e204f90f2afd53e1c7"
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/observed.json",
+        "sha256": "d2bb579a2a1d5a9a53a3ed0234150b99351434b964a4d954a08b2e71804d8db0"
       },
       "provenance": {
-        "path": "inventory/evidence/scenario-board-policies-replay/lite-provenance.json",
-        "sha256": "d22e08d00a3cc21ba270e2fe7e3b03f31d177d8e6ac6ff5ae3fd94b49b6b0731"
-      },
-      "terminal": {
-        "path": "inventory/evidence/scenario-board-policies-replay/lite.exit",
-        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
-      },
-      "log": {
-        "path": "inventory/evidence/scenario-board-policies-replay/lite.stdout",
-        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/provenance.json",
+        "sha256": "97d79d70dd72297c058e7ad62e2e1a4f1cb51152fbf5cf9b3abe61d1be82aec2"
       },
       "logs": [
         {
-          "path": "inventory/evidence/scenario-board-policies-replay/lite-serve-1.stdout",
-          "sha256": "228e228b2ff1639819f83ee92ecd3e4300dadcf991a232f3b42e9ebb2e0d87d3"
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/serve-1.log",
+          "sha256": "2a78c3df1fc123e2138b97cf8ed01e9558870cf75e9fbadec43ba4366ef82bd2"
         },
         {
-          "path": "inventory/evidence/scenario-board-policies-replay/lite-serve-2.stdout",
-          "sha256": "ecadfcf8110e2016f327df07d40cae2fc04fcb81b209da9934e3ba249779174f"
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/serve-2.log",
+          "sha256": "882769c6b5202b16586ad4f8d0b7fe751799ee6dda728b50bb0b1af4278feff4"
         },
         {
-          "path": "inventory/evidence/scenario-board-policies-replay/lite-serve-3.stdout",
-          "sha256": "3aa3188e9d048c79ab8aca31844e2a4a5b8ddcb199329e3ef7c144e7444b41b8"
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/serve-3.log",
+          "sha256": "3d68a7c1282709f253a12fd56914cda2ccaf7266001ed91ed46df060320efcae"
         }
       ]
     }
@@ -208,5 +192,71 @@
   "local_runner": {
     "path": "inventory/evidence/scenario-board-policies-replay/local/replay.py",
     "sha256": "66743f66b30b2ca482d56fced2623dad4b218fc8d01e8fb49d734ac43af788f7"
+  },
+  "qualified_editions": {
+    "tagged": {
+      "observed": {
+        "path": "inventory/evidence/scenario-board-policies-replay/tagged-observed.json",
+        "sha256": "6183c6236959b96ac63751db5d571bdb6721631752e1e3e204f90f2afd53e1c7"
+      },
+      "provenance": {
+        "path": "inventory/evidence/scenario-board-policies-replay/tagged-provenance.json",
+        "sha256": "8cc926324ae8efedd0d4549f9a274633107f57d2db6f7e7561db2a4076553120"
+      },
+      "terminal": {
+        "path": "inventory/evidence/scenario-board-policies-replay/baseline.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/scenario-board-policies-replay/baseline.stdout",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "logs": [
+        {
+          "path": "inventory/evidence/scenario-board-policies-replay/tagged-serve-1.stdout",
+          "sha256": "1abe3d520343c5a001e2ea99d44bdde7564d31ed4a164a46e6671f5dd63b4282"
+        },
+        {
+          "path": "inventory/evidence/scenario-board-policies-replay/tagged-serve-2.stdout",
+          "sha256": "e041dd8e394c277536d3310a49dc9a708e9dd1e1c2436a9409a22aec60842d8a"
+        },
+        {
+          "path": "inventory/evidence/scenario-board-policies-replay/tagged-serve-3.stdout",
+          "sha256": "eda5336a787da1ee4ce90e2ca88e918baf9d6c6430c5b54ecd020dce1fb88efb"
+        }
+      ]
+    },
+    "lite": {
+      "observed": {
+        "path": "inventory/evidence/scenario-board-policies-replay/lite-observed.json",
+        "sha256": "6183c6236959b96ac63751db5d571bdb6721631752e1e3e204f90f2afd53e1c7"
+      },
+      "provenance": {
+        "path": "inventory/evidence/scenario-board-policies-replay/lite-provenance.json",
+        "sha256": "d22e08d00a3cc21ba270e2fe7e3b03f31d177d8e6ac6ff5ae3fd94b49b6b0731"
+      },
+      "terminal": {
+        "path": "inventory/evidence/scenario-board-policies-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/scenario-board-policies-replay/lite.stdout",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "logs": [
+        {
+          "path": "inventory/evidence/scenario-board-policies-replay/lite-serve-1.stdout",
+          "sha256": "228e228b2ff1639819f83ee92ecd3e4300dadcf991a232f3b42e9ebb2e0d87d3"
+        },
+        {
+          "path": "inventory/evidence/scenario-board-policies-replay/lite-serve-2.stdout",
+          "sha256": "ecadfcf8110e2016f327df07d40cae2fc04fcb81b209da9934e3ba249779174f"
+        },
+        {
+          "path": "inventory/evidence/scenario-board-policies-replay/lite-serve-3.stdout",
+          "sha256": "3aa3188e9d048c79ab8aca31844e2a4a5b8ddcb199329e3ef7c144e7444b41b8"
+        }
+      ]
+    }
   }
 }

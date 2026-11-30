@@ -615,7 +615,9 @@ def verify_scenario_board_policies(root, gates, entries, *, verify_artifacts):
             verify_file(root, proof)
         if local_runner := report.get("local_runner"):
             verify_file(root, local_runner)
-        for edition, capture in captures.items():
+        archived = report.get("qualified_editions", captures)
+        require(archived.keys() == captures.keys(), "Archived scenario replay is missing an installed edition")
+        for edition, capture in archived.items():
             if "terminal" in capture:
                 require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                         f"Installed scenario Board replay did not exit successfully in {edition}")
