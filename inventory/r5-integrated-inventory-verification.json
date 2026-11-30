@@ -1,0 +1,32 @@
+{
+  "tested_commit": "46d8fbaf5277ac08864bc040e1fa1ae824ebc328",
+  "command": [
+    "python",
+    "-B",
+    "scripts/verify_lite_inventory.py",
+    "--verify-replay-artifacts",
+    "--output",
+    "inventory-strict.json"
+  ],
+  "verifier_git_blob": "cf881433cb6609d8f63c1f15737e57c06f8b6368",
+  "change_matrix_git_blob": "55186c4e0bf2040429573a4b3eed332bcf07adc3",
+  "matrix_sha256": "034e91b1c13f0c7165d68bd04c110f9dfb552cec888ea34142b6f476069cdda9",
+  "matrix_identities": 33587,
+  "identities_with_evidence_links": 33587,
+  "distinct_evidence_paths": 433,
+  "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
+  "artifacts": {
+    "result": {
+      "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.json",
+      "sha256": "019d314d02e3a7c47ef572f0bab550c863d9a720797f7de3fc398664679243ea"
+    },
+    "terminal": {
+      "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "log": {
+      "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.log",
+      "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+    }
+  }
+}

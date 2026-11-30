@@ -7,6 +7,14 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 A92 is pending. The four remaining REST operations that need positive
 replays are listed under [Remaining A03 positive REST paths](#remaining-a03-positive-rest-paths).
 
+The integrated audit with replay artifact verification passed at
+`46d8fbaf`. It validated all 33,587 matrix and inventory identities and
+their links to 433 evidence paths. The audit checked the installed Lineage
+keyboard captures, the guidance and clipboard replays, and the cited
+REST, MCP and storage evidence. The acceptance status above also reflects
+functional cases that still need separate evidence.
+[Integrated inventory audit](inventory/r5-integrated-inventory-verification.json).
+
 The latest 28 November 2026 filesystem check found `D:/tmp` absent.
 The R5 JSON reports still contain 3,411 unique SHA-256 references to
 that location across 242 reports. The architecture closeout rerun
