@@ -19,6 +19,9 @@ DIAGRAM_EDIT = "api_routes:community:PUT:/api/v1/architecture/{design_id}/diagra
 LITE_ARCH_CASES = {"arch.payload.update", "arch.payload.stale", "arch.diff", "arch.diff.missing", "arch.diff.restart"}
 STRUCTURAL_CASES = {"structure.create", "structure.replay", "structure.stale", "fixture.structure.readback"}
 FRESHNESS_CASES = {"coverage.detail.restart", "impact.full.restart"}
+SETTLED_CASES = {
+    "coverage.detail", "coverage.first", "coverage.next", "impact.first", "impact.full", "impact.next",
+}
 
 
 def assembled_cases(files):
@@ -52,7 +55,7 @@ def fixture_value(value, identities, field=""):
     return value
 
 
-def verify_planning_readbacks(raw, *, lite):
+def verify_planning_readbacks(raw, *, lite, settled=False):
     def body(name):
         return raw[name]["body"]
 
@@ -64,7 +67,8 @@ def verify_planning_readbacks(raw, *, lite):
             raise ValueError(f"The persisted response changed on restart: {name}")
 
     coverage, after = (body(name) for name in ("coverage.detail", "coverage.detail.restart"))
-    for snapshot, state, size in ((coverage, "incomplete", 28), (after, "unknown", 33)):
+    earlier_state, earlier_size = ("unknown", 33) if settled else ("incomplete", 28)
+    for snapshot, state, size in ((coverage, earlier_state, earlier_size), (after, "unknown", 33)):
         if (snapshot["projection_freshness"]["state"] != state or len(snapshot["items"]) != size
                 or snapshot["projection_freshness"]["projection_checkpoint"] is not None):
             raise ValueError("Coverage did not expose the observed checkpoint limitation")
@@ -94,6 +98,32 @@ def verify_planning_readbacks(raw, *, lite):
         raise ValueError("Unlinking one regression test removed its sibling")
     if body("task.options.final")["cards"][0]["history_count"] != 2 or body("task.history.first")["total"] != 2:
         raise ValueError("Replaying the requirement write created an extra audit record")
+
+
+def settled_planning_cases(raw, observations):
+    cold = raw["coverage.detail.restart"]
+    projection = observations["readiness"]
+    checkpoints = ((cold, "unavailable", 5), (projection["partial"], "incomplete", 28),
+                   (projection["materialized"], "unknown", 33))
+    baseline = cold["body"]
+    delivery = baseline["items"]
+    for capture, state, count in checkpoints:
+        body = capture["body"]
+        freshness = body["projection_freshness"]
+        if (capture["method"] != "GET" or capture["status"] != 200
+                or freshness["state"] != state or freshness["projection_checkpoint"] is not None
+                or len(body["items"]) != count or body["delivery"] != baseline["delivery"]
+                or body["structure"]["summary"] != baseline["structure"]["summary"]
+                or [row for row in body["items"] if row["kind"] == "delivery"] != delivery):
+            raise ValueError("Graph activation changed a persisted planning fact or omitted a readiness state")
+    before, after = (observations[label] for label in ("completed", "restart"))
+    for cases, names in ((before, SETTLED_CASES), (after, {"coverage.detail", "impact.full"})):
+        for name in names:
+            if cases[name]["body"]["projection_freshness"]["state"] != "unknown":
+                raise ValueError(f"The coverage query ran before the activated graph was ready: {name}")
+    return raw | {name: before[name] for name in SETTLED_CASES} | {
+        name + ".restart": after[name] for name in ("coverage.detail", "impact.full")
+    }
 
 
 def mermaid_result(raw, *, lite):
@@ -217,10 +247,23 @@ def verify_planning_authoring_replay(root, routes, entries, matrix, *, verify_ar
                     for name in ("lite.mermaid.historic", "fixture.diagram.latest"):
                         if raw[name] != raw[name + ".restart"]:
                             raise ValueError(f"The Mermaid source changed after restart: {name}")
-        for edition, proofs in report["observations"].items():
+        observations = report["observations"]
+        replay = report.get("qualified_rest_replay")
+        if replay:
+            for proof in replay["runners"]:
+                verify_file(root, proof)
+            observations = replay["observations"]
+            if (observations.keys() != report["observations"].keys()
+                    or replay["settled_digests"].keys() != SETTLED_CASES):
+                raise ValueError("Expected both installed planning replays and the settled graph reads")
+            cases = cases | {name: cases[name] | {"response_sha256": digest}
+                             for name, digest in replay["settled_digests"].items()}
+        for edition, proofs in observations.items():
             data = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             raw = assembled_cases(data)
-            verify_planning_readbacks(raw, lite=edition == "lite")
+            if replay:
+                raw = settled_planning_cases(raw, data["settled"])
+            verify_planning_readbacks(raw, lite=edition == "lite", settled=bool(replay))
             if mermaid_result(raw, lite=edition == "lite") != report["authorized_mermaid_outcome"][edition]:
                 raise ValueError(f"The authored Mermaid delta differs from its capture in {edition}")
             if qualified_planning_cases(raw, data["identifiers"]) != cases:

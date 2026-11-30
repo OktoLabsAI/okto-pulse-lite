@@ -374,5 +374,91 @@
       "path": "inventory/evidence/planning-authoring-installed-replay/lite-mermaid.json",
       "sha256": "3759104662df31a6fa17365c9111200a751328a749a34d13ae982463d6d01dcc"
     }
+  },
+  "qualified_rest_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/planning-authoring-rest-replay/drive_planning.py",
+        "sha256": "f55538d3eafafbb07f7df30668fc3b158d69707ddbe9f59bfd44c7888ee17990"
+      },
+      {
+        "path": "inventory/evidence/planning-authoring-rest-replay/authoring_before.py",
+        "sha256": "eb50beca875cf1936597b07a2f7ab8683cec6329acb8c03f62cb64264b3de2f1"
+      },
+      {
+        "path": "inventory/evidence/planning-authoring-rest-replay/retry_analytics.py",
+        "sha256": "02c351d5376186784475c203b2598f2098267dedbe01ba5778488e497acbf105"
+      },
+      {
+        "path": "inventory/evidence/planning-authoring-rest-replay/warm_coverage.py",
+        "sha256": "595c5765c212e61f38f9c7baad31d4a6e98d0a31bb5b71b0f1d07c34ef1854c1"
+      },
+      {
+        "path": "inventory/evidence/planning-authoring-rest-replay/settled_planning.py",
+        "sha256": "84066373279a96bbaa1ae8b50329fad9977152db626bd6dae5123404257d4269"
+      }
+    ],
+    "settled_digests": {
+      "coverage.detail": "f4c4d8c8720457f556aac28c03a03d66dc69dc6a66dd2b872058f92b998af729",
+      "coverage.first": "1f37696991b6b8be12b66cbc0348566229f2ca59e16f91f293663f6ed0f9def2",
+      "coverage.next": "822f166cc269bb1dfefd6aeffd576d9c71873d0c2c70a00ba355c1e617f9ac8c",
+      "impact.first": "471dedbaed299ac3b2700eaecec6ecad5752939e7bfbe6d3229101f231e047da",
+      "impact.full": "c5726ad5bd282e7312a41c67e27496ab587bf2ee8d2bc50f9bbba7d2f30cf28f",
+      "impact.next": "6d068048eb2dfb11cf7761110ee76969261aa86bdf2ef51352cbed017f13b63d"
+    },
+    "observations": {
+      "tagged": {
+        "initial": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/tagged/raw-before.json",
+          "sha256": "8b3e15f07fec33a13e6bced3fde559fd3a1694c72f7d4e2fced94c2c21ac731d"
+        },
+        "completed": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/tagged/raw-completed.json",
+          "sha256": "5d83eb8b1048c3995bd7a174f9d03832bc6a94841acb3e0989ece4b2deccaae8"
+        },
+        "legacy": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/tagged/raw-legacy.json",
+          "sha256": "5d1617e45facffe705a5b79c475acbba0e229956e63ba7c2f9591eaf59295171"
+        },
+        "restart": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/tagged/raw-restart.json",
+          "sha256": "93d6e3a842fdb23017dee5601873eb9ddd38c8dbe3eaff02a91f247e35a8bc7a"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/tagged/ids-legacy.json",
+          "sha256": "4a819a930db40820c537c0afda25bbaf2afa727f8d405ff03f6a3e38059b6aca"
+        },
+        "settled": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/tagged/settled.json",
+          "sha256": "ca4714b92fd4301a8cd9fea7a1df49a3342cfa76f6baf90ec67bbd16cf1c17ad"
+        }
+      },
+      "lite": {
+        "initial": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/lite/raw-before.json",
+          "sha256": "112c395e924d8d1bb4c0e5fe43e9351da267dfa28181a31665ea4dc2f8d2dbe8"
+        },
+        "completed": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/lite/raw-completed.json",
+          "sha256": "96f1961c8cd00611f8a7a5870cdcac467b55ba6ef788e0b89b3e8dbd613dec3d"
+        },
+        "legacy": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/lite/raw-legacy.json",
+          "sha256": "d18997b9524c727cf1a475bcedb0a3b4766c9083bccdac865272675c0ddd4be0"
+        },
+        "restart": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/lite/raw-restart.json",
+          "sha256": "b5648e6d5453c29125edcc5f8215887f664bca21ff8c2d529544da1fc24d3f55"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/lite/ids-legacy.json",
+          "sha256": "28b083409ff191725d4439ed98a74111815e68ec911e6e95b23b3c15498be535"
+        },
+        "settled": {
+          "path": "inventory/evidence/planning-authoring-rest-replay/lite/settled.json",
+          "sha256": "0a54443b77712818316953e3f53ff07fc362a21b634acdc28708f6c6a67c1203"
+        }
+      }
+    }
   }
 }

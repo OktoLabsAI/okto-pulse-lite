@@ -1,0 +1,522 @@
+{
+  "fixture.spec.legacy_spec": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/specs",
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+        "spec_id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+      "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+      "title": "legacy_spec",
+      "description": null,
+      "context": null,
+      "functional_requirements": [],
+      "technical_requirements": [],
+      "acceptance_criteria": [],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:57:18",
+      "updated_at": "2026-11-30T05:57:18",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "9355c01d7ee7998445eab23bba37ab4a6c2537a963a3a356a97976756eb33545",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "e03d34e35c209a51f047586ee8941eac8f482e2794aa038a27f2aa144eb16502",
+      "scenario_snapshot": "2144bdaac2ae9b4d8a35727e3fc8777e564b7d8c83e4806b599d399d73c893f9"
+    }
+  },
+  "fixture.arch.legacy_design": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/architecture",
+    "status": 201,
+    "body": {
+      "title": "Stored legacy canvas",
+      "global_description": "An editable legacy fixture.",
+      "entities": [],
+      "interfaces": [],
+      "diagrams": [
+        {
+          "id": "legacy-scene",
+          "title": "Retained canvas",
+          "diagram_type": "other",
+          "format": "excalidraw_json",
+          "is_conceptual": false,
+          "connectivity_justifications": null,
+          "adapter_payload_ref": "0beb03e7-ded8-40d3-bc85-859d11364ac5",
+          "adapter_payload": null,
+          "description": null,
+          "order_index": 0,
+          "content_hash": "23cb964761beff13826d99f1755aa811246ae70b0988bdc099ea33e3847a26ae",
+          "preview_ref": null,
+          "render_metadata": null,
+          "size_bytes": 60,
+          "source_diagram_id": null,
+          "source_payload_ref": null
+        }
+      ],
+      "source_ref": null,
+      "source_version": null,
+      "source_design_id": null,
+      "stale": false,
+      "breaking_change_flag": false,
+      "requires_arch_review": false,
+      "id": "17f5e4aa-09d7-430a-ab94-cda7ddd50251",
+      "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+      "parent_type": "spec",
+      "parent_id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+      "version": 1,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:57:18",
+      "updated_at": "2026-11-30T05:57:19"
+    }
+  },
+  "fixture.arch.legacy_original": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "17f5e4aa-09d7-430a-ab94-cda7ddd50251",
+      "diagram_id": "legacy-scene",
+      "format": "excalidraw_json",
+      "content_hash": "23cb964761beff13826d99f1755aa811246ae70b0988bdc099ea33e3847a26ae",
+      "size_bytes": 60,
+      "payload": {
+        "elements": [],
+        "appState": {
+          "viewBackgroundColor": "#ffffff"
+        }
+      }
+    }
+  },
+  "arch.payload.legacy_update": {
+    "method": "PUT",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "title": "Stored legacy canvas",
+      "global_description": "An editable legacy fixture.",
+      "entities": [],
+      "interfaces": [],
+      "diagrams": [
+        {
+          "id": "legacy-scene",
+          "title": "Retained canvas",
+          "diagram_type": "other",
+          "format": "excalidraw_json",
+          "is_conceptual": false,
+          "connectivity_justifications": null,
+          "adapter_payload_ref": "0beb03e7-ded8-40d3-bc85-859d11364ac5",
+          "adapter_payload": null,
+          "description": null,
+          "order_index": 0,
+          "content_hash": "bd6a5e264ace47931770bf567bd3bfffa60aaa7392f37c9ba5441d463a99e772",
+          "preview_ref": null,
+          "render_metadata": null,
+          "size_bytes": 60,
+          "source_diagram_id": null,
+          "source_payload_ref": null
+        }
+      ],
+      "source_ref": null,
+      "source_version": null,
+      "source_design_id": null,
+      "stale": false,
+      "breaking_change_flag": false,
+      "requires_arch_review": false,
+      "id": "17f5e4aa-09d7-430a-ab94-cda7ddd50251",
+      "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+      "parent_type": "spec",
+      "parent_id": "79ce9b18-b369-4a59-9626-8c8b992acccb",
+      "version": 2,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:57:18",
+      "updated_at": "2026-11-30T05:57:19"
+    }
+  },
+  "fixture.arch.legacy_latest": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "17f5e4aa-09d7-430a-ab94-cda7ddd50251",
+      "diagram_id": "legacy-scene",
+      "format": "excalidraw_json",
+      "content_hash": "bd6a5e264ace47931770bf567bd3bfffa60aaa7392f37c9ba5441d463a99e772",
+      "size_bytes": 60,
+      "payload": {
+        "elements": [],
+        "appState": {
+          "viewBackgroundColor": "#eeeeee"
+        }
+      }
+    }
+  },
+  "arch.payload.legacy_stale": {
+    "method": "PUT",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 409,
+    "body": {
+      "detail": {
+        "code": "architecture_version_conflict",
+        "message": "Architecture changed. Reload and review the current design before submitting.",
+        "design_id": "17f5e4aa-09d7-430a-ab94-cda7ddd50251",
+        "expected_version": 1
+      }
+    }
+  },
+  "arch.diff.legacy": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diff",
+    "status": 200,
+    "body": {
+      "design_id": "17f5e4aa-09d7-430a-ab94-cda7ddd50251",
+      "from_version": 1,
+      "to_version": 2,
+      "changed_fields": [
+        "diagrams"
+      ],
+      "semantic_changes": [],
+      "layout_changes": [
+        {
+          "field": "diagrams"
+        }
+      ],
+      "breaking_change_flag": false,
+      "requires_arch_review": false
+    }
+  },
+  "arch.diff.legacy_missing": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diff",
+    "status": 404,
+    "body": {
+      "detail": "architecture design version not found"
+    }
+  },
+  "fixture.arch.readonly_card": {
+    "method": "GET",
+    "route": "/api/v1/cards/{card_id}/architecture",
+    "status": 200,
+    "body": []
+  },
+  "fixture.structure.final": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}",
+    "status": 200,
+    "body": {
+      "missing_link_context": {
+        "status": "available",
+        "mode": "advisory",
+        "authority": "relational_source",
+        "would_block_done": false,
+        "finding_count": 0,
+        "findings": [],
+        "truncated": false
+      },
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+        "spec_id": "7c52489e-49c2-418d-8f41-7feb6867868a",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "7c52489e-49c2-418d-8f41-7feb6867868a",
+      "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+      "title": "spec",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "id": "fr_first",
+          "text": "Render current status.",
+          "status": "active",
+          "linked_task_ids": [
+            "9d42fc24-4944-594d-8e53-9a486a0d6074"
+          ]
+        },
+        {
+          "id": "fr_second",
+          "text": "Preserve latest access.",
+          "status": "active",
+          "linked_task_ids": [
+            "a6d5e891-b08e-5a94-85a7-f437fcd04756"
+          ]
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [
+        {
+          "id": "ac_status",
+          "text": "The status is visible.",
+          "status": "active"
+        }
+      ],
+      "test_scenarios": [
+        {
+          "id": "ts_status",
+          "title": "Status remains visible",
+          "linked_criteria": [
+            "ac_status"
+          ],
+          "scenario_type": "integration",
+          "given": "The reader opened the card",
+          "when": "The status changes",
+          "then": "The new status is visible",
+          "notes": null,
+          "status": "draft",
+          "linked_task_ids": [
+            "383c9bf1-e5e9-5735-ac54-145d507c2a37",
+            "73a81b4b-ad31-5079-b095-f426af7cefba"
+          ],
+          "evidence": null
+        }
+      ],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [
+        {
+          "id": "dec_preview",
+          "title": "Choose passive status display",
+          "rationale": "It preserves the documented behavior.",
+          "context": null,
+          "alternatives_considered": null,
+          "supersedes_decision_id": null,
+          "linked_requirements": [
+            "fr_first",
+            "fr_second"
+          ],
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null,
+          "verification": null
+        }
+      ],
+      "project_structure": [
+        {
+          "id": "psn_authoring",
+          "parent_id": null,
+          "position": 0,
+          "kind": "folder",
+          "name": "authoring",
+          "note": "",
+          "classification": "as_is",
+          "state": "existing",
+          "interpretation_limit": null,
+          "status": "active",
+          "task_references": [],
+          "test_references": [],
+          "evidence_ids": []
+        }
+      ],
+      "project_structure_revision": 1,
+      "project_structure_digest": "702d4547dc148506e310d813ea7317dfb7c0a2beb05c2a3b0669da753b507e3d",
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "approved",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": {
+        "spec_id": "7c52489e-49c2-418d-8f41-7feb6867868a",
+        "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+        "can_start": true,
+        "ready": true,
+        "reason_code": null,
+        "current_edition": 1,
+        "last_started_edition": null,
+        "active_dependency_count": 0,
+        "unmet_count": 0,
+        "blocking_count": 0,
+        "archived_blocking_count": 0,
+        "unfinished_blocking_count": 0,
+        "blockers_truncated": false,
+        "current_edition_started": false,
+        "blockers": []
+      },
+      "version": 8,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:57:08",
+      "updated_at": "2026-11-30T05:57:16",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "7c52489e-49c2-418d-8f41-7feb6867868a",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "7c52489e-49c2-418d-8f41-7feb6867868a",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "7c52489e-49c2-418d-8f41-7feb6867868a",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "a6d793704cd7504d052084eee6feb8de7564b0a2eebf11d153dba778f297cf07",
+      "cards": [
+        {
+          "id": "9d42fc24-4944-594d-8e53-9a486a0d6074",
+          "title": "task",
+          "status": "not_started",
+          "priority": "none",
+          "assignee_id": null,
+          "card_type": "normal"
+        },
+        {
+          "id": "a6d5e891-b08e-5a94-85a7-f437fcd04756",
+          "title": "peer_task",
+          "status": "not_started",
+          "priority": "none",
+          "assignee_id": null,
+          "card_type": "normal"
+        },
+        {
+          "id": "ae46fa9f-43ee-5dc2-9c30-7613da056dfe",
+          "title": "bug",
+          "status": "not_started",
+          "priority": "none",
+          "assignee_id": null,
+          "card_type": "bug"
+        },
+        {
+          "id": "383c9bf1-e5e9-5735-ac54-145d507c2a37",
+          "title": "first_test",
+          "status": "not_started",
+          "priority": "none",
+          "assignee_id": null,
+          "card_type": "test"
+        },
+        {
+          "id": "73a81b4b-ad31-5079-b095-f426af7cefba",
+          "title": "second_test",
+          "status": "not_started",
+          "priority": "none",
+          "assignee_id": null,
+          "card_type": "test"
+        }
+      ],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "9034d4b8c4ec972f0dc48df7124b9baca39d49c48bb4740a4b7b3acdcf4d1fa6",
+      "scenario_snapshot": "4555af70f53b8d2447879e0fa12d2d34910bc4601bb45de6a40c45d6809d9ecc"
+    }
+  }
+}

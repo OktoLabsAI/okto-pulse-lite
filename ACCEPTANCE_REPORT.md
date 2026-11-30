@@ -7696,7 +7696,12 @@ the current and earlier sources intact after restart.
 
 All 76 selected installed tests passed again on the recorded wheel. The
 fresh Mermaid replay verified the authorized difference and both Lite
-revisions after restart. The full paired REST replay remains open.
+revisions after restart. The fresh paired REST replay verified all 45
+cases. Before activation, coverage returned five delivery rows while
+the graph was unavailable. The activated graph was observed at 28 and
+33 items with the same delivery rows and structural summary. The final
+33 items and four confirmed Decision impact targets persisted across a
+restart. Six planning responses were compared at that settled state.
 The inventory has 23 native
 operations with only contract evidence. A03, A04 and A92 remain open.
 [Paired planning and architecture replay](inventory/r5-planning-authoring-rest-replay.json).
