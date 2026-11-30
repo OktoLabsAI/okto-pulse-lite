@@ -180,7 +180,9 @@ records are archived in Git.
 The permission dispatch, cognitive providers, and readiness scope probes
 each reproduced five expected results against both the reviewed source
 and the installed wheel. The verifier checked the imported module bytes
-against the reviewed Git revisions.
+against the reviewed Git revisions. Full strict verification reached the
+27 native readiness scenarios and stopped at their missing historical
+JUnit file, `projection-readiness-census-79851dac/core.xml`.
 
 The retained test source replay passed all 65 variants across 52
 declarations at the recorded commit. The strict source check matched the
