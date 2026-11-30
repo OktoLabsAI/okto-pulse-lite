@@ -359,7 +359,7 @@ def populated_graph_observation(record):
             "projected_nodes": len(nodes), "pending_destination": True, "cognitive_inventory_http": 503}
 
 
-def verify_populated_graph_replay(root, replay, *, verify_artifacts):
+def verify_populated_graph_replay(root, replay):
     release = json.loads((root / "inventory/r5-current-generated-frontend-review.json").read_bytes())
     writer = json.loads((root / "inventory/r5-retained-writer-adapter-verification.json").read_bytes())["current_installed_pair"]
     require(replay["lite_source_commit"] == release["source_commit"]
@@ -369,13 +369,12 @@ def verify_populated_graph_replay(root, replay, *, verify_artifacts):
                 role: edition["artifacts"]["installed.json"] for role, edition in writer["editions"].items()
             },
             "The populated graph replay omitted an installed edition or used an unexpected Lite wheel")
-    if verify_artifacts:
-        for runner in replay["runners"]:
-            verify_file(root, runner)
-        for edition, proof in replay["editions"].items():
-            raw = json.loads(verify_file(root, proof).read_bytes())
-            require(populated_graph_observation(raw) == replay["observations"][edition],
-                    f"The {edition} populated graph observations changed")
+    for proof in (*replay["runners"], *replay["installations"].values()):
+        verify_file(root, proof)
+    for edition, proof in replay["editions"].items():
+        raw = json.loads(verify_file(root, proof).read_bytes())
+        require(populated_graph_observation(raw) == replay["observations"][edition],
+                f"The {edition} populated graph observations changed")
     return replay["observations"]
 
 
@@ -455,7 +454,7 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
         "current_materialized_diagnostic": verify_materialized_inventory_diagnostic(
             root, report["current_materialized_diagnostic"], report["tagged_wheels"], verify_artifacts=verify_artifacts,
         ),
-        "populated_graph": verify_populated_graph_replay(root, report["populated_graph"], verify_artifacts=verify_artifacts),
+        "populated_graph": verify_populated_graph_replay(root, report["populated_graph"]),
         "remaining_contract_only_operations": sum(
             key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
             for key, entry in entries.items()

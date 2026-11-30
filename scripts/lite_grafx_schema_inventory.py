@@ -98,33 +98,38 @@ def verify_graph_endpoint_resolution(root, *, verify_artifacts):
     }
     counts["resolver_denials"] = counts["resolver_cases"] - counts["resolver_accepted"]
     require(counts == report["measurements"], "Unexpected pinned graph vocabulary or resolution counts")
+    verify_file(root, replay["runner"])
+    raw = gzip.decompress(verify_file(root, replay["matrix"]).read_bytes())
+    data = json.loads(raw)
+    require(data["schema"] == definitions["schema_version"] and data["node_types"] == nodes
+            and data["pairs"] == definitions_by_name, "Installed relationship declarations differ from the pinned inventory")
+    inputs = product([*sorted(definitions_by_name), "__unknown_r5_relationship__"], [None, *nodes], [None, *nodes])
+    for actual, (name, before, after) in zip(data["results"], inputs, strict=True):
+        pairs = definitions_by_name.get(name, [])
+        selected = [before, after]
+        expected = pairs[0] if before is None and after is None and len(pairs) == 1 else selected
+        resolved = expected in pairs
+        require(actual[:4] == [name, before, after, "resolved" if resolved else "denied"]
+                and (actual[4] == expected if resolved else isinstance(actual[4], str) and bool(actual[4])),
+                f"Unexpected graph endpoint resolution for {name} {selected}")
+    runtimes = {edition: read_json(verify_file(root, proof)) for edition, proof in replay["runtimes"].items()}
+    result_digest = sha256(raw).hexdigest()
+    for edition, recorded_sources in (("tagged", report["baseline_modules"]), ("lite", report["installed_modules"])):
+        require(runtimes[edition] == {
+            "edition": edition, "package_module_sha256": recorded_sources["kg.schema_contract"]["sha256"],
+            "result_sha256": result_digest, "cases": counts["resolver_cases"],
+            "resolved": counts["resolver_accepted"], "denied": counts["resolver_denials"],
+        }, f"The {edition} resolver did not reproduce the pinned graph contract")
     if verify_artifacts:
-        verify_file(root, replay["runner"])
-        raw = gzip.decompress(verify_file(root, replay["matrix"]).read_bytes())
-        data = json.loads(raw)
-        require(data["schema"] == definitions["schema_version"] and data["node_types"] == nodes
-                and data["pairs"] == definitions_by_name, "Installed relationship declarations differ from the pinned inventory")
-        inputs = product([*sorted(definitions_by_name), "__unknown_r5_relationship__"], [None, *nodes], [None, *nodes])
-        for actual, (name, before, after) in zip(data["results"], inputs, strict=True):
-            pairs = definitions_by_name.get(name, [])
-            selected = [before, after]
-            expected = pairs[0] if before is None and after is None and len(pairs) == 1 else selected
-            resolved = expected in pairs
-            require(actual[:4] == [name, before, after, "resolved" if resolved else "denied"]
-                    and (actual[4] == expected if resolved else isinstance(actual[4], str) and bool(actual[4])),
-                    f"Unexpected graph endpoint resolution for {name} {selected}")
         tagged_wheel = read_json(root / "inventory/r5-spec-missing-link-policy-restart.json")["tagged_wheels"]["core"]
         for edition, wheel, member in (
             ("tagged", tagged_wheel, "okto_pulse/core/kg/schema_contract.py"),
             ("lite", current["wheel"], "core/kg/schema_contract.py"),
         ):
-            runtime = read_json(verify_file(root, replay["runtimes"][edition]))
             with ZipFile(verify_file(root, wheel)) as archive:
                 module_digest = sha256(archive.read(member)).hexdigest()
-            require(runtime == {"edition": edition, "package_module_sha256": module_digest,
-                                "result_sha256": sha256(raw).hexdigest(), "cases": counts["resolver_cases"],
-                                "resolved": counts["resolver_accepted"], "denied": counts["resolver_denials"]},
-                    f"The {edition} resolver did not reproduce the pinned graph contract")
+            require(runtimes[edition]["package_module_sha256"] == module_digest,
+                    f"The {edition} resolver module differs from the installed wheel")
     return counts
 
 

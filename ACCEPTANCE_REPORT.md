@@ -8174,6 +8174,9 @@ reported unavailable metrics. The inventory returned HTTP 503
 `kg_metric_unavailable` in both editions. All three Spec rows stayed
 unchanged during those reads and both disposable databases passed their
 integrity checks.
+The default CI inventory check reads the committed endpoint matrix and
+the paired graph observations. It rejects an altered endpoint result or
+inventory status even when the replacement artifact checksum matches.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
 
 ### Excalidraw import keyboard navigation
