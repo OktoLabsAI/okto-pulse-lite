@@ -24,7 +24,7 @@
     "sha256": "96c624afc290e3761d1def39ff1b65d91b774b8927f5e1f792b59ad2800d5d04"
   },
   "openapi": {
-    "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/installed-final/openapi.json",
+    "path": "inventory/evidence/lineage-node-rest-openapi/openapi.json",
     "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
   },
   "server_runner": {
