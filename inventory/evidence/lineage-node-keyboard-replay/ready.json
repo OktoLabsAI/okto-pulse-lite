@@ -1,0 +1,11 @@
+{
+  "origin": "http://127.0.0.1:51629",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "8cc3df0e8e8f337d17d6fa61f5a28466f4b0629aa4009b6417f99376d809348e",
+    "wheel_sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
+    "installed_member_count": 1489
+  }
+}

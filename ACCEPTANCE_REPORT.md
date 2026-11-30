@@ -8583,9 +8583,12 @@ packaged backend members matched the preceding wheel. An authenticated
 session confirmed 19 MCP tools and checked the eight guides through both
 MCP resource URIs and the tool fallback.
 
-The browser recorded four HTTP 503 responses during Board graph
-activation and proceeded through the existing fallback. Lineage and
-the selected entity still loaded through their REST routes.
+The historical browser run recorded four HTTP 503 responses during
+Board graph activation and continued through the existing fallback.
+The fresh run on the same wheel passed both viewport checks without
+console errors and left the five fixture tables unchanged. The strict
+audit reuses the qualified 3,188-case Lineage suite from the threshold
+comparison. The cold activation recovery has its own paired replay.
 A62 remains partial across the wider interface.
 [Lineage node keyboard evidence](inventory/r5-lineage-node-keyboard-verification.json).
 

@@ -10,6 +10,7 @@ from verify_lite_agent_guidance import compare_backend, verify_served_frontend
 from verify_lite_frontend_test_qualification import passing_cases, records, verify_terminal_log
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit, read_json
+from verify_lite_task_threshold_labels import REPORT as TASK_THRESHOLD_REPORT, verify_full_frontend_replay
 
 
 REPORT = "inventory/r5-lineage-keyboard-verification.json"
@@ -186,15 +187,21 @@ def verify_lineage_node_keyboard(root: Path, matrix: dict, entries: dict, *, ver
         capture = verify_file(root, browser["log"]).read_text(encoding="utf-8-sig").splitlines()
         require(capture[0] == "### Result" and json.loads(capture[1]) == browser["observations"],
                 "Lineage node browser evidence changed")
-        first_line, last_line = browser["console_span"]
-        console = verify_file(root, browser["console"])
-        require(any(f"{console.name}#L{first_line}-L{last_line}" in line for line in capture),
-                "Lineage browser console range differs from its capture")
-        messages = console.read_text(encoding="utf-8-sig").splitlines()[first_line - 1:last_line]
-        activation_errors = [line for line in messages if "[ERROR]" in line]
-        require(len(activation_errors) == browser["runtime_activation_503"]
-                and all("status of 503" in line and "/runtime/activate" in line for line in activation_errors),
-                "Unexpected browser runtime recovery evidence")
+        if "clean_console" in browser:
+            console = verify_file(root, browser["clean_console"]).read_text(encoding="utf-8-sig")
+            require(browser["runtime_activation_503"] == 0 and console.strip().splitlines() == [
+                "### Result", "Total messages: 0 (Errors: 0, Warnings: 0)",
+            ], "Unexpected messages in the installed Lineage browser replay")
+        else:
+            first_line, last_line = browser["console_span"]
+            console = verify_file(root, browser["console"])
+            require(any(f"{console.name}#L{first_line}-L{last_line}" in line for line in capture),
+                    "Lineage browser console range differs from its capture")
+            messages = console.read_text(encoding="utf-8-sig").splitlines()[first_line - 1:last_line]
+            activation_errors = [line for line in messages if "[ERROR]" in line]
+            require(len(activation_errors) == browser["runtime_activation_503"]
+                    and all("status of 503" in line and "/runtime/activate" in line for line in activation_errors),
+                    "Unexpected browser runtime recovery evidence")
         state = read_json(verify_file(root, browser["read_only"]))
         require(state["before_sha256"] == state["after_sha256"] and state["original_stores_used"] is False
                 and state["tables"] == {"ideations": 2, "specs": 5, "cards": 6,
@@ -208,11 +215,21 @@ def verify_lineage_node_keyboard(root: Path, matrix: dict, entries: dict, *, ver
                 and "2 failed | 25 skipped" in red and 'data-selected="false"' in red,
                 "Lineage node regressions did not fail before and pass after the change")
         full = report["full_frontend"]
-        suite = verify_file(root, full["junit"])
-        records = ElementTree.parse(suite)
-        require(len(records.findall(".//testsuite")) == full["files"] == 309
-                and len(records.findall(".//testcase")) == full["passed"] == 3188
-                and not any(records.findall(f".//{outcome}") for outcome in ("failure", "error", "skipped")),
-                "Lineage node release frontend suite is incomplete")
+        require(full["files"] == 309 and full["passed"] == 3188, "Unexpected Lineage node suite scope")
+        if "replay" in full:
+            require(full["replay"] == TASK_THRESHOLD_REPORT.as_posix(), "Unknown Lineage node suite replay")
+            threshold = read_json(root / TASK_THRESHOLD_REPORT)
+            verify_full_frontend_replay(
+                root, threshold["release_qualification"]["frontend_replay"],
+                {"lineage": report["product_commit"], "threshold": threshold["source_commit"]},
+                {"lineage": full["passed"], "threshold": threshold["release_qualification"]["frontend"]["passed"]},
+                full["files"],
+            )
+        else:
+            records = ElementTree.parse(verify_file(root, full["junit"]))
+            require(len(records.findall(".//testsuite")) == full["files"]
+                    and len(records.findall(".//testcase")) == full["passed"]
+                    and not any(records.findall(f".//{outcome}") for outcome in ("failure", "error", "skipped")),
+                    "Lineage node release frontend suite is incomplete")
     return {"browser_views": len(cases), "focused_passed": report["focused_passed"],
             "frontend_passed": report["full_frontend"]["passed"], "served_asset_count": report["served_asset_count"]}
