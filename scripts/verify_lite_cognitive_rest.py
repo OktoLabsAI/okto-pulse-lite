@@ -10,7 +10,7 @@ import re
 from verify_lite_rest_regressions import (
     CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan,
 )
-from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_followups import require, verify_file, verify_replay_source
 from verify_lite_standard_qualification import observe_junit
 
 
@@ -38,6 +38,10 @@ RETAINED_SUITE = [
     "test_af29_s3r_rebuild_audit_artifact_adapter.py",
     "test_cognitive_closeout_source_observation.py",
 ]
+MATERIALIZED_SOURCE_SUITE = {
+    "upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py",
+    "upstream/core/tests/test_kg_health_query_batching.py",
+}
 
 
 def normalize(value, identities, field=None):
@@ -211,7 +215,7 @@ def verify_cognitive_rest(root, routes, entries, matrix, *, verify_artifacts):
     }
 
 
-def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
+def verify_materialized_inventory_diagnostic(root, report, tagged_wheels, *, verify_artifacts):
     package = json.loads((root / "inventory/r5-story-form-accessibility-verification.json").read_bytes())
     require(report["wheel"] == package["wheel"] and report["source_commit"] == package["source_commit"],
             "Cognitive inventory diagnostic used a different installed wheel")
@@ -224,6 +228,26 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
             "Materialized Grafx diagnostic lacks a native query or schema witness")
     require(all(item["status"] == 200 and item["error"] is None for item in report["scalar_query_results"].values()),
             "A native read failed in the materialized observation")
+    fresh = report.get("qualified_replay") if verify_artifacts else None
+    artifacts = fresh or report
+    wheel = report["wheel"]
+    if fresh:
+        wheel = package["rebuilt_wheels"]["fixed"]
+        require(fresh["source_commit"] == report["source_commit"] and fresh["wheel"] == wheel
+                and fresh["editions"].keys() == report["editions"].keys(),
+                "The diagnostic replay used another source revision or omitted an installed edition")
+        shipped = json.loads(verify_file(root, fresh["lite_installation"]).read_bytes())
+        tagged = json.loads(verify_file(root, fresh["tagged_installation"]).read_bytes())
+        require([{"wheel_sha256": shipped["wheel_sha256"], "package_members": shipped["installed_member_count"]}]
+                == installed_members(root, (wheel,)) and tagged == installed_members(root, tagged_wheels.values()),
+                "The diagnostic did not verify both installed packages")
+        sources = fresh["focused_source_tests"]["selection"]
+        require(len(sources) == len(MATERIALIZED_SOURCE_SUITE)
+                and {item["path"] for item in sources} == MATERIALIZED_SOURCE_SUITE
+                and all(item["commit"] == report["source_commit"] for item in sources),
+                "The materialized inventory source suite changed")
+        for source in sources:
+            verify_replay_source(root, source)
     reason = ("digest_parity_diagnostic GraphCapabilityUnavailable "
               "The routed Community Board graph operation was refused. "
               "operation=route_board_graph_composition reason=graph_health_deadline_exceeded")
@@ -232,8 +256,9 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
                 and capture["inventory_statuses"] == [503, 503, 503, 503],
                 f"Materialized inventory gate or deadline result changed in {edition}")
         if verify_artifacts:
+            proofs = artifacts["editions"][edition]
             first, restarted, tracked, exceptions = (
-                json.loads(verify_file(root, capture[name]).read_bytes())
+                json.loads(verify_file(root, proofs[name]).read_bytes())
                 for name in ("initial", "restart", "trace", "trace_exceptions")
             )
             require(first["scalar_queries"] == report["scalar_query_results"]
@@ -254,7 +279,10 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
             and set(reader_probe["warm_endpoints"]) == {"tagged", "lite"},
             "Global reader admission probe needs matching native read controls")
     if verify_artifacts:
-        stack_capture = json.loads(verify_file(root, reader_probe["lite_stack"]).read_bytes())
+        reader_artifacts = artifacts["global_reader_admission_probe"]
+        require(reader_artifacts["warm_endpoints"].keys() == reader_probe["warm_endpoints"].keys(),
+                "Warm-up replay omitted an installed edition")
+        stack_capture = json.loads(verify_file(root, reader_artifacts["lite_stack"]).read_bytes())
         stacks = [line for line in stack_capture if line.startswith("digest_parity_stack ")]
         expected_stack = (
             "digest_parity_stack GraphCapabilityUnavailable graph_health_deadline_exceeded "
@@ -265,7 +293,7 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
         )
         require(stacks == [expected_stack], "Installed Lite trace no longer ends before lease acquisition")
         phase_names = ("before", "warmed_1", "warmed_2", "warmed_3", "warmed_4")
-        for edition, proof in reader_probe["warm_endpoints"].items():
+        for edition, proof in reader_artifacts["warm_endpoints"].items():
             endpoints = json.loads(verify_file(root, proof).read_bytes())
             require(endpoints["global_search"]["status"] == reader_probe["global_search_status"]
                     and endpoints["graph_stats"]["status"] == reader_probe["graph_stats_status"]
@@ -274,11 +302,15 @@ def verify_materialized_inventory_diagnostic(root, report, *, verify_artifacts):
                     and all(endpoints[name]["inventory"]["body"]["detail"]["error"] == "kg_metric_unavailable"
                             for name in phase_names),
                     f"Warm-up control did not reproduce materialized inventory failure in {edition}")
-        for proof in reader_probe["runners"]:
+        for proof in reader_artifacts["runners"]:
             verify_file(root, proof)
-        for proof in (*report["runners"], report["wheel"]):
+        for proof in (*artifacts["runners"], wheel):
             verify_file(root, proof)
-        cases = observe_junit(verify_file(root, report["focused_source_tests"]["junit"]))
+        cases = observe_junit(verify_file(root, artifacts["focused_source_tests"]["junit"]))
+        if fresh:
+            modules = {path.removesuffix(".py").replace("/", ".") for path in MATERIALIZED_SOURCE_SUITE}
+            require({module for module, _ in cases} == modules,
+                    "JUnit omits a focused cognitive source test module")
         require(Counter(outcome for result in cases.values() for outcome in result)
                 == {"passed": report["focused_source_tests"]["passed"]} == {"passed": 20},
                 "Focused cognitive source cases did not all pass")
@@ -363,7 +395,7 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
         "stable_reads_after_restart_per_edition": len(expected_statuses),
         "materialized_control_http_status": expected_statuses["materialized_metrics_unavailable"],
         "current_materialized_diagnostic": verify_materialized_inventory_diagnostic(
-            root, report["current_materialized_diagnostic"], verify_artifacts=verify_artifacts,
+            root, report["current_materialized_diagnostic"], report["tagged_wheels"], verify_artifacts=verify_artifacts,
         ),
         "remaining_contract_only_operations": sum(
             key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS

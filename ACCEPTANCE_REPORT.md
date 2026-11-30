@@ -8083,8 +8083,12 @@ Global search and the Board graph stats each returned 200 in both editions.
 The inventory returned 503 once before those reads and four times after
 them in each edition.
 
-All 20 focused cognitive and graph-health source tests passed. The
-materialized inventory's positive path remains unverified.
+The fresh replay reproduced all 22 query results, the pre-lease deadline
+stack and all five inventory denials in each edition. It used a Story
+wheel rebuilt from the recorded source commit and verified all 1,489
+installed Lite members. The rebuilt archive has its own digest. All 20
+focused cognitive and graph-health source tests passed again. Positive
+inventory of a materialized graph remains unverified.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
 
 ### Excalidraw import keyboard navigation

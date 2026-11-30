@@ -461,6 +461,137 @@
           "sha256": "91004c2a84e43f16a5a3e8ed1380493471cf1a742179a606a15284187ed5fdce"
         }
       ]
+    },
+    "qualified_replay": {
+      "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+      "wheel": {
+        "path": "dist/story-accessibility/fixed/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "0cd89fae7ed5e858d2c43605cd43477a64814777e83672a2a0d755a00203e7a6"
+      },
+      "lite_installation": {
+        "path": "inventory/evidence/materialized-inventory-replay/wheel-proof.json",
+        "sha256": "2fc306bffa3b39ddd191b70dcbe93ff539063b24d810409a3f6dd54e2f1d3e93"
+      },
+      "tagged_installation": {
+        "path": "inventory/evidence/materialized-inventory-replay/tagged-runtime.json",
+        "sha256": "2d240719caafc3cdd7d03a8d2cff335857abac2b73a7ac0239e0f8e774051fc8"
+      },
+      "runners": [
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/probe.py",
+          "sha256": "e0819420d1e7d892fed96335749baaba8638400ba700b8bcccade9ad242606bf"
+        },
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/server.py",
+          "sha256": "9d2f46faa3102cd7bd0848a25f6662c83349dddb3fb24b5eabdbca5b775a1b3f"
+        },
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/trace-detail.py",
+          "sha256": "a822a770dd9b41ed23040e853f6cfee059c3647788c64af6d67c07397f1d9fbd"
+        },
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/trace_server.py",
+          "sha256": "fa4b4584b60e2e584f4003f813edf9a1a662790f1bf139c34ad9e0121edd4a0c"
+        },
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/trace-atomic.py",
+          "sha256": "92435dc1fb03022a35d2d89e88f2621f1b2d99284517e360a754b02c0108b4fb"
+        },
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/trace_atomic_server.py",
+          "sha256": "c542dbb16158da0ec2c9deb18f662c548d97271e3aa837480f46c8de3dbab371"
+        },
+        {
+          "path": "inventory/evidence/materialized-inventory-replay/source-tests.py",
+          "sha256": "1012d754b69c371848fa2a760c3af7c25443478821e43dd7d0ce7fd2af8bb4f2"
+        }
+      ],
+      "editions": {
+        "tagged": {
+          "initial": {
+            "path": "inventory/evidence/materialized-inventory-replay/tagged/first.json",
+            "sha256": "8d55c5c1a055d7f85a88371ab2c978850d2eab48fe7ce09887c711cee3505016"
+          },
+          "restart": {
+            "path": "inventory/evidence/materialized-inventory-replay/tagged/second.json",
+            "sha256": "497903c7951760b86b9fbe652cb017200bb974dc2ae1e5d06937296ad970e175"
+          },
+          "trace": {
+            "path": "inventory/evidence/materialized-inventory-replay/tagged/traced-final.json",
+            "sha256": "83e66c5dbc489cd09038191db829f984a6d49157ff4848469dfadfa2db838611"
+          },
+          "trace_exceptions": {
+            "path": "inventory/evidence/materialized-inventory-replay/tagged/errors-final.json",
+            "sha256": "a1b71f6c255393c40d9cd813010de2a5f221d0bb2f0301bfebdd2a962f269231"
+          }
+        },
+        "lite": {
+          "initial": {
+            "path": "inventory/evidence/materialized-inventory-replay/lite/first.json",
+            "sha256": "1a3fe68d0428237a296fc4d337e6952624317335b73ba2fe56fd2bfb0031a5cc"
+          },
+          "restart": {
+            "path": "inventory/evidence/materialized-inventory-replay/lite/second.json",
+            "sha256": "03e4d4925e1a2d6276a061cee805b84d4b4b3cd555ff1754369f9b9e60498706"
+          },
+          "trace": {
+            "path": "inventory/evidence/materialized-inventory-replay/lite/traced-atomic.json",
+            "sha256": "5e5979a07bb1f495921d3bdd852c389e51beef788c201453ea7ad824074294f9"
+          },
+          "trace_exceptions": {
+            "path": "inventory/evidence/materialized-inventory-replay/lite/errors-atomic.json",
+            "sha256": "a1b71f6c255393c40d9cd813010de2a5f221d0bb2f0301bfebdd2a962f269231"
+          }
+        }
+      },
+      "focused_source_tests": {
+        "junit": {
+          "path": "inventory/evidence/materialized-inventory-replay/cognitive-junit.xml",
+          "sha256": "4ce78a4634f755f854e11a1b83f1975174427e0fff198816bf106ffbb60dca13"
+        },
+        "selection": [
+          {
+            "commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+            "path": "upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py",
+            "sha256_lf": "a0370d9d3bde151caf1a52a8e4ed8183d8466d75b276e8e6e8d0baa3d2a562b2"
+          },
+          {
+            "commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+            "path": "upstream/core/tests/test_kg_health_query_batching.py",
+            "sha256_lf": "6d3b7421a8977e9d9dbf8098d199531122a46e86389c63823c53aa8ff65c5717"
+          }
+        ]
+      },
+      "global_reader_admission_probe": {
+        "lite_stack": {
+          "path": "inventory/evidence/materialized-inventory-replay/lite/profile-errors.json",
+          "sha256": "89a5d45a4191f5a6163a6164c87b65b01c09f8cf52547d8bd0d6307bd9801615"
+        },
+        "warm_endpoints": {
+          "tagged": {
+            "path": "inventory/evidence/materialized-inventory-replay/tagged/warm-endpoints.json",
+            "sha256": "05e69dc3b6a48c4e7f9f1806b8324168e08de99e1f0d3bd99c975e7332b1f121"
+          },
+          "lite": {
+            "path": "inventory/evidence/materialized-inventory-replay/lite/warm-endpoints.json",
+            "sha256": "41ffc9ebeb31181c97656fb174532eaf45fc279a7b77333d9bc3c1fc7d2fd3a4"
+          }
+        },
+        "runners": [
+          {
+            "path": "inventory/evidence/materialized-inventory-replay/warm.py",
+            "sha256": "61911e7aaa92e50c4bac184256a7967e562cbf1219c6c826dce8417c9f65afa8"
+          },
+          {
+            "path": "inventory/evidence/materialized-inventory-replay/profile.py",
+            "sha256": "26ec1715db87b346eae0c019001f9b28ec22b3d4326e75c77c46be1283c35a32"
+          },
+          {
+            "path": "inventory/evidence/materialized-inventory-replay/stack_server.py",
+            "sha256": "710043d772368feb1f55b14babec21407340740c33c8f177b0bd71aa1de9f1f3"
+          }
+        ]
+      }
     }
   },
   "qualified_readbacks": {
