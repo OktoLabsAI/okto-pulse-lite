@@ -693,7 +693,7 @@
     }
   },
   "distribution_metadata": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
     "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
   },
   "tests": {
@@ -706,17 +706,21 @@
         "upstream.core.tests.test_kg_rebuild_service": 74,
         "upstream.core.tests.test_kg_transaction": 13
       },
-      "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-recovery-census-d285ed52/core.xml",
-        "sha256": "f15f9808aaec06698d8cde2439f65b24a11ba555ab8d9ed7505ce0d99485a0e2"
-      },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-recovery-census-d285ed52/core.log",
-        "sha256": "3f3e528b640d80b6b13efca8d2e99a6784778595270a6319ef8fcf6b2149311e"
+        "path": "inventory/evidence/gate-reviews/recovery/core-pytest.log",
+        "sha256": "3a88b4dd4944e8c490a70b6b15431201f0d9d507837896b3056cff6440f6ebe4"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/recovery/core-junit.xml",
+        "sha256": "582aea1cbdb35ee1e30bc8ab3b6706cbd3db2b95cd20abfd74d68e372ee1d443"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-recovery-census-d285ed52/core.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/gate-reviews/recovery/core-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/recovery/core-selection.json",
+        "sha256": "0bc040484d468794a1f5f16f3dba9202a6fb3d371185c4d132d9b9e403555205"
       }
     },
     "community": {
@@ -727,18 +731,30 @@
         "tests.test_grafx_graph_transaction": 66,
         "tests.test_grafx_transaction_orchestrator": 4
       },
-      "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-recovery-census-d285ed52/community.xml",
-        "sha256": "19d17b0a9aa215ce596dbf0735c94f0e1a3e146651064df2d2e165e20fd03d78"
-      },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-recovery-census-d285ed52/community.log",
-        "sha256": "9c7306435cdb70fa82b1dc5200596e5433ade7afde16aa5e8e3c5f4c950039d9"
+        "path": "inventory/evidence/gate-reviews/recovery/community-pytest.log",
+        "sha256": "5c988e503b756745b5a41783815da25964de948527eb700779f78db3b7e6d415"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/recovery/community-junit.xml",
+        "sha256": "75c2dff5637d35d6120bedb4b1ec30ad4dbcc9b5a5839e3ebba581cf09e43ed0"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-recovery-census-d285ed52/community.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/gate-reviews/recovery/community-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/recovery/community-selection.json",
+        "sha256": "f86cde5ec05a2207f410bc7dab24f69d075154413fad86431297d097ea95c903"
       }
+    }
+  },
+  "test_replay": {
+    "review": "recovery",
+    "runner": "scripts/replay_lite_gate_reviews.py",
+    "installation": {
+      "path": "inventory/evidence/gate-reviews/installation.json",
+      "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
     }
   }
 }

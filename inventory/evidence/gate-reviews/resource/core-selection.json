@@ -1,0 +1,9 @@
+{
+  "review": "resource",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_resource_gate_na_inheritance.py",
+    "upstream/core/tests/test_resource_gate_service.py",
+    "upstream/core/tests/test_spec_resource_auto_propagation.py"
+  ]
+}

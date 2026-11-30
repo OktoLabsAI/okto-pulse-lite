@@ -163,6 +163,15 @@ terminal records are archived in Git.
 [Evidence gates](inventory/r5-evidence-cognitive-gate-candidate-review.json) ·
 [Projection gates](inventory/r5-projection-gate-candidate-review.json).
 
+The qualified checkout also passed 418 validation cases, 251 graph
+recovery cases, 64 Resource Gate cases, and 58 cases for the final
+candidate review. Each report binds the new terminal results to the
+original suite declarations.
+[Validation](inventory/r5-validation-gate-candidate-review.json) ·
+[Graph recovery](inventory/r5-kg-recovery-gate-candidate-review.json) ·
+[Resource Gate](inventory/r5-resource-gate-candidate-review.json) ·
+[Final gate review](inventory/r5-gate-candidate-final-review.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.

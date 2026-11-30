@@ -1,0 +1,9 @@
+{
+  "review": "final",
+  "group": "community",
+  "selectors": [
+    "tests/test_decision_review_transports.py",
+    "tests/test_hnd2_credential_surface_gate.py",
+    "tests/test_spec_b_knowledge_propagation_e2e.py"
+  ]
+}

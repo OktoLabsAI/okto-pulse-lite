@@ -1,0 +1,13 @@
+{
+  "review": "validation",
+  "group": "community",
+  "selectors": [
+    "tests/test_checklist_routes_contract.py",
+    "tests/test_lite_quality_assessment_transport.py",
+    "tests/test_spec_validation_lifecycle_gate.py",
+    "tests/test_spec_validation_native_gate.py",
+    "tests/test_sqlalchemy_quality_assessment.py",
+    "tests/test_sqlalchemy_validation_cycle.py",
+    "tests/test_validation_cycle_routes_authorization.py"
+  ]
+}
