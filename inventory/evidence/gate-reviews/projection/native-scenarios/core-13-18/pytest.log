@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc13_crash_replay_and_staging_visibility PASSED [ 16%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc14_retry_fairness_and_governed_requeue PASSED [ 33%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc15_storage_failure_and_reconciliation PASSED [ 50%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc16_hot_read_and_transport_compatibility PASSED [ 66%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc17_current_access_and_cross_actor_cursor PASSED [ 83%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc18_readiness_never_authorizes_done PASSED [100%]
+
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\native-shards\core-13-18\junit.xml -
+======================== 6 passed in 455.74s (0:07:35) ========================

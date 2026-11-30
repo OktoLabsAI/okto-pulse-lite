@@ -183,6 +183,11 @@ and the installed wheel. The verifier checked the imported module bytes
 against the reviewed Git revisions. Full strict verification reached the
 27 native readiness scenarios and stopped at their missing historical
 JUnit file, `projection-readiness-census-79851dac/core.xml`.
+The new replay collected all 27 native scenario selectors. Its first
+complete pass recorded 23 successes. SC19 and SC20 reached the browser
+timeout. SC25 and SC27 required the locked `psutil` test dependency.
+[Native scenario replay](inventory/evidence/gate-reviews/projection/native-scenarios/replay.json).
+
 The predecessor admission case passed separately using the exact
 historical Community wheel and a fresh Core 0.4.2 build from the recorded
 commit. All 930 Core package members matched the source export. The fresh
