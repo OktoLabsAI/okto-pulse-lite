@@ -13,6 +13,7 @@ from zipfile import ZipFile
 from lite_baseline_inventory import BASELINES, git, tree_files
 from lite_baseline_matrix import (
     CHECKLIST_BOARD_EVIDENCE,
+    TEST_CARD_COVERAGE_POLICY_EVIDENCE,
     QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_CONTROLS, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
     REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
     SPEC_VALIDATION_CYCLE_ROUTE,
@@ -457,6 +458,69 @@ def verify_paired_checklist_receipt(root, replay):
     return replay["paired_outcome"]
 
 
+def verify_required_test_card_coverage(root, gates, entries):
+    identity = "gate_contract:test_card_completion"
+    evidence = TEST_CARD_COVERAGE_POLICY_EVIDENCE
+    require(evidence in gates[identity]["test_evidence"].split("; ") and evidence in entries[identity]["evidence"],
+            "The installed positive Test Card replay is missing from the gate inventory")
+    replay = read_json(root / evidence)["current_required_coverage"]
+    install = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == install["source_commit"], "Unexpected Test Card replay revision")
+    artifacts = replay["artifacts"]
+    require(verify_file(root, artifacts["exit"]).read_text().strip() == "0", "Test Card replay failed")
+    verify_file(root, artifacts["runner"])
+    observed_package = read_json(verify_file(root, artifacts["installed"]))
+    qualified_package = read_json(verify_file(root, install["editions"]["lite"]["artifacts"]["installed.json"]))
+    require(observed_package == qualified_package, "Test Card replay used an unqualified package")
+    initial = read_json(verify_file(root, artifacts["initial"]))
+    restarted = read_json(verify_file(root, artifacts["restarted"]))
+    require(initial["original_stores_used"] is False
+            and initial["native_spec_start"] == {"edited": "in_progress", "control": "in_progress"}
+            and initial["fixtures"]["edited"]["board_id"] != initial["fixtures"]["control"]["board_id"],
+            "The Test Card replay did not start the Specs natively on two disposable Boards")
+    for settings in initial["settings"].values():
+        require(settings["skip_test_coverage_global"] is settings["skip_test_evidence_global"] is False
+                and settings["delivery_evidence_gate"] == "advisory", "The Test Card replay bypassed coverage")
+    pending = [*initial["before"]["edited"], *initial["before"]["control"]]
+    require(len(pending) == 3 and all(observation["gate"]["enabled"] is True
+                                     and observation["gate"]["result"] == "fail"
+                                     and observation["scenario"]["status"] == "not_run"
+                                     and observation["scenario"]["blocking"] is True
+                                     and observation["validation"] == {"completed": 0, "total": 1, "percent": 0}
+                                     for observation in pending), "Unrun Test Cards lost their blockers")
+    require(initial["control_refusal"] == {"status": 409, "decision": "scope_progress_incomplete",
+                                          "status_after": "in_progress"}
+            and restarted["control"] == initial["before"]["control"][0]
+            and restarted["refusal"] == {"decision": "POLICY_BLOCKED", "reason": "scope_progress_incomplete",
+                                         "status_after": "in_progress"},
+            "The untouched Test Card lost its completion blocker")
+    require(len(initial["passing"]) == 2 and restarted["restored"] == initial["passing"]
+            and restarted["sqlite_integrity"] == "ok", "A passing Test Card decision changed after restart")
+    results = {}
+    for transport, published, observed, card in zip(("rest", "mcp"), initial["publications"], restarted["restored"],
+                                                   initial["fixtures"]["edited"]["cards"], strict=True):
+        scenario_id = card["scenario_id"]
+        require(published["refused_missing_evidence"] == "verification_evidence_authenticated_result_required"
+                and published["accepted"]["scenario_id"] == scenario_id
+                and published["accepted"]["status"] == "passed"
+                and observed["gate"]["result"] == "pass" and observed["gate"]["enabled"] is True
+                and observed["gate"]["configuration"]["scenario_results_required"] is True
+                and observed["validation"] == {"completed": 1, "total": 1, "percent": 100}
+                and observed["scenario"]["id"] == scenario_id and observed["scenario"]["status"] == "passed"
+                and observed["scenario"]["blocking"] is False, "A declared result failed to satisfy required coverage")
+        outcome = restarted["outcomes"][transport]
+        require(outcome["transition"]["decision"] == outcome["transition"]["status_after"] == "done"
+                and outcome["after"]["status"] == "done" and outcome["after"]["gate"] == observed["gate"]
+                and outcome["after"]["validation"] == observed["validation"], "A covered Test Card failed completion")
+        results[scenario_id] = "passed"
+    require(len(results) == 2 and restarted["declared_scenario_results"] == results
+            and all(row == {"status": "ready", "evidence": None}
+                    for scenarios in restarted["authored_scenarios"].values() for row in scenarios.values()),
+            "Test Card result storage diverged from the declared result contract")
+    return {"passing_cards_after_restart": len(results), "completion_transports": ["rest", "mcp"],
+            "untouched_card_remained_blocked": True, "native_spec_start": True}
+
+
 def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     fields, contracts = gate_coverage(gates)
@@ -516,6 +580,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     checklist_receipt = verify_paired_checklist_receipt(
         root, read_json(root / CHECKLIST_BOARD_EVIDENCE)["paired_receipt_replay"],
     )
+    test_card_coverage = verify_required_test_card_coverage(root, gates, entries)
     require(report["spec_delivery_policy"] == SPEC_DELIVERY_RESTART, "Missing the installed Spec delivery replay")
     spec_delivery = verify_spec_delivery_restart(root, gates, verify_artifacts=verify_artifacts)
     gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
@@ -530,6 +595,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
             "spec_checklist_receipt_restart": checklist_receipt,
+            "test_card_required_coverage_restart": test_card_coverage,
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
             "scenario_board_policies": scenario_policies,

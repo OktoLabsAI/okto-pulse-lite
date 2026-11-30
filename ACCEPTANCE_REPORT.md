@@ -6321,6 +6321,17 @@ Card admission. Twelve installed Python cases, three pinned Core cases
 and 43 frontend cases passed. A16 remains partial for the wider gate
 inventory.
 
+The current installed replay started two Specs through native REST and
+kept Test coverage required on both Boards. The three unrun Test Cards
+showed the same blocker in REST and `pulse_next`. The REST scenario
+endpoint refused an unauthenticated result for each declared verification
+method. Two explicit `pulse_report_progress` results raised their Cards'
+validation from zero to 100% and cleared the blocking coverage gate.
+After restart, one Card completed through REST and the other through MCP.
+The untouched control remained in progress with the same blocker. A read-only
+SQLite check confirmed both declared results and preserved the authored
+scenarios' Ready status.
+
 [Installed Test Card coverage verification](inventory/r5-test-card-coverage-policy-verification.json).
 
 ### Done in the Lite progress guide

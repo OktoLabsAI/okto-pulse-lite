@@ -605,5 +605,36 @@
     "compared_by": "stable gate or setting ID",
     "field_differences": 0
   },
-  "guide_scope": "The native Done edge and scoped progress gate followed the Board settings. The guide's three suggested actions were identical in the blocked and advisory checks."
+  "guide_scope": "The native Done edge and scoped progress gate followed the Board settings. The guide's three suggested actions were identical in the blocked and advisory checks.",
+  "current_required_coverage": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "authority": [
+      "M04",
+      "M05",
+      "A1-07"
+    ],
+    "scope": "Installed Lite with required Test Card scenario coverage. Native REST Spec start and Test Card transitions, authenticated MCP declared results, restart and read-only SQLite checks.",
+    "artifacts": {
+      "runner": {
+        "path": "inventory/evidence/test-card-positive-coverage/replay.py",
+        "sha256": "2b9ac13c7eedccb5d9550acc68c47ca9966f2dac6e3e2a7b6baab292a7085a5a"
+      },
+      "installed": {
+        "path": "inventory/evidence/test-card-positive-coverage/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      },
+      "initial": {
+        "path": "inventory/evidence/test-card-positive-coverage/initial.json",
+        "sha256": "d4d93ccd190b6c5e83acce8f3a2a4e9ece1d379babc3c906bdd5e77fa584a0e3"
+      },
+      "restarted": {
+        "path": "inventory/evidence/test-card-positive-coverage/restarted.json",
+        "sha256": "e6915fc36e7de74070602bea55860b49b8010aac301b06fdcb54f1cc7ffd5bbe"
+      },
+      "exit": {
+        "path": "inventory/evidence/test-card-positive-coverage/runner.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  }
 }
