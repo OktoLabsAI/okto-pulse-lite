@@ -25,23 +25,23 @@
   "comparison": "Complete retained responses after verifying fixture-derived FR digests and mapping generated identifiers, observation clocks and cursor stamps. Leading Decision impact targets are compared as a tie group after checking the per-edition pages. Native Mermaid edit and history are verified separately against A1-10.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/authoring.py",
+      "path": "inventory/evidence/planning-authoring-historical-runners/authoring.py",
       "sha256": "b3dbea8cb4075b9196d89a197b12ff9bf74f22fbe94c748844fee59844d6d4e5"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/complete.py",
+      "path": "inventory/evidence/planning-authoring-historical-runners/complete.py",
       "sha256": "9032c59a8ea4d6d3ef3a7e7fc08164c09441d1342254228b410304f2c43af7c6"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/legacy.py",
+      "path": "inventory/evidence/planning-authoring-historical-runners/legacy.py",
       "sha256": "5622b0b63f87c5d50388855dc52d5d4754cba4b207effa97f221b812a4700749"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     }
   ],
