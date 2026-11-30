@@ -207,8 +207,8 @@ def verify_policy_packages(root, recorded, fresh):
         verify_file(root, {**wheel, "path": fresh["tagged_wheel_paths"][label]})
 
 
-def verify_paired_package_archives(root, report):
-    packages = {**report["tagged_wheels"], "lite": report["lite_wheel"]}
+def verify_paired_package_archives(root, report, *, lite_key="lite_wheel"):
+    packages = {**report["tagged_wheels"], "lite": report[lite_key]}
     paths = report.get("archive_paths")
     if paths is not None:
         require(paths.keys() == packages.keys(), "The replay needs all three installed packages")
@@ -1875,9 +1875,14 @@ def verify_attestor_policy(root, gates, entries, *, verify_artifacts):
     require(replay["native_replays"] == native and replay["settings"] == settings,
             "Missing the persisted allowlist decisions or the positive replays")
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+        verify_paired_package_archives(root, replay, lite_key="wheel")
+        for proof in (*replay["runners"], *replay.get("local_runners", ())):
             verify_file(root, proof)
         for edition, capture in replay["editions"].items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed attestor policy process failed in {edition}")
+                verify_file(root, capture["log"])
             result = read_json(verify_file(root, capture["result"]))
             packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
             require([item["proof"] for item in result["packages"]] == packages

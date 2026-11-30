@@ -8461,6 +8461,8 @@ The Lite REST transport separately refused the removed agent key on both
 Boards. The tagged REST transport refused it at the agent-kind check.
 This qualifies the saved attestor policy in the native replay path for
 A16. The wider gate acceptance remains partial.
+Fresh installations repeated six native decisions per edition and
+confirmed that the saved request and receipt rows stayed identical.
 [Installed attestor policy replay](inventory/r5-code-attestor-policy-restart.json).
 
 ### Task start receipt policy after restart
