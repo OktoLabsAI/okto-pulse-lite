@@ -172,6 +172,11 @@ original suite declarations.
 [Resource Gate](inventory/r5-resource-gate-candidate-review.json) ·
 [Final gate review](inventory/r5-gate-candidate-final-review.json).
 
+The Delivery Readiness suites passed 254 cases. Across the eight
+gate reviews, 1,547 case executions passed and their terminal
+records are archived in Git.
+[Delivery Readiness](inventory/r5-delivery-readiness-candidate-review.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.
