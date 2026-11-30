@@ -169,31 +169,31 @@
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/replay.py",
+      "path": "inventory/evidence/agent-admin-historical-runners/replay.py",
       "sha256": "e9f7d7f12d54ed3204ab1c35038eec8163821955a176e1cf3db2917a07c5f370"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/capture-restart.py",
+      "path": "inventory/evidence/agent-admin-historical-runners/capture-restart.py",
       "sha256": "e17ee132c8320a35deab671142c46c9afe76b356582a390476f1608bce2f95aa"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/observe-installed.py",
+      "path": "inventory/evidence/agent-admin-historical-runners/observe-installed.py",
       "sha256": "45c97145578528805a1bc672dcdace9ae2b46264444cc34296977ca9de014050"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/recover.py",
+      "path": "inventory/evidence/agent-admin-historical-runners/recover.py",
       "sha256": "ab84e6fc1eae74dacee87e29dd68a3a6df9fd4cb4e9e51208d9dec16ace1120a"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/recover-after-due.py",
+      "path": "inventory/evidence/agent-admin-historical-runners/recover-after-due.py",
       "sha256": "57cf26465bdac8f7532ab54e030ed4a767051e3aac439e25ab542bf97523a816"
     }
   ],
