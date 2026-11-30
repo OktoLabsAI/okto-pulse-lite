@@ -1,5 +1,5 @@
 {
-  "tested_commit": "46d8fbaf5277ac08864bc040e1fa1ae824ebc328",
+  "tested_commit": "c7a85760d74fe19d858794675d7488c9e61d9699",
   "command": [
     "python",
     "-B",
@@ -8,25 +8,46 @@
     "--output",
     "inventory-strict.json"
   ],
-  "verifier_git_blob": "cf881433cb6609d8f63c1f15737e57c06f8b6368",
+  "verifier_git_blob": "8bdd0989ea3dcf81babe9fb7bb4f8012f824710f",
   "change_matrix_git_blob": "55186c4e0bf2040429573a4b3eed332bcf07adc3",
   "matrix_sha256": "034e91b1c13f0c7165d68bd04c110f9dfb552cec888ea34142b6f476069cdda9",
   "matrix_identities": 33587,
   "identities_with_evidence_links": 33587,
-  "distinct_evidence_paths": 433,
+  "distinct_evidence_paths": 434,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "artifacts": {
     "result": {
-      "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.json",
-      "sha256": "019d314d02e3a7c47ef572f0bab550c863d9a720797f7de3fc398664679243ea"
+      "path": "inventory/evidence/integrated-inventory-replay/architecture-boundaries-strict.json",
+      "sha256": "a02a47d3a6c1e8ece158a6009c04ca85046182d9823ef222d8dc7de4d80fde51"
     },
     "terminal": {
-      "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.exit",
+      "path": "inventory/evidence/integrated-inventory-replay/architecture-boundaries-strict.exit",
       "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     },
     "log": {
-      "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.log",
+      "path": "inventory/evidence/integrated-inventory-replay/architecture-boundaries-strict.log",
       "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
     }
-  }
+  },
+  "historical_replay": {
+    "tested_commit": "46d8fbaf5277ac08864bc040e1fa1ae824ebc328",
+    "verifier_git_blob": "cf881433cb6609d8f63c1f15737e57c06f8b6368",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.json",
+        "sha256": "019d314d02e3a7c47ef572f0bab550c863d9a720797f7de3fc398664679243ea"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 433
+  },
+  "tagged_ui_capture_bindings": 131,
+  "ui_report_screenshots": 995
 }
