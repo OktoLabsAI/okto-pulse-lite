@@ -265,6 +265,84 @@ def verify_explicit_status_reads(census, edition, transcript, lite_revision):
             "projected_transitions": len(projected), "transitions_requiring_other_proof": sorted(edges.keys() - projected)}
 
 
+def verify_card_subtypes(census, edition, observed):
+    legacy_error = "card_legacy_return_not_eligible"
+    rejection_error = "current_rejection_cause_missing"
+    internal_error = "Unregistered transition 'card:validation->rejected'"
+    cases = {
+        "task_return": ("in_progress->not_started:normal", "normal", "in_progress", 200, None),
+        "test_migrated": ("in_progress->not_started:test,bug", "test", "started", 200, None),
+        "bug_migrated": ("in_progress->not_started:test,bug", "bug", "started", 200, None),
+        "test_current": ("in_progress->not_started:test,bug", "test", "in_progress", 403, legacy_error),
+        "bug_current": ("in_progress->not_started:test,bug", "bug", "in_progress", 403, legacy_error),
+        "test_rework": ("validation->in_progress:test", "test", "validation", 200, None),
+        "task_rework": ("rejected->in_progress:normal,bug", "normal", "rejected", 409, rejection_error),
+        "bug_rework": ("rejected->in_progress:normal,bug", "bug", "rejected", 409, rejection_error),
+        "task_internal": ("validation->rejected:normal,bug", "normal", "validation", 409, internal_error),
+        "bug_internal": ("validation->rejected:normal,bug", "bug", "validation", 409, internal_error),
+    }
+    require(observed["edition"] == edition and observed["original_stores_used"] is False
+            and observed["fixture_seeded_offline"] and observed["sqlite_integrity"] == "ok"
+            and observed["responses"].keys() == observed["effects"].keys() == cases.keys(),
+            f"The {edition} typed Card replay is missing an intact fixture or case")
+    identities = set()
+    covered = set()
+    allowed = 0
+    for label, (suffix, subtype, seeded, http, error) in cases.items():
+        transition = "card:" + suffix
+        contract = census["pinned_transitions"][transition]
+        current = "in_progress" if seeded == "started" else seeded
+        target = contract["to_status"]
+        case = observed["responses"][label]
+        identity = case["id"]
+        before, after = case["before"], case["after"]
+        preview = case["preview"]["body"]
+        require(identity not in identities and case["seed_status"] == seeded
+                and case["card_type"] == subtype and subtype in contract["card_types"] and case["target"] == target
+                and before["status"] == after["status"] == case["preview"]["status"] == 200
+                and before["body"]["card_type"] == after["body"]["card_type"] == subtype
+                and before["body"]["id"] == after["body"]["id"] == preview["entity_id"] == identity
+                and before["body"]["status"] == preview["current_status"] == current
+                and preview["entity_type"] == "card" and preview["board_id"] == observed["board"],
+                f"The {edition} {label} preview used a different subject or state")
+        require(preview["source"] == "core_sdlc_registry_v1", f"The {edition} {label} uses a different registry")
+        identities.add(identity)
+        covered.add(transition)
+        targets = [edge for edge in preview["allowed_transitions"] if edge["to_status"] == target]
+        if contract["visibility"] == "internal":
+            require(not targets and error == internal_error, f"The {edition} exposed internal rejection")
+        else:
+            edge, = targets
+            require(all(edge[key] == value for key, value in contract.items() if key not in {"visibility", "card_types"})
+                    and (edge["blocked_reason"].startswith(error + ":") if error else edge["blocked_reason"] is None),
+                    f"The {edition} {label} preview changed its gate or decision")
+        move = case["move"]
+        require(move["status"] == http, f"The {edition} {label} mutation disagrees with the preview")
+        migration = [("card_status_normalized", "started", "in_progress")] if seeded == "started" else []
+        actual_effects = [(row["action"], row["details"]["from_status"], row["details"]["to_status"])
+                          for row in observed["effects"][label]]
+        if http == 200:
+            require(move["body"]["status"] == after["body"]["status"] == target
+                    and actual_effects == [*migration, ("card_moved", current, target)],
+                    f"The {edition} {label} did not commit exactly the expected move")
+            allowed += 1
+        else:
+            detail = move["body"]["detail"]
+            code = detail["code"] if isinstance(detail, dict) else detail
+            require(code == error and before == after and not actual_effects,
+                    f"The {edition} {label} refusal changed the Card or its history")
+    return {"cases": len(cases), "allowed_moves": allowed, "refused_moves": len(cases) - allowed,
+            "covered_transition_ids": sorted(covered)}
+
+
+def read_installed_transition_trial(root, edition, trial, writer):
+    require(verify_file(root, trial["terminal"]).read_text().strip() == "0", f"The {edition} REST replay failed")
+    installation = writer["editions"][edition]["artifacts"]["installed.json"]
+    require(verify_file(root, trial["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
+            f"The {edition} REST replay used different package bytes")
+    return json.loads(gzip.decompress(verify_file(root, trial["observed"]).read_bytes()))
+
+
 def verify_rest_transition_bindings(root, census, routes, gates):
     bindings = rest_transition_bindings(census)
     require(bindings.keys() <= routes.keys(), "A canonical SDLC REST entrypoint disappeared")
@@ -275,7 +353,8 @@ def verify_rest_transition_bindings(root, census, routes, gates):
             require(binding["source_use_case"] in json.loads(row["source_service_references"])
                     and set(binding["gate_ids"]) <= gates.keys(),
                     f"The pinned handler or gate binding is missing for {identity}")
-    report = json.loads((root / VERIFICATION).read_bytes())["native_rest_status_replay"]
+    verification = json.loads((root / VERIFICATION).read_bytes())
+    report = verification["native_rest_status_replay"]
     runner = verify_file(root, report["runner"])
     require(runner.name == "read-transitions.py", "Unexpected REST lifecycle replay runner")
     writer = json.loads((root / "inventory/r5-retained-writer-adapter-verification.json").read_bytes())["current_installed_pair"]
@@ -283,13 +362,21 @@ def verify_rest_transition_bindings(root, census, routes, gates):
             "The REST lifecycle replay is missing a qualified wheel")
     outcomes = {}
     for edition, trial in report["editions"].items():
-        require(verify_file(root, trial["terminal"]).read_text().strip() == "0", f"The {edition} REST replay failed")
-        installation = writer["editions"][edition]["artifacts"]["installed.json"]
-        require(verify_file(root, trial["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
-                f"The {edition} REST replay used different package bytes")
-        observation = json.loads(gzip.decompress(verify_file(root, trial["observed"]).read_bytes()))
+        observation = read_installed_transition_trial(root, edition, trial, writer)
         outcomes[edition] = verify_explicit_status_reads(census, edition, observation, report["lite_source_commit"])
-    return {"linked_rest_routes": len(bindings), "editions": outcomes}
+    subtypes = verification["native_card_subtypes_replay"]
+    require(subtypes["lite_source_commit"] == writer["source_commit"] and subtypes["editions"].keys() == outcomes.keys()
+            and subtypes["runners"].keys() == {"seed", "replay"}, "The typed Card replay used an unexpected installation")
+    for runner in subtypes["runners"].values():
+        verify_file(root, runner)
+    subtype_outcomes = {}
+    for edition, trial in subtypes["editions"].items():
+        observation = read_installed_transition_trial(root, edition, trial, writer)
+        subtype_outcomes[edition] = verify_card_subtypes(census, edition, observation)
+        require(subtype_outcomes[edition]["covered_transition_ids"] == outcomes[edition]["transitions_requiring_other_proof"],
+                f"The {edition} typed replay omitted a transition outside the status-only projection")
+    require(subtype_outcomes["tagged"] == subtype_outcomes["lite"], "Typed Card outcomes differ between editions")
+    return {"linked_rest_routes": len(bindings), "editions": outcomes, "card_subtypes": subtype_outcomes}
 
 
 def spec_completion_diagnostics(source):

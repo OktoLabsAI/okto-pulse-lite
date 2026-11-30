@@ -5386,6 +5386,17 @@ registries. Four subtype-specific Card transitions and the internal
 rejection transition are outside the status-only projection. Both fixture
 Boards stayed empty and passed SQLite integrity checks.
 
+A second installed replay used explicit Card IDs to exercise those five
+contracts on both editions. Each accepted four moves and refused six.
+Normal Tasks could return to planning. Tests and Bugs could use that
+return after the native Started migration, and current Tests and Bugs
+without the migration record were denied. Test rework from Validation
+completed. Rejected Tasks and Bugs without a sealed cause remained
+blocked, and the direct move to Rejected stayed unavailable in the
+preview and mutation routes. The ten Cards were prepared in disposable
+stores, including their policy records. Each refusal preserved the exact
+Card and wrote no move history.
+
 The REST inventory links the preview and six mutation entrypoints to
 their source use cases, public transition IDs and classified gates.
 [REST inventory](inventory/api_routes.csv) ·

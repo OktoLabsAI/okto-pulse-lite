@@ -202,5 +202,49 @@
         }
       }
     }
+  },
+  "native_card_subtypes_replay": {
+    "scope": "Entity-specific REST preview and move on disposable Cards in migrated, current, Validation and Rejected states. The seed runner creates Cards and stops on its first preview refusal. The replay runner records the missing fixture policy heads and compares persisted statuses and activity.",
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runners": {
+      "seed": {
+        "path": "inventory/evidence/sdlc-card-subtypes-replay/card-subtypes.py",
+        "sha256": "3cba86ebf045fc659d925e7edf32033992fa041e59d6b875dc6c5e4898befd7b"
+      },
+      "replay": {
+        "path": "inventory/evidence/sdlc-card-subtypes-replay/resume-card-subtypes.py",
+        "sha256": "a86b4f34a1e5a443972de6e36045203be166a9b8368a9460e04ebb9e938797ff"
+      }
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/tagged.json.gz",
+          "sha256": "493a69d5da6a31c3c0b81951ebfa5dd49ab6a2c6f228f6cf3a2fda171dbdd16c"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/tagged-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/lite.json.gz",
+          "sha256": "7bfbb3cad332aca0685dcd263d49853221e2c61ff718789bce3acc1a52bedba1"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/lite-installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }
