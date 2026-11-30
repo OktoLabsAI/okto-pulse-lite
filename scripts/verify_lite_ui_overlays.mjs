@@ -124,7 +124,122 @@ function menuGuard(node) {
   return null;
 }
 
-function rendererCoverage(jsx, checker, overlays, catalog) {
+function symbolDeclarations(checker, expression) {
+  let symbol = checker.getSymbolAtLocation(expression);
+  if (symbol?.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+  return symbol?.declarations ?? [];
+}
+
+function constInitializer(declaration) {
+  if (ts.isVariableDeclaration(declaration) && ts.isVariableDeclarationList(declaration.parent)
+      && (declaration.parent.flags & ts.NodeFlags.Const)) {
+    return declaration.initializer;
+  }
+  return undefined;
+}
+
+function componentDeclarations(checker, expression) {
+  const declarations = new Set(symbolDeclarations(checker, expression));
+  for (const declaration of declarations) {
+    const target = constInitializer(declaration);
+    if (target && (ts.isIdentifier(target) || ts.isPropertyAccessExpression(target))) {
+      for (const alias of symbolDeclarations(checker, target)) declarations.add(alias);
+    }
+  }
+  return declarations;
+}
+
+function importedFrom(checker, identifier, specifier, name) {
+  return checker.getSymbolAtLocation(identifier)?.declarations?.some(declaration =>
+    ts.isImportSpecifier(declaration)
+    && (declaration.propertyName ?? declaration.name).text === name
+    && declaration.parent.parent.parent.moduleSpecifier?.text === specifier
+  );
+}
+
+function applicationMounts(tree, checker, source) {
+  const mounts = [];
+  function visit(node) {
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+        && node.expression.name.text === 'render' && ts.isCallExpression(node.expression.expression)
+        && importedFrom(checker, node.expression.expression.expression, 'react-dom/client', 'createRoot')
+        && node.arguments.some(argument => ts.isJsxElement(argument) || ts.isJsxSelfClosingElement(argument))) {
+      mounts.push({
+        declaration: `ui_components:community:${source.path}#<module>::1`,
+        path: source.path, git_blob: source.blob, ...location(tree, node),
+      });
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(tree);
+  return mounts;
+}
+
+function reactFlowNodeBindings(jsx, checker, identityByNode) {
+  const bindings = [];
+  for (const { node, identity, props, source, place } of jsx) {
+    const nodeTypes = props.get('nodeTypes');
+    if (!nodeTypes || !importedFrom(checker, node.tagName, '@xyflow/react', 'ReactFlow')) continue;
+    const [registry, extra] = symbolDeclarations(checker, nodeTypes);
+    const map = registry && !extra && constInitializer(registry);
+    if (!map || !ts.isObjectLiteralExpression(map)) continue;
+    for (const property of map.properties) {
+      if (!ts.isPropertyAssignment(property)) continue;
+      const targets = [...componentDeclarations(checker, property.initializer)]
+        .map(declaration => identityByNode.get(declaration)).filter(Boolean);
+      if (targets.length !== 1) continue;
+      bindings.push({
+        owner: identity, renderer: targets[0], node_type: property.name.getText(),
+        path: source.path, git_blob: source.blob, ...place,
+      });
+    }
+  }
+  return bindings;
+}
+
+function graphHelpContentBinding(jsx, checker, identityByNode) {
+  const entry = jsx.find(({ source, owner }) =>
+    source.path === 'frontend/src/components/knowledge/KGHelpModal.tsx' && owner?.symbol === 'KGHelpModal'
+  );
+  if (!entry) throw new Error('Missing tagged Knowledge Graph Help renderer');
+
+  const nodes = [];
+  function visit(node) {
+    if (ts.isConditionalExpression(node)) {
+      let alternate = node.whenFalse;
+      while (ts.isParenthesizedExpression(alternate)) alternate = alternate.expression;
+      if (ts.isPropertyAccessExpression(alternate) && alternate.name.text === 'node'
+          && ts.isPropertyAccessExpression(alternate.expression) && alternate.expression.name.text === 'body') {
+        nodes.push(alternate);
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(entry.owner.node);
+  const [body, extra] = nodes;
+  if (!body || extra) throw new Error('Missing unique tagged Graph Help JSX body slot');
+  const [section] = symbolDeclarations(checker, body.expression.expression);
+  const selection = section && constInitializer(section);
+  if (!selection || !ts.isBinaryExpression(selection)
+      || selection.operatorToken.kind !== ts.SyntaxKind.QuestionQuestionToken
+      || !ts.isCallExpression(selection.left) || !ts.isPropertyAccessExpression(selection.left.expression)
+      || selection.left.expression.name.text !== 'find' || !ts.isElementAccessExpression(selection.right)) {
+    throw new Error('Missing tagged Graph Help section selection');
+  }
+  const [registry] = symbolDeclarations(checker, selection.left.expression.expression);
+  const [fallback] = symbolDeclarations(checker, selection.right.expression);
+  const array = registry && constInitializer(registry);
+  const renderer = identityByNode.get(registry);
+  if (registry !== fallback || !array || !ts.isArrayLiteralExpression(array) || !renderer) {
+    throw new Error('Graph Help selected body has no pinned JSX registry');
+  }
+  return {
+    owner: entry.identity, renderer, path: entry.source.path, git_blob: entry.source.blob,
+    ...location(body.getSourceFile(), body),
+  };
+}
+
+function rendererCoverage(jsx, checker, mounts, overlays, catalog) {
   const navigation = JSON.parse(readFileSync(new URL('r5-ui-navigation-capture-map.json', inventory), 'utf8'));
   if (navigation.baseline_commit !== catalog.baseline_commit) throw new Error('Renderer and navigation baselines differ');
 
@@ -147,9 +262,7 @@ function rendererCoverage(jsx, checker, overlays, catalog) {
     renderers.get(identity).jsx_sites += 1;
   }
   for (const { node, identity } of jsx) {
-    let symbol = checker.getSymbolAtLocation(node.tagName);
-    if (symbol?.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
-    for (const declaration of symbol?.declarations ?? []) {
+    for (const declaration of componentDeclarations(checker, node.tagName)) {
       const target = identityByNode.get(declaration);
       if (!target || target === identity) continue;
       renderers.get(identity).children.add(target);
@@ -163,10 +276,44 @@ function rendererCoverage(jsx, checker, overlays, catalog) {
   for (const identity of reachable) {
     for (const child of renderers.get(identity).children) reachable.add(child);
   }
+  if (!mounts.length || mounts.some(({ declaration }) => !renderers.has(declaration))) {
+    throw new Error('Missing tagged application JSX mount');
+  }
+  const hostBindings = reactFlowNodeBindings(jsx, checker, identityByNode);
+  const content = graphHelpContentBinding(jsx, checker, identityByNode);
+  const applicationPath = new Set([...reachable, ...mounts.map(mount => mount.declaration)]);
+  const hostChildren = new Map();
+  for (const { owner, renderer } of [...hostBindings, content]) {
+    if (!hostChildren.has(owner)) hostChildren.set(owner, new Set());
+    hostChildren.get(owner).add(renderer);
+  }
+  for (const identity of applicationPath) {
+    for (const child of renderers.get(identity).children) applicationPath.add(child);
+    for (const child of hostChildren.get(identity) ?? []) applicationPath.add(child);
+  }
+  const rebuildReport = 'r5-ui-bundle-module-verification.json';
+  const bundle = JSON.parse(readFileSync(new URL(rebuildReport, inventory), 'utf8'));
+  const rebuiltModules = new Set([
+    ...bundle.common_chunk_modules,
+    ...Object.keys(bundle.preset_modules_excluded_from_lite_build.community_importers),
+  ]);
+  if (bundle.community.source_commit !== catalog.baseline_commit
+      || rebuiltModules.size !== bundle.module_counts.assigned_to_output_chunks.community) {
+    throw new Error('Tagged renderer module assignment evidence is incomplete');
+  }
+  const unlinked = { report: rebuildReport, in_rebuilt_chunks: [], outside_rebuilt_chunks: [] };
+  for (const identity of [...renderers.keys()].sort()) {
+    if (!applicationPath.has(identity)) {
+      const group = rebuiltModules.has(renderers.get(identity).path) ? 'in_rebuilt_chunks' : 'outside_rebuilt_chunks';
+      unlinked[group].push(identity);
+    }
+  }
   const counts = {
     renderers: renderers.size, with_primary_capture: 0, without_primary_capture: 0,
     screens: 0, overlays: 0, components: 0, without_direct_screen_path: 0,
     missing_screen_capture: 0, missing_overlay_capture: 0,
+    application_mounts: mounts.length, react_flow_node_bindings: hostBindings.length, graph_help_registries: 1,
+    without_application_path: renderers.size - applicationPath.size,
   };
   const declarations = Object.fromEntries([...renderers].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
     .map(([identity, { callers, children, ...renderer }]) => {
@@ -178,12 +325,14 @@ function rendererCoverage(jsx, checker, overlays, catalog) {
       const direct_screen_path = reachable.has(identity);
       if (!direct_screen_path) counts.without_direct_screen_path += 1;
       return [identity, { ...renderer, direct_screen_path,
+        application_path: applicationPath.has(identity),
         callers: [...callers].sort(), children: [...children].sort() }];
     }));
   return {
     baseline_commit: catalog.baseline_commit, typescript: ts.version,
-    scope: 'Declarations that own JSX in pinned Community application sources. Screens match the route and Board-tab inventory. Overlay roots match the overlay inventory. Direct JSX relations resolve in the tagged compiler program. Lazy loading, slots and native hosts can require separate review. Primary bindings record the captures explicitly tied to each declaration.',
-    counts, declarations,
+    scope: 'Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths start at the inventoried screens or the React mount and include explicit React Flow node registrations and the Knowledge Graph Help body registry. These source paths describe wiring. Capture bindings record observed browser states.',
+    counts, mounts, react_flow_node_bindings: hostBindings, graph_help_registry: content,
+    unlinked_by_module_assignment: unlinked, declarations,
   };
 }
 
@@ -200,9 +349,11 @@ function extract(includeRenderers) {
   const menuBranches = [];
   const sourcesByDeclaration = new Map();
   const jsx = [];
+  const mounts = [];
   for (const tree of program.getSourceFiles()) {
     if (tree.parseDiagnostics.length) throw new Error('Invalid pinned JSX source: ' + tree.fileName);
     const source = sources.get(tree.fileName.replaceAll('\\', '/'));
+    if (source.path === 'frontend/src/main.tsx') mounts.push(...applicationMounts(tree, checker, source));
     const declarations = new Map(topLevelSymbols(ts, tree).map(entry => [entry.node, entry]));
     const namedCandidates = new Map();
     function bind(surface, owner) {
@@ -282,7 +433,7 @@ function extract(includeRenderers) {
     scope: 'Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Component call sites and declaration captures are source references. Branch behavior and names computed dynamically require runtime review.',
     counts, overlays, named_renderers: namedRenderers, inline_menus: menuBranches,
   };
-  return includeRenderers ? rendererCoverage(jsx, checker, census, captureCatalog) : census;
+  return includeRenderers ? rendererCoverage(jsx, checker, mounts, census, captureCatalog) : census;
 }
 
 const [mode = '--verify', destination] = process.argv.slice(2);

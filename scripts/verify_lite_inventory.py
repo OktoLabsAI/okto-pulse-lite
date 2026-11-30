@@ -2627,7 +2627,7 @@ def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, rep
     return report["counts"]
 
 
-def verify_ui_renderer_inventory(ui: dict, captures: dict, overlays: dict, navigation: dict,
+def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays: dict, navigation: dict,
                                  report: dict) -> dict:
     require_fields("Tagged renderer inventory", report, {
         "baseline_commit": captures["baseline_commit"], "typescript": overlays["typescript"],
@@ -2666,16 +2666,85 @@ def verify_ui_renderer_inventory(ui: dict, captures: dict, overlays: dict, navig
         if role != "component" and not primary:
             counts[f"missing_{role}_capture"] += 1
 
-    reachable = set(screens)
-    pending = list(screens)
-    while pending:
-        novel = set(declarations[pending.pop()]["children"]) - reachable
-        reachable.update(novel)
-        pending.extend(novel)
+    def source_at(site, identity):
+        row = ui[identity]
+        require_fields("Tagged renderer host source", site, {"path": row["path"], "git_blob": row["git_blob"]})
+        source = git("show", f"{captures['baseline_commit']}:{site['path']}").decode("utf-8")
+        lines = source.splitlines()
+        line, column = site["line"], site["column"]
+        if not (1 <= line <= len(lines) and 1 <= column <= len(lines[line - 1])):
+            raise ValueError(f"Invalid tagged renderer host location: {identity}")
+        return source, lines[line - 1][column - 1:]
+
+    mount_id = "ui_components:community:frontend/src/main.tsx#<module>::1"
+    same_ids("Tagged React mounts", (mount_id,), (site["declaration"] for site in report["mounts"]))
+    mount, = report["mounts"]
+    _, source_line = source_at(mount, mount_id)
+    if not source_line.startswith("createRoot(") or ".render(" not in source_line:
+        raise ValueError("The tagged application mount does not call React render")
+
+    host_children = defaultdict(set)
+    bindings = report["react_flow_node_bindings"]
+    for site in bindings:
+        owner, renderer = site["owner"], site["renderer"]
+        if owner not in declarations or renderer not in declarations or owner == renderer:
+            raise ValueError("Invalid tagged React Flow renderer binding")
+        source, source_line = source_at(site, owner)
+        entry = rf'{re.escape(site["node_type"])}\s*:\s*{re.escape(ui[renderer]["symbol"])}\b'
+        if not source_line.startswith("<ReactFlow") or not re.search(entry, source):
+            raise ValueError("The tagged React Flow node binding differs from its source")
+        host_children[owner].add(renderer)
+    if sum(map(len, host_children.values())) != len(bindings):
+        raise ValueError("Duplicate tagged React Flow renderer binding")
+    content = report["graph_help_registry"]
+    owner, renderer = content["owner"], content["renderer"]
+    if (owner not in declarations or renderer not in declarations or ui[owner]["symbol"] != "KGHelpModal"
+            or ui[renderer]["symbol"] != "KG_HELP_SECTIONS"):
+        raise ValueError("Invalid tagged Knowledge Graph Help body registry")
+    _, source_line = source_at(content, owner)
+    if not source_line.startswith("current.body.node"):
+        raise ValueError("Invalid tagged Knowledge Graph Help body slot")
+    host_children[owner].add(renderer)
+
+    def descend(roots, host_edges):
+        reachable = set(roots)
+        pending = list(roots)
+        while pending:
+            identity = pending.pop()
+            children = set(declarations[identity]["children"]) | host_edges.get(identity, set())
+            novel = children - reachable
+            reachable.update(novel)
+            pending.extend(novel)
+        return reachable
+
+    reachable = descend(screens, {})
+    application_paths = descend(screens | {mount_id}, host_children)
     same_ids("Tagged direct screen JSX paths", reachable, (
         identity for identity, renderer in declarations.items() if renderer["direct_screen_path"]
     ))
-    counts.update(renderers=len(declarations), without_direct_screen_path=len(declarations) - len(reachable))
+    same_ids("Tagged application JSX paths", application_paths, (
+        identity for identity, renderer in declarations.items() if renderer["application_path"]
+    ))
+    report_name = "r5-ui-bundle-module-verification.json"
+    bundle = json.loads((root / INVENTORY / report_name).read_bytes())
+    rebuilt_modules = set(bundle["common_chunk_modules"]) | set(
+        bundle["preset_modules_excluded_from_lite_build"]["community_importers"]
+    )
+    require_fields("Tagged renderer rebuild", bundle["community"], {"source_commit": captures["baseline_commit"]})
+    require_fields("Tagged chunk assignment count", bundle["module_counts"]["assigned_to_output_chunks"], {
+        "community": len(rebuilt_modules),
+    })
+    unlinked = sorted(declarations.keys() - application_paths)
+    require_fields("Unlinked JSX module assignments", report["unlinked_by_module_assignment"], {
+        "report": report_name,
+        "in_rebuilt_chunks": [identity for identity in unlinked if declarations[identity]["path"] in rebuilt_modules],
+        "outside_rebuilt_chunks": [identity for identity in unlinked if declarations[identity]["path"] not in rebuilt_modules],
+    })
+    counts.update(
+        renderers=len(declarations), without_direct_screen_path=len(declarations) - len(reachable),
+        application_mounts=1, react_flow_node_bindings=len(bindings), graph_help_registries=1,
+        without_application_path=len(declarations) - len(application_paths),
+    )
     require_fields("Tagged renderer counts", report["counts"], dict(counts))
     return dict(counts)
 
@@ -4626,7 +4695,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     if document("r5-ui-navigation-capture-map.json") != ui_navigation_captures:
         raise ValueError("The tagged navigation capture map differs from the canonical evidence")
     ui_renderers = verify_ui_renderer_inventory(
-        ui, ui_catalog, overlay_catalog, ui_navigation_captures, document("r5-tagged-ui-renderers.json"),
+        root, ui, ui_catalog, overlay_catalog, ui_navigation_captures, document("r5-tagged-ui-renderers.json"),
     )
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
         root, ui_screenshot_index["screenshots"], {"core": pinned, "community": pinned_community},

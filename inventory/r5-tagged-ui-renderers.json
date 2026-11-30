@@ -1,7 +1,7 @@
 {
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "scope": "Declarations that own JSX in pinned Community application sources. Screens match the route and Board-tab inventory. Overlay roots match the overlay inventory. Direct JSX relations resolve in the tagged compiler program. Lazy loading, slots and native hosts can require separate review. Primary bindings record the captures explicitly tied to each declaration.",
+  "scope": "Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths start at the inventoried screens or the React mount and include explicit React Flow node registrations and the Knowledge Graph Help body registry. These source paths describe wiring. Capture bindings record observed browser states.",
   "counts": {
     "renderers": 526,
     "with_primary_capture": 146,
@@ -9,9 +9,97 @@
     "screens": 9,
     "overlays": 43,
     "components": 474,
-    "without_direct_screen_path": 59,
+    "without_direct_screen_path": 56,
     "missing_screen_capture": 0,
-    "missing_overlay_capture": 0
+    "missing_overlay_capture": 0,
+    "application_mounts": 1,
+    "react_flow_node_bindings": 1,
+    "graph_help_registries": 1,
+    "without_application_path": 49
+  },
+  "mounts": [
+    {
+      "declaration": "ui_components:community:frontend/src/main.tsx#<module>::1",
+      "path": "frontend/src/main.tsx",
+      "git_blob": "ebd4330f0a54d43166a1e9b387a9497673d4f998",
+      "line": 25,
+      "column": 3
+    }
+  ],
+  "react_flow_node_bindings": [
+    {
+      "owner": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902",
+      "renderer": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageNode:LineageNode:190",
+      "node_type": "lineage",
+      "path": "frontend/src/components/traceability/LineageGraphModal.tsx",
+      "git_blob": "26e0a7682811093039f9ac135e80863736c28bac",
+      "line": 1496,
+      "column": 15
+    }
+  ],
+  "graph_help_registry": {
+    "owner": "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25",
+    "renderer": "ui_components:community:frontend/src/components/knowledge/KGHelpContent.tsx#KG_HELP_SECTIONS:KG_HELP_SECTIONS:254",
+    "path": "frontend/src/components/knowledge/KGHelpModal.tsx",
+    "git_blob": "9563df47d55538b3d5c694316168ea4c0c46922d",
+    "line": 104,
+    "column": 15
+  },
+  "unlinked_by_module_assignment": {
+    "report": "r5-ui-bundle-module-verification.json",
+    "in_rebuilt_chunks": [
+      "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidencePanel:DeliveryEvidencePanel:33",
+      "ui_components:community:frontend/src/components/code-traceability/DeliverySummaryPanel.tsx#DeliverySummaryPanel:DeliverySummaryPanel:19",
+      "ui_components:community:frontend/src/components/help/HelpPanel.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#STATUS_ICON::116",
+      "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_ICON::44",
+      "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20",
+      "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#Pill::45",
+      "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#STEPS::9",
+      "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#ACTION_PRESENTATION::573",
+      "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394",
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#GateIcon::31",
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewCard:QualityGatePreviewCard:41",
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115",
+      "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#STATUS_ICON::120",
+      "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_ICON::44",
+      "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#RESOURCE_ICONS::27",
+      "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#STATE_META::33",
+      "ui_components:community:frontend/src/components/shared/PulseToaster.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_ICON::211",
+      "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_ICON::91",
+      "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#<module>::1"
+    ],
+    "outside_rebuilt_chunks": [
+      "ui_components:community:frontend/src/components/code-traceability/CardProgressHistory.tsx#CardProgressHistory:CardProgressHistory:6",
+      "ui_components:community:frontend/src/components/code-traceability/CardProgressPanel.tsx#CardProgressPanel:CardProgressPanel:9",
+      "ui_components:community:frontend/src/components/code-traceability/CardResumePanel.tsx#CardResumePanel:CardResumePanel:8",
+      "ui_components:community:frontend/src/components/code-traceability/DeliveryNetImpactPanel.tsx#DeliveryNetImpactPanel:DeliveryNetImpactPanel:23",
+      "ui_components:community:frontend/src/components/code-traceability/TestDeliveryOverview.tsx#TestDeliveryOverview:TestDeliveryOverview:4",
+      "ui_components:community:frontend/src/components/knowledge/nodes/APIContractNode.tsx#APIContractNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/AlternativeNode.tsx#AlternativeNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/AssumptionNode.tsx#AssumptionNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/BugNode.tsx#BugNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/ConstraintNode.tsx#ConstraintNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/CriterionNode.tsx#CriterionNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/DecisionNode.tsx#DecisionNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/EntityNode.tsx#EntityNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/LearningNode.tsx#LearningNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/NodeShell.tsx#NodeShellImpl::45",
+      "ui_components:community:frontend/src/components/knowledge/nodes/RequirementNode.tsx#RequirementNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/TestScenarioNode.tsx#TestScenarioNodeImpl::9",
+      "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#CircleShape:CircleShape:85",
+      "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#DiamondShape:DiamondShape:159",
+      "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#HexagonShape:HexagonShape:106",
+      "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#OctagonShape:OctagonShape:131",
+      "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#RoundedRectShape:RoundedRectShape:48",
+      "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#SquareShape:SquareShape:66",
+      "ui_components:community:frontend/src/components/shared/ValidationGateOverride.tsx#ValidationGateOverride:ValidationGateOverride:29",
+      "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#ArchitectureCandidatesPanel:ArchitectureCandidatesPanel:67",
+      "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#CandidateDetails::27"
+    ]
   },
   "declarations": {
     "ui_components:community:frontend/src/App.tsx#App::154": {
@@ -26,6 +114,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
       "additional_capture_count": 48,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/main.tsx#Root::12"
       ],
@@ -63,6 +152,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -82,6 +172,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png",
       "additional_capture_count": 7,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -111,6 +202,7 @@
       "primary_capture": "output/playwright/r5-analytics-preservation/baseline/overview.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -137,6 +229,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365"
       ],
@@ -154,6 +247,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365"
       ],
@@ -171,6 +265,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365"
       ],
@@ -188,6 +283,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365"
       ],
@@ -205,6 +301,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -222,6 +319,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-bug-clusters.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -239,6 +337,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-canonical-coverage.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/CanonicalCoverageRoute.tsx#CanonicalCoverageRoute:CanonicalCoverageRoute:15"
       ],
@@ -258,6 +357,7 @@
       "primary_capture": "output/playwright/r5-analytics-preservation/baseline/coverage.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365",
         "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullView:CanonicalCoverageFullView:18"
@@ -278,6 +378,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/CanonicalCoveragePanel.tsx#CanonicalCoveragePanel:CanonicalCoveragePanel:174"
       ],
@@ -295,6 +396,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -314,6 +416,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -331,6 +434,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-delivery-intelligence.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -350,6 +454,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx#DeliveryIntelligenceFullView:DeliveryIntelligenceFullView:78"
       ],
@@ -367,6 +472,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -382,6 +488,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#CardDetailView::1221",
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#EntityDetail:EntityDetail:1133",
@@ -403,6 +510,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#EntityDetail:EntityDetail:1133"
       ],
@@ -422,6 +530,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -445,6 +554,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#EntityDetail:EntityDetail:1133"
       ],
@@ -466,6 +576,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#IdeationDetailView::957",
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#SpecDetailView::327"
@@ -484,6 +595,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#SpecDetailView::327"
       ],
@@ -503,6 +615,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#KpiMiniWithHelp::254"
       ],
@@ -520,6 +633,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#EntityDetail:EntityDetail:1133"
       ],
@@ -540,6 +654,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#IdeationDetailView::957",
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#RefinementDetailView::1036",
@@ -559,6 +674,7 @@
       "primary_capture": "output/playwright/r5-analytics-preservation/baseline/spec-detail.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#EntityDetail:EntityDetail:1133"
       ],
@@ -582,6 +698,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-flow-health.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -601,6 +718,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/FlowHealthPanel.tsx#FlowHealthPanel:FlowHealthPanel:174"
       ],
@@ -618,6 +736,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#FlowHealthFullView:FlowHealthFullView:37"
       ],
@@ -638,6 +757,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/FlowHealthPanel.tsx#FlowHealthPanel:FlowHealthPanel:174"
       ],
@@ -655,6 +775,7 @@
       "primary_capture": "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
       "additional_capture_count": 4,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -672,6 +793,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365"
       ],
@@ -689,6 +811,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-kg-effectiveness.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -708,6 +831,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessPanel.tsx#KgEffectivenessPanel:KgEffectivenessPanel:160"
       ],
@@ -725,6 +849,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessPanel.tsx#KgEffectivenessPanel:KgEffectivenessPanel:160"
       ],
@@ -744,6 +869,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessPanel.tsx#KgEffectivenessPanel:KgEffectivenessPanel:160"
       ],
@@ -763,6 +889,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessPanel.tsx#KgEffectivenessPanel:KgEffectivenessPanel:160"
       ],
@@ -780,6 +907,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365",
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessFullView.tsx#KgEffectivenessFullView:KgEffectivenessFullView:98"
@@ -804,6 +932,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessPanel.tsx#DiagnosticList::147",
         "ui_components:community:frontend/src/components/analytics/KgEffectivenessPanel.tsx#DomainTable::123",
@@ -823,6 +952,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331"
       ],
@@ -840,6 +970,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331"
       ],
@@ -857,6 +988,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331"
       ],
@@ -874,6 +1006,7 @@
       "primary_capture": "output/playwright/r5-installed-visual-current/baseline/light/desktop-analytics.png",
       "additional_capture_count": 7,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205"
       ],
@@ -898,6 +1031,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331"
       ],
@@ -915,6 +1049,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331"
       ],
@@ -932,6 +1067,7 @@
       "primary_capture": "output/playwright/r5-architecture-boundaries/baseline/desktop-boundaries.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654"
       ],
@@ -949,6 +1085,7 @@
       "primary_capture": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-1440.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654"
       ],
@@ -969,6 +1106,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432"
       ],
@@ -986,6 +1124,7 @@
       "primary_capture": "output/playwright/r5-architecture-legacy-pair/tag/details-1440.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432"
       ],
@@ -1003,6 +1142,7 @@
       "primary_capture": "output/playwright/r5-architecture-legacy-pair/tag/embedded-1440.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#CardResourcesPanel:CardResourcesPanel:197",
@@ -1029,6 +1169,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654"
       ],
@@ -1046,6 +1187,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654"
       ],
@@ -1063,6 +1205,7 @@
       "primary_capture": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654"
       ],
@@ -1080,6 +1223,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -1097,6 +1241,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-board-settings.png",
       "additional_capture_count": 19,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207",
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
@@ -1121,6 +1266,7 @@
       "primary_capture": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231"
       ],
@@ -1138,6 +1284,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231"
       ],
@@ -1155,6 +1302,7 @@
       "primary_capture": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231"
       ],
@@ -1172,6 +1320,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231"
       ],
@@ -1189,6 +1338,7 @@
       "primary_capture": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
@@ -1207,6 +1357,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
       "additional_capture_count": 19,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -1230,6 +1381,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -1249,6 +1401,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/ChecklistBindingSettings.tsx#ChecklistBindingSettings:ChecklistBindingSettings:18",
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207"
@@ -1267,6 +1420,7 @@
       "primary_capture": "output/playwright/r5-global-default-responsive/baseline/template-actions-1440.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -1290,6 +1444,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207"
       ],
@@ -1307,6 +1462,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-design-system.png",
       "additional_capture_count": 7,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -1327,6 +1483,7 @@
       "primary_capture": "output/playwright/r5-card-impact-selection/baseline/desktop-impact-editor.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114"
@@ -1348,6 +1505,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#ImpactEvidenceEditor:ImpactEvidenceEditor:123"
       ],
@@ -1365,6 +1523,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#ImpactEvidenceEditor:ImpactEvidenceEditor:123"
       ],
@@ -1382,6 +1541,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -1406,6 +1566,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31",
         "ui_components:community:frontend/src/components/code-traceability/CardResumePanel.tsx#CardResumePanel:CardResumePanel:8"
@@ -1427,6 +1588,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardLedgerPanel.tsx#CardLedgerPanel:CardLedgerPanel:9"
       ],
@@ -1446,6 +1608,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardProgressPanel.tsx#CardProgressPanel:CardProgressPanel:9"
       ],
@@ -1465,6 +1628,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/code-traceability/CardProgressHistory.tsx#CardProgressHistory:CardProgressHistory:6",
@@ -1485,6 +1649,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardProgressPanel.tsx#CardProgressPanel:CardProgressPanel:9"
       ],
@@ -1506,6 +1671,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461"
       ],
@@ -1523,6 +1689,7 @@
       "primary_capture": "output/playwright/r5-code-evidence/baseline/refinement-code-evidence.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementCodeEvidenceTabContent:RefinementCodeEvidenceTabContent:940"
       ],
@@ -1548,6 +1715,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461"
       ],
@@ -1569,6 +1737,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#EvidenceCard::95"
       ],
@@ -1586,6 +1755,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidencePanel:DeliveryEvidencePanel:33",
         "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageContent::117"
@@ -1611,6 +1781,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidenceDetails:DeliveryEvidenceDetails:107",
@@ -1629,6 +1800,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidenceDetails:DeliveryEvidenceDetails:107"
       ],
@@ -1646,6 +1818,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidenceDetails:DeliveryEvidenceDetails:107"
       ],
@@ -1663,6 +1836,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -1678,6 +1852,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Actions::64",
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Entry::78"
@@ -1698,6 +1873,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88",
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssues:DeliveryReadinessIssues:169"
@@ -1718,6 +1894,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssues:DeliveryReadinessIssues:169",
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryIssuesTable.tsx#TaskDeliveryIssuesTable:TaskDeliveryIssuesTable:42"
@@ -1742,6 +1919,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx#DeliveryReadinessPanel:DeliveryReadinessPanel:11"
       ],
@@ -1762,6 +1940,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88"
       ],
@@ -1784,6 +1963,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88",
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Entry::78"
@@ -1802,6 +1982,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88",
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Entry::78"
@@ -1822,6 +2003,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Action::47",
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88",
@@ -1842,6 +2024,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidenceDetails:DeliveryEvidenceDetails:107"
       ],
@@ -1862,6 +2045,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx#DeliveryReadinessPanel:DeliveryReadinessPanel:11",
         "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44"
@@ -1882,6 +2066,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#DeliveryReadinessView:DeliveryReadinessView:48"
       ],
@@ -1899,6 +2084,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -1916,6 +2102,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidencePanel:DeliveryEvidencePanel:33"
       ],
@@ -1937,6 +2124,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#MatrixRow::106"
       ],
@@ -1954,6 +2142,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -1976,6 +2165,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#EvidenceMatrixPanel:EvidenceMatrixPanel:203"
       ],
@@ -1997,6 +2187,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31"
       ],
@@ -2016,6 +2207,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#ImplementationTargetsPanel:ImplementationTargetsPanel:800"
       ],
@@ -2033,6 +2225,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#ImplementationTargetsPanel:ImplementationTargetsPanel:800"
       ],
@@ -2050,6 +2243,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -2074,6 +2268,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#TargetCard::382"
       ],
@@ -2091,6 +2286,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#ImplementationTargetsPanel:ImplementationTargetsPanel:800"
       ],
@@ -2112,6 +2308,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41"
       ],
@@ -2129,6 +2326,7 @@
       "primary_capture": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461",
         "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#EvidenceMatrixPanel:EvidenceMatrixPanel:203",
@@ -2152,6 +2350,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461"
       ],
@@ -2171,6 +2370,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/SourceContextOverview.tsx#SourceContextOverview:SourceContextOverview:140"
       ],
@@ -2188,6 +2388,7 @@
       "primary_capture": "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461",
         "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#ImplementationTargetsPanel:ImplementationTargetsPanel:800"
@@ -2206,6 +2407,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31"
       ],
@@ -2225,6 +2427,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryIssuesTable.tsx#TaskDeliveryIssuesTable:TaskDeliveryIssuesTable:42"
       ],
@@ -2242,6 +2445,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx#TaskDeliveryDiagnosis:TaskDeliveryDiagnosis:9"
       ],
@@ -2262,6 +2466,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#TaskDeliveryMatrix:TaskDeliveryMatrix:51"
       ],
@@ -2279,6 +2484,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#TaskDeliveryMatrix:TaskDeliveryMatrix:51"
       ],
@@ -2296,6 +2502,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#TaskDeliveryMatrix:TaskDeliveryMatrix:51"
       ],
@@ -2313,6 +2520,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31"
       ],
@@ -2334,6 +2542,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31",
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidenceDetails:DeliveryEvidenceDetails:107",
@@ -2356,6 +2565,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/TaskRequirementControl.tsx#TaskRequirementControl:TaskRequirementControl:27"
       ],
@@ -2373,6 +2583,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -2388,6 +2599,7 @@
       "primary_capture": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#EvidenceCard::95",
         "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#MatrixRow::106",
@@ -2409,6 +2621,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#EvidenceCard::95",
         "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#MatrixRow::106",
@@ -2430,6 +2643,7 @@
       "primary_capture": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41"
       ],
@@ -2447,6 +2661,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461",
         "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#EvidenceMatrixPanel:EvidenceMatrixPanel:203"
@@ -2465,6 +2680,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/CardLedgerPanel.tsx#CardLedgerPanel:CardLedgerPanel:9",
         "ui_components:community:frontend/src/components/code-traceability/CardLedgerPanel.tsx#LedgerPage::28",
@@ -2486,6 +2702,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidenceDetails:DeliveryEvidenceDetails:107"
       ],
@@ -2503,6 +2720,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
@@ -2526,6 +2744,7 @@
       "primary_capture": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
       "additional_capture_count": 11,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/export/EntityExportButton.tsx#EntityExportButton:EntityExportButton:18"
       ],
@@ -2548,6 +2767,7 @@
       "primary_capture": "output/playwright/r5-entity-export/baseline/preview-story-390.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118"
       ],
@@ -2565,6 +2785,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118"
       ],
@@ -2582,6 +2803,7 @@
       "primary_capture": "output/playwright/r5-help-context-guide/baseline/desktop-guided-help.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#GuidedHelpProvider:GuidedHelpProvider:83"
       ],
@@ -2599,6 +2821,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#GuidedHelpRoot::50"
       ],
@@ -2618,6 +2841,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307"
       ],
@@ -2635,6 +2859,7 @@
       "primary_capture": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
       ],
@@ -2658,6 +2883,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307"
       ],
@@ -2675,6 +2901,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307"
       ],
@@ -2692,6 +2919,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
       ],
@@ -2709,6 +2937,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
       ],
@@ -2726,6 +2955,7 @@
       "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
       ],
@@ -2748,6 +2978,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SemanticMetricCard::185"
       ],
@@ -2765,6 +2996,7 @@
       "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651"
       ],
@@ -2782,6 +3014,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651"
       ],
@@ -2801,6 +3034,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651"
       ],
@@ -2818,6 +3052,7 @@
       "primary_capture": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-guidelines.png",
       "additional_capture_count": 13,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -2843,6 +3078,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207",
         "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31",
@@ -2877,6 +3113,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -2892,6 +3129,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818"
       ],
@@ -2909,6 +3147,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-help.png",
       "additional_capture_count": 23,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -2929,6 +3168,7 @@
       "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91"
       ],
@@ -2946,6 +3186,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#QATab:QATab:627"
       ],
@@ -2965,6 +3206,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#QATab:QATab:627"
       ],
@@ -2984,6 +3226,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970"
       ],
@@ -3001,6 +3244,7 @@
       "primary_capture": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png",
       "additional_capture_count": 5,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
         "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
@@ -3042,6 +3286,7 @@
       "primary_capture": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970"
       ],
@@ -3061,6 +3306,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970"
       ],
@@ -3084,6 +3330,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -3099,6 +3346,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970"
       ],
@@ -3116,6 +3364,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970"
       ],
@@ -3135,6 +3384,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/ideation-references.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970"
       ],
@@ -3157,6 +3407,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/ideation-references.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#IdeationReferencesPanel:IdeationReferencesPanel:218"
       ],
@@ -3174,6 +3425,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/ideation-references.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#IdeationReferencesPanel:IdeationReferencesPanel:218"
       ],
@@ -3191,6 +3443,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#IdeationReferencesPanel:IdeationReferencesPanel:218"
       ],
@@ -3210,6 +3463,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/ideation-references.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#IdeationReferencesPanel:IdeationReferencesPanel:218"
       ],
@@ -3227,6 +3481,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png",
       "additional_capture_count": 17,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24"
       ],
@@ -3255,6 +3510,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -3270,6 +3526,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91"
       ],
@@ -3287,6 +3544,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#CardResourcesPanel:CardResourcesPanel:197"
       ],
@@ -3307,6 +3565,7 @@
       "primary_capture": "output/playwright/r5-card-collaboration/baseline/desktop-activity.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3326,6 +3585,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3343,6 +3603,7 @@
       "primary_capture": "output/playwright/r5-kanban-preservation/baseline/bug-origin.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3363,6 +3624,7 @@
       "primary_capture": "output/playwright/r5-kanban-preservation/baseline/test-scenario.png",
       "additional_capture_count": 16,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
         "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39"
@@ -3416,6 +3678,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773"
       ],
@@ -3436,6 +3699,7 @@
       "primary_capture": "output/playwright/r5-card-collaboration/baseline/desktop-comments.png",
       "additional_capture_count": 5,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3458,6 +3722,7 @@
       "primary_capture": "output/playwright/r5-card-collaboration/baseline/desktop-dependencies.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3475,6 +3740,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3495,6 +3761,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3512,6 +3779,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773",
@@ -3534,6 +3802,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698"
@@ -3552,6 +3821,7 @@
       "primary_capture": "output/playwright/r5-card-collaboration/baseline/desktop-qa.png",
       "additional_capture_count": 5,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3574,6 +3844,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698"
@@ -3592,6 +3863,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3613,6 +3885,7 @@
       "primary_capture": "output/playwright/r5-kanban-preservation/baseline/test-scenario.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3632,6 +3905,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970"
       ],
@@ -3651,6 +3925,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970"
       ],
@@ -3670,6 +3945,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3692,6 +3968,7 @@
       "primary_capture": "output/playwright/r5-knowledge-resources/baseline/card-attachments.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#CardResourcesPanel:CardResourcesPanel:197"
       ],
@@ -3709,6 +3986,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3734,6 +4012,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845"
       ],
@@ -3751,6 +4030,7 @@
       "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114"
       ],
@@ -3770,6 +4050,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png",
       "additional_capture_count": 17,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24"
       ],
@@ -3796,6 +4077,7 @@
       "primary_capture": "output/playwright/r5-kanban-preservation/baseline/card-types-filter.png",
       "additional_capture_count": 4,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumn:KanbanColumn:107"
       ],
@@ -3817,6 +4099,7 @@
       "primary_capture": "output/playwright/r5-kanban-preservation/baseline/card-types-filter.png",
       "additional_capture_count": 16,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
         "ui_components:community:frontend/src/components/kanban/KanbanColumnPage.tsx#KanbanColumnPage:KanbanColumnPage:37"
@@ -3837,6 +4120,7 @@
       "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114"
       ],
@@ -3857,6 +4141,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/LearningCapturePanel.tsx#LearningCapturePanel:LearningCapturePanel:38"
       ],
@@ -3877,6 +4162,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3896,6 +4182,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/LearningCapturePanel.tsx#CaptureEditor::47"
       ],
@@ -3913,6 +4200,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/LearningCaptureSelector.tsx#LearningCaptureSelector:LearningCaptureSelector:5"
       ],
@@ -3930,6 +4218,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970"
       ],
@@ -3949,6 +4238,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/LearningCapturePanel.tsx#CaptureEditor::47",
         "ui_components:community:frontend/src/components/kanban/LearningSubmissionEditor.tsx#SubmissionFields::26"
@@ -3967,6 +4257,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -3986,6 +4277,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/LearningSubmissionEditor.tsx#LearningSubmissionEditor:LearningSubmissionEditor:9"
       ],
@@ -4005,6 +4297,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathBRemediationPanel:PathBRemediationPanel:78"
       ],
@@ -4022,6 +4315,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -4042,6 +4336,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathBRemediationPanel:PathBRemediationPanel:78"
       ],
@@ -4059,6 +4354,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -4078,6 +4374,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/CandidateDecisionPanel.tsx#CandidateDecisionPanel:CandidateDecisionPanel:71"
       ],
@@ -4095,6 +4392,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4115,6 +4413,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/CandidateDecisionPanel.tsx#CandidateDecisionPanel:CandidateDecisionPanel:71"
       ],
@@ -4132,6 +4431,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#CognitiveActionCenterView:CognitiveActionCenterView:140"
       ],
@@ -4152,6 +4452,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -4171,6 +4472,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143"
       ],
@@ -4190,6 +4492,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ReadinessCard::619"
       ],
@@ -4209,6 +4512,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44",
         "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
@@ -4229,6 +4533,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png",
       "additional_capture_count": 8,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -4248,6 +4553,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -4267,6 +4573,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#GlobalSearchView:GlobalSearchView:177"
       ],
@@ -4284,6 +4591,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -4303,6 +4611,7 @@
       "primary_capture": "output/playwright/r5-sigma-interactions/tag/sigma-force-layout.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -4324,6 +4633,7 @@
       "primary_capture": "output/playwright/r5-kg-cold-visual/baseline/desktop-knowledge-graph.png",
       "additional_capture_count": 8,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -4343,6 +4653,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#CountsRow::272"
       ],
@@ -4360,6 +4671,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4379,6 +4691,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4396,6 +4709,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4413,6 +4727,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4430,6 +4745,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4449,6 +4765,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4475,6 +4792,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4492,6 +4810,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4509,6 +4828,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47"
       ],
@@ -4526,6 +4846,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#ItemList::426"
       ],
@@ -4543,6 +4864,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4562,6 +4884,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4579,6 +4902,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthOverview:KGHealthOverview:6"
       ],
@@ -4598,6 +4922,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4618,6 +4943,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#CanonicalDebtCard::711",
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCard::631",
@@ -4641,6 +4967,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4658,6 +4985,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4675,6 +5003,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4695,6 +5024,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4712,6 +5042,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4732,6 +5063,7 @@
       "primary_capture": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -4765,6 +5097,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4785,6 +5118,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#CanonicalDebtCard::711",
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCard::631",
@@ -4806,6 +5140,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4823,6 +5158,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4843,6 +5179,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4860,6 +5197,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57"
       ],
@@ -4880,6 +5218,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHelpContent.tsx#KG_HELP_SECTIONS:KG_HELP_SECTIONS:254"
       ],
@@ -4897,6 +5236,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/KGHelpContent.tsx#ConnectionTypesCatalog::84",
@@ -4915,6 +5255,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHelpContent.tsx#KG_HELP_SECTIONS:KG_HELP_SECTIONS:254"
       ],
@@ -4932,6 +5273,7 @@
       "primary_capture": "output/playwright/r5-root-frontend/tag/graph-help.png",
       "additional_capture_count": 4,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#EmptyState:EmptyState:10",
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
@@ -4952,6 +5294,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/GlobalKGActivityIndicator.tsx#GlobalKGActivityIndicator:GlobalKGActivityIndicator:28"
       ],
@@ -4971,6 +5314,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGQueueProgressToast.tsx#KGQueueProgressToast:KGQueueProgressToast:14"
       ],
@@ -4988,6 +5332,7 @@
       "primary_capture": "output/playwright/r5-kg-cold-visual/baseline/desktop-knowledge-graph.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/AuditLogView.tsx#AuditLogView:AuditLogView:22",
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
@@ -5006,6 +5351,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -5023,6 +5369,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -5040,6 +5387,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png",
       "additional_capture_count": 9,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -5071,6 +5419,7 @@
       "primary_capture": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156",
         "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
@@ -5092,6 +5441,7 @@
       "primary_capture": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31"
       ],
@@ -5111,6 +5461,7 @@
       "primary_capture": "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156",
         "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35"
@@ -5132,6 +5483,7 @@
       "primary_capture": "output/playwright/r5-sigma-interactions/tag/sigma-node-preview.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvas:GraphCanvas:153"
       ],
@@ -5152,6 +5504,7 @@
       "primary_capture": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#NodeDetailPanel:NodeDetailPanel:42",
         "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28"
@@ -5172,6 +5525,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9"
       ],
@@ -5189,6 +5543,7 @@
       "primary_capture": "output/playwright/r5-sigma-interactions/tag/sigma-tooltip.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvas:GraphCanvas:153"
       ],
@@ -5206,6 +5561,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156"
       ],
@@ -5223,6 +5579,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143",
         "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#WaiverForm::894",
@@ -5244,6 +5601,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#NodeDetailPanel:NodeDetailPanel:42",
         "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28",
@@ -5263,6 +5621,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/GraphControlsPanel.tsx#GraphControlsPanel:GraphControlsPanel:95"
       ],
@@ -5280,6 +5639,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvas:GraphCanvas:153"
       ],
@@ -5297,6 +5657,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#SquareShape:SquareShape:66"
@@ -5314,6 +5675,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#SquareShape:SquareShape:66"
@@ -5331,6 +5693,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#DiamondShape:DiamondShape:159"
@@ -5348,6 +5711,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#DiamondShape:DiamondShape:159"
@@ -5365,6 +5729,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#OctagonShape:OctagonShape:131"
@@ -5382,6 +5747,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#HexagonShape:HexagonShape:106"
@@ -5399,6 +5765,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#RoundedRectShape:RoundedRectShape:48"
@@ -5416,6 +5783,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#CircleShape:CircleShape:85"
@@ -5433,6 +5801,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#RoundedRectShape:RoundedRectShape:48"
@@ -5450,6 +5819,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -5465,6 +5835,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#RoundedRectShape:RoundedRectShape:48"
@@ -5482,6 +5853,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#SquareShape:SquareShape:66"
@@ -5499,6 +5871,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/nodes/EntityNode.tsx#EntityNodeImpl::9"
       ],
@@ -5516,6 +5889,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/nodes/AssumptionNode.tsx#AssumptionNodeImpl::9",
         "ui_components:community:frontend/src/components/knowledge/nodes/BugNode.tsx#BugNodeImpl::9"
@@ -5534,6 +5908,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/nodes/CriterionNode.tsx#CriterionNodeImpl::9"
       ],
@@ -5551,6 +5926,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/nodes/ConstraintNode.tsx#ConstraintNodeImpl::9"
       ],
@@ -5568,6 +5944,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/nodes/DecisionNode.tsx#DecisionNodeImpl::9",
         "ui_components:community:frontend/src/components/knowledge/nodes/LearningNode.tsx#LearningNodeImpl::9",
@@ -5587,6 +5964,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/nodes/APIContractNode.tsx#APIContractNodeImpl::9",
         "ui_components:community:frontend/src/components/knowledge/nodes/AlternativeNode.tsx#AlternativeNodeImpl::9",
@@ -5606,6 +5984,7 @@
       "primary_capture": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-agents-key-setup.png",
       "additional_capture_count": 23,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5627,6 +6006,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91"
       ],
@@ -5644,6 +6024,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5661,6 +6042,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png",
       "additional_capture_count": 59,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5689,6 +6071,7 @@
       "primary_capture": "output/playwright/r5-metrics-panel/baseline/desktop-settings.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154",
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
@@ -5707,6 +6090,7 @@
       "primary_capture": "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png",
       "additional_capture_count": 1,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -5722,6 +6106,7 @@
       "primary_capture": "output/playwright/r5-installed-visual-current/baseline/light/desktop-dark-board.png",
       "additional_capture_count": 7,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49"
       ],
@@ -5739,6 +6124,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
       "additional_capture_count": 8,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5758,6 +6144,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5782,6 +6169,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75"
       ],
@@ -5799,6 +6187,7 @@
       "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5821,6 +6210,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#STEPS::9"
       ],
@@ -5838,6 +6228,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75"
       ],
@@ -5855,6 +6246,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#Pill::45"
@@ -5872,6 +6264,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75"
       ],
@@ -5889,6 +6282,7 @@
       "primary_capture": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -5908,6 +6302,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75"
       ],
@@ -5925,6 +6320,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91"
       ],
@@ -5942,6 +6338,7 @@
       "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91",
         "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31"
@@ -5962,6 +6359,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/permissions/PermissionFlagsEditor.tsx#PermissionFlagsEditor:PermissionFlagsEditor:85"
       ],
@@ -5981,6 +6379,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/permissions/PermissionFlagsEditor.tsx#PermissionTreeRows::164"
       ],
@@ -5998,6 +6397,7 @@
       "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34"
       ],
@@ -6018,6 +6418,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31",
         "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetCard::240"
@@ -6036,6 +6437,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34"
       ],
@@ -6056,6 +6458,7 @@
       "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
       ],
@@ -6077,6 +6480,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#AssessmentCard::499",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
@@ -6097,6 +6501,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6114,6 +6519,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/ActionablePinpoint.tsx#ActionablePinpoint:ActionablePinpoint:96"
       ],
@@ -6131,6 +6537,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6153,6 +6560,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6170,6 +6578,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#AssessmentCard::499",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#Findings::683",
@@ -6191,6 +6600,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6208,6 +6618,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#AssessmentCard::499",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#Findings::683"
@@ -6226,6 +6637,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6246,6 +6658,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6263,6 +6676,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6280,6 +6694,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
@@ -6323,6 +6738,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6340,6 +6756,7 @@
       "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6357,6 +6774,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6376,6 +6794,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6393,6 +6812,7 @@
       "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6410,6 +6830,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239"
       ],
@@ -6429,6 +6850,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -6444,6 +6866,7 @@
       "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394"
@@ -6462,6 +6885,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394"
@@ -6480,6 +6904,7 @@
       "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#PolicyWaiverPanel:PolicyWaiverPanel:547"
       ],
@@ -6501,6 +6926,7 @@
       "primary_capture": "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
       "additional_capture_count": 1,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#DialogFrame::283",
@@ -6520,6 +6946,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394"
@@ -6538,6 +6965,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#WaiverRow::371"
       ],
@@ -6555,6 +6983,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#WaiverHistory::146",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#WaiverRow::371"
@@ -6573,6 +7002,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
       ],
@@ -6595,6 +7025,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#WaiverRow::371"
       ],
@@ -6615,6 +7046,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#PolicyWaiverPanel:PolicyWaiverPanel:547"
       ],
@@ -6636,6 +7068,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewCard:QualityGatePreviewCard:41"
       ],
@@ -6653,6 +7086,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115"
       ],
@@ -6672,6 +7106,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewCard:QualityGatePreviewCard:41"
@@ -6689,6 +7124,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962"
       ],
@@ -6706,6 +7142,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962"
       ],
@@ -6725,6 +7162,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962"
       ],
@@ -6742,6 +7180,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
@@ -6773,6 +7212,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962"
       ],
@@ -6790,6 +7230,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962"
       ],
@@ -6807,6 +7248,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
         "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
@@ -6828,6 +7270,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualitySummaryBadges.tsx#QualitySummaryBadges:QualitySummaryBadges:79"
       ],
@@ -6845,6 +7288,7 @@
       "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65"
       ],
@@ -6864,6 +7308,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModal:CreateRefinementModal:88"
       ],
@@ -6881,6 +7326,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#QATab:QATab:528"
       ],
@@ -6900,6 +7346,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#QATab:QATab:528"
       ],
@@ -6919,6 +7366,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -6936,6 +7384,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -6953,6 +7402,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -6976,6 +7426,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -6996,6 +7447,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementCodeEvidenceTabContent:RefinementCodeEvidenceTabContent:940"
       ],
@@ -7013,6 +7465,7 @@
       "primary_capture": "output/playwright/r5-refinement-detail/baseline/desktop-details.png",
       "additional_capture_count": 11,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
         "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
@@ -7030,6 +7483,7 @@
         "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#RefinementReferencesPanel:RefinementReferencesPanel:132",
         "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#RefinementToSummary:RefinementToSummary:88",
         "ui_components:community:frontend/src/components/refinements/RefinementResourcesPanel.tsx#RefinementResourcesPanel:RefinementResourcesPanel:162",
+        "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#ResearchDecisionPanel:ResearchDecisionPanel:525",
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70",
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251",
         "ui_components:community:frontend/src/components/shared/AmbiguityGateSkipToggle.tsx#AmbiguityGateSkipToggle:AmbiguityGateSkipToggle:15",
@@ -7053,6 +7507,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -7068,6 +7523,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -7087,6 +7543,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/refinement-derived-spec.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -7108,6 +7565,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -7127,6 +7585,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/refinement-derived-spec.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#RefinementReferencesPanel:RefinementReferencesPanel:132",
         "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#RefinementToSummary:RefinementToSummary:88"
@@ -7147,6 +7606,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementResourcesPanel.tsx#RefinementResourcesPanel:RefinementResourcesPanel:162"
       ],
@@ -7166,6 +7626,7 @@
       "primary_capture": "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png",
       "additional_capture_count": 2,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
       ],
@@ -7190,6 +7651,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png",
       "additional_capture_count": 17,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24"
       ],
@@ -7218,6 +7680,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -7232,7 +7695,8 @@
       "jsx_sites": 5,
       "primary_capture": null,
       "additional_capture_count": 0,
-      "direct_screen_path": false,
+      "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#ResearchDecisionPanel:ResearchDecisionPanel:525"
       ],
@@ -7249,7 +7713,8 @@
       "jsx_sites": 42,
       "primary_capture": null,
       "additional_capture_count": 0,
-      "direct_screen_path": false,
+      "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#ResearchDecisionPanel:ResearchDecisionPanel:525"
       ],
@@ -7266,8 +7731,11 @@
       "jsx_sites": 79,
       "primary_capture": "output/playwright/r5-brownfield/baseline/research-decision-history.png",
       "additional_capture_count": 0,
-      "direct_screen_path": false,
-      "callers": [],
+      "direct_screen_path": true,
+      "application_path": true,
+      "callers": [
+        "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
+      ],
       "children": [
         "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#DecisionNotes::253",
         "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#Editor::284"
@@ -7285,6 +7753,7 @@
       "primary_capture": "output/playwright/r5-knowledge-resources/baseline/card-knowledge.png",
       "additional_capture_count": 6,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#KnowledgeTab::303",
         "ui_components:community:frontend/src/components/kanban/CardKnowledgeTab.tsx#CardKnowledgeTab:CardKnowledgeTab:93",
@@ -7307,6 +7776,7 @@
       "primary_capture": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#CardResourcesPanel:CardResourcesPanel:197",
@@ -7329,6 +7799,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -7344,6 +7815,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/resources/ResourceGateDisclosure.tsx#ResourceGateDisclosure:ResourceGateDisclosure:19"
       ],
@@ -7361,6 +7833,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -7376,6 +7849,7 @@
       "primary_capture": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-list.png",
       "additional_capture_count": 47,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
         "ui_components:community:frontend/src/components/kanban/KanbanColumnPage.tsx#KanbanColumnPage:KanbanColumnPage:37",
@@ -7398,6 +7872,7 @@
       "primary_capture": "output/playwright/r5-entity-export/baseline/settings-spec-1440.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
@@ -7427,6 +7902,7 @@
       "primary_capture": "output/playwright/r5-entity-export/baseline/preview-spec-390.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
@@ -7454,6 +7930,7 @@
       "primary_capture": "output/playwright/r5-native-activity/tag/native-spec-activity.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/shared/ActivityLogList.tsx#ActivityLogList:ActivityLogList:133",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#HistoryTab::833"
@@ -7472,6 +7949,7 @@
       "primary_capture": "output/playwright/r5-native-activity/tag/native-card-activity.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ActivityTab::4537"
       ],
@@ -7491,6 +7969,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
@@ -7509,6 +7988,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetails:CancellationDetails:104"
       ],
@@ -7528,6 +8008,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
@@ -7550,6 +8031,7 @@
       "primary_capture": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
@@ -7571,6 +8053,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ChoiceAnswerForm::552",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ChoiceOptionsDisplay::527",
@@ -7597,6 +8080,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#QATab:QATab:627",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ChoiceBoardRenderer::4625",
@@ -7620,6 +8104,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239",
@@ -7640,6 +8125,7 @@
       "primary_capture": "output/playwright/r5-help-context-guide/baseline/desktop-context-selector.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967"
@@ -7661,6 +8147,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239",
         "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#PolicyWaiverPanel:PolicyWaiverPanel:547"
@@ -7679,6 +8166,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
@@ -7699,6 +8187,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
@@ -7719,6 +8208,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBar::368",
         "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58"
@@ -7737,6 +8227,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111"
       ],
@@ -7754,6 +8245,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70",
         "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModal:StoryModal:92"
@@ -7772,6 +8264,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75",
         "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetCard::240"
@@ -7790,6 +8283,7 @@
       "primary_capture": "output/playwright/r5-installed-visual-current/baseline/light/desktop-design-system.png",
       "additional_capture_count": 10,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207",
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75",
@@ -7809,6 +8303,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardKnowledgeTab.tsx#CardKnowledgeTab:CardKnowledgeTab:93",
         "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44",
@@ -7828,6 +8323,7 @@
       "primary_capture": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help-bug.png",
       "additional_capture_count": 11,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85",
         "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818",
@@ -7860,6 +8356,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/shared/MarkdownContent.tsx#MarkdownContent:MarkdownContent:84"
       ],
@@ -7877,6 +8374,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#QATab:QATab:627",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#QATab:QATab:528",
@@ -7896,6 +8394,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ExecutionReportsPanel:ExecutionReportsPanel:2996",
@@ -7918,6 +8417,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
@@ -7936,6 +8436,7 @@
       "primary_capture": "output/playwright/r5-board-stage-states/baseline/desktop-stories-loading.png",
       "additional_capture_count": 7,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154",
         "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365",
@@ -7972,6 +8473,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -7987,6 +8489,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/shared/PulseToaster.tsx#PulseToaster:PulseToaster:325"
       ],
@@ -8004,6 +8507,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -8023,6 +8527,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
         "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44",
@@ -8043,6 +8548,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
@@ -8064,6 +8570,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -8079,6 +8586,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
         "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
@@ -8099,6 +8607,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#CandidateDetails::27"
@@ -8116,6 +8625,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#ArchitectureCandidatesPanel:ArchitectureCandidatesPanel:67"
       ],
@@ -8133,6 +8643,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ArchitectureClassificationsPanel.tsx#ClassificationWorkspace::96"
       ],
@@ -8152,6 +8663,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8171,6 +8683,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ArchitectureClassificationsPanel.tsx#ArchitectureClassificationsPanel:ArchitectureClassificationsPanel:92"
       ],
@@ -8191,6 +8704,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ArchitectureClassificationsPanel.tsx#ClassificationWorkspace::96"
       ],
@@ -8210,6 +8724,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ArchitectureClassificationAuthoring.tsx#ArchitectureClassificationAuthoring:ArchitectureClassificationAuthoring:54",
         "ui_components:community:frontend/src/components/specs/ArchitectureClassificationsPanel.tsx#ReviewDetails::20"
@@ -8228,6 +8743,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8247,6 +8763,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTab:ContractsTab:87"
       ],
@@ -8267,6 +8784,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabEditor::91"
       ],
@@ -8284,6 +8802,7 @@
       "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111"
       ],
@@ -8303,6 +8822,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModal:CreateSpecModal:87"
       ],
@@ -8320,6 +8840,7 @@
       "primary_capture": "output/playwright/r5-spec-planning-editors/baseline/desktop-criterion.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/CriterionVerificationPanel.tsx#CriterionVerificationDetails:CriterionVerificationDetails:143"
       ],
@@ -8337,6 +8858,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8356,6 +8878,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56"
       ],
@@ -8373,6 +8896,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56"
       ],
@@ -8390,6 +8914,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/DecisionReviewSection.tsx#DecisionReviewSection:DecisionReviewSection:43"
       ],
@@ -8407,6 +8932,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56"
       ],
@@ -8426,6 +8952,7 @@
       "primary_capture": "output/playwright/r5-spec-verification-editors/baseline/desktop-decision-verification.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56"
       ],
@@ -8443,6 +8970,7 @@
       "primary_capture": "output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8462,6 +8990,7 @@
       "primary_capture": "output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTab:DecisionsTab:52"
       ],
@@ -8487,6 +9016,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestEvidenceTab:TestEvidenceTab:3198",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291"
@@ -8505,6 +9035,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8524,6 +9055,7 @@
       "primary_capture": "output/playwright/r5-spec-requirement-editors/baseline/desktop-integration.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTab:IntegrationRequirementsTab:84"
       ],
@@ -8544,6 +9076,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabEditor::88"
       ],
@@ -8561,6 +9094,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8583,6 +9117,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/KGValidationTab.tsx#KGValidationTab:KGValidationTab:32"
       ],
@@ -8600,6 +9135,7 @@
       "primary_capture": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
         "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#CardResourcesPanel:CardResourcesPanel:197",
@@ -8621,6 +9157,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabEditor::78"
       ],
@@ -8638,6 +9175,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8657,6 +9195,7 @@
       "primary_capture": "output/playwright/r5-spec-requirement-editors/baseline/desktop-observability.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTab:ObservabilityRequirementsTab:74"
       ],
@@ -8677,6 +9216,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -8692,6 +9232,7 @@
       "primary_capture": "output/playwright/r5-spec-planning-editors/baseline/desktop-project-node.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureWorkspace::397"
       ],
@@ -8711,6 +9252,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#NodeEditorForm::1202"
       ],
@@ -8728,6 +9270,7 @@
       "primary_capture": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureWorkspace::397"
       ],
@@ -8745,6 +9288,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
@@ -8763,6 +9307,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339"
       ],
@@ -8780,6 +9325,7 @@
       "primary_capture": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8799,6 +9345,7 @@
       "primary_capture": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureTab:ProjectStructureTab:393"
       ],
@@ -8819,6 +9366,7 @@
       "primary_capture": "output/playwright/r5-spec-planning-editors/baseline/desktop-qualification.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/RequirementVerificationPanel.tsx#RequirementVerificationContent::197"
       ],
@@ -8836,6 +9384,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/RequirementVerificationPanel.tsx#RequirementVerificationPanel:RequirementVerificationPanel:192"
       ],
@@ -8855,6 +9404,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8874,6 +9424,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -8893,6 +9444,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTab:RulesTab:21"
       ],
@@ -8912,6 +9464,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291"
       ],
@@ -8931,6 +9484,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestEvidenceTab:TestEvidenceTab:3198",
@@ -8951,6 +9505,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ScenarioVerificationMethodEditor.tsx#ScenarioVerificationMethodEditor:ScenarioVerificationMethodEditor:10"
       ],
@@ -8968,6 +9523,7 @@
       "primary_capture": "output/playwright/r5-spec-verification-editors/baseline/desktop-scenario-method.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291"
       ],
@@ -8987,6 +9543,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
       ],
@@ -9006,6 +9563,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabEditor::91",
         "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56",
@@ -9028,6 +9586,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageContent::117",
         "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#Meter::77"
@@ -9046,6 +9605,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#SpecCoveragePanel:SpecCoveragePanel:112"
       ],
@@ -9071,6 +9631,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageContent::117"
       ],
@@ -9090,6 +9651,7 @@
       "primary_capture": "output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-desktop.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9110,6 +9672,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDecompositionPanel.tsx#SpecDecompositionPanel:SpecDecompositionPanel:7",
         "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133"
@@ -9128,6 +9691,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDecompositionPanel.tsx#SpecDecompositionPanel:SpecDecompositionPanel:7"
       ],
@@ -9147,6 +9711,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
       ],
@@ -9168,6 +9733,7 @@
       "primary_capture": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812"
       ],
@@ -9187,6 +9753,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#AddDependencyDialog::302",
         "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#RemoveDependencyDialog::540"
@@ -9205,6 +9772,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/spec-prerequisite-link.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812"
       ],
@@ -9222,6 +9790,7 @@
       "primary_capture": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812"
       ],
@@ -9241,6 +9810,7 @@
       "primary_capture": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-panel.png",
       "additional_capture_count": 3,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9260,6 +9830,7 @@
       "primary_capture": "output/playwright/r5-cross-reference/baseline/spec-prerequisite-link.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesTab:SpecDependenciesTab:808"
       ],
@@ -9283,6 +9854,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#SpecDetailView::327",
         "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#SpecReference::167",
@@ -9304,6 +9876,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9323,6 +9896,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#QATab:QATab:962"
       ],
@@ -9342,6 +9916,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#QATab:QATab:962"
       ],
@@ -9361,6 +9936,7 @@
       "primary_capture": "output/playwright/r5-native-activity/tag/native-spec-activity.png",
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9380,6 +9956,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9403,6 +9980,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -9418,6 +9996,7 @@
       "primary_capture": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
       "additional_capture_count": 8,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
         "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
@@ -9474,6 +10053,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9499,6 +10079,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
       ],
@@ -9518,6 +10099,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
       ],
@@ -9537,6 +10119,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationHistoryPanel.tsx#ValidationRecord::204"
       ],
@@ -9554,6 +10137,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationHistoryPanel.tsx#ValidationRecord::204"
       ],
@@ -9571,6 +10155,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
       ],
@@ -9590,6 +10175,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationHistoryPanel.tsx#SpecValidationHistoryPanel:SpecValidationHistoryPanel:36"
       ],
@@ -9611,6 +10197,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
       ],
@@ -9630,6 +10217,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9663,6 +10251,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -9678,6 +10267,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png",
       "additional_capture_count": 17,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24"
       ],
@@ -9707,6 +10297,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133"
       ],
@@ -9724,6 +10315,7 @@
       "primary_capture": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9745,6 +10337,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9764,6 +10357,7 @@
       "primary_capture": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical.png",
       "additional_capture_count": 5,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/TechnicalRequirementsTab.tsx#TechnicalRequirementsTab:TechnicalRequirementsTab:29"
       ],
@@ -9783,6 +10377,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/TestScenarioPolicyCompliance.tsx#TestScenarioPolicyCompliance:TestScenarioPolicyCompliance:84"
       ],
@@ -9803,6 +10398,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291"
       ],
@@ -9822,6 +10418,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291"
       ],
@@ -9839,6 +10436,7 @@
       "primary_capture": "output/playwright/r5-spec-requirement-editors/baseline/desktop-functional.png",
       "additional_capture_count": 1,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263"
       ],
@@ -9856,6 +10454,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
         "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133"
@@ -9874,6 +10473,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestEvidenceTab:TestEvidenceTab:3198",
         "ui_components:community:frontend/src/components/specs/ScenarioReceiptDetails.tsx#ScenarioReceiptDetails:ScenarioReceiptDetails:7",
@@ -9893,6 +10493,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/VerificationReportSubmission.tsx#VerificationReportSubmission:VerificationReportSubmission:10"
       ],
@@ -9910,6 +10511,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/specs/TestScenarioPolicyCompliance.tsx#ScenarioPolicySurface::88"
       ],
@@ -9929,6 +10531,7 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
       "additional_capture_count": 31,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24"
       ],
@@ -9952,6 +10555,7 @@
       "primary_capture": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png",
       "additional_capture_count": 9,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
         "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75"
@@ -9976,6 +10580,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": false,
       "callers": [],
       "children": []
     },
@@ -9991,6 +10596,7 @@
       "primary_capture": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
       "additional_capture_count": 4,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -10010,6 +10616,7 @@
       "primary_capture": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -10025,6 +10632,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902"
       ],
@@ -10042,6 +10650,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239",
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962",
@@ -10065,6 +10674,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962",
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
@@ -10085,6 +10695,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/validation-cycle/ValidationCyclePrimitives.tsx#PreviousResultsSection:PreviousResultsSection:227",
         "ui_components:community:frontend/src/components/validation-cycle/ValidationCyclePrimitives.tsx#TechnicalAuditSection:TechnicalAuditSection:259"
@@ -10103,6 +10714,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962",
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355"
@@ -10121,6 +10733,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239",
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#LifecyclePreviousQualityResults::840",
@@ -10143,6 +10756,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/main.tsx#Root::12"
       ],
@@ -10160,6 +10774,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": true,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/App.tsx#App::154"
       ],
@@ -10177,6 +10792,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/main.tsx#Root::12"
@@ -10194,6 +10810,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/main.tsx#<module>::1"
       ],

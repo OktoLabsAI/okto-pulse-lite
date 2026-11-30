@@ -10252,4 +10252,20 @@ completion and Spec execution start. The final Lite wheel passed all
 [Gate matrix](GATE_MATRIX.csv) ·
 [Installed comparison](inventory/r5-final-code-traceability-scopes.json).
 
+### Contextual JSX source paths
+
+The tagged JSX audit resolved ten more renderers through the Research
+Decision component alias, the React application mount, the React Flow
+Lineage node registration and the Knowledge Graph Help body registry.
+The static graph now reaches 477 of 526 renderers from the inventoried
+screens or application mount.
+
+The 49 remaining declarations have source file assignments from the
+tagged Vite rebuild. Twenty-six belong to files outside its output
+chunks. Twenty-three belong to files assigned to the output and still
+need contextual review. The verifier rejected an omitted React Flow
+registration and an incorrect output-module classification.
+[Renderer inventory](inventory/r5-tagged-ui-renderers.json) ·
+[Tagged rebuild](inventory/r5-ui-bundle-module-verification.json).
+
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).

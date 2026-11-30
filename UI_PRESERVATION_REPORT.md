@@ -1472,6 +1472,12 @@ renderers, the shared loader and paginator, and the empty Kanban column.
 
 ### Knowledge Graph Help topics
 
+The pinned source links the Help panel's React body slot to its section
+registry and to the Node Types and Connection Types catalog components.
+The application source map also records the React mount, the Research
+Decision component alias and the React Flow Lineage node registration.
+[Tagged JSX inventory](inventory/r5-tagged-ui-renderers.json).
+
 The desktop and mobile pairs show Overview and Connection Types.
 Both editions expose the same five topic bodies and display schema
 version 0.7.0. The Lite dialog uses a topic selector at 390 pixels,
