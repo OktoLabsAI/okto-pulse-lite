@@ -1329,6 +1329,25 @@
         "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-02-source.xml",
         "sha256": "724e87e0f22fb1f4d7909fec05b0c6644b214e91896b8f97b3c32f2b8bddf9c9"
       }
+    },
+    "qualified_replay": {
+      "runner": {
+        "path": "inventory/evidence/traceability-policy-restarts/traceability-restart.py",
+        "sha256": "4adfa21d433b3cdf038deed560da941a37d35e07070fc5e311fa141fb97e9e18"
+      },
+      "observations": {
+        "path": "inventory/evidence/traceability-policy-restarts/traceability-restart.json",
+        "sha256": "65d41fa5625a06ff5dbf4e71e9def60f3fbc135c21b6566268e2ff24c8914e34"
+      },
+      "junit": {
+        "path": "inventory/evidence/traceability-policy-restarts/source.xml",
+        "sha256": "6adfcfcad65adb9cc4bb512b6832f97722b35127ff04ec1ea3baeb4f64a2c979"
+      },
+      "source": {
+        "path": "tests/test_spec_planning_code_evidence_parity.py",
+        "commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+        "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+      }
     }
   },
   "refinement_evidence_attestation_after_restart": {
@@ -1377,19 +1396,19 @@
     "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
     "artifacts": {
       "observations": {
-        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.json",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.json",
         "sha256": "7c9ac403e87aaa7aa5007754041765bb4e7fcf567b047c59ec178209a9cf65ce"
       },
       "script": {
-        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.py",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.py",
         "sha256": "817d57c5da848b94624a06fb28af2dc59e57aad60c616e22cfdedcd4d2b18934"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.log",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.log",
         "sha256": "1f802db2d76fa2e0b9954fa35135ec5b4e94565c18504e1d4722b0ef3005f309"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.exit",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.exit",
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       }
     },
@@ -1465,7 +1484,7 @@
         },
         "overlap_peer_stayed_active": false,
         "report": {
-          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.json",
+          "path": "inventory/evidence/traceability-policy-restarts/historical/observed-state.json",
           "sha256": "feb6adb2def8e7cfdfd21e303cd3d822e02833e8f3f08bfc5e771404a7445aac"
         },
         "log": {
@@ -1473,11 +1492,11 @@
           "sha256": "23cd5d5c97755fd9f3f9a09b5b3aec820a04652b9138a2413cb580f0ca7b71f8"
         },
         "terminal": {
-          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.exit",
+          "path": "inventory/evidence/traceability-policy-restarts/historical/observed-state.exit",
           "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
         },
         "script": {
-          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/live.py",
+          "path": "inventory/evidence/traceability-policy-restarts/historical/live.py",
           "sha256": "0da9cd1c49b6aad9bc78b625d9280a2b992c61a83658fefe3fb1fa111922cc15"
         }
       },
@@ -1530,7 +1549,7 @@
         },
         "overlap_peer_stayed_active": true,
         "report": {
-          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.json",
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap.json",
           "sha256": "504cba9cd13e077ab73fc3618e974529fd71c1d5d9beaf77bb274554cb6a5221"
         },
         "log": {
@@ -1538,11 +1557,11 @@
           "sha256": "f50e5006b8724b6eff2ea2b90bc9e0469db9b9a866b4491d02a8a002ecfcf9ff"
         },
         "terminal": {
-          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.exit",
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap.exit",
           "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
         },
         "script": {
-          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap-replay.py",
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap-replay.py",
           "sha256": "40aecbb903ed15f74d789f07ff4031a4f40fc98bba3805789ed15edcce753276"
         }
       }
@@ -1594,7 +1613,7 @@
         "historical_excerpt_unchanged": true
       },
       "report": {
-        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.json",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.json",
         "sha256": "e62ce45307ac20b06111ef48669abefd655625a618141fc60d4c52d4d3db5f15"
       },
       "log": {
@@ -1602,11 +1621,11 @@
         "sha256": "3dff12871a387a657a955b2e2f361b0bda8a84fe75eaf8fcd286099faac34364"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.exit",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.exit",
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       },
       "script": {
-        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.py",
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.py",
         "sha256": "b81dcb7dfa8502e0b41251c6fa6f06fa3a61120c26dc87a08a1cd35f7f0ae96c"
       }
     },
@@ -1620,6 +1639,42 @@
         "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.log",
         "sha256": "f0eb909c187ef950393bfbd3859b73d1b67ef347e0cb7eb4a6cf461eb93af1ad"
       }
+    },
+    "qualified_logs": {
+      "observed-state": {
+        "path": "inventory/evidence/traceability-policy-restarts/observed-state.log",
+        "sha256": "5442ae52523fe49447291336aff1a49e8f654c52d794482cc9158f291660695f"
+      },
+      "overlap": {
+        "path": "inventory/evidence/traceability-policy-restarts/overlap.log",
+        "sha256": "d6d44f8e726cda02a0f3b8c29721afdb8260e8311b5badd022072679fb6a0375"
+      },
+      "receipt-content": {
+        "path": "inventory/evidence/traceability-policy-restarts/receipt-content.log",
+        "sha256": "4921aa4b5e660cf9bfaf929f76f13b1bf95d5d4836981ca3ca66af65fd95932c"
+      }
+    },
+    "qualified_source_regressions": {
+      "junit": {
+        "path": "inventory/evidence/traceability-policy-restarts/regressions.xml",
+        "sha256": "c29f7192d137a608d03d19b6f759dacc50263195184b63488a77e3578470a00e"
+      },
+      "log": {
+        "path": "inventory/evidence/traceability-policy-restarts/regressions.log",
+        "sha256": "83749741072d79cc1aebdc082142808c40c868b78d4b955ea53a35941664b08d"
+      },
+      "sources": [
+        {
+          "path": "tests/test_spec_planning_code_evidence_parity.py",
+          "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+          "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+        },
+        {
+          "path": "tests/test_native_target_overlap_projection.py",
+          "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+          "sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,44 @@
+{
+  "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+  "control_board_unchanged": true,
+  "fixtures": "Two identical brownfield Refinements with absent attestations and resource not-applicable records.",
+  "observed": {
+    "preferred": {
+      "policy_read_back_after_restart": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "rest_blocked_reason": null,
+      "mcp_gate_result": "pass",
+      "mcp_gate_reason": "The transition preview allows this edge.",
+      "rest_move_status": 200,
+      "stored_status": "done"
+    },
+    "required": {
+      "policy_read_back_after_restart": {
+        "mode": "blocking",
+        "evidence_attestation": "required",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "rest_blocked_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+      "mcp_gate_result": "fail",
+      "mcp_gate_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+      "rest_move_status": 409,
+      "public_mcp_transition_blocked": true,
+      "stored_status": "review"
+    }
+  }
+}

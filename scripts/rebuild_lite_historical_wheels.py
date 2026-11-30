@@ -32,10 +32,11 @@ REPORTS = {
     "execution-credential": ("r5-target-execution-credential-replay.json", "lite_source_commit", ("lite_wheel", "sha256")),
     "target-receipt-previous": ("r5-target-receipt-rest-admission.json", "previous_source", ("previous_wheel", "sha256")),
     "target-receipt": ("r5-target-receipt-rest-admission.json", "source_commit", ("wheel", "sha256")),
+    "startup-keyboard": ("r5-startup-metrics-keyboard-verification.json", "corrected_source_commit", ("wheel", "wheel_sha256")),
 }
 BACKEND_CHANGE_ROLES = {
     "analytics", "stage", "kg-health", "story-intake", "preset-manifest", "cold-board-delete",
-    "target-receipt-previous",
+    "target-receipt-previous", "startup-keyboard",
 }
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")

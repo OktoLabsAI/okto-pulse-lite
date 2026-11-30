@@ -1499,13 +1499,13 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
     }
 
 
-def verify_policy_restart_artifacts(root: Path, name: str, record: dict, wheel: dict) -> None:
+def verify_policy_restart_artifacts(root: Path, name: str, record: dict, wheel: dict, *, log=None) -> None:
     raw = json.loads(verify_file(root, record["report"]).read_bytes())
     require_fields(name, raw, {
         key: value for key, value in record.items() if key not in {"report", "log", "terminal", "script"}
     })
     require_fields(name, raw["wheel"], {"wheel_sha256": wheel["wheel_sha256"]})
-    verify_file(root, record["log"])
+    verify_file(root, log if log is not None else record["log"])
     verify_file(root, record["script"])
     if verify_file(root, record["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
         raise ValueError(f"The {name} installed replay did not pass")
@@ -1519,6 +1519,9 @@ def verify_additional_traceability_policy_restarts(root: Path, report: dict, gat
     }
     same_ids("Task-start policy restart trials", trials, report["trials"])
     wheel = report["wheel"]
+    logs = report.get("qualified_logs", {})
+    if verify_artifacts and logs:
+        same_ids("Fresh traceability policy logs", (*trials, "receipt-content"), logs)
     for name, (field, strict_value, relaxed_value, blocker, records) in trials.items():
         trial = report["trials"][name]
         require_fields(name, trial, {
@@ -1545,7 +1548,7 @@ def verify_additional_traceability_policy_restarts(root: Path, report: dict, gat
         if TRACEABILITY_POLICY_EVIDENCE.as_posix() not in gates[key]["test_evidence"].split("; "):
             raise ValueError(f"Missing Task-start replay evidence for {key}")
         if verify_artifacts:
-            verify_policy_restart_artifacts(root, name, trial, wheel)
+            verify_policy_restart_artifacts(root, name, trial, wheel, log=logs.get(name))
 
     receipt = report["receipt_content"]
     require_fields("Receipt Content replay", receipt, {"control_board_unchanged": True})
@@ -1572,11 +1575,27 @@ def verify_additional_traceability_policy_restarts(root: Path, report: dict, gat
                "src", "frontend", "tests", "upstream/core/tests", "contracts", "pyproject.toml", "uv.lock"):
             raise ValueError("Task-start policy tests used different product sources from the installed wheel")
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
-        verify_policy_restart_artifacts(root, "receipt-content", receipt, wheel)
-        verify_file(root, regressions["log"])
-        observations = observe_junit(verify_file(root, regressions["junit"]))
+        verify_policy_restart_artifacts(root, "receipt-content", receipt, wheel, log=logs.get("receipt-content"))
+        fresh = report.get("qualified_source_regressions")
+        if fresh:
+            same_ids("Task-start policy source fixtures", {
+                "tests/test_spec_planning_code_evidence_parity.py",
+                "tests/test_native_target_overlap_projection.py",
+            }, (item["path"] for item in fresh["sources"]))
+            for source in fresh["sources"]:
+                require_fields("Task-start policy source pin", source, {"commit": report["runtime_wheel_source_commit"]})
+                verify_replay_source(root, source)
+        test_artifacts = fresh or regressions
+        verify_file(root, test_artifacts["log"])
+        observations = observe_junit(verify_file(root, test_artifacts["junit"]))
         if Counter(outcome for values in observations.values() for outcome in values) != {"passed": regressions["passed"]}:
             raise ValueError("The Task-start policy regression results differ from the report")
+        if fresh:
+            same_ids("Selected Task-start policy regression cases", (
+                "test_board_receipt_policy_patch_reaches_the_card_start_gate[committed]",
+                "test_board_receipt_policy_patch_reaches_the_card_start_gate[dirty_worktree]",
+                "test_board_overlap_policy_blocks_only_while_the_other_card_is_active",
+            ), (name for _, name in observations))
     return {"task_start_policies_after_restart": len(trials), "task_start_effects_after_restart": 2 * len(trials),
             "receipt_content_writes_after_restart": len(rejected) + 1}
 
@@ -1676,19 +1695,37 @@ def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifa
         if TRACEABILITY_POLICY_EVIDENCE.as_posix() not in gates[f"board_setting:{key}"]["test_evidence"].split("; "):
             raise ValueError(f"Missing Traceability restart evidence for {key}")
     if verify_artifacts:
-        raw = json.loads(verify_file(root, report["artifact"]).read_bytes())
+        fresh = report.get("qualified_replay")
+        artifact = fresh["observations"] if fresh else report["artifact"]
+        raw = json.loads(verify_file(root, artifact).read_bytes())
         require_fields("Traceability live observations", raw, {
-            key: report[key] for key in ("cases", "installed_wheel", "invalid_write_http", "control_board_unchanged")
+            key: report[key] for key in ("installed_wheel", "invalid_write_http", "control_board_unchanged")
         })
+        if fresh:
+            verify_file(root, fresh["runner"])
+            require_fields("Traceability replay source test", fresh["source"], {
+                "commit": report["runtime_wheel_source_commit"], "path": report["source_regressions"]["source"],
+            })
+            verify_replay_source(root, fresh["source"])
+            same_ids("Traceability live decisions", report["cases"], raw["cases"])
+            for name, expected in report["cases"].items():
+                require_fields(name, raw["cases"][name], {k: v for k, v in expected.items() if k != "observed_at"})
+        elif raw["cases"] != report["cases"]:
+            raise ValueError("The Traceability decision observations differ from the report")
         captured = datetime.fromisoformat(raw["receipt_observed_at"])
         for name, observation in raw["cases"].items():
             age = (datetime.fromisoformat(observation["observed_at"]) - captured).total_seconds()
             if not 300 < age < 1800:
                 raise ValueError(f"Traceability trial {name} ran outside the distinguishing receipt-age window")
         junit = report["source_regressions"]
-        observed = observe_junit(verify_file(root, junit["junit"]))
+        observed = observe_junit(verify_file(root, fresh["junit"] if fresh else junit["junit"]))
         if Counter(outcome for items in observed.values() for outcome in items) != {"passed": junit["passed"]}:
             raise ValueError("Traceability restart source regressions disagree with the report")
+        if fresh and {name.split("[", 1)[0] for _, name in observed} != {
+            "test_board_traceability_mode_patch_reaches_the_card_start_gate",
+            "test_board_receipt_policy_patch_reaches_the_card_start_gate",
+        }:
+            raise ValueError("The Traceability replay did not run the selected source suites")
     refinement = evidence["refinement_evidence_attestation_after_restart"]
     wheel = refinement["runtime_wheel"]
     require_fields("Refinement attestation replay", refinement, {

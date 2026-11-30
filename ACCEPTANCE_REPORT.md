@@ -2954,6 +2954,13 @@ case and the REST/MCP completion case. The subsequent run passed 120 cases
 across the nine affected modules. Aggregate A16 remains partial.
 [Public guide and Card-start evidence](inventory/r5-board-traceability-mode-verification.json#public_receipt_gate_transport_verification).
 
+Fresh installed runs reproduced the three receipt-admission decisions,
+both Refinement attestation outcomes, both Task-start policy changes and
+four receipt-content write outcomes after restart. The two three-case
+source suites passed. The rebuilt startup wheel matched its original
+archive digest.
+[Traceability policy restart evidence](inventory/r5-board-traceability-mode-verification.json).
+
 Five further Code Traceability selectors match the tagged JSX and typed
 fields. The form tests change the attestor policy, evidence receipt
 requirement, overlap handling, source state and receipt content, verify
