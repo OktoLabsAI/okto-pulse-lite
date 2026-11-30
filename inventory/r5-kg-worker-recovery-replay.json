@@ -268,5 +268,53 @@
         }
       }
     }
+  },
+  "qualified_runtime": {
+    "runtime": {
+      "path": "inventory/evidence/kg-worker-runtime-replay/package-proof.json",
+      "sha256": "a44d9abece2d8ae687374469c1d803f077014a956f9057c33891d4e6ef9e193b"
+    },
+    "runners": [
+      {
+        "path": "inventory/evidence/kg-worker-runtime-replay/seed.py",
+        "sha256": "d12308458b87ee510f71ff7395c21c77373de01c165b3094bb5e6d6ff77c6271"
+      },
+      {
+        "path": "inventory/evidence/kg-worker-runtime-replay/finish.py",
+        "sha256": "e5f321518dec9891e85e3ac5c2baecf2a7806f3152f3b80921d25032450996c9"
+      },
+      {
+        "path": "inventory/evidence/kg-worker-runtime-replay/prepare-home.py",
+        "sha256": "2e9aa54bfa72337b196c9c6704451de00b2c8b1b2a3155b4ec1d037fc7601ba6"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "observations": {
+      "tagged": {
+        "capture": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/tagged/runtime.json",
+          "sha256": "eb7e7461b13c34c2de256d57955b4f17196f2ec77e12e78240c3082edce07876"
+        },
+        "seed": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/tagged/seed.json",
+          "sha256": "03c794010c898da0560c4885a745cc52d453e4e98a7e80e5454d73785d9ca01c"
+        },
+        "unchanged_input_db_sha256": "3b8548938abf93c13750409084bd3330f4dd13010b1cb3f18b6ee4098d2e4486"
+      },
+      "lite": {
+        "capture": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/lite/runtime.json",
+          "sha256": "90958a412aac4942d7f4abb10ac5026f621c294228249df0dbd1460cdf248337"
+        },
+        "seed": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/lite/seed.json",
+          "sha256": "84301e0747a96e7cb693120ef8284bbef8caddb8582a537f06ac6dd713f1fcb0"
+        },
+        "unchanged_input_db_sha256": "7b30c5e152126f768289efbb73bb69f44e6cd68872c9812ede2ef41f7f778b25"
+      }
+    }
   }
 }

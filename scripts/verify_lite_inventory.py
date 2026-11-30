@@ -6,7 +6,7 @@ import argparse
 import ast
 from collections import Counter, defaultdict
 import csv
-from datetime import datetime
+from datetime import datetime, timezone
 from hashlib import file_digest, sha256
 from itertools import groupby
 import json
@@ -1370,6 +1370,52 @@ def verify_story_intake_replay(root: Path, routes: dict, entries: dict, *, verif
             "restart_reads_per_edition": len(restarts), "source_passes": tests["passed"]}
 
 
+def verify_kg_worker_runtime_replay(root: Path, replay: dict, analytics: dict) -> None:
+    for runner in replay["runners"]:
+        verify_file(root, runner)
+    installed = json.loads(verify_file(root, replay["runtime"]).read_bytes())
+    lite = analytics["lite_wheel"]
+    require_fields("KG worker installed packages", installed, {
+        "tagged": installed_members(root, analytics["tag_wheels"]),
+        "lite": installed_members(root, ({"path": lite["path"], "sha256": lite["wheel_sha256"]},)),
+    })
+    editions = {"tagged": "baseline", "lite": "lite"}
+    same_ids("KG worker restart editions", editions, replay["observations"])
+    for edition, label in editions.items():
+        proof = replay["observations"][edition]
+        raw = json.loads(verify_file(root, proof["capture"]).read_bytes())
+        seed = json.loads(verify_file(root, proof["seed"]).read_bytes())
+        require_fields(edition, raw, {"edition": label, "input_db_sha256": proof["unchanged_input_db_sha256"]})
+        before, after = raw["before"], raw["after_graceful_shutdown"]
+        if before["board_id"] != after["board_id"] or seed["resources"]["board_id"] != before["board_id"]:
+            raise ValueError(f"KG worker restart changed the fixture Board for {edition}")
+        claim = raw["claim"]
+        created, sampled, expiry, restarted = (
+            datetime.fromisoformat(claim[key]) for key in
+            ("created_at", "sampled_at", "expired_at", "restart_started_at")
+        )
+        claimed, = (row for row in before["queue"] if row["status"] == "claimed")
+        expiry_in_store = datetime.fromisoformat(claimed["claim_timeout_at"]).replace(tzinfo=timezone.utc)
+        created_in_store = datetime.fromisoformat(claimed["claimed_at"]).replace(tzinfo=timezone.utc)
+        if not (created == created_in_store <= sampled < expiry_in_store == expiry < restarted):
+            raise ValueError(f"The {edition} CLI did not restart after an observed claim expired")
+        if Counter(row["status"] for row in before["queue"]) != {"pending": 2, "claimed": 1} or before["outbox"]:
+            raise ValueError(f"Missing native pending work before the {edition} restart")
+        event_types = Counter(row["event_type"] for row in after["outbox"])
+        if after["queue"] or after["dead_letters"] or event_types != {"consolidation_committed": 4}:
+            raise ValueError(f"Worker recovery left unsettled work or lost events in {edition}")
+        if any(not row["processed"] or row["error_code"] for row in after["outbox"]):
+            raise ValueError(f"The restarted {edition} worker did not acknowledge all outbox events")
+        live = raw["replay"]
+        require_fields(edition, live, {
+            "active_items_at_last_sqlite_sample": 0, "unprocessed_outbox_at_last_sqlite_sample": 0,
+        })
+        same_ids(f"{edition} recovery Analytics reports",
+                 ("kg", "kg-effectiveness", "kg/export", "kg-effectiveness/export"), live["reports"])
+        if live["activation_http"][-1] != 200 or any(result["status"] != 200 for result in live["reports"].values()):
+            raise ValueError(f"The {edition} Board did not serve Analytics after recovery")
+
+
 def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bool = False) -> dict:
     report = json.loads((root / KG_WORKER_RECOVERY_EVIDENCE).read_bytes())
     analytics = json.loads((root / ANALYTICS_HTTP_EVIDENCE).read_bytes())
@@ -1413,10 +1459,10 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
         for edition, suite in suites.items():
             if fresh:
                 replay = fresh["suites"][edition]
-                sources = replay["selection"]
+                suite_sources = replay["selection"]
                 same_ids(f"{edition} KG worker source inputs", KG_WORKER_SOURCE_SUITE[edition],
-                         (item["path"] for item in sources))
-                for source in sources:
+                         (item["path"] for item in suite_sources))
+                for source in suite_sources:
                     require_fields(edition, source, {"commit": fresh["source_commit"]})
                     verify_replay_source(root, source)
                 junit = replay["junit"]
@@ -1430,20 +1476,23 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
             outcomes = Counter(outcome for cases in observed.values() for outcome in cases)
             if outcomes != {"passed": suite["passing"]}:
                 raise ValueError(f"Invalid KG worker regression results for {edition}")
-        observation = json.loads(verify_file(root, report["artifact"]).read_bytes())
-        require_fields("KG worker recovery observations", observation, {
-            "wheel_sha256": report["wheel_sha256"], "input_db_sha256": report["unchanged_input_db_sha256"],
-        })
-        for edition, recorded in runtime.items():
-            initial = observation["before"][edition]
-            final = observation["after_graceful_shutdown"][edition]
-            require_fields(edition, recorded, {
-                "initial_queue": len(initial["queue"]), "final_queue": len(final["queue"]),
-                "acknowledged_outbox": sum(event["processed"] for event in final["outbox"]),
-                "dead_letters": final["dead_letters"],
+        if replay := report.get("qualified_runtime"):
+            verify_kg_worker_runtime_replay(root, replay, analytics)
+        else:
+            observation = json.loads(verify_file(root, report["artifact"]).read_bytes())
+            require_fields("KG worker recovery observations", observation, {
+                "wheel_sha256": report["wheel_sha256"], "input_db_sha256": report["unchanged_input_db_sha256"],
             })
-            if any(not item["processed"] or item["error_code"] for item in final["outbox"]):
-                raise ValueError(f"Worker recovery left unsettled Global Discovery events in {edition}")
+            for edition, recorded in runtime.items():
+                initial = observation["before"][edition]
+                final = observation["after_graceful_shutdown"][edition]
+                require_fields(edition, recorded, {
+                    "initial_queue": len(initial["queue"]), "final_queue": len(final["queue"]),
+                    "acknowledged_outbox": sum(event["processed"] for event in final["outbox"]),
+                    "dead_letters": final["dead_letters"],
+                })
+                if any(not item["processed"] or item["error_code"] for item in final["outbox"]):
+                    raise ValueError(f"Worker recovery left unsettled Global Discovery events in {edition}")
     return {
         "verified_source_files": len(sources), "linked_inventory_entries": len(expected),
         "source_regression_cases": sum(suite["passing"] for suite in report["source_regressions"].values()),

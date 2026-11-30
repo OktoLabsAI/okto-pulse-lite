@@ -7094,9 +7094,12 @@ between requests.
 
 Eight worker, persistence and Analytics source files matched the tags
 after package relocation. The 57 focused worker tests passed again from
-the recorded source checkout, and their JUnit files are archived. The
-historical runtime record reported unchanged input database hashes. Its
-raw capture is still missing from the current artifact store.
+the recorded source checkout. A fresh paired run from native Analytics
+fixtures captured one actual claim and two pending items per edition.
+Both CLIs restarted the copies after expiry, drained the queue and
+acknowledged four consolidation events without dead letters. All four
+Analytics routes returned HTTP 200 in each edition. The copied homes
+preserved the two input database fingerprints.
 [Recovery observations, source comparisons and tests](inventory/r5-kg-worker-recovery-replay.json).
 
 ### Code Traceability policies after restart
