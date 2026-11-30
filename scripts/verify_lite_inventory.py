@@ -41,7 +41,9 @@ from lite_baseline_inventory import (
     BASELINES, ROOT, dataclass_declarations, dataclass_inventory_fields, enum_declarations, enum_inventory_fields,
     git, pydantic_inventory_fields, tree_files, typing_domain_symbol, typing_inventory_fields, write_json,
 )
-from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
+from lite_baseline_rest_handlers import (
+    REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings, handler_inventory_fields,
+)
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
     CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE,
@@ -4129,6 +4131,14 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     rest_handlers = build_rest_handler_bindings(routes, baseline_openapi, origins["community"]["git_commit"])
     if json.loads((root / REST_HANDLER_BINDINGS).read_bytes()) != rest_handlers:
         raise ValueError("Pinned REST handler bindings differ from the registered routes and tagged source")
+    for identity, row in routes.items():
+        require_fields(identity, row, handler_inventory_fields(identity, rest_handlers))
+    rest_contracts["canonical_handler_inventory"] = {
+        "application_routes_with_declared_success": len(rest_handlers["routes"]),
+        "routes_with_source_service_references": sum(bool(json.loads(row["source_service_references"]))
+                                                     for row in routes.values()),
+        "framework_routes_outside_openapi": len(framework_routes),
+    }
     require_fields("Pinned registry counts", document("baseline-contract-counts.json"), {
         "core_and_transport_tool_count": len(tools),
         "community_resource_count": len(recorded_resources),

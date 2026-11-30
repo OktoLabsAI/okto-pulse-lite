@@ -10,7 +10,9 @@ from pathlib import Path
 import re
 
 from lite_baseline_inventory import BASELINES, ROOT, write_csv, write_json
-from lite_baseline_rest_handlers import frontend_consumers_by_operation
+from lite_baseline_rest_handlers import (
+    REPORT as REST_HANDLER_BINDINGS, frontend_consumers_by_operation, handler_inventory_fields,
+)
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_test_references
 from lite_grafx_schema_inventory import OBJECTS as GRAFX_SCHEMA_OBJECTS, PREFIX as GRAFX_SCHEMA_PREFIX
@@ -6713,8 +6715,14 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
     order = build_matrix(INVENTORY, routes, tools, settings, resources)
     write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(order[0]), order)
     matrix = {row["id"]: row for row in order}
+    handlers = read_json(ROOT / REST_HANDLER_BINDINGS)
+    if handlers["baseline_commit"] != BASELINES["community"][1] or handlers["routes"].keys() != {
+        route["id"] for route in routes if route["repository"] == "community"
+    }:
+        raise ValueError("REST handler bindings do not match the tagged application routes")
     for route in routes:
         route["disposition"] = matrix[route["id"]]["disposition"]
+        route.update(handler_inventory_fields(route["id"], handlers))
     write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
     write_ui_classifications(INVENTORY / "ui_components.csv", matrix)
     write_domain_classifications(INVENTORY / "domain.csv", matrix)

@@ -17,6 +17,8 @@ from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_json
 REPORT = Path("inventory/baseline-rest-handler-bindings.json")
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 SUBJECTS = {"ideations": "ideation", "refinements": "refinement", "specs": "spec"}
+SERVICE_PREFIXES = ("okto_pulse.core.application.use_cases.", "okto_pulse.core.services.",
+                    "okto_pulse.community.services.", "uow.")
 
 
 def frontend_consumers_by_operation(dependencies: dict) -> dict[str, list[str]]:
@@ -25,6 +27,30 @@ def frontend_consumers_by_operation(dependencies: dict) -> dict[str, list[str]]:
         for operation in binding["operations"]:
             consumers[operation].append(declaration)
     return {operation: sorted(owners) for operation, owners in consumers.items()}
+
+
+def handler_inventory_fields(identity: str, bindings: dict) -> dict[str, str]:
+    binding = bindings["routes"].get(identity)
+    targets = set()
+    if binding:
+        pending = [entry["target"] for entry in binding["project_calls"]]
+        while pending:
+            target = pending.pop()
+            if target not in targets:
+                targets.add(target)
+                helper = bindings["local_helpers"].get(target)
+                if helper:
+                    pending.extend(entry["target"] for entry in helper["project_calls"])
+    pointer = identity.replace("~", "~0").replace("/", "~1")
+    return {
+        "handler_binding": f"{REPORT.name}#/routes/{pointer}" if binding else "",
+        "declared_success_statuses": json.dumps(binding["success_statuses"] if binding else []),
+        "success_status_basis": binding["success_status_basis"] if binding else "unpublished_framework_route",
+        "source_service_references": json.dumps(sorted(target for target in targets if target.startswith(SERVICE_PREFIXES))),
+        "inline_http_exception_statuses": json.dumps(sorted({
+            entry["status"] for entry in binding["explicit_http_exception_statuses"]
+        }) if binding else []),
+    }
 
 
 def reference(node: ast.AST) -> str | None:

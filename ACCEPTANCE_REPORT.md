@@ -8790,6 +8790,18 @@ rows and fields and passed on Python 3.12 and 3.13. Both omitted-binding
 controls were rejected.
 [REST inventory](inventory/api_routes.csv) · [UI inventory](inventory/ui_components.csv).
 
+The REST CSV also links all 425 application registrations to their pinned
+handler declarations and success statuses. OpenAPI provides the statuses
+for 424 published operations. The hidden delivery readiness requeue
+declares 202 on its registration. The eight framework documentation routes
+are listed separately outside OpenAPI. The audit lists source references
+to services, use cases or the unit of work for 397 routes. Those references
+include calls through identified local helpers. It also records literal
+HTTP exception statuses for 221 registrations. Both Python versions rebuilt
+the source index from Git and rejected an omitted success status or
+service reference.
+[REST inventory](inventory/api_routes.csv) · [Pinned handlers](inventory/baseline-rest-handler-bindings.json).
+
 ### Current Knowledge Graph source checks
 
 Two Core tests now have passing results on the current test source. They
