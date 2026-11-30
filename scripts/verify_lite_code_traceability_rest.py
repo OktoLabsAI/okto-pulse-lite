@@ -368,7 +368,23 @@ def verify_target_execution_credential_replay(root, routes, matrix, *, verify_ar
     if verify_artifacts:
         for runner in (*report["runners"], *report["tagged_wheels"].values(), report["lite_wheel"]):
             verify_file(root, runner)
-        for edition, captures in report["editions"].items():
+        observations = report["editions"]
+        tests = report["retained_lite_tests"]
+        fresh = report.get("qualified_replay")
+        if fresh:
+            for runner in fresh["runners"]:
+                verify_file(root, runner)
+            selector, = (runner for runner in report["runners"] if Path(runner["path"]).name == "execution.txt")
+            expected = verify_file(root, selector).read_text(encoding="utf-8-sig").splitlines()
+            plan = verify_replayed_test_plan(
+                root, fresh["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            require(plan == {"execution": expected}, "The retained execution test selection changed")
+            observations, tests = fresh["observations"], fresh["tests"]
+            require(observations.keys() == report["editions"].keys(),
+                    "The execution credential replay omitted an installed edition")
+        for edition, captures in observations.items():
             initial, restart, state = (json.loads(verify_file(root, captures[label]).read_bytes())
                                        for label in ("initial", "restart", "state"))
             for phase, execution in (("initial", initial), ("restart", restart)):
@@ -396,11 +412,12 @@ def verify_target_execution_credential_replay(root, routes, matrix, *, verify_ar
                         and record["result_investigation_receipt_id"]
                         == event["result_investigation_receipt_id"] == state["intent"]["result_investigation_receipt_id"],
                         "Tagged execution did not retain one idempotent receipt and matching audit event")
-        tests = report["retained_lite_tests"]
         outcomes = observe_junit(verify_file(root, tests["junit"]))
         require(Counter(result for variants in outcomes.values() for result in variants) == {"passed": 2},
                 "Retained Lite execution fixture outcomes changed")
         dispatch = json.loads(verify_file(root, tests["observed_routes"]).read_bytes())
+        if fresh:
+            require(dispatch["suite"] == plan["execution"], "The installed execution dispatch used a different selector")
         executions = [row for case in dispatch["cases"].values() for row in case if row["operation"] == EXECUTION]
         require(dispatch["exit"] == 0 and len(executions) == 2
                 and all((row["status"], row["requests"], row["module"])

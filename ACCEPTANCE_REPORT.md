@@ -7867,8 +7867,11 @@ and returned the same receipt on replay. One row and its matching audit
 event survived restart. The Lite MCP catalog retained 19 tools and omitted
 this formal receipt writer under R03. Both installed Lite integration
 cases reached the retained HTTP handler and persisted a receipt with an
-agent principal supplied by the test fixture. Stock REST still lacks a
-positive replay. A03 and A04 remain partial, and A92 remains pending.
+agent principal supplied by the test fixture. A fresh run pinned to the
+same editions reproduced the six denials per edition, the persisted
+tagged MCP receipt and both installed Lite handler cases. The stock
+REST build at this stage lacked a positive replay. A03 and A04 remain
+partial, and A92 remains pending.
 [Target execution credential replay](inventory/r5-target-execution-credential-replay.json).
 
 

@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "board_id": "ce944c5e-1b8c-4624-98a8-6b6c4025667a",
+    "spec_id": "41b5cba8-76b3-40e5-baea-39711b437863",
+    "card_id": "d1438bd0-0f8c-5eb2-ba35-24816ca86e07",
+    "target_id": "implementation_target_dc7a6c41ddb24d42b96d3dad4dadb39c"
+  },
+  "intent": {
+    "result_investigation_receipt_id": "code_receipt_2757cc66efa24783a4a38a61ed622ff7",
+    "disposition": "touched",
+    "actual_relative_path": "src/module.py",
+    "idempotency_key": "execution-credential-replay",
+    "justification": "Recorded the fixture-only target result."
+  },
+  "after": {
+    "rows": [],
+    "events": []
+  }
+}
