@@ -1,0 +1,13 @@
+{
+  "origin": "http://127.0.0.1:65233",
+  "board": "fb14a01f-fe86-4153-9428-7f3b71b9d6f3",
+  "edition": "corrected",
+  "packages": [
+    {
+      "wheel_sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b",
+      "package_members": 1485,
+      "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl"
+    }
+  ],
+  "original_stores_used": false
+}

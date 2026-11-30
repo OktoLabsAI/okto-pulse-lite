@@ -1,0 +1,10 @@
+5895: FAIL  src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx > ExcalidrawImportDialog > moves focus into the named dialog and returns it after Escape
+5928: FAIL  src/components/kanban/__tests__/CardModal.test.tsx > CardModal > clears foreign Spec context during a pending or failed card switch
+5941: FAIL  src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx > CreateCardModal selective Knowledge integration > restores focus to the opener after wrapping Tab inside the dialog
+5987: FAIL  src/components/layout/__tests__/CreateBoardModal.test.tsx > CreateBoardModal keyboard navigation > names the dialog and fields, wraps Tab and returns focus on Escape
+6034: FAIL  src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx > TermsAcceptanceModal — TC-1 + TC-2 > focuses the keyboard-scrollable terms and keeps Tab inside the dialog
+6195: FAIL  src/components/shared/__tests__/CancellationReasonDialog.test.tsx > CancellationReasonDialog > keeps Tab on the active dialog and returns focus on Escape
+6333: FAIL  src/components/shared/__tests__/ContextSelector.keyboard.test.tsx > ContextSelector keyboard navigation > keeps the keyboard inside the selector (knowledgeOnly=false)
+6501: FAIL  src/components/specs/__tests__/SpecChecklistPanel.test.tsx > SpecChecklistPanel > contains keyboard focus in the named planning validation dialog and restores its opener
+6528: FAIL  src/components/specs/__tests__/SpecModal.activity.test.tsx > SpecModal Activity tab > contains keyboard focus and returns it to the control that opened the Spec
+6679: FAIL  src/components/specs/__tests__/SpecModal.validationTabs.test.tsx > SpecModal validation navigation > exposes only the cancellation dialog as modal until it closes

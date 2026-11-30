@@ -48,6 +48,29 @@ def verify_lineage_full_frontend(root, report, release):
             "The complete Lineage frontend replay did not pass")
 
 
+def verify_focus_order_replay(root, report):
+    replay = report["focus_order_replay"]
+    before, after = replay["before"], replay["after"]
+    require(after["commit"] == report["product_commit"]
+            and git("diff", "--name-only", before["commit"], after["commit"], "--", "frontend",
+                    "tests/fixtures").decode().splitlines() == [HOOK]
+            and git("rev-parse", f'{before["commit"]}:{HOOK}') != git("rev-parse", f'{after["commit"]}:{HOOK}'),
+            "The focus order replay changed more than the dialog focus hook")
+    initial, reconciled = [observe_junit(verify_file(root, attempt["junit"])) for attempt in (before, after)]
+    failures = {case for case, outcome in initial.items() if outcome == ["failure"]}
+    historical = verify_file(root, replay["historical_failure_headers"]).read_text(encoding="utf-8").splitlines()
+    historical_cases = {tuple(line.split(": FAIL  ", 1)[1].split(" > ", 1)) for line in historical}
+    require(initial.keys() == reconciled.keys() and len(reconciled) == report["reconciliation_passed"] == 301
+            and len(historical) == len(historical_cases) == 10
+            and historical_cases <= initial.keys() and len(failures) == 9 and failures < historical_cases
+            and all(outcome in (["passed"], ["failure"]) for outcome in initial.values())
+            and all(outcome == ["passed"] for outcome in reconciled.values()),
+            "The corrected hook did not pass all cases in the ten affected test files")
+    for attempt, status in ((before, "1"), (after, "0")):
+        require(verify_file(root, attempt["terminal"]).read_text(encoding="utf-8-sig").strip() == status,
+                "Unexpected focus order replay exit status")
+
+
 def verify_lineage_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     report = read_json(root / REPORT)
     release = read_json(root / "inventory/r5-installed-release-qualification.json")
@@ -85,7 +108,21 @@ def verify_lineage_keyboard(root: Path, matrix: dict, entries: dict, *, verify_a
                     and state["tables"] == {"ideations": 2, "specs": 5, "cards": 6,
                                             "spec_dependencies": 5, "card_dependencies": 4},
                     f"Lineage fixture tables changed in {edition}")
-            for proof in (*capture["screenshots"], capture["browser_runner"], capture["ready"]):
+            ready = read_json(verify_file(root, capture["ready"]))
+            if "server_terminal" in capture:
+                if edition == "tagged":
+                    packages = read_json(root / "inventory/r5-spec-missing-link-policy-restart.json")["tagged_wheels"]
+                    expected = {wheel["sha256"] for wheel in packages.values()}
+                else:
+                    wheel = report["previous_wheel" if edition == "previous" else "wheel"]
+                    expected = {wheel["sha256"]}
+                require(ready["edition"] == edition and ready["original_stores_used"] is False
+                        and {wheel["wheel_sha256"] for wheel in ready["packages"]} == expected,
+                        f"Unexpected packages or source store in the {edition} Lineage replay")
+                for terminal in ("server_terminal", "browser_terminal"):
+                    require(verify_file(root, capture[terminal]).read_text(encoding="utf-8-sig").strip() == "0",
+                            f"The {edition} Lineage replay did not shut down successfully")
+            for proof in (*capture["screenshots"], capture["browser_runner"]):
                 verify_file(root, proof)
     if verify_artifacts:
         previous = verify_file(root, report["previous_wheel"])
@@ -95,13 +132,16 @@ def verify_lineage_keyboard(root: Path, matrix: dict, entries: dict, *, verify_a
         cases = observe_junit(verify_file(root, report["focused_junit"]))
         require(len(cases) == report["focused_passed"] and all(outcomes == ["passed"] for outcomes in cases.values()),
                 "A focused Lineage test is missing or did not pass")
-        initial = observe_junit(verify_file(root, report["initial_full_junit"]))
-        failures = {name for name, outcomes in initial.items() if {"failure", "error"}.intersection(outcomes)}
-        rechecked = observe_junit(verify_file(root, report["reconciliation_junit"]))
-        require(len(failures) == 10 and failures <= rechecked.keys()
-                and len(rechecked) == report["reconciliation_passed"]
-                and all(outcomes == ["passed"] for outcomes in rechecked.values()),
-                "The focus-candidate order correction did not pass the affected frontend tests")
+        if "focus_order_replay" in report:
+            verify_focus_order_replay(root, report)
+        else:
+            initial = observe_junit(verify_file(root, report["initial_full_junit"]))
+            failures = {name for name, outcomes in initial.items() if {"failure", "error"}.intersection(outcomes)}
+            rechecked = observe_junit(verify_file(root, report["reconciliation_junit"]))
+            require(len(failures) == 10 and failures <= rechecked.keys()
+                    and len(rechecked) == report["reconciliation_passed"]
+                    and all(outcomes == ["passed"] for outcomes in rechecked.values()),
+                    "The focus-candidate order correction did not pass the affected frontend tests")
         full = report.get("full_frontend", {})
         if "replay" in full:
             verify_lineage_full_frontend(root, report, release)
@@ -127,6 +167,8 @@ def verify_lineage_keyboard(root: Path, matrix: dict, entries: dict, *, verify_a
         red = verify_file(root, report["red_log"]).read_text(encoding="utf-8-sig")
         require("Expected element with focus:" in red and "Continue from source" in red and "1 failed | 2 passed" in red,
                 "The focus trap regression did not fail before the correction")
+        if "browser_replay_server" in report:
+            verify_file(root, report["browser_replay_server"])
         served = read_json(verify_file(root, report["served_assets"]))
         verify_served_frontend(corrected, served)
         require(len(served["served_files"]) == report["served_asset_count"],

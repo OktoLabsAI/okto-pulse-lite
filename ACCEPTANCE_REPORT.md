@@ -8470,6 +8470,14 @@ parallel run's five-second limit passed when run serially. Six installed
 browser runs left the five relational source tables unchanged. The
 corrected wheel served all 79 frontend assets and kept the live OpenAPI
 document. A62 remains partial.
+
+Fresh runs on the three installed editions repeated all six browser cases
+without writes to the five fixture tables. The source replay passed the 37
+focused cases and all 301 cases in the ten affected files. In the
+intermediate revision, nine of the ten historical failures reproduced.
+The CardModal case for a pending or failed Card switch passed on both
+replayed revisions. The strict audit also checked the qualified 3,186-case
+suite for the corrected revision.
 [Installed Lineage keyboard replay](inventory/r5-lineage-keyboard-verification.json).
 
 ### Release qualification for the corrected Lineage wheel
