@@ -8,7 +8,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A02 · Partial | The integrated audit reconciled 33,587 identities. It regenerated all 27,565 frozen source rows directly from the two tags. The tagged frontend inventory covers 3,762 declarations. Forty-two overlay renderers have matched desktop and mobile captures in both editions. The two Preset renderers have tagged captures and runtime evidence of the R04 launcher restriction. The four application routes and five Board tabs have paired desktop and mobile captures. The five tabs also have paired loading, error and empty captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Reconcile contextual renderer reachability and remaining evidence for domain and gate semantics. [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) [Frozen source replay](inventory/r5-frozen-tagged-source-replay.json) · [Tagged JSX renderers](inventory/r5-tagged-ui-renderers.json) · [Board stage states](inventory/r5-board-stage-states-verification.json) · [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
-| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel, and resolve the remaining functional gaps, including initial cognitive inventory availability. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
+| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files at `9ef65d8a`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the four partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
@@ -8508,6 +8508,17 @@ release under DEFAULT KEEP. The intended behavior of waiver evidence,
 the exception-event ledger, and the Spec rebase context would need to be
 specified and confirmed on isolated installed stores.
 
+The cognitive inventory has a distinct, tested availability contract.
+The tagged and Lite service function, use case and REST handler match
+after namespace normalization. When graph health returns a non-null
+metric status besides `available` or `ok`, the service returns HTTP 503 with
+`kg_metric_unavailable`. The paired installed replay covers that response
+and successful reads after native warm-up and restart. All 12 focused
+RKG-01 cases passed on Lite, including the pinned assertion for the
+unavailable-metrics response.
+[Cognitive inventory replay](inventory/r5-cognitive-inventory-rest-replay.json) ·
+[RKG-01 tests](upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py).
+
 ### Spec cognitive closeout after restart
 
 With delivery evidence set to advisory, the installed tagged and Lite
@@ -10286,5 +10297,17 @@ application source and exclude test harness call sites.
 Five retained frontend test suites passed all 67 cases.
 [Renderer inventory](inventory/r5-tagged-ui-renderers.json) ·
 [Overlay source fixtures](inventory/r5-unmounted-overlay-verification.json).
+
+The source entrypoint map links all 493 reachable JSX declarations to
+51 named roots. It includes four routes, five Board tabs, 41 overlays
+and the React mount. There are 106 declarations with paths from multiple
+roots. Each path stops at the next named root so callers above a modal
+or tab do not replace its local context. Two overlay declarations remain
+outside the application paths and retain their source-fixture evidence.
+The focused verifier rejected an Analytics path assigned to the Stories
+tab and an overlay fixture added as an application entrypoint.
+The Architecture Boundaries, Entity Export and Knowledge Graph diagnostics
+suites passed 25 focused cases.
+[Tagged JSX entrypoints](inventory/r5-tagged-ui-renderers.json).
 
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).

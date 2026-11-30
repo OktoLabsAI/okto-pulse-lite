@@ -433,12 +433,31 @@ function rendererCoverage(jsx, expressions, checker, program, sources, mounts, o
     for (const child of hostChildren.get(identity) ?? []) applicationPath.add(child);
   }
   const valueBindings = jsxValueBindings(jsx, expressions, checker, applicationPath);
-  for (const { renderer } of valueBindings) {
-    applicationPath.add(renderer);
+  for (const { owner, renderer } of valueBindings) {
+    if (!hostChildren.has(owner)) hostChildren.set(owner, new Set());
+    hostChildren.get(owner).add(renderer);
   }
   for (const identity of applicationPath) {
     for (const child of renderers.get(identity).children) applicationPath.add(child);
     for (const child of hostChildren.get(identity) ?? []) applicationPath.add(child);
+  }
+  const entrypoints = new Map(navigation.navigation_captures.map(({ declaration, type, identity }) =>
+    [declaration, { type, identity }]));
+  for (const declaration of overlayIds) {
+    if (applicationPath.has(declaration) && !entrypoints.has(declaration)) {
+      entrypoints.set(declaration, { type: 'overlay' });
+    }
+  }
+  for (const { declaration } of mounts) entrypoints.set(declaration, { type: 'mount' });
+  const sourceEntrypoints = new Map([...renderers.keys()].map(identity => [identity, []]));
+  for (const entrypoint of [...entrypoints.keys()].sort()) {
+    const branch = new Set([entrypoint]);
+    for (const identity of branch) {
+      sourceEntrypoints.get(identity).push(entrypoint);
+      for (const child of [...renderers.get(identity).children, ...(hostChildren.get(identity) ?? [])]) {
+        if (!entrypoints.has(child)) branch.add(child);
+      }
+    }
   }
   const rebuildReport = 'r5-ui-bundle-module-verification.json';
   const bundle = JSON.parse(readFileSync(new URL(rebuildReport, inventory), 'utf8'));
@@ -467,6 +486,7 @@ function rendererCoverage(jsx, expressions, checker, program, sources, mounts, o
     application_mounts: mounts.length, react_flow_node_bindings: hostBindings.length, graph_help_registries: 1,
     jsx_value_bindings: valueBindings.length,
     without_application_path: renderers.size - applicationPath.size,
+    source_entrypoints: entrypoints.size, multiple_source_entrypoints: 0,
   };
   const declarations = Object.fromEntries([...renderers].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
     .map(([identity, { callers, children, ...renderer }]) => {
@@ -477,15 +497,22 @@ function rendererCoverage(jsx, expressions, checker, program, sources, mounts, o
       }
       const direct_screen_path = reachable.has(identity);
       if (!direct_screen_path) counts.without_direct_screen_path += 1;
+      const entries = sourceEntrypoints.get(identity);
+      if (entries.length > 1) counts.multiple_source_entrypoints += 1;
+      if (Boolean(entries.length) !== applicationPath.has(identity)) {
+        throw new Error('Tagged renderer entrypoints disagree with application path for ' + identity);
+      }
       return [identity, { ...renderer, direct_screen_path,
-        application_path: applicationPath.has(identity),
+        application_path: applicationPath.has(identity), source_entrypoints: entries,
         callers: [...callers].sort(), children: [...children].sort() }];
     }));
   return {
     baseline_commit: catalog.baseline_commit, typescript: ts.version,
-    scope: 'Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths include the inventoried screens, the React mount, explicit React Flow and Graph Help registries, and statically resolved JSX value reads. Capture bindings record observed browser states.',
+    scope: 'Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths include the inventoried screens, the React mount, explicit React Flow and Graph Help registries, and statically resolved JSX value reads. Source entrypoints stop at the next named screen, mounted overlay, or React mount on each path. Capture bindings record observed browser states.',
     counts, mounts, react_flow_node_bindings: hostBindings, graph_help_registry: content,
-    jsx_value_bindings: valueBindings, unlinked_by_module_assignment: unlinked, declarations,
+    jsx_value_bindings: valueBindings,
+    entrypoints: Object.fromEntries([...entrypoints].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)),
+    unlinked_by_module_assignment: unlinked, declarations,
   };
 }
 

@@ -2720,13 +2720,13 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
         value_pairs.add((owner, renderer))
         host_children[owner].add(renderer)
 
-    def descend(roots, host_edges):
+    def descend(roots, host_edges, boundaries=frozenset()):
         reachable = set(roots)
         pending = list(roots)
         while pending:
             identity = pending.pop()
             children = set(declarations[identity]["children"]) | host_edges.get(identity, set())
-            novel = children - reachable
+            novel = children - reachable - boundaries
             reachable.update(novel)
             pending.extend(novel)
         return reachable
@@ -2739,6 +2739,20 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
     same_ids("Tagged application JSX paths", application_paths, (
         identity for identity, renderer in declarations.items() if renderer["application_path"]
     ))
+    entrypoints = {entry["declaration"]: {"type": entry["type"], "identity": entry["identity"]}
+                   for entry in navigation["navigation_captures"]}
+    entrypoints.update({identity: {"type": "overlay"} for identity in (overlay_roots & application_paths) - screens})
+    entrypoints[mount_id] = {"type": "mount"}
+    require_fields("Tagged JSX entrypoints", report, {"entrypoints": entrypoints})
+    boundaries = set(entrypoints)
+    source_entrypoints = defaultdict(list)
+    for entrypoint in sorted(entrypoints):
+        for identity in descend({entrypoint}, host_children, boundaries):
+            source_entrypoints[identity].append(entrypoint)
+    same_ids("Tagged JSX entrypoint reachability", application_paths, source_entrypoints)
+    for identity, renderer in declarations.items():
+        require_fields(identity, renderer, {"source_entrypoints": source_entrypoints.get(identity, [])})
+
     report_name = "r5-ui-bundle-module-verification.json"
     bundle = json.loads((root / INVENTORY / report_name).read_bytes())
     rebuilt_modules = set(bundle["common_chunk_modules"]) | set(
@@ -2768,6 +2782,8 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
         application_mounts=1, react_flow_node_bindings=len(bindings), graph_help_registries=1,
         jsx_value_bindings=len(value_pairs),
         without_application_path=len(declarations) - len(application_paths),
+        source_entrypoints=len(entrypoints),
+        multiple_source_entrypoints=sum(len(entries) > 1 for entries in source_entrypoints.values()),
     )
     require_fields("Tagged renderer counts", report["counts"], dict(counts))
     return dict(counts)
