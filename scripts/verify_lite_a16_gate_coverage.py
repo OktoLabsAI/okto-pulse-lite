@@ -2032,8 +2032,30 @@ def verify_spec_cognitive_policy(root, gates, entries, *, verify_artifacts):
                 f"Unexpected Spec cognitive gate decision for {name}")
 
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["lite_wheel"], *replay["tagged_wheels"].values()):
+        packages = {**replay["tagged_wheels"], "lite": replay["lite_wheel"]}
+        if archive_paths := replay.get("archive_paths"):
+            require(archive_paths.keys() == packages.keys(), "The Spec replay needs all three installed packages")
+            for label, package in packages.items():
+                verify_file(root, {**package, "path": archive_paths[label]})
+        else:
+            for package in packages.values():
+                verify_file(root, package)
+        for proof in replay["runners"]:
             verify_file(root, proof)
+        if reruns := replay.get("process_evidence"):
+            verify_file(root, reruns["runner"])
+            require(reruns["editions"].keys() == replay["editions"].keys(), "Missing Spec replay process evidence")
+            for edition, stages in reruns["editions"].items():
+                require(stages.keys() == {"initial", "complete", "reconcile"}, f"Incomplete Spec replay for {edition}")
+                for stage, process in stages.items():
+                    log = verify_file(root, process["log"]).read_text(encoding="utf-8-sig")
+                    exit_code = verify_file(root, process["terminal"]).read_text(encoding="utf-8-sig").strip()
+                    if stage == "reconcile":
+                        require(exit_code == "0" and "Reconciled nine native outcomes" in log,
+                                f"Spec replay {edition} failed to reconcile the observed transitions")
+                    else:
+                        require(exit_code == "1" and "assert pending_preserved" in log and "AssertionError" in log,
+                                f"Spec replay {edition} stopped unexpectedly during {stage}")
         require(replay["editions"].keys() == {"tagged", "lite"}, "Missing installed Spec comparison")
         for edition, capture in replay["editions"].items():
             actual = read_json(verify_file(root, capture["result"]))

@@ -8292,6 +8292,10 @@ Restoring the edited Board's original setting blocked a fresh Spec.
 The raw REST captures and the final isolated stores confirmed seven
 rejections and two completions per edition. A16 remains partial across
 the remaining gate policies.
+Fresh installations of the pinned packages repeated all 18 native
+decisions. A ledger metadata update triggered the bytewise assertion in
+both capture phases. The final reconciliation verified the REST responses,
+pending source references and stored status history for every fixture.
 [Spec cognitive closeout evidence](inventory/r5-spec-cognitive-policy-restart.json).
 
 ### Agent submission guide clipboard refusal
