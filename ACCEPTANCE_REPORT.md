@@ -191,6 +191,11 @@ SC27 passed with the locked `psutil` test dependency in an isolated
 overlay.
 [Native scenario replay](inventory/r5-projection-gate-candidate-review.json).
 
+The latest full strict run verified this native replay and the current
+test source rechecks. It then stopped at the missing historical failure
+log `D:/tmp/r5r74/community-01.log`.
+[Historical failure replay](inventory/r5-current-historical-failure-replay.json).
+
 The predecessor admission case passed separately using the exact
 historical Community wheel and a fresh Core 0.4.2 build from the recorded
 commit. All 930 Core package members matched the source export. The fresh
