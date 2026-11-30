@@ -36,10 +36,12 @@ REPORTS = {
     "stage-creation-keyboard": ("r5-stage-creation-keyboard-verification.json", "corrected_source_commit", ("wheel", "wheel_sha256")),
     "code-evidence-remediation": ("r5-code-evidence-remediation-verification.json", "source_commit", ("after", "wheel", "wheel_sha256")),
     "guide-clipboard": ("r5-guide-clipboard-verification.json", "product_commit", ("wheel", "sha256")),
+    "lineage-wheel-qualification": ("r5-lineage-wheel-release-qualification.json", "source_commit", ("wheel", "sha256")),
 }
 BACKEND_CHANGE_ROLES = {
     "analytics", "stage", "kg-health", "story-intake", "preset-manifest", "cold-board-delete",
     "target-receipt-previous", "startup-keyboard", "stage-creation-keyboard", "code-evidence-remediation", "guide-clipboard",
+    "lineage-wheel-qualification",
 }
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")

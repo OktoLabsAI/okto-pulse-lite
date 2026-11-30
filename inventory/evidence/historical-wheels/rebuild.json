@@ -141,5 +141,14 @@
     "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
     "python": "3.14.3",
     "zlib": "1.3.1.zlib-ng"
+  },
+  "lineage_wheel_qualification_rebuild": {
+    "role": "lineage-wheel-qualification",
+    "commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+    "path": "dist/historical/72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
   }
 }
