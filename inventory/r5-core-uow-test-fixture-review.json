@@ -1,0 +1,108 @@
+{
+  "scope": "Source comparison of three retained Core REST test fixtures and installed verification of both editions' native router dependencies.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "fixtures": {
+    "cards": {
+      "matrix_id": "files:core:tests/test_r01a_cards_crud_uow.py",
+      "candidate_path": "upstream/core/tests/test_r01a_cards_crud_uow.py",
+      "baseline_blob": "c9935e381959edf884170ec0bb72f356d98613cf",
+      "lite_blob": "4df3d6cb56c3fbe838fbb50770527df4bf9aa21d",
+      "fixture_adjusted_ast_sha256": "aa8fb277eb035331ad7fc24cdd78f3b0d8fb8dfc03ab2f53b698b7e990cb799f",
+      "test_selectors": [
+        "test_delete_card_204_then_404",
+        "test_delete_card_404",
+        "test_fu4_s1_endpoints_take_uow_not_raw_session",
+        "test_get_card_200",
+        "test_get_card_404",
+        "test_get_card_use_case_raises_for_missing_card",
+        "test_update_card_200_refetched_body",
+        "test_update_card_404"
+      ]
+    },
+    "ideations": {
+      "matrix_id": "files:core:tests/test_r01a_ideations_uow.py",
+      "candidate_path": "upstream/core/tests/test_r01a_ideations_uow.py",
+      "baseline_blob": "090247e4e755a23772c9574e2b6ccf7bfc5cd153",
+      "lite_blob": "66bb12507c4ffa6f7f500ad8ceb31ba437341324",
+      "fixture_adjusted_ast_sha256": "a62028326dedd89011e20234d7042c53178ffd96c90f9cf997e619368b97df35",
+      "test_selectors": [
+        "test_create_ideation_missing_board_404",
+        "test_create_list_get_ideation",
+        "test_delete_ideation_then_404",
+        "test_get_ideation_404",
+        "test_ideations_endpoints_take_uow_not_raw_session",
+        "test_ideations_router_has_no_endpoint_on_get_db",
+        "test_knowledge_create_list_get_delete",
+        "test_qa_create_and_list",
+        "test_update_ideation_200_and_404"
+      ]
+    },
+    "refinements": {
+      "matrix_id": "files:core:tests/test_r01a_refinements_uow.py",
+      "candidate_path": "upstream/core/tests/test_r01a_refinements_uow.py",
+      "baseline_blob": "207c6c5f7add5632bfff305a9c88c1b6393df065",
+      "lite_blob": "cbf8d842bc816dc0c06595ca67a93dc7637b8583",
+      "fixture_adjusted_ast_sha256": "691edd74c2dee507bce78c3acd9e7db9e4a83c20e538449c3ca68071bde977b5",
+      "test_selectors": [
+        "test_answer_refinement_question_200_persists",
+        "test_answer_refinement_question_404_missing_qa",
+        "test_create_refinement_201_persists",
+        "test_create_refinement_400_when_ideation_not_done",
+        "test_create_refinement_404_missing_ideation",
+        "test_create_refinement_knowledge_404_missing_refinement",
+        "test_create_refinement_question_404_missing_refinement",
+        "test_delete_refinement_204_persists_and_404",
+        "test_derive_spec_400_when_refinement_not_done_and_404",
+        "test_fu6_s3_endpoints_take_uow_not_raw_session",
+        "test_get_refinement_200_and_404",
+        "test_get_refinement_knowledge_404_missing_and_cross_refinement",
+        "test_get_refinement_snapshot_404",
+        "test_get_refinement_use_case_raises_for_missing_refinement",
+        "test_list_refinement_history_200",
+        "test_list_refinement_snapshots_200",
+        "test_list_refinements_200_and_404_missing_ideation",
+        "test_move_refinement_400_invalid_transition_and_404",
+        "test_refinement_citations_preserve_version_but_prose_changes_do_not",
+        "test_refinement_governance_round_trip_and_invalid_write",
+        "test_refinement_knowledge_create_list_get_delete",
+        "test_refinement_qa_create_list_answer_delete",
+        "test_refinements_router_has_no_endpoint_on_get_db",
+        "test_refinements_use_case_module_has_no_api_or_session_in_public_surface",
+        "test_update_refinement_200_persists_and_404"
+      ]
+    }
+  },
+  "execution": {
+    "passed": 42,
+    "junit": {
+      "path": "inventory/evidence/core-uow-test-fixtures/uow.xml",
+      "sha256": "f585bb334eb44017deec019411aa19c768b97ebcb289290f5bea1c6251f2fdbc"
+    }
+  },
+  "router_probe": {
+    "path": "inventory/evidence/core-uow-test-fixtures/uow_routes.py",
+    "sha256": "6354ebb0c3dba14c8c6697fbea6b55e589f02dd604f4ab3dc78dbc6b8e3d8aa3"
+  },
+  "routers": {
+    "baseline": {
+      "routes": {
+        "path": "inventory/evidence/core-uow-test-fixtures/baseline-routes.json",
+        "sha256": "6221560afad34a4b4b931516912dd7f78a60a250c1c953a82bdfc586d42845c2"
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      }
+    },
+    "lite": {
+      "routes": {
+        "path": "inventory/evidence/core-uow-test-fixtures/lite-routes.json",
+        "sha256": "6221560afad34a4b4b931516912dd7f78a60a250c1c953a82bdfc586d42845c2"
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+        "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+      }
+    }
+  }
+}

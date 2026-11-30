@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 
 from lite_baseline_inventory import BASELINES, git, tree_files
-from verify_lite_file_delta import FILE_DELTA_FIELDS, FRONTEND_DIST, audit_summary, destination, verify as audit_pinned_files
+from verify_lite_file_delta import (
+    FILE_DELTA_FIELDS, FILE_REVIEW, FRONTEND_DIST, audit_summary, destination, verify as audit_pinned_files,
+)
 from verify_lite_standard_followups import require, verify_file
 
 
@@ -71,6 +73,21 @@ def product_file_authority(candidate, matrix):
     }
 
 
+def verify_pinned_file_check_inputs(tested_commit, current="HEAD"):
+    tested, checkout = tree_files(tested_commit), tree_files(current)
+    inputs = {
+        destination(edition, path)
+        for edition, pin in BASELINES.items()
+        for path in tree_files(pin[1])
+    }
+    inputs.update(("CHANGE_MATRIX.csv", "inventory/module-relocation.csv", FILE_REVIEW))
+    inputs.update(path for path in tested.keys() | checkout.keys() if path.startswith(FRONTEND_DIST + "/"))
+    changed = sorted(path for path in inputs if tested.get(path) != checkout.get(path))
+    if changed:
+        raise ValueError(f"The strict pinned file replay has stale inputs: {changed[:10]}")
+    return len(inputs)
+
+
 def verify_product_file_authority(root, matrix, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     replay = report.pop("latest_pinned_file_check")
@@ -89,6 +106,7 @@ def verify_product_file_authority(root, matrix, entries, *, verify_artifacts):
     require(replay["command"] == command
             and git("rev-parse", f"{commit}:CHANGE_MATRIX.csv").decode().strip() == replay["change_matrix_git_blob"],
             "Archived pinned file audit is missing its strict command or matrix revision")
+    counts["strict_file_check_current_inputs"] = verify_pinned_file_check_inputs(commit)
     if verify_artifacts:
         files = {label: verify_file(root, proof) for label, proof in replay["artifacts"].items()}
         recorded = json.loads(files["result"].read_bytes())
