@@ -6,8 +6,9 @@ from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile
 
-from lite_baseline_inventory import git
+from lite_baseline_inventory import BASELINES, git
 from verify_lite_standard_qualification import junit_identity, observe_junit, read_json, reconcile
 
 
@@ -104,6 +105,56 @@ def verify_case(lab: Path, repo: Path, node: str, result: dict) -> str:
             require(observation["exit_code"] == 0, f"Replacement command {command} failed for {node}")
             verify_file(lab, observation["log"])
     return "authorized_replacement"
+
+
+def verify_current_writer_pair(root: Path) -> dict:
+    report = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")
+    replay = report["current_installed_pair"]
+    lite = read_json(root / "inventory/r5-current-generated-frontend-review.json")
+    tagged = read_json(root / "inventory/r5-spec-missing-link-policy-restart.json")
+    editions = replay["editions"]
+    test_path = replay["test_path"]
+    require(set(editions) == {"tagged", "lite"} and replay["source_commit"] == lite["source_commit"]
+            and test_path == report["pinned_community"]["path"] == report["community_candidate"]["path"]
+            and replay["matched_case_names"] == report["community_candidate"]["passed"],
+            "The installed writer comparison does not match the recorded sources and tests")
+    verify_file(root, replay["installed_package_probe"])
+    expected_cases = {
+        junit_identity(f"{test_path}::{case}"): ["passed"] for case in replay["matched_case_names"]
+    }
+    for label, commit, wheels, prefixes in (
+        ("tagged", BASELINES["community"][1], tagged["tagged_wheels"].values(), ("okto_pulse/",)),
+        ("lite", lite["source_commit"], [lite["wheel"]], ("core/", "pulse_lite/")),
+    ):
+        edition = editions[label]
+        require(edition["commit"] == commit and edition["test_blob"] == git("rev-parse", f"{commit}:{test_path}").decode().strip()
+                and (label == "tagged" or git("rev-parse", f"HEAD:{test_path}").decode().strip() == edition["test_blob"]),
+                f"Unexpected {label} writer test source")
+        files = {name: verify_file(root, proof) for name, proof in edition["artifacts"].items()}
+        require(files["pytest.exit"].read_text().strip() == "0" and edition["passed"] == len(expected_cases)
+                and observe_junit(files["pytest.xml"]) == expected_cases,
+                f"Expected one passing {label} result per writer case")
+        require(re.search(rf"\b{len(expected_cases)} passed\b", files["pytest.log"].read_text(encoding="utf-8")) is not None,
+                f"Missing passing {label} writer test log")
+        packages = []
+        for proof in wheels:
+            wheel = verify_file(root, proof)
+            with ZipFile(wheel) as archive:
+                members = sum(name.startswith(prefixes) and not name.endswith("/") for name in archive.namelist())
+            packages.append({"wheel": wheel.name, "sha256": proof["sha256"], "members": members})
+        require(read_json(files["installed.json"]) == {
+            "edition": label, "packages": packages, "original_stores_used": False,
+        }, f"Unexpected {label} writer installation evidence")
+
+    expected_delegations = {
+        "upstream/core/" + identity.removeprefix("test_baseline:core:").replace("#", "::"): binding["executed_node"]
+        for identity, binding in report["delegated_declarations"].items()
+    }
+    require(replay["verified_delegated_core_cases"] == expected_delegations
+            and all(junit_identity(node) in expected_cases for node in expected_delegations.values()),
+            "The installed writer comparison omitted or changed delegated Core cases")
+    return {"per_edition": {label: edition["passed"] for label, edition in editions.items()},
+            "delegated_core_cases": len(expected_delegations), "source_commit": replay["source_commit"]}
 
 
 def qualify(lab: Path, repo: Path, followup_path: Path) -> dict:

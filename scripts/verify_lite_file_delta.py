@@ -204,6 +204,19 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
     }
 
 
+def audit_summary(result: dict) -> dict:
+    return {
+        "pinned_files": result["pinned_git_files"],
+        "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
+        "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
+        "modified_files_missing_without_review": len(result["modified_files_missing_without_review"]),
+        "analytics_files_checked": sum(result["analytics_file_outcomes"].values()),
+        "analytics_files_requiring_review": len(result["analytics_files_requiring_review"]),
+        "verified_file_reviews": len(result["verified_file_review_ids"]),
+        "stale_file_reviews": len(result["stale_file_review_ids"]),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="HEAD")
@@ -225,16 +238,7 @@ def main() -> None:
                 raise SystemExit("The committed source results differ from the pinned-file verification.")
     if args.output:
         write_json(args.output, result)
-    print(json.dumps({
-        "pinned_files": result["pinned_git_files"],
-        "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
-        "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
-        "modified_files_missing_without_review": len(result["modified_files_missing_without_review"]),
-        "analytics_files_checked": sum(result["analytics_file_outcomes"].values()),
-        "analytics_files_requiring_review": len(result["analytics_files_requiring_review"]),
-        "verified_file_reviews": len(result["verified_file_review_ids"]),
-        "stale_file_reviews": len(result["stale_file_review_ids"]),
-    }))
+    print(json.dumps(audit_summary(result)))
     if args.check and any(result[key] for key in (
         "keep_files_requiring_review",
         "m01_files_requiring_review_beyond_namespace_rewrite",

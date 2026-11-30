@@ -144,7 +144,7 @@ from compare_lite_rest_contracts import rest_wire_authority
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import installed_members, verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
-from verify_lite_standard_followups import verify_file, verify_replay_source
+from verify_lite_standard_followups import verify_current_writer_pair, verify_file, verify_replay_source
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
@@ -4206,7 +4206,8 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
                                                          verify_artifacts=verify_replay_artifacts)
     ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community, verify_artifacts=verify_replay_artifacts)
     frontend_inventory_replay = verify_frontend_inventory_replay(root, ui, entries, verify_artifacts=verify_replay_artifacts)
-    product_files = verify_product_file_authority(root, matrix, entries)
+    product_files = verify_product_file_authority(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    writer_pair = verify_current_writer_pair(root) if verify_replay_artifacts else None
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     rendered_baseline = verify_rendered_baseline(root, ui, ui_catalog, entries)
@@ -4545,6 +4546,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "current_pytest_source_evidence": current_test_sources,
         "historical_failure_replay_source_evidence": historical_failure_replay,
         "current_changed_test_replay": changed_test_replay,
+        **({"verified_installed_writer_pair": writer_pair} if writer_pair else {}),
         "pinned_acceptance_methods": pinned_acceptance,
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }

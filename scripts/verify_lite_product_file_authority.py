@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from lite_baseline_inventory import BASELINES, git, tree_files
-from verify_lite_file_delta import FRONTEND_DIST, destination
+from verify_lite_file_delta import FRONTEND_DIST, audit_summary, destination, verify as audit_pinned_files
+from verify_lite_standard_followups import require, verify_file
 
 
 REPORT = Path("inventory/r5-product-file-authority.json")
@@ -69,8 +70,9 @@ def product_file_authority(candidate, matrix):
     }
 
 
-def verify_product_file_authority(root, matrix, entries):
+def verify_product_file_authority(root, matrix, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
+    replay = report.pop("latest_pinned_file_check")
     actual = product_file_authority("HEAD", matrix)
     if report != actual:
         raise ValueError("Product file authority report differs from current Git sources and the matrix")
@@ -78,4 +80,19 @@ def verify_product_file_authority(root, matrix, entries):
     linked = {identity for identity, entry in entries.items() if REPORT.as_posix() in entry["evidence"]}
     if linked != expected:
         raise ValueError("Product file authority evidence does not cover the exact added paths")
-    return actual["counts"]
+    counts = actual["counts"]
+    commit = replay["tested_commit"]
+    require(replay["command"] == ["python", "-B", "scripts/verify_lite_file_delta.py", "--check"]
+            and git("rev-parse", f"{commit}:CHANGE_MATRIX.csv").decode().strip() == replay["change_matrix_git_blob"],
+            "Archived pinned file audit is missing its strict command or matrix revision")
+    if verify_artifacts:
+        files = {label: verify_file(root, proof) for label, proof in replay["artifacts"].items()}
+        recorded = json.loads(files["result"].read_bytes())
+        summary = audit_summary(recorded)
+        require(files["terminal"].read_text().strip() == "0" and json.loads(files["log"].read_bytes()) == summary
+                and all(value == 0 for key, value in summary.items() if "review" in key and key != "verified_file_reviews")
+                and all(replay[key] == summary[key] for key in ("pinned_files", "verified_file_reviews", "analytics_files_checked")),
+                "Archived pinned file audit did not pass with the recorded counts")
+        require(recorded == audit_pinned_files(commit), "Archived pinned file audit differs from its Git replay")
+        counts["verified_pinned_file_replay"] = {**summary, "tested_commit": commit}
+    return counts
