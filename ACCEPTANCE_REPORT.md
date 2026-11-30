@@ -215,6 +215,12 @@ on the qualified Lite source. The historical mixed TS8 record remains in
 the manifest.
 [Archived historical replays](inventory/r5-current-historical-failure-replay.json).
 
+The latest full strict run passed the historical replay section and
+stopped at the missing archived KG Health wheel. The embedded smoke
+observations reproduced the original bytes and SHA-256, and the report
+now points to the copy stored in Git.
+[KG Health archive](inventory/r5-kg-health-parity-probe-verification.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

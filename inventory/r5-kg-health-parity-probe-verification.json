@@ -46,8 +46,9 @@
     "packaged_spa": true
   },
   "wheel_observations_artifact": {
-    "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/fresh-wheel.json",
-    "sha256": "931a647bec6f7f316b6d2076ff35644ce5731df2e4f418c5bcc13ab81d8de43d"
+    "path": "inventory/evidence/kg-health-parity/fresh-wheel.json",
+    "sha256": "931a647bec6f7f316b6d2076ff35644ce5731df2e4f418c5bcc13ab81d8de43d",
+    "original_path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/fresh-wheel.json"
   },
   "pinned_file_audit": {
     "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/pinned-files.json",
