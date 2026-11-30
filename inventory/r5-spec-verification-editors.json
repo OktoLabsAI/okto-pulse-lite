@@ -377,5 +377,74 @@
       ]
     }
   },
-  "comparison": "Unmasked RGB of the rendered editor. The user dismisses the draft or leaves without submitting."
+  "comparison": "Unmasked RGB of the rendered editor. The user dismisses the draft or leaves without submitting.",
+  "installed_save_and_restart": {
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "editions": {
+      "baseline": {
+        "browser_log": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/persist.log",
+          "sha256": "05b4e04705832b0ecb3cd523fac6751fb9f6da855fd30c10f2b2a447bbac8c47"
+        },
+        "browser_terminal": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/persist.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "browser_runner": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/persist.js",
+          "sha256": "6f90600d5b68c98f2a6ada01cc2335c43bc203cb3833ec2de56624c0473d270e"
+        },
+        "browser_records": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/browser-records.json",
+          "sha256": "2a37e658ca47148eb80cac0e543926fbcee960e1de4539637f93991384450433"
+        },
+        "ready": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/ready.json",
+          "sha256": "fd44730f51ab0bf3627d8d5bb003151b1b880c2a37d026ec25af06f1f820f6ab"
+        },
+        "restart": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/restart.json",
+          "sha256": "2546669ba3fb577fe93922270e23ec6fbc5bb32256b31951e85ea7a9e1b32241"
+        },
+        "controller_terminal": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/baseline/controller.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      },
+      "lite": {
+        "browser_log": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/persist.log",
+          "sha256": "f3ef32d124df1e2cb6a4292cfcf75aaac054ad873f14bf42eacfbfff7611c1f3"
+        },
+        "browser_terminal": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/persist.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "browser_runner": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/persist.js",
+          "sha256": "27be675b747ddc351cbf3795010fd469084d2a005f296834c922013023afa7ef"
+        },
+        "browser_records": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/browser-records.json",
+          "sha256": "884ff5328cfcf32e8b1f9452349463e04bb53c9f0a4447953a2f7d40d97e4b8f"
+        },
+        "ready": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/ready.json",
+          "sha256": "72c1224af24ae99862f6273d9dd25cd35561f186de33b2d7a6352feaffb355c5"
+        },
+        "restart": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/restart.json",
+          "sha256": "5cc6520c26e9ae9b87cdf4687136f356ff08b0fe5c2e5a1233e20b2467fa246c"
+        },
+        "controller_terminal": {
+          "path": "inventory/evidence/spec-verification-editors/installed-save/lite/controller.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "restart_runner": {
+      "path": "inventory/evidence/spec-verification-editors/installed-save/restart.py",
+      "sha256": "9bac7e62b7a7a91289a16d70f46d28a2f3d153004a099302fd33e1e8e71f35aa"
+    }
+  }
 }

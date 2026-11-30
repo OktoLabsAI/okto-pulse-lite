@@ -1,0 +1,60 @@
+{
+  "original_stores_used": false,
+  "integrity": "ok",
+  "cases": {
+    "desktop": {
+      "status": "draft",
+      "version": 3,
+      "decision": {
+        "title": "Keep the note available by identifier",
+        "status": "active",
+        "verification": {
+          "obligation_refs": [
+            "fr:fr_retrieve"
+          ],
+          "inspection": {
+            "condition": "The saved note is available after reopening.",
+            "scope_refs": [
+              {
+                "kind": "spec",
+                "id": "e5388d5a-3ddd-474d-9e9d-5b4a3293b82e"
+              }
+            ]
+          }
+        }
+      },
+      "scenario": {
+        "id": "ts_note_desktop",
+        "verification_method": "inspection",
+        "status": "draft"
+      }
+    },
+    "mobile": {
+      "status": "draft",
+      "version": 3,
+      "decision": {
+        "title": "Keep the note available by identifier",
+        "status": "active",
+        "verification": {
+          "obligation_refs": [
+            "fr:fr_retrieve"
+          ],
+          "inspection": {
+            "condition": "The saved note is available after reopening.",
+            "scope_refs": [
+              {
+                "kind": "spec",
+                "id": "97ef4df3-45e5-4b8a-91da-264ec0957b90"
+              }
+            ]
+          }
+        }
+      },
+      "scenario": {
+        "id": "ts_note_mobile",
+        "verification_method": "inspection",
+        "status": "draft"
+      }
+    }
+  }
+}

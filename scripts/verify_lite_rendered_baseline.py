@@ -771,6 +771,53 @@ def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, veri
     return {"pairs": len(report["pairs"]), "viewports": len(sizes), "resolved_source_pairs": len(sizes)}
 
 
+def verify_spec_editor_saves(root, replay, sizes, source_commit):
+    require(replay["lite_source_commit"] == source_commit and replay["editions"].keys() == {"baseline", "lite"},
+            "The Spec save replay uses a different revision or omits an installed edition")
+    verify_file(root, replay["restart_runner"])
+    for edition, run in replay["editions"].items():
+        files = {name: verify_file(root, proof) for name, proof in run.items()}
+        heading, result, code = files["browser_log"].read_text(encoding="utf-8-sig").split("\n", 2)
+        script = files["browser_runner"].read_text(encoding="utf-8").rstrip()
+        records = read_json(files["browser_records"])
+        ready = read_json(files["ready"])
+        restart = read_json(files["restart"])
+        require(heading == "### Result" and json.loads(result) == records
+                and code.startswith(f"### Ran Playwright code\n```js\nawait ({script})(page);\n```\n")
+                and all(files[name].read_text().strip() == "0" for name in ("browser_terminal", "controller_terminal"))
+                and ready["original_stores_used"] is False and ready["origin"].startswith("http://127.0.0.1:")
+                and restart == {"original_stores_used": False, "integrity": "ok",
+                                "cases": {device: record["state"] for device, record in records.items()}}
+                and records.keys() == sizes.keys(),
+                f"The {edition} Spec save and restart evidence changed")
+        for device, record in records.items():
+            spec_id = record["spec_id"]
+            scenario_id = f"ts_note_{device}"
+            versions = record["versions"]
+            state = record["state"]
+            decision, scenario = record["writes"]
+            board_path, spec_path = scenario["path"].split(f"/specs/{spec_id}", 1)
+            decision_body = decision["body"]
+            require(record["viewport"] == sizes[device] and versions == [1, 2, 3]
+                    and decision["path"] == f"/api/v1/specs/{spec_id}/structured-entities/decision"
+                    and (decision["method"], decision["status"]) == ("POST", 200)
+                    and decision_body["expected_spec_version"] == 1
+                    and all(decision_body["payload"][key] == value for key, value in state["decision"].items())
+                    and board_path.startswith("/api/v1/boards/") and spec_path == f"/scenarios/{scenario_id}/verification-method"
+                    and (scenario["method"], scenario["status"], scenario["body"]) ==
+                        ("PATCH", 200, {"verification_method": "inspection", "expected_spec_version": 2})
+                    and state == {
+                        "status": "draft", "version": 3,
+                        "decision": {"title": "Keep the note available by identifier", "status": "active",
+                                     "verification": {"obligation_refs": ["fr:fr_retrieve"], "inspection": {
+                                         "condition": "The saved note is available after reopening.",
+                                         "scope_refs": [{"kind": "spec", "id": spec_id}]}}},
+                        "scenario": {"id": scenario_id, "verification_method": "inspection", "status": "draft"},
+                    },
+                    f"The {edition} {device} Spec save changed the version, decision, or scenario")
+    return {edition: len(sizes) for edition in replay["editions"]}
+
+
 def verify_spec_editor_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
     report = read_json(root / SPEC_EDITOR_CAPTURES)
     release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
@@ -839,9 +886,11 @@ def verify_spec_editor_captures(root, ui, catalog, screenshots, entries, *, veri
                     and code.startswith(f"### Ran Playwright code\n```js\nawait ({script})(page);\n```\n")
                     and verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                     f"The {edition} Spec editor observations changed")
+    summary = {"pairs": len(expected), "identical_decision_pairs": len(sizes), "retained_editors": len(linked)}
     if verify_artifacts:
         require(read_json(verify_file(root, report["server_evidence"])) == server, "Spec editor server evidence changed")
-    return {"pairs": len(expected), "identical_decision_pairs": len(sizes), "retained_editors": len(linked)}
+        summary["saved_and_reopened_specs"] = verify_spec_editor_saves(root, report["installed_save_and_restart"], sizes, current)
+    return summary
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

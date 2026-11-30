@@ -161,6 +161,11 @@ The four Spec verification editor comparisons now have their original
 server and browser evidence stored in Git. All seven archived files
 match their recorded hashes. Both Decision editor pairs matched pixel
 for pixel. The Scenario method preview left the stored method unchanged.
+The installed save replay then wrote a Decision verification plan and
+set the Scenario verification method to `inspection` on desktop and
+mobile. Each edition returned HTTP 200 for both writes and advanced
+each disposable Spec from revision 1 to 3. All four Specs returned the
+same obligation, inspection condition, scope and method after restart.
 [Spec verification editors](inventory/r5-spec-verification-editors.json).
 
 The installed Global Discovery replay exercised four pairs of node
