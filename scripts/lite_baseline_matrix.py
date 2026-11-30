@@ -20,7 +20,7 @@ from lite_grafx_schema_inventory import REPORT as GRAFX_SCHEMA_REPORT, grafx_mat
 from lite_sqlite_schema_inventory import OBJECTS as SQLITE_SCHEMA_OBJECTS, PREFIX as SQLITE_SCHEMA_PREFIX
 from lite_sqlite_schema_inventory import REPORT as SQLITE_SCHEMA_REPORT, sqlite_matrix_rows
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
-from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
+from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, board_policy_default, native_gate_rows
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     CARD_OBSERVED_STATE_POLICY,
@@ -5045,6 +5045,12 @@ PLANNING_GATE_ALIASES = {
     "decomposition": "gate_contract:spec_qualitative_evaluation",
     "curated_checklist": "gate_contract:spec_checklist",
 }
+PLANNING_BOARD_FIELDS = {
+    "requirement_lint": ("require_spec_validation",),
+    "policy_compliance": (),
+    "architecture": ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types"),
+    "resource_coverage": ("require_spec_validation", "require_spec_resource_task_coverage"),
+}
 INSTALLED_PLANNING_GATES_EVIDENCE = "inventory/r5-installed-planning-gate-census.json"
 REQUIREMENT_LINT_RESTART = "inventory/r5-requirement-lint-edition-restart.json"
 REQUIREMENT_LINT_CONTROLS = "inventory/r5-requirement-lint-board-controls.json"
@@ -5081,6 +5087,13 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     )
     methods = {node.name: node for node in card_service.body if isinstance(node, ast.AsyncFunctionDef)}
     settings_by_field = {setting["setting"]: setting for setting in board_settings}
+    core_sources = SourceDeclarations(lambda path: (core_snapshot / path).read_bytes(), OPERATIONAL_GATE_CORE)
+    _, board_model = core_sources.declaration("models/schemas.py", "BoardSettings")
+
+    def board_default(field):
+        schema = json.loads(settings_by_field[field]["baseline_contract"])
+        return board_policy_default(schema, field, board_model)
+
     test_refs = planning_test_references({row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")})
     native_rules = planning_native_rules(lambda path: (core_snapshot / path).read_bytes())
     purposes = {
@@ -5123,7 +5136,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
                 "native_rule": native_rules[key],
                 "content_field": field,
                 "board_override": board_override,
-                "board_override_default": json.loads(setting["baseline_contract"]).get("default") if setting else None,
+                "board_override_default": board_default(board_override) if board_override else None,
                 "entity_override": entity_override,
                 "preview": "Spec planning readiness",
                 "lite_action": "pulse_transition validate" if key == "acceptance_coverage" else "pulse_transition validate or start",
@@ -5174,21 +5187,18 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     }
     additional = {
         "requirement_lint": (
-            ("require_spec_validation",),
             "Require accepted Requirement Lint for the current edition when technical validation is enabled.",
             ("tests/test_spec_planning_lint_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
         "policy_compliance": (
-            (), "Apply the native transition requirements from adopted Guideline metrics and current policy evidence.",
+            "Apply the native transition requirements from adopted Guideline metrics and current policy evidence.",
             ("tests/test_spec_planning_policy_parity.py", SPEC_PLANNING_BOARD_READ_EVIDENCE),
         ),
         "architecture": (
-            ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types"),
             "Require a provided or explicitly inapplicable Architecture resource when Board propagation requires it.",
             ("tests/test_spec_planning_resource_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
         "resource_coverage": (
-            ("require_spec_validation", "require_spec_resource_task_coverage"),
             "Require task coverage of effective Architecture and Mockups at configured technical validation.",
             ("tests/test_spec_planning_resource_parity.py", RESOURCE_COVERAGE_BOARD_EVIDENCE, INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
@@ -5201,13 +5211,13 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         "architecture": "Report when Board policy disables Architecture and when the Spec has a native N/A mark.",
         "resource_coverage": "Identify whether Board policy disabled resource task coverage or Spec validation.",
     }
-    for key, (fields, purpose, evidence_paths) in additional.items():
-        field_defaults = {field: json.loads(settings_by_field[field]["baseline_contract"]).get("default") for field in fields}
+    for key, (purpose, evidence_paths) in additional.items():
+        fields = PLANNING_BOARD_FIELDS[key]
+        field_defaults = {field: board_default(field) for field in fields}
         ui_refs = sorted({ref for field in fields for ref in json.loads(settings_by_field[field]["ui_references"])})
         services = [f"core:{readiness_path}:{observations[key]}"]
         if key == "requirement_lint":
-            source = SourceDeclarations(lambda path: (core_snapshot / path).read_bytes(), OPERATIONAL_GATE_CORE)
-            services.extend(source.reference("services/main.py", symbol) for symbol in (
+            services.extend(core_sources.reference("services/main.py", symbol) for symbol in (
                 "SpecService.require_planning_lint", "SpecService._enforce_spec_requirement_lint_gate",
             ))
         row = {

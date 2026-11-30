@@ -10311,3 +10311,22 @@ suites passed 25 focused cases.
 [Tagged JSX entrypoints](inventory/r5-tagged-ui-renderers.json).
 
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).
+
+### Defaults and overrides for Board gates
+
+The inventory verifier checked all 58 Board setting schemas and 74
+recorded bindings across 39 gate contracts. Spec planning also checks
+which Board and entity fields control each predicate. The Architecture
+gate now records the empty list constructed by the tagged Board settings
+model when no resource types are supplied. The tagged OpenAPI property
+retains its original array schema.
+
+Seven cases per edition exercised the tagged Core and Lite models and the
+Architecture predicate. Both enabled the gate only when propagation was
+enabled and Architecture was selected. Both rejected an explicit null
+list and an empty selection with propagation enabled. The audit rejected
+a wrong default, an altered schema, a missing control and a coverage
+override assigned to the wrong predicate.
+The Spec planning parity and native Resource Gate suites passed 39 cases.
+[Gate matrix](GATE_MATRIX.csv) ·
+[Board settings replay](inventory/r5-board-settings-runtime-verification.json).

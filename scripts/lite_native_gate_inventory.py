@@ -239,6 +239,17 @@ def named_value(node: ast.AST, name: str) -> ast.expr:
     raise ValueError(f"Missing gate configuration declaration {name}")
 
 
+def board_policy_default(schema: dict, field: str, model: ast.AST):
+    if "default" in schema:
+        return schema["default"]
+    value = named_value(model, field)
+    if (isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "Field"
+            and any(kw.arg == "default_factory" and isinstance(kw.value, ast.Name) and kw.value.id == "list"
+                    for kw in value.keywords)):
+        return []
+    raise ValueError(f"Unrecognized supplemental Board default for {field}")
+
+
 def configuration_defaults(services: SourceDeclarations, load_core: Callable[[str], bytes]) -> dict:
     _, settings = services.declaration("infra/config.py", "CoreSettings")
     rollout = named_value(settings, "cognitive_readiness_blocking_enabled")
@@ -290,17 +301,6 @@ def native_gate_rows(
     configured = configuration_defaults(services, load_core)
     _, board_model = services.declaration("models/schemas.py", "BoardSettings")
 
-    def board_default(field: str):
-        if "default" in board_fields[field]:
-            return board_fields[field]["default"]
-        value = named_value(board_model, field)
-        if isinstance(value, ast.Call) and any(
-            kw.arg == "default_factory" and isinstance(kw.value, ast.Name) and kw.value.id == "list"
-            for kw in value.keywords
-        ):
-            return []
-        raise ValueError(f"Unrecognized supplemental Board default for {field}")
-
     rows = []
     for name, (constant, line) in vocabulary.items():
         binding = BINDINGS[name]
@@ -309,7 +309,8 @@ def native_gate_rows(
             "constant": constant, "entity": binding.entity, "stage": binding.stage,
             "condition": binding.condition, "scope": binding.scope,
             "configuration": binding.configuration, "lite_action": binding.lite_action,
-            "board_settings": {field: board_default(field) for field in binding.board_fields},
+            "board_settings": {field: board_policy_default(board_fields[field], field, board_model)
+                               for field in binding.board_fields},
             **configured.get(name, {}),
         }
         if name in legacy_defaults:

@@ -49,6 +49,7 @@ from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
     CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE,
     INSTALLED_PLANNING_GATES_EVIDENCE,
+    PLANNING_BOARD_FIELDS,
     PLANNING_GATE_ALIASES,
     PLANNING_GATE_PREFIX,
     PLANNING_REGISTRY_PATH,
@@ -68,11 +69,11 @@ from lite_pydantic_inventory import compare_openapi_models, scan_pydantic_models
 from lite_typing_inventory import OPTIONAL_PORT_PARAMETERS, TYPING_KINDS, optional_port_extension, scan_typing_contracts
 from lite_native_gate_inventory import (
     CONTRACTS as NATIVE_GATE_CONTRACT_PATH, CORE as NATIVE_GATE_CORE,
-    EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows,
+    EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, board_policy_default, native_gate_rows,
 )
 from lite_operational_gate_inventory import (
     ARCHITECTURE_CLOSEOUT, EVIDENCE as OPERATIONAL_GATE_EVIDENCE,
-    operational_gate_rows, operational_gate_sources,
+    SourceDeclarations, operational_gate_rows, operational_gate_sources,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
 from lite_sdlc_transition_census import (
@@ -486,9 +487,61 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
     return {"wheel_sha256": report["wheel"]["wheel_sha256"], "terminal_checks": len(report["terminals"])}
 
 
+def verify_gate_board_defaults(gates: dict[str, dict], schemas: dict, pinned_source) -> dict:
+    sources = SourceDeclarations(pinned_source, NATIVE_GATE_CORE)
+    _, board_model = sources.declaration("models/schemas.py", "BoardSettings")
+    setting_schemas = {}
+    for identity, row in gates.items():
+        if not identity.startswith("board_setting:"):
+            continue
+        field = identity.removeprefix("board_setting:")
+        model = "BoardSettings"
+        schema = schemas[model]
+        for name in field.split("."):
+            if reference := schema.get("$ref"):
+                model = reference.rsplit("/", 1)[-1]
+                schema = schemas[model]
+            schema = schema["properties"][name]
+        require_fields(identity, row, {
+            "setting": field,
+            "schema": f"inventory/baseline-openapi.json#/components/schemas/{model}/properties/{name}",
+        })
+        if json.loads(row["baseline_contract"]) != schema:
+            raise ValueError(f"Tagged Board settings schema differs for {identity}")
+        setting_schemas[field] = schema
+
+    bound_fields = set()
+    source_defaults = set()
+    gate_count = binding_count = 0
+    for identity, row in gates.items():
+        if not identity.startswith("gate_contract:"):
+            continue
+        contract = json.loads(row["baseline_contract"])
+        values = contract.get("board_settings", {}) | contract.get("board_controls", {})
+        if override := contract.get("board_override"):
+            values[override] = contract["board_override_default"]
+        if values:
+            gate_count += 1
+        for field, recorded in values.items():
+            schema = setting_schemas[field]
+            expected = board_policy_default(schema, field, board_model)
+            if type(recorded) is not type(expected) or recorded != expected:
+                raise ValueError(f"{identity} Board default for {field} differs from the tagged contract")
+            binding_count += 1
+            bound_fields.add(field)
+            if "default" not in schema:
+                source_defaults.add(field)
+    return {
+        "tagged_setting_schemas": len(setting_schemas),
+        "gates_with_board_controls": gate_count,
+        "board_control_bindings": binding_count,
+        "bound_board_settings": len(bound_fields),
+        "settings_with_source_defaults": sorted(source_defaults),
+    }
+
+
 def verify_transition_gate_inventory(
-    gates: dict[str, dict], baseline_registry: bytes, census: dict, baseline_settings: dict, tests: dict[str, dict],
-    *, pinned_source,
+    gates: dict[str, dict], baseline_registry: bytes, census: dict, tests: dict[str, dict], *, pinned_source,
 ) -> int:
     rows = transition_gate_rows(
         baseline_registry, census["pinned_transitions"],
@@ -500,8 +553,6 @@ def verify_transition_gate_inventory(
     ))
     for row in rows:
         require_fields(row["id"], gates[row["id"]], row)
-        for field, default in json.loads(row["baseline_contract"])["board_controls"].items():
-            require_fields(f'{row["id"]} Board default for {field}', baseline_settings[field], {"default": default})
     return len(rows)
 
 
@@ -535,12 +586,20 @@ def verify_planning_gate_inventory(gates: dict[str, dict], installed: dict, pinn
         if key in native_rules:
             if contract.get("native_rule") != native_rules[key] or contract.get("scope") != "Spec in Board scope":
                 raise ValueError(f"Native planning predicate evidence differs for {identity}")
+            if key in PLANNING_BOARD_FIELDS:
+                same_ids(f"{identity} Board fields", PLANNING_BOARD_FIELDS[key], contract["board_settings"])
+            else:
+                skip = native_rules[key]["registry_arguments"]["entity_skip"]
+                override = f"{skip}_global" if skip else None
+                entity_override = {"entity": "Spec", "field": skip} if skip else None
+                if key == "task_requirement_links":
+                    override = "skip_task_requirement_link_gate_global"
+                    entity_override = {"entity": "Task", "field": "skip_task_requirement_link_gate"}
+                require_fields(identity, contract, {"board_override": override, "entity_override": entity_override})
+                if override is None:
+                    require_fields(identity, contract, {"board_override_default": None})
         if gate["schema"].startswith(f"core:{PLANNING_REGISTRY_PATH}:"):
             require_fields(identity, gate, {"schema": f"core:{PLANNING_REGISTRY_PATH}:{components[key]}"})
-            for field, default in contract["board_settings"].items():
-                board_setting = gates.get(f"board_setting:{field}")
-                if board_setting is None or json.loads(board_setting["baseline_contract"]).get("default") != default:
-                    raise ValueError(f"Missing or changed Board setting {field} for {identity}")
     return len(components)
 
 
@@ -4543,6 +4602,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     baseline_openapi = document("baseline-openapi.json")
     baseline_schemas = baseline_openapi["components"]["schemas"]
     board_fields = baseline_schemas["BoardSettings"]["properties"]
+    gate_board_defaults = verify_gate_board_defaults(gates, baseline_schemas, pinned_source)
     native_rows = native_gate_rows(pinned_source, pinned_community_source, board_fields)
     same_ids("Pinned normalized gate contracts", (row["id"] for row in native_rows), (
         identity for identity, row in gates.items()
@@ -4572,13 +4632,6 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         if missing := set(json.loads(row["test_reference_candidates"])) - test_lines:
             raise ValueError(f'{row["id"]} has unindexed test references: {sorted(missing)}')
         contract = json.loads(row["baseline_contract"])
-        for field, default in contract["board_settings"].items():
-            schema = baseline_schemas["BoardSettings"]
-            for part in field.split("."):
-                if reference := schema.get("$ref"):
-                    schema = baseline_schemas[reference.rsplit("/", 1)[-1]]
-                schema = schema["properties"][part]
-            require_fields(f'{row["id"]} Board default for {field}', schema, {"default": default})
         for schema in ("SpecUpdate", "SpecResponse"):
             fields = baseline_schemas[schema]["properties"]
             for field in contract.get("spec_overrides", ()):
@@ -4638,7 +4691,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         raise ValueError("The state transition gate is missing its registry census")
     rest_transition_replay = verify_rest_transition_bindings(root, sdlc_census, routes, gates)
     transition_gate_count = verify_transition_gate_inventory(
-        gates, pinned_source(f"src/okto_pulse/{REGISTRY_SOURCE}"), sdlc_census, board_fields,
+        gates, pinned_source(f"src/okto_pulse/{REGISTRY_SOURCE}"), sdlc_census,
         snapshots["test_baseline"],
         pinned_source=pinned_source,
     )
@@ -4665,10 +4718,6 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             or not json.loads(gate["service_reference_candidates"])
         ):
             raise ValueError(f"Missing native bindings for {identity}")
-        for field, default in contract["board_settings"].items():
-            setting = gates.get(f"board_setting:{field}")
-            if setting is None or json.loads(setting["baseline_contract"]).get("default") != default:
-                raise ValueError(f"Missing or changed Board setting {field} for {identity}")
     for identity, row in gates.items():
         if identity.startswith("gate_contract:") and not json.loads(row["baseline_contract"]).get("scope"):
             raise ValueError(f"Missing scope for normalized gate {identity}")
@@ -5092,6 +5141,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "frontend_inventory_replay": frontend_inventory_replay,
             "gate_source_references": gate_sources,
             "normalized_gate_contracts": len(native_rows),
+            "gate_board_defaults": gate_board_defaults,
             "spec_planning_gate_components": planning_gate_count,
             "code_traceability_scope_replay": traceability_scope_replay,
             "sdlc_transition_gate_contracts": transition_gate_count,
