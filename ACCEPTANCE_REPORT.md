@@ -7093,9 +7093,10 @@ after the queues drained. Native probe availability still varied
 between requests.
 
 Eight worker, persistence and Analytics source files matched the tags
-after package relocation. The 57 focused worker tests passed with the
-release's locked runtime dependencies. The replay verified that the two
-input database hashes stayed unchanged.
+after package relocation. The 57 focused worker tests passed again from
+the recorded source checkout, and their JUnit files are archived. The
+historical runtime record reported unchanged input database hashes. Its
+raw capture is still missing from the current artifact store.
 [Recovery observations, source comparisons and tests](inventory/r5-kg-worker-recovery-replay.json).
 
 ### Code Traceability policies after restart

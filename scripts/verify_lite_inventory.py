@@ -141,7 +141,7 @@ from compare_lite_rest_contracts import rest_wire_authority
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import installed_members, verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
-from verify_lite_standard_followups import verify_file
+from verify_lite_standard_followups import verify_file, verify_replay_source
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
@@ -186,6 +186,18 @@ BOARD_STAGE_PAGINATION_EVIDENCE = INVENTORY / "r5-board-stage-pagination-replay.
 STAGE_QA_MUTATION_EVIDENCE = INVENTORY / "r5-stage-qa-mutation-history-replay.json"
 STORY_INTAKE_EVIDENCE = INVENTORY / "r5-story-intake-rest-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
+KG_WORKER_SOURCE_SUITE = {
+    "core": {
+        "upstream/core/tests/test_consolidation_queue_resilience_s1.py",
+        "upstream/core/tests/test_consolidation_queue_resilience_s2.py",
+        "upstream/core/tests/test_consolidation_queue_resilience_s3.py",
+    },
+    "community": {
+        "tests/test_worker_runners.py",
+        "tests/test_consolidation_worker_singleton_wiring.py",
+        "tests/test_r08c_worker_registry.py",
+    },
+}
 KG_HEALTH_PARITY_EVIDENCE = INVENTORY / "r5-kg-health-parity-probe-verification.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 CODE_EVIDENCE_SKIP_RESTART = INVENTORY / "r5-code-evidence-skip-restart-verification.json"
@@ -1393,6 +1405,31 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
             "initial_queue": initial_queue, "final_queue": 0, "acknowledged_outbox": 3, "dead_letters": 0,
         })
     if verify_artifacts:
+        fresh = report.get("qualified_source_regressions")
+        suites = report["source_regressions"]
+        if fresh:
+            verify_file(root, fresh["runner"])
+            same_ids("KG worker source suites", suites, fresh["suites"])
+        for edition, suite in suites.items():
+            if fresh:
+                replay = fresh["suites"][edition]
+                sources = replay["selection"]
+                same_ids(f"{edition} KG worker source inputs", KG_WORKER_SOURCE_SUITE[edition],
+                         (item["path"] for item in sources))
+                for source in sources:
+                    require_fields(edition, source, {"commit": fresh["source_commit"]})
+                    verify_replay_source(root, source)
+                junit = replay["junit"]
+            else:
+                junit = suite["junit"]
+            observed = observe_junit(verify_file(root, junit))
+            if fresh:
+                same_ids(f"{edition} KG worker JUnit modules",
+                         {Path(path).stem for path in KG_WORKER_SOURCE_SUITE[edition]},
+                         {module.rsplit(".", 1)[-1] for module, _ in observed})
+            outcomes = Counter(outcome for cases in observed.values() for outcome in cases)
+            if outcomes != {"passed": suite["passing"]}:
+                raise ValueError(f"Invalid KG worker regression results for {edition}")
         observation = json.loads(verify_file(root, report["artifact"]).read_bytes())
         require_fields("KG worker recovery observations", observation, {
             "wheel_sha256": report["wheel_sha256"], "input_db_sha256": report["unchanged_input_db_sha256"],
@@ -1407,11 +1444,6 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
             })
             if any(not item["processed"] or item["error_code"] for item in final["outbox"]):
                 raise ValueError(f"Worker recovery left unsettled Global Discovery events in {edition}")
-        for edition, suite in report["source_regressions"].items():
-            observed = observe_junit(verify_file(root, suite["junit"]))
-            outcomes = Counter(outcome for cases in observed.values() for outcome in cases)
-            if outcomes != {"passed": suite["passing"]}:
-                raise ValueError(f"Invalid KG worker regression results for {edition}")
     return {
         "verified_source_files": len(sources), "linked_inventory_entries": len(expected),
         "source_regression_cases": sum(suite["passing"] for suite in report["source_regressions"].values()),

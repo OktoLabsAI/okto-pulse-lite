@@ -213,5 +213,60 @@
     "files:core:src/okto_pulse/core/application/processors/global_outbox.py",
     "files:core:src/okto_pulse/core/services/board_kg_analytics.py"
   ],
-  "qualification": "Both editions cleared the consolidation queue and all three Global Discovery outbox events. Live graph-probe availability and reason codes still varied between requests and editions. The controlled analytics replay validates projection behavior for matched probe evidence."
+  "qualification": "Both editions cleared the consolidation queue and all three Global Discovery outbox events. Live graph-probe availability and reason codes still varied between requests and editions. The controlled analytics replay validates projection behavior for matched probe evidence.",
+  "qualified_source_regressions": {
+    "source_commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+    "runner": {
+      "path": "inventory/evidence/kg-worker-source-regressions/test-worker.py",
+      "sha256": "4bd0a12ad2ab75d4fddf3cb5f08d43c8e6c6360f47fa9ad076759dbd21b64cf6"
+    },
+    "suites": {
+      "core": {
+        "selection": [
+          {
+            "path": "upstream/core/tests/test_consolidation_queue_resilience_s1.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "67b19ec594bbdcb10a95f2e0fdadd03e8b9818488c2994f4e47b8b533953683e"
+          },
+          {
+            "path": "upstream/core/tests/test_consolidation_queue_resilience_s2.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "834289250253874fa7ccac876863f2cd29a7e4be31c6ce471450493c3867f9f2"
+          },
+          {
+            "path": "upstream/core/tests/test_consolidation_queue_resilience_s3.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "72f8db2d506239bff9b76bfea884474a360ce10565f69fda26bc749be9b4c620"
+          }
+        ],
+        "junit": {
+          "path": "inventory/evidence/kg-worker-source-regressions/core-locked.xml",
+          "sha256": "ea086a6368f575db1f978be935bd41ca601ce596bb936e6c12e583037dae57d5"
+        }
+      },
+      "community": {
+        "selection": [
+          {
+            "path": "tests/test_consolidation_worker_singleton_wiring.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "0e081eb5f5ce170442ef913463e9b6d3fc9c35afa5086731166b5861e1d7bdb0"
+          },
+          {
+            "path": "tests/test_r08c_worker_registry.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "15bc8415e9ec9d369c20829116f5c8b7241c918bd1263b023774a41d8fcb8dad"
+          },
+          {
+            "path": "tests/test_worker_runners.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "e067cc98e2eae2b80087c6c77e8d17d2cf034896eb6588904e101be2b29020ca"
+          }
+        ],
+        "junit": {
+          "path": "inventory/evidence/kg-worker-source-regressions/community-locked.xml",
+          "sha256": "0f372e40ebb505373fbddc8f7ff8c9c70346633ee0088b69cbba3e7767508685"
+        }
+      }
+    }
+  }
 }
