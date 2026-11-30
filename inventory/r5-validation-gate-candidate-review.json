@@ -916,16 +916,16 @@
   },
   "permission_probe": {
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-census-ede3b6cb/permissions.py",
-      "sha256": "3a7e7887b5c0a8518ab490ad9b25bb8f54f84d0f2b20495d5919085aa757ea71"
+      "path": "inventory/evidence/gate-reviews/validation/permissions.py",
+      "sha256": "28295a159ac1248912d31a5701f26014ca3b1d136f826a8ce5891a6fbcb97e2a"
     },
     "source": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-census-ede3b6cb/permissions-source.json",
-      "sha256": "a53e702dcde82a17812d14741f6d856a2df87dc4a1c028c2d10f54113fbfb263"
+      "path": "inventory/evidence/gate-reviews/validation/permissions-source.json",
+      "sha256": "44c1aaef823adefb42fbd13e386c2cd7bd280c89d84d9cac02a1b09329180a21"
     },
     "installed": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-census-ede3b6cb/permissions-installed.json",
-      "sha256": "4200fa9749e2c97b0ffc1e869f7b0aa6a9ce2ef6c14e43d4b7dbcca646c36e83"
+      "path": "inventory/evidence/gate-reviews/validation/permissions-installed.json",
+      "sha256": "287bc639b7c31d40d343390c57d0a4bf37596f038a75e0242e50737efa0f00a4"
     },
     "decisions": {
       "native_permissions": [

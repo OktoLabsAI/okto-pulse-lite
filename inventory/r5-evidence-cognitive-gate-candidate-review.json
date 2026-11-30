@@ -649,16 +649,16 @@
   },
   "provider_probe": {
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-cognitive-census-c0b3a636/provider.py",
-      "sha256": "a328820377265fdd336d235c4be5c2857ede5d1dda5f24bee3aa173d54120987"
+      "path": "inventory/evidence/gate-reviews/service_probes.py",
+      "sha256": "e8b55e07f84a6d1e7daf1f5c164ef5aed7369dcb33f265017d30e4ae8c7182f5"
     },
     "source": {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-cognitive-census-c0b3a636/provider-source.json",
-      "sha256": "fe5fc1a6034375cf7a390a07d5fdd8354e8456f2b94263ade56a62f01c711ed0"
+      "path": "inventory/evidence/gate-reviews/evidence/evidence-source.json",
+      "sha256": "95014ba70d8752e8cc0a013653fcdd0a1e98f12feb01302590ed38c03668aefb"
     },
     "installed": {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-cognitive-census-c0b3a636/provider-installed.json",
-      "sha256": "ac9754c4c838447caf45ca3779e72feedde74d66f212f7f127294272d223ec64"
+      "path": "inventory/evidence/gate-reviews/evidence/evidence-installed.json",
+      "sha256": "8d3288ca2e572e02b36733c466261473830bef178321b9d632e260210b064cf8"
     },
     "cases": {
       "dead_letters": {

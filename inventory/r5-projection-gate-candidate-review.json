@@ -530,16 +530,16 @@
   },
   "scope_probe": {
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/scope_probe.py",
-      "sha256": "b6da05201a121943ec4d152e52f789405deca69f239fdc8ff69225a3498a6e0d"
+      "path": "inventory/evidence/gate-reviews/service_probes.py",
+      "sha256": "e8b55e07f84a6d1e7daf1f5c164ef5aed7369dcb33f265017d30e4ae8c7182f5"
     },
     "source": {
-      "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle-source.json",
-      "sha256": "3bffaf44d3423a27778588d2d78f1013e3bef713f8d24ce3ebbb5ee7703a07f1"
+      "path": "inventory/evidence/gate-reviews/projection/projection-source.json",
+      "sha256": "7ea6d8cd4777be5415cafb6ca7b53ee34104413ecc839693f4eea71ac9a2faf9"
     },
     "installed": {
-      "path": "D:/tmp/r5qa-5ff971bc/projection-readiness-census-79851dac/lifecycle-installed.json",
-      "sha256": "e62292c47d1aa44ff8e694b31533c910f568095e4be19ad86d9e5329733fa0ee"
+      "path": "inventory/evidence/gate-reviews/projection/projection-installed.json",
+      "sha256": "d74541589c141544661222837117bf34068cad34b5c029ecacce93b5a57661c1"
     },
     "cases": {
       "native_blocker": {

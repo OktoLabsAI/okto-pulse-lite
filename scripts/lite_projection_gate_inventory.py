@@ -3,14 +3,13 @@
 import ast
 from copy import deepcopy
 import json
-from pathlib import Path
 
 from audit_lite_declarations import compare_declaration, declaration_destination, source_declarations
 from lite_baseline_inventory import BASELINES, git, tree_files
 from lite_delivery_readiness_inventory import SUITES as DELIVERY_SUITES
 from lite_evidence_gate_inventory import REPORT as EVIDENCE_REVIEW
 from lite_gate_call_inventory import REPORT as CALL_REVIEW, DELIVERY_REVIEW, DIRECT_ROLES, RESOURCE_REVIEW
-from lite_gate_review_tests import passing_tests_by_suite, verify_gate_review_tests
+from lite_gate_review_tests import passing_tests_by_suite, verify_gate_probe, verify_gate_review_tests
 from lite_governance_gate_inventory import REPORT as GOVERNANCE_REVIEW
 from lite_relocate_sources import transform
 from lite_validation_gate_inventory import REPORT as VALIDATION_REVIEW
@@ -196,19 +195,10 @@ def verify_projection_gate_inventory(root, candidates, bindings, matrix, entries
     worker = worker_test_evidence(root, report["source_commit"], verify_artifacts=verify_artifacts)
     if worker != report["worker_tests"]:
         raise ValueError("The readiness report has a different archived worker suite")
-    probe = report["scope_probe"]
-    if probe["cases"] != PROBE_CASES:
-        raise ValueError("Recorded readiness scope decisions differ from the expected cases")
+    verify_gate_probe(root, report["scope_probe"], report["source_commit"],
+                      "src/core/services/delivery_readiness_lifecycle.py", "cases", PROBE_CASES,
+                      verify_artifacts=verify_artifacts)
     if verify_artifacts:
-        verify_file(root, probe["runner"])
-        for edition in ("source", "installed"):
-            capture = json.loads(verify_file(root, probe[edition]).read_bytes())
-            path = Path(capture["module"])
-            from_source = path.is_relative_to(root / "src")
-            if (capture["cases"] != PROBE_CASES or from_source != (edition == "source")
-                    or path.parts[-3:] != ("core", "services", "delivery_readiness_lifecycle.py")
-                    or (edition == "installed" and "site-packages" not in path.parts)):
-                raise ValueError(f"The {edition} readiness scope probe disagrees with the review")
         verify_native_scenarios(root, report["native_scenarios"])
     return {**review["counts"], "passing_tests": passed, "reused_worker_tests": worker["passed"],
             "scope_cases_per_environment": len(PROBE_CASES)}

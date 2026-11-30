@@ -3,16 +3,14 @@
 import ast
 from copy import deepcopy
 import json
-from pathlib import Path
 
 from audit_lite_declarations import compare_declaration, declaration_destination, source_declarations
 from lite_baseline_inventory import BASELINES, tree_files
 from lite_gate_call_inventory import REPORT as CALL_REVIEW, DELIVERY_REVIEW, DIRECT_ROLES, RESOURCE_REVIEW
-from lite_gate_review_tests import verify_gate_review_tests
+from lite_gate_review_tests import verify_gate_probe, verify_gate_review_tests
 from lite_governance_gate_inventory import REPORT as GOVERNANCE_REVIEW
 from lite_relocate_sources import transform
 from verify_lite_file_delta import read_blobs
-from verify_lite_standard_followups import verify_file
 
 
 REPORT = "inventory/r5-validation-gate-candidate-review.json"
@@ -156,16 +154,7 @@ def verify_validation_gate_inventory(root, candidates, bindings, matrix, entries
         raise ValueError("Spec validation declaration evidence has missing or unrelated links")
     paths = sorted({row["lite_path"] for row in review["declarations"].values()})
     passed = verify_gate_review_tests(root, report, SUITES, paths, verify_artifacts=verify_artifacts)
-    probe = report["permission_probe"]
-    if probe["decisions"] != PERMISSION_DECISIONS:
-        raise ValueError("The Spec validation permission cases differ from the expected decisions")
-    if verify_artifacts:
-        verify_file(root, probe["runner"])
-        for edition in ("source", "installed"):
-            capture = json.loads(verify_file(root, probe[edition]).read_bytes())
-            path = Path(capture["module"])
-            from_source = path.is_relative_to(root / "src")
-            if (capture["decisions"] != PERMISSION_DECISIONS or from_source != (edition == "source")
-                    or (edition == "installed" and "site-packages" not in path.parts)):
-                raise ValueError(f"The {edition} permission probe differs from the expected behavior")
+    verify_gate_probe(root, report["permission_probe"], report["source_commit"],
+                      "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py", "decisions", PERMISSION_DECISIONS,
+                      verify_artifacts=verify_artifacts)
     return {**review["counts"], "passing_tests": passed, "permission_cases_per_environment": len(PERMISSION_DECISIONS)}

@@ -3,17 +3,15 @@
 import ast
 from copy import deepcopy
 import json
-from pathlib import Path
 
 from audit_lite_declarations import compare_declaration, declaration_destination, source_declarations
 from lite_baseline_inventory import BASELINES, tree_files
 from lite_gate_call_inventory import REPORT as CALL_REVIEW, DELIVERY_REVIEW, DIRECT_ROLES, RESOURCE_REVIEW
-from lite_gate_review_tests import verify_gate_review_tests
+from lite_gate_review_tests import verify_gate_probe, verify_gate_review_tests
 from lite_governance_gate_inventory import REPORT as GOVERNANCE_REVIEW
 from lite_relocate_sources import transform
 from lite_validation_gate_inventory import REPORT as VALIDATION_REVIEW
 from verify_lite_file_delta import read_blobs
-from verify_lite_standard_followups import verify_file
 
 
 REPORT = "inventory/r5-evidence-cognitive-gate-candidate-review.json"
@@ -154,17 +152,7 @@ def verify_evidence_gate_inventory(root, candidates, bindings, matrix, entries, 
         raise ValueError("Code Evidence and cognitive declarations have missing or unrelated evidence links")
     paths = sorted({row["lite_path"] for row in review["declarations"].values()})
     passed = verify_gate_review_tests(root, report, SUITES, paths, verify_artifacts=verify_artifacts)
-    probe = report["provider_probe"]
-    if probe["cases"] != PROVIDER_CASES:
-        raise ValueError("The cognitive readiness provider outcomes differ from the recorded decisions")
-    if verify_artifacts:
-        verify_file(root, probe["runner"])
-        for edition in ("source", "installed"):
-            capture = json.loads(verify_file(root, probe[edition]).read_bytes())
-            path = Path(capture["module"])
-            from_source = path.is_relative_to(root / "src")
-            if (capture["cases"] != PROVIDER_CASES or from_source != (edition == "source")
-                    or path.parts[-3:] != ("core", "kg", "cognitive_readiness.py")
-                    or (edition == "installed" and "site-packages" not in path.parts)):
-                raise ValueError(f"The {edition} cognitive readiness provider probe disagrees with the review")
+    verify_gate_probe(root, report["provider_probe"], report["source_commit"],
+                      "src/core/kg/cognitive_readiness.py", "cases", PROVIDER_CASES,
+                      verify_artifacts=verify_artifacts)
     return {**review["counts"], "passing_tests": passed, "provider_cases_per_environment": len(PROVIDER_CASES)}

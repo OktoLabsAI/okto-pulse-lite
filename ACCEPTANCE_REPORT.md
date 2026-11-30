@@ -177,6 +177,11 @@ gate reviews, 1,547 case executions passed and their terminal
 records are archived in Git.
 [Delivery Readiness](inventory/r5-delivery-readiness-candidate-review.json).
 
+The permission dispatch, cognitive providers, and readiness scope probes
+each reproduced five expected results against both the reviewed source
+and the installed wheel. The verifier checked the imported module bytes
+against the reviewed Git revisions.
+
 The retained test source replay passed all 65 variants across 52
 declarations at the recorded commit. The strict source check matched the
 collected selectors, test blobs and JUnit results in the archive.

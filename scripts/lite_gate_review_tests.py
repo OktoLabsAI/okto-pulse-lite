@@ -1,10 +1,31 @@
 """Validate the source and reports for gate regression suites."""
 
 from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 from lite_baseline_inventory import git
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit, read_json
+
+
+def verify_gate_probe(root, probe, reviewed_commit, module, result_key, expected, *, verify_artifacts):
+    if probe[result_key] != expected:
+        raise ValueError(f"Gate probe results changed for {module}")
+    if not verify_artifacts:
+        return
+    verify_file(root, probe["runner"])
+    reviewed = sha256(git("show", f"{reviewed_commit}:{module}").replace(b"\r\n", b"\n")).hexdigest()
+    package_parts = Path(module).parts[1:]
+    for edition in ("source", "installed"):
+        capture = read_json(verify_file(root, probe[edition]))
+        origin = Path(capture["module"])
+        if edition == "source":
+            valid_origin = origin.as_posix() == module
+        else:
+            valid_origin = "site-packages" in origin.parts and origin.parts[-len(package_parts):] == package_parts
+        if not valid_origin or capture["module_sha256"] != reviewed or capture[result_key] != expected:
+            raise ValueError(f"The {edition} gate probe differs from the reviewed module or results: {module}")
 
 
 def passing_tests_by_suite(path, expected_suites):

@@ -1,0 +1,48 @@
+{
+  "module": "src/core/kg/cognitive_readiness.py",
+  "module_sha256": "9e47a937cda4d1625f563ed655d680bb8869a31a7bec152ad389c5b83a28da13",
+  "cases": {
+    "dead_letters": {
+      "error": "readiness_source_unavailable",
+      "status": 503,
+      "reads": [
+        "dead_letters"
+      ]
+    },
+    "canonical_debt": {
+      "error": "readiness_source_unavailable",
+      "status": 503,
+      "reads": [
+        "dead_letters",
+        "canonical_debt"
+      ]
+    },
+    "ledger": {
+      "error": "readiness_source_unavailable",
+      "status": 503,
+      "reads": [
+        "dead_letters",
+        "canonical_debt",
+        "ledger"
+      ]
+    },
+    "evaluate_artifact": {
+      "ready": true,
+      "blocking": false,
+      "tier": "ready",
+      "reads": [
+        "dead_letters",
+        "canonical_debt",
+        "ledger"
+      ]
+    },
+    "evaluate_completion": {
+      "ready": true,
+      "blocking": false,
+      "tier": "ready",
+      "reads": [
+        "ledger"
+      ]
+    }
+  }
+}
