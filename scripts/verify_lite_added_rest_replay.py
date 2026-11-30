@@ -2,8 +2,10 @@
 
 import json
 from pathlib import Path
+import re
 
 from lite_baseline_inventory import git
+from verify_lite_a16_gate_coverage import verify_policy_lite_install
 from verify_lite_rest_regressions import CONTRACT_REPORTS
 from verify_lite_standard_followups import require, require_pass, verify_file
 
@@ -57,6 +59,12 @@ def contract_only_lite(entries):
             if identity.startswith(LITE_PREFIX) and set(row["evidence"]) == CONTRACT_REPORTS}
 
 
+def verify_replay_exit(root, evidence):
+    require(verify_file(root, evidence["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+            "Installed REST replay exited unsuccessfully")
+    verify_file(root, evidence["log"])
+
+
 def verify_installed_integrations(root, records, installed, *, verify_artifacts):
     identities = set()
     require(set(records) <= INTEGRATIONS.keys(), "Unknown Lite REST integration case")
@@ -83,6 +91,9 @@ def verify_installed_integrations(root, records, installed, *, verify_artifacts)
         if verify_artifacts:
             for proof in (evidence["previous_live_replay"], evidence["runner"]):
                 verify_file(root, proof)
+            if "terminal" in evidence:
+                verify_replay_exit(root, evidence)
+                verify_file(root, evidence["local_runner"])
             provenance = json.loads(verify_file(root, evidence["package"]).read_bytes())
             require(provenance["wheel"] == installed["wheel"]
                     and provenance["source_commit"] == installed["source_commit"]
@@ -104,7 +115,10 @@ def verify_lite_added_rest_replay(root, entries, matrix, *, verify_artifacts):
     original_contract_only = contract_only_lite(original)
     identities = {LITE_PREFIX + operation for operation in OPERATIONS}
     installed = json.loads((root / "inventory/r5-excalidraw-import-keyboard.json").read_bytes())
-    integrations = verify_installed_integrations(root, report["installed_integrations"], installed,
+    fresh = report.get("qualified_replay")
+    replay_package = fresh["lite"]["wheel"] if fresh else installed["wheel"]
+    integrations = verify_installed_integrations(root, report["installed_integrations"],
+                                                {**installed, "wheel": replay_package},
                                                 verify_artifacts=verify_artifacts)
     qualified = identities | integrations
     require(set(report["operations"]) == identities
@@ -127,13 +141,27 @@ def verify_lite_added_rest_replay(root, entries, matrix, *, verify_artifacts):
             and set(runtime["stable_readbacks"]) == READS,
             "Installed Lite replay used the wrong package, stores or outcomes")
     if verify_artifacts:
-        for proof in (runtime["wheel"], *report["runners"]):
+        if fresh:
+            verify_policy_lite_install(root, installed["source_commit"], fresh["lite"])
+            verify_replay_exit(root, fresh)
+            verify_file(root, fresh["local_runner"])
+            pids = set()
+            for proof in fresh["server_logs"]:
+                log = verify_file(root, proof).read_bytes()
+                started = set(re.findall(rb"Started server process \[(\d+)\]", log))
+                stopped = set(re.findall(rb"Finished server process \[(\d+)\]", log))
+                require(len(started) == 1 and started == stopped, "Installed REST server did not shut down cleanly")
+                pids.update(started)
+            require(len(fresh["server_logs"]) == len(pids) == 2, "Installed REST replay must cover a restart")
+        else:
+            verify_file(root, runtime["wheel"])
+        for proof in report["runners"]:
             verify_file(root, proof)
         capture = report["captures"]
         observed = json.loads(verify_file(root, capture["results"]).read_bytes())
         initial = json.loads(verify_file(root, capture["before"]).read_bytes())
         restarted = json.loads(verify_file(root, capture["restart"]).read_bytes())
-        require(observed == runtime and initial == restarted and set(initial) == READS
+        require(observed == {**runtime, "wheel": replay_package} and initial == restarted and set(initial) == READS
                 and initial["summary"] == SUMMARY_AFTER,
                 "Lite installed REST state did not survive restart")
         require({(row["type"], row["seen"]) for row in initial["history"]["mentions"]}

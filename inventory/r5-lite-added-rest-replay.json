@@ -88,26 +88,26 @@
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/replay.py",
+      "path": "inventory/evidence/lite-added-rest-replay/historical/replay.py",
       "sha256": "104aad916e77206f3fe8f8fa5c6cae4900449042508d08794d377730bcf04c86"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     }
   ],
   "captures": {
     "before": {
-      "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/native/before.json",
-      "sha256": "52b0e82157750067b66828bf9cd257f1faed7bb174277d26e4261c8297c45ae2"
+      "path": "inventory/evidence/lite-added-rest-replay/before.json",
+      "sha256": "fbb2f71dcad831179bddd590a21b9cc21052aba502ed0cd363016c18b18fe72f"
     },
     "restart": {
-      "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/native/restart.json",
-      "sha256": "52b0e82157750067b66828bf9cd257f1faed7bb174277d26e4261c8297c45ae2"
+      "path": "inventory/evidence/lite-added-rest-replay/restart.json",
+      "sha256": "fbb2f71dcad831179bddd590a21b9cc21052aba502ed0cd363016c18b18fe72f"
     },
     "results": {
-      "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/native/results.json",
-      "sha256": "e874a3ea4287e6c7280640406030f7a0a96fbb36b41f037844472d4ae0c07149"
+      "path": "inventory/evidence/lite-added-rest-replay/results.json",
+      "sha256": "495735f1e28586a93ff9f2996f92dcf6b168973d5efcd948941bcc67790af3df"
     }
   },
   "installed_integrations": {
@@ -122,16 +122,28 @@
         "sha256": "70f3d8b5b12981cc2275833739dceb73fc9335a15cca4bcd2e485cd79ec2c446"
       },
       "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/installed_cases.py",
+        "path": "inventory/evidence/lite-added-rest-replay/historical/installed_cases.py",
         "sha256": "19f1966944c7e6ced71cc3b4a2e43d7492bf466003938b0d742fa426af4a0ee3"
       },
       "package": {
-        "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/progress-package.json",
-        "sha256": "fc514f6bbd3f2b185341ac9258ea0743b16a04fc10723deeb54f32c1677f20af"
+        "path": "inventory/evidence/lite-added-rest-replay/progress-package.json",
+        "sha256": "2bebebde4c302ffa076f75e77dc05df80a14f7cc5e34b269878eddca61fa1288"
       },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/progress.xml",
-        "sha256": "7462f466aba80fae91330c2a52ea0ac066019e1589174f06670b8ad2e618273d"
+        "path": "inventory/evidence/lite-added-rest-replay/progress.xml",
+        "sha256": "b1d458ea6ef3b39eed5b69ed308f3390f1866524c81efd69a1a518196b281be3"
+      },
+      "local_runner": {
+        "path": "inventory/evidence/lite-added-rest-replay/local/installed_cases.py",
+        "sha256": "0f5456874fa139db85384e0658fb911e87c423b205a6bcda19fbe92cdf3151c1"
+      },
+      "terminal": {
+        "path": "inventory/evidence/lite-added-rest-replay/progress.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/lite-added-rest-replay/progress.stdout",
+        "sha256": "14fd2e442c1c28bfcd6e8eda13b45713241a293fdc76fee098ae0510b72d16e8"
       }
     },
     "amendment": {
@@ -144,17 +156,63 @@
         "sha256": "c04435388d839ffe91dd4bc2aa4640e23136cf3002f72582163c5c46e3edd0e0"
       },
       "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/amendment_installed.py",
+        "path": "inventory/evidence/lite-added-rest-replay/historical/amendment_installed.py",
         "sha256": "dfdbae1c6afbb8d40b8ad53a00013149eccab1d924c1962ea751b3d69484f6ac"
       },
       "package": {
-        "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/amendment-final-package.json",
-        "sha256": "100abeeedfd566510fcc9296600e26210fc9056a276ba3d18430e15ede5fe469"
+        "path": "inventory/evidence/lite-added-rest-replay/amendment-final-package.json",
+        "sha256": "0e14af5b69208e94d8adafb8a484cbb6fd60466dd58f272158e324dab6faa99e"
       },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/lite-rest-847835ba/amendment-final.xml",
-        "sha256": "64cac6b7f41f8806b648f8dfe54d5184ea032ed88556bfa4c42d57369a41e631"
+        "path": "inventory/evidence/lite-added-rest-replay/amendment-final.xml",
+        "sha256": "90072928479743ff4e7446ff120b6f79a6d025df0b76131b762f9d29c10b0d6a"
+      },
+      "local_runner": {
+        "path": "inventory/evidence/lite-added-rest-replay/local/amendment_installed.py",
+        "sha256": "4832ce56da2d38f1fcdb9736a53198ff83975c5a5774dafd8a38c31d1819a32a"
+      },
+      "terminal": {
+        "path": "inventory/evidence/lite-added-rest-replay/amendment.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/lite-added-rest-replay/amendment.stdout",
+        "sha256": "79e729af5e3e6a88aea3b8ca345702e3d5be1eb5b13605228bedd0b56b03f30f"
       }
+    }
+  },
+  "qualified_replay": {
+    "lite": {
+      "wheel": {
+        "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+      },
+      "installed": {
+        "path": "inventory/evidence/bug-regression-threshold-replay/lite-installed.json",
+        "sha256": "e6eda1b092e2cd18440f9dff9bb46148b64808f25e19383dfac899c95fdc6fcf"
+      }
+    },
+    "terminal": {
+      "path": "inventory/evidence/lite-added-rest-replay/native.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "log": {
+      "path": "inventory/evidence/lite-added-rest-replay/native.stdout",
+      "sha256": "4add23a3ec706ee7c1d998572b4f3aeee456800175737756b5216d5d75e64374"
+    },
+    "server_logs": [
+      {
+        "path": "inventory/evidence/lite-added-rest-replay/serve-1.stdout",
+        "sha256": "24aa5b091ef4548a73811ed290afc87413d9df4f1746bffd90e5ef6f319924d3"
+      },
+      {
+        "path": "inventory/evidence/lite-added-rest-replay/serve-2.stdout",
+        "sha256": "fe478514c8bd9ab76d0d066922750e4a15b846454173d1093f4ad3fb7d40b7b0"
+      }
+    ],
+    "local_runner": {
+      "path": "inventory/evidence/lite-added-rest-replay/local/replay.py",
+      "sha256": "c95d457e01f9d95445e3788fc7577c93fefd904b431a3f2d0196f67bf72f5760"
     }
   }
 }

@@ -8185,6 +8185,8 @@ confirmation advancing Path B from `coverage_pending` to `path_b_ready`.
 The matrix now links behavioral evidence to all eleven Lite-only routes
 that previously had contract evidence alone. Five inherited Community
 routes still lack a qualifying positive replay, so A03 remains partial.
+The strict verifier passed the archived replay and both integration
+tests against the rebuilt package from the same source commit.
 [Installed Lite REST evidence](inventory/r5-lite-added-rest-replay.json).
 
 ### Entity Export tagged captures

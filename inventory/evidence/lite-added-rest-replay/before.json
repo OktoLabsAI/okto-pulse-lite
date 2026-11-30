@@ -1,0 +1,691 @@
+{
+  "history": {
+    "agent_name": "R5Probe",
+    "unseen_count": 1,
+    "filter": "all",
+    "mentions": [
+      {
+        "type": "comment",
+        "item_id": "cae83159-50e8-4db1-a460-4aa3ac650fd0",
+        "card_id": "07de168f-8890-5b22-b9a4-71919e974cd5",
+        "card_title": "Context destination",
+        "content": "@R5Probe check the local import.",
+        "author": "local-user",
+        "created_at": "2026-11-30T09:50:31",
+        "seen": true
+      },
+      {
+        "type": "spec_qa",
+        "item_id": "7c29bb4e-25af-4f18-96f6-9abb7fbe4914",
+        "spec_id": "98c9f8ba-8da4-4d78-ba72-4f27857ee671",
+        "spec_title": "Mockup and mention source",
+        "question": "@R5Probe confirm visibility?",
+        "question_type": "text",
+        "choices": null,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "created_at": "2026-11-30T09:50:31",
+        "seen": false
+      }
+    ]
+  },
+  "summary": {
+    "total_mentions": 2,
+    "unseen_mentions": 1,
+    "seen_count": 1
+  },
+  "activity": [
+    {
+      "id": "fceb0752-c7fd-40f1-a670-8974f6d94bdf",
+      "action": "card_created",
+      "card_id": "07de168f-8890-5b22-b9a4-71919e974cd5",
+      "created_at": "2026-11-30T09:50:31+00:00",
+      "trigger": null,
+      "summary": "created \"Context destination\" status=not_started"
+    },
+    {
+      "id": "6358ca57-dffe-42c1-a336-94b4180de4a7",
+      "action": "card_created",
+      "card_id": "3239380c-cfb0-5880-88a3-991293e598bd",
+      "created_at": "2026-11-30T09:50:31+00:00",
+      "trigger": null,
+      "summary": "created \"Activity page control\" status=not_started"
+    }
+  ],
+  "schema": {
+    "success": true,
+    "schema": {
+      "schema_version": "2026-05-04",
+      "allowed_values": {
+        "parent_type": [
+          "ideation",
+          "refinement",
+          "spec",
+          "card"
+        ],
+        "interface.direction": [
+          "bidirectional",
+          "none",
+          "source_to_target",
+          "target_to_source"
+        ],
+        "diagram.format": [
+          "excalidraw_json",
+          "mermaid"
+        ],
+        "excalidraw.connectionType": [
+          "direct",
+          "elbow"
+        ],
+        "topology_warning.code": [
+          "conceptual_justification_invalid",
+          "dangling_connector",
+          "disconnected_subgraph",
+          "entity_without_diagram",
+          "isolated_entity_node"
+        ],
+        "topology_warning.severity": [
+          "warning"
+        ]
+      },
+      "topology_warning_contract": {
+        "record_shape": {
+          "required": [
+            "code",
+            "severity",
+            "message",
+            "path",
+            "suggested_fix"
+          ],
+          "target_fields": [
+            "element_id",
+            "entity_id",
+            "node_ref"
+          ],
+          "target_rule": "At most one primary target field is set; node_ref is legacy/import fallback."
+        },
+        "connectivity_justifications": {
+          "location": "diagram.connectivity_justifications",
+          "scope": "conceptual diagrams only",
+          "key_preference": "Use element_id keys; use node_ref only for legacy/imported diagrams without stable ids.",
+          "value_constraints": {
+            "min_trimmed_chars": 12,
+            "max_trimmed_chars": 500,
+            "placeholder_values": [
+              "fix later",
+              "n/a",
+              "na",
+              "none",
+              "tbd",
+              "todo"
+            ]
+          },
+          "suppressible_codes": [
+            "disconnected_subgraph",
+            "isolated_entity_node"
+          ],
+          "non_suppressible_codes": [
+            "dangling_connector",
+            "entity_without_diagram"
+          ]
+        },
+        "suggested_fix_templates": {
+          "isolated_entity_node": "Connect '{label}' to a producer/consumer, remove it from this diagram, or add a valid conceptual justification.",
+          "disconnected_subgraph": "Connect the disconnected subgraph to the main flow, split it into a separate diagram, or justify it when the diagram is conceptual.",
+          "dangling_connector": "Set both sourceElementId and targetElementId to existing diagram elements or remove the connector.",
+          "entity_without_diagram": "Add a linked diagram node for entity '{entity_name}' or document why the entity is intentionally not visualized.",
+          "conceptual_justification_invalid": "Replace the placeholder justification with a specific reason for why this element is intentionally isolated."
+        }
+      },
+      "root_contract": {
+        "required": [
+          "title",
+          "global_description"
+        ],
+        "recommended": [
+          "entities",
+          "interfaces",
+          "diagrams"
+        ],
+        "rules": [
+          "title should name the architecture slice being described",
+          "global_description should explain architecture intent, boundaries, responsibilities, and important constraints",
+          "entities, interfaces, and diagrams should be present whenever they reduce ambiguity for implementers or validators",
+          "Prefer diagram.format='mermaid' with editable Mermaid source in adapter_payload for new architecture diagrams.",
+          "Use diagram.format='excalidraw_json' for visual scenes and models with linked Excalidraw elements."
+        ]
+      },
+      "entity_type_examples": [
+        "web_app",
+        "mobile_app",
+        "api",
+        "service",
+        "worker",
+        "agent",
+        "cli",
+        "database",
+        "cache",
+        "blob_store",
+        "file_store",
+        "vector_store",
+        "graph_store",
+        "queue",
+        "topic",
+        "event_bus",
+        "stream",
+        "external_service",
+        "identity_provider",
+        "payment_gateway",
+        "model_provider",
+        "mcp_server",
+        "mcp_client",
+        "scheduler",
+        "gateway",
+        "load_balancer"
+      ],
+      "entity_contract": {
+        "required": [
+          "id",
+          "name",
+          "entity_type"
+        ],
+        "recommended": [
+          "responsibility",
+          "boundaries",
+          "technologies",
+          "relationships",
+          "notes"
+        ],
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "default": [],
+          "description": "Ordered boundary statements; preserve each item's content. No scalar or null coercion."
+        },
+        "rules": [
+          "name must be a concrete component name, not just the category",
+          "name comparison is normalized by removing spaces, underscores and hyphens",
+          "entity_type is the category, for example api, web_app, database, queue, worker, external_service",
+          "responsibility should say what the component owns or guarantees",
+          "boundaries is an array of non-blank strings describing runtime, data, team, or external limits; omitted means []; scalar text and null are rejected"
+        ],
+        "bad_examples": [
+          {
+            "id": "entity-api",
+            "name": "API",
+            "entity_type": "api"
+          },
+          {
+            "id": "entity-db",
+            "name": "Database",
+            "entity_type": "database"
+          },
+          {
+            "id": "entity-mcp",
+            "name": "MCP Server",
+            "entity_type": "mcp_server"
+          }
+        ],
+        "good_examples": [
+          {
+            "id": "entity-checkout-api",
+            "name": "Checkout API",
+            "entity_type": "api",
+            "responsibility": "Validates checkout commands and orchestrates payment authorization.",
+            "boundaries": [
+              "Backend application boundary"
+            ],
+            "technologies": [
+              "FastAPI",
+              "SQLAlchemy"
+            ]
+          },
+          {
+            "id": "entity-orders-db",
+            "name": "Orders DB",
+            "entity_type": "database",
+            "responsibility": "Persists orders, payment state and idempotency keys.",
+            "technologies": [
+              "PostgreSQL"
+            ]
+          },
+          {
+            "id": "entity-okto-mcp-endpoint",
+            "name": "Okto Pulse MCP Endpoint",
+            "entity_type": "mcp_server",
+            "responsibility": "Exposes Okto Pulse tools to MCP clients.",
+            "technologies": [
+              "FastMCP",
+              "ASGI"
+            ]
+          }
+        ],
+        "anti_patterns": [
+          {
+            "pattern": "generic name or name equals entity_type",
+            "example": {
+              "name": "API",
+              "entity_type": "api"
+            },
+            "consequence": "ownership and task boundaries become ambiguous; implementations can land in the wrong component"
+          },
+          {
+            "pattern": "missing responsibility",
+            "consequence": "implementers must infer what the component owns, guarantees, persists, or delegates"
+          },
+          {
+            "pattern": "missing boundaries",
+            "consequence": "runtime, data, tenancy, external-system, and security boundaries may be crossed accidentally"
+          }
+        ]
+      },
+      "interface_contract": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "recommended": [
+          "endpoint",
+          "description",
+          "direction",
+          "protocol",
+          "contract_type",
+          "request_schema",
+          "response_schema",
+          "event_schema",
+          "error_contract"
+        ],
+        "rules": [
+          "endpoint is optional but recommended for API paths, RPC methods, event names, queue names, or operation names",
+          "interfaces do not own source/target; diagram connections define endpoint entities through sourceElementId and targetElementId",
+          "participants is accepted only as optional legacy/derived metadata and must contain exactly two entity ids or names when provided",
+          "direction must be source_to_target, target_to_source, bidirectional, or none",
+          "protocol and contract_type should be present whenever schemas or payload contracts are present",
+          "include request_schema, response_schema, event_schema, or error_contract when implementation depends on payload shape",
+          "multiple interfaces between the same two entities are valid; distinguish them with id, name, and preferably endpoint"
+        ],
+        "example": {
+          "id": "interface-create-order",
+          "name": "Create order",
+          "endpoint": "POST /orders",
+          "description": "Customer Portal sends checkout details to Checkout API.",
+          "direction": "source_to_target",
+          "protocol": "REST",
+          "contract_type": "OpenAPI",
+          "request_schema": {
+            "type": "object",
+            "required": [
+              "cart_id"
+            ]
+          },
+          "response_schema": {
+            "type": "object",
+            "required": [
+              "order_id"
+            ]
+          },
+          "error_contract": {
+            "400": "Invalid checkout payload",
+            "409": "Duplicate idempotency key"
+          }
+        },
+        "anti_patterns": [
+          {
+            "pattern": "interface owns source/target instead of using diagram connection endpoints",
+            "consequence": "the contract and diagram can drift; tasks may wire the wrong components"
+          },
+          {
+            "pattern": "duplicating entities or diagrams to model several API endpoints between the same two components",
+            "consequence": "architecture becomes noisy and ownership appears split across false components"
+          },
+          {
+            "pattern": "several same-pair contracts without endpoint or descriptive operation name",
+            "consequence": "implementers cannot distinguish which request, event, or contract belongs to which task"
+          },
+          {
+            "pattern": "schemas supplied without protocol or contract_type",
+            "consequence": "agents may invent transport or contract details during implementation"
+          },
+          {
+            "pattern": "missing request/response/event/error schema for an implementation-critical contract",
+            "consequence": "payload shape, validation rules, and failure behavior are guessed later"
+          }
+        ]
+      },
+      "semantic_node_registry": {
+        "description": "Spec cc497a0d — canonical map from entity_type to {displayType, architectureKind, iconName} applied to Excalidraw nodes before persistence. Linked nodes (linkedEntityId set) must either provide all four fields explicitly or rely on this registry to fill them safely.",
+        "required_node_fields_for_linked": [
+          "text",
+          "displayType",
+          "architectureKind",
+          "iconName",
+          "linkedEntityId"
+        ],
+        "allowed_icon_names": [
+          "boxes",
+          "cloud",
+          "cpu",
+          "database",
+          "globe",
+          "hard_drive",
+          "lock",
+          "message",
+          "monitor",
+          "network",
+          "package",
+          "server",
+          "smartphone",
+          "terminal",
+          "user",
+          "workflow"
+        ],
+        "mappings": {
+          "web_app": {
+            "displayType": "Web App",
+            "architectureKind": "frontend",
+            "iconName": "monitor"
+          },
+          "mobile_app": {
+            "displayType": "Mobile App",
+            "architectureKind": "frontend",
+            "iconName": "smartphone"
+          },
+          "api": {
+            "displayType": "API",
+            "architectureKind": "service",
+            "iconName": "server"
+          },
+          "service": {
+            "displayType": "Service",
+            "architectureKind": "service",
+            "iconName": "server"
+          },
+          "worker": {
+            "displayType": "Worker",
+            "architectureKind": "compute",
+            "iconName": "cpu"
+          },
+          "agent": {
+            "displayType": "Agent",
+            "architectureKind": "service",
+            "iconName": "workflow"
+          },
+          "cli": {
+            "displayType": "CLI",
+            "architectureKind": "interface",
+            "iconName": "terminal"
+          },
+          "database": {
+            "displayType": "Database",
+            "architectureKind": "data",
+            "iconName": "database"
+          },
+          "cache": {
+            "displayType": "Cache",
+            "architectureKind": "data",
+            "iconName": "hard_drive"
+          },
+          "blob_store": {
+            "displayType": "Blob Storage",
+            "architectureKind": "data",
+            "iconName": "hard_drive"
+          },
+          "file_store": {
+            "displayType": "File Storage",
+            "architectureKind": "data",
+            "iconName": "hard_drive"
+          },
+          "vector_store": {
+            "displayType": "Vector Store",
+            "architectureKind": "data",
+            "iconName": "database"
+          },
+          "graph_store": {
+            "displayType": "Graph Store",
+            "architectureKind": "data",
+            "iconName": "database"
+          },
+          "queue": {
+            "displayType": "Queue",
+            "architectureKind": "messaging",
+            "iconName": "message"
+          },
+          "topic": {
+            "displayType": "Topic",
+            "architectureKind": "messaging",
+            "iconName": "message"
+          },
+          "event_bus": {
+            "displayType": "Event Bus",
+            "architectureKind": "messaging",
+            "iconName": "workflow"
+          },
+          "stream": {
+            "displayType": "Stream",
+            "architectureKind": "messaging",
+            "iconName": "workflow"
+          },
+          "external_service": {
+            "displayType": "External Service",
+            "architectureKind": "external",
+            "iconName": "globe"
+          },
+          "identity_provider": {
+            "displayType": "Identity Provider",
+            "architectureKind": "security",
+            "iconName": "lock"
+          },
+          "payment_gateway": {
+            "displayType": "Payment Gateway",
+            "architectureKind": "external",
+            "iconName": "lock"
+          },
+          "model_provider": {
+            "displayType": "Model Provider",
+            "architectureKind": "external",
+            "iconName": "cpu"
+          },
+          "mcp_server": {
+            "displayType": "MCP Server",
+            "architectureKind": "service",
+            "iconName": "server"
+          },
+          "mcp_client": {
+            "displayType": "MCP Client",
+            "architectureKind": "service",
+            "iconName": "terminal"
+          },
+          "scheduler": {
+            "displayType": "Scheduler",
+            "architectureKind": "workflow",
+            "iconName": "workflow"
+          },
+          "gateway": {
+            "displayType": "Gateway",
+            "architectureKind": "network",
+            "iconName": "network"
+          },
+          "load_balancer": {
+            "displayType": "Load Balancer",
+            "architectureKind": "network",
+            "iconName": "network"
+          }
+        },
+        "rules": [
+          "Linked nodes (linkedEntityId set) must carry text, displayType, architectureKind, and iconName.",
+          "Missing fields are auto-filled deterministically when entity.entity_type is in the registry.",
+          "displayType divergence from the registry is rejected with suggested_fixes; align or change entity_type.",
+          "iconName outside the allowed set is rejected; remove the field to inherit the canonical icon.",
+          "When entity_type has no canonical mapping AND no explicit metadata is provided, payload is rejected."
+        ],
+        "validation_flow_for_agents": [
+          "1. okto_pulse_get_architecture_design_schema — fetch this registry.",
+          "2. Build payload: prefer relying on registry by setting only linkedEntityId + entity_type.",
+          "3. POST /api/v1/architecture/validate — check valid=true, surface warnings to user.",
+          "4. add/update_architecture_design — backend re-applies normalization and rejection."
+        ]
+      },
+      "excalidraw_adapter_payload_contract": {
+        "root": {
+          "type": "excalidraw",
+          "version": 2,
+          "elements": [],
+          "appState": {},
+          "files": {}
+        },
+        "node_element": {
+          "id": "node-checkout-api",
+          "type": "rectangle",
+          "x": 360,
+          "y": 120,
+          "width": 220,
+          "height": 88,
+          "label": "Checkout API\\napi",
+          "linkedEntityId": "entity-checkout-api",
+          "text": "Checkout API",
+          "displayType": "API",
+          "architectureKind": "service",
+          "iconName": "server"
+        },
+        "edge_element": {
+          "id": "edge-create-order",
+          "type": "arrow",
+          "sourceElementId": "node-customer-portal",
+          "targetElementId": "node-checkout-api",
+          "linkedInterfaceIds": [
+            "interface-create-order",
+            "interface-get-order"
+          ],
+          "connectionType": "elbow"
+        },
+        "rules": [
+          "Each element needs a stable id.",
+          "Nodes should set linkedEntityId to an entity id or name.",
+          "Edges should set sourceElementId, targetElementId, linkedInterfaceIds and connectionType.",
+          "For conceptual diagrams, diagram.connectivity_justifications may suppress isolated_entity_node and disconnected_subgraph warnings only with valid explicit reasons.",
+          "Use linkedInterfaceIds for one or more contracts on the same connection.",
+          "The source and target linkedEntityId values of the edge define the two endpoint entities for linked interfaces.",
+          "connectionType accepts only direct or elbow. Use elbow for routed/orthogonal connections. Do not use curved."
+        ]
+      },
+      "complete_minimal_payload_example": {
+        "title": "Checkout runtime architecture",
+        "global_description": "Customer Portal calls Checkout API, which persists orders in Orders DB.",
+        "entities": [
+          {
+            "id": "entity-customer-portal",
+            "name": "Customer Portal",
+            "entity_type": "web_app",
+            "responsibility": "Collects checkout input."
+          },
+          {
+            "id": "entity-checkout-api",
+            "name": "Checkout API",
+            "entity_type": "api",
+            "responsibility": "Validates checkout and creates orders."
+          }
+        ],
+        "interfaces": [
+          {
+            "id": "interface-create-order",
+            "name": "Create order",
+            "endpoint": "POST /orders",
+            "description": "Customer Portal sends checkout data to Checkout API.",
+            "direction": "source_to_target",
+            "protocol": "REST",
+            "contract_type": "OpenAPI",
+            "request_schema": {
+              "type": "object",
+              "required": [
+                "cart_id"
+              ]
+            },
+            "response_schema": {
+              "type": "object",
+              "required": [
+                "order_id"
+              ]
+            }
+          }
+        ],
+        "diagrams": [
+          {
+            "id": "diagram-runtime",
+            "title": "Runtime context",
+            "diagram_type": "context",
+            "format": "excalidraw_json",
+            "adapter_payload": {
+              "type": "excalidraw",
+              "version": 2,
+              "elements": [
+                {
+                  "id": "node-customer-portal",
+                  "type": "rectangle",
+                  "label": "Customer Portal\\nweb_app",
+                  "linkedEntityId": "entity-customer-portal"
+                },
+                {
+                  "id": "node-checkout-api",
+                  "type": "rectangle",
+                  "label": "Checkout API\\napi",
+                  "linkedEntityId": "entity-checkout-api"
+                },
+                {
+                  "id": "edge-create-order",
+                  "type": "arrow",
+                  "sourceElementId": "node-customer-portal",
+                  "targetElementId": "node-checkout-api",
+                  "linkedInterfaceIds": [
+                    "interface-create-order"
+                  ],
+                  "connectionType": "elbow"
+                }
+              ],
+              "appState": {},
+              "files": {}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "source_annotation": {
+    "id": "an_f92d2e6b",
+    "text": "Keep the preview summary visible.",
+    "author_id": "local-user"
+  },
+  "card_mockup": {
+    "id": "sm_8bb8498a",
+    "title": "Import preview",
+    "description": null,
+    "screen_type": "page",
+    "html_content": "<main><p>Import preview</p></main>",
+    "annotations": [
+      {
+        "id": "an_f92d2e6b",
+        "text": "Keep the preview summary visible.",
+        "author_id": "local-user"
+      }
+    ],
+    "order": 0,
+    "design_system_ref": null,
+    "design_system_evidence": null
+  },
+  "copied_comment": {
+    "id": "b6f23eb4-1343-453e-88fa-6daa90846c72",
+    "card_id": "07de168f-8890-5b22-b9a4-71919e974cd5",
+    "content": "## Spec Q&A Context\n\n**Q:** Where is the preview rendered?\n**A:** In the disposable Board preview.\n",
+    "author_id": "local-user",
+    "comment_type": "text",
+    "choices": null,
+    "responses": [],
+    "allow_free_text": false,
+    "created_at": "2026-11-30T09:50:32",
+    "updated_at": "2026-11-30T09:50:32"
+  }
+}
