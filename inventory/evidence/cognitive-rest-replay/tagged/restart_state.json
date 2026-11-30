@@ -1,0 +1,12 @@
+{
+  "pending": {
+    "rebuild/audit/cognitive_pending/7c6f245f-a1b4-4659-8bcf-c7f00b2d22e0/00000000-0000-4000-a000-000000000101.json": "63db340b9a816ca37ae4f3d80def43d038094883250b5bf9ec32656faa803f1d"
+  },
+  "candidates": {
+    "candidate_decisions/7c6f245f-a1b4-4659-8bcf-c7f00b2d22e0/candidate-dismiss.json": "b0be841fa044c7f8e782e28b5cb97a11536fa9fd6746efee0b4b7f0f5459cff5",
+    "candidate_decisions/7c6f245f-a1b4-4659-8bcf-c7f00b2d22e0/candidate-link.json": "2836e522947f976cd3856c0a94091ef1e8bc0b92978145d24cc80f296efb90e3",
+    "candidate_decisions/7c6f245f-a1b4-4659-8bcf-c7f00b2d22e0/candidate-no_action.json": "fb912b9b1480abdbee09455557473816dc0893bf72ffdefc704cf92b82606a73",
+    "candidate_decisions/7c6f245f-a1b4-4659-8bcf-c7f00b2d22e0/candidate-promote.json": "88f10c326830fef71909ebd6fcfef6d278b27db041a1788801c6ef80a13931dc",
+    "candidate_decisions/7c6f245f-a1b4-4659-8bcf-c7f00b2d22e0/candidate-untouched.json": "18dd35af41d70c73d8da4d715b698623453f4c86dac0ecbc54f850be78b08f4d"
+  }
+}

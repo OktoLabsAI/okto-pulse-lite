@@ -25,15 +25,15 @@
   "comparison": "Complete REST responses after mapping generated Board, Spec, Card, decision and audit identifiers and timestamp values. Per-edition restart comparisons and persisted ledger file checks are exact.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/replay.py",
+      "path": "inventory/evidence/cognitive-rest-replay/replay-historical.py",
       "sha256": "3200146224efbc05fff8f29c5bcb0b0e2f33d12204c73933f5f5e37e520abcab"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     }
   ],
@@ -255,6 +255,114 @@
       "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
       "status": 200,
       "body_sha256": "cfbd5f266d5d4699d4467c69d8409231745bf04f7f294bbeb2f634fe5ba77555"
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/cognitive-rest-replay/drive.py",
+        "sha256": "16ca2f3cbdc2ffc291d41d8b0849f86991417744ee02dd36a6d1a2c6b1c84bec"
+      },
+      {
+        "path": "inventory/evidence/cognitive-rest-replay/replay.py",
+        "sha256": "c964513d0020d685fc3243bce4add1818800b41089d6ea51c1e9cc3c2ee5f077"
+      },
+      {
+        "path": "inventory/evidence/cognitive-rest-replay/observe.py",
+        "sha256": "e8d0e4960dae05d42a000f85a0abf5caf683ca56721a0e9f3b3edf171632a729"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "selection": {
+      "path": "inventory/evidence/cognitive-rest-replay/selection.json",
+      "sha256": "b9050f861f3724ee554b4cc518b27d8d835a61608fa4af452893ba4682db2b04"
+    },
+    "runtime": {
+      "path": "inventory/evidence/cognitive-rest-replay/runtime.json",
+      "sha256": "466c3c2c0914568b134929efa787dc2fac3e74585c213e8cdebb37cf14c5f47c"
+    },
+    "editions": {
+      "tagged": {
+        "initial": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/initial.json",
+          "sha256": "64631c77f9082d6128534dfc2b75f16c20657d4e3d612646aa3c86daa78435da"
+        },
+        "restart": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/restart.json",
+          "sha256": "4da5920ef2dfa6bf53802e1699d47a3b5be680b831bbe4020a996ea23bc564d6"
+        },
+        "inventory": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/inventory.json",
+          "sha256": "58debb929c98301b7abb516edf0479c144e8610860085efdc03e1c331fc459cf"
+        },
+        "seed_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/seed_state.json",
+          "sha256": "0683575cc1addb650f99712246d33f2eb7b1fafd72c052957964b3c3b2fade42"
+        },
+        "read_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/read_state.json",
+          "sha256": "0683575cc1addb650f99712246d33f2eb7b1fafd72c052957964b3c3b2fade42"
+        },
+        "final_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/final_state.json",
+          "sha256": "4b48105c6e6527d0f730dc0668d0704b597b02072f86bebf9d14c5105dcd89b9"
+        },
+        "restart_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/restart_state.json",
+          "sha256": "4b48105c6e6527d0f730dc0668d0704b597b02072f86bebf9d14c5105dcd89b9"
+        },
+        "health": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/health.json",
+          "sha256": "d8099d22f71fab65dd79e1ecf1bac2ed88ab0221d500cd2d4fecd237524fb328"
+        }
+      },
+      "lite": {
+        "initial": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/initial.json",
+          "sha256": "1960cee45586daf5d59deed65b4d2b9b9807a4d70213c49b917ad216a4e0c228"
+        },
+        "restart": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/restart.json",
+          "sha256": "859bc395a288ab5d6d61c2c87019e9f3cf7bcd727a2b2d1a5d485750d5b8a2e6"
+        },
+        "inventory": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/inventory.json",
+          "sha256": "0293654b54dd88cb8aa24154064312beef4e07cef65ed3c6331954fa9c73f0e5"
+        },
+        "seed_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/seed_state.json",
+          "sha256": "e78d225085cf4aff7c721fe72245d14796cb3c39eea04e5b8c928d78a4eb898c"
+        },
+        "read_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/read_state.json",
+          "sha256": "e78d225085cf4aff7c721fe72245d14796cb3c39eea04e5b8c928d78a4eb898c"
+        },
+        "final_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/final_state.json",
+          "sha256": "368be41db0c5a39a8777828c3da6f99ba974122fc2367fceb67ee7e002d469dd"
+        },
+        "restart_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/restart_state.json",
+          "sha256": "368be41db0c5a39a8777828c3da6f99ba974122fc2367fceb67ee7e002d469dd"
+        },
+        "health": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/health.json",
+          "sha256": "a2d3b01d44ce67d7c305aeb67c23ec57375731fba9d8bc011a7ae2d532049c84"
+        }
+      }
+    },
+    "installed_tests": {
+      "junit": {
+        "path": "inventory/evidence/cognitive-rest-replay/junit.xml",
+        "sha256": "7ad57a0ce8efc4d2470935fee55a0cf50876dc43e9ffac5339388bb5ab9592e8"
+      },
+      "test_routes": {
+        "path": "inventory/evidence/cognitive-rest-replay/observed.json",
+        "sha256": "d0ede34604458c0611ade99139b140e01fa4ac5de93e54d53237d045fdf66bde"
+      }
     }
   }
 }

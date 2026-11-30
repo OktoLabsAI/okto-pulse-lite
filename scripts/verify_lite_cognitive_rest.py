@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 import re
 
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import (
+    CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -31,6 +33,11 @@ RESTARTS = {
     "final.candidates", "final.proposed", "final.peer", "final.spec", "final.peer_spec",
     "final.badges", "final.metrics",
 }
+RETAINED_SUITE = [
+    "test_operational_rest_access_hardening.py",
+    "test_af29_s3r_rebuild_audit_artifact_adapter.py",
+    "test_cognitive_closeout_source_observation.py",
+]
 
 
 def normalize(value, identities, field=None):
@@ -166,11 +173,30 @@ def verify_cognitive_rest(root, routes, entries, matrix, *, verify_artifacts):
     if verify_artifacts:
         for runner in report["runners"]:
             verify_file(root, runner)
-        for edition, proofs in report["editions"].items():
+        replay = report.get("qualified_replay")
+        editions, tests = report["editions"], report["installed_tests"]
+        if replay:
+            for runner in replay["runners"]:
+                verify_file(root, runner)
+            runtime = json.loads(verify_file(root, replay["runtime"]).read_bytes())
+            require(runtime == {
+                "tagged": installed_members(root, report["tagged_wheels"].values()),
+                "lite": installed_members(root, (report["lite_wheel"],)),
+            }, "The cognitive replay used an unexpected installed package")
+            plan = verify_replayed_test_plan(
+                root, replay["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            editions, tests = replay["editions"], replay["installed_tests"]
+            recorded = json.loads(verify_file(root, tests["test_routes"]).read_bytes())
+            require(plan == {"installed": RETAINED_SUITE} and recorded["suite"] == RETAINED_SUITE
+                    and recorded["exit"] == 0 and editions.keys() == report["editions"].keys(),
+                    "The cognitive replay omitted an installed edition or retained test")
+        for edition, proofs in editions.items():
             data = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             require(observe(data) == report["cases"],
                     f"Paired cognitive outcomes differ in {edition}")
-        observed = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
+        observed = observe_junit(verify_file(root, tests["junit"]))
         require(Counter(outcome for result in observed.values() for outcome in result) == {"passed": 48},
                 "Installed cognitive test outcomes differ")
     return {

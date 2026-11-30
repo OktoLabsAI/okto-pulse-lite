@@ -1,0 +1,1235 @@
+{
+  "cases": {
+    "badges.latest": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/badges",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "selected_kg_generation_id": "00000000-0000-4000-a000-000000000101",
+        "readonly": true,
+        "eligible_entity_types": [
+          "bug",
+          "decision",
+          "refinement",
+          "spec",
+          "task",
+          "test"
+        ],
+        "badges": {
+          "spec:cce45266-e53d-44f1-a76f-58796d0d4880": {
+            "show_badge": true,
+            "label": "Pending cognitive consolidation",
+            "status": "pending",
+            "item_id": "cogn_cfe887d4b2122b77b10cbfaac2bcd2ea",
+            "updated_at": null,
+            "reason": "active_cognitive_item"
+          },
+          "task:a5969a09-04ba-5788-95e1-bb5382026d30": {
+            "show_badge": false,
+            "label": "",
+            "status": null,
+            "item_id": null,
+            "updated_at": null,
+            "reason": "not_found"
+          },
+          "spec:00000000-0000-4000-a000-000000000095": {
+            "show_badge": false,
+            "label": "",
+            "status": null,
+            "item_id": null,
+            "updated_at": null,
+            "reason": "not_found"
+          }
+        }
+      }
+    },
+    "badges.explicit": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/badges",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "selected_kg_generation_id": "00000000-0000-4000-a000-000000000101",
+        "readonly": true,
+        "eligible_entity_types": [
+          "bug",
+          "decision",
+          "refinement",
+          "spec",
+          "task",
+          "test"
+        ],
+        "badges": {
+          "spec:cce45266-e53d-44f1-a76f-58796d0d4880": {
+            "show_badge": true,
+            "label": "Pending cognitive consolidation",
+            "status": "pending",
+            "item_id": "cogn_cfe887d4b2122b77b10cbfaac2bcd2ea",
+            "updated_at": null,
+            "reason": "active_cognitive_item"
+          },
+          "task:a5969a09-04ba-5788-95e1-bb5382026d30": {
+            "show_badge": false,
+            "label": "",
+            "status": null,
+            "item_id": null,
+            "updated_at": null,
+            "reason": "not_found"
+          },
+          "spec:00000000-0000-4000-a000-000000000095": {
+            "show_badge": false,
+            "label": "",
+            "status": null,
+            "item_id": null,
+            "updated_at": null,
+            "reason": "not_found"
+          }
+        }
+      }
+    },
+    "badges.invalid_batch": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/badges",
+      "status": 400,
+      "body": {
+        "detail": {
+          "code": "invalid_source_refs",
+          "message": "source_refs must contain 1..200 refs",
+          "received_count": 0
+        }
+      }
+    },
+    "badges.missing_board": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/badges",
+      "status": 404,
+      "body": {
+        "detail": "Board not found"
+      }
+    },
+    "metrics.latest": {
+      "method": "GET",
+      "route": "/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "total": 2,
+        "by_status": {
+          "pending": 2
+        },
+        "by_outcome_type": {
+          "none": 2
+        },
+        "by_reason_code": {
+          "none": 2
+        },
+        "by_artifact_type": {
+          "spec": 2
+        },
+        "by_readiness_effect": {
+          "blocking_cognitive": 2
+        },
+        "by_signal": {
+          "cognitive_pending": 2
+        },
+        "by_signal_source": {
+          "cognitive_item": 2
+        },
+        "by_age_bucket": {
+          "gt_7d": 2
+        },
+        "technical_blocking_signals": 0,
+        "cognitive_pending_signals": 2,
+        "expired_revisit_skips": 0,
+        "open_canonical_debt": 0,
+        "technical_dlq": 0,
+        "terminal_history": 0
+      }
+    },
+    "metrics.explicit": {
+      "method": "GET",
+      "route": "/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "total": 2,
+        "by_status": {
+          "pending": 2
+        },
+        "by_outcome_type": {
+          "none": 2
+        },
+        "by_reason_code": {
+          "none": 2
+        },
+        "by_artifact_type": {
+          "spec": 2
+        },
+        "by_readiness_effect": {
+          "blocking_cognitive": 2
+        },
+        "by_signal": {
+          "cognitive_pending": 2
+        },
+        "by_signal_source": {
+          "cognitive_item": 2
+        },
+        "by_age_bucket": {
+          "gt_7d": 2
+        },
+        "technical_blocking_signals": 0,
+        "cognitive_pending_signals": 2,
+        "expired_revisit_skips": 0,
+        "open_canonical_debt": 0,
+        "technical_dlq": 0,
+        "terminal_history": 0
+      }
+    },
+    "metrics.missing_generation": {
+      "method": "GET",
+      "route": "/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "total": 0,
+        "by_status": {},
+        "by_outcome_type": {},
+        "by_reason_code": {},
+        "by_artifact_type": {},
+        "by_readiness_effect": {},
+        "by_signal": {},
+        "by_signal_source": {},
+        "by_age_bucket": {},
+        "technical_blocking_signals": 0,
+        "cognitive_pending_signals": 0,
+        "expired_revisit_skips": 0,
+        "open_canonical_debt": 0,
+        "technical_dlq": 0,
+        "terminal_history": 0
+      }
+    },
+    "metrics.missing_board": {
+      "method": "GET",
+      "route": "/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 404,
+      "body": {
+        "detail": "Board not found"
+      }
+    },
+    "inventory.baseline": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-effectiveness/inventory",
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "inventory.filter": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-effectiveness/inventory",
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "inventory.working": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-effectiveness/inventory",
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "inventory.invalid_filter": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-effectiveness/inventory",
+      "status": 400,
+      "body": {
+        "detail": {
+          "error": "invalid_artifact_filter",
+          "message": "artifact_id must be a ref of the form <type>:<id> (e.g. card:<uuid>, spec:<id>)",
+          "status_code": 400
+        }
+      }
+    },
+    "inventory.invalid_layer": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-effectiveness/inventory",
+      "status": 400,
+      "body": {
+        "detail": {
+          "error": "invalid_artifact_filter",
+          "message": "graph_layer must be one of ('canonical', 'working', 'all')",
+          "status_code": 400
+        }
+      }
+    },
+    "inventory.missing_board": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-effectiveness/inventory",
+      "status": 404,
+      "body": {
+        "detail": "Board not found"
+      }
+    },
+    "candidates.all": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "readonly": true,
+        "counts": {
+          "proposed": 5,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 5
+        },
+        "items": [
+          {
+            "candidate_id": "candidate-dismiss",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision dismiss",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.778717+00:00",
+            "updated_at": "2026-11-30T06:50:45.778717+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          },
+          {
+            "candidate_id": "candidate-no_action",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision no_action",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.787819+00:00",
+            "updated_at": "2026-11-30T06:50:45.787819+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          },
+          {
+            "candidate_id": "candidate-link",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision link",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.794563+00:00",
+            "updated_at": "2026-11-30T06:50:45.794563+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          },
+          {
+            "candidate_id": "candidate-promote",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision promote",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.802181+00:00",
+            "updated_at": "2026-11-30T06:50:45.802181+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          },
+          {
+            "candidate_id": "candidate-untouched",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:d01d9538-84cc-486b-a219-9551b87eed75",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision untouched",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.809731+00:00",
+            "updated_at": "2026-11-30T06:50:45.809731+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          }
+        ]
+      }
+    },
+    "candidates.first": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "readonly": true,
+        "counts": {
+          "proposed": 2,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 2
+        },
+        "items": [
+          {
+            "candidate_id": "candidate-dismiss",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision dismiss",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.778717+00:00",
+            "updated_at": "2026-11-30T06:50:45.778717+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          },
+          {
+            "candidate_id": "candidate-no_action",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision no_action",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.787819+00:00",
+            "updated_at": "2026-11-30T06:50:45.787819+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          }
+        ]
+      }
+    },
+    "candidates.second": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "readonly": true,
+        "counts": {
+          "proposed": 2,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 2
+        },
+        "items": [
+          {
+            "candidate_id": "candidate-link",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision link",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.794563+00:00",
+            "updated_at": "2026-11-30T06:50:45.794563+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          },
+          {
+            "candidate_id": "candidate-promote",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision promote",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.802181+00:00",
+            "updated_at": "2026-11-30T06:50:45.802181+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          }
+        ]
+      }
+    },
+    "candidates.source": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "readonly": true,
+        "counts": {
+          "proposed": 1,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 1
+        },
+        "items": [
+          {
+            "candidate_id": "candidate-untouched",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:d01d9538-84cc-486b-a219-9551b87eed75",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision untouched",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.809731+00:00",
+            "updated_at": "2026-11-30T06:50:45.809731+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          }
+        ]
+      }
+    },
+    "candidates.invalid_status": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 400,
+      "body": {
+        "detail": {
+          "code": "invalid_status",
+          "message": "status must be one of ['dismissed', 'linked', 'no_action_required', 'promoted', 'proposed']"
+        }
+      }
+    },
+    "candidates.other_board": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "d11f7265-993b-45e5-b22b-fb0f05ba8277",
+        "readonly": true,
+        "counts": {
+          "proposed": 0,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 0
+        },
+        "items": []
+      }
+    },
+    "command.missing_candidate": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "candidate_not_found",
+          "message": "candidate 'candidate-absent' not found on board 'f15b472d-e291-4f8d-b964-92de5ab342e9'"
+        }
+      }
+    },
+    "command.missing_reason": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 400,
+      "body": {
+        "detail": {
+          "code": "reason_code_required",
+          "message": "reason_code is required for dismiss"
+        }
+      }
+    },
+    "command.different_spec_board": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 400,
+      "body": {
+        "detail": {
+          "code": "target_spec_board_mismatch",
+          "message": "spec '08e411fa-f2cf-46ac-b895-d8650743baca' belongs to board 'd11f7265-993b-45e5-b22b-fb0f05ba8277', not the candidate board 'f15b472d-e291-4f8d-b964-92de5ab342e9'"
+        }
+      }
+    },
+    "command.unknown_decision": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "formal_decision_not_found",
+          "message": "decision 'absent' not found in spec 'd01d9538-84cc-486b-a219-9551b87eed75'"
+        }
+      }
+    },
+    "command.dismiss": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body": {
+        "candidate_id": "candidate-dismiss",
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "action": "dismiss",
+        "status": "dismissed",
+        "formal_decision_ref": null,
+        "formal_decision": null,
+        "dismissed_reason_code": "out_of_scope",
+        "audit_ref": "audit_cmd_6e8eb0663ac04e78bd0f35fdf20972c5",
+        "updated_at": "2026-11-30T06:50:51.169066+00:00"
+      }
+    },
+    "command.repeat": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 409,
+      "body": {
+        "detail": {
+          "code": "candidate_already_terminal",
+          "message": "candidate 'candidate-dismiss' is already in terminal status 'dismissed'"
+        }
+      }
+    },
+    "command.no_action": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body": {
+        "candidate_id": "candidate-no_action",
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "action": "no_action_required",
+        "status": "no_action_required",
+        "formal_decision_ref": null,
+        "formal_decision": null,
+        "dismissed_reason_code": "already_documented",
+        "audit_ref": "audit_cmd_eb84b5b1890b42ffbf77fdba6f61ddfa",
+        "updated_at": "2026-11-30T06:50:51.285636+00:00"
+      }
+    },
+    "command.link": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body": {
+        "candidate_id": "candidate-link",
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "action": "link_existing",
+        "status": "linked",
+        "formal_decision_ref": "dec_existing",
+        "formal_decision": {
+          "id": "dec_existing",
+          "title": "Keep notes",
+          "rationale": "Durable notes.",
+          "context": null,
+          "alternatives_considered": null,
+          "supersedes_decision_id": null,
+          "linked_requirements": null,
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null,
+          "verification": null
+        },
+        "dismissed_reason_code": null,
+        "audit_ref": "audit_cmd_af4fd1701eed4353878944cb6e4edd75",
+        "updated_at": "2026-11-30T06:50:51.377338+00:00"
+      }
+    },
+    "command.promote": {
+      "method": "POST",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body": {
+        "candidate_id": "candidate-promote",
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "action": "promote",
+        "status": "promoted",
+        "formal_decision_ref": "dec_2fc751d2",
+        "formal_decision": {
+          "id": "dec_2fc751d2",
+          "title": "Use durable notes",
+          "rationale": "This selection preserves the fixture behavior.",
+          "context": null,
+          "alternatives_considered": null,
+          "supersedes_decision_id": null,
+          "linked_requirements": [],
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null,
+          "verification": null
+        },
+        "dismissed_reason_code": null,
+        "audit_ref": "audit_cmd_91447bbe21f44269804c284817eb31f0",
+        "updated_at": "2026-11-30T06:50:51.527643+00:00"
+      }
+    },
+    "final.candidates": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "readonly": true,
+        "counts": {
+          "proposed": 1,
+          "promoted": 1,
+          "linked": 1,
+          "dismissed": 1,
+          "no_action_required": 1,
+          "total": 5
+        },
+        "items": [
+          {
+            "candidate_id": "candidate-dismiss",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision dismiss",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "dismissed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.778717+00:00",
+            "updated_at": "2026-11-30T06:50:51.169066+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": "out_of_scope",
+            "audit_ref": "audit_cmd_6e8eb0663ac04e78bd0f35fdf20972c5"
+          },
+          {
+            "candidate_id": "candidate-no_action",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision no_action",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "no_action_required",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.787819+00:00",
+            "updated_at": "2026-11-30T06:50:51.285636+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": "already_documented",
+            "audit_ref": "audit_cmd_eb84b5b1890b42ffbf77fdba6f61ddfa"
+          },
+          {
+            "candidate_id": "candidate-link",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision link",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "linked",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.794563+00:00",
+            "updated_at": "2026-11-30T06:50:51.377338+00:00",
+            "formal_decision_ref": "dec_existing",
+            "dismissed_reason_code": null,
+            "audit_ref": "audit_cmd_af4fd1701eed4353878944cb6e4edd75"
+          },
+          {
+            "candidate_id": "candidate-promote",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:cce45266-e53d-44f1-a76f-58796d0d4880",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision promote",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "promoted",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.802181+00:00",
+            "updated_at": "2026-11-30T06:50:51.527643+00:00",
+            "formal_decision_ref": "dec_2fc751d2",
+            "dismissed_reason_code": null,
+            "audit_ref": "audit_cmd_91447bbe21f44269804c284817eb31f0"
+          },
+          {
+            "candidate_id": "candidate-untouched",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:d01d9538-84cc-486b-a219-9551b87eed75",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision untouched",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.809731+00:00",
+            "updated_at": "2026-11-30T06:50:45.809731+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          }
+        ]
+      }
+    },
+    "final.proposed": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "readonly": true,
+        "counts": {
+          "proposed": 1,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 1
+        },
+        "items": [
+          {
+            "candidate_id": "candidate-untouched",
+            "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+            "source_ref": "spec:d01d9538-84cc-486b-a219-9551b87eed75",
+            "source_generation_id": "00000000-0000-4000-a000-000000000101",
+            "consolidation_session_id": "fixture-consolidation",
+            "title": "Compare decision untouched",
+            "rationale": "Keep durable notes with the original workflow.",
+            "evidence_refs": [],
+            "status": "proposed",
+            "created_by_agent_id": "fixture-attestor",
+            "created_at": "2026-11-30T06:50:45.809731+00:00",
+            "updated_at": "2026-11-30T06:50:45.809731+00:00",
+            "formal_decision_ref": null,
+            "dismissed_reason_code": null,
+            "audit_ref": null
+          }
+        ]
+      }
+    },
+    "final.peer": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body": {
+        "board_id": "d11f7265-993b-45e5-b22b-fb0f05ba8277",
+        "readonly": true,
+        "counts": {
+          "proposed": 0,
+          "promoted": 0,
+          "linked": 0,
+          "dismissed": 0,
+          "no_action_required": 0,
+          "total": 0
+        },
+        "items": []
+      }
+    },
+    "final.spec": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+          "spec_id": "d01d9538-84cc-486b-a219-9551b87eed75",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "d01d9538-84cc-486b-a219-9551b87eed75",
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "title": "Plan Notes",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [
+          {
+            "id": "dec_existing",
+            "title": "Keep notes",
+            "rationale": "Durable notes.",
+            "context": null,
+            "alternatives_considered": null,
+            "supersedes_decision_id": null,
+            "linked_requirements": null,
+            "linked_task_ids": null,
+            "status": "active",
+            "notes": null,
+            "verification": null
+          },
+          {
+            "id": "dec_2fc751d2",
+            "title": "Use durable notes",
+            "rationale": "This selection preserves the fixture behavior.",
+            "context": null,
+            "alternatives_considered": null,
+            "supersedes_decision_id": null,
+            "linked_requirements": [],
+            "linked_task_ids": null,
+            "status": "active",
+            "notes": null,
+            "verification": null
+          }
+        ],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": {
+          "spec_id": "d01d9538-84cc-486b-a219-9551b87eed75",
+          "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+          "can_start": true,
+          "ready": true,
+          "reason_code": null,
+          "current_edition": 1,
+          "last_started_edition": null,
+          "active_dependency_count": 0,
+          "unmet_count": 0,
+          "blocking_count": 0,
+          "archived_blocking_count": 0,
+          "unfinished_blocking_count": 0,
+          "blockers_truncated": false,
+          "current_edition_started": false,
+          "blockers": []
+        },
+        "version": 2,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T06:50:44",
+        "updated_at": "2026-11-30T06:50:51",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "d01d9538-84cc-486b-a219-9551b87eed75",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "d01d9538-84cc-486b-a219-9551b87eed75",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "d01d9538-84cc-486b-a219-9551b87eed75",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "2e4d85dbc42f489a96c14a1532b5ce8dbaec09f3ddc41b5da7777e2bcc318b9a",
+        "cards": [
+          {
+            "id": "a5969a09-04ba-5788-95e1-bb5382026d30",
+            "title": "Follow up on notes",
+            "status": "not_started",
+            "priority": "none",
+            "assignee_id": null,
+            "card_type": "normal"
+          }
+        ],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "b18f80670cf4d8d559854115e9735f62630c7707298ca7facb221eccb250aab4",
+        "scenario_snapshot": "0cecd9aec8b29d73e0374df94bad42164d0ac0f89355b9653c9a7765d234b63b"
+      }
+    },
+    "final.peer_spec": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "d11f7265-993b-45e5-b22b-fb0f05ba8277",
+          "spec_id": "08e411fa-f2cf-46ac-b895-d8650743baca",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "08e411fa-f2cf-46ac-b895-d8650743baca",
+        "board_id": "d11f7265-993b-45e5-b22b-fb0f05ba8277",
+        "title": "Peer notes",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": {
+          "spec_id": "08e411fa-f2cf-46ac-b895-d8650743baca",
+          "board_id": "d11f7265-993b-45e5-b22b-fb0f05ba8277",
+          "can_start": true,
+          "ready": true,
+          "reason_code": null,
+          "current_edition": 1,
+          "last_started_edition": null,
+          "active_dependency_count": 0,
+          "unmet_count": 0,
+          "blocking_count": 0,
+          "archived_blocking_count": 0,
+          "unfinished_blocking_count": 0,
+          "blockers_truncated": false,
+          "current_edition_started": false,
+          "blockers": []
+        },
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T06:50:44",
+        "updated_at": "2026-11-30T06:50:44",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "08e411fa-f2cf-46ac-b895-d8650743baca",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "08e411fa-f2cf-46ac-b895-d8650743baca",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "08e411fa-f2cf-46ac-b895-d8650743baca",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "1e711518cd711bafd00115ac4a896ae6bc23f2036763b93102351b3e77a8c7e9",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "de5a3054c9c61dedaad33379c3f9f07e5fc5be23812053dd03552e7bde6dacdd",
+        "scenario_snapshot": "d4338f71a0568804eeb63817c759ee895637b95a8d292ba507dd1b38c760543a"
+      }
+    },
+    "final.badges": {
+      "method": "GET",
+      "route": "/api/v1/kg/cognitive-pending/badges",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "selected_kg_generation_id": "00000000-0000-4000-a000-000000000101",
+        "readonly": true,
+        "eligible_entity_types": [
+          "bug",
+          "decision",
+          "refinement",
+          "spec",
+          "task",
+          "test"
+        ],
+        "badges": {
+          "spec:cce45266-e53d-44f1-a76f-58796d0d4880": {
+            "show_badge": false,
+            "label": "",
+            "status": "consolidated",
+            "item_id": "cogn_cfe887d4b2122b77b10cbfaac2bcd2ea",
+            "updated_at": "2026-11-30T06:50:51.555396+00:00",
+            "reason": "terminal_status"
+          }
+        }
+      }
+    },
+    "final.metrics": {
+      "method": "GET",
+      "route": "/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body": {
+        "board_id": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+        "total": 2,
+        "by_status": {
+          "consolidated": 1,
+          "pending": 1
+        },
+        "by_outcome_type": {
+          "formal_decision_promoted": 1,
+          "none": 1
+        },
+        "by_reason_code": {
+          "none": 2
+        },
+        "by_artifact_type": {
+          "spec": 2
+        },
+        "by_readiness_effect": {
+          "ready_committed": 1,
+          "blocking_cognitive": 1
+        },
+        "by_signal": {
+          "terminal_history": 1,
+          "cognitive_pending": 1
+        },
+        "by_signal_source": {
+          "cognitive_item": 2
+        },
+        "by_age_bucket": {
+          "gt_7d": 2
+        },
+        "technical_blocking_signals": 0,
+        "cognitive_pending_signals": 1,
+        "expired_revisit_skips": 0,
+        "open_canonical_debt": 0,
+        "technical_dlq": 0,
+        "terminal_history": 1
+      }
+    }
+  },
+  "ids": {
+    "board": "f15b472d-e291-4f8d-b964-92de5ab342e9",
+    "peer": "d11f7265-993b-45e5-b22b-fb0f05ba8277",
+    "spec": "d01d9538-84cc-486b-a219-9551b87eed75",
+    "peer_spec": "08e411fa-f2cf-46ac-b895-d8650743baca",
+    "done": "cce45266-e53d-44f1-a76f-58796d0d4880",
+    "card": "a5969a09-04ba-5788-95e1-bb5382026d30",
+    "decision": "dec_2fc751d2"
+  }
+}

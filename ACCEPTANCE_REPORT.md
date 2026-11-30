@@ -7746,13 +7746,17 @@ candidate remained proposed, and another Board remained unaffected. The
 promoted source's badge cleared while its ledger status changed to
 consolidated. Readiness metrics moved one pending source into terminal
 history. Seven readbacks were identical after restart in each edition.
+A fresh replay reproduced all 28 normalized responses and seven
+restart reads per edition. The paired wheel members matched the
+installed packages byte for byte, and all 48 selected Lite tests
+passed again.
 
 The cognitive-effectiveness inventory returned HTTP 503 with
 kg_metric_unavailable on two disposable Boards in both editions. Health
 reported unavailable parity on the first Board and incomplete graph metrics
-on the second. The positive inventory path remains open. All 48 selected
-tests passed. Twelve native REST operations still lack qualifying behavior
-evidence. A03 and A04 remain partial, and A92 remains pending.
+on the second. At this stage, the positive inventory path and eleven
+other native REST operations still lacked qualifying behavior evidence.
+A03 and A04 remain partial, and A92 remains pending.
 [Cognitive REST replay](inventory/r5-cognitive-rest-replay.json).
 
 ### Installed semantic guideline exceptions and waiver history

@@ -1,0 +1,4 @@
+* text eol=lf
+replay-historical.py -text -diff
+replay.py whitespace=-blank-at-eof
+observe.py whitespace=-blank-at-eof
