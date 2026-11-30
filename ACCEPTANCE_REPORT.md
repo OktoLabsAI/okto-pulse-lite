@@ -7974,8 +7974,11 @@ The wider A16 acceptance remains partial.
 
 ### Current installed release preservation replay
 
-The current wheel passed the full frontend suite with 3,182 tests in
-309 files. The test replay accounts for all 40 original case titles
+The archived frontend rerun passed 3,105 tests in 305 tagged files and
+3,182 tests in 309 Lite files. The original isolated runs recorded
+collection failures for a missing Guideline fixture and for the
+generated Mermaid preview. Those 11 suites passed after the inputs
+were restored. The test replay accounts for all 40 original case titles
 that changed, with 28 authorized differences and 12 passing counterparts.
 All 736 original frontend paths remain present. The 1,001 retained
 declarations checked by the syntax comparison match their tagged

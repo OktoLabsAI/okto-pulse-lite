@@ -82,7 +82,7 @@ from verify_lite_file_delta import (
     source_preservation_scope,
 )
 from verify_lite_frontend_test_qualification import (
-    frontend_blobs, passing_cases, reconcile_case_timeouts, verify_reviews,
+    frontend_blobs, passing_cases, reconcile_case_timeouts, verify_frontend_collection_replay, verify_reviews,
 )
 from verify_lite_agent_rest_replay import verify_agent_admin_rest, verify_cold_board_delete_fix
 from verify_lite_catalog_gate_replay import verify_catalog_gate_replay
@@ -260,16 +260,27 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
     require_fields("Preserved storage", storage, {"removed_or_changed_objects": 0, "original_user_stores_used": False})
     unit_tests = frontend["unit_tests"]
     recheck = unit_tests.get("timeout_recheck")
+    collection = unit_tests.get("collection_recheck")
     if verify_artifacts:
         if git("diff", "--name-only", report["wheel_source_commit"], report["reviewed_checkout"], "--",
                "src", "frontend", "tests", "contracts", "pyproject.toml", "uv.lock"):
             raise ValueError("The reviewed checkout differs from the wheel's product sources")
         for name, terminal in report["terminals"].items():
             verify_file(root, report["execution_logs"][name])
-            expected_exit = "1" if name == "frontend" and recheck else "0"
+            expected_exit = "1" if name == "frontend" and (recheck or collection) else "0"
             if verify_file(root, terminal).read_text(encoding="utf-8-sig").strip() != expected_exit:
                 raise ValueError(f"The preservation replay failed its {name} check")
-        if recheck:
+        if collection:
+            same_ids("Frontend collection replay editions", ("baseline", "lite"), collection)
+            if recheck or any(report[key]["frontend"] != collection["lite"]["initial"][part] for key, part in (
+                ("execution_logs", "log"), ("terminals", "terminal"),
+            )):
+                raise ValueError("Frontend collection replay disagrees with the preservation terminal evidence")
+            test_files, cases = verify_frontend_collection_replay(root, collection["lite"], report["wheel_source_commit"])
+            require_fields("Current frontend results", unit_tests, {
+                "current_passes": cases.total(), "current_files": len(test_files),
+            })
+        elif recheck:
             test_files, cases, outcome = reconcile_case_timeouts(
                 verify_file(root, unit_tests["current_evidence"]), verify_file(root, recheck["junit"]),
             )
@@ -285,7 +296,12 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
             require_fields("Current frontend results", unit_tests, {
                 "current_passes": cases.total(), "current_files": len(test_files),
             })
-        baseline_files, baseline_cases = passing_cases(verify_file(root, unit_tests["baseline_evidence"]))
+        if collection:
+            baseline_files, baseline_cases = verify_frontend_collection_replay(
+                root, collection["baseline"], report["baseline"]["community"],
+            )
+        else:
+            baseline_files, baseline_cases = passing_cases(verify_file(root, unit_tests["baseline_evidence"]))
         reviewed = json.loads(verify_file(root, unit_tests["case_review"]).read_bytes())
         source_blobs = frontend_blobs(root, report["wheel_source_commit"])
         original_blobs = frontend_blobs(root, report["baseline"]["community"])
@@ -316,11 +332,26 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
             raise ValueError("The current frontend has unresolved pinned tests")
         wheel = report["wheel"]
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
-        for section, key in ((rest, "registrations"), (mcp, "installed_crosswalk"), (storage, "sqlite_copy_comparison")):
+        for section, key in ((rest, "registrations"), (mcp, "installed_crosswalk")):
             observed = json.loads(verify_file(root, section[key]).read_bytes())
             require_fields(key, observed, {
                 "wheel_source_commit": report["wheel_source_commit"], "wheel_sha256": wheel["wheel_sha256"],
             })
+        sqlite = json.loads(verify_file(root, storage["sqlite_copy_comparison"]).read_bytes())
+        require_fields("Installed SQLite catalog comparison", sqlite, {
+            "wheel_source_commit": report["wheel_source_commit"],
+            "wheel_sha256": wheel["wheel_sha256"],
+            "baseline_objects_preserved": storage["baseline_objects_preserved"],
+            "installed_objects": storage["installed_objects"],
+            "removed_or_changed_baseline_objects": storage["removed_or_changed_objects"],
+        })
+        steps = sqlite["steps"]
+        if ([[step["source_version"], step["target_version"]] for step in steps] != storage["copy_steps"]
+                or [step["preserved_tables"] for step in steps] != storage["preserved_tables_per_step"]
+                or any(step["source_database_unchanged"] is not True for step in steps)):
+            raise ValueError("The SQLite copy chain differs from the preservation report")
+        require_fields("Legacy SQLite startup refusal", sqlite["baseline_startup_refusal"],
+                       {"reason": "STORE_INCOMPATIBLE", "exit_code": 2})
         graph = json.loads(verify_file(root, storage["grafx_comparison"]).read_bytes())
         require_fields("Installed Grafx catalog comparison", graph, {
             "baseline_community_commit": report["baseline"]["community"],
@@ -362,11 +393,15 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
             raise ValueError("The installed frontend observations disagree with the compiled diagrams")
         verify_file(root, report["wheel_comparison"]["prior_wheel"])
         smoke = json.loads(verify_file(root, storage["restart_and_restore"]).read_bytes())
-        require_fields("Installed smoke", smoke, {"full_backup_restored": True, "restart": True})
+        require_fields("Installed smoke", smoke, {
+            "full_backup_restored": True, "restart": True, "backup_source_files": storage["restored_backup_files"],
+        })
         require_fields("Installed smoke wheel", smoke["provenance"], {"wheel_sha256": wheel["wheel_sha256"]})
         for evidence in (rest["complete_wire_diff"], rest["served_openapi"], mcp["authenticated_transport"],
-                         frontend["unit_tests"]["current_evidence"], frontend["keyboard_replay"]):
+                         frontend["keyboard_replay"]):
             verify_file(root, evidence)
+        if not collection:
+            verify_file(root, unit_tests["current_evidence"])
     return {"wheel_sha256": report["wheel"]["wheel_sha256"], "terminal_checks": len(report["terminals"])}
 
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="0.0529992">
+    <testsuite name="src/services/policy-governance-api.test.ts" timestamp="2026-11-30T10:57:41.833Z" hostname="Alienware_m15" tests="8" failures="0" errors="0" skipped="0" time="0.0529992">
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; keeps keyset cursors opaque and binds them to projection and filters" time="0.0128179">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; covers semantic revision, preview, and adoption with exact binding fences" time="0.0059675">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; round-trips the v3 semantic export/import envelope without stripping null authority" time="0.0053723">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; uses the semantic assessment, finding, waiver, and human skip routes exactly" time="0.0196039">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; preserves the canonical structured error and remediation fields" time="0.0019138">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; preserves canonical remediation through the SaaS BFF envelope" time="0.0010314">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; rejects invalid limits locally without decoding or sending a cursor" time="0.0022501">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="closed policy UI state &gt; keeps controls disabled until both data and authority are ready" time="0.000681">
+        </testcase>
+    </testsuite>
+</testsuites>

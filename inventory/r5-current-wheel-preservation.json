@@ -78,8 +78,8 @@
       "sha256": "514aeec160465319ea2a671853ad31384a75f0cc57f51c693b60cf6ed0454852"
     },
     "keyboard_replay": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/cancel-after.log",
-      "sha256": "bfc943ddd02ca410acb97876f64a9650d237d9b6e4b12c6cbfdca2f9cf4a4ef2"
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-cancel.stdout",
+      "sha256": "ca65000e017c76c6e72620dd0e2225254ea8ebed155976f8193e023ba6bce856"
     },
     "unit_tests": {
       "current_passes": 3182,
@@ -114,6 +114,111 @@
         "max_workers": 3,
         "test_timeout_ms": 20000,
         "hook_timeout_ms": 20000
+      },
+      "collection_recheck": {
+        "baseline": {
+          "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+          "guideline_fixture_git_blob": "c9a5ea66320d14e8436c5efa595ecffcb2954857",
+          "initial": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-initial.exit",
+              "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-initial.log.gz",
+              "sha256": "e9fe70ae76597e80457a9f9f8c4fb4b89284fe3cbf6b1a37545c97cbc4a85f4d"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-initial.xml.gz",
+              "sha256": "049cee1f6131b743cd396d0f0f047fff2bb8a9a1f481b1a92958d71fa55490e0"
+            }
+          },
+          "recheck": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-recheck.exit",
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-recheck.log",
+              "sha256": "f491c1de996537270d6e0a7add683c159cedaac000f68a7fee6222648f8570bd"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-recheck.xml",
+              "sha256": "045bc3087fea7c3ea6bdc9ac240d1115014f27ae8d0f2e67d629daca87edd6ef"
+            }
+          },
+          "outcome": {
+            "direct_passes": 3097,
+            "uncollected_files": {
+              "src/services/policy-governance-api.test.ts": "guideline_revision_editor_contract.json"
+            },
+            "replay_passes": 8
+          }
+        },
+        "lite": {
+          "source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+          "lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+          "guideline_fixture_git_blob": "aa8338f6971801e9365e0ec45e3e69fc86f239db",
+          "initial": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-initial.exit",
+              "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-initial.log.gz",
+              "sha256": "367efdfde506c90199aced53392e2d3c38038cf3f22856ef0975c89cac4781c8"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-initial.xml.gz",
+              "sha256": "92bdeade0e69c29d3268a177b321dbb3d1b77ccb9a34f41901a2deae1b388a37"
+            }
+          },
+          "recheck": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-recheck.exit",
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-recheck.log",
+              "sha256": "561882abff1a710d49e61b3851e40f6b27d1e69fb967fcc1cf6c5b676a58be40"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-recheck.xml",
+              "sha256": "fc8881be7966a50281c8a6de0b09a57777c464abad95401f943b622c8cb304fa"
+            }
+          },
+          "outcome": {
+            "direct_passes": 3074,
+            "uncollected_files": {
+              "src/services/policy-governance-api.test.ts": "guideline_revision_editor_contract.json",
+              "src/components/__tests__/PaginatedEntityPanels.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/architecture/__tests__/ArchitectureTab.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/modals/__tests__/ModalStackRenderer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/specs/__tests__/SpecModalQaAnswer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": "mermaid-preview.generated.js?url"
+            },
+            "replay_passes": 108
+          },
+          "mermaid_preview": {
+            "inputs": {
+              "frontend/scripts/build-mermaid-assets.mjs": "af54b0c12ea5a7f499b896abbf623accf19a26e8",
+              "frontend/scripts/mermaid-preview-entry.mjs": "3bdd131ffeb14905e73be89b8216a13e768620af"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/preview-generator.log",
+              "sha256": "658103380aeee25411203c5f29646f5e26923d250d150b0319b7a09df9ccd0c1"
+            },
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/preview-generator.exit",
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+            }
+          }
+        }
       }
     }
   },
@@ -148,11 +253,11 @@
       "sha256": "42835ce7181b2e288e987a66faa738c5da8b5489eb6c987e134c546d70999b67"
     },
     "served_openapi": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/served-openapi.json",
+      "path": "inventory/evidence/wheel-preservation-replay/served-openapi.json",
       "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
     },
     "complete_wire_diff": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/rest-complete-delta.json",
+      "path": "inventory/evidence/wheel-preservation-replay/rest-complete-delta.json",
       "sha256": "cd89bf79e8bb32a85dc7d7be21bd66fc8d2ecd8421cb1195f8295852f4989ea5"
     }
   },
@@ -191,7 +296,7 @@
       "sha256": "729c02e3e6302c397fc426b6d28bbc7dd6f3f5246456fea47f442ce4bf486a52"
     },
     "authenticated_transport": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/live.json",
+      "path": "inventory/evidence/wheel-preservation-replay/live.json",
       "sha256": "a66268239140b7611ab967452e64f31c1b3fe02152c20a7d55a63808fe71f7c2"
     }
   },
@@ -221,30 +326,30 @@
     "original_user_stores_used": false,
     "restored_backup_files": 1789,
     "restart_and_restore": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/smoke.json",
-      "sha256": "982230ece779d7e57784b4eafd8b9f07a047717fc587199dc68b4ea7c53a8c42"
+      "path": "inventory/evidence/wheel-preservation-replay/smoke.json",
+      "sha256": "f1ac5a10e338504306ba8b85a0427e57aa01861dc81205e6ab086435acf19f4d"
     },
     "sqlite_copy_comparison": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/storage.json",
-      "sha256": "3648fb69109dce6d8b95071f995003463edc69414a1511a8bdbbe25459d9856d"
+      "path": "inventory/evidence/wheel-preservation-replay/storage.json",
+      "sha256": "460a231650b930b38d89ab3d9cb9105bd299b802654f89b1c5997ead5de49397"
     },
     "grafx_comparison": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/grafx.json",
-      "sha256": "9e98ea4368113b79b48523f7c28643ed6aedeb2ac0f33239d182403eff4d5b28"
+      "path": "inventory/evidence/wheel-preservation-replay/grafx.json",
+      "sha256": "e53d4601166a4e05a14cb521e303e117ee2d76ffb70bb3bee515ef0939bd8421"
     },
     "grafx_terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/grafx.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/grafx.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "grafx_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/grafx.log",
+      "path": "inventory/evidence/wheel-preservation-replay/grafx.log",
       "sha256": "37007e6352a780c17609a27d3617681218bd8f2302bcd2b3fee61cd2209a0170"
     }
   },
   "terminals": {
     "frontend": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/frontend.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/wheel-preservation-replay/lite-initial.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
     },
     "ui": {
       "path": "inventory/evidence/wheel-preservation-replay/ui.exit",
@@ -255,19 +360,19 @@
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "live": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/live.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/live.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "rest-complete-delta": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/rest-complete-delta.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/rest-complete-delta.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "smoke": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/smoke.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/smoke.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "storage": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/storage.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/storage.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "pinned-source-delta": {
@@ -277,8 +382,8 @@
   },
   "execution_logs": {
     "frontend": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/frontend.log",
-      "sha256": "d59aef368e380494d06ed772cf4f77fdcb124e719e45aea2a97903b2325fc5a7"
+      "path": "inventory/evidence/wheel-preservation-replay/lite-initial.log.gz",
+      "sha256": "367efdfde506c90199aced53392e2d3c38038cf3f22856ef0975c89cac4781c8"
     },
     "ui": {
       "path": "inventory/evidence/wheel-preservation-replay/ui.log",
@@ -289,19 +394,19 @@
       "sha256": "3270479e228d2f3227769ebba179befaf77811503bc10e70efddc6b7fe6c1e5c"
     },
     "live": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/live.log",
-      "sha256": "c028ed7c134a3cce0a669b3441abbd0f93600dd7dd8bf039ebee87f8c4528e41"
+      "path": "inventory/evidence/wheel-preservation-replay/live.log",
+      "sha256": "d6e5f255e984de946dbbaf3c423ede8ac90fb2c8f04d2dc2e1e80cfe12a9a842"
     },
     "rest-complete-delta": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/rest-complete-delta.log",
+      "path": "inventory/evidence/wheel-preservation-replay/rest-complete-delta.log",
       "sha256": "6663bcb1f99c0c282a5845030eb1a68025c44e833263080716a5315828e63b76"
     },
     "smoke": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/smoke.log",
+      "path": "inventory/evidence/wheel-preservation-replay/smoke.log",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "storage": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/storage.log",
+      "path": "inventory/evidence/wheel-preservation-replay/storage.log",
       "sha256": "7e1a64bc39c3224b7bf2622b8fcf5407468547f849b51fc62524670350b09e26"
     },
     "pinned-source-delta": {

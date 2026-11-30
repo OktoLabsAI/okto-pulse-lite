@@ -1,0 +1,86 @@
+{
+  "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+  "openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+  "framework_http": {
+    "GET:/docs": 200,
+    "HEAD:/docs": 200,
+    "GET:/docs/oauth2-redirect": 200,
+    "HEAD:/docs/oauth2-redirect": 200,
+    "GET:/openapi.json": 200,
+    "HEAD:/openapi.json": 200,
+    "GET:/redoc": 200,
+    "HEAD:/redoc": 200
+  },
+  "public_tools": [
+    "pulse_card_save",
+    "pulse_criterion_save",
+    "pulse_decision_save",
+    "pulse_discovery_save",
+    "pulse_knowledge_propose",
+    "pulse_knowledge_search",
+    "pulse_list",
+    "pulse_message_post",
+    "pulse_next",
+    "pulse_project_save",
+    "pulse_read",
+    "pulse_relation_save",
+    "pulse_report_progress",
+    "pulse_requirement_save",
+    "pulse_resource_save",
+    "pulse_retire",
+    "pulse_scenario_save",
+    "pulse_spec_save",
+    "pulse_transition"
+  ],
+  "published_and_fallback_resources": {
+    "pulse-lite://guides/bootstrap": {
+      "version": 2,
+      "bytes": 693,
+      "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/discovery": {
+      "version": 9,
+      "bytes": 1283,
+      "sha256": "a77f2084aa7bbf929888777d82ea8a9527cd3a344980199fdecd68ab5b2fd07c",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/specification": {
+      "version": 9,
+      "bytes": 2727,
+      "sha256": "1912feb5f83d589c7f90e46f2ea913186170dcbcb8c30b18532f69f3ea5d99c2",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/execution": {
+      "version": 9,
+      "bytes": 1525,
+      "sha256": "73d5ad8f9f0b128b4076a74962dcefe8aad72bc2eebd7a3c5f388da4a390a30a",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/progress": {
+      "version": 1,
+      "bytes": 631,
+      "sha256": "181ebf7b5f0bef26749bcece6345300615e106b454b5dab726aefcbffb3bfe7b",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/project-resources": {
+      "version": 9,
+      "bytes": 3286,
+      "sha256": "653beae984ff9929a51e74a35e6d463f2cb7e72e5b6b95ad008d9a051d41d73a",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/knowledge": {
+      "version": 5,
+      "bytes": 951,
+      "sha256": "00cc324325475d463ace136ca4b7c4c2a85f8075c7ac97a54938e1006e556080",
+      "identical_tool_fallback": true
+    },
+    "pulse-lite://guides/recovery": {
+      "version": 3,
+      "bytes": 665,
+      "sha256": "99e95f189e1cf5ff78520540170118a6010a75cf30cd8bd49fab54dfeb23cb7f",
+      "identical_tool_fallback": true
+    }
+  },
+  "unassigned_board_fallback_refused": true
+}

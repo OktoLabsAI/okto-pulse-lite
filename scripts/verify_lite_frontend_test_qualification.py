@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+from gzip import open as open_gzip
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -24,9 +25,12 @@ def frontend_blobs(repo: Path, revision: str) -> dict[str, str]:
 
 
 def passing_cases(path: Path) -> tuple[set[str], Counter]:
-    report = ET.parse(path).getroot()
+    return passing_report(ET.parse(path).getroot(), path)
+
+
+def passing_report(report, source):
     require(report.tag == "testsuites" and report.get("name") == "vitest tests",
-            f"Expected a Vitest JUnit report: {path}")
+            f"Expected a Vitest JUnit report: {source}")
     files = set()
     cases = Counter()
     for suite in report:
@@ -48,7 +52,81 @@ def passing_cases(path: Path) -> tuple[set[str], Counter]:
         files.add(module)
     require(cases.total() == int(report.attrib["tests"]) and files
             and all(int(report.get(outcome, "0")) == 0 for outcome in ("errors", "failures", "skipped")),
-            f"The Vitest results do not reconcile: {path}")
+            f"The Vitest results do not reconcile: {source}")
+    return files, cases
+
+
+def reconcile_collection_failures(initial: Path, replay: Path) -> tuple[set[str], Counter, dict]:
+    with open_gzip(initial, "rb") as stream:
+        report = ET.parse(stream).getroot()
+    require(report.tag == "testsuites" and report.get("name") == "vitest tests"
+            and all(report.get(status, "0") == "0" for status in ("errors", "skipped")),
+            f"Invalid initial Vitest report: {initial}")
+    collected = ET.Element("testsuites", {"name": "vitest tests"})
+    failed = {}
+    for suite in report:
+        path = suite.attrib["name"]
+        if suite.get("failures") == "0":
+            collected.append(suite)
+            continue
+        require(suite.tag == "testsuite" and len(suite) == 1 and suite.get("tests") == suite.get("failures") == "1"
+                and all(suite.get(status, "0") == "0" for status in ("errors", "skipped")),
+                f"Expected a single Vitest collection placeholder in {path}")
+        placeholder = suite[0]
+        child = placeholder.find("failure")
+        require(placeholder.tag == "testcase" and placeholder.get("name") == placeholder.get("classname") == path
+                and child is not None and len(placeholder) == 1 and path not in failed,
+                f"Unexpected failed test case in {path}")
+        detail = (child.get("message", "") + " " + (child.text or ""))
+        missing = [name for name in ("guideline_revision_editor_contract.json", "mermaid-preview.generated.js?url")
+                   if name in detail]
+        require(len(missing) == 1 and "Failed to resolve import" in detail,
+                f"Unexpected failure while collecting {path}")
+        failed[path] = missing[0]
+    collected_count = sum(int(suite.attrib["tests"]) for suite in collected)
+    require(failed and int(report.attrib["tests"]) == collected_count + len(failed)
+            and int(report.attrib["failures"]) == len(failed),
+            f"The initial Vitest collection counts do not reconcile: {initial}")
+    collected.set("tests", str(collected_count))
+    files, cases = passing_report(collected, initial)
+    replay_files, replay_cases = passing_cases(replay)
+    require(replay_files == {f"frontend/{name}" for name in failed} and not files & replay_files,
+            "The replay must pass every uncollected suite and include none of the completed suites")
+    return files | replay_files, cases + replay_cases, {
+        "direct_passes": cases.total(), "uncollected_files": failed, "replay_passes": replay_cases.total(),
+    }
+
+
+def verify_frontend_collection_replay(root, proof, commit):
+    require(proof["source_commit"] == commit, "Frontend replay source commit changed")
+    lock = git(root, "rev-parse", f"{commit}:frontend/package-lock.json").strip()
+    require(proof["lock_git_blob"] == lock, "Frontend replay dependency lock changed")
+    fixture_path = "tests/fixtures/guideline_revision_editor_contract.json"
+    fixture = git(root, "rev-parse", f"{commit}:{fixture_path}").strip()
+    require(proof["guideline_fixture_git_blob"] == fixture, "Frontend replay contract fixture changed")
+    expected_phases = {"initial": "1", "recheck": "0"}
+    for phase, expected in expected_phases.items():
+        artifacts = proof[phase]
+        require(verify_file(root, artifacts["terminal"]).read_text(encoding="utf-8-sig").strip() == expected,
+                f"Unexpected frontend collection replay status for {phase}")
+        verify_file(root, artifacts["log"])
+    initial, recheck = (verify_file(root, proof[phase]["junit"]) for phase in expected_phases)
+    files, cases, outcome = reconcile_collection_failures(initial, recheck)
+    require(outcome == proof["outcome"], "Frontend collection results differ from the archived summary")
+    if "mermaid-preview.generated.js?url" in outcome["uncollected_files"].values():
+        generator = proof["mermaid_preview"]
+        require(set(generator["inputs"]) == {
+            "frontend/scripts/build-mermaid-assets.mjs", "frontend/scripts/mermaid-preview-entry.mjs",
+        }, "The frontend replay is missing its Mermaid generator source")
+        for name, blob in generator["inputs"].items():
+            require(git(root, "rev-parse", f"{commit}:{name}").strip() == blob,
+                    f"Frontend Mermaid generator source changed: {name}")
+        verify_file(root, generator["log"])
+        require(verify_file(root, generator["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "Frontend Mermaid preview was not generated")
+    verify_terminal_log(verify_file(root, proof["recheck"]["log"]), len(outcome["uncollected_files"]),
+                        outcome["replay_passes"])
+    require(files <= frontend_blobs(root, commit).keys(), "Frontend replay contains files outside its Git tree")
     return files, cases
 
 
