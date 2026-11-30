@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests\e2e\installed-delivery.spec.ts:21:1 › installed SPA shows accepted native proof without granting missing IR coverage (18.4s)
+  ✓  2 tests\e2e\installed-delivery.spec.ts:148:1 › installed Spec opens six structured sections by keyboard (11.2s)
+
+  2 passed (33.6s)
+(node:3328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

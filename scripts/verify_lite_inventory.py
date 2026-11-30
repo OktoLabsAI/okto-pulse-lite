@@ -97,7 +97,7 @@ from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
 from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
 from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
 from verify_lite_bug_learning_board_policy import verify_bug_learning_board_policy
-from verify_lite_changed_standard_replay import verify_changed_standard_replay
+from verify_lite_changed_standard_replay import verify_changed_standard_replay, verify_installed_delivery_replay
 from verify_lite_kg_health_replay import verify_kg_health_replay
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
@@ -2377,19 +2377,23 @@ def verify_changed_test_replay(
         "fixture_sha256": installed["fixture"]["sha256"],
     })
     if verify_artifacts:
-        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
-        for key in ("fixture", "test_log", "browser_log"):
-            verify_file(root, installed[key])
-        raw = json.loads(verify_file(root, installed["result"]).read_bytes())
-        browser = observe_junit(verify_file(root, installed["browser_junit"]))
-        cases["installed_opt_in"] = observe_junit(verify_file(root, installed["junit"]))
-        if (raw != installed["observations"]
-                or browser != {("installed-delivery.spec.ts", name): ["passed"] for name in installed["browser_cases"]}
-                or cases["installed_opt_in"] != {junit_identity(installed["node"]): ["passed"]}):
-            raise ValueError("Installed Delivery raw observations disagree with their summary")
-        verify_file(root, report["standard_runner"])
-        if json.loads(verify_file(root, report["runner_versions_capture"]).read_bytes()) != report["runner_versions"]:
-            raise ValueError("The changed test runner versions differ from the capture")
+        if "qualified_installed_opt_in" in report:
+            cases["installed_opt_in"] = verify_installed_delivery_replay(root, installed, report["qualified_installed_opt_in"])
+        else:
+            verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+            for key in ("fixture", "test_log", "browser_log"):
+                verify_file(root, installed[key])
+            raw = json.loads(verify_file(root, installed["result"]).read_bytes())
+            browser = observe_junit(verify_file(root, installed["browser_junit"]))
+            cases["installed_opt_in"] = observe_junit(verify_file(root, installed["junit"]))
+            if (raw != installed["observations"]
+                    or browser != {("installed-delivery.spec.ts", name): ["passed"] for name in installed["browser_cases"]}
+                    or cases["installed_opt_in"] != {junit_identity(installed["node"]): ["passed"]}):
+                raise ValueError("Installed Delivery raw observations disagree with their summary")
+        if not qualified:
+            verify_file(root, report["standard_runner"])
+            if json.loads(verify_file(root, report["runner_versions_capture"]).read_bytes()) != report["runner_versions"]:
+                raise ValueError("The changed test runner versions differ from the capture")
     linked = {identity for identity, entry in entries.items() if CHANGED_TEST_EVIDENCE.as_posix() in entry["evidence"]}
     bindings = report["pinned_test_declarations"]
     same_ids("Current changed test links", bindings, linked)

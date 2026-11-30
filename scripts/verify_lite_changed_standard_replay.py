@@ -76,3 +76,45 @@ def verify_changed_standard_replay(root: Path, historical: dict, replay: dict) -
         replayed[label] = outcomes
     verify_file(root, replay["runner"])
     return replayed, {junit_identity(node) for node in frozen_nodes}
+
+
+def verify_installed_delivery_replay(root: Path, original: dict, replay: dict) -> dict:
+    def read(proof: dict) -> dict:
+        return json.loads(verify_file(root, proof).read_bytes())
+
+    release = json.loads((root / "inventory/r5-stage-creation-visual-pair.json").read_bytes())
+    kg = json.loads((root / "inventory/r5-kg-health-parity-probe-verification.json").read_bytes())
+    package = read(kg["qualified_replay"]["installed"]["observations"])["package"]
+    wheel = release["lite_wheel"]
+    source = release["lite_source_commit"]
+    node = original["node"]
+    paths = (
+        node.partition("::")[0],
+        "frontend/playwright.installed-delivery.config.ts",
+        "frontend/tests/e2e/installed-delivery.spec.ts",
+    )
+    source_files, head = tree_files(source), tree_files("HEAD")
+    require(all(source_files[path] == head[path] for path in paths), "The installed Delivery test sources changed")
+    verify_file(root, wheel)
+    fixture = replay["fixture"]
+    verify_file(root, fixture)
+    require(read(replay["selection"]) == {
+        "source_commit": source, "wheel": wheel, "fixture_sha256": fixture["sha256"],
+        "test_blobs": {path: source_files[path][1] for path in paths},
+        "original_stores_used": False, "node": node,
+    }, "The installed Delivery selection has incorrect provenance")
+    raw = read(replay["result"])
+    require(all(raw.get(key) == value for key, value in {
+        "wheel_provenance": package, "served_entrypoint_matches_wheel": True, "browser_returncode": 0,
+        "prior_records_preserved": 4, "new_records": 1, "fixture_sha256": fixture["sha256"],
+        "recorded_actor": "local-user",
+    }.items()), "The installed Delivery replay disagrees with the expected evidence ledger")
+    observations = observe_junit(verify_file(root, replay["junit"]))
+    browser = observe_junit(verify_file(root, replay["browser_junit"]))
+    require(observations == {junit_identity(node): ["passed"]} and browser == {
+        ("installed-delivery.spec.ts", name): ["passed"] for name in original["browser_cases"]
+    }, "The installed Delivery results differ from the original case selection")
+    require(read(replay["terminal"]) == {"exit_code": 0}, "The installed Delivery replay process failed")
+    for artifact in ("test_log", "browser_log", "runner"):
+        verify_file(root, replay[artifact])
+    return observations

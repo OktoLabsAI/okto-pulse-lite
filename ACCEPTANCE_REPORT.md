@@ -231,6 +231,12 @@ changed-test groups. A collection replay on the frozen Git commit verified
 all 347 retained standard selectors and the installed Delivery opt-in
 selector. Git stores the fresh source results and collection. The historical
 KG diagnostic and installed Delivery artifacts are checked independently.
+The installed Delivery replay passed both browser cases on the qualified
+wheel and preserved all four prior evidence records. It used the synthetic
+native Delivery fixture from the browser regression run and verified the
+fixture digest after replay. Full strict verification passed the new
+standard results and stopped at the missing historical `kg-health-recheck.xml`.
+A fresh isolated run on the historical commit passed the same selector.
 [Changed test replay](inventory/r5-current-changed-test-verification.json).
 
 The installed wheel replayed Spec completion on two disposable Boards

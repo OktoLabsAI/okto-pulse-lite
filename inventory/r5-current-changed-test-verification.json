@@ -2539,5 +2539,65 @@
         }
       }
     }
+  },
+  "qualified_installed_opt_in": {
+    "selection": {
+      "path": "inventory/evidence/changed-standard-replay/installed/selection.json",
+      "sha256": "ab179c2ba8d9aa44950ab6391a991370d2bf2e863eb36d9434f4c813363a7811"
+    },
+    "terminal": {
+      "path": "inventory/evidence/changed-standard-replay/installed/exit.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    "junit": {
+      "path": "inventory/evidence/changed-standard-replay/installed/junit.xml",
+      "sha256": "02c98c1f60d0d69a95fdc12c41c2bccc2ff5395600271c433722098806b7451d"
+    },
+    "test_log": {
+      "path": "inventory/evidence/changed-standard-replay/installed/pytest.log",
+      "sha256": "5e82074b20e120156336dc4963c0638f14f0005c03416d03aa774ad7caf87d0b"
+    },
+    "browser_junit": {
+      "path": "inventory/evidence/changed-standard-replay/installed/browser.xml",
+      "sha256": "14662ca3e2f8deb59e75dfed4371248d5f4fa454983be62e85e06729a7173383"
+    },
+    "browser_log": {
+      "path": "inventory/evidence/changed-standard-replay/installed/browser.log",
+      "sha256": "303e1eee131974f287b25b79484c9098211b724f898669c5221a343ef760d711"
+    },
+    "result": {
+      "path": "inventory/evidence/changed-standard-replay/installed/installed-browser-result.json",
+      "sha256": "53c26846487645239c87c83730f0aa8f844fe591ea970fe71634f1a765372843"
+    },
+    "runner": {
+      "path": "inventory/evidence/changed-standard-replay/installed/replay-installed-delivery.py",
+      "sha256": "43e5fb7cbb2a50c3a1a8c0dc8a33ad88e4bb8788c330f94729192134ae2d7ea7"
+    },
+    "fixture": {
+      "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-lite-native-delivery-current/browser-final/tests/test_inherited_br_promoted_ir_0/candidates.sqlite",
+      "sha256": "ce37d563cb61828ae9d8d884c52677cee4cfa2241d76a92e6b8e81363becacd5"
+    }
+  },
+  "historical_isolated_retry": {
+    "selection": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/selection.json",
+      "sha256": "fb5ab0da787ede1263a1035640ac331f3da61c5f220c117e9b8d8f67d1ecc342"
+    },
+    "terminal": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/exit.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    "junit": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/junit.xml",
+      "sha256": "4f584fdbb95b3c155dbe4a52fd7e313fa472130f54fdc4370a01d1fe50080ca2"
+    },
+    "log": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/pytest.log",
+      "sha256": "6622ad0dec42a7c908e6e1e3453bb5d6357f3314d71f074aa9e21dfbf3c62b70"
+    },
+    "runner": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/replay-isolated-kg.py",
+      "sha256": "1faed04bd06d5f1f90ea77f0a39ef64d6468eaa5dd0578f3425b4212b6cd01c8"
+    }
   }
 }
