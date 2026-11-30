@@ -21,12 +21,14 @@ from verify_lite_standard_qualification import read_json
 
 BUNDLE_PREFIX = "pulse_lite/frontend_dist/"
 REPORTS = {
-    "threshold": ("r5-task-threshold-labels-verification.json", "source_commit"),
-    "lineage": ("r5-lineage-node-keyboard-verification.json", "product_commit"),
-    "analytics": ("r5-analytics-transport-replay.json", "lite_wheel_build_commit"),
-    "stage": ("r5-stage-rest-knowledge-qa-replay.json", "wheel_source_commit"),
-    "kg-health": ("r5-kg-health-parity-probe-verification.json", "candidate_commit"),
+    "threshold": ("r5-task-threshold-labels-verification.json", "source_commit", ("wheel", "sha256")),
+    "lineage": ("r5-lineage-node-keyboard-verification.json", "product_commit", ("wheel", "sha256")),
+    "analytics": ("r5-analytics-transport-replay.json", "lite_wheel_build_commit", ("lite_wheel", "wheel_sha256")),
+    "stage": ("r5-stage-rest-knowledge-qa-replay.json", "wheel_source_commit", ("wheel_sha256",)),
+    "kg-health": ("r5-kg-health-parity-probe-verification.json", "candidate_commit", ("wheel", "wheel_sha256")),
+    "story-intake": ("r5-story-intake-rest-replay.json", "lite_source_commit", ("lite_wheel", "sha256")),
 }
+BACKEND_CHANGE_ROLES = {"analytics", "stage", "kg-health", "story-intake"}
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")
 
@@ -125,25 +127,20 @@ def main():
                 f"Unable to reproduce the reference wheel with Python {sys.version.split()[0]} and {zlib.ZLIB_RUNTIME_VERSION}"
             )
         for role in args.roles:
-            report_name, commit_key = REPORTS[role]
+            report_name, commit_key, digest_fields = REPORTS[role]
             report = read_json(inventory / report_name)
             commit = report[commit_key]
             changed = list(filter(None, git(
                 "diff", "--name-only", "-z", commit, current, "--", *PACKAGE_PATHS, f":(exclude){FRONTEND_DIST}/**",
             ).decode().split("\0")))
-            if changed and role not in {"analytics", "stage", "kg-health"}:
+            if changed and role not in BACKEND_CHANGE_ROLES:
                 raise ValueError(f"The {role} wheel also changed files outside the frontend")
             replacements = backend_replacements(archive, commit, current, changed) if changed else {}
             data = pack(archive, frontend_members(commit), replacements)
             digest = sha256(data).hexdigest()
-            if role == "stage":
-                expected = report["wheel_sha256"]
-            elif role == "analytics":
-                expected = report["lite_wheel"]["wheel_sha256"]
-            elif role == "kg-health":
-                expected = report["wheel"]["wheel_sha256"]
-            else:
-                expected = report["wheel"]["sha256"]
+            expected = report
+            for field in digest_fields:
+                expected = expected[field]
             if digest != expected:
                 raise ValueError(f"Unable to reproduce the {role} wheel: {digest}")
             path = ROOT / "dist" / "historical" / digest / reference.name
