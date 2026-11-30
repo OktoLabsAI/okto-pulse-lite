@@ -26,23 +26,23 @@
   "scope": "The paired lineage cases cover original read behavior. The installed Lite MCP correction suite independently exercises the declared M07 addition.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/explore.py",
+      "path": "inventory/evidence/exploration-historical-runners/explore.py",
       "sha256": "5d5eab3200b0342b902cacec4e7fd4a8f843652023ae1de93aac49fb71cc671e"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/analytics.py",
+      "path": "inventory/evidence/exploration-historical-runners/analytics.py",
       "sha256": "272a4f8fa64e6f8e28829d9d169b37f358e1bf604738fb7cf8cfc0eae2c91497"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/native.py",
+      "path": "inventory/evidence/exploration-historical-runners/native.py",
       "sha256": "7df36881ff5ff2a32064a56467f9d5b56ec3be3d0e2af9397bdd591e975f1fbc"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     }
   ],
