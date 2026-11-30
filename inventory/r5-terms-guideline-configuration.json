@@ -746,5 +746,93 @@
     }
   },
   "comparison": "Full viewport RGB for first-access Terms. Compare the dialog crop for Guideline configuration.",
-  "runner": "scripts/replay_lite_terms_guideline.js"
+  "runner": "scripts/replay_lite_terms_guideline.js",
+  "keyboard_impact": {
+    "scope": "Native browser keyboard adoption of a context-only Guideline on fresh disposable desktop and mobile Boards.",
+    "decision": "UNDECIDED_BLOCKING",
+    "finding": "Both installed editions focus Close on entry, then leave focus on the document body while the automatic impact preview is generated. One Tab returns focus to the dialog. Escape restores the existing launcher in Lite. In the tagged edition, reaching the launcher takes seven mobile or eleven desktop Tab presses.",
+    "proposed_change": "Keep keyboard focus inside the dialog while its real preview is pending and after the preview settles.",
+    "fixture_runner": {
+      "path": "inventory/evidence/guideline-impact-keyboard/fixture.py",
+      "sha256": "07df9874ba08ada4a1b6b9488528446613f1653811339c5c8a5c956b8e1bda45"
+    },
+    "editions": {
+      "tagged": {
+        "artifacts": {
+          "browser.js": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/browser.js",
+            "sha256": "f352589f12e193890aaf3836192136d8d779d686c243226625799da0b80369cc"
+          },
+          "browser.log": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/browser.log",
+            "sha256": "4a9a7b3916e90331c7d1a97577bc04a0cd77d411c5443cb7cf16eee8f8c70340"
+          },
+          "browser.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/browser.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "observed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/observed.json",
+            "sha256": "a951ec9e16ab69ed1971c8837faabc0919ba29916f9458e6591143b111a7070d"
+          },
+          "installed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/installed.json",
+            "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+          },
+          "server.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/server.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "screenshots": {
+          "desktop": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/baseline/impact-desktop.png",
+            "sha256": "4287bc673f0d0c16c0132da0b966b4b5c7b2263ec4fb12328bcb6675124d9d19"
+          },
+          "mobile": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/baseline/impact-mobile.png",
+            "sha256": "1b977a45f5da36c6ca672c45c02d23a14d14c55cecd7616677c843c4e821b407"
+          }
+        }
+      },
+      "lite": {
+        "artifacts": {
+          "browser.js": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/browser.js",
+            "sha256": "94748ae0e4fc35d490010cff0030fd20bdd4800f54f88370418f737908d881cf"
+          },
+          "browser.log": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/browser.log",
+            "sha256": "9813b197643379c599c119439ecf8a70db28f25fa3b90f81c6e1cca1255bd97c"
+          },
+          "browser.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/browser.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "observed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/observed.json",
+            "sha256": "65580e4d159e8facddf888bd5f1fc2cf26b16db1cb455e0f4cfc7f72065343da"
+          },
+          "installed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/installed.json",
+            "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+          },
+          "server.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/server.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "screenshots": {
+          "desktop": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/lite/impact-desktop.png",
+            "sha256": "c11255d434dbabcb8f5ca8529bf0665d44a77aba6d56e682db28bc812d70c59c"
+          },
+          "mobile": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/lite/impact-mobile.png",
+            "sha256": "431a15f433cb531c56d56d9cc79cd5da688a5f61b77c81ceec77448c183af2e0"
+          }
+        }
+      }
+    }
+  }
 }

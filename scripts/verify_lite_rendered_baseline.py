@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 from pathlib import PurePosixPath
+from struct import unpack
 
 from lite_baseline_inventory import BASELINES, git
 from verify_lite_standard_followups import require, verify_file
@@ -572,6 +573,73 @@ def verify_spec_dialog_captures(root, ui, catalog, screenshots, entries, *, veri
     return {"pairs": len(pairs), "rendered_declarations": len(linked), "settled_validation_pairs": len(sizes)}
 
 
+def verify_guideline_impact_keyboard(root, replay, catalog, identity):
+    require(replay["decision"] == "UNDECIDED_BLOCKING" and replay["editions"].keys() == {"tagged", "lite"},
+            "The Guideline impact keyboard issue is missing its paired decision")
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    verify_file(root, replay["fixture_runner"])
+    expected_sizes = {"desktop": [1440, 960], "mobile": [390, 844]}
+    views = {item["view"]: item for item in catalog["additional_captures"][identity]}
+    browser_cases = []
+    for edition, proof in replay["editions"].items():
+        installation = writer["editions"][edition]["artifacts"]["installed.json"]
+        artifacts = {name: verify_file(root, item) for name, item in proof["artifacts"].items()}
+        require(artifacts["installed.json"].read_bytes() == verify_file(root, installation).read_bytes()
+                and all(artifacts[f"{step}.exit"].read_text().strip() == "0" for step in ("server", "browser")),
+                f"The {edition} Guideline browser did not finish on the qualified installation")
+        heading, line, code = artifacts["browser.log"].read_text(encoding="utf-8").split("\n", 2)
+        script = artifacts["browser.js"].read_text(encoding="utf-8").rstrip()
+        observed = json.loads(line)
+        storage = read_json(artifacts["observed.json"])
+        require(heading == "### Result" and script in code and observed["edition"] == storage["edition"] == edition
+                and storage["original_stores_used"] is False and storage["sqlite_integrity"] == "ok"
+                and {case["device"]: [case["width"], case["height"]] for case in observed["cases"]} == expected_sizes
+                and len(observed["cases"]) == len(expected_sizes) and proof["screenshots"].keys() == expected_sizes.keys(),
+                f"Unexpected {edition} Guideline browser output or fixtures")
+        for case in observed["cases"]:
+            device = case["device"]
+            fixture = storage["cases"][device]
+            first, second = case["first"], case["second"]
+            require(case["title"] == fixture["title"] and case["board"] == fixture["board"]
+                    and case["guideline"] == fixture["guideline"] and first["revision"] == second["revision"] == fixture["revision"]
+                    and first["status"] == second["status"] == 201 and first["noBinding"] and second["noBinding"]
+                    and case["firstBound"] == case["boundAfterEscape"] == []
+                    and case["modal"] == {"child": "true", "parent": "true"} and case["parentAfterEscape"] == "true"
+                    and case["wrappedBack"] and case["wrappedForward"]
+                    and case["adopted"] == {"status": 200, "receipt": second["id"]}
+                    and case["after"] == [{"id": fixture["guideline"], "binding": fixture["binding"]["revision"],
+                                           "revision": fixture["revision"], "enforcement": fixture["binding"]["enforcement"]}],
+                    f"The {edition} {device} Guideline keyboard replay changed preview or adoption behavior")
+            image = proof["screenshots"][device]
+            png = verify_file(root, image).read_bytes()[:24]
+            require(png.startswith(b"\x89PNG\r\n\x1a\n") and list(unpack(">II", png[16:24])) == expected_sizes[device],
+                    f"Wrong {edition} {device} Guideline preview viewport")
+            if edition == "tagged":
+                view = views[f"{device}-guideline-impact-preview"]
+                anchor = f"/keyboard_impact/editions/tagged/screenshots/{device}"
+                require(view["path"] == image["path"] and view["path_pointer"] == anchor + "/path"
+                        and view["sha256_pointer"] == anchor + "/sha256", "Missing tagged Guideline preview catalog link")
+            recovery, = case["recovery"]
+            resumed = "guideline-impact-add-metrics" if edition == "tagged" else "guideline-impact-preview"
+            require(case["openingTrail"] == [{"label": "Close guideline configuration", "testId": None,
+                                               "owner": "guideline-impact-title"}]
+                    and case["initial"]["tag"] == "BODY" and case["initial"]["owner"] is None
+                    and case["focusContained"] is False and case["recoveredWithTab"] is True
+                    and recovery["testId"] == resumed and recovery["owner"] == "guideline-impact-title"
+                    and case["escapeRestoredLauncher"] is (edition == "lite")
+                    and case["reachedLauncherWithTab"] and case["keyboardReachedAdoptionDialog"]
+                    and len(case["escapeRecovery"]) == ({"desktop": 11, "mobile": 7}[device] if edition == "tagged" else 0),
+                    f"Unexpected {edition} {device} Guideline keyboard focus sequence")
+            browser_cases.append(case)
+    lost_focus = [case for case in browser_cases if not case["focusContained"]]
+    require(lost_focus and all(case["initial"]["tag"] == "BODY" and case["recovery"] for case in lost_focus),
+            "Missing the inherited Guideline impact opening focus observation")
+    return {"viewports": len(browser_cases), "lost_opening_focus": len(lost_focus),
+            "first_tab_outside": sum(case["recovery"][0]["owner"] != "guideline-impact-title" for case in lost_focus),
+            "escape_restored_launcher": sum(case["escapeRestoredLauncher"] for case in browser_cases),
+            "keyboard_adoptions": sum(case["keyboardReachedAdoptionDialog"] for case in browser_cases)}
+
+
 def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
     report = read_json(root / TERMS_GUIDELINE_CAPTURES)
     release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
@@ -679,7 +747,9 @@ def verify_terms_and_guideline_captures(root, ui, catalog, screenshots, entries,
                     f"The {edition} image index differs for {label}")
     require(linked == {identity for identity, row in entries.items() if TERMS_GUIDELINE_CAPTURES in row["evidence"]},
             "Terms or guideline evidence links differ from the reviewed declarations")
-    return {"pairs": len(report["pairs"]), "terms_states": 2, "guideline_viewports": len(sizes)}
+    keyboard = verify_guideline_impact_keyboard(root, report["keyboard_impact"], catalog, declaration_id(ui, guideline))
+    return {"pairs": len(report["pairs"]), "terms_states": 2, "guideline_viewports": len(sizes),
+            "guideline_impact_keyboard": keyboard}
 
 
 def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
