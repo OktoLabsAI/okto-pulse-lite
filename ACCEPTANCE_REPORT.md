@@ -8767,6 +8767,18 @@ both editions at desktop and mobile widths. A02 remains partial for the
 other rendered views, domain relationships and gates.
 [Frontend REST consumer bindings](inventory/r5-frontend-rest-consumer-bindings.json).
 
+The audit also links sixteen archived browser requests to the classified
+REST operations and their UI declarations. Each installed edition saved
+two Architecture boundary edits, issued four Card moves for the refused
+and corrected Task reports, and read the investigation receipt twice.
+The Architecture and Card records include the exact browser request
+filters. The receipt check verifies the requested receipt ID and the
+unchanged modal source. The inherited revocation focus gap remains open
+under A62.
+[Architecture editor](inventory/r5-architecture-boundaries-browser-verification.json) ·
+[Task reports](inventory/r5-card-impact-selection-browser-verification.json) ·
+[Receipt dialog](inventory/r5-receipt-revocation-keyboard-verification.json).
+
 ### Current Knowledge Graph source checks
 
 Two Core tests now have passing results on the current test source. They

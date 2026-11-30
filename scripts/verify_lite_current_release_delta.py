@@ -636,6 +636,16 @@ def frontend_ui_dependencies(data, repository):
     return by_declaration, len(owned_sites)
 
 
+def verify_rendered_operation(source, matrix, declaration, method, route, path):
+    operation = f"{method}:{route}"
+    pattern = "/".join("[^/]+" if segment.startswith("{") else re.escape(segment) for segment in route.split("/"))
+    classification = matrix.get(f"api_routes:community:{operation}", {}).get("disposition")
+    require(operation in source.get("frontend/src/components/" + declaration, ())
+            and classification in {"KEEP", "MODIFY"}
+            and re.fullmatch(pattern, path) is not None,
+            f"The rendered request has no classified REST binding for {declaration} and {operation}")
+
+
 def verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release_commit, matrix):
     editor_report = read(root / "inventory/r5-spec-verification-editors.json")
     replay = editor_report["installed_save_and_restart"]
@@ -643,10 +653,9 @@ def verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release_commit,
             and replay["lite_source_commit"] == release_commit
             and replay["editions"].keys() == {"baseline", "lite"},
             "Spec editor requests do not cover the compared installed editions")
-    spec_components = "frontend/src/components/specs/"
     saved_actions = (
-        ("SpecModal.tsx#SpecModal:SpecModal", "POST", "/api/v1/specs/{spec_id}/structured-entities/{entity_type}"),
-        ("ScenarioVerificationMethodEditor.tsx#MethodEditor:", "PATCH",
+        ("specs/SpecModal.tsx#SpecModal:SpecModal", "POST", "/api/v1/specs/{spec_id}/structured-entities/{entity_type}"),
+        ("specs/ScenarioVerificationMethodEditor.tsx#MethodEditor:", "PATCH",
          "/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method"),
     )
     counts = {}
@@ -657,15 +666,91 @@ def verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release_commit,
         counts[edition] = 0
         for device, record in records.items():
             for (declaration, method, route), request in zip(saved_actions, record["writes"], strict=True):
-                operation = f"{method}:{route}"
-                pattern = "/".join("[^/]+" if segment.startswith("{") else re.escape(segment)
-                                   for segment in route.split("/"))
-                require(operation in source[spec_components + declaration]
-                        and f"api_routes:community:{operation}" in matrix
-                        and (request["method"], request["status"]) == (method, 200)
-                        and re.fullmatch(pattern, request["path"]) is not None,
-                        f"The {edition} {device} Spec editor request has no matching classified REST binding")
+                require((request["method"], request["status"]) == (method, 200),
+                        f"The {edition} {device} Spec editor did not save successfully")
+                verify_rendered_operation(source, matrix, declaration, method, route, request["path"])
                 counts[edition] += 1
+    return counts
+
+
+def read_rendered_editor(root, report, edition, route_filters):
+    replay = report["editions"][edition]
+    proofs = replay["captures"]
+    log = verify_file(root, proofs["browser.log"]).read_text(encoding="utf-8-sig")
+    script = verify_file(root, proofs["browser.js"]).read_text(encoding="utf-8-sig").rstrip()
+    heading, result, execution = log.split("\n", 2)
+    prefix = "### Ran Playwright code\n```js\nawait ("
+    executed, terminator, _ = execution.removeprefix(prefix).partition(")(page);\n```")
+    observations = json.loads(result)
+    fixture = read(verify_file(root, proofs["ready.json"]))
+    require(heading == "### Result" and observations == replay["observations"]
+            and execution.startswith(prefix) and terminator and executed.rstrip() == script
+            and all(route_filter in script for route_filter in route_filters)
+            and fixture["edition"] == edition and fixture["original_stores_used"] is False
+            and verify_file(root, proofs["browser.exit"]).read_text().strip() == "0",
+            f"The {edition} rendered editor trace does not prove the expected request filters")
+    return observations, fixture
+
+
+def verify_rendered_architecture_and_card_bindings(root, tagged_ui, lite_ui, release_commit, matrix):
+    architecture = read(root / "inventory/r5-architecture-boundaries-browser-verification.json")
+    card = read(root / "inventory/r5-card-impact-selection-browser-verification.json")
+    require(all(report["source_commit"] == release_commit
+                and report["baseline_commit"] == BASELINES["community"][1] for report in (architecture, card)),
+            "Rendered Architecture or Card used a different installed edition")
+    architecture_filters = ("'/api/v1/architecture/' + s.design_id",
+                            "method === 'PATCH' && acceptedPaths.has(url.pathname)")
+    card_filters = ("'/api/v1' + item.card_path + '/move'",
+                    "knownMoves.has(item.path)&&item.method==='POST'")
+    counts = {}
+    for edition, source in (("tagged", tagged_ui), ("lite", lite_ui)):
+        saves, design = read_rendered_editor(root, architecture, edition, architecture_filters)
+        moves, cards = read_rendered_editor(root, card, edition, card_filters)
+        devices = {"desktop", "mobile"}
+        require(saves["patches"] == len(saves["results"]) == len(devices)
+                and {case["device"] for case in saves["results"]} == devices and not saves["unexpectedWrites"]
+                and moves["moveRequests"] == 2 * len(moves["observed"]) == 2 * len(devices)
+                and {case["device"] for case in moves["observed"]} == devices and not moves["otherWrites"],
+                f"The {edition} Architecture or Card writes do not cover both viewports")
+        for case in saves["results"]:
+            subject = design["subjects"][case["device"]]
+            require(case["status"] == 200, f"The {edition} Architecture save did not succeed")
+            verify_rendered_operation(source, matrix, "architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab",
+                                      "PATCH", "/api/v1/architecture/{design_id}",
+                                      f"/api/v1/architecture/{subject['design_id']}")
+        for case in moves["observed"]:
+            subject = cards["cases"][case["device"]]
+            require((case["refused"], case["saved"]) == (409, 200)
+                    and subject["card_path"] == f"/cards/{subject['id']}",
+                    f"The {edition} Card retry does not address the original refused request")
+            verify_rendered_operation(source, matrix, "kanban/CardModal.tsx#CardModal:CardModal", "POST",
+                                      "/api/v1/cards/{card_id}/move", f"/api/v1{subject['card_path']}/move")
+        counts[edition] = {"architecture_saves": saves["patches"], "card_move_requests": moves["moveRequests"]}
+    return counts
+
+
+def verify_rendered_receipt_read_bindings(root, tagged_ui, lite_ui, release_commit, matrix):
+    report = read(root / "inventory/r5-receipt-revocation-keyboard-verification.json")
+    require(report["tagged_community"] == BASELINES["community"][1]
+            and git("rev-parse", f"{release_commit}:frontend/src/components/code-traceability/ReceiptDetailModal.tsx"
+                    ).decode().strip() == report["modal_git_blob"],
+            "The recorded Receipt modal differs from the compared installed edition")
+    counts = {}
+    for edition, source in (("tagged", tagged_ui), ("lite", lite_ui)):
+        replay = report["qualified_replay"]["editions"][edition]
+        heading, result, *_ = verify_file(root, replay["browser_log"]).read_text(encoding="utf-8-sig").splitlines()
+        fixture = read(verify_file(root, replay["fixture"]))
+        requests = json.loads(result)["reads"]
+        require(heading == "### Result" and fixture["original_stores_used"] is False
+                and len(requests) == 2 and verify_file(root, replay["terminal"]).read_text().strip() == "0",
+                f"The {edition} Receipt modal read replay is incomplete")
+        for request in requests:
+            require(request == {"method": "GET", "path": fixture["receipt_route"], "status": 200},
+                    f"The {edition} Receipt modal did not read its original stored receipt")
+            verify_rendered_operation(source, matrix, "code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal",
+                                      "GET", "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+                                      request["path"])
+        counts[edition] = len(requests)
     return counts
 
 
@@ -801,6 +886,10 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
     tagged_ui, tagged_sites = frontend_ui_dependencies(editions["tagged"], "community")
     lite_ui, lite_sites = frontend_ui_dependencies(editions["lite"], "lite")
     rendered_saves = verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release["source_commit"], matrix)
+    architecture_and_card = verify_rendered_architecture_and_card_bindings(
+        root, tagged_ui, lite_ui, release["source_commit"], matrix,
+    )
+    receipt_reads = verify_rendered_receipt_read_bindings(root, tagged_ui, lite_ui, release["source_commit"], matrix)
     ui_delta = {}
     for key in tagged_ui.keys() | lite_ui.keys():
         previous, current = tagged_ui.get(key, set()), lite_ui.get(key, set())
@@ -840,7 +929,9 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
             "ui_declarations_tagged": len(tagged_ui), "ui_declarations_lite": len(lite_ui),
             "ui_rest_sites_tagged": tagged_sites, "ui_rest_sites_lite": lite_sites,
             "ui_declarations_with_changed_rest_operations": len(ui_delta),
-            "rendered_spec_save_requests": rendered_saves}
+            "rendered_spec_save_requests": rendered_saves,
+            "rendered_architecture_and_card_requests": architecture_and_card,
+            "rendered_receipt_reads": receipt_reads}
 
 
 def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
