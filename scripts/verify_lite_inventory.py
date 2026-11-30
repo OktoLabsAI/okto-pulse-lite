@@ -1886,7 +1886,9 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         tagged_capture = (
             relative.parent.name == "tag"
             and (
-                entry.get("path_pointer", "").startswith(("/screenshots/tag/", "/paired_browser/tag/screenshots/"))
+                entry.get("path_pointer", "").startswith((
+                    "/screenshots/tag/", "/paired_browser/tag/screenshots/", "/paired_results/tag/screenshots/",
+                ))
                 or entry["sha256_pointer"] == "/captures/" + capture.replace("~", "~0").replace("/", "~1")
             )
         )

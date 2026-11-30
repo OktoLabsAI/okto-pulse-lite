@@ -1319,6 +1319,28 @@
       "output/playwright/r5-task-threshold-replay/task-validation-global.png",
       "output/playwright/r5-task-threshold-replay/task-validation-board-mobile.png",
       "output/playwright/r5-task-threshold-replay/task-validation-global-mobile.png"
+    ],
+    "output/playwright/r5-graph-browser/lite": [
+      "output/playwright/r5-graph-browser/lite/graph-board-empty.png",
+      "output/playwright/r5-graph-browser/lite/graph-filtered-empty.png",
+      "output/playwright/r5-graph-browser/lite/graph-load-more.png"
+    ],
+    "output/playwright/r5-graph-browser/tag": [
+      "output/playwright/r5-graph-browser/tag/graph-board-empty.png",
+      "output/playwright/r5-graph-browser/tag/graph-filtered-empty.png",
+      "output/playwright/r5-graph-browser/tag/graph-load-more.png"
+    ],
+    "output/playwright/r5-root-frontend/lite": [
+      "output/playwright/r5-root-frontend/lite/empty-graph.png",
+      "output/playwright/r5-root-frontend/lite/graph-help.png",
+      "output/playwright/r5-root-frontend/lite/home-board.png",
+      "output/playwright/r5-root-frontend/lite/projected-graph.png"
+    ],
+    "output/playwright/r5-root-frontend/tag": [
+      "output/playwright/r5-root-frontend/tag/empty-graph.png",
+      "output/playwright/r5-root-frontend/tag/graph-help.png",
+      "output/playwright/r5-root-frontend/tag/home-board.png",
+      "output/playwright/r5-root-frontend/tag/projected-graph.png"
     ]
   },
   "screenshots": {
@@ -6236,6 +6258,46 @@
       "sha256": "3c7083dd62822b5f42e6126a975253dff3267a19d5a1cabbf823381d4e05f972",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-graph-browser/lite/graph-load-more.png": {
+      "sha256": "6370d70a66fbefa6209880be68b0fd496e5eea1f646e67468f041d906475b528",
+      "width": 113,
+      "height": 28
+    },
+    "output/playwright/r5-graph-browser/tag/graph-board-empty.png": {
+      "sha256": "4b314f36e828f22b0dc9968a5f4f5e114db05e8fdfaeb4578fafe4a656152292",
+      "width": 1019,
+      "height": 665
+    },
+    "output/playwright/r5-graph-browser/tag/graph-filtered-empty.png": {
+      "sha256": "3251e0c3fd5885952e980b351f8f789a10662b3644138ccbd61bca822e4f966f",
+      "width": 1019,
+      "height": 665
+    },
+    "output/playwright/r5-graph-browser/tag/graph-load-more.png": {
+      "sha256": "6370d70a66fbefa6209880be68b0fd496e5eea1f646e67468f041d906475b528",
+      "width": 113,
+      "height": 28
+    },
+    "output/playwright/r5-root-frontend/lite/empty-graph.png": {
+      "sha256": "b814c0350aa8bbe89131ba9ad36cac91ffcbabaaa2ded1d4eaeefd267aed8c51",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-root-frontend/tag/empty-graph.png": {
+      "sha256": "b814c0350aa8bbe89131ba9ad36cac91ffcbabaaa2ded1d4eaeefd267aed8c51",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-root-frontend/tag/home-board.png": {
+      "sha256": "e2f17d46e2d3f3a1024d2020b680f84dc1ec9b9d8e596e79670022b839a0e74a",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-root-frontend/tag/projected-graph.png": {
+      "sha256": "52ceeae209bbfca4f4660fc454d5f8842432e54e95cc1f42cf11a522d729aa3c",
+      "width": 1440,
+      "height": 960
     }
   }
 }

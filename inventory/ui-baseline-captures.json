@@ -145,6 +145,14 @@
     "paired_metrics_panel": {
       "report": "inventory/r5-metrics-panel-visual-pair.json",
       "commit_pointer": "/baseline/community"
+    },
+    "tagged_graph_pagination_and_empty_states": {
+      "report": "inventory/r5-graph-browser-and-registry-verification.json",
+      "commit_pointer": "/baseline/community_v0.4.3"
+    },
+    "tagged_lineage_mockup_archives": {
+      "report": "inventory/r5-retained-lineage-mockup-capture-bindings.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -864,6 +872,13 @@
       "source": "paired_metrics_panel",
       "path_pointer": "/pairs/desktop-settings/baseline/path",
       "sha256_pointer": "/pairs/desktop-settings/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#DetailRow::410": {
+      "view": "Desktop diagram element details",
+      "source": "legacy_architecture_pair",
+      "path": "output/playwright/r5-architecture-legacy-pair/tag/details-1440.png",
+      "sha256_pointer": "/screenshots/tag/details-1440/sha256",
+      "path_pointer": "/screenshots/tag/details-1440/path"
     }
   },
   "additional_captures": {
@@ -978,6 +993,18 @@
         "source": "spec_modal_coverage",
         "sha256_pointer": "/screenshots/baseline/mobile/sha256",
         "path_pointer": "/screenshots/baseline/mobile/path"
+      },
+      {
+        "view": "Nested prerequisite Spec modal",
+        "source": "cross_references",
+        "path": "output/playwright/r5-cross-reference/baseline/prerequisite-detail.png",
+        "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/prerequisite-detail.png"
+      },
+      {
+        "view": "Spec detail over the selected lineage graph",
+        "source": "cross_references",
+        "path": "output/playwright/r5-cross-reference/baseline/lineage-covered.png",
+        "sha256_pointer": "/browser_cross_references/captures_sha256_lf_normalized_for_yaml/baseline/lineage-covered.png"
       }
     ],
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": [
@@ -1834,6 +1861,13 @@
         "source": "refinement_detail_pair",
         "sha256_pointer": "/screenshots/baseline/mobile-qa/sha256",
         "path_pointer": "/screenshots/baseline/mobile-qa/path"
+      },
+      {
+        "view": "Refinement mockup ancestry preview",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-mockup-ancestry-baseline/refinement-mockups.png",
+        "sha256_pointer": "/groups/mockups/pairs/refinement-mockups.png/baseline/sha256",
+        "path_pointer": "/groups/mockups/pairs/refinement-mockups.png/baseline/path"
       }
     ],
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65": [
@@ -2467,6 +2501,20 @@
         "path": "output/playwright/r5-card-collaboration/baseline/mobile-references.png",
         "source": "card_collaboration",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-card-collaboration~1baseline~1mobile-references.png"
+      },
+      {
+        "view": "Desktop Card mockup ancestry preview",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-mockup-ancestry-baseline/card-mockup-ancestry.png",
+        "sha256_pointer": "/groups/mockups/pairs/card-mockup-ancestry.png/baseline/sha256",
+        "path_pointer": "/groups/mockups/pairs/card-mockup-ancestry.png/baseline/path"
+      },
+      {
+        "view": "Mobile Card mockup ancestry preview",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-mockup-ancestry-baseline/card-mockup-ancestry-mobile.png",
+        "sha256_pointer": "/groups/mockups/pairs/card-mockup-ancestry-mobile.png/baseline/sha256",
+        "path_pointer": "/groups/mockups/pairs/card-mockup-ancestry-mobile.png/baseline/path"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": [
@@ -3180,6 +3228,12 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
+      },
+      {
+        "view": "Packaged landing Board with five SDLC tabs",
+        "source": "tagged_graph_help",
+        "path": "output/playwright/r5-root-frontend/tag/home-board.png",
+        "sha256_pointer": "/captures/output~1playwright~1r5-root-frontend~1tag~1home-board.png"
       }
     ],
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49": [
@@ -3571,6 +3625,19 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-knowledge-graph.png"
+      },
+      {
+        "view": "Graph load more control",
+        "source": "tagged_graph_pagination_and_empty_states",
+        "path": "output/playwright/r5-graph-browser/tag/graph-load-more.png",
+        "sha256_pointer": "/paired_results/tag/screenshots/2/sha256",
+        "path_pointer": "/paired_results/tag/screenshots/2/path"
+      },
+      {
+        "view": "Packaged empty graph with navigation and filters",
+        "source": "tagged_graph_help",
+        "path": "output/playwright/r5-root-frontend/tag/empty-graph.png",
+        "sha256_pointer": "/captures/output~1playwright~1r5-root-frontend~1tag~1empty-graph.png"
       }
     ],
     "ui_components:community:frontend/src/components/knowledge/GraphControlsPanel.tsx#GraphControlsPanel:GraphControlsPanel:95": [
@@ -3673,6 +3740,13 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-knowledge-graph.png"
+      },
+      {
+        "view": "Graph empty board panel",
+        "source": "tagged_graph_pagination_and_empty_states",
+        "path": "output/playwright/r5-graph-browser/tag/graph-board-empty.png",
+        "sha256_pointer": "/paired_results/tag/screenshots/1/sha256",
+        "path_pointer": "/paired_results/tag/screenshots/1/path"
       }
     ],
     "ui_components:community:frontend/src/components/analytics/OverviewDashboard.tsx#OverviewDashboard:OverviewDashboard:331": [
@@ -4549,6 +4623,78 @@
         "source": "paired_metrics_panel",
         "path_pointer": "/pairs/mobile-settings/baseline/path",
         "sha256_pointer": "/pairs/mobile-settings/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654": [
+      {
+        "view": "Mobile architecture resource tab",
+        "source": "legacy_architecture_pair",
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/embedded-390.png",
+        "sha256_pointer": "/screenshots/tag/embedded-390/sha256",
+        "path_pointer": "/screenshots/tag/embedded-390/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432": [
+      {
+        "view": "Mobile fullscreen architecture editor",
+        "source": "legacy_architecture_pair",
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-390.png",
+        "sha256_pointer": "/screenshots/tag/fullscreen-390/sha256",
+        "path_pointer": "/screenshots/tag/fullscreen-390/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#DetailRow::410": [
+      {
+        "view": "Mobile diagram element details",
+        "source": "legacy_architecture_pair",
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/details-390.png",
+        "sha256_pointer": "/screenshots/tag/details-390/sha256",
+        "path_pointer": "/screenshots/tag/details-390/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvas:GraphCanvas:153": [
+      {
+        "view": "Graph filtered to zero visible nodes",
+        "source": "tagged_graph_pagination_and_empty_states",
+        "path": "output/playwright/r5-graph-browser/tag/graph-filtered-empty.png",
+        "sha256_pointer": "/paired_results/tag/screenshots/0/sha256",
+        "path_pointer": "/paired_results/tag/screenshots/0/path"
+      },
+      {
+        "view": "Packaged accessible graph list when WebGL is unavailable",
+        "source": "tagged_graph_help",
+        "path": "output/playwright/r5-root-frontend/tag/projected-graph.png",
+        "sha256_pointer": "/captures/output~1playwright~1r5-root-frontend~1tag~1projected-graph.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902": [
+      {
+        "view": "Cycle diagnostic in lineage",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-native-lineage-baseline/cycle.png",
+        "sha256_pointer": "/groups/lineage/pairs/cycle.png/baseline/sha256",
+        "path_pointer": "/groups/lineage/pairs/cycle.png/baseline/path"
+      },
+      {
+        "view": "Mobile fullscreen dependencies",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-430.png",
+        "sha256_pointer": "/groups/lineage/pairs/dependencies-fullscreen-430.png/baseline/sha256",
+        "path_pointer": "/groups/lineage/pairs/dependencies-fullscreen-430.png/baseline/path"
+      },
+      {
+        "view": "Desktop lineage origin and derivation",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-native-lineage-baseline/origin-1440.png",
+        "sha256_pointer": "/groups/lineage/pairs/origin-1440.png/baseline/sha256",
+        "path_pointer": "/groups/lineage/pairs/origin-1440.png/baseline/path"
+      },
+      {
+        "view": "Mobile lineage origin and derivation",
+        "source": "tagged_lineage_mockup_archives",
+        "path": "output/playwright/r5-native-lineage-baseline/origin-430.png",
+        "sha256_pointer": "/groups/lineage/pairs/origin-430.png/baseline/sha256",
+        "path_pointer": "/groups/lineage/pairs/origin-430.png/baseline/path"
       }
     ]
   }

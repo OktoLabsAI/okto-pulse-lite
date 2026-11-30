@@ -1291,3 +1291,11 @@ The archived graph captures show the Help dialog and the Sigma node detail
 sidebar. Both are tied to the declarations that rendered them.
 [Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·
 [Tagged node detail](output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png).
+
+The retained graph captures cover an empty Board, a graph filtered to
+zero nodes and pagination. The packaged frontend captures show the Board
+landing view, graph navigation and the fallback list without WebGL.
+[Tagged graph states](output/playwright/r5-graph-browser/tag) ·
+[Lite graph states](output/playwright/r5-graph-browser/lite) ·
+[Tagged packaged frontend](output/playwright/r5-root-frontend/tag) ·
+[Lite packaged frontend](output/playwright/r5-root-frontend/lite).

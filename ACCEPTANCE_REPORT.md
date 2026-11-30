@@ -9211,6 +9211,17 @@ remaining rendered views and domain semantics.
 [Tagged capture catalog](inventory/ui-baseline-captures.json) and
 [frontend replay](inventory/r5-tagged-frontend-inventory-replay.json).
 
+The subsequent A02 review linked 19 more tagged captures to eleven UI
+declarations. The catalog now covers 130 declarations and 383 distinct
+tagged images. The new bindings include the architecture element details,
+empty and filtered graph states, pagination, the list shown without
+WebGL, nested Spec details, lineage and mockup previews. Rechecking the
+four lineage pairs reproduced the archived pixel counts. The three
+mockup ancestry pairs have raw pixel counts in the linked report. The
+mobile lineage captures retain the documented header clipping.
+[Lineage and mockup capture recheck](inventory/r5-retained-lineage-mockup-capture-bindings.json) ·
+[Tagged capture catalog](inventory/ui-baseline-captures.json).
+
 ### Tagged domain inventory classifications
 
 The independent source scan rebuilt all 4,327 domain rows from the two
