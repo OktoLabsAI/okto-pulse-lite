@@ -5,12 +5,13 @@ from pathlib import Path
 import re
 from xml.etree import ElementTree
 
-from lite_baseline_inventory import git
+from lite_baseline_inventory import BASELINES, git
 from verify_lite_a16_gate_coverage import verify_policy_lite_install
 from verify_lite_standard_followups import require, verify_file
 
 
 REPORT = "inventory/r5-entity-export-browser-verification.json"
+VIEWPORT_REPORT = "inventory/r5-entity-export-viewport-pair.json"
 CAPTURE_SOURCE = "entity_export"
 CAPTURE_NAMES = {"settings-story-1440.png", "settings-spec-1440.png",
                  "preview-story-390.png", "preview-spec-390.png"}
@@ -29,6 +30,63 @@ LAUNCHERS = {
     "spec": "specs/SpecModal.tsx",
     "card": "kanban/CardModal.tsx",
 }
+
+
+def verify_viewport_replay(root, *, verify_artifacts):
+    report = json.loads((root / VIEWPORT_REPORT).read_bytes())
+    viewports = {"desktop": [1440, 960], "mobile": [390, 844]}
+    editions = report["editions"]
+    require(report["viewports"] == viewports and report["original_stores_used"] is False
+            and report["baseline_commit"] == BASELINES["community"][1]
+            and set(editions) == {"baseline", "lite"},
+            "Incomplete paired Entity Export viewport replay")
+    cases = [(subject, width) for width, _ in viewports.values() for subject in SUBJECTS]
+    sizes = {f"{state}-{subject}-{width}.png": (width, height)
+             for width, height in viewports.values() for subject in SUBJECTS for state in ("settings", "preview")}
+    for edition, evidence in editions.items():
+        runs = evidence["browser_observations"]["runs"]
+        screenshots = evidence["screenshots"]
+        require([(run["entity"], run["width"]) for run in runs] == cases and screenshots.keys() == sizes.keys(),
+                f"Unexpected subjects or frames in the Entity Export {edition} viewport replay")
+        for name, image in screenshots.items():
+            require((image["width"], image["height"]) == sizes[name], f"Entity Export viewport differs for {name}")
+            if verify_artifacts:
+                verify_file(root, image)
+        for run in runs:
+            subject, width = run["entity"], run["width"]
+            format_name, extension, text = SUBJECTS[subject]
+            require(all(run[key] is True for key in CHECKPOINTS - {"downloadBodyVerified"})
+                    and run["format"] == format_name and run["scope"] == "current"
+                    and run["downloadStatus"] == 200 and run["filename"].endswith(extension)
+                    and run["sandboxed"] is (True if format_name == "html" else None),
+                    f"Entity Export final browser checks differ for {edition}: {subject} {width}")
+            if verify_artifacts:
+                download = f"report-{subject}-{width}{extension}"
+                raw = verify_file(root, evidence["downloads"][download]).read_bytes()
+                require(f"Export audit {subject.capitalize()}".encode() in raw and text.encode() in raw
+                        and (format_name != "html" or (b"<!doctype html" in raw.lower() and b"<script" not in raw.lower())),
+                        f"Entity Export final download differs for {edition}: {download}")
+        if verify_artifacts:
+            artifacts = evidence["artifacts"]
+            observed = json.loads(verify_file(root, artifacts["observed.json"]).read_bytes())
+            log = verify_file(root, artifacts["browser.log"]).read_text(encoding="utf-8-sig")
+            browser = re.search(r"### Result\s*(\{[^\n]+\})", log)
+            require(browser is not None and json.loads(browser[1]) == evidence["browser_observations"],
+                    f"Entity Export final browser log differs for {edition}")
+            require(set(observed["before"]) == set(SUBJECTS)
+                    and observed["before"] == observed["after"] == observed["restart"]
+                    and observed["edition"] == edition and observed["sqlite_integrity"] == "ok"
+                    and observed["original_stores_used"] is False,
+                    f"Entity Export final source readback differs for {edition}")
+            for terminal in (artifacts["browser.exit"], evidence["server_exit"]):
+                require(verify_file(root, terminal).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Entity Export final viewport replay exited unsuccessfully for {edition}")
+    require(editions["baseline"]["browser_observations"] == editions["lite"]["browser_observations"],
+            "Entity Export final viewport outcomes differ")
+    if verify_artifacts:
+        verify_file(root, report["fixture_runner"])
+        verify_file(root, report["browser_driver"])
+    return {"viewport_cases_per_edition": len(cases), "viewport_captures": len(sizes) * len(editions)}
 
 
 def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
@@ -147,6 +205,8 @@ def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
         require(len(testcases) == report["vitest"]["passed"] == 21
                 and all(child.tag not in {"failure", "error", "skipped"} for case in testcases for child in case),
                 "Entity Export focused tests did not all pass")
+    viewport_replay = verify_viewport_replay(root, verify_artifacts=verify_artifacts)
     return {"tagged_ui_bindings": len(bound), "retained_launcher_bindings": len(LAUNCHERS),
             "paired_browser_cases": len(outcomes["tagged"]),
-            "verified_downloads": sum(map(len, outcomes.values())), "focused_tests": report["vitest"]["passed"]}
+            "verified_downloads": sum(map(len, outcomes.values())), "focused_tests": report["vitest"]["passed"],
+            **viewport_replay}

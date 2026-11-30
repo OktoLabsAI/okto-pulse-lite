@@ -2668,6 +2668,84 @@ def ui_navigation_capture_map(root: Path, ui: dict, captures: dict, screenshots:
     return {"baseline_commit": navigation["baseline"], "navigation_captures": pairs}
 
 
+def verify_overlay_viewport_captures(root: Path, overlays: dict, captures: dict, screenshots: dict,
+                                    matrix: dict, report: dict) -> dict:
+    require_fields("Overlay viewport baseline", report, {"baseline_commit": captures["baseline_commit"]})
+    retained, presets = report["retained"], report["permission_presets"]
+    if retained.keys() & presets.keys():
+        raise ValueError("An overlay has both a Lite capture and a preset reachability entry")
+    same_ids("Overlay viewport declarations", (
+        row["declaration"] for group in ("overlays", "named_renderers", "inline_menus") for row in overlays[group]
+    ), retained.keys() | presets.keys())
+    source_names = {row["source"] for row in (*retained.values(), *presets.values())}
+    sources = {name: json.loads((root / captures["sources"][name]["report"]).read_bytes()) for name in source_names}
+    viewports = {
+        "desktop": re.compile(r"desktop|1440|1280|1366", re.I),
+        "mobile": re.compile(r"mobile|390|430|375", re.I),
+    }
+
+    def tagged_binding(identity, source, viewport, path):
+        entries = [captures["entries"][identity], *captures["additional_captures"].get(identity, ())]
+        matches = [
+            row for row in entries if row["source"] == source and row["path"] == path
+            and viewports[viewport].search(row.get("view", "") + " " + path)
+        ]
+        if len(matches) != 1:
+            raise ValueError(f"No unique {viewport} capture binding for {identity}: {path}")
+        return matches[0]
+
+    def scenario(path):
+        return re.sub(r"(^|[-_])(?:desktop|mobile|1440|1280|1366|390|430|375)(?=[-_]|$)", "",
+                      Path(path).stem.lower()).strip("-_")
+
+    for identity, record in retained.items():
+        source = sources[record["source"]]
+        same_ids(f"Overlay viewports for {identity}", viewports, record["pairs"])
+        paths = set()
+        for viewport, pair in record["pairs"].items():
+            tagged = tagged_binding(identity, record["source"], viewport, pair["tagged_path"])
+            lite = pair["lite"]
+            path = json_pointer(source, lite["path_pointer"])
+            if (not viewports[viewport].search(Path(path).name)
+                    or not any(part == "lite" or part.endswith("-lite") for part in Path(path).parts[:-1])):
+                raise ValueError(f"Invalid Lite {viewport} capture for {identity}: {path}")
+            if any(scenario(pathname) != record["scenario"] for pathname in (tagged["path"], path)):
+                raise ValueError(f"Overlay scenario differs for {identity} at {viewport}")
+            for frame, digest in ((tagged["path"], json_pointer(source, tagged["sha256_pointer"])),
+                                  (path, json_pointer(source, lite["sha256_pointer"]))):
+                require_fields(frame, screenshots[frame], {"sha256": digest})
+                paths.add(frame)
+        if len(paths) != 4:
+            raise ValueError(f"Repeated overlay frame for {identity}")
+
+    preset_modules = json.loads((root / INVENTORY / "r5-ui-bundle-module-verification.json").read_bytes())[
+        "preset_modules_excluded_from_lite_build"
+    ]
+    require_fields("Preset launch authority", preset_modules, {"authority": "R04"})
+    same_ids("Preset renderer modules", ("PresetEditorModal.tsx", "PresetListModal.tsx"),
+             (Path(matrix[identity]["path"]).name for identity in presets))
+    for boundary in preset_modules["boundary_importers_in_matrix"]:
+        if matrix[boundary]["disposition"] != "MODIFY" or "R04" not in matrix[boundary]["authority"].split("/"):
+            raise ValueError(f"Missing R04 authority for preset launcher {boundary}")
+    for identity, record in presets.items():
+        path = matrix[identity]["path"]
+        if matrix[identity]["disposition"] != "KEEP" or path not in preset_modules["community_importers"]:
+            raise ValueError(f"Missing retained preset renderer evidence for {identity}")
+        tagged = record["tagged_captures"]
+        same_ids(f"Preset viewports for {identity}", viewports, tagged)
+        source = sources[record["source"]]
+        for viewport in viewports:
+            binding = tagged_binding(identity, record["source"], viewport, tagged[viewport])
+            require_fields(binding["path"], screenshots[binding["path"]], {
+                "sha256": json_pointer(source, binding["sha256_pointer"]),
+            })
+            label = f"{viewport}-presets"
+            for edition, controls in (("baseline", 1), ("lite", 0)):
+                row, = (item for item in source["browser"][edition]["observations"]["cases"] if item["label"] == label)
+                require_fields(f"{edition} {label}", row, {"passed": True, "presetControls": controls})
+    return {"retained_with_desktop_and_mobile_pairs": len(retained), "permission_preset_renderers": len(presets)}
+
+
 def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     path = SPEC_VALIDATION_KEYBOARD_EVIDENCE.as_posix()
     report = json.loads((root / path).read_bytes())
@@ -4426,6 +4504,10 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         verify_artifacts=verify_replay_artifacts,
     )
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
+    overlay_viewports = verify_overlay_viewport_captures(
+        root, overlay_catalog, ui_catalog, ui_screenshot_index["screenshots"], matrix,
+        document("r5-overlay-viewport-capture-map.json"),
+    )
     domain_enums = verify_domain_enums(snapshots["domain"], matrix)
     sqlite_objects = schema_descriptors(root / INVENTORY)
     grafx_objects = grafx_schema_rows(root / INVENTORY)
@@ -4777,6 +4859,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "sdlc_rest_transition_bindings": rest_transition_replay,
             **ui_captures,
             "tagged_ui_overlays": ui_overlays,
+            "tagged_overlay_viewports": overlay_viewports,
             "tagged_ui_renderers": ui_renderers,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
             "architecture_boundaries": architecture_boundaries,

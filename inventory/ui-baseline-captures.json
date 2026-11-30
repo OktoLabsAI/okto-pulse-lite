@@ -201,6 +201,10 @@
     "installed_node_preview_pair": {
       "report": "inventory/r5-node-preview-viewport-pair.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "installed_export_viewport_pair": {
+      "report": "inventory/r5-entity-export-viewport-pair.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -1869,6 +1873,62 @@
         "path_pointer": "/screenshots/tagged/preview-spec-390.png/path",
         "sha256_pointer": "/screenshots/tagged/preview-spec-390.png/sha256",
         "path": "output/playwright/r5-entity-export/baseline/preview-spec-390.png"
+      },
+      {
+        "view": "Installed counterpart settings-story-1440",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-1440.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/settings-story-1440.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/settings-story-1440.png/sha256"
+      },
+      {
+        "view": "Installed counterpart preview-story-1440",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-1440.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/preview-story-1440.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/preview-story-1440.png/sha256"
+      },
+      {
+        "view": "Installed counterpart settings-spec-1440",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-1440.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/settings-spec-1440.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/settings-spec-1440.png/sha256"
+      },
+      {
+        "view": "Installed counterpart preview-spec-1440",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-1440.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/preview-spec-1440.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/preview-spec-1440.png/sha256"
+      },
+      {
+        "view": "Installed counterpart settings-story-390",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-390.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/settings-story-390.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/settings-story-390.png/sha256"
+      },
+      {
+        "view": "Installed counterpart preview-story-390",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-390.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/preview-story-390.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/preview-story-390.png/sha256"
+      },
+      {
+        "view": "Installed counterpart settings-spec-390",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-390.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/settings-spec-390.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/settings-spec-390.png/sha256"
+      },
+      {
+        "view": "Installed counterpart preview-spec-390",
+        "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-390.png",
+        "source": "installed_export_viewport_pair",
+        "path_pointer": "/editions/baseline/screenshots/preview-spec-390.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/preview-spec-390.png/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970": [

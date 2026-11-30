@@ -1561,6 +1561,26 @@
     "output/playwright/r5-node-preview-viewport-pair/lite": [
       "output/playwright/r5-node-preview-viewport-pair/lite/desktop-preview.png",
       "output/playwright/r5-node-preview-viewport-pair/lite/mobile-preview.png"
+    ],
+    "output/playwright/r5-entity-export-viewport-pair/baseline": [
+      "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-390.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-390.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-390.png",
+      "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-390.png"
+    ],
+    "output/playwright/r5-entity-export-viewport-pair/lite": [
+      "output/playwright/r5-entity-export-viewport-pair/lite/settings-story-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-1440.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/settings-story-390.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-390.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-390.png",
+      "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-390.png"
     ]
   },
   "screenshots": {
@@ -7378,6 +7398,86 @@
       "width": 390,
       "height": 844,
       "sha256": "443e35a1c526795ec341f737cd9aec622100186bc0911ad4b82a98fa779154ec"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "0d99f0cccb17ebf6fb794d3fb75fe1ca57ed966a91611e7c7637a420a14f580b"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "81e965c15f60df6e5a3e5418fce0f26186f877fa8ec4fa022bb8393751c64982"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "4a928893192b3d075774fb944b8bbc162e0191d025ef7db47b3c5d981a5ebccd"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "4cef74a1d2c2bf91bc334b48cd4d76410f72e5f8bff60588a988b3a991c27bb3"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "a75c864252375c7fdcda0fdeeb5c548472f304085b1eddad5cc4dd614c91d4e1"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "930b221b29d9d3e0be22584cc7427974b0207ce2ae373107a8abe7e9fda9f0a3"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "af442bc24dc5a7d71f33f1123aae61ac678c0e86eb9a5a36b1348723205eb7bc"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "e19aa336b6545141cd4d542f6f7f4911f977ce8485667e07e8d464487d9b0989"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/settings-story-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "fabbf268bc4c18370efb15618deaf84c222c84b1cb03c642aa3bb78e8ae7671b"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "9cc604ca4c540baf8ea4d018ac098aef64c7d85c8b1297107567db7c26af935e"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "ee306f3b124a36e64b065dbdf1aa94ff60dc8b81ec9a120e03bd9e8247238df0"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-1440.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "4cef74a1d2c2bf91bc334b48cd4d76410f72e5f8bff60588a988b3a991c27bb3"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/settings-story-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "a75c864252375c7fdcda0fdeeb5c548472f304085b1eddad5cc4dd614c91d4e1"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "930b221b29d9d3e0be22584cc7427974b0207ce2ae373107a8abe7e9fda9f0a3"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "29e80d8a7056e599becc56572878b5bdd785a2e82ea69d86ff75d5faecbaa13d"
+    },
+    "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "6efb542f4c2f480df37d33bee45440fd311ab69c13785a3cf10f8cbaa250c787"
     }
   }
 }

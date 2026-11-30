@@ -2524,7 +2524,7 @@
       "role": "overlay",
       "jsx_sites": 89,
       "primary_capture": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
-      "additional_capture_count": 3,
+      "additional_capture_count": 11,
       "direct_screen_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/export/EntityExportButton.tsx#EntityExportButton:EntityExportButton:18"

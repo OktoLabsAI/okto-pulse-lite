@@ -1071,6 +1071,17 @@ the Architecture toolbar after saving.
 
 ### Entity Export settings and preview
 
+The final installed replay captured the settings and preview of both Story
+and Spec at each viewport, for 16 frames. All eight downloads returned HTTP
+200, both editions restored keyboard focus, and the two disposable databases
+retained the source records after restart.
+Three capture pairs matched pixel for pixel. In the tagged mobile Spec
+settings capture, a temporary graph refresh banner covers the heading.
+The viewport map uses the Story settings captures.
+[Tagged frames](output/playwright/r5-entity-export-viewport-pair/baseline) ·
+[Lite frames](output/playwright/r5-entity-export-viewport-pair/lite) ·
+[Installed replay](inventory/r5-entity-export-viewport-pair.json).
+
 The tagged and Lite exports opened from Story and Spec and kept keyboard
 focus inside the dialog. Both editions rendered the selected structural
 preview and downloaded the report for the current scope. The HTML preview
@@ -1368,6 +1379,11 @@ visible above each editor and moved its form lower in the viewport.
 [Installed comparison](inventory/r5-spec-planning-editors-verification.json).
 
 ### Tagged overlay declarations and calls
+
+The viewport map checks matching named scenarios in both editions for
+41 declarations. It links the two tagged Preset renderers to the R04
+launcher change and to the runtime counts from the Header at both widths.
+[Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json).
 
 The overlay census replays the tagged JSX and resolves component imports,
 including re-exports. It lists exact rendered elements and lexical
