@@ -1341,6 +1341,14 @@
       "output/playwright/r5-root-frontend/tag/graph-help.png",
       "output/playwright/r5-root-frontend/tag/home-board.png",
       "output/playwright/r5-root-frontend/tag/projected-graph.png"
+    ],
+    "output/playwright/r5-architecture-boundaries/baseline": [
+      "output/playwright/r5-architecture-boundaries/baseline/desktop-boundaries.png",
+      "output/playwright/r5-architecture-boundaries/baseline/mobile-boundaries.png"
+    ],
+    "output/playwright/r5-architecture-boundaries/lite": [
+      "output/playwright/r5-architecture-boundaries/lite/desktop-boundaries.png",
+      "output/playwright/r5-architecture-boundaries/lite/mobile-boundaries.png"
     ]
   },
   "screenshots": {
@@ -6298,6 +6306,26 @@
       "sha256": "52ceeae209bbfca4f4660fc454d5f8842432e54e95cc1f42cf11a522d729aa3c",
       "width": 1440,
       "height": 960
+    },
+    "output/playwright/r5-architecture-boundaries/baseline/desktop-boundaries.png": {
+      "sha256": "22f6e02948a90ddb849740a97541e5a5113565ff47c10280623d5c4dbc80742f",
+      "width": 266,
+      "height": 208
+    },
+    "output/playwright/r5-architecture-boundaries/baseline/mobile-boundaries.png": {
+      "sha256": "f2d1a69aa2172ee6195157ff536d3ad55ca7806c613aa688b2addcefccb9970a",
+      "width": 266,
+      "height": 209
+    },
+    "output/playwright/r5-architecture-boundaries/lite/desktop-boundaries.png": {
+      "sha256": "4bd318491a80a132a9a206871f1154d27a140d9bd65c949ee81b7634ef5e4b97",
+      "width": 666,
+      "height": 209
+    },
+    "output/playwright/r5-architecture-boundaries/lite/mobile-boundaries.png": {
+      "sha256": "4b8d2f07214450a5cd2f712a0b1395cc970f9694ecec9fdfa0b8e31519ee0ef9",
+      "width": 256,
+      "height": 209
     }
   }
 }

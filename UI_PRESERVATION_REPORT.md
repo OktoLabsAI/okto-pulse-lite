@@ -941,6 +941,17 @@ include an availability notice from the disposable Board.
 [Lite captures](output/playwright/r5-architecture-legacy-pair/lite) ·
 [Package and browser verification](inventory/r5-architecture-legacy-pair-verification.json).
 
+### Architecture boundary editor in Spec Resources
+
+Both installed editions rendered the same labels, inputs and add/remove
+controls at 1,440 and 390 pixels. The focused field remained visible,
+blank rows prompted for correction, and editing preserved punctuation
+and row order through save and restart. The embedded responsive
+workspace gives the editor different widths in the paired images.
+[Tagged captures](output/playwright/r5-architecture-boundaries/baseline) ·
+[Lite captures](output/playwright/r5-architecture-boundaries/lite) ·
+[Browser and restart evidence](inventory/r5-architecture-boundaries-browser-verification.json).
+
 ### Current frontend preservation
 
 The final A61 replay verified the original source paths and matched the
