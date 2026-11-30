@@ -78,5 +78,14 @@
     "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
     "python": "3.14.3",
     "zlib": "1.3.1.zlib-ng"
+  },
+  "execution_credential_rebuild": {
+    "role": "execution-credential",
+    "commit": "716931378abcee46b45a37ef8be06f86884f6626",
+    "path": "dist/historical/7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+    "reference_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+    "python": "3.13.1",
+    "zlib": "1.3.1"
   }
 }
