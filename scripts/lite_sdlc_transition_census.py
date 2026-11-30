@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ast
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict
 import gzip
 from hashlib import sha256
@@ -42,6 +43,15 @@ SPEC_COMPLETION_SOURCE = "src/okto_pulse/core/services/main.py"
 SPEC_COMPLETION_METHOD = "SpecService.validate_completion_gates"
 SPEC_COVERAGE_BOARD_FIELD = "skip_test_coverage_global"
 SPEC_COVERAGE_OVERRIDE = "skip_test_coverage"
+TRANSITION_PREVIEW_PATH = "application/use_cases/allowed_transitions.py"
+TRANSITION_ENTRYPOINTS = {
+    "ideation": ("move_ideation", "MoveIdeationUseCase", "IdeationService.move_ideation", "_blocked_reason"),
+    "refinement": ("refinements_crud", "MoveRefinementUseCase", "RefinementService.move_refinement", "_blocked_reason"),
+    "spec": ("spec_crud", "MoveSpecUseCase", "SpecService.move_spec", "_spec_blocked_reason"),
+    "card": ("card_crud", "MoveCardUseCase", "CardService.move_card", "_card_blocked_reason"),
+    "test_scenario": ("spec_crud", "SetTestScenarioStatusUseCase", "SpecService.set_test_scenario_status",
+                      "_test_scenario_blocked_reason"),
+}
 AUTHORIZED_ADDITIONS = {
     "ideation:draft->evaluating": ("M03", "ideation:approved->evaluating"),
     "ideation:evaluating->draft": ("M03", "ideation:review->draft"),
@@ -399,9 +409,40 @@ def spec_completion_diagnostics(source):
     return method.lineno, sorted(contracts, key=lambda item: item["line"])
 
 
+def native_transition_bindings(load: Callable[[str], bytes]) -> tuple[dict, dict]:
+    declarations = SourceDeclarations(load, "src/okto_pulse/core")
+
+    def anchor(path, symbol):
+        source, node = declarations.declaration(path, symbol)
+        body = ast.get_source_segment(source, node)
+        return {
+            "declaration": symbol, "source": f"core:{declarations.prefix}/{path}:{node.lineno}",
+            "sha256": sha256(body.encode()).hexdigest(),
+        }
+
+    def writer(module, handler, service):
+        path = f"application/use_cases/{module}.py"
+        use_case = f"{handler}.execute"
+        _, execute = declarations.declaration(path, use_case)
+        if not any(isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                   and node.func.attr == service.rsplit(".", 1)[1] for node in ast.walk(execute)):
+            raise ValueError(f"Tagged SDLC writer {use_case} no longer calls {service}")
+        return {"use_case": anchor(path, use_case), "service": anchor("services/main.py", service)}
+
+    public = {
+        entity: {
+            "preview": anchor(TRANSITION_PREVIEW_PATH, f"ListAllowedTransitionsUseCase.{preview}"),
+            **writer(module, handler, service),
+        }
+        for entity, (module, handler, service, preview) in TRANSITION_ENTRYPOINTS.items()
+    }
+    internal = writer("card_crud", "SubmitTaskValidationUseCase", "CardService.submit_task_validation")
+    return public, internal
+
+
 def transition_gate_rows(
     registry_source: bytes, pinned_edges: dict, board_settings: list[dict], tests: dict[str, dict],
-    *, spec_completion_source: bytes,
+    *, pinned_source: Callable[[str], bytes],
 ) -> list[dict]:
     """Index the registry labels and their exact transition contracts in the gate matrix."""
     gate_lines = {}
@@ -409,7 +450,8 @@ def transition_gate_rows(
         if isinstance(node, ast.keyword) and node.arg == "gate" and isinstance(node.value, ast.Constant):
             gate_lines.setdefault(node.value.value, node.lineno)
     indexed_settings = {row["setting"]: json.loads(row["baseline_contract"]) for row in board_settings}
-    spec_completion_line, completion_diagnostics = spec_completion_diagnostics(spec_completion_source)
+    spec_completion_line, completion_diagnostics = spec_completion_diagnostics(pinned_source(SPEC_COMPLETION_SOURCE))
+    public, rejection = native_transition_bindings(pinned_source)
     rows = []
     gate_labels = {contract["gate"] for contract in pinned_edges.values()} - {"none"}
     if gate_labels != TRANSITION_TESTS.keys():
@@ -434,7 +476,13 @@ def transition_gate_rows(
         )
         services = [schema, engine]
         contract = {"scope": "entity lifecycle transition", "retained_edges": retained,
-                    "board_controls": settings, "approved_lite_edges": additions}
+                    "board_controls": settings, "approved_lite_edges": additions,
+                    "native_entrypoints": {entity: public[entity] for entity in sorted(public_entities)}}
+        internal_edges = {edge for edge, entry in retained.items() if entry["visibility"] == "internal"}
+        if internal_edges:
+            if label != "completion_rejection" or public_entities:
+                raise ValueError(f"Unmapped native writer for {label}: {sorted(internal_edges)}")
+            contract["native_entrypoints"]["card"] = {"internal_decision": rejection}
         if label == "coverage_and_tasks":
             services.append(f"core:{SPEC_COMPLETION_SOURCE}:{spec_completion_line}")
             contract.update(spec_overrides=[SPEC_COVERAGE_OVERRIDE], native_diagnostics=completion_diagnostics)

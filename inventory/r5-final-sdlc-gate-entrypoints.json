@@ -1,0 +1,200 @@
+{
+  "scope": "Verify the pinned entrypoints for the 18 normalized SDLC gate labels and replay each gate's bound test selectors on the final Lite wheel.",
+  "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "test_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "rejected_negative_control": "Associate the internal completion rejection with MoveCardUseCase instead of SubmitTaskValidationUseCase.",
+  "gate_selectors": {
+    "gate_contract:sdlc_cancellation_reason": [
+      "upstream/core/tests/test_cancellation_reason.py::TestMoveCardCancellation::test_cancel_requires_reason",
+      "upstream/core/tests/test_cancellation_reason.py::TestMoveSpecCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "upstream/core/tests/test_cancellation_reason.py::TestMoveIdeationCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears",
+      "upstream/core/tests/test_cancellation_reason.py::TestMoveRefinementCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "gate_contract:sdlc_completion": [
+      "upstream/core/tests/test_r4_imp1_gate_contracts.py::test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+    ],
+    "gate_contract:sdlc_completion_rejection": [
+      "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_rejection_is_internal_and_only_rework_exit_is_public",
+      "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_completion_decision_keeps_validation_and_completion_outcomes_distinct"
+    ],
+    "gate_contract:sdlc_coverage_and_tasks": [
+      "upstream/core/tests/test_f3_native_execution_admission.py::test_native_spec_completion_keeps_pending_task_gate",
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_done_preview_blocks_acceptance_criterion_without_scenario"
+    ],
+    "gate_contract:sdlc_execution_readiness": [
+      "upstream/core/tests/test_skm_create_started_precedence.py::test_start_move_blocks_before_card_audit_or_event"
+    ],
+    "gate_contract:sdlc_ideation_done": [
+      "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_above_threshold_blocks_with_score_and_max_in_error",
+      "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_equal_threshold_passes_gate_and_reaches_done"
+    ],
+    "gate_contract:sdlc_legacy_migration_return": [
+      "upstream/core/tests/test_card_start_authority_routes.py::test_migrated_test_bug_retains_only_its_former_return_right"
+    ],
+    "gate_contract:sdlc_refinement_done": [
+      "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+    ],
+    "gate_contract:sdlc_refinement_scope": [
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_refinement_review_preview_blocks_empty_in_scope"
+    ],
+    "gate_contract:sdlc_reopen": [
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation",
+      "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_transition_done_backward_to_in_progress"
+    ],
+    "gate_contract:sdlc_resume": [
+      "upstream/core/tests/test_spec_dependencies_core.py::test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"
+    ],
+    "gate_contract:sdlc_rework_handoff": [
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_rejected_rework_preview_matches_unsealed_current_cause_guard"
+    ],
+    "gate_contract:sdlc_spec_evaluation": [
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_code_evidence_coverage_rechecked_before_in_progress"
+    ],
+    "gate_contract:sdlc_spec_validation": [
+      "upstream/core/tests/test_r4_imp1_gate_contracts.py::test_move_spec_validated_raises_gatecontracterror_at_service"
+    ],
+    "gate_contract:sdlc_task_validation": [
+      "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_transition_in_progress_to_validation",
+      "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_direct_validation_to_done_cannot_bypass_required_gate",
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_card_done_preview_uses_canonical_cognitive_gate"
+    ],
+    "gate_contract:sdlc_test_rework": [
+      "upstream/core/tests/test_skm_create_started_precedence.py::test_test_card_validation_rework_still_enforces_spec_precedence"
+    ],
+    "gate_contract:sdlc_test_scenario_progression": [
+      "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_rejects_gated_without_evidence",
+      "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_in_progress_blocked_validated_done"
+    ],
+    "gate_contract:sdlc_unlock_content": [
+      "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_entering_draft_advances_edition_without_technical_version"
+    ]
+  },
+  "registered_gate_labels": 18,
+  "passing_selectors": {
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_card_done_preview_uses_canonical_cognitive_gate": [
+      "test_card_done_preview_uses_canonical_cognitive_gate"
+    ],
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_refinement_review_preview_blocks_empty_in_scope": [
+      "test_refinement_review_preview_blocks_empty_in_scope"
+    ],
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_rejected_rework_preview_matches_unsealed_current_cause_guard": [
+      "test_rejected_rework_preview_matches_unsealed_current_cause_guard"
+    ],
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_code_evidence_coverage_rechecked_before_in_progress": [
+      "test_spec_code_evidence_coverage_rechecked_before_in_progress"
+    ],
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_done_preview_blocks_acceptance_criterion_without_scenario": [
+      "test_spec_done_preview_blocks_acceptance_criterion_without_scenario"
+    ],
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_entering_draft_advances_edition_without_technical_version": [
+      "test_spec_entering_draft_advances_edition_without_technical_version[approved]",
+      "test_spec_entering_draft_advances_edition_without_technical_version[review]",
+      "test_spec_entering_draft_advances_edition_without_technical_version[validated]"
+    ],
+    "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation": [
+      "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation[cancelled]",
+      "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation[done]"
+    ],
+    "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_above_threshold_blocks_with_score_and_max_in_error": [
+      "test_above_threshold_blocks_with_score_and_max_in_error"
+    ],
+    "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_equal_threshold_passes_gate_and_reaches_done": [
+      "test_equal_threshold_passes_gate_and_reaches_done"
+    ],
+    "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_refinement_done_runs_ambiguity_resource_cognitive_in_order": [
+      "test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+    ],
+    "upstream/core/tests/test_cancellation_reason.py::TestMoveCardCancellation::test_cancel_requires_reason": [
+      "test_cancel_requires_reason"
+    ],
+    "upstream/core/tests/test_cancellation_reason.py::TestMoveIdeationCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears": [
+      "test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "upstream/core/tests/test_cancellation_reason.py::TestMoveRefinementCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears": [
+      "test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "upstream/core/tests/test_cancellation_reason.py::TestMoveSpecCancellation::test_cancel_requires_reason_then_persists_then_reopen_clears": [
+      "test_cancel_requires_reason_then_persists_then_reopen_clears"
+    ],
+    "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_direct_validation_to_done_cannot_bypass_required_gate": [
+      "test_direct_validation_to_done_cannot_bypass_required_gate"
+    ],
+    "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_transition_done_backward_to_in_progress": [
+      "test_transition_done_backward_to_in_progress"
+    ],
+    "upstream/core/tests/test_card_lifecycle.py::TestCardStatusTransitionMatrix::test_transition_in_progress_to_validation": [
+      "test_transition_in_progress_to_validation"
+    ],
+    "upstream/core/tests/test_card_start_authority_routes.py::test_migrated_test_bug_retains_only_its_former_return_right": [
+      "test_migrated_test_bug_retains_only_its_former_return_right[bug]",
+      "test_migrated_test_bug_retains_only_its_former_return_right[test]"
+    ],
+    "upstream/core/tests/test_f3_native_execution_admission.py::test_native_spec_completion_keeps_pending_task_gate": [
+      "test_native_spec_completion_keeps_pending_task_gate"
+    ],
+    "upstream/core/tests/test_r4_imp1_gate_contracts.py::test_move_card_done_test_card_with_draft_scenario_blocks_with_contract": [
+      "test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+    ],
+    "upstream/core/tests/test_r4_imp1_gate_contracts.py::test_move_spec_validated_raises_gatecontracterror_at_service": [
+      "test_move_spec_validated_raises_gatecontracterror_at_service"
+    ],
+    "upstream/core/tests/test_skm_create_started_precedence.py::test_start_move_blocks_before_card_audit_or_event": [
+      "test_start_move_blocks_before_card_audit_or_event"
+    ],
+    "upstream/core/tests/test_skm_create_started_precedence.py::test_test_card_validation_rework_still_enforces_spec_precedence": [
+      "test_test_card_validation_rework_still_enforces_spec_precedence"
+    ],
+    "upstream/core/tests/test_spec_dependencies_core.py::test_every_card_execution_start_or_resume_edge_uses_dependency_blocker": [
+      "test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"
+    ],
+    "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_completion_decision_keeps_validation_and_completion_outcomes_distinct": [
+      "test_completion_decision_keeps_validation_and_completion_outcomes_distinct"
+    ],
+    "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_rejection_is_internal_and_only_rework_exit_is_public": [
+      "test_rejection_is_internal_and_only_rework_exit_is_public[bug]",
+      "test_rejection_is_internal_and_only_rework_exit_is_public[normal]"
+    ],
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_in_progress_blocked_validated_done": [
+      "test_status_allowed_in_progress_blocked_validated_done"
+    ],
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_rejects_gated_without_evidence": [
+      "test_status_rejects_gated_without_evidence"
+    ]
+  },
+  "passed": 33,
+  "installed": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "installed_member_count": 1489
+  },
+  "runner": {
+    "path": "inventory/evidence/final-sdlc-gate-entrypoints/installed.py",
+    "sha256": "1556362e23bbb3cf08b87c50477426b904d82ba862f6a2f7f7308e0ca55964b0"
+  },
+  "artifacts": {
+    "pytest.log": {
+      "path": "inventory/evidence/final-sdlc-gate-entrypoints/pytest.log",
+      "sha256": "ea2d8f55859cf1c8b14549def8d40b65591e5a1f62861e98dfa666530c1f8cf1"
+    },
+    "junit.xml": {
+      "path": "inventory/evidence/final-sdlc-gate-entrypoints/junit.xml",
+      "sha256": "68ec609f47856f10cc837d2de1761a7f499d2dd9a1f1352fe45d38803b408a03"
+    },
+    "exit.txt": {
+      "path": "inventory/evidence/final-sdlc-gate-entrypoints/exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "installation.json": {
+      "path": "inventory/evidence/final-sdlc-gate-entrypoints/installation.json",
+      "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+    },
+    "selection.json": {
+      "path": "inventory/evidence/final-sdlc-gate-entrypoints/selection.json",
+      "sha256": "cf8b0c40e3a4034ccca814cd65e6975751fd856b7079be9ebd07b11c145ed56c"
+    }
+  }
+}

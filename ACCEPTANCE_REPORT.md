@@ -10223,4 +10223,22 @@ The test runner checked module origins and used disposable data.
 [Gate Matrix](GATE_MATRIX.csv) ·
 [Installed replay](inventory/r5-final-planning-gate-predicates.json).
 
+### Native SDLC transition entrypoints
+
+All 18 labeled SDLC gates now identify the tagged writer declarations
+and the preview entrypoints for public transitions. The matrix keeps the
+registry's preconditions, reason codes, Board defaults and approved Lite edges.
+The internal completion rejection binds to the task validation decision.
+The verifier rejected substituting the public Move Card command for it.
+
+On the final Lite wheel, 33 cases passed across 28 selected tests. The
+archive links the JUnit results to each gate's bound selectors and records
+the installed package hashes. The fixtures used disposable data.
+
+Of the 63 normalized gate contracts, 59 have an explicit scope. Four
+Code Traceability contracts still need this field, covering Refinement
+evidence, Spec evidence disposition, Card target and Card execution.
+[Gate matrix](GATE_MATRIX.csv) ·
+[Installed replay](inventory/r5-final-sdlc-gate-entrypoints.json).
+
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).

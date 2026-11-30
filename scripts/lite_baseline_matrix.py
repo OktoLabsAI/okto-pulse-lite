@@ -33,7 +33,7 @@ from lite_operational_gate_inventory import (
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
     CARD_COGNITIVE_POLICY, ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
-    SPEC_COMPLETION_COVERAGE, SPEC_COMPLETION_SOURCE, TASK_VALIDATION_SWITCH, read_registry, rest_transition_bindings,
+    SPEC_COMPLETION_COVERAGE, TASK_VALIDATION_SWITCH, read_registry, rest_transition_bindings,
     transition_gate_rows,
 )
 
@@ -5532,7 +5532,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     _, pinned_edges = read_registry(registry_source, (pinned_source / ENUM_SOURCE).read_bytes())
     tests = {row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")}
     rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows, tests,
-                                    spec_completion_source=(snapshots / "okto-pulse-core" / SPEC_COMPLETION_SOURCE).read_bytes()))
+                                    pinned_source=lambda path: (snapshots / "okto-pulse-core" / path).read_bytes()))
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 
