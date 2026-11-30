@@ -8,7 +8,9 @@ import json
 from pathlib import Path
 import re
 
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import (
+    CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -25,6 +27,11 @@ CLOCK_FIELDS = {"created_at", "last_event_at", "revoked_at"}
 GENERATED_HASHES = {"guideline_revision_digest", "binding_configuration_digest", "scope_digest",
                     "request_digest", "skip_digest"}
 REVALIDATION_ERROR = "TypeError: RevalidateSemanticMetricWaiverCommand.__init__() got an unexpected keyword argument 'evidence_refs'"
+RETAINED_SUITE = [
+    "test_skb3_semantic_policy_governance_rest.py",
+    "test_native_semantic_waiver_use_cases.py",
+    "test_skb3_semantic_guideline_persistence.py::test_semantic_skip_is_append_only_revocable_lifecycle",
+]
 
 
 def normalized(value, identities, field=None):
@@ -170,11 +177,30 @@ def verify_semantic_exceptions_rest(root, routes, entries, matrix, *, verify_art
     if verify_artifacts:
         for runner in report["runners"]:
             verify_file(root, runner)
-        for edition, proofs in report["editions"].items():
+        replay = report.get("qualified_replay")
+        editions, tests = report["editions"], report["installed_tests"]
+        if replay:
+            for runner in replay["runners"]:
+                verify_file(root, runner)
+            runtime = json.loads(verify_file(root, replay["runtime"]).read_bytes())
+            require(runtime == {
+                "tagged": installed_members(root, report["tagged_wheels"].values()),
+                "lite": installed_members(root, (report["lite_wheel"],)),
+            }, "The semantic exception replay used unexpected installed packages")
+            plan = verify_replayed_test_plan(
+                root, replay["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            editions, tests = replay["editions"], replay["installed_tests"]
+            recorded = json.loads(verify_file(root, tests["test_routes"]).read_bytes())
+            require(plan == {"installed": RETAINED_SUITE} and recorded["suite"] == RETAINED_SUITE
+                    and recorded["exit"] == 0 and editions.keys() == report["editions"].keys(),
+                    "The semantic exception replay omitted an installed edition or retained test")
+        for edition, proofs in editions.items():
             inputs = [json.loads(verify_file(root, proofs[key]).read_bytes()) for key in
                       ("fixture", "initial", "restart", "faults")]
             require(inspect_replay(*inputs) == report["cases"], f"Semantic exception outcomes changed in {edition}")
-        observed = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
+        observed = observe_junit(verify_file(root, tests["junit"]))
         require(Counter(result for outcomes in observed.values() for result in outcomes) == {"passed": 47},
                 "Installed semantic exception test outcomes differ")
     return {

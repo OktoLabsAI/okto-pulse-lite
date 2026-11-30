@@ -1,0 +1,30 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "test_skb3_semantic_policy_governance_rest.py",
+      "test_native_semantic_waiver_use_cases.py",
+      "test_skb3_semantic_guideline_persistence.py::test_semantic_skip_is_append_only_revocable_lifecycle"
+    ]
+  },
+  "inputs": {
+    "tests/test_skb3_semantic_policy_governance_rest.py": {
+      "git_blob": "18ff1b069b5b444c5dcbe50132904bde42cafdb3",
+      "sha256_lf": "27ec50d3d33a4e5e657de25ca9d197fd2c84c58ed20bcae76965b55d1fe1a1ac"
+    },
+    "tests/test_native_semantic_waiver_use_cases.py": {
+      "git_blob": "663d5e8ac5b586a691484f8694d7afc7fdea004d",
+      "sha256_lf": "bdd8391ce666f00163957d466b6393faccd0669ef0660cc32d1e0def4f2ba778"
+    },
+    "tests/test_skb3_semantic_guideline_persistence.py": {
+      "git_blob": "9ec106bb7a828394446d85f25e30e7b329798281",
+      "sha256_lf": "fd0d9f1fca430be2d11560986a9ef2a16840f4a353498bd42c09f6317711ca66"
+    }
+  }
+}

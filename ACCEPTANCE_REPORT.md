@@ -7766,8 +7766,9 @@ tagged and Lite packages. Both returned active and revoked guideline
 exceptions with Board scoping, status filtering and stable pagination.
 Both approved, rejected and revoked optional waivers with revision
 checks and idempotent retries. The waiver audit chain retained separate
-requester and reviewer identities. Ten persisted reads per package
-matched after restarting the services. All 47 selected tests passed.
+requester and reviewer identities. The fresh paired run reproduced all
+20 normalized responses and all ten persisted reads per package after
+restart. All 47 selected tests passed again on the installed Lite wheel.
 
 Three positive paths remain unqualified. Creating and revoking a semantic
 guideline exception each returned HTTP 409 because the use cases generated

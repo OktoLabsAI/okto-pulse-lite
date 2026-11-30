@@ -25,23 +25,23 @@
   "comparison": "Complete qualified wire responses with fixture clocks, digests and identifiers normalized. Ten persisted JSON responses match exactly for each edition after restart. SQLite diagnostic reads verified the rows retained after failed skip operations.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/seed.py",
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/seed-historical.py",
       "sha256": "d9bb2aa1cab5486403dc71aa15f29c2f4cc088ecb8c489fa7508601b089631c1"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/replay.py",
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/replay-historical.py",
       "sha256": "3faed1f17b90e8418c316c46d2028ffce6aae2dce9ef3a893ab2e0d5fc3b72f8"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/faults.py",
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/faults-historical.py",
       "sha256": "1ee6607c6fc77e6b3822800079a2c45171281892aea5ae3a0570a98adb1e215f"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     }
   ],
@@ -206,6 +206,90 @@
       "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
       "status": 200,
       "body_sha256": "2324911c5666f472015dfcefb39a330a382a3e49fcab97590352f29d80bd5657"
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/drive.py",
+        "sha256": "b51a8c08762ef4436a2e4e7f4d012cd6f902983e9dd7e988b6a86190f5d1de30"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/replay.py",
+        "sha256": "0651fae30766f589600b1c9baf894e4fef46a37d4ffdff04cbd11f4a1aceff8f"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/faults.py",
+        "sha256": "04f242115857eba8e75a8493d1cf921035c00cfcddb96d85f99f94d1e7d0b587"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/observe.py",
+        "sha256": "e8d0e4960dae05d42a000f85a0abf5caf683ca56721a0e9f3b3edf171632a729"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/seed-historical.py",
+        "sha256": "d9bb2aa1cab5486403dc71aa15f29c2f4cc088ecb8c489fa7508601b089631c1"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "selection": {
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/selection.json",
+      "sha256": "880867b7f26172f013f750c80addfa5e024c16726e93533ae43c502ed2820642"
+    },
+    "runtime": {
+      "path": "inventory/evidence/cognitive-rest-replay/runtime.json",
+      "sha256": "466c3c2c0914568b134929efa787dc2fac3e74585c213e8cdebb37cf14c5f47c"
+    },
+    "editions": {
+      "tagged": {
+        "fixture": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/fixture.json",
+          "sha256": "a5f6b7f217ec6deef2bea89b18eaedc3c7dd47747ea8fa9f4018bae110c27062"
+        },
+        "initial": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/initial.json",
+          "sha256": "64c4bd020c9b4195330fe79b01391e92fe2406d29593fb62b2a96341d12d8d6d"
+        },
+        "restart": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/restart.json",
+          "sha256": "2986a0c8ab14d266d8fbf381a0e29eb16fa94da38e06295410a9ca1aa4c9c9c1"
+        },
+        "faults": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/faults.json",
+          "sha256": "8cf1214c4af266ce0e8dbb43a60e0f3cc7ba23c6a937efcbf35d532ea74c7ab3"
+        }
+      },
+      "lite": {
+        "fixture": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/fixture.json",
+          "sha256": "1662a1856f7ed89507fa8e108d2c84e05384c9d6796708c72291bb3a0e003164"
+        },
+        "initial": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/initial.json",
+          "sha256": "915b620639a2435359d3a0e2611c38810d7355d64f87de3e27c7389b3a5d3ad3"
+        },
+        "restart": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/restart.json",
+          "sha256": "f91fc0f465b27a5d97f53531afbe61af4690ddb6fca16487cfed4479263a2973"
+        },
+        "faults": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/faults.json",
+          "sha256": "8cf1214c4af266ce0e8dbb43a60e0f3cc7ba23c6a937efcbf35d532ea74c7ab3"
+        }
+      }
+    },
+    "installed_tests": {
+      "junit": {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/junit.xml",
+        "sha256": "365e4a9957b67df4ce8dfd82beb699dd1d981abaa11c11727bf1f656c05544b0"
+      },
+      "test_routes": {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/observed.json",
+        "sha256": "87bb8ed68d85f7d91755d407b2da6674d6a45222d414b25a7d3363832bf3001c"
+      }
     }
   }
 }
