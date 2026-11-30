@@ -1,0 +1,124 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "telemetry_behavioral/test_telemetry_local_first.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_telemetry_local_first::test_guided_help_does_not_persist_server_side_progress": [
+      {
+        "operation": "GET:/api/v1/metrics/local/summary",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/metrics/local/events",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_telemetry_local_first::test_local_events_endpoint_accepts_safe_guided_help_payload": [
+      {
+        "operation": "GET:/api/v1/metrics/local/summary",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/metrics/local/events",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_telemetry_local_first::test_local_events_endpoint_disabled_mode_does_not_write": [
+      {
+        "operation": "POST:/api/v1/metrics/local/events",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_telemetry_local_first::test_local_events_endpoint_rejects_invalid_event_without_leaking_payload": [
+      {
+        "operation": "POST:/api/v1/metrics/local/events",
+        "status": 400,
+        "module": "pulse_lite.api.metrics",
+        "requests": 2
+      }
+    ],
+    "test_telemetry_local_first::test_metrics_routes_fail_closed_before_touching_telemetry_service": [
+      {
+        "operation": "DELETE:/api/v1/metrics/local",
+        "status": 403,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/metrics/local/summary",
+        "status": 403,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/metrics/publish-health",
+        "status": 403,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/metrics/local/events",
+        "status": 403,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/metrics/local/export",
+        "status": 403,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/metrics/settings",
+        "status": 403,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_telemetry_local_first::test_metrics_settings_api_anonymous_beacon_ack_required_then_saved": [
+      {
+        "operation": "POST:/api/v1/metrics/settings",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/metrics/settings",
+        "status": 400,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_telemetry_local_first::test_metrics_settings_api_disabled_persists_without_acknowledgements": [
+      {
+        "operation": "POST:/api/v1/metrics/settings",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_telemetry_local_first::test_metrics_settings_api_rejects_settings_ui_local_only_without_state_change": [
+      {
+        "operation": "POST:/api/v1/metrics/settings",
+        "status": 422,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ]
+  }
+}

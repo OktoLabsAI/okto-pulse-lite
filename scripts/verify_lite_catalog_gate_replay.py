@@ -9,7 +9,7 @@ import re
 from uuid import UUID
 
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -171,7 +171,22 @@ def verify_catalog_gate_replay(root, routes, entries, matrix, *, verify_artifact
     if verify_artifacts:
         for artifact in (report["lite_wheel"], *report["tagged_wheels"].values(), *report["runners"]):
             verify_file(root, artifact)
-        for edition, proofs in report["observations"].items():
+        fresh = report.get("qualified_replay")
+        observations = report["observations"]
+        suites = report["installed_tests"]
+        if fresh:
+            observations = fresh["observations"]
+            for runner in fresh["runners"]:
+                verify_file(root, runner)
+            plan = verify_replayed_test_plan(
+                root, fresh["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            if plan != {name: suite["suite"] for name, suite in suites.items()} or fresh["installed_tests"].keys() != suites.keys():
+                raise ValueError("The Catalog Gate replay used an unexpected test selection")
+        if set(observations) != {"tagged", "lite"}:
+            raise ValueError("Both installed editions must have replay artifacts")
+        for edition, proofs in observations.items():
             paths = {key: verify_file(root, proof) for key, proof in proofs.items()}
             raw = {
                 **json.loads(paths["before_restart"].read_bytes()),
@@ -180,10 +195,18 @@ def verify_catalog_gate_replay(root, routes, entries, matrix, *, verify_artifact
             state = json.loads(paths["state"].read_bytes())
             ids = json.loads(paths["identifiers"].read_bytes())
             verify_runtime_effects(raw, state)
-            if qualified_catalog_cases(raw, ids, state, home=paths["state"].parent / "home", lite=edition == "lite") != cases:
+            home = fresh["fixture_homes"][edition] if fresh else paths["state"].parent / "home"
+            if qualified_catalog_cases(raw, ids, state, home=home, lite=edition == "lite") != cases:
                 raise ValueError(f"Catalog or gate wire responses differ in {edition}")
-        for suite in report["installed_tests"].values():
-            junit = observe_junit(verify_file(root, suite["junit"]))
+        for name, suite in suites.items():
+            proof = suite["junit"]
+            if fresh:
+                installed = fresh["installed_tests"][name]
+                observed = json.loads(verify_file(root, installed["observed"]).read_bytes())
+                if observed["exit"] != 0 or observed["suite"] != suite["suite"]:
+                    raise ValueError(f"Installed Catalog Gate test selection differs: {name}")
+                proof = installed["junit"]
+            junit = observe_junit(verify_file(root, proof))
             if Counter(outcome for result in junit.values() for outcome in result) != {"passed": suite["passed"]}:
                 raise ValueError("Installed catalog, gate or Metrics test results differ from the capture")
     return {

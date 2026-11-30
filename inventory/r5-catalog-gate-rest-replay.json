@@ -397,5 +397,105 @@
       "status": 200,
       "response_sha256": "a94510058990c38e8b14ab3db65de8971d322985443a2d7edea404cbf08bb762"
     }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/catalog-gate-replay/drive.py",
+        "sha256": "7b904f19bb6827ca3a91c3d9f743803dd1cdeca2c6b01d7d7ceaa5ccdd761b45"
+      },
+      {
+        "path": "inventory/evidence/catalog-gate-replay/replay_gate_fixture.py",
+        "sha256": "99e968f2af334151e9eeca4b7fdb87d3b4b85368c873773964a153c2fcc1a518"
+      },
+      {
+        "path": "inventory/evidence/catalog-gate-replay/hold.py",
+        "sha256": "926f3dac7b659a990cfecf40d01cf46ad75d7179bccdf9d68e493d131a2860f8"
+      },
+      {
+        "path": "inventory/evidence/catalog-gate-replay/catalog_replay.py",
+        "sha256": "08595a5f3343f032fac0a2f83906fade81785635c4f4f23c0dd4a7aace812bfc"
+      },
+      {
+        "path": "inventory/evidence/catalog-gate-replay/resume_resource.py",
+        "sha256": "6608f100eb2a1dd0408dea542eb153f1de81bf79ecb0b500cdc1d0cbea212533"
+      },
+      {
+        "path": "inventory/evidence/catalog-gate-replay/observe.py",
+        "sha256": "0bff538af41f12d401a45b8417595cf93dae437757705f7b35fce7e43406b955"
+      },
+      {
+        "path": "inventory/evidence/catalog-gate-replay/observe_telemetry.py",
+        "sha256": "c664f9fa2ccab8cf8d969ed3d735da7d4e01265440894008f95c31ba0213f514"
+      }
+    ],
+    "selection": {
+      "path": "inventory/evidence/catalog-gate-replay/selection.json",
+      "sha256": "9e723347fa6a60ee1f0f3b0460b3c0d5653c43dbfcb1ae69469a4908baf40dd0"
+    },
+    "observations": {
+      "tagged": {
+        "before_restart": {
+          "path": "inventory/evidence/catalog-gate-replay/tagged/raw-1-complete.json",
+          "sha256": "7e562f72eb8d42521c75d19313577d09ce4dd1c19ae538249ddcb0df9b033342"
+        },
+        "after_restart": {
+          "path": "inventory/evidence/catalog-gate-replay/tagged/raw-2-complete.json",
+          "sha256": "74d550bb0c7dcc62bf4b72ae528bd50a930958f27dc7abc7836979afef5dc8fd"
+        },
+        "state": {
+          "path": "inventory/evidence/catalog-gate-replay/tagged/state-2-complete.json",
+          "sha256": "fe5d5b75f76439e4066f419223a3c8b4d64afdaf16118241f529ad54a02a4f5e"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/catalog-gate-replay/tagged/ids-2-complete.json",
+          "sha256": "8a32e21757bb81418bc30b4fc5dc85157af1921c8b26f3ebf3e3b24f1a3ca3e2"
+        }
+      },
+      "lite": {
+        "before_restart": {
+          "path": "inventory/evidence/catalog-gate-replay/lite/raw-1-complete.json",
+          "sha256": "323e65295f91c5b0ddd50cd2d94c5708b63ce151c46219a34f68e81eb5dfb3f1"
+        },
+        "after_restart": {
+          "path": "inventory/evidence/catalog-gate-replay/lite/raw-2-complete.json",
+          "sha256": "1157a3b9661d9e79a7025c02bd2f35bedbbb9cb7562be4c30a70f249d1d88939"
+        },
+        "state": {
+          "path": "inventory/evidence/catalog-gate-replay/lite/state-2-complete.json",
+          "sha256": "26933a7a7f19bd179f9c970113d3a3882452ff01bd078031e60ced3ab7259a85"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/catalog-gate-replay/lite/ids-2-complete.json",
+          "sha256": "f5de29e6ce1e10a474ea7150356aa4855083ebcf48920f791b2c0b859a60c420"
+        }
+      }
+    },
+    "fixture_homes": {
+      "tagged": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-cold-board-4187df09/catalog-replay/baseline/home",
+      "lite": "C:/Users/jpamb/AppData/Local/Temp/pulse-r5-cold-board-4187df09/catalog-replay/candidate/home"
+    },
+    "installed_tests": {
+      "installed-gates": {
+        "junit": {
+          "path": "inventory/evidence/catalog-gate-replay/installed-gates/junit.xml",
+          "sha256": "a57bc49317283ec6d7aeb9b1a1d1aa7cc6faad90f925f58bf860d94db03b59fe"
+        },
+        "observed": {
+          "path": "inventory/evidence/catalog-gate-replay/installed-gates/observed.json",
+          "sha256": "b6f469703cda937f3fd8662e5ed3897bdd6f4d46c0ead5ae192ad47508d141e6"
+        }
+      },
+      "installed-telemetry": {
+        "junit": {
+          "path": "inventory/evidence/catalog-gate-replay/installed-telemetry/junit.xml",
+          "sha256": "a3e6efddcc6a09f31e8b3921911275923e3a38b77893c3af39845badf54847ee"
+        },
+        "observed": {
+          "path": "inventory/evidence/catalog-gate-replay/installed-telemetry/observed.json",
+          "sha256": "405f1ddffc96fdbbf069ca13f9e1df46144f390884f5003148ed9228de2db8cc"
+        }
+      }
+    }
   }
 }

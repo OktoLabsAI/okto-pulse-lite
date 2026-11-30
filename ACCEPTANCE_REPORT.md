@@ -7592,7 +7592,11 @@ The local Metrics replay covered disabled consent, incomplete opt-in,
 event admission, export and purge. All 95 selected installed tests passed,
 including the telemetry tests with their repository fixtures. The responses
 matched after checking the two authorized R02 settings defaults and
-normalizing fixture clocks, identifiers, ports and paths. The inventory now
+normalizing fixture clocks, identifiers, ports and paths. A fresh replay
+recreated the recorded checklist revision and mockup in disposable stores.
+Both editions reproduced all 56 normalized response digests and the
+installed tests passed again. The repository now holds the captures and
+JUnit results. The inventory
 has 64 retained operations with only contract evidence. A03, A16 and A92
 remain open.
 [Paired catalog, gate and local Metrics replay](inventory/r5-catalog-gate-rest-replay.json).
