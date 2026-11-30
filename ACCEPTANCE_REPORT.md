@@ -7727,8 +7727,11 @@ principal. This credential delta is covered by M02/M14/A1-01/A1-02.
 
 The implementation-target execution REST route returned HTTP 403 with
 `code_investigation_actor_kind_required` for an assigned agent key in both
-packages. Its positive installed route remains open. All 111 selected
-installed tests passed. Sixteen pinned REST operations still only have
+packages. The repeated installed suite passed all 111 tests. Two focused
+dispatch probes returned HTTP 200 from the execution route in the saved
+Board Settings fixtures for the REST and MCP cases. The 21 paired cases,
+five restart reads per edition, and installed test artifacts are archived.
+Sixteen pinned REST operations still only have
 contract evidence. A03 and A04 remain partial, and A92 remains pending.
 [Code Traceability replay](inventory/r5-code-traceability-rest-replay.json).
 

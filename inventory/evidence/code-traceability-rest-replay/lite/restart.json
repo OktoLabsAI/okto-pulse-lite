@@ -1,0 +1,685 @@
+{
+  "cases": {
+    "projection.final.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-traceability-projection",
+      "status": 200,
+      "body": {
+        "subject_type": "spec",
+        "subject_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+        "subject_version": 4,
+        "profile": "summary",
+        "context_scope": "default",
+        "source_refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "source_context": {
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+            "source_spec_version": 1
+          },
+          "investigation_outcome": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "evidence_applicable": null,
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_snapshot": null,
+        "current_source_context": null,
+        "refinement_source_compatibility": null,
+        "source_context_items": [],
+        "contextual_evidence_coverage": {
+          "total": 0,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 0,
+          "pending_ids": [],
+          "coverage_pct": null,
+          "projection_complete": true
+        },
+        "obligation_evidence_mappings": [],
+        "referenced_evidence_ids": [],
+        "gate_readiness": {
+          "mode": "advisory",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": true,
+          "passed": true,
+          "blockers": [],
+          "evidence_disposition_coverage": {
+            "total": 0,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 0,
+            "pending_ids": [],
+            "coverage_pct": 100.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "heads": [
+          {
+            "source_ref": "source_482d812e3dd34bd9b58b828c3eb890ca",
+            "generation": 1,
+            "current_receipt_id": "code_receipt_86193debccc74930a3a967047e74c794",
+            "state": "current",
+            "revision": 1
+          },
+          {
+            "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+            "generation": 1,
+            "current_receipt_id": "code_receipt_1cf49917f2b44845bceb9569981c460d",
+            "state": "current",
+            "revision": 1
+          }
+        ],
+        "evidence": [
+          {
+            "id": "code_evidence_079e7de406b644c1912f79784ce4d48d",
+            "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+            "parent_type": "spec",
+            "parent_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+            "parent_version": 1,
+            "evidence_type": "structure",
+            "selector_kind": "file",
+            "relative_path": "src/module.py",
+            "language": null,
+            "symbol_kind": null,
+            "qualified_symbol": null,
+            "attestation_state": "agent_attested",
+            "lifecycle_status": "revoked",
+            "supersedes_evidence_id": null,
+            "source_role": "existing_constraint",
+            "content_sha256": "9222c2a45e15c07ad15e9b0739f6265f28e74f8df4c21a6370d62dbb38cef725"
+          }
+        ],
+        "inherited_evidence_ids": [],
+        "direct_evidence_ids": [],
+        "links": [],
+        "dispositions": [
+          {
+            "id": "code_evidence_disposition_651eb62382f94b5f901f71540aec8c6b",
+            "evidence_id": "code_evidence_079e7de406b644c1912f79784ce4d48d",
+            "disposition": "not_relevant",
+            "active": false
+          }
+        ],
+        "targets": [
+          {
+            "id": "implementation_target_51de3acbb4f64c54b7b0feff505313e9",
+            "card_id": "8de1c413-0a0f-59df-8efd-f6d4dbc83b43",
+            "source_ref": "source_482d812e3dd34bd9b58b828c3eb890ca",
+            "selector_kind": "file",
+            "relative_path_hint": "src/module.py",
+            "language": null,
+            "symbol_kind": null,
+            "qualified_symbol": null,
+            "role": "modify",
+            "required": true,
+            "source_spec_version": 4,
+            "lifecycle_status": "active",
+            "revision": 1,
+            "current_resolution_id": null
+          }
+        ],
+        "target_spec_links": [],
+        "target_evidence_links": [],
+        "resolutions": [],
+        "overlaps": [],
+        "waivers": [],
+        "counts": {
+          "heads": 2,
+          "receipts": 2,
+          "evidence": 1,
+          "source_context_items": 0,
+          "links": 0,
+          "dispositions": 1,
+          "targets": 1,
+          "resolutions": 0,
+          "executions": 0,
+          "overlaps": 0,
+          "waivers": 0
+        },
+        "coverage": {
+          "total": 0,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 0,
+          "pending_ids": [],
+          "coverage_pct": 100.0,
+          "skipped": false
+        },
+        "target_coverage": {
+          "total": 0,
+          "covered": 0,
+          "pending": 0,
+          "pending_entity_ids": [],
+          "coverage_pct": 100.0
+        },
+        "resolution_freshness": {}
+      }
+    },
+    "receipts.final.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-investigation-receipts",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "code_receipt_1cf49917f2b44845bceb9569981c460d",
+            "request_id": "code_request_7ec25021a71046ee8f82fcb6c3130d80",
+            "board_id": "22419252-8ccc-4b2e-9bcf-55b8b9cb031d",
+            "subject_type": "spec",
+            "subject_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+            "subject_version": 1,
+            "attestor_actor_id": "bc3d0958-e9e2-46fe-b3d6-08b7ed7fb854",
+            "generation": 1,
+            "trust_level": "single_attestation",
+            "acceptance_status": "accepted",
+            "capabilities": [
+              "binary_detection",
+              "file_read",
+              "path_containment",
+              "revision_identity",
+              "secret_scan",
+              "source_identity",
+              "symlink_containment",
+              "workspace_fingerprint"
+            ],
+            "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+            "source_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "canonicalization_profile": "pulse-code-receipt-c14n-v1",
+            "limits_profile": "pulse-code-receipt-limits-v1",
+            "selector_scope_digest": "844c7b69b96fad1abc4b77fa20b1619ee8a708c38923fdef5b4b8ae66f46d6f8",
+            "declared_revision": "spec-1",
+            "workspace_state": {
+              "declared_revision": "spec-1",
+              "workspace_state_id": "workspace-spec-1",
+              "declared_dirty": false,
+              "observed_at": "2026-11-30T06:12:35.585908+00:00",
+              "reproducibility_claim": "committed",
+              "fingerprint_algorithm": "sha256",
+              "manifest_digest": "b3b8f2137c13df39cc4245be05bcf6bccae733f065d86cd17f5b688aae94b3fe",
+              "manifest_entry_count": 1
+            },
+            "omission_manifest": [],
+            "omission_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "omission_count": 0,
+            "tooling": {
+              "tool_id": "fixture-agent",
+              "tool_version": "1",
+              "method_id": "fixture"
+            },
+            "observed_at": "2026-11-30T06:12:35.585908+00:00",
+            "received_at": "2026-11-30T06:12:35.689310+00:00",
+            "expires_at": "2026-11-30T06:42:35.689310+00:00",
+            "observation_sha256": "ad8bdb21dab278c4109c606cdf493f385e20c6a2fb4d53bd592c96ec75954584",
+            "payload_sha256": "3b4a81e8f66d3653923794f943c35823f0f9984e9c49ff55f0d52a4bc79f3088",
+            "idempotency_key": "capture-spec-1",
+            "delivery_context": "greenfield",
+            "contextual_outcome": "evidence_applicable",
+            "context_contract_version": 2
+          }
+        ],
+        "limit": 50,
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "fixture.evidence.final.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+      "status": 200,
+      "body": {
+        "id": "code_evidence_079e7de406b644c1912f79784ce4d48d",
+        "board_id": "22419252-8ccc-4b2e-9bcf-55b8b9cb031d",
+        "investigation_receipt_id": "code_receipt_1cf49917f2b44845bceb9569981c460d",
+        "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+        "parent_type": "spec",
+        "parent_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+        "parent_version": 1,
+        "evidence_type": "structure",
+        "claim": "The existing boundary constrains this delivery.",
+        "workspace_state": {
+          "declared_revision": "spec-1",
+          "workspace_state_id": "workspace-spec-1",
+          "declared_dirty": false,
+          "observed_at": "2026-11-30T06:12:35.585908Z",
+          "reproducibility_claim": "committed",
+          "fingerprint_algorithm": "sha256",
+          "manifest_digest": "b3b8f2137c13df39cc4245be05bcf6bccae733f065d86cd17f5b688aae94b3fe",
+          "manifest_entry_count": 1
+        },
+        "selector_kind": "file",
+        "relative_path": "src/module.py",
+        "excerpt_truncated": false,
+        "declared_source_content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "excerpt_omitted_reason": "not_submitted",
+        "attestation_state": "agent_attested",
+        "attestation_basis": "authenticated_agent_receipt",
+        "lifecycle_status": "revoked",
+        "revocation_reason": "The note no longer supports this claim.",
+        "submitted_by": "bc3d0958-e9e2-46fe-b3d6-08b7ed7fb854",
+        "received_at": "2026-11-30T06:12:35.796448Z",
+        "source_role": "existing_constraint",
+        "relevance_summary": "This boundary is directly relevant.",
+        "scope_relation": "It constrains the target adapter.",
+        "source_origin": "Committed source baseline.",
+        "baseline_provenance": {
+          "presence": "committed_snapshot",
+          "workspace_state_id": "workspace-spec-1"
+        },
+        "context_contract_version": 2
+      }
+    },
+    "fixture.receipt.final.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+      "status": 200,
+      "body": {
+        "receipt": {
+          "id": "code_receipt_1cf49917f2b44845bceb9569981c460d",
+          "request_id": "code_request_7ec25021a71046ee8f82fcb6c3130d80",
+          "board_id": "22419252-8ccc-4b2e-9bcf-55b8b9cb031d",
+          "subject_type": "spec",
+          "subject_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+          "subject_version": 1,
+          "attestor_actor_id": "bc3d0958-e9e2-46fe-b3d6-08b7ed7fb854",
+          "generation": 1,
+          "trust_level": "single_attestation",
+          "acceptance_status": "accepted",
+          "capabilities": [
+            "binary_detection",
+            "file_read",
+            "path_containment",
+            "revision_identity",
+            "secret_scan",
+            "source_identity",
+            "symlink_containment",
+            "workspace_fingerprint"
+          ],
+          "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+          "source_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "canonicalization_profile": "pulse-code-receipt-c14n-v1",
+          "limits_profile": "pulse-code-receipt-limits-v1",
+          "selector_scope_digest": "844c7b69b96fad1abc4b77fa20b1619ee8a708c38923fdef5b4b8ae66f46d6f8",
+          "declared_revision": "spec-1",
+          "workspace_state": {
+            "declared_revision": "spec-1",
+            "workspace_state_id": "workspace-spec-1",
+            "declared_dirty": false,
+            "observed_at": "2026-11-30T06:12:35.585908Z",
+            "reproducibility_claim": "committed",
+            "fingerprint_algorithm": "sha256",
+            "manifest_digest": "b3b8f2137c13df39cc4245be05bcf6bccae733f065d86cd17f5b688aae94b3fe",
+            "manifest_entry_count": 1
+          },
+          "omission_manifest": [],
+          "omission_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "omission_count": 0,
+          "tooling": {
+            "tool_id": "fixture-agent",
+            "tool_version": "1",
+            "method_id": "fixture"
+          },
+          "observed_at": "2026-11-30T06:12:35.585908Z",
+          "received_at": "2026-11-30T06:12:35.689310Z",
+          "expires_at": "2026-11-30T06:42:35.689310Z",
+          "observation_sha256": "ad8bdb21dab278c4109c606cdf493f385e20c6a2fb4d53bd592c96ec75954584",
+          "payload_sha256": "3b4a81e8f66d3653923794f943c35823f0f9984e9c49ff55f0d52a4bc79f3088",
+          "idempotency_key": "capture-spec-1",
+          "delivery_context": "greenfield",
+          "contextual_outcome": "evidence_applicable",
+          "context_contract_version": 2
+        },
+        "currentness": "revoked"
+      }
+    },
+    "target.get.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/implementation-targets/{target_id}",
+      "status": 200,
+      "body": {
+        "id": "implementation_target_51de3acbb4f64c54b7b0feff505313e9",
+        "board_id": "22419252-8ccc-4b2e-9bcf-55b8b9cb031d",
+        "card_id": "8de1c413-0a0f-59df-8efd-f6d4dbc83b43",
+        "source_ref": "source_482d812e3dd34bd9b58b828c3eb890ca",
+        "selector_kind": "file",
+        "relative_path_hint": "src/module.py",
+        "role": "modify",
+        "intent": "Maintain the smoke fixture note.",
+        "required": true,
+        "source_spec_version": 4,
+        "lifecycle_status": "active",
+        "revision": 1,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T06:12:37.705986Z",
+        "updated_at": "2026-11-30T06:12:37.705986Z"
+      }
+    },
+    "projection.key.assigned": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-traceability-projection",
+      "status": 200,
+      "body": {
+        "subject_type": "spec",
+        "subject_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+        "subject_version": 4,
+        "profile": "summary",
+        "context_scope": "default",
+        "source_refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "source_context": {
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+            "source_spec_version": 1
+          },
+          "investigation_outcome": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "evidence_applicable": null,
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_snapshot": null,
+        "current_source_context": null,
+        "refinement_source_compatibility": null,
+        "source_context_items": [],
+        "contextual_evidence_coverage": {
+          "total": 0,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 0,
+          "pending_ids": [],
+          "coverage_pct": null,
+          "projection_complete": true
+        },
+        "obligation_evidence_mappings": [],
+        "referenced_evidence_ids": [],
+        "gate_readiness": {
+          "mode": "advisory",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": true,
+          "passed": true,
+          "blockers": [],
+          "evidence_disposition_coverage": {
+            "total": 0,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 0,
+            "pending_ids": [],
+            "coverage_pct": 100.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "heads": [
+          {
+            "source_ref": "source_482d812e3dd34bd9b58b828c3eb890ca",
+            "generation": 1,
+            "current_receipt_id": "code_receipt_86193debccc74930a3a967047e74c794",
+            "state": "current",
+            "revision": 1
+          },
+          {
+            "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+            "generation": 1,
+            "current_receipt_id": "code_receipt_1cf49917f2b44845bceb9569981c460d",
+            "state": "current",
+            "revision": 1
+          }
+        ],
+        "evidence": [
+          {
+            "id": "code_evidence_079e7de406b644c1912f79784ce4d48d",
+            "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+            "parent_type": "spec",
+            "parent_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+            "parent_version": 1,
+            "evidence_type": "structure",
+            "selector_kind": "file",
+            "relative_path": "src/module.py",
+            "language": null,
+            "symbol_kind": null,
+            "qualified_symbol": null,
+            "attestation_state": "agent_attested",
+            "lifecycle_status": "revoked",
+            "supersedes_evidence_id": null,
+            "source_role": "existing_constraint",
+            "content_sha256": "9222c2a45e15c07ad15e9b0739f6265f28e74f8df4c21a6370d62dbb38cef725"
+          }
+        ],
+        "inherited_evidence_ids": [],
+        "direct_evidence_ids": [],
+        "links": [],
+        "dispositions": [
+          {
+            "id": "code_evidence_disposition_651eb62382f94b5f901f71540aec8c6b",
+            "evidence_id": "code_evidence_079e7de406b644c1912f79784ce4d48d",
+            "disposition": "not_relevant",
+            "active": false
+          }
+        ],
+        "targets": [
+          {
+            "id": "implementation_target_51de3acbb4f64c54b7b0feff505313e9",
+            "card_id": "8de1c413-0a0f-59df-8efd-f6d4dbc83b43",
+            "source_ref": "source_482d812e3dd34bd9b58b828c3eb890ca",
+            "selector_kind": "file",
+            "relative_path_hint": "src/module.py",
+            "language": null,
+            "symbol_kind": null,
+            "qualified_symbol": null,
+            "role": "modify",
+            "required": true,
+            "source_spec_version": 4,
+            "lifecycle_status": "active",
+            "revision": 1,
+            "current_resolution_id": null
+          }
+        ],
+        "target_spec_links": [],
+        "target_evidence_links": [],
+        "resolutions": [],
+        "overlaps": [],
+        "waivers": [],
+        "counts": {
+          "heads": 2,
+          "receipts": 2,
+          "evidence": 1,
+          "source_context_items": 0,
+          "links": 0,
+          "dispositions": 1,
+          "targets": 1,
+          "resolutions": 0,
+          "executions": 0,
+          "overlaps": 0,
+          "waivers": 0
+        },
+        "coverage": {
+          "total": 0,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 0,
+          "pending_ids": [],
+          "coverage_pct": 100.0,
+          "skipped": false
+        },
+        "target_coverage": {
+          "total": 0,
+          "covered": 0,
+          "pending": 0,
+          "pending_entity_ids": [],
+          "coverage_pct": 100.0
+        },
+        "resolution_freshness": {}
+      }
+    },
+    "projection.key.unassigned": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-traceability-projection",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "not_found",
+          "message": "Board not found",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "receipts.key.assigned": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-investigation-receipts",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "code_receipt_1cf49917f2b44845bceb9569981c460d",
+            "request_id": "code_request_7ec25021a71046ee8f82fcb6c3130d80",
+            "board_id": "22419252-8ccc-4b2e-9bcf-55b8b9cb031d",
+            "subject_type": "spec",
+            "subject_id": "0b8a6ffd-a41b-475c-a637-99d06f4bb44f",
+            "subject_version": 1,
+            "attestor_actor_id": "bc3d0958-e9e2-46fe-b3d6-08b7ed7fb854",
+            "generation": 1,
+            "trust_level": "single_attestation",
+            "acceptance_status": "accepted",
+            "capabilities": [
+              "binary_detection",
+              "file_read",
+              "path_containment",
+              "revision_identity",
+              "secret_scan",
+              "source_identity",
+              "symlink_containment",
+              "workspace_fingerprint"
+            ],
+            "source_ref": "source_c52d88d783634d67bbdb24fa9461e037",
+            "source_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "canonicalization_profile": "pulse-code-receipt-c14n-v1",
+            "limits_profile": "pulse-code-receipt-limits-v1",
+            "selector_scope_digest": "844c7b69b96fad1abc4b77fa20b1619ee8a708c38923fdef5b4b8ae66f46d6f8",
+            "declared_revision": "spec-1",
+            "workspace_state": {
+              "declared_revision": "spec-1",
+              "workspace_state_id": "workspace-spec-1",
+              "declared_dirty": false,
+              "observed_at": "2026-11-30T06:12:35.585908+00:00",
+              "reproducibility_claim": "committed",
+              "fingerprint_algorithm": "sha256",
+              "manifest_digest": "b3b8f2137c13df39cc4245be05bcf6bccae733f065d86cd17f5b688aae94b3fe",
+              "manifest_entry_count": 1
+            },
+            "omission_manifest": [],
+            "omission_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "omission_count": 0,
+            "tooling": {
+              "tool_id": "fixture-agent",
+              "tool_version": "1",
+              "method_id": "fixture"
+            },
+            "observed_at": "2026-11-30T06:12:35.585908+00:00",
+            "received_at": "2026-11-30T06:12:35.689310+00:00",
+            "expires_at": "2026-11-30T06:42:35.689310+00:00",
+            "observation_sha256": "ad8bdb21dab278c4109c606cdf493f385e20c6a2fb4d53bd592c96ec75954584",
+            "payload_sha256": "3b4a81e8f66d3653923794f943c35823f0f9984e9c49ff55f0d52a4bc79f3088",
+            "idempotency_key": "capture-spec-1",
+            "delivery_context": "greenfield",
+            "contextual_outcome": "evidence_applicable",
+            "context_contract_version": 2
+          }
+        ],
+        "limit": 50,
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "receipts.key.unassigned": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-investigation-receipts",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "not_found",
+          "message": "Board not found",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "execution.rest.agent": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    }
+  },
+  "identities": {
+    "22419252-8ccc-4b2e-9bcf-55b8b9cb031d": "board",
+    "4eacacf7-e0fb-442a-a02c-70af3596c777": "peer_board",
+    "0b8a6ffd-a41b-475c-a637-99d06f4bb44f": "spec",
+    "bc3d0958-e9e2-46fe-b3d6-08b7ed7fb854": "agent",
+    "code_request_7ec25021a71046ee8f82fcb6c3130d80": "spec-1.request",
+    "code_receipt_1cf49917f2b44845bceb9569981c460d": "spec-1.receipt",
+    "source_c52d88d783634d67bbdb24fa9461e037": "spec-1.source",
+    "code_evidence_079e7de406b644c1912f79784ce4d48d": "evidence",
+    "code_evidence_disposition_651eb62382f94b5f901f71540aec8c6b": "disposition",
+    "8de1c413-0a0f-59df-8efd-f6d4dbc83b43": "card",
+    "dfdf1ae0-ec58-4e1c-b876-f4f8cd085ae3": "target_agent",
+    "code_request_f7f3b571ae434967b86ec3270628dc88": "card-1.request",
+    "code_receipt_86193debccc74930a3a967047e74c794": "card-1.receipt",
+    "source_482d812e3dd34bd9b58b828c3eb890ca": "card-1.source",
+    "implementation_target_51de3acbb4f64c54b7b0feff505313e9": "target",
+    "code_receipt_revocation_d1ecf00316364b78a53a81a09a99a127": "revocation"
+  },
+  "checks": {
+    "projection.final.restart": true,
+    "receipts.final.restart": true,
+    "fixture.evidence.final.restart": true,
+    "fixture.receipt.final.restart": true,
+    "target.get.restart": true
+  }
+}

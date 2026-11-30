@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from lite_operational_gate_inventory import RECEIPT_CONTENT_PAIRED_EVIDENCE
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -262,16 +262,38 @@ def verify_code_traceability_rest(root, routes, entries, matrix, *, verify_artif
     if verify_artifacts:
         for runner in report["runners"]:
             verify_file(root, runner)
+        replay = report.get("qualified_replay")
+        tests = report["installed_tests"]
+        junit, route_observations = tests["junit"], tests["route_observations"]
+        if replay:
+            for runner in replay["runners"]:
+                verify_file(root, runner)
+            plan = verify_replayed_test_plan(
+                root, replay["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            require(plan == tests["suites"], "The installed traceability test selection changed")
+            for name, label in (("installed", "observed"), ("execution", "route_observations")):
+                observation = json.loads(verify_file(root, replay[label]).read_bytes())
+                require(observation["exit"] == 0 and observation["suite"] == plan[name],
+                        f"The observed traceability suite changed: {name}")
+            executions = observe_junit(verify_file(root, replay["execution_junit"]))
+            require(Counter(result for outcomes in executions.values() for result in outcomes) == {"passed": 2},
+                    "The execution dispatch probes did not both pass")
+            require(replay["observations"].keys() == report["editions"].keys(),
+                    "The traceability replay omitted an installed edition")
+            junit, route_observations = replay["junit"], replay["route_observations"]
         for edition, proofs in report["editions"].items():
+            captures = replay["observations"][edition] if replay else proofs
             initial, restarted = (
-                json.loads(verify_file(root, proofs[key]).read_bytes()) for key in ("initial", "restart")
+                json.loads(verify_file(root, captures[key]).read_bytes()) for key in ("initial", "restart")
             )
             if edition_observation(initial, restarted, lite=edition == "lite") != proofs["result"]:
                 raise ValueError(f"Traceability observations changed in {edition}")
-        observed = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
+        observed = observe_junit(verify_file(root, junit))
         require(Counter(result for outcomes in observed.values() for result in outcomes)
                 == {"passed": report["installed_tests"]["passed"]}, "Installed traceability test results differ")
-        dispatches = json.loads(verify_file(root, report["installed_tests"]["route_observations"]).read_bytes())
+        dispatches = json.loads(verify_file(root, route_observations).read_bytes())
         positive_execution = {
             test for test, calls in dispatches["cases"].items()
             if any(call["operation"] == EXECUTION and call["status"] == 200 for call in calls)

@@ -59,6 +59,19 @@
     "route_observations": {
       "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/execution/observed.json",
       "sha256": "968a70819f901936fcf9f6aae8a80b3ab1de54adbb6a9748d4bfa678a6d79b58"
+    },
+    "suites": {
+      "installed": [
+        "test_code_traceability_rest.py",
+        "test_code_traceability_persistence.py",
+        "test_human_task_submission_route.py",
+        "test_human_task_submissions.py",
+        "test_spec_planning_code_evidence_parity.py",
+        "test_native_target_overlap_projection.py"
+      ],
+      "execution": [
+        "test_code_traceability_rest.py::test_saved_board_code_traceability_controls_card_completion"
+      ]
     }
   },
   "editions": {
@@ -135,6 +148,68 @@
         "projected_head_state": "current",
         "target_execution_agent_http": 403
       }
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/code-traceability-rest-replay/drive.py",
+        "sha256": "77d44cced9dd967dd145986bbed3eb2e880e931eb8cf030cd3f233ad5c056065"
+      },
+      {
+        "path": "inventory/evidence/code-traceability-rest-replay/seed.py",
+        "sha256": "9e3f04bc18db8ce26a82ddb0ca50e0d4ec5da69a4dbcd06eb8ef99af030803be"
+      },
+      {
+        "path": "inventory/evidence/code-traceability-rest-replay/observe.py",
+        "sha256": "0bff538af41f12d401a45b8417595cf93dae437757705f7b35fce7e43406b955"
+      },
+      {
+        "path": "inventory/evidence/code-traceability-rest-replay/observe-execution.py",
+        "sha256": "29a836e74e1a842430c8c87b50103c33c9d1f5e4262f2257ed68f775a9813594"
+      }
+    ],
+    "observations": {
+      "tagged": {
+        "initial": {
+          "path": "inventory/evidence/code-traceability-rest-replay/tagged/initial.json",
+          "sha256": "b70a221f6687cefb4226180b1dd68fcbc6288b49a1cc25d5298df4169811e2ae"
+        },
+        "restart": {
+          "path": "inventory/evidence/code-traceability-rest-replay/tagged/restart.json",
+          "sha256": "5c87bb890294f856798bec5eb921905de62122580883bc10d88b8e80134586dc"
+        }
+      },
+      "lite": {
+        "initial": {
+          "path": "inventory/evidence/code-traceability-rest-replay/lite/initial.json",
+          "sha256": "c159863815000abb8d888c65dfe5a28060434efbcc8869448bcaa2f4dd7127a7"
+        },
+        "restart": {
+          "path": "inventory/evidence/code-traceability-rest-replay/lite/restart.json",
+          "sha256": "7de90f914c0745767364119357b1bdf983daf3a83991aae1d6dd5bf6e22d93f2"
+        }
+      }
+    },
+    "selection": {
+      "path": "inventory/evidence/code-traceability-rest-replay/selection.json",
+      "sha256": "0aead299c72ec1ecddad3312c7161a209c970bae3ca3580babcac755608f1572"
+    },
+    "junit": {
+      "path": "inventory/evidence/code-traceability-rest-replay/installed/junit.xml",
+      "sha256": "8fb440105f537b3183045ba8c735e4564f57a21cb0ef919ff3f24ded47696f2a"
+    },
+    "observed": {
+      "path": "inventory/evidence/code-traceability-rest-replay/installed/observed.json",
+      "sha256": "5bc6684416d13f0a7596864cef6ed2a5132fb6da2d5d5859914f1b9308bde22e"
+    },
+    "execution_junit": {
+      "path": "inventory/evidence/code-traceability-rest-replay/execution/junit.xml",
+      "sha256": "c39afde72d8c738429a6b9c40bd0e743e7ab528378b6c7a9c9ca4f03b6ce4f9d"
+    },
+    "route_observations": {
+      "path": "inventory/evidence/code-traceability-rest-replay/execution/observed.json",
+      "sha256": "0122654535ceaacc7db8109afcafa52f171785f027212dcf45b1b2d55215a798"
     }
   }
 }
