@@ -2,6 +2,7 @@
 
 from collections import Counter
 from datetime import datetime
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -378,6 +379,78 @@ def verify_populated_graph_replay(root, replay):
     return replay["observations"]
 
 
+def settled_inventory_summary(initial, warmed):
+    require(initial["original_stores_used"] is False and warmed["original_stores_used"] is False
+            and initial["settings"] == {"graph_embedding_mode": "stub", "cleanup_enabled": False,
+                                        "injected_probe_changes": False}
+            and initial["phases"].keys() == {"before_restart", "after_restart"}
+            and warmed["board"] == initial["board"]
+            and warmed["warmups"] == {"global_search": 200, "stats": 200, "graph": 200},
+            "The settled inventory replay used an unexpected fixture or warm-up")
+    stable = {"integrity": "ok", "spec": [[initial["spec_id"], "Settled inventory reference", "draft", 1]],
+              "queue": []}
+    graph_id = warmed["graph_id"]
+    samples = {}
+    for phase, value in initial["phases"].items():
+        require(value["relational"] == stable and value["graph_id"] == graph_id
+                and len(value["attempts"]) == 4, f"The settled fixture changed at {phase}")
+        for entry in value["attempts"]:
+            require(entry["graph"]["node"] == graph_id and entry["graph"]["node_count"] >= 2
+                    and entry["graph"]["edge_read_status"] == "ok" and entry["stats"]["entity_count"] > 0
+                    and entry["health"]["materialization_state"] == "materialized",
+                    f"The settled graph was not materialized at {phase}")
+        samples[phase] = value["attempts"]
+    require(warmed["relational"] == stable and 2 <= len(warmed["attempts"]) <= 10,
+            "The settled fixture changed during the warm-up")
+    samples["cold_followup"] = [warmed["cold"]]
+    samples["warmed_followup"] = warmed["attempts"]
+    dispositions = {}
+    successful_payloads = []
+    for phase, rows in samples.items():
+        statuses = []
+        digest_reasons = []
+        for row in rows:
+            inventory = row["inventory"]
+            status, body = inventory["status"], inventory["body"]
+            statuses.append(status)
+            diagnostic = row["health"]["probe_diagnostics"]["digest_layer_parity"]
+            digest_reasons.append(diagnostic["reason"])
+            if status == 200:
+                require(body["board_id"] == initial["board"] and body["read_only"] is True
+                        and body["kg_projection_available"] is True and body["graph_layer"] == "canonical"
+                        and body["artifacts"] == [] and all(value == 0 for value in body["totals"].values()),
+                        f"Unexpected populated-graph inventory payload at {phase}")
+                require(datetime.fromisoformat(body["generated_at"]).utcoffset() is not None,
+                        f"Missing inventory timestamp at {phase}")
+                successful_payloads.append({key: value for key, value in body.items() if key not in {"board_id", "generated_at"}})
+            else:
+                require(status == 503 and body["detail"]["error"] == "kg_metric_unavailable",
+                        f"Unexpected settled inventory rejection at {phase}")
+        dispositions[phase] = {"inventory_http": statuses, "digest_probe_reasons": digest_reasons}
+    require(not successful_payloads or all(body == successful_payloads[0] for body in successful_payloads),
+            "Successful inventory readbacks changed the observed payload")
+    return {"attempts": dispositions, "successes": len(successful_payloads),
+            "successful_payload": successful_payloads[0] if successful_payloads else None}
+
+
+def verify_settled_inventory_replay(root, replay, populated):
+    for runner in replay["runners"]:
+        verify_file(root, runner)
+    require(replay["editions"].keys() == replay["observations"].keys() == {"baseline", "lite"}
+            and replay["source_commit"] == populated["lite_source_commit"]
+            and replay["installations"] == populated["installations"],
+            "The settled inventory replay omitted an edition or used different installations")
+    for edition, proofs in replay["editions"].items():
+        require(all(verify_file(root, proofs[label]).read_text().strip() == "0"
+                    for label in ("initial_exit", "warm_exit")),
+                f"The {edition} settled inventory runner did not finish")
+        initial = json.loads(gzip.decompress(verify_file(root, proofs["initial"]).read_bytes()))
+        warmed = json.loads(gzip.decompress(verify_file(root, proofs["warm"]).read_bytes()))
+        require(settled_inventory_summary(initial, warmed) == replay["observations"][edition],
+                f"The {edition} settled inventory observations changed")
+    return replay["observations"]
+
+
 def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_artifacts):
     evidence = Path("inventory/r5-cognitive-inventory-rest-replay.json")
     report = json.loads((root / evidence).read_bytes())
@@ -455,6 +528,9 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
             root, report["current_materialized_diagnostic"], report["tagged_wheels"], verify_artifacts=verify_artifacts,
         ),
         "populated_graph": verify_populated_graph_replay(root, report["populated_graph"]),
+        "settled_materialized_graph": verify_settled_inventory_replay(
+            root, report["settled_materialized_graph"], report["populated_graph"],
+        ),
         "remaining_contract_only_operations": sum(
             key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
             for key, entry in entries.items()

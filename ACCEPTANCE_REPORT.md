@@ -8,7 +8,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
-| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. A fresh installed run passed the same 12 writer-adapter tests in each edition and verified five delegated Core cases. | Obtain successful replays for the four inherited REST failures and qualify the cognitive inventory read with a materialized graph. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
+| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. A fresh installed run passed the same 12 writer-adapter tests in each edition and verified five delegated Core cases. Lite returned two successful reads of the materialized cognitive inventory before restart. | Obtain successful replays for the four inherited REST failures and qualify repeatable cognitive inventory reads after restart. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. Installed replays confirmed selected policy effects after restart. | Verify the effect of the remaining editable gates after restart. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
 | A62 · Partial | Paired installed tests reproduced both inherited UI behaviors. | Decide how to handle focus when opening or cancelling investigation receipt revocation and the URL when closing the Cognitive Action Center from KG Health. Complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
@@ -8171,8 +8171,8 @@ The fresh replay reproduced all 22 query results, the pre-lease deadline
 stack and all five inventory denials in each edition. It used a Story
 wheel rebuilt from the recorded source commit and verified all 1,489
 installed Lite members. The rebuilt archive has its own digest. All 20
-focused cognitive and graph-health source tests passed again. Positive
-inventory of a materialized graph remains unverified.
+focused cognitive and graph-health source tests passed again. That
+recorded run returned HTTP 503 for all materialized inventory reads.
 
 The current installed Community and Lite wheels were also checked with
 nonempty graphs. Both accepted all three Spec dependencies and returned
@@ -8187,6 +8187,20 @@ integrity checks.
 The default CI inventory check reads the committed endpoint matrix and
 the paired graph observations. It rejects an altered endpoint result or
 inventory status even when the replacement artifact checksum matches.
+
+The settled-queue replay used a materialized graph with one draft Spec
+and verified that its graph identity and empty consolidation queue
+survived restart. Lite returned HTTP 200 on two of 19 reads, both before
+restart when digest parity was available. Community returned HTTP 503
+on all 19 reads. All 15 reads after restart returned HTTP 503 in each
+edition, even with successful native Global Search, Grafx stats and
+subgraph calls. In both editions, the diagnostic immediately preceding
+the rejected inventory requests reported a failed Global Discovery
+read, unavailable Board layer metadata or an exhausted probe budget.
+Both successful Lite reads returned a read-only inventory with no
+cognitive artifacts for the draft fixture. The use case, parity builder,
+digest input collector and probe budgets match the pinned Core after
+namespace relocation.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
 
 ### Excalidraw import keyboard navigation

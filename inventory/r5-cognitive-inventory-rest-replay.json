@@ -693,5 +693,270 @@
         "cognitive_inventory_http": 503
       }
     }
+  },
+  "settled_materialized_graph": {
+    "scope": "Compare empty-queue materialized graph reads from the tagged Community and current installed Lite on disposable Boards. Native warm-up routes and default probe timings were used.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "installations": {
+      "tagged": {
+        "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "lite": {
+        "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      }
+    },
+    "probe_source": {
+      "tagged_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "declarations_equal_after_m01": {
+        "application/use_cases/operational_rest.py": {
+          "symbols": [
+            "GetCognitiveEffectivenessInventoryUseCase"
+          ],
+          "tagged_blob": "16c761f8a72c59f17c318c5db8954c0bd9b47401",
+          "lite_blob": "98bb500d0ef98aad81bcac4d3ba7f765c93a993c"
+        },
+        "services/kg_health_service.py": {
+          "symbols": [
+            "_build_parity_health_snapshot"
+          ],
+          "tagged_blob": "929c18d4f5e7bfd2f78434cacfd11581551b4ee8",
+          "lite_blob": "f5543e1b6ae6b72e2982f35299639bc8fef666ef"
+        },
+        "kg/global_discovery/layer_parity.py": {
+          "symbols": [
+            "collect_digest_layer_mismatch_inputs"
+          ],
+          "tagged_blob": "9f6759c92b7e91abc1856931f5b889b6824a7a0a",
+          "lite_blob": "e0fb978a1555609ae91b9888ec218fb745478938"
+        }
+      },
+      "unchanged_probe_budgets_seconds": {
+        "_HEALTH_PROBE_BUDGET_S": 0.35,
+        "_HEALTH_PARITY_PROBE_BUDGET_S": 0.3
+      }
+    },
+    "runners": [
+      {
+        "path": "inventory/evidence/settled-cognitive-inventory/replay.py",
+        "sha256": "79b314c76ef9003be884e344d01675e3c9a43dae2ea1bfc85d0cddd27fec2e22"
+      },
+      {
+        "path": "inventory/evidence/settled-cognitive-inventory/warm-settled.py",
+        "sha256": "92585728c218dfb37b55981947487fa3e9035744094bee7f6701f72ad4a5c6f0"
+      }
+    ],
+    "editions": {
+      "baseline": {
+        "initial": {
+          "path": "inventory/evidence/settled-cognitive-inventory/baseline-initial.json.gz",
+          "sha256": "f3e3282ab930d2d0b71939b5b6a54bd205d380b69ebf3c429f03e8f97175824f"
+        },
+        "warm": {
+          "path": "inventory/evidence/settled-cognitive-inventory/baseline-warm.json.gz",
+          "sha256": "526e84f6dc6f9efadfb52324f7f1ba2b80309b8480c8c219d494cc4b8a84b0d5"
+        },
+        "initial_exit": {
+          "path": "inventory/evidence/settled-cognitive-inventory/baseline-initial.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "warm_exit": {
+          "path": "inventory/evidence/settled-cognitive-inventory/baseline-warm.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      },
+      "lite": {
+        "initial": {
+          "path": "inventory/evidence/settled-cognitive-inventory/lite-initial.json.gz",
+          "sha256": "f752a433425310e6d4bd166d2cb9850759903a2a85d1157149e7e4f588b8e96e"
+        },
+        "warm": {
+          "path": "inventory/evidence/settled-cognitive-inventory/lite-warm.json.gz",
+          "sha256": "c1fa6eb9d30beb553af2e08ede2dcde60523cf76db64cb345c6bfc8f7fc79dfa"
+        },
+        "initial_exit": {
+          "path": "inventory/evidence/settled-cognitive-inventory/lite-initial.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "warm_exit": {
+          "path": "inventory/evidence/settled-cognitive-inventory/lite-warm.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "observations": {
+      "baseline": {
+        "attempts": {
+          "before_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              503
+            ],
+            "digest_probe_reasons": [
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable"
+            ]
+          },
+          "after_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              503
+            ],
+            "digest_probe_reasons": [
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed"
+            ]
+          },
+          "cold_followup": {
+            "inventory_http": [
+              503
+            ],
+            "digest_probe_reasons": [
+              "probe_budget_exceeded"
+            ]
+          },
+          "warmed_followup": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503
+            ],
+            "digest_probe_reasons": [
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed"
+            ]
+          }
+        },
+        "successes": 0,
+        "successful_payload": null
+      },
+      "lite": {
+        "attempts": {
+          "before_restart": {
+            "inventory_http": [
+              503,
+              503,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "ok",
+              "ok"
+            ]
+          },
+          "after_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              503
+            ],
+            "digest_probe_reasons": [
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed"
+            ]
+          },
+          "cold_followup": {
+            "inventory_http": [
+              503
+            ],
+            "digest_probe_reasons": [
+              "probe_budget_exceeded"
+            ]
+          },
+          "warmed_followup": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503
+            ],
+            "digest_probe_reasons": [
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed",
+              "global_discovery_read_failed"
+            ]
+          }
+        },
+        "successes": 2,
+        "successful_payload": {
+          "read_only": true,
+          "graph_layer": "canonical",
+          "artifact_filter": null,
+          "kg_projection_available": true,
+          "cognitively_effective": true,
+          "effectiveness_blockers": [],
+          "totals": {
+            "extracted_candidate": 0,
+            "persisted_or_consolidated": 0,
+            "dlq": 0,
+            "skipped": 0,
+            "no_action_required": 0,
+            "not_applicable": 0,
+            "no_material": 0,
+            "extractor_triggered_but_not_persisted": 0,
+            "attempted": 0
+          },
+          "cognitive_graph": {
+            "node_type_counts": {
+              "Decision": 0,
+              "Alternative": 0,
+              "Assumption": 0,
+              "Learning": 0
+            },
+            "edge_type_counts": {
+              "relates_to": 0,
+              "validates": 0,
+              "supersedes": 0,
+              "contradicts": 0,
+              "derives_from": 0,
+              "depends_on": 0
+            }
+          },
+          "artifacts": []
+        }
+      }
+    }
   }
 }
