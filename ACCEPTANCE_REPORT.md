@@ -10268,4 +10268,23 @@ registration and an incorrect output-module classification.
 [Renderer inventory](inventory/r5-tagged-ui-renderers.json) ·
 [Tagged rebuild](inventory/r5-ui-bundle-module-verification.json).
 
+### JSX values and remaining source references
+
+The pinned scan traced JSX values through selected object members, inline
+map callbacks and helper return values. This linked sixteen more
+declarations, including status icons, onboarding steps, resource state
+icons and presentation helpers. The source graph reaches 493 of 526
+renderers. Another 26 declarations belong to files outside the tagged
+rebuild's output chunks.
+
+For the seven remaining chunk-assigned declarations, the inventory
+records the resolved references. Share Board and the standalone Waiver
+Request export have barrel exports and paired source-fixture evidence.
+Delivery Evidence and Quality Gate Preview are source entrypoints with
+local child renderers. The recorded references describe the pinned
+application source and exclude test harness call sites.
+Five retained frontend test suites passed all 67 cases.
+[Renderer inventory](inventory/r5-tagged-ui-renderers.json) ·
+[Overlay source fixtures](inventory/r5-unmounted-overlay-verification.json).
+
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).

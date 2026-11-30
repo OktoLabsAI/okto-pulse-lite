@@ -1,7 +1,7 @@
 {
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "scope": "Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths start at the inventoried screens or the React mount and include explicit React Flow node registrations and the Knowledge Graph Help body registry. These source paths describe wiring. Capture bindings record observed browser states.",
+  "scope": "Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths include the inventoried screens, the React mount, explicit React Flow and Graph Help registries, and statically resolved JSX value reads. Capture bindings record observed browser states.",
   "counts": {
     "renderers": 526,
     "with_primary_capture": 146,
@@ -15,7 +15,8 @@
     "application_mounts": 1,
     "react_flow_node_bindings": 1,
     "graph_help_registries": 1,
-    "without_application_path": 49
+    "jsx_value_bindings": 19,
+    "without_application_path": 33
   },
   "mounts": [
     {
@@ -45,32 +46,189 @@
     "line": 104,
     "column": 15
   },
+  "jsx_value_bindings": [
+    {
+      "owner": "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818",
+      "renderer": "ui_components:community:frontend/src/components/help/HelpPanel.tsx#<module>::1",
+      "path": "frontend/src/components/help/HelpPanel.tsx",
+      "git_blob": "ed907ad643468517680c8659579988169407c2fc",
+      "line": 1904,
+      "column": 56,
+      "expression": "section.icon"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
+      "renderer": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#ACTION_PRESENTATION::573",
+      "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+      "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "line": 869,
+      "column": 13,
+      "expression": "presentation.icon"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/shared/PulseToaster.tsx#PulseToastCard:PulseToastCard:135",
+      "renderer": "ui_components:community:frontend/src/components/shared/PulseToaster.tsx#<module>::1",
+      "path": "frontend/src/components/shared/PulseToaster.tsx",
+      "git_blob": "32b35e5430a70113944a82ce3017844b5cc0ac7a",
+      "line": 222,
+      "column": 12,
+      "expression": "tone.icon"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageNode:LineageNode:190",
+      "renderer": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#<module>::1",
+      "path": "frontend/src/components/traceability/LineageGraphModal.tsx",
+      "git_blob": "26e0a7682811093039f9ac135e80863736c28bac",
+      "line": 230,
+      "column": 12,
+      "expression": "nodeIcon(node.entity_type)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902",
+      "renderer": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#<module>::1",
+      "path": "frontend/src/components/traceability/LineageGraphModal.tsx",
+      "git_blob": "26e0a7682811093039f9ac135e80863736c28bac",
+      "line": 1418,
+      "column": 24,
+      "expression": "nodeIcon(selectedNode.entity_type)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#ResourceGateSummary:ResourceGateSummary:68",
+      "renderer": "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#RESOURCE_ICONS::27",
+      "path": "frontend/src/components/resources/ResourceGateSummary.tsx",
+      "git_blob": "67876bb95cd5a330e48a639bad85267487372f6f",
+      "line": 187,
+      "column": 78,
+      "expression": "RESOURCE_ICONS[resourceType]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#ResourceGateSummary:ResourceGateSummary:68",
+      "renderer": "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#STATE_META::33",
+      "path": "frontend/src/components/resources/ResourceGateSummary.tsx",
+      "git_blob": "67876bb95cd5a330e48a639bad85267487372f6f",
+      "line": 200,
+      "column": 22,
+      "expression": "meta.icon"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
+      "renderer": "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#STATUS_ICON::116",
+      "path": "frontend/src/components/ideations/IdeationModal.tsx",
+      "git_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
+      "line": 1312,
+      "column": 16,
+      "expression": "STATUS_ICON[ideation.status]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
+      "renderer": "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_ICON::44",
+      "path": "frontend/src/components/ideations/IdeationsPanel.tsx",
+      "git_blob": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+      "line": 300,
+      "column": 24,
+      "expression": "STATUS_ICON[ideation.status]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
+      "renderer": "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#STATUS_ICON::120",
+      "path": "frontend/src/components/refinements/RefinementModal.tsx",
+      "git_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
+      "line": 1377,
+      "column": 16,
+      "expression": "STATUS_ICON[refinement.status]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureWorkspace::397",
+      "renderer": "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#<module>::1",
+      "path": "frontend/src/components/specs/ProjectStructureTab.tsx",
+      "git_blob": "0d06aded8f5cfbc6fa4c6035ef5974f45167585f",
+      "line": 1075,
+      "column": 87,
+      "expression": "nodeIcon(node.kind)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureProjectionPanel:ProjectStructureProjectionPanel:1347",
+      "renderer": "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#<module>::1",
+      "path": "frontend/src/components/specs/ProjectStructureTab.tsx",
+      "git_blob": "0d06aded8f5cfbc6fa4c6035ef5974f45167585f",
+      "line": 1404,
+      "column": 53,
+      "expression": "nodeIcon(item.node.kind)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+      "renderer": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_ICON::211",
+      "path": "frontend/src/components/specs/SpecModal.tsx",
+      "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+      "line": 2238,
+      "column": 16,
+      "expression": "STATUS_ICON[spec.status]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
+      "renderer": "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_ICON::44",
+      "path": "frontend/src/components/refinements/RefinementsPanel.tsx",
+      "git_blob": "726faab6c41f4646b246b7881cda3b5b945b905d",
+      "line": 309,
+      "column": 30,
+      "expression": "STATUS_ICON[refinement.status]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111",
+      "renderer": "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_ICON::91",
+      "path": "frontend/src/components/specs/SpecsPanel.tsx",
+      "git_blob": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+      "line": 445,
+      "column": 26,
+      "expression": "STATUS_ICON[spec.status]"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#SpecDetailView::327",
+      "renderer": "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#<module>::1",
+      "path": "frontend/src/components/analytics/EntityDetail.tsx",
+      "git_blob": "da5cc5e5d12a9e503e8fdf1cdbe2b690411308bd",
+      "line": 373,
+      "column": 16,
+      "expression": "statusBadge(data.status)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#IdeationDetailView::957",
+      "renderer": "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#<module>::1",
+      "path": "frontend/src/components/analytics/EntityDetail.tsx",
+      "git_blob": "da5cc5e5d12a9e503e8fdf1cdbe2b690411308bd",
+      "line": 986,
+      "column": 16,
+      "expression": "statusBadge(data.status)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#RefinementDetailView::1036",
+      "renderer": "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#<module>::1",
+      "path": "frontend/src/components/analytics/EntityDetail.tsx",
+      "git_blob": "da5cc5e5d12a9e503e8fdf1cdbe2b690411308bd",
+      "line": 1044,
+      "column": 16,
+      "expression": "statusBadge(data.status)"
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#QuickStartSlide:QuickStartSlide:53",
+      "renderer": "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#STEPS::9",
+      "path": "frontend/src/components/onboarding/QuickStartSlide.tsx",
+      "git_blob": "c91a162756c1bb2fde484e20f6646510100723c0",
+      "line": 77,
+      "column": 18,
+      "expression": "step.title"
+    }
+  ],
   "unlinked_by_module_assignment": {
     "report": "r5-ui-bundle-module-verification.json",
     "in_rebuilt_chunks": [
-      "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#<module>::1",
       "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidencePanel:DeliveryEvidencePanel:33",
       "ui_components:community:frontend/src/components/code-traceability/DeliverySummaryPanel.tsx#DeliverySummaryPanel:DeliverySummaryPanel:19",
-      "ui_components:community:frontend/src/components/help/HelpPanel.tsx#<module>::1",
-      "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#STATUS_ICON::116",
-      "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_ICON::44",
       "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20",
-      "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#Pill::45",
-      "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#STEPS::9",
-      "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#ACTION_PRESENTATION::573",
       "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394",
       "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#GateIcon::31",
       "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewCard:QualityGatePreviewCard:41",
-      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115",
-      "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#STATUS_ICON::120",
-      "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_ICON::44",
-      "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#RESOURCE_ICONS::27",
-      "ui_components:community:frontend/src/components/resources/ResourceGateSummary.tsx#STATE_META::33",
-      "ui_components:community:frontend/src/components/shared/PulseToaster.tsx#<module>::1",
-      "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#<module>::1",
-      "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_ICON::211",
-      "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_ICON::91",
-      "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#<module>::1"
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115"
     ],
     "outside_rebuilt_chunks": [
       "ui_components:community:frontend/src/components/code-traceability/CardProgressHistory.tsx#CardProgressHistory:CardProgressHistory:6",
@@ -99,7 +257,94 @@
       "ui_components:community:frontend/src/components/shared/ValidationGateOverride.tsx#ValidationGateOverride:ValidationGateOverride:29",
       "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#ArchitectureCandidatesPanel:ArchitectureCandidatesPanel:67",
       "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#CandidateDetails::27"
-    ]
+    ],
+    "in_rebuilt_source_references": {
+      "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidencePanel:DeliveryEvidencePanel:33": [],
+      "ui_components:community:frontend/src/components/code-traceability/DeliverySummaryPanel.tsx#DeliverySummaryPanel:DeliverySummaryPanel:19": [
+        {
+          "kind": "import",
+          "path": "frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx",
+          "git_blob": "c50008e81770aebf3ea7b55fa10b0863f527137a",
+          "line": 17,
+          "column": 10,
+          "identifier": "DeliverySummaryPanel"
+        },
+        {
+          "kind": "reference",
+          "path": "frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx",
+          "git_blob": "c50008e81770aebf3ea7b55fa10b0863f527137a",
+          "line": 35,
+          "column": 11,
+          "identifier": "DeliverySummaryPanel"
+        }
+      ],
+      "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20": [
+        {
+          "kind": "export",
+          "path": "frontend/src/components/layout/index.ts",
+          "git_blob": "b849277af0ff8a2401adcb68ab856f5e4abf0f50",
+          "line": 9,
+          "column": 10,
+          "identifier": "ShareBoardModal"
+        }
+      ],
+      "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394": [
+        {
+          "kind": "export",
+          "path": "frontend/src/components/policy-compliance/index.ts",
+          "git_blob": "14aafcf42462d7beb5380bd9ace2b134fd9b5e49",
+          "line": 20,
+          "column": 3,
+          "identifier": "PolicyWaiverRequestDialog"
+        }
+      ],
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#GateIcon::31": [
+        {
+          "kind": "reference",
+          "path": "frontend/src/components/quality/QualityGatePreview.tsx",
+          "git_blob": "f561cb9cab9fed23fc2006cfcbec424132160812",
+          "line": 65,
+          "column": 12,
+          "identifier": "GateIcon"
+        }
+      ],
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewCard:QualityGatePreviewCard:41": [
+        {
+          "kind": "reference",
+          "path": "frontend/src/components/quality/QualityGatePreview.tsx",
+          "git_blob": "f561cb9cab9fed23fc2006cfcbec424132160812",
+          "line": 191,
+          "column": 11,
+          "identifier": "QualityGatePreviewCard"
+        },
+        {
+          "kind": "export",
+          "path": "frontend/src/components/quality/index.ts",
+          "git_blob": "21ee5f93cf27760bc8d7bae20369dcd7b53bd2d1",
+          "line": 1,
+          "column": 10,
+          "identifier": "QualityGatePreviewCard"
+        }
+      ],
+      "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115": [
+        {
+          "kind": "export",
+          "path": "frontend/src/components/quality/QualityGatePreview.tsx",
+          "git_blob": "f561cb9cab9fed23fc2006cfcbec424132160812",
+          "line": 194,
+          "column": 16,
+          "identifier": "QualityGatePreviewPanel"
+        },
+        {
+          "kind": "export",
+          "path": "frontend/src/components/quality/index.ts",
+          "git_blob": "21ee5f93cf27760bc8d7bae20369dcd7b53bd2d1",
+          "line": 1,
+          "column": 34,
+          "identifier": "QualityGatePreviewPanel"
+        }
+      ]
+    }
   },
   "declarations": {
     "ui_components:community:frontend/src/App.tsx#App::154": {
@@ -472,7 +717,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -3113,7 +3358,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -3330,7 +3575,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -3510,7 +3755,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -6210,7 +6455,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [
         "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#STEPS::9"
       ],
@@ -6246,7 +6491,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": [
         "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#Pill::45"
@@ -6850,7 +7095,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -7507,7 +7752,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -7680,7 +7925,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -7799,7 +8044,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -7833,7 +8078,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -8473,7 +8718,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -9216,7 +9461,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -9980,7 +10225,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -10251,7 +10496,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },
@@ -10580,7 +10825,7 @@
       "primary_capture": null,
       "additional_capture_count": 0,
       "direct_screen_path": false,
-      "application_path": false,
+      "application_path": true,
       "callers": [],
       "children": []
     },

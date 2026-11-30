@@ -2666,20 +2666,24 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
         if role != "component" and not primary:
             counts[f"missing_{role}_capture"] += 1
 
-    def source_at(site, identity):
-        row = ui[identity]
+    source_cache = {}
+
+    def source_at(site, row):
         require_fields("Tagged renderer host source", site, {"path": row["path"], "git_blob": row["git_blob"]})
-        source = git("show", f"{captures['baseline_commit']}:{site['path']}").decode("utf-8")
+        path = site["path"]
+        if path not in source_cache:
+            source_cache[path] = git("show", f"{captures['baseline_commit']}:{path}").decode("utf-8")
+        source = source_cache[path]
         lines = source.splitlines()
         line, column = site["line"], site["column"]
         if not (1 <= line <= len(lines) and 1 <= column <= len(lines[line - 1])):
-            raise ValueError(f"Invalid tagged renderer host location: {identity}")
+            raise ValueError(f"Invalid tagged renderer source location: {path}:{line}:{column}")
         return source, lines[line - 1][column - 1:]
 
     mount_id = "ui_components:community:frontend/src/main.tsx#<module>::1"
     same_ids("Tagged React mounts", (mount_id,), (site["declaration"] for site in report["mounts"]))
     mount, = report["mounts"]
-    _, source_line = source_at(mount, mount_id)
+    _, source_line = source_at(mount, ui[mount_id])
     if not source_line.startswith("createRoot(") or ".render(" not in source_line:
         raise ValueError("The tagged application mount does not call React render")
 
@@ -2689,7 +2693,7 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
         owner, renderer = site["owner"], site["renderer"]
         if owner not in declarations or renderer not in declarations or owner == renderer:
             raise ValueError("Invalid tagged React Flow renderer binding")
-        source, source_line = source_at(site, owner)
+        source, source_line = source_at(site, ui[owner])
         entry = rf'{re.escape(site["node_type"])}\s*:\s*{re.escape(ui[renderer]["symbol"])}\b'
         if not source_line.startswith("<ReactFlow") or not re.search(entry, source):
             raise ValueError("The tagged React Flow node binding differs from its source")
@@ -2701,10 +2705,20 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
     if (owner not in declarations or renderer not in declarations or ui[owner]["symbol"] != "KGHelpModal"
             or ui[renderer]["symbol"] != "KG_HELP_SECTIONS"):
         raise ValueError("Invalid tagged Knowledge Graph Help body registry")
-    _, source_line = source_at(content, owner)
+    _, source_line = source_at(content, ui[owner])
     if not source_line.startswith("current.body.node"):
         raise ValueError("Invalid tagged Knowledge Graph Help body slot")
     host_children[owner].add(renderer)
+    value_pairs = set()
+    for site in report["jsx_value_bindings"]:
+        owner, renderer = site["owner"], site["renderer"]
+        if owner not in declarations or renderer not in declarations or owner == renderer:
+            raise ValueError("Invalid tagged JSX value owner or renderer")
+        _, line = source_at(site, ui[owner])
+        if (owner, renderer) in value_pairs or not line.startswith(site["expression"].splitlines()[0]):
+            raise ValueError(f"Invalid tagged JSX value reference for {owner}")
+        value_pairs.add((owner, renderer))
+        host_children[owner].add(renderer)
 
     def descend(roots, host_edges):
         reachable = set(roots)
@@ -2735,14 +2749,24 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
         "community": len(rebuilt_modules),
     })
     unlinked = sorted(declarations.keys() - application_paths)
+    unlinked_in_chunks = [identity for identity in unlinked if declarations[identity]["path"] in rebuilt_modules]
     require_fields("Unlinked JSX module assignments", report["unlinked_by_module_assignment"], {
         "report": report_name,
-        "in_rebuilt_chunks": [identity for identity in unlinked if declarations[identity]["path"] in rebuilt_modules],
+        "in_rebuilt_chunks": unlinked_in_chunks,
         "outside_rebuilt_chunks": [identity for identity in unlinked if declarations[identity]["path"] not in rebuilt_modules],
     })
+    references = report["unlinked_by_module_assignment"]["in_rebuilt_source_references"]
+    same_ids("Unlinked JSX source references", unlinked_in_chunks, references)
+    ui_paths = {row["path"]: row for row in ui.values()}
+    for sites in references.values():
+        for site in sites:
+            _, line = source_at(site, ui_paths[site["path"]])
+            if site["kind"] not in {"import", "export", "reference"} or not line.startswith(site["identifier"]):
+                raise ValueError("Incorrect tagged identifier in the unlinked JSX review")
     counts.update(
         renderers=len(declarations), without_direct_screen_path=len(declarations) - len(reachable),
         application_mounts=1, react_flow_node_bindings=len(bindings), graph_help_registries=1,
+        jsx_value_bindings=len(value_pairs),
         without_application_path=len(declarations) - len(application_paths),
     )
     require_fields("Tagged renderer counts", report["counts"], dict(counts))

@@ -239,7 +239,148 @@ function graphHelpContentBinding(jsx, checker, identityByNode) {
   };
 }
 
-function rendererCoverage(jsx, checker, mounts, overlays, catalog) {
+function jsxValueBindings(jsx, expressions, checker, applicationPath) {
+  const jsxOwners = new Map(jsx.map(({ node, identity }) => [node, identity]));
+  const functionReturns = new Map();
+  function returnedExpressions(declaration) {
+    if (functionReturns.has(declaration)) return functionReturns.get(declaration);
+    const results = [];
+    function visit(node) {
+      if (ts.isFunctionLike(node)) return;
+      if (ts.isReturnStatement(node) && node.expression) results.push(node.expression);
+      ts.forEachChild(node, visit);
+    }
+    if (declaration.body) visit(declaration.body);
+    functionReturns.set(declaration, results);
+    return results;
+  }
+
+  const bindings = new Map();
+  for (const { expression, owner, source } of expressions) {
+    if (!applicationPath.has(owner)) continue;
+    const seen = new Map();
+    const active = new Set();
+    const targets = new Set();
+    function resolve(node, keys = []) {
+      if (!node || active.has(node)) return;
+      const signature = JSON.stringify(keys);
+      if (!seen.has(node)) seen.set(node, new Set());
+      if (seen.get(node).has(signature)) return;
+      seen.get(node).add(signature);
+      active.add(node);
+      try {
+        resolveValue(node, keys);
+      } finally {
+        active.delete(node);
+      }
+    }
+
+    function resolveValue(node, keys) {
+      if (ts.isParenthesizedExpression(node)) return resolve(node.expression, keys);
+      if (!keys.length && ts.isJsxFragment(node)) {
+        for (const child of node.children) resolve(child);
+        return;
+      }
+      if (!keys.length && ts.isJsxExpression(node)) return resolve(node.expression);
+      if (!keys.length && (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node))) {
+        const tag = ts.isJsxElement(node) ? node.openingElement : node;
+        const identity = jsxOwners.get(tag);
+        if (identity && !applicationPath.has(identity)) targets.add(identity);
+        return;
+      }
+      if (ts.isPropertyAccessExpression(node)) return resolve(node.expression, [node.name.text, ...keys]);
+      if (ts.isElementAccessExpression(node)) {
+        const argument = node.argumentExpression;
+        const key = argument && (ts.isStringLiteralLike(argument) || ts.isNumericLiteral(argument))
+          ? argument.text : null;
+        return resolve(node.expression, [key, ...keys]);
+      }
+      if (ts.isIdentifier(node)) {
+        for (const declaration of symbolDeclarations(checker, node)) {
+          resolve(constInitializer(declaration), keys);
+          if (!ts.isParameter(declaration)) continue;
+          const callback = declaration.parent;
+          const call = callback.parent;
+          if (callback.parameters[0] === declaration && ts.isCallExpression(call)
+              && call.arguments[0] === callback && ts.isPropertyAccessExpression(call.expression)
+              && call.expression.name.text === 'map') {
+            resolve(call.expression.expression, [null, ...keys]);
+          }
+        }
+        return;
+      }
+      if (ts.isCallExpression(node)) {
+        if (ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'find') {
+          return resolve(node.expression.expression, [null, ...keys]);
+        }
+        for (const declaration of symbolDeclarations(checker, node.expression)) {
+          if (ts.isFunctionDeclaration(declaration)) {
+            for (const value of returnedExpressions(declaration)) resolve(value, keys);
+          }
+        }
+        return;
+      }
+      const [key, ...remaining] = keys;
+      if (keys.length && ts.isArrayLiteralExpression(node)) {
+        node.elements.forEach((value, index) => {
+          if (key === null || key === String(index)) resolve(value, remaining);
+        });
+      } else if (keys.length && ts.isObjectLiteralExpression(node)) {
+        for (const property of node.properties) {
+          if (ts.isPropertyAssignment(property)
+              && (ts.isIdentifier(property.name) || ts.isStringLiteralLike(property.name))
+              && (key === null || key === property.name.text)) resolve(property.initializer, remaining);
+        }
+      } else if (ts.isConditionalExpression(node)) {
+        resolve(node.whenTrue, keys);
+        resolve(node.whenFalse, keys);
+      } else if (ts.isBinaryExpression(node)
+                 && (node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken
+                     || node.operatorToken.kind === ts.SyntaxKind.BarBarToken)) {
+        resolve(node.left, keys);
+        resolve(node.right, keys);
+      }
+    }
+    resolve(expression);
+    for (const renderer of targets) {
+      const key = owner + '\n' + renderer;
+      if (!bindings.has(key)) {
+        bindings.set(key, {
+          owner, renderer, path: source.path, git_blob: source.blob,
+          ...location(expression.getSourceFile(), expression), expression: expression.getText(),
+        });
+      }
+    }
+  }
+  return [...bindings.values()];
+}
+
+function unlinkedSourceReferences(program, checker, sources, identityByNode, identities) {
+  const references = Object.fromEntries(identities.map(identity => [identity, []]));
+  for (const tree of program.getSourceFiles()) {
+    const source = sources.get(tree.fileName.replaceAll('\\', '/'));
+    function visit(node) {
+      if (ts.isIdentifier(node)) {
+        const declarations = symbolDeclarations(checker, node);
+        for (const declaration of declarations) {
+          const identity = identityByNode.get(declaration);
+          if (!Object.hasOwn(references, identity) || declaration.name === node) continue;
+          const parent = node.parent;
+          const kind = ts.isExportSpecifier(parent) || ts.isExportAssignment(parent) ? 'export'
+            : ts.isImportSpecifier(parent) || ts.isImportClause(parent) ? 'import' : 'reference';
+          references[identity].push({
+            kind, path: source.path, git_blob: source.blob, ...location(tree, node), identifier: node.text,
+          });
+        }
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(tree);
+  }
+  return references;
+}
+
+function rendererCoverage(jsx, expressions, checker, program, sources, mounts, overlays, catalog) {
   const navigation = JSON.parse(readFileSync(new URL('r5-ui-navigation-capture-map.json', inventory), 'utf8'));
   if (navigation.baseline_commit !== catalog.baseline_commit) throw new Error('Renderer and navigation baselines differ');
 
@@ -291,6 +432,14 @@ function rendererCoverage(jsx, checker, mounts, overlays, catalog) {
     for (const child of renderers.get(identity).children) applicationPath.add(child);
     for (const child of hostChildren.get(identity) ?? []) applicationPath.add(child);
   }
+  const valueBindings = jsxValueBindings(jsx, expressions, checker, applicationPath);
+  for (const { renderer } of valueBindings) {
+    applicationPath.add(renderer);
+  }
+  for (const identity of applicationPath) {
+    for (const child of renderers.get(identity).children) applicationPath.add(child);
+    for (const child of hostChildren.get(identity) ?? []) applicationPath.add(child);
+  }
   const rebuildReport = 'r5-ui-bundle-module-verification.json';
   const bundle = JSON.parse(readFileSync(new URL(rebuildReport, inventory), 'utf8'));
   const rebuiltModules = new Set([
@@ -308,11 +457,15 @@ function rendererCoverage(jsx, checker, mounts, overlays, catalog) {
       unlinked[group].push(identity);
     }
   }
+  unlinked.in_rebuilt_source_references = unlinkedSourceReferences(
+    program, checker, sources, identityByNode, unlinked.in_rebuilt_chunks,
+  );
   const counts = {
     renderers: renderers.size, with_primary_capture: 0, without_primary_capture: 0,
     screens: 0, overlays: 0, components: 0, without_direct_screen_path: 0,
     missing_screen_capture: 0, missing_overlay_capture: 0,
     application_mounts: mounts.length, react_flow_node_bindings: hostBindings.length, graph_help_registries: 1,
+    jsx_value_bindings: valueBindings.length,
     without_application_path: renderers.size - applicationPath.size,
   };
   const declarations = Object.fromEntries([...renderers].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
@@ -330,9 +483,9 @@ function rendererCoverage(jsx, checker, mounts, overlays, catalog) {
     }));
   return {
     baseline_commit: catalog.baseline_commit, typescript: ts.version,
-    scope: 'Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths start at the inventoried screens or the React mount and include explicit React Flow node registrations and the Knowledge Graph Help body registry. These source paths describe wiring. Capture bindings record observed browser states.',
+    scope: 'Declarations that own JSX in pinned Community application sources. Direct tag references follow immutable component aliases. Application source paths include the inventoried screens, the React mount, explicit React Flow and Graph Help registries, and statically resolved JSX value reads. Capture bindings record observed browser states.',
     counts, mounts, react_flow_node_bindings: hostBindings, graph_help_registry: content,
-    unlinked_by_module_assignment: unlinked, declarations,
+    jsx_value_bindings: valueBindings, unlinked_by_module_assignment: unlinked, declarations,
   };
 }
 
@@ -349,6 +502,7 @@ function extract(includeRenderers) {
   const menuBranches = [];
   const sourcesByDeclaration = new Map();
   const jsx = [];
+  const expressions = [];
   const mounts = [];
   for (const tree of program.getSourceFiles()) {
     if (tree.parseDiagnostics.length) throw new Error('Invalid pinned JSX source: ' + tree.fileName);
@@ -363,6 +517,12 @@ function extract(includeRenderers) {
     }
     function visit(node, owner) {
       owner = declarations.get(node) ?? owner;
+      if (includeRenderers && owner && ts.isJsxExpression(node) && node.expression) {
+        expressions.push({
+          expression: node.expression, source,
+          owner: `ui_components:community:${source.path}#${owner.symbol}:${owner.exported_as}:${owner.line}`,
+        });
+      }
       if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
         const props = attributes(node);
         const roleNames = directRole(node, props);
@@ -433,7 +593,9 @@ function extract(includeRenderers) {
     scope: 'Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Component call sites and declaration captures are source references. Branch behavior and names computed dynamically require runtime review.',
     counts, overlays, named_renderers: namedRenderers, inline_menus: menuBranches,
   };
-  return includeRenderers ? rendererCoverage(jsx, checker, mounts, census, captureCatalog) : census;
+  return includeRenderers
+    ? rendererCoverage(jsx, expressions, checker, program, sources, mounts, census, captureCatalog)
+    : census;
 }
 
 const [mode = '--verify', destination] = process.argv.slice(2);
