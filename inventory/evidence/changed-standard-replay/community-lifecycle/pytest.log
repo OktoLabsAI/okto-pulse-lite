@@ -1,0 +1,57 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 31 items
+
+tests/test_code_traceability_rest.py::test_transport_bodies_exclude_every_path_owned_identifier PASSED [  3%]
+tests/test_code_traceability_rest.py::test_rest_error_envelope_matches_typed_core_contract PASSED [  6%]
+tests/test_code_traceability_rest.py::test_projection_route_maps_detail_gate_contract_error_to_409 PASSED [  9%]
+tests/test_code_traceability_rest.py::test_projection_route_accepts_full_gate_and_executes_use_case PASSED [ 12%]
+tests/test_code_traceability_rest.py::test_cursor_is_signed_and_bound_to_board_and_filters PASSED [ 16%]
+tests/test_code_traceability_rest.py::test_cursor_decode_uses_fixed_signature_boundary PASSED [ 19%]
+tests/test_code_traceability_rest.py::test_routes_are_board_scoped_and_overlap_ack_is_card_scoped PASSED [ 22%]
+tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board PASSED [ 25%]
+tests/test_code_traceability_rest.py::test_saved_attestor_policy_rechecks_membership_on_investigation_replay PASSED [ 29%]
+tests/test_code_traceability_rest.py::test_saved_board_code_traceability_controls_card_completion[rest] PASSED [ 32%]
+tests/test_code_traceability_rest.py::test_saved_board_code_traceability_controls_card_completion[mcp] PASSED [ 35%]
+tests/test_code_traceability_rest.py::test_saved_board_receipt_content_controls_real_evidence_writes PASSED [ 38%]
+tests/test_code_traceability_rest.py::test_required_refinement_evidence_gates_completion PASSED [ 41%]
+tests/test_code_traceability_rest.py::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-investigation-receipt] PASSED [ 45%]
+tests/test_code_traceability_rest.py::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence] PASSED [ 48%]
+tests/test_code_traceability_rest.py::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence-supersession] PASSED [ 51%]
+tests/test_code_traceability_rest.py::test_rest_v2_openapi_contracts_are_closed_and_version_visible PASSED [ 54%]
+tests/test_code_traceability_rest.py::test_code_traceability_community_modules_have_no_source_acquisition PASSED [ 58%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-receipt-move] PASSED [ 61%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-receipt-submission] PASSED [ 64%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[stale-edition-move] PASSED [ 67%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[stale-edition-submission] PASSED [ 70%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[failed-item-move] PASSED [ 74%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[failed-item-submission] PASSED [ 77%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-binding-move] PASSED [ 80%]
+tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-binding-submission] PASSED [ 83%]
+tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp PASSED [ 87%]
+tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions PASSED [ 90%]
+tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences PASSED [ 93%]
+tests/test_lite_review_policy.py::test_semantic_assessment_allows_review_and_approved_but_rejects_draft[refinement] PASSED [ 96%]
+tests/test_lite_review_policy.py::test_semantic_assessment_allows_review_and_approved_but_rejects_draft[spec] PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+  It will be compatible before version 2.0.0.
+    from authlib.jose import JsonWebKey, JsonWebToken
+
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+    from ._compat import httpx2
+
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-kg-health-772a7c81\changed-tests-current\community-lifecycle\junit.xml -
+================= 31 passed, 3 warnings in 171.14s (0:02:51) ==================

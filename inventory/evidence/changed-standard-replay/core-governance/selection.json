@@ -1,0 +1,20 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "selectors": [
+    "upstream/core/tests/test_cognitive_policy_preservation.py",
+    "upstream/core/tests/test_flow_health_settings.py",
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py",
+    "upstream/core/tests/test_spec_planning_readiness.py"
+  ],
+  "test_blobs": {
+    "upstream/core/tests/test_cognitive_policy_preservation.py": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+    "upstream/core/tests/test_flow_health_settings.py": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+    "upstream/core/tests/test_spec_planning_readiness.py": "5efdde8265380a8d40c1812149e19f5a70fe7c87"
+  },
+  "marker_expression": "not e2e and not stress",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+}

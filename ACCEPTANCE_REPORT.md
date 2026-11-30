@@ -224,9 +224,14 @@ resources, 463 OpenAPI operations and a passing SQLite integrity check.
 The pinned-file audit passed for all 5,338 files. Git stores the JUnit
 results, server observations and audit. The report retains the original
 hash of the unavailable historical wheel alongside the qualified replay.
-The full strict inventory check passed KG Health and stopped at the
-missing archived `core-governance.xml` in the changed-test verification.
 [KG Health archive](inventory/r5-kg-health-parity-probe-verification.json).
+
+The qualified Lite source passed all 388 standard cases across the five
+changed-test groups. A collection replay on the frozen Git commit verified
+all 347 retained standard selectors and the installed Delivery opt-in
+selector. Git stores the fresh source results and collection. The historical
+KG diagnostic and installed Delivery artifacts are checked independently.
+[Changed test replay](inventory/r5-current-changed-test-verification.json).
 
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy

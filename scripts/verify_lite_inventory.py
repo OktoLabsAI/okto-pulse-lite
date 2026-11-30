@@ -97,6 +97,7 @@ from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
 from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
 from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
 from verify_lite_bug_learning_board_policy import verify_bug_learning_board_policy
+from verify_lite_changed_standard_replay import verify_changed_standard_replay
 from verify_lite_kg_health_replay import verify_kg_health_replay
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
@@ -2278,6 +2279,7 @@ def verify_changed_test_replay(
     resolved = junit_identity(resolved_standard_node)
     if resolved not in open_variants:
         raise ValueError("KG health recheck does not match a previously failing standard variant")
+    qualified = report.get("qualified_standard_replay") if verify_artifacts else None
     cases = {}
     covered_paths = set()
     measured = Counter()
@@ -2290,7 +2292,7 @@ def verify_changed_test_replay(
             raise ValueError(f"Invalid changed test run: {label}")
         covered_paths.update(run["files"])
         measured.update(outcomes)
-        if verify_artifacts:
+        if verify_artifacts and not qualified:
             observed = observe_junit(verify_file(root, run["junit"]))
             if (Counter(status for statuses in observed.values() for status in statuses) != outcomes
                     or len(observed) != sum(outcomes.values())
@@ -2308,6 +2310,8 @@ def verify_changed_test_replay(
             or measured["failure"] != len(open_variants)):
         raise ValueError("Changed test totals differ from the run reports")
     if verify_artifacts:
+        if qualified:
+            cases, frozen_cases = verify_changed_standard_replay(root, report, qualified)
         for identity, case in open_variants.items():
             replay = case["isolated_recheck"]
             if observe_junit(verify_file(root, replay["junit"])) != {identity: ["failure"]}:
@@ -2345,12 +2349,13 @@ def verify_changed_test_replay(
                     for line in log.read_text(encoding="utf-8-sig").splitlines()
                 ):
                     raise ValueError("The routed graph deadline is missing from the diagnostic")
-        frozen_cases = {
-            junit_identity(case["node"])
-            for edition in census["editions"].values()
-            for case in json.loads(verify_file(root, edition["collection"]).read_bytes())
-            if not case["opt_in"] and case["node"].partition("::")[0] in recorded
-        }
+        if not qualified:
+            frozen_cases = {
+                junit_identity(case["node"])
+                for edition in census["editions"].values()
+                for case in json.loads(verify_file(root, edition["collection"]).read_bytes())
+                if not case["opt_in"] and case["node"].partition("::")[0] in recorded
+            }
         current_cases = {identity for observed in cases.values() for identity in observed}
         if len(frozen_cases) != expected_frozen or len(current_cases) != total or not frozen_cases <= current_cases:
             raise ValueError("The raw results do not preserve the frozen standard variants")

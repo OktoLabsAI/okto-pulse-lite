@@ -2398,5 +2398,146 @@
     "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/runner-versions.json",
     "sha256": "6dff147719b5d8d221078a4213a3b56ce21de136fe0a3a400bd7cf0ba6edcd78"
   },
-  "wheel_preservation": "inventory/r5-current-wheel-preservation.json"
+  "wheel_preservation": "inventory/r5-current-wheel-preservation.json",
+  "qualified_standard_replay": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "collection_runner": {
+      "path": "inventory/evidence/changed-standard-replay/collect-frozen-changed-tests.py",
+      "sha256": "ca92811e95e33b7ed881f8439092ee25b7842dc3d39b36db146f5125220e05aa"
+    },
+    "runner": {
+      "path": "inventory/evidence/changed-standard-replay/replay-changed-tests.py",
+      "sha256": "bbd89bf366d6b56cc3f2e702843d05aec5d89ffafddab7af5187329ededb6210"
+    },
+    "frozen_collection": {
+      "core": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/selection.json",
+          "sha256": "b114d7c7925c2c1f291b1c47dfa2bd9cf2fc79deabc1008ad7ea9dc481ea2c2f"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/pytest.log",
+          "sha256": "76e67087dde1d4b1f061063bce1430cc0f7544eca233131933504047cd570a26"
+        },
+        "collection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/collection.json",
+          "sha256": "f56764940064c2610c187388ee6b6b7cce5b3d48262d1c9c3691efd7608d9872"
+        }
+      },
+      "community": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/selection.json",
+          "sha256": "830151178e8c0168913df323ef94c31afda8d654e73be024fe98ed0da5746f65"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/pytest.log",
+          "sha256": "adbe691aab139244b6432fb7e5834f37b410b0307cae6e509ace1b2c54a9a2fe"
+        },
+        "collection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/collection.json",
+          "sha256": "11e6f282c06db49c26cc68d25263bcb01c7dbadf334b31a20c9eeddf404c4b3f"
+        }
+      }
+    },
+    "runs": {
+      "core-governance": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/selection.json",
+          "sha256": "26127e11b5d6f8af3645e8cb663597ca544d7beb8c5dcbd6f5a02b56162230c6"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/pytest.log",
+          "sha256": "4d80d82c0070d23a13007177049fa277db86cf48930ca9d0091efd8b8b973fe5"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/junit.xml",
+          "sha256": "bf4cde15efbb80cd531f496773af0ffc8fe9b824797987171362eab52ca3317c"
+        }
+      },
+      "core-boundaries": {
+        "selection": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/selection.json",
+          "sha256": "170081b9d10efc1999fa7880e6420752e25f479adb23bae046273a51192d0fea"
+        },
+        "terminal": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/pytest.log",
+          "sha256": "3bcb47a6b11a938b40a0e1185b5fdb4497c19fffd9e70daa7be0c8ee494292f8"
+        },
+        "junit": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/junit.xml",
+          "sha256": "113d7661223c92b44096688ed0558e5ee3b37a9c36d8cd28f101b1f7dd8e4028"
+        }
+      },
+      "community-delivery": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/selection.json",
+          "sha256": "df84c8335365bfdce14242adadbb8dfee17f1d61d6baa641c05f8e2a324403f2"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/pytest.log",
+          "sha256": "9f7d2a8360719f4ebc0267e53da6f13091d83d1347e836764c1fff29d14e11a0"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/junit.xml",
+          "sha256": "4339c81ee380f10e7896e5bc88b56c7eb1f7234801287843ad445ea2f11f019a"
+        }
+      },
+      "community-lifecycle": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/selection.json",
+          "sha256": "295ba9fbd26e0e6a14f5e506c8e380e4d4ccfb7e33ff0cb342e6a34d966103b4"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/pytest.log",
+          "sha256": "bd9791c02b89ee966b12f3f0149fb05e131b807d66c32fca694f4199b7458508"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/junit.xml",
+          "sha256": "836fa737d2b7a8a45ae19345491d339980fd8448ad3148e719910e67f9de30a1"
+        }
+      },
+      "community-recovery": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/selection.json",
+          "sha256": "60b7b80e4f2a8f88e659321e4d4c34712703a77349993158c8224bdb5e776c00"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/pytest.log",
+          "sha256": "75e4abf8b90b7e241224ecef0246f3fd68415312941e365e4be17e1410c5d88b"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/junit.xml",
+          "sha256": "141c329c6b50fbbd28429354115a762176d9e08a122bfb64dd504bac6cee0be6"
+        }
+      }
+    }
+  }
 }
