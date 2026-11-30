@@ -7142,7 +7142,9 @@ All 15 factory-generated OpenAPI schemas matched on the installed
 wheel. The Guideline request DTO for authoring custom metrics was removed
 under A1-13. Both installed input models rejected the removed fields
 and accepted the retained payloads. The three historical metrics
-schemas remained equal.
+schemas remained equal. The exact wheel replay regenerated both original
+artifacts and verified all 819 installed OpenAPI schemas against the
+recorded document.
 
 A02 remains partial for the other domain, gate and UI inventory checks.
 [Source declarations and installed schemas](inventory/r5-pydantic-domain-verification.json).

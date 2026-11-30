@@ -498,5 +498,29 @@
       "path": "D:/tmp/r5qa-5ff971bc/pydantic-census-2e45e20d/installed-guideline-inputs.json",
       "sha256": "8d2b3a0fc09cac5e375b8a809347d6d8b79271b843e74c37b09d5ca6e80be0ba"
     }
+  },
+  "qualified_replay": {
+    "artifacts": {
+      "openapi": {
+        "path": "inventory/evidence/pydantic-domain-replay/installed-openapi.json.gz",
+        "sha256": "641d2ce6283769a6e8796a522c4a1c6517a71d8df499522e30c3611c2b63f1b0"
+      },
+      "guideline_inputs": {
+        "path": "inventory/evidence/pydantic-domain-replay/installed-guideline-inputs.json.gz",
+        "sha256": "e6956b569863b892b357bf160c50d48ab08f47070055e1d4fb3baeceb339bb52"
+      }
+    },
+    "runner": {
+      "path": "inventory/evidence/pydantic-domain-replay/replay.py",
+      "sha256": "37736bd78fef441b14289dfe352920ecc9da40aa4ae8e2b61f519b289535cdca"
+    },
+    "terminal": {
+      "path": "inventory/evidence/pydantic-domain-replay/runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "log": {
+      "path": "inventory/evidence/pydantic-domain-replay/runner.stdout",
+      "sha256": "1f16179b00ab7c7f9f99c1ab227131e2243aaf189c3fe9fda3390da002558822"
+    }
   }
 }

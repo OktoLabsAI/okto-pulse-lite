@@ -3791,8 +3791,25 @@ def verify_pydantic_replay(
     })
     if verify_artifacts:
         baseline = json.loads((root / INVENTORY / "baseline-openapi.json").read_bytes())
-        installed = json.loads(verify_file(root, report["artifacts"]["openapi"]).read_bytes())
-        installed_inputs = json.loads(verify_file(root, report["artifacts"]["guideline_inputs"]).read_bytes())
+        artifacts = report["artifacts"]
+        fresh = report.get("qualified_replay")
+        if fresh:
+            same_ids("Archived Pydantic artifacts", artifacts, fresh["artifacts"])
+            wheel = report["wheel"]
+            verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+            verify_file(root, fresh["runner"])
+            verify_file(root, fresh["log"])
+            if verify_file(root, fresh["terminal"]).read_text().strip() != "0":
+                raise ValueError("Installed Pydantic replay exited unsuccessfully")
+            raw_documents = {name: decompress(verify_file(root, proof).read_bytes())
+                             for name, proof in fresh["artifacts"].items()}
+            for name, raw_document in raw_documents.items():
+                if sha256(raw_document).hexdigest() != artifacts[name]["sha256"]:
+                    raise ValueError(f"Archived Pydantic artifact differs from its recorded bytes: {name}")
+        else:
+            raw_documents = {name: verify_file(root, proof).read_bytes() for name, proof in artifacts.items()}
+        installed = json.loads(raw_documents["openapi"])
+        installed_inputs = json.loads(raw_documents["guideline_inputs"])
         if (sha256(json.dumps(installed, sort_keys=True).encode()).hexdigest() !=
                 report["installed_openapi_canonical_sha256"]):
             raise ValueError("Installed OpenAPI document differs from the release comparison")
