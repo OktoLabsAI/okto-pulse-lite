@@ -1377,6 +1377,22 @@
       "output/playwright/r5-spec-dependency-dialogs/lite/mobile-panel.png",
       "output/playwright/r5-spec-dependency-dialogs/lite/mobile-remove.png",
       "output/playwright/r5-spec-dependency-dialogs/lite/mobile-removed.png"
+    ],
+    "output/playwright/r5-spec-planning-editors/baseline": [
+      "output/playwright/r5-spec-planning-editors/baseline/desktop-criterion.png",
+      "output/playwright/r5-spec-planning-editors/baseline/desktop-project-node.png",
+      "output/playwright/r5-spec-planning-editors/baseline/desktop-qualification.png",
+      "output/playwright/r5-spec-planning-editors/baseline/mobile-criterion.png",
+      "output/playwright/r5-spec-planning-editors/baseline/mobile-project-node.png",
+      "output/playwright/r5-spec-planning-editors/baseline/mobile-qualification.png"
+    ],
+    "output/playwright/r5-spec-planning-editors/lite": [
+      "output/playwright/r5-spec-planning-editors/lite/desktop-criterion.png",
+      "output/playwright/r5-spec-planning-editors/lite/desktop-project-node.png",
+      "output/playwright/r5-spec-planning-editors/lite/desktop-qualification.png",
+      "output/playwright/r5-spec-planning-editors/lite/mobile-criterion.png",
+      "output/playwright/r5-spec-planning-editors/lite/mobile-project-node.png",
+      "output/playwright/r5-spec-planning-editors/lite/mobile-qualification.png"
     ]
   },
   "screenshots": {
@@ -6452,6 +6468,66 @@
     },
     "output/playwright/r5-spec-dependency-dialogs/lite/mobile-removed.png": {
       "sha256": "4b01dd237dbc3ce2d12a7e16800822adea05ad559748f764fddaa6a010e526f3",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-planning-editors/baseline/desktop-project-node.png": {
+      "sha256": "e686cd571fd5de41d5d31d86a729b04abcae0f31df2f5a834a2de6338633fcb9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-planning-editors/baseline/desktop-criterion.png": {
+      "sha256": "889ee7f31254392caa12ce725eb67dfaacc599e7d82c008a1c158976e6295f82",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-planning-editors/baseline/desktop-qualification.png": {
+      "sha256": "00b473475545e97158dae742b6e00c6f543e232aae8fd8cb4a05a1d6e74e4a73",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-planning-editors/baseline/mobile-project-node.png": {
+      "sha256": "3647ae2dc2f699ea09b4380d3996a1b1d2943a330272db211379c2fcc528f5d7",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-planning-editors/baseline/mobile-criterion.png": {
+      "sha256": "b386b87c2a5a7c0ce1b5bb6ffa13fd71045ea5ce252066ffdf68c2cbb2309e68",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-planning-editors/baseline/mobile-qualification.png": {
+      "sha256": "e78a807ca15ef996ffb3d4a971946a070b2b681ad254e83bad861ffab71e245a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-planning-editors/lite/desktop-project-node.png": {
+      "sha256": "02d9d50ed2d71766136e4092f6066a7f8b0f0480d75e0f44bd30d78781eaa365",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-planning-editors/lite/desktop-criterion.png": {
+      "sha256": "39463a4790f90d1bd4aa973ddc1d72894120e3edf65f2060f5b982ecc11b7447",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-planning-editors/lite/desktop-qualification.png": {
+      "sha256": "00b473475545e97158dae742b6e00c6f543e232aae8fd8cb4a05a1d6e74e4a73",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-planning-editors/lite/mobile-project-node.png": {
+      "sha256": "8b6be7aa5c731fcb9ab8ef2cc6532bc16f4e23e6d4507aa75cffddb8e5450105",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-planning-editors/lite/mobile-criterion.png": {
+      "sha256": "224283b60faf06e9746490e5df62a240844ac950f205bb391ff2e9a83297baa6",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-planning-editors/lite/mobile-qualification.png": {
+      "sha256": "e78a807ca15ef996ffb3d4a971946a070b2b681ad254e83bad861ffab71e245a",
       "width": 390,
       "height": 844
     }

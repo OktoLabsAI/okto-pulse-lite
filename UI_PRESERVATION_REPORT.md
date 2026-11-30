@@ -1335,3 +1335,20 @@ Removed only filter.
 [Tagged captures](output/playwright/r5-spec-dependency-dialogs/baseline) ·
 [Lite captures](output/playwright/r5-spec-dependency-dialogs/lite) ·
 [Installed comparison](inventory/r5-spec-dependency-dialogs-verification.json).
+
+### Spec project structure and verification editors
+
+The desktop and mobile captures pair the native project node form,
+acceptance criterion verification plan and requirement qualification
+form. Each is bound to its tagged declaration in the UI inventory.
+The test saved a file classified AS-IS, the covered aspect of an
+acceptance criterion and the required functional profile. All three
+values survived restart in both installed editions.
+
+The qualification screenshots matched byte for byte at both widths.
+The project-node and criterion screenshots differed in the full
+workspace. In the desktop Lite captures, the Reference gate banner was
+visible above each editor and moved its form lower in the viewport.
+[Tagged captures](output/playwright/r5-spec-planning-editors/baseline) ·
+[Lite captures](output/playwright/r5-spec-planning-editors/lite) ·
+[Installed comparison](inventory/r5-spec-planning-editors-verification.json).

@@ -9968,3 +9968,17 @@ The native schemas independently returned identical definitions for the
 actions. Nine additional foreign keys belong to the four authorized Lite
 tables. SQLite integrity checks passed on both fresh in-memory schemas.
 [Runner, package identity and observations](inventory/r5-relational-navigation-verification.json).
+
+### Spec planning editors
+
+Community 0.4.3 and Lite both saved a root project file, linked an
+acceptance criterion to a functional requirement and set that requirement's
+explicit functional qualification. Each action wrote one Spec revision.
+REST returned the same node classification and note, criterion aspect
+and required profile after restarting both installations. SQLite
+integrity checks passed on the disposable stores.
+
+The desktop runs resumed after an earlier save. The native HTTP trace
+confirmed exactly one write for each editor in every fixture. The three
+focused frontend suites passed all 71 tests.
+[Installed results and captures](inventory/r5-spec-planning-editors-verification.json).

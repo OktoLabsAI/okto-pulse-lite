@@ -165,6 +165,10 @@
     "spec_dependency_dialogs": {
       "report": "inventory/r5-spec-dependency-dialogs-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "spec_planning_editors": {
+      "report": "inventory/r5-spec-planning-editors-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -921,6 +925,24 @@
       "source": "spec_dependency_dialogs",
       "path_pointer": "/editions/tagged/screenshots/desktop/remove/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/remove/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#NodeEditorForm::1202": {
+      "path": "output/playwright/r5-spec-planning-editors/baseline/desktop-project-node.png",
+      "source": "spec_planning_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/project-node/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/project-node/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/CriterionVerificationPanel.tsx#CriterionEditor::47": {
+      "path": "output/playwright/r5-spec-planning-editors/baseline/desktop-criterion.png",
+      "source": "spec_planning_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/criterion/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/criterion/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/RequirementVerificationPanel.tsx#QualificationEditor::46": {
+      "path": "output/playwright/r5-spec-planning-editors/baseline/desktop-qualification.png",
+      "source": "spec_planning_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/qualification/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/qualification/sha256"
     }
   },
   "additional_captures": {
@@ -4810,6 +4832,33 @@
         "source": "spec_dependency_dialogs",
         "path_pointer": "/editions/tagged/screenshots/mobile/remove/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/remove/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#NodeEditorForm::1202": [
+      {
+        "view": "Mobile Project node creation",
+        "path": "output/playwright/r5-spec-planning-editors/baseline/mobile-project-node.png",
+        "source": "spec_planning_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/project-node/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/project-node/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/CriterionVerificationPanel.tsx#CriterionEditor::47": [
+      {
+        "view": "Mobile Criterion verification plan",
+        "path": "output/playwright/r5-spec-planning-editors/baseline/mobile-criterion.png",
+        "source": "spec_planning_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/criterion/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/criterion/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/RequirementVerificationPanel.tsx#QualificationEditor::46": [
+      {
+        "view": "Mobile Explicit requirement qualification",
+        "path": "output/playwright/r5-spec-planning-editors/baseline/mobile-qualification.png",
+        "source": "spec_planning_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/qualification/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/qualification/sha256"
       }
     ]
   }

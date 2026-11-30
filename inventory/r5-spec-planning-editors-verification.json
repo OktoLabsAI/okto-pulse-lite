@@ -1,0 +1,484 @@
+{
+  "scope": "Native Spec project-node, acceptance criterion verification and requirement qualification editors through installed desktop and mobile UI.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "tagged": {
+      "screenshots": {
+        "desktop": {
+          "project-node": {
+            "path": "output/playwright/r5-spec-planning-editors/baseline/desktop-project-node.png",
+            "sha256": "e686cd571fd5de41d5d31d86a729b04abcae0f31df2f5a834a2de6338633fcb9",
+            "width": 1440,
+            "height": 960
+          },
+          "criterion": {
+            "path": "output/playwright/r5-spec-planning-editors/baseline/desktop-criterion.png",
+            "sha256": "889ee7f31254392caa12ce725eb67dfaacc599e7d82c008a1c158976e6295f82",
+            "width": 1440,
+            "height": 960
+          },
+          "qualification": {
+            "path": "output/playwright/r5-spec-planning-editors/baseline/desktop-qualification.png",
+            "sha256": "00b473475545e97158dae742b6e00c6f543e232aae8fd8cb4a05a1d6e74e4a73",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "project-node": {
+            "path": "output/playwright/r5-spec-planning-editors/baseline/mobile-project-node.png",
+            "sha256": "3647ae2dc2f699ea09b4380d3996a1b1d2943a330272db211379c2fcc528f5d7",
+            "width": 390,
+            "height": 844
+          },
+          "criterion": {
+            "path": "output/playwright/r5-spec-planning-editors/baseline/mobile-criterion.png",
+            "sha256": "b386b87c2a5a7c0ce1b5bb6ffa13fd71045ea5ce252066ffdf68c2cbb2309e68",
+            "width": 390,
+            "height": 844
+          },
+          "qualification": {
+            "path": "output/playwright/r5-spec-planning-editors/baseline/mobile-qualification.png",
+            "sha256": "e78a807ca15ef996ffb3d4a971946a070b2b681ad254e83bad861ffab71e245a",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "browser": {
+        "desktop": {
+          "viewport": [
+            1440,
+            960
+          ],
+          "versions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "node": {
+            "path": "/api/v1/boards/dd0dd8db-0a03-4842-875f-7fe43d0dd7b4/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/project-structure",
+            "status": 200,
+            "replayed_from_previous_browser_attempt": true
+          },
+          "criterion": {
+            "path": "/api/v1/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/structured-entities/acceptance_criterion/ac_note_match",
+            "status": 200,
+            "replayed_from_previous_browser_attempt": true
+          },
+          "qualification": {
+            "path": "/api/v1/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/structured-entities/functional_requirement/fr_note_lookup",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification": {
+                  "mode": "explicit",
+                  "required_profiles": [
+                    "functional"
+                  ],
+                  "inheritance": [],
+                  "evidence_policy_ref": "pulse-verification/v1"
+                }
+              },
+              "expected_spec_version": 3
+            }
+          },
+          "node_name_received_focus": true,
+          "profile_selected_with_space": true
+        },
+        "mobile": {
+          "viewport": [
+            390,
+            844
+          ],
+          "versions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "node": {
+            "path": "/api/v1/boards/dd0dd8db-0a03-4842-875f-7fe43d0dd7b4/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/project-structure",
+            "status": 200,
+            "request": {
+              "expected_spec_version": 1,
+              "expected_structure_revision": 0,
+              "idempotency_key": "project-structure-ui-c5390f1e-760f-4a8b-bf4e-74897925c3fa",
+              "operations": [
+                {
+                  "operation": "create",
+                  "payload": {
+                    "parent_id": null,
+                    "position": 0,
+                    "kind": "file",
+                    "name": "notes.py",
+                    "note": "Retrieve the note without changing its text.",
+                    "classification": "as_is",
+                    "state": "existing",
+                    "interpretation_limit": null,
+                    "status": "active",
+                    "task_references": [],
+                    "test_references": [],
+                    "evidence_ids": []
+                  }
+                }
+              ]
+            }
+          },
+          "criterion": {
+            "path": "/api/v1/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/structured-entities/acceptance_criterion/ac_note_match",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification_profile": "functional",
+                "requirement_links": [
+                  {
+                    "requirement_type": "functional_requirement",
+                    "requirement_id": "fr_note_lookup",
+                    "aspect": "Exact content after reopening"
+                  }
+                ]
+              },
+              "expected_spec_version": 2
+            }
+          },
+          "qualification": {
+            "path": "/api/v1/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/structured-entities/functional_requirement/fr_note_lookup",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification": {
+                  "mode": "explicit",
+                  "required_profiles": [
+                    "functional"
+                  ],
+                  "inheritance": [],
+                  "evidence_policy_ref": "pulse-verification/v1"
+                }
+              },
+              "expected_spec_version": 3
+            }
+          },
+          "node_name_received_focus": true,
+          "profile_selected_with_space": true
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/browser.js",
+          "sha256": "fc865c7b9819d7ba0d8b369c8352619a1fa93743358d90ac0a63e0dc794ffe17"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/browser.log",
+          "sha256": "29376879652ec52a4da575f3cf76af4bc8a3baffcf47b6a5bb143f33d5654e5a"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/observed.json",
+          "sha256": "bf5d028f74af91e909aa95290b05f197dabf76d2a41faf944591924457e73893"
+        },
+        "initial-browser.js": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/initial-browser.js",
+          "sha256": "3ce917f4f0f0f6bf26ecf795f229e0e32e83e23e81a14bcd612213adb89aad39"
+        },
+        "initial-browser.log": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/initial-browser.log",
+          "sha256": "f300063d45f71365dc6035ac83aa783e2f3f8d5f8c5846201c341937861b24cb"
+        },
+        "criterion-attempt.js": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/criterion-attempt.js",
+          "sha256": "f9a2fcb7e25dd5e5cb1982e2fce164ce5d0205d51a6bf0ee8269b79fbe4776fc"
+        },
+        "criterion-attempt.log": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/criterion-attempt.log",
+          "sha256": "ca94f2224f98a73a05a4a7cd00c26f2292d4856154f6b7e6a2b8ca2a76a0ff5f"
+        },
+        "keyboard-attempt.js": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/keyboard-attempt.js",
+          "sha256": "c34f27655b4e60b89d772e1647e32bd4346a2fa63830c8e056d3bbd3e95d928f"
+        },
+        "keyboard-attempt.log": {
+          "path": "inventory/evidence/spec-planning-editors/tagged/keyboard-attempt.log",
+          "sha256": "ca94f2224f98a73a05a4a7cd00c26f2292d4856154f6b7e6a2b8ca2a76a0ff5f"
+        }
+      },
+      "native_writes": {
+        "path": "inventory/evidence/spec-planning-editors/tagged/native-writes.log",
+        "sha256": "802be4712c1242594f1313b8d4ec34009a1810fa0506d1bdea608218764ae773"
+      },
+      "installed": {
+        "path": "inventory/evidence/spec-planning-editors/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/spec-planning-editors/tagged/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "screenshots": {
+        "desktop": {
+          "project-node": {
+            "path": "output/playwright/r5-spec-planning-editors/lite/desktop-project-node.png",
+            "sha256": "02d9d50ed2d71766136e4092f6066a7f8b0f0480d75e0f44bd30d78781eaa365",
+            "width": 1440,
+            "height": 960
+          },
+          "criterion": {
+            "path": "output/playwright/r5-spec-planning-editors/lite/desktop-criterion.png",
+            "sha256": "39463a4790f90d1bd4aa973ddc1d72894120e3edf65f2060f5b982ecc11b7447",
+            "width": 1440,
+            "height": 960
+          },
+          "qualification": {
+            "path": "output/playwright/r5-spec-planning-editors/lite/desktop-qualification.png",
+            "sha256": "00b473475545e97158dae742b6e00c6f543e232aae8fd8cb4a05a1d6e74e4a73",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "project-node": {
+            "path": "output/playwright/r5-spec-planning-editors/lite/mobile-project-node.png",
+            "sha256": "8b6be7aa5c731fcb9ab8ef2cc6532bc16f4e23e6d4507aa75cffddb8e5450105",
+            "width": 390,
+            "height": 844
+          },
+          "criterion": {
+            "path": "output/playwright/r5-spec-planning-editors/lite/mobile-criterion.png",
+            "sha256": "224283b60faf06e9746490e5df62a240844ac950f205bb391ff2e9a83297baa6",
+            "width": 390,
+            "height": 844
+          },
+          "qualification": {
+            "path": "output/playwright/r5-spec-planning-editors/lite/mobile-qualification.png",
+            "sha256": "e78a807ca15ef996ffb3d4a971946a070b2b681ad254e83bad861ffab71e245a",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "browser": {
+        "desktop": {
+          "viewport": [
+            1440,
+            960
+          ],
+          "versions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "node": {
+            "path": "/api/v1/boards/5b9ad313-03a7-4bb9-9f3b-6fdc71e20f9d/specs/f1f3c295-262c-4f6f-bea6-0f8ffc5f91ef/project-structure",
+            "status": 200,
+            "replayed_from_previous_browser_attempt": true
+          },
+          "criterion": {
+            "path": "/api/v1/specs/f1f3c295-262c-4f6f-bea6-0f8ffc5f91ef/structured-entities/acceptance_criterion/ac_note_match",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification_profile": "functional",
+                "requirement_links": [
+                  {
+                    "requirement_type": "functional_requirement",
+                    "requirement_id": "fr_note_lookup",
+                    "aspect": "Exact content after reopening"
+                  }
+                ]
+              },
+              "expected_spec_version": 2
+            }
+          },
+          "qualification": {
+            "path": "/api/v1/specs/f1f3c295-262c-4f6f-bea6-0f8ffc5f91ef/structured-entities/functional_requirement/fr_note_lookup",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification": {
+                  "mode": "explicit",
+                  "required_profiles": [
+                    "functional"
+                  ],
+                  "inheritance": [],
+                  "evidence_policy_ref": "pulse-verification/v1"
+                }
+              },
+              "expected_spec_version": 3
+            }
+          },
+          "node_name_received_focus": true,
+          "profile_selected_with_space": true
+        },
+        "mobile": {
+          "viewport": [
+            390,
+            844
+          ],
+          "versions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "node": {
+            "path": "/api/v1/boards/5b9ad313-03a7-4bb9-9f3b-6fdc71e20f9d/specs/0b85470a-0c10-40ab-8036-b7e12e4f6a70/project-structure",
+            "status": 200,
+            "request": {
+              "expected_spec_version": 1,
+              "expected_structure_revision": 0,
+              "idempotency_key": "project-structure-ui-855944ce-324e-4647-8d6f-ac39c6b44604",
+              "operations": [
+                {
+                  "operation": "create",
+                  "payload": {
+                    "parent_id": null,
+                    "position": 0,
+                    "kind": "file",
+                    "name": "notes.py",
+                    "note": "Retrieve the note without changing its text.",
+                    "classification": "as_is",
+                    "state": "existing",
+                    "interpretation_limit": null,
+                    "status": "active",
+                    "task_references": [],
+                    "test_references": [],
+                    "evidence_ids": []
+                  }
+                }
+              ]
+            }
+          },
+          "criterion": {
+            "path": "/api/v1/specs/0b85470a-0c10-40ab-8036-b7e12e4f6a70/structured-entities/acceptance_criterion/ac_note_match",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification_profile": "functional",
+                "requirement_links": [
+                  {
+                    "requirement_type": "functional_requirement",
+                    "requirement_id": "fr_note_lookup",
+                    "aspect": "Exact content after reopening"
+                  }
+                ]
+              },
+              "expected_spec_version": 2
+            }
+          },
+          "qualification": {
+            "path": "/api/v1/specs/0b85470a-0c10-40ab-8036-b7e12e4f6a70/structured-entities/functional_requirement/fr_note_lookup",
+            "status": 200,
+            "request": {
+              "operation": "update",
+              "payload": {
+                "verification": {
+                  "mode": "explicit",
+                  "required_profiles": [
+                    "functional"
+                  ],
+                  "inheritance": [],
+                  "evidence_policy_ref": "pulse-verification/v1"
+                }
+              },
+              "expected_spec_version": 3
+            }
+          },
+          "node_name_received_focus": true,
+          "profile_selected_with_space": true
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/spec-planning-editors/lite/browser.js",
+          "sha256": "e735d59aec57b8ad9c3318884981fc6eb1f0fa4d502f9c55414da62f9d3d8fa1"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/spec-planning-editors/lite/browser.log",
+          "sha256": "65a86aa07e014dc905363184a0c761f1ed5b6ab9b00b62248d3e33503673538d"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/spec-planning-editors/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/spec-planning-editors/lite/observed.json",
+          "sha256": "ae2160d0156bd9b29400329018c4bd2da59be8fa0cd0e685df48df1258535de5"
+        },
+        "initial-browser.js": {
+          "path": "inventory/evidence/spec-planning-editors/lite/initial-browser.js",
+          "sha256": "96cc19dcf7a550f13bfccc3bd986de4bf16f04c1424531377c1dc1281e444aab"
+        },
+        "initial-browser.log": {
+          "path": "inventory/evidence/spec-planning-editors/lite/initial-browser.log",
+          "sha256": "f300063d45f71365dc6035ac83aa783e2f3f8d5f8c5846201c341937861b24cb"
+        }
+      },
+      "native_writes": {
+        "path": "inventory/evidence/spec-planning-editors/lite/native-writes.log",
+        "sha256": "b9c3234c22d7d0d9e63af5d80e41753f8a29cfd89082f6a1e74225e79a6f5d08"
+      },
+      "installed": {
+        "path": "inventory/evidence/spec-planning-editors/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/spec-planning-editors/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/spec-planning-editors/fixture.py",
+    "sha256": "2c65548920a25daf0cf2dc588bf72738adcee65a768f4a5a84bb0f54d5ac95e5"
+  },
+  "focused_tests": {
+    "suites": 3,
+    "passed": 71,
+    "log": {
+      "path": "inventory/evidence/spec-planning-editors/focused.log",
+      "sha256": "faa7a68d4e46878ff9116d3093e6d5106ef286eeff3ac5ec64b8f073928619b3"
+    },
+    "exit": {
+      "path": "inventory/evidence/spec-planning-editors/focused.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "recovery": "Browser runs resumed after the desktop project-node save in both editions and after the desktop criterion save in Community. Each PATCH appears exactly once in the native HTTP trace.",
+  "identical_pngs": {
+    "desktop": {
+      "project-node": false,
+      "criterion": false,
+      "qualification": true
+    },
+    "mobile": {
+      "project-node": false,
+      "criterion": false,
+      "qualification": true
+    }
+  }
+}
