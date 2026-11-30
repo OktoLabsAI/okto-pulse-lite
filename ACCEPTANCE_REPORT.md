@@ -15,13 +15,14 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the five partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
 The integrated audit with replay artifact verification passed at
-`dad093b7`. It validated all 33,587 matrix and inventory identities and
+`6ea57c78`. It validated all 33,587 matrix and inventory identities and
 their links to 435 evidence paths. The audit checked Task impact reports
 and native delivery selection, the architecture boundary editor, the
 installed Lineage keyboard captures, the guidance and clipboard replays,
 and the cited REST, MCP and storage evidence. It also reproduced the
-archived pinned-file audit from Git and checked both installed writer
-results against the pinned test sources and wheel archives.
+archived pinned-file audit from Git, checked both installed writer
+results against the pinned test sources and wheel archives, and reconciled
+the four Spec editor saves with their readbacks after restart.
 The acceptance status above also reflects functional cases that still
 need separate evidence.
 [Integrated inventory audit](inventory/r5-integrated-inventory-verification.json).

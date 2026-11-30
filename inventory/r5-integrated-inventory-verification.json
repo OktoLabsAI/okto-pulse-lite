@@ -1,5 +1,5 @@
 {
-  "tested_commit": "dad093b79408ba31085f876995f28ef425a5a630",
+  "tested_commit": "6ea57c78ae11ec8ff602c3b82370b029332adb52",
   "command": [
     "python",
     "-B",
@@ -17,15 +17,15 @@
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "artifacts": {
     "result": {
-      "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.json",
-      "sha256": "f79df714f233773b8dd6c8a4315e1092e1a8c9dbc69071bd46a0f488a1740f3e"
+      "path": "inventory/evidence/integrated-inventory-replay/spec-editor-save-strict.json",
+      "sha256": "7d31420191063034fcc7d8a983ec6dd2963922918567aabf9831770eab8dc9f8"
     },
     "terminal": {
-      "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.exit",
+      "path": "inventory/evidence/integrated-inventory-replay/spec-editor-save-strict.exit",
       "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     },
     "log": {
-      "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.log",
+      "path": "inventory/evidence/integrated-inventory-replay/spec-editor-save-strict.log",
       "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
     }
   },
@@ -110,5 +110,36 @@
     "distinct_evidence_paths": 434,
     "tagged_ui_capture_bindings": 131,
     "ui_report_screenshots": 995
-  }
+  },
+  "writer_authority_replay": {
+    "tested_commit": "dad093b79408ba31085f876995f28ef425a5a630",
+    "verifier_git_blob": "ecdfd0d64e8b598bd03d557e261b021c31166d26",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.json",
+        "sha256": "f79df714f233773b8dd6c8a4315e1092e1a8c9dbc69071bd46a0f488a1740f3e"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 435,
+    "tagged_ui_capture_bindings": 132,
+    "ui_report_screenshots": 999
+  },
+  "spec_verification_editors": {
+    "pairs": 4,
+    "identical_decision_pairs": 2,
+    "retained_editors": 2,
+    "saved_and_reopened_specs": {
+      "baseline": 2,
+      "lite": 2
+    }
+  },
+  "spec_editor_verifier_git_blob": "45a9f847f534239eb0c6f7231a5146b2b8164a0a"
 }
