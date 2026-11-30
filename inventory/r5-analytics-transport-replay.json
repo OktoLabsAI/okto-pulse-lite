@@ -687,16 +687,19 @@
     },
     "artifacts": {
       "comparison": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/comparison.json",
-        "sha256": "7ea22068f9d01dda4be7a9ef92cd7b5598ef2c2a9c0148fe0e42956042665a22"
+        "path": "inventory/evidence/kg-analytics-parity/comparison.json",
+        "sha256": "7ea22068f9d01dda4be7a9ef92cd7b5598ef2c2a9c0148fe0e42956042665a22",
+        "original_path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/comparison.json"
       },
       "tagged": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/tagged/observations.json",
-        "sha256": "2ec48934a36a2fabf23cc743e441d0c215ec2ea7eb71634580c36599cc5f267c"
+        "path": "inventory/evidence/kg-analytics-parity/tagged.json",
+        "sha256": "2ec48934a36a2fabf23cc743e441d0c215ec2ea7eb71634580c36599cc5f267c",
+        "original_path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/tagged/observations.json"
       },
       "lite": {
-        "path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/lite/observations.json",
-        "sha256": "876a36c59bfb86b97759e379fff22aa14c3ea49ed1bef4948d33410ce96d2ed3"
+        "path": "inventory/evidence/kg-analytics-parity/lite.json",
+        "sha256": "876a36c59bfb86b97759e379fff22aa14c3ea49ed1bef4948d33410ce96d2ed3",
+        "original_path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/lite/observations.json"
       }
     }
   }

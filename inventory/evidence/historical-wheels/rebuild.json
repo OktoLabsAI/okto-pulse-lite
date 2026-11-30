@@ -24,5 +24,14 @@
       "zlib": "1.3.1.zlib-ng"
     }
   },
-  "matching_nonfrontend_members": 1409
+  "matching_nonfrontend_members": 1409,
+  "analytics_rebuild": {
+    "role": "analytics",
+    "commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "path": "dist/historical/20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  }
 }

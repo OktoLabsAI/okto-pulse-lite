@@ -266,6 +266,12 @@ The disposable databases passed SQLite integrity checks.
 [REST admission](inventory/r5-requirement-lint-rest-admission.json) ·
 [Board and edition replay](inventory/r5-requirement-lint-edition-restart.json).
 
+The controlled KG Analytics replay used the reconstructed historical
+Lite wheel with its original digest. Both installed editions matched all
+24 controlled responses and six pagination requests. The three archived
+JSON files reproduce their original SHA-256 values.
+[Analytics evidence](inventory/r5-analytics-transport-replay.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

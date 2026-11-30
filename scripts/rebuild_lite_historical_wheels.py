@@ -1,4 +1,4 @@
-"""Reproduce the two historical Lite wheels whose committed frontend differs."""
+"""Reproduce historical Lite wheels from their committed package bytes."""
 
 import argparse
 from base64 import urlsafe_b64encode
@@ -23,6 +23,7 @@ BUNDLE_PREFIX = "pulse_lite/frontend_dist/"
 REPORTS = {
     "threshold": ("r5-task-threshold-labels-verification.json", "source_commit"),
     "lineage": ("r5-lineage-node-keyboard-verification.json", "product_commit"),
+    "analytics": ("r5-analytics-transport-replay.json", "lite_wheel_build_commit"),
 }
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")
@@ -38,18 +39,20 @@ def frontend_members(commit):
     return {BUNDLE_PREFIX + path: blobs[files[path]] for path in ordered}
 
 
-def pack(archive, bundle):
-    entries = archive.infolist()
+def pack(archive, bundle, replacements=None):
+    replacements = replacements or {}
+    entries = [entry for entry in archive.infolist()
+               if entry.filename not in replacements or replacements[entry.filename] is not None]
     frontend = [entry for entry in entries if entry.filename.startswith(BUNDLE_PREFIX)]
     start = entries.index(frontend[0])
     if entries[start:start + len(frontend)] != frontend:
         raise ValueError("Wheel frontend files are unexpectedly interleaved")
-    replacements = []
+    frontend_entries = []
     for name in bundle:
         entry = copy(frontend[0])
         entry.filename = entry.orig_filename = name
-        replacements.append(entry)
-    entries[start:start + len(frontend)] = replacements
+        frontend_entries.append(entry)
+    entries[start:start + len(frontend)] = frontend_entries
     record, = [entry.filename for entry in entries if entry.filename.endswith(".dist-info/RECORD")]
     rows = StringIO(newline="")
     writer = csv.writer(rows, lineterminator="\n")
@@ -61,7 +64,12 @@ def pack(archive, bundle):
                 writer.writerow((name, "", ""))
                 output.writestr(copy(entry), rows.getvalue().encode())
                 continue
-            data = bundle[name] if name.startswith(BUNDLE_PREFIX) else archive.read(name)
+            if name.startswith(BUNDLE_PREFIX):
+                data = bundle[name]
+            elif name in replacements:
+                data = replacements[name]
+            else:
+                data = archive.read(name)
             digest = urlsafe_b64encode(sha256(data).digest()).decode().rstrip("=")
             writer.writerow((name, f"sha256={digest}", len(data)))
             if ".dist-info/" in name:
@@ -74,6 +82,30 @@ def pack(archive, bundle):
                 for offset in range(0, len(data), 16384):
                     stream.write(data[offset:offset + 16384])
     return result.getvalue()
+
+
+def analytics_replacements(archive, commit, reference_commit, paths):
+    old, reference = tree_files(commit), tree_files(reference_commit)
+    if any(not path.startswith(("src/core/", "src/pulse_lite/")) or path not in reference for path in paths):
+        raise ValueError("Analytics changed the archive layout or added a historical package member")
+    blobs = read_blobs({tree[path][1] for tree in (old, reference) for path in paths if path in tree})
+    replacements = {}
+    for path in paths:
+        member = path.removeprefix("src/")
+        reference_bytes = blobs[reference[path][1]]
+        archived = archive.read(member)
+        if archived == reference_bytes:
+            convert_crlf = False
+        elif b"\r\n" not in reference_bytes and archived == reference_bytes.replace(b"\n", b"\r\n"):
+            convert_crlf = True
+        else:
+            raise ValueError(f"The reference archive differs from the reviewed Analytics inputs: {path}")
+        if path not in old:
+            replacements[member] = None
+            continue
+        source_bytes = blobs[old[path][1]]
+        replacements[member] = source_bytes.replace(b"\n", b"\r\n") if convert_crlf else source_bytes
+    return replacements
 
 
 def main():
@@ -94,11 +126,16 @@ def main():
             report_name, commit_key = REPORTS[role]
             report = read_json(inventory / report_name)
             commit = report[commit_key]
-            if git("diff", "--name-only", commit, current, "--", *PACKAGE_PATHS, f":(exclude){FRONTEND_DIST}/**"):
+            changed = list(filter(None, git(
+                "diff", "--name-only", "-z", commit, current, "--", *PACKAGE_PATHS, f":(exclude){FRONTEND_DIST}/**",
+            ).decode().split("\0")))
+            if changed and role != "analytics":
                 raise ValueError(f"The {role} wheel also changed files outside the frontend")
-            data = pack(archive, frontend_members(commit))
+            replacements = analytics_replacements(archive, commit, current, changed) if role == "analytics" else {}
+            data = pack(archive, frontend_members(commit), replacements)
             digest = sha256(data).hexdigest()
-            if digest != report["wheel"]["sha256"]:
+            expected = report["lite_wheel"]["wheel_sha256"] if role == "analytics" else report["wheel"]["sha256"]
+            if digest != expected:
                 raise ValueError(f"Unable to reproduce the {role} wheel: {digest}")
             path = ROOT / "dist" / "historical" / digest / reference.name
             path.parent.mkdir(parents=True, exist_ok=True)
