@@ -299,6 +299,12 @@ tests passed with the historical Lite wheel. The archive retains the
 original evidence references and records the new synthetic fixtures.
 [Installed Stage mutation replay](inventory/r5-stage-qa-mutation-history-replay.json).
 
+A diagnostic run examined 81 verification sections and found 50 that
+still refer to missing files. The strict run passed the two Stage
+sections above and stopped at the Story intake replay script. The Story
+intake wheel now reproduces its original SHA-256 digest.
+[Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed
