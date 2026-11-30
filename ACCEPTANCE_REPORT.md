@@ -8819,7 +8819,9 @@ The REST move paused the peer. After another restart, the same saved
 transition moved the subject to In Progress, and REST confirmed both
 stored states. Policy edits sent the full Code Traceability object
 used by Board Settings. The replay used a disposable store and a
-control Board that kept its settings. A16 remains partial.
+control Board that kept its settings. The archived rerun includes five
+completed server processes and four matching policy decisions. A16
+remains partial.
 [Installed overlap evidence](inventory/r5-card-overlap-policy-restart.json).
 
 ### Investigation receipt revocation focus

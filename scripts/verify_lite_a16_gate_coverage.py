@@ -1376,9 +1376,14 @@ def verify_card_cognitive_readiness(root, gates, entries, *, verify_artifacts):
             and replay["after_toggle"] == replay["after_restart"] == saved,
             "Card readiness evidence changed a completion or stored control")
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+        verify_paired_package_archives(root, replay, lite_key="wheel")
+        for proof in (*replay["runners"], *replay.get("local_runners", ())):
             verify_file(root, proof)
         for edition, capture in replay["editions"].items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed replay did not exit successfully in {edition}")
+                verify_file(root, capture["log"])
             result = read_json(verify_file(root, capture["result"]))
             packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
             require([package["proof"] for package in result["packages"]] == packages
@@ -1436,9 +1441,14 @@ def verify_card_execution_receipt_policy(root, gates, entries, *, verify_artifac
     }
     require(replay["native_decisions"] == outcomes, "Unexpected Card execution gate decisions")
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+        verify_paired_package_archives(root, replay, lite_key="wheel")
+        for proof in (*replay["runners"], *replay.get("local_runners", ())):
             verify_file(root, proof)
         for edition, capture in replay["editions"].items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed replay did not exit successfully in {edition}")
+                verify_file(root, capture["log"])
             result = read_json(verify_file(root, capture["result"]))
             packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
             require([package["proof"] for package in result["packages"]] == packages
