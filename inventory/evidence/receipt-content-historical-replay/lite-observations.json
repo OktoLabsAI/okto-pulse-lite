@@ -1,0 +1,72 @@
+{
+  "edition": "lite",
+  "wheels": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+    }
+  ],
+  "byte_verified_python_members": 1285,
+  "original_stores_used": false,
+  "receipt_transport": "native_rest",
+  "evidence_transport": "native_rest",
+  "server_processes": 3,
+  "observations": {
+    "initial": {
+      "modes": {
+        "edited": "safe_excerpt",
+        "control": "safe_excerpt"
+      },
+      "excerpt_admission": {
+        "edited": 201,
+        "control": 201
+      },
+      "saved_mode": "metadata_only"
+    },
+    "restricted_after_restart": {
+      "modes": {
+        "edited": "metadata_only",
+        "control": "safe_excerpt"
+      },
+      "refused": {
+        "same_request": {
+          "wire_outcome": 409,
+          "code": "code_evidence_submission_failed",
+          "reason": "excerpt_forbidden_by_receipt_content"
+        },
+        "fresh_request": {
+          "wire_outcome": 409,
+          "code": "code_evidence_submission_failed",
+          "reason": "excerpt_forbidden_by_receipt_content"
+        },
+        "supersede": {
+          "wire_outcome": 409,
+          "code": "code_evidence_submission_failed",
+          "reason": "excerpt_forbidden_by_receipt_content"
+        }
+      },
+      "metadata_admission": 201,
+      "metadata_reused_receipt": true,
+      "historical_excerpt_unchanged": true,
+      "control_excerpt_admission": 201,
+      "saved_mode": "safe_excerpt"
+    },
+    "restored_after_restart": {
+      "modes": {
+        "edited": "safe_excerpt",
+        "control": "safe_excerpt"
+      },
+      "same_request_admission": 201,
+      "same_request_replayed_original": true,
+      "fresh_request_admission": 201,
+      "supersede_with_same_receipt": 409,
+      "retained_supersede_reason": "new_receipt_required_for_supersession",
+      "supersede_with_new_receipt": 200,
+      "historical_excerpt_preserved": true,
+      "historical_status": "superseded",
+      "replacement_link_persisted": true,
+      "metadata_unchanged": true,
+      "edited_evidence_records": 4
+    }
+  }
+}
