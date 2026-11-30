@@ -1469,6 +1469,70 @@
       "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-edit.png",
       "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-linked.png",
       "output/playwright/r5-spec-requirement-editors/lite/mobile-technical.png"
+    ],
+    "output/playwright/r5-board-stage-states/baseline": [
+      "output/playwright/r5-board-stage-states/baseline/desktop-ideations-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-ideations-error.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-ideations-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-refinements-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-refinements-error.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-refinements-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-specs-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-specs-error.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-specs-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-stories-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-stories-error.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-stories-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-tasks-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-tasks-error.png",
+      "output/playwright/r5-board-stage-states/baseline/desktop-tasks-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-ideations-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-ideations-error.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-ideations-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-refinements-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-refinements-error.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-refinements-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-specs-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-specs-error.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-specs-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-stories-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-stories-error.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-stories-loading.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-tasks-empty.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-tasks-error.png",
+      "output/playwright/r5-board-stage-states/baseline/mobile-tasks-loading.png"
+    ],
+    "output/playwright/r5-board-stage-states/lite": [
+      "output/playwright/r5-board-stage-states/lite/desktop-ideations-empty.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-ideations-error.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-ideations-loading.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-refinements-empty.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-refinements-error.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-refinements-loading.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-specs-empty.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-specs-error.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-specs-loading.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-stories-empty.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-stories-error.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-stories-loading.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-tasks-empty.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-tasks-error.png",
+      "output/playwright/r5-board-stage-states/lite/desktop-tasks-loading.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-ideations-empty.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-ideations-error.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-ideations-loading.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-refinements-empty.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-refinements-error.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-refinements-loading.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-specs-empty.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-specs-error.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-specs-loading.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-stories-empty.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-stories-error.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-stories-loading.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-tasks-empty.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-tasks-error.png",
+      "output/playwright/r5-board-stage-states/lite/mobile-tasks-loading.png"
     ]
   },
   "screenshots": {
@@ -6906,6 +6970,306 @@
       "sha256": "631eb61cb26d51c6ee062906a18a0467adc5ed34b043a6a60069ca9d0865e81f",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-stories-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "4cb7f0f0392cc5a87ba4cccb05da39ee3d5861d53f5b214ef4af2b76606c49ab"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-stories-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "73a87263bee791f3dc58be1bbcc6f9037adff43449e5b29bd22401532ee6473b"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-stories-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "ea90cf8c3dbbdf38a7d2b49c45903cf4da451750b8a97c49f2c40dd6927819fe"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-ideations-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "7aee7dbac5b9a0a0dd7d650b46fe98bc111ff3d0e0766293c8d3aeade428b9a7"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-ideations-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "88f764b218dda7098727452c4423408b6555084800dd3ecedf9170b8b461424c"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-ideations-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "e2fefe49a136abfd4463c8b3509154a57778eee3b4451622bf497292523abcc6"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-refinements-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "fcdf2670beca7053215df3eda1a169b216913c4404feb6bdc252d9fb7cd209bb"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-refinements-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "fd9158752f43406e14503b98675081b3c9f369eddc3d8814b6d668b7abba6d68"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-refinements-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "91319e18441dbb2f7b49df4d8925869dd4c062a321633cda009393a19a5ff88f"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-specs-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "b8f2e5c1285218765fd8220e3b0b2d3631d3e4749a1493b8b8f99917ea21db4c"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-specs-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "f4fbec6f21d9fcaaad2e5c9991b2617b6e76ec96a64532e33a4e239b2232ea65"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-specs-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "1723d821cbcab200bd4d9ec95923184b4fd9ad1d17e31a52c056708dd3a28b09"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-tasks-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "69e4cce2de3037019596a8433fd8487423723311425b835cff65e44f80881e2a"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-tasks-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "b55bfb93d38f853bad4d7c17af07ddfdd2013226d1499ea7f4ca81c19bf3dbd7"
+    },
+    "output/playwright/r5-board-stage-states/baseline/desktop-tasks-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "55d71ad0921b020758d2672caa013868e9cea1bb83e9b9fc10d61bedcbd78991"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-stories-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "5638a7a7d78470118e5cc34807177606d04bac8cc61bccf30edaa6d25c5c01ef"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-stories-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df64c41c847882a6e2b0f99df2000a8e82f7d3afb357299a54e4aef729a08952"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-stories-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "2c1f7a718e89d44a9ddf98cf31f0cef6feace06cd7b589f04a8a94d346dc6932"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-ideations-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "0b7a822c89e39a72425d0fade7c75256336e8cdde18340895cb1809a035fffc2"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-ideations-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "0f543e52898f97621b01cfe5a62d1fc5aba9bc2621034f12cb0eadb01dfe753a"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-ideations-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df95377b6471ec0ee9d6752ea04b824b181520da31baa88dfcb24aefec05e130"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-refinements-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "29cc115c9cf2c9802207b683878d5c2065a26e0af6bcb0bcd715b874b78ed4c0"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-refinements-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df29428ffe7f680e994678256bf36a9c138f3ad3a1729773cafa92acf8d212a8"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-refinements-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "b3c4d96b51605520a3046882844fea182902329174231aa7f097bfc7859fcdb0"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-specs-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "2b3dcf94d812ee8b1670281a11b021c1d80eba74431a767f04597c8debbdc9de"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-specs-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "1e304ec11a5b33f2c09ad990693b31065ca9ba56d6e905734bc15a780a6d832f"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-specs-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df149c21be7f258e50ed4b5772ad0c392d82ef0ba33c29d6af079df84246e6e7"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-tasks-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "02bd5ad4ae130d7bd3a4256e8f4122b7819dd360b12d903633e6098ff7ed56e6"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-tasks-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "c600089708e47f94b51b025594fcf0996e043083d97c279291fbd4626980fe1e"
+    },
+    "output/playwright/r5-board-stage-states/baseline/mobile-tasks-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "f3fa3e3bd8fd955b2b73e138b84a183d6cd5c11b807986e6282b1434f02bae9e"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-stories-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "0a74cdc24ab2241edefe65cd711ab20c7e563e76c73b350f4a7393e6d4fb7233"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-stories-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "3305ac428c1faab2aa12157037e6a848d6c1f9a73837998a98ae8a9a46c0e5ce"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-stories-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "ea90cf8c3dbbdf38a7d2b49c45903cf4da451750b8a97c49f2c40dd6927819fe"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-ideations-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "7aee7dbac5b9a0a0dd7d650b46fe98bc111ff3d0e0766293c8d3aeade428b9a7"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-ideations-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "88f764b218dda7098727452c4423408b6555084800dd3ecedf9170b8b461424c"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-ideations-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "e2fefe49a136abfd4463c8b3509154a57778eee3b4451622bf497292523abcc6"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-refinements-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "fcdf2670beca7053215df3eda1a169b216913c4404feb6bdc252d9fb7cd209bb"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-refinements-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "fd9158752f43406e14503b98675081b3c9f369eddc3d8814b6d668b7abba6d68"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-refinements-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "91319e18441dbb2f7b49df4d8925869dd4c062a321633cda009393a19a5ff88f"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-specs-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "b8f2e5c1285218765fd8220e3b0b2d3631d3e4749a1493b8b8f99917ea21db4c"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-specs-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "f4fbec6f21d9fcaaad2e5c9991b2617b6e76ec96a64532e33a4e239b2232ea65"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-specs-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "1723d821cbcab200bd4d9ec95923184b4fd9ad1d17e31a52c056708dd3a28b09"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-tasks-loading.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "69e4cce2de3037019596a8433fd8487423723311425b835cff65e44f80881e2a"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-tasks-error.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "b55bfb93d38f853bad4d7c17af07ddfdd2013226d1499ea7f4ca81c19bf3dbd7"
+    },
+    "output/playwright/r5-board-stage-states/lite/desktop-tasks-empty.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "1ca0b2bba22f7e4f2df5ba138c0597023e7b656c4f589fa12903d74c4f331e56"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-stories-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "5638a7a7d78470118e5cc34807177606d04bac8cc61bccf30edaa6d25c5c01ef"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-stories-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df64c41c847882a6e2b0f99df2000a8e82f7d3afb357299a54e4aef729a08952"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-stories-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "2c1f7a718e89d44a9ddf98cf31f0cef6feace06cd7b589f04a8a94d346dc6932"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-ideations-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "0b7a822c89e39a72425d0fade7c75256336e8cdde18340895cb1809a035fffc2"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-ideations-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "0f543e52898f97621b01cfe5a62d1fc5aba9bc2621034f12cb0eadb01dfe753a"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-ideations-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df95377b6471ec0ee9d6752ea04b824b181520da31baa88dfcb24aefec05e130"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-refinements-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "29cc115c9cf2c9802207b683878d5c2065a26e0af6bcb0bcd715b874b78ed4c0"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-refinements-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df29428ffe7f680e994678256bf36a9c138f3ad3a1729773cafa92acf8d212a8"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-refinements-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "b3c4d96b51605520a3046882844fea182902329174231aa7f097bfc7859fcdb0"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-specs-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "2b3dcf94d812ee8b1670281a11b021c1d80eba74431a767f04597c8debbdc9de"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-specs-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "1e304ec11a5b33f2c09ad990693b31065ca9ba56d6e905734bc15a780a6d832f"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-specs-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "df149c21be7f258e50ed4b5772ad0c392d82ef0ba33c29d6af079df84246e6e7"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-tasks-loading.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "02bd5ad4ae130d7bd3a4256e8f4122b7819dd360b12d903633e6098ff7ed56e6"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-tasks-error.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "c600089708e47f94b51b025594fcf0996e043083d97c279291fbd4626980fe1e"
+    },
+    "output/playwright/r5-board-stage-states/lite/mobile-tasks-empty.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "843da682707672f07f4959dc3b061a04a94b1a29f504448ccc03845c8bf61507"
     }
   }
 }

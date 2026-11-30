@@ -185,6 +185,10 @@
     "spec_requirement_editors": {
       "report": "inventory/r5-spec-requirement-editors-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "board_stage_states": {
+      "report": "inventory/r5-board-stage-states-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -1049,6 +1053,12 @@
       "source": "spec_requirement_editors",
       "path_pointer": "/editions/tagged/screenshots/desktop/technical/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/technical/sha256"
+    },
+    "ui_components:community:frontend/src/components/shared/PulseLoader.tsx#PulseLoader:PulseLoader:32": {
+      "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-loading.png",
+      "source": "board_stage_states",
+      "path_pointer": "/editions/baseline/screenshots/desktop/stories/loading/path",
+      "sha256_pointer": "/editions/baseline/screenshots/desktop/stories/loading/sha256"
     }
   },
   "additional_captures": {
@@ -1959,6 +1969,48 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-ideations.png"
+      },
+      {
+        "view": "Desktop Board Ideations loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/ideations/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/ideations/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Ideations error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/ideations/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/ideations/error/sha256"
+      },
+      {
+        "view": "Desktop Board Ideations empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/ideations/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/ideations/empty/sha256"
+      },
+      {
+        "view": "Mobile Board Ideations loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/ideations/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/ideations/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Ideations error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/ideations/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/ideations/error/sha256"
+      },
+      {
+        "view": "Mobile Board Ideations empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/ideations/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/ideations/empty/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967": [
@@ -2114,6 +2166,48 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-refinements.png"
+      },
+      {
+        "view": "Desktop Board Refinements loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/refinements/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/refinements/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Refinements error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/refinements/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/refinements/error/sha256"
+      },
+      {
+        "view": "Desktop Board Refinements empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/refinements/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/refinements/empty/sha256"
+      },
+      {
+        "view": "Mobile Board Refinements loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/refinements/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/refinements/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Refinements error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/refinements/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/refinements/error/sha256"
+      },
+      {
+        "view": "Mobile Board Refinements empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/refinements/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/refinements/empty/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/shared/AccessiblePaginator.tsx#AccessiblePaginator:AccessiblePaginator:41": [
@@ -2377,6 +2471,62 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-specs.png"
+      },
+      {
+        "view": "Desktop Board Stories error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/stories/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/stories/error/sha256"
+      },
+      {
+        "view": "Desktop Board Ideations error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/ideations/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/ideations/error/sha256"
+      },
+      {
+        "view": "Desktop Board Refinements error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/refinements/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/refinements/error/sha256"
+      },
+      {
+        "view": "Desktop Board Specs error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/specs/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/specs/error/sha256"
+      },
+      {
+        "view": "Mobile Board Stories error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/stories/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/stories/error/sha256"
+      },
+      {
+        "view": "Mobile Board Ideations error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/ideations/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/ideations/error/sha256"
+      },
+      {
+        "view": "Mobile Board Refinements error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/refinements/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/refinements/error/sha256"
+      },
+      {
+        "view": "Mobile Board Specs error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/specs/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/specs/error/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111": [
@@ -2453,6 +2603,48 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-specs.png"
+      },
+      {
+        "view": "Desktop Board Specs loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/specs/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/specs/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Specs error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/specs/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/specs/error/sha256"
+      },
+      {
+        "view": "Desktop Board Specs empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/specs/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/specs/empty/sha256"
+      },
+      {
+        "view": "Mobile Board Specs loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/specs/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/specs/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Specs error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/specs/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/specs/error/sha256"
+      },
+      {
+        "view": "Mobile Board Specs empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/specs/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/specs/empty/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": [
@@ -2581,6 +2773,48 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-stories.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-stories.png"
+      },
+      {
+        "view": "Desktop Board Stories loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/stories/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/stories/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Stories error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/stories/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/stories/error/sha256"
+      },
+      {
+        "view": "Desktop Board Stories empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/stories/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/stories/empty/sha256"
+      },
+      {
+        "view": "Mobile Board Stories loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/stories/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/stories/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Stories error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/stories/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/stories/error/sha256"
+      },
+      {
+        "view": "Mobile Board Stories empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/stories/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/stories/empty/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": [
@@ -2761,6 +2995,48 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
+      },
+      {
+        "view": "Desktop Board Tasks loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/tasks/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/tasks/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Tasks error",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/tasks/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/tasks/error/sha256"
+      },
+      {
+        "view": "Desktop Board Tasks empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/tasks/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/tasks/empty/sha256"
+      },
+      {
+        "view": "Mobile Board Tasks loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/tasks/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/tasks/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Tasks error",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-error.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/tasks/error/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/tasks/error/sha256"
+      },
+      {
+        "view": "Mobile Board Tasks empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/tasks/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/tasks/empty/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumn:KanbanColumn:107": [
@@ -2857,6 +3133,20 @@
         "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png",
         "path_pointer": "/captures/mobile-kanban-expanded/baseline/path",
         "sha256_pointer": "/captures/mobile-kanban-expanded/baseline/sha256"
+      },
+      {
+        "view": "Desktop Board Tasks empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/tasks/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/tasks/empty/sha256"
+      },
+      {
+        "view": "Mobile Board Tasks empty",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-empty.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/tasks/empty/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/tasks/empty/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44": [
@@ -5142,6 +5432,57 @@
         "source": "spec_requirement_editors",
         "path_pointer": "/editions/tagged/screenshots/mobile/technical-linked/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/technical-linked/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/shared/PulseLoader.tsx#PulseLoader:PulseLoader:32": [
+      {
+        "view": "Desktop Board Ideations loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/ideations/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/ideations/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Refinements loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/refinements/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/refinements/loading/sha256"
+      },
+      {
+        "view": "Desktop Board Specs loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/desktop/specs/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/specs/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Stories loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/stories/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/stories/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Ideations loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/ideations/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/ideations/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Refinements loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/refinements/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/refinements/loading/sha256"
+      },
+      {
+        "view": "Mobile Board Specs loading",
+        "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-loading.png",
+        "source": "board_stage_states",
+        "path_pointer": "/editions/baseline/screenshots/mobile/specs/loading/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/specs/loading/sha256"
       }
     ]
   }

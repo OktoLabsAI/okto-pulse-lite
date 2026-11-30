@@ -1411,3 +1411,17 @@ each native write and checks the saved records again after restart.
 [Tagged captures](output/playwright/r5-spec-requirement-editors/baseline) ·
 [Lite captures](output/playwright/r5-spec-requirement-editors/lite) ·
 [Installed comparison](inventory/r5-spec-requirement-editors-verification.json).
+
+### Board stage loading, error and empty states
+
+The five native Board tabs have 30 desktop and mobile screenshot pairs
+covering the pending read, an injected HTTP 503 and the empty view
+after the native HTTP 200 retry. Twenty-six pairs matched pixel for
+pixel. The four differences show a background Graph notification on
+desktop and different horizontal positions in the recovered Tasks view.
+The mobile Stories error view shows the same partially clipped
+New Story label in both editions. The captures bind the native stage
+renderers, the shared loader and paginator, and the empty Kanban column.
+[Tagged captures](output/playwright/r5-board-stage-states/baseline) ·
+[Lite captures](output/playwright/r5-board-stage-states/lite) ·
+[Installed comparison](inventory/r5-board-stage-states-verification.json).
