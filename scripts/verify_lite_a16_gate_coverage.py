@@ -569,6 +569,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     receipt_expiry = verify_receipt_expiry_after_restart(root, gates, entries)
     observed_state = verify_card_observed_state_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_receipts = verify_refinement_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    refinement_attestation = verify_installed_refinement_attestation(root, gates, entries)
     refinement_modes = verify_refinement_receipt_modes(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_disposition = verify_spec_disposition_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_overlap = verify_card_overlap_policy(root, gates, entries, verify_artifacts=verify_artifacts)
@@ -624,6 +625,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "receipt_expiry_after_restart": receipt_expiry,
             "card_observed_state_policy": observed_state,
             "refinement_receipt_policy": refinement_receipts,
+            "refinement_attestation_after_restart": refinement_attestation,
             "refinement_receipt_modes": refinement_modes,
             "spec_disposition_policy": spec_disposition,
             "card_overlap_policy": card_overlap,
@@ -2236,6 +2238,87 @@ def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts)
     native = verify_native_card_target_replay(root, replay["current_native_spec_start_replay"], outcomes)
     return {"paired_previews_per_edition": 6, "denied_starts_per_edition": 2, "allowed_starts_per_edition": 2,
             "mcp_preview_matches": 2, "invalid_board_edit_status": 422, "native_spec_and_policy_restarts": native}
+
+
+def verify_installed_refinement_attestation(root, gates, entries):
+    report_path = "inventory/r5-board-traceability-mode-verification.json"
+    field = "evidence_attestation"
+    setting_id = SETTING_PREFIX + "code_traceability." + field
+    gate_id = GATE_PREFIX + "code_traceability_refinement_evidence"
+    schema = json.loads(gates[setting_id]["baseline_contract"])
+    modes = {"none", "preferred", "required"}
+    require(set(schema["enum"]) == modes and schema["default"] == "preferred"
+            and all(report_path in gates[key]["test_evidence"].split("; ") and report_path in entries[key]["evidence"]
+                    for key in (setting_id, gate_id)),
+            "Refinement attestation restart evidence must use the original gate and modes")
+    replay = read_json(root / report_path)["paired_refinement_attestation_after_restart"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"]
+            and replay["editions"].keys() == {"tagged", "lite"}, "Unexpected Refinement attestation installation")
+    for edition, proof in replay["editions"].items():
+        installation = writer["editions"][edition]["artifacts"]["installed.json"]
+        verify_file(root, proof["runner"])
+        require(verify_file(root, proof["terminal"]).read_text().strip() == "0"
+                and verify_file(root, proof["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
+                f"The {edition} Refinement attestation replay did not finish on the qualified wheel")
+        run = json.loads(gzip.decompress(verify_file(root, proof["observed"]).read_bytes()))
+        labels = {*modes, "cited"}
+        fixtures, results = run["fixtures"], run["results"]
+        require(run["edition"] == edition and run["original_stores_used"] is False
+                and run["sqlite_integrity"] == "ok" and fixtures.keys() == results.keys() == labels
+                and len({case["refinement"] for case in fixtures.values()}) == len(fixtures)
+                and len({fixtures[mode]["board"] for mode in modes}) == len(modes)
+                and fixtures["required"]["board"] == fixtures["cited"]["board"]
+                and fixtures["required"]["idea"] == fixtures["cited"]["idea"],
+                f"The {edition} Refinement attestation fixtures do not isolate the saved policy")
+        settings = run["settings"]
+        initial = settings["pre_edit"]
+        expected = {
+            label: {**values, "code_traceability": {**values["code_traceability"], field: label}}
+            for label, values in initial.items()
+        }
+        require(initial.keys() == modes
+                and all(values["code_traceability"]["mode"] == "blocking"
+                        and values["code_traceability"][field] == "preferred" for values in initial.values())
+                and settings["saved"] == settings["after_first_restart"] == expected
+                and settings["restored"] == settings["after_second_restart"] == {**expected, "required": initial["required"]},
+                f"The {edition} Board settings changed beyond the attestation field")
+        tagged = edition == "tagged"
+        blocked = results["required"]
+        restored = run["restored_result"]
+        require(blocked["status"] == (400 if tagged else 409) and blocked["state_preserved"]
+                and blocked["snapshots"] == [] and blocked["before"] == restored["before"]
+                and blocked["preview"].startswith("code_evidence_attestation_required:"),
+                f"The {edition} required policy did not refuse the uncited Refinement")
+        refusal = blocked["refusal"]
+        if tagged:
+            require(refusal == "A current, materially compatible Code Evidence mapping is required.",
+                    "Unexpected tagged attestation refusal")
+        else:
+            require(refusal["code"] == "code_evidence_attestation_required"
+                    and refusal["details"]["refinement_id"] == fixtures["required"]["refinement"],
+                    "The Lite attestation refusal lacks the native subject or reason")
+        completions = {**results, "required": restored}
+        require(len({observed["snapshot"]["id"] for observed in completions.values()}) == len(completions),
+                f"The {edition} attestation replay did not create distinct snapshots")
+        for label, observed in completions.items():
+            fixture = fixtures[label]
+            before, snapshot = (observed[key] for key in ("before", "snapshot"))
+            require(before["id"] == fixture["refinement"] and before["status"] == "review"
+                    and before["version"] == fixture["review_version"]
+                    and observed["target"] == ("approved" if tagged else "done")
+                    and observed["preview"] is None and observed["status"] == 200 and observed["final_status"] == "done",
+                    f"The {edition} {label} Refinement did not complete on its native path")
+            citation = fixture["cited"]
+            if label == "cited":
+                require("evidence:" + citation["id"] in before["analysis"]
+                        and snapshot["evidence"] == [citation["id"]] and snapshot["receipts"] == [citation["receipt"]],
+                        f"The {edition} required attestation snapshot lost the cited source receipt")
+            else:
+                require(citation is None and snapshot["evidence"] == snapshot["receipts"] == [],
+                        f"The {edition} {label} Refinement fabricated an attestation")
+    return {"editions": len(replay["editions"]), "modes": len(modes), "completions_per_edition": 4,
+            "refusals_per_edition": 1, "restarts_per_edition": 2}
 
 
 def verify_refinement_receipt_policy(root, gates, entries, *, verify_artifacts):

@@ -1714,5 +1714,47 @@
         }
       }
     }
+  },
+  "paired_refinement_attestation_after_restart": {
+    "scope": "Current Lite and v0.4.3 Community create initial Ideations and Refinements through native REST. The installed editions compare three saved attestation policies, require evidence on one Board, and read the cited evidence and receipt in its immutable snapshot. After restoring preferred and restarting, the same previously refused Refinement completes without fabricated evidence.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "editions": {
+      "tagged": {
+        "runner": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/runner.py",
+          "sha256": "b1737c06417f8d591c8925cfede7b457554aa24040704a164c57b3eca81b7030"
+        },
+        "observed": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/observed.json.gz",
+          "sha256": "9d63f0dfda8bd6f219d70ae48ecc79db69a7896f7d0357c02b6010083839f080"
+        },
+        "terminal": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "runner": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/runner.py",
+          "sha256": "52188c9be9fd98c2d4c95daddf4868947fdb97a4a7a122dba13e8811489a75d2"
+        },
+        "observed": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/observed.json.gz",
+          "sha256": "fe108f602522ee737700679292191002f9130a5906a326a5a48be8c403cbe923"
+        },
+        "terminal": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

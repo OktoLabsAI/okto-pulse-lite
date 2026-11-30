@@ -7341,6 +7341,15 @@ REST preview and public MCP, refused the transition on both paths, and
 kept the Refinement in Review at the same version. The control Board
 kept its settings. This adds one persisted gate setting to the A16
 evidence.
+
+The paired current Lite and v0.4.3 Community replay saved all three
+attestation modes. After restart, `none` and `preferred` admitted the
+uncited Refinements. With `required`, the preview and mutation refused
+the uncited Refinement without changing its revision or creating a
+snapshot. A cited Refinement on that Board completed and froze its
+evidence and receipt in the snapshot. Restoring `preferred` and
+restarting admitted the same previously refused Refinement. Each
+Refinement used the native lifecycle for its edition.
 [Refinement policy replay](inventory/r5-board-traceability-mode-verification.json).
 
 ### Pinned standard-library dataclasses
