@@ -1,0 +1,9 @@
+lite off accepts an unbound mockup 201 not_applicable
+lite advisory stores an unbound mockup 201 warning
+lite blocking accepts pinned revision 201 pass
+lite blocking rejects absent binding 422 blocked
+lite blocking rejects latest unpinned revision 422 blocked
+lite blocking rejects another identity 422 blocked
+lite blocking rejects an edit without evidence 422 blocked
+lite blocking accepts an evidence-backed edit 200 pass
+lite control still accepts an unbound mockup 201 not_applicable

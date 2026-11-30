@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 
 from verify_lite_standard_followups import require, verify_file
 
@@ -70,9 +71,33 @@ def verify_design_system_gate_restart(root, gates, entries, *, verify_artifacts)
 
     require(set(report["captures"]) == {"tagged", "lite"}, "Both installed editions must witness the mockup gate")
     if verify_artifacts:
-        for proof in (*report["runners"], *report["tagged_wheels"].values(), report["lite_wheel"]):
+        fresh = report.get("qualified_replay")
+        runners = fresh["runners"] if fresh else report["runners"]
+        for proof in (*runners, *report["tagged_wheels"].values(), report["lite_wheel"]):
             verify_file(root, proof)
-        for edition, phases in report["captures"].items():
+        captures = report["captures"]
+        if fresh:
+            require([proof["sha256"] for proof in runners] == [proof["sha256"] for proof in report["runners"]],
+                    "Mockup gate replay runner provenance changed")
+            verify_file(root, fresh["local_runner"])
+            require(fresh["editions"].keys() == captures.keys(), "Mockup gate replay must cover both editions")
+            for edition, run in fresh["editions"].items():
+                require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Mockup gate replay exited unsuccessfully in {edition}")
+                verify_file(root, run["log"])
+                pids = set()
+                for proof in run["process_logs"]:
+                    content = verify_file(root, proof).read_bytes()
+                    started = set(re.findall(rb"Started server process \[(\d+)\]", content))
+                    stopped = set(re.findall(rb"Finished server process \[(\d+)\]", content))
+                    require(len(started) == 1 and started == stopped, f"Mockup gate server did not shut down in {edition}")
+                    pids.update(started)
+                require(len(run["process_logs"]) == len(pids) == 2, f"Mockup gate replay missed a restart in {edition}")
+                require({phase: proof["sha256"] for phase, proof in run["captures"].items()}
+                        == {phase: proof["sha256"] for phase, proof in captures[edition].items()},
+                        f"Mockup gate captures differ from the recorded digests in {edition}")
+            captures = {edition: run["captures"] for edition, run in fresh["editions"].items()}
+        for edition, phases in captures.items():
             require(set(phases) == set(CASES), f"Missing {edition} mockup gate captures")
             for phase, proof in phases.items():
                 require(json.loads(verify_file(root, proof).read_bytes()) == observations[phase],
