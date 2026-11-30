@@ -1,0 +1,13 @@
+{
+  "scope": "Rebuild the Lite wheel after the F16 README correction and compare the package against the previously qualified wheel and source.",
+  "before_wheel_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+  "after_wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "package_members": 1485,
+  "identical_payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+  "changed_archive_members": [
+    "okto_pulse_lite-0.4.3.dist-info/METADATA",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD"
+  ],
+  "changed_metadata_headers": [],
+  "metadata_readme_matches_git_before_and_checkout_after": true
+}

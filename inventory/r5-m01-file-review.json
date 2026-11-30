@@ -609,7 +609,7 @@
       "authority": "M01/M12/M14/R07",
       "observed": "changed",
       "baseline_blob": "117910274c627265d6ae461d046db4800695fd10",
-      "candidate_blob": "913f2db3041940263162f5dbc8921ba239b6cb6f",
+      "candidate_blob": "a2bca759b6774d22c0bdf160eeeebe1e95bcd12e",
       "review": "Document the installed Lite catalog, startup and data home. Keep the linked upstream baseline and installed F16 matrix.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"

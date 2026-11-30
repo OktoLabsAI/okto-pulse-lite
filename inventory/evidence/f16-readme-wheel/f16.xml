@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="77.948" timestamp="2026-11-30T16:51:03.707265-03:00" hostname="Alienware_m15"><testcase classname="tests.test_f16_saas_closure" name="test_f16_real_core_community_closure_is_terminal" time="77.101" /></testsuite></testsuites>

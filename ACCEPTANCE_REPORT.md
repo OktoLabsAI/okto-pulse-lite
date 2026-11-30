@@ -10091,3 +10091,13 @@ the dedicated file-review ledger. Behavioral evidence remains in the
 surface-specific reports.
 [File audit](inventory/r5-product-file-authority.json) ·
 [File differences](inventory/evidence/current-pinned-file-delta/deltas.csv).
+
+### F16 README and wheel verification
+
+The checkout's architecture tests reproduced a stale F16 README
+projection. The generated Core and Community import counts are now
+8,236 and 1,625. The focused F16 rerun passed with all architecture
+budgets at zero. The offline wheel rebuild retained all 1,485 package
+members byte for byte. The README update changed the embedded package
+description and its RECORD entry.
+[Executable report, test results, and wheel comparison](inventory/r5-f16-readme-wheel-verification.json).
