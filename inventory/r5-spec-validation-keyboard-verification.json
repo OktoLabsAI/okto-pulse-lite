@@ -15,11 +15,11 @@
   "dist_git_tree": "bd6de34d3b862e98df3674fd27fd82b93bae6a23",
   "wheels": {
     "before": {
-      "path": "dist/historical/23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
       "sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead"
     },
     "after": {
-      "path": "dist/historical/f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
       "sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536"
     }
   },
@@ -220,5 +220,9 @@
       "path": "inventory/evidence/spec-validation-keyboard-replay/historical/measure.py",
       "sha256": "6dab9028de60a2764b208ee7586a5ef913810c0c6b4aa77ba75a6e444a9efead"
     }
-  ]
+  ],
+  "archive_paths": {
+    "before": "dist/historical/23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "after": "dist/historical/f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  }
 }
