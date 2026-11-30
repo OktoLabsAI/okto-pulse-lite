@@ -2085,6 +2085,13 @@ def verify_design_system_keyboard(root: Path, matrix: dict, entries: dict, *, ve
     if verify_artifacts:
         for wheel in report["wheels"].values():
             verify_file(root, wheel)
+        if installed_proof := report.get("installed_replay"):
+            installed = json.loads(verify_file(root, installed_proof).read_bytes())
+            same_ids("Design System verified installations", installed, report["wheels"])
+            for label, wheel in report["wheels"].items():
+                require_fields(label, installed[label], {"wheel_sha256": wheel["sha256"]})
+            if installed["candidate"] != report["candidate_installed"]:
+                raise ValueError("The Design System candidate installation differs from its historical package")
         for key in ("browser_runner", "serve_runner"):
             verify_file(root, report[key])
         for label, check in report["checks"].items():

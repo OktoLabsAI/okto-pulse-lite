@@ -8,11 +8,11 @@
     "frontend/src/components/layout/Header.tsx": "5fc91e7674c186f81a8848ecae36d4a51da682fb"
   },
   "browser_runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/keyboard.js",
+    "path": "inventory/evidence/design-system-keyboard-replay/historical/keyboard.js",
     "sha256": "ba92e78a8bea3779f8cc418e1dcd3314e529acf661b3ab52afbb782e17f9150a"
   },
   "serve_runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/serve.py",
+    "path": "inventory/evidence/design-system-keyboard-replay/historical/serve.py",
     "sha256": "675232094fe2b737a86326b78d0958f3729943bcdc4acbd3c021df92d81af498"
   },
   "baseline": {
@@ -95,20 +95,20 @@
       "writeRequests": []
     },
     "log": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline-keyboard.log",
-      "sha256": "77c98852e570bf04a054045b1c3b5e91c78846f48f9c2a3af1bf117f7f73188e"
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline-keyboard.stdout",
+      "sha256": "5b76f91aab8e3c6b464f1d93902545cffe810692fcc8c7b5a22e671ebd3d83f1"
     },
     "readback": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline/readback.json",
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline-readback.json",
       "sha256": "79728ba9bd57f3fd806b222cbb7b006b9c8a47fd43eb8783ba05aa54cb431314"
     },
     "browser_terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline-keyboard.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline-keyboard.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     },
     "serve_terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     }
   },
   "candidate": {
@@ -191,29 +191,29 @@
       "writeRequests": []
     },
     "log": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate-keyboard.log",
-      "sha256": "274708a48195916f9ecd05dc7ed0151038605bf61c3c0bdbcf9ec27a1d8755b4"
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate-keyboard.stdout",
+      "sha256": "2cbae4d4ec7e4e5cd262960b8c8e28d22466b494973d898f0687b76f3326803f"
     },
     "readback": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate/readback.json",
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate-readback.json",
       "sha256": "79728ba9bd57f3fd806b222cbb7b006b9c8a47fd43eb8783ba05aa54cb431314"
     },
     "browser_terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate-keyboard.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate-keyboard.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     },
     "serve_terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     }
   },
   "wheels": {
     "baseline": {
-      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "path": "dist/historical/47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5/okto_pulse_lite-0.4.3-py3-none-any.whl",
       "sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5"
     },
     "candidate": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "path": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
       "sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d"
     }
   },
@@ -228,90 +228,90 @@
   "checks": {
     "live-assets": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/live-assets.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.log",
-        "sha256": "69950d0fe60e8a53a947fbab326265efbdecf6e42b3f81345062001235488e04"
+        "path": "inventory/evidence/design-system-keyboard-replay/live-assets.stdout",
+        "sha256": "7225f4d2da5f2cca39092904eb58d29020e58c9306704592607707cf7602ee86"
       }
     },
     "frontend-build": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/frontend-build.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/frontend-build.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/frontend-build.log",
-        "sha256": "bd2b1028b99f6e005d2ba600754e3061c54f2b1abc9fc65a5a044b130ab1d492"
+        "path": "inventory/evidence/design-system-keyboard-replay/frontend-build.stdout",
+        "sha256": "a50fe71a6229ef8892af70352874802ab5146a1dfeee4ca2f2e0afd1ee35ce95"
       }
     },
     "runtime-install": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/runtime-install.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/runtime-install.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/runtime-install.log",
-        "sha256": "bbdec4246cb4d9b2841f06f2269ac7b5dc2c784404d122ea6a4a420a42b27add"
+        "path": "inventory/evidence/design-system-keyboard-replay/runtime-install.stdout",
+        "sha256": "c2fcca12c57491b1bf5b7d6faf9d31d692e54fb6217182cf87b786a23540fcfa"
       }
     },
     "ui-paths": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-paths.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-paths.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-paths.log",
-        "sha256": "c09d4e8b7ffa007d2643b479f71d47654a8e7668d064b7e7fd41bd931a3197eb"
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-paths.stdout",
+        "sha256": "ca5e41b72195d69cb04304625e81b4dc57f8a4593789418566950da75c2efc26"
       }
     },
     "ui-sources": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-sources.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-sources.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-sources.log",
-        "sha256": "bc3510127fc362f9589c438b4f62cfe10b1771f2b711c503a7cfcd5e119c37ef"
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-sources.stdout",
+        "sha256": "1110de3925875fd20997f442d8feb52cd16012329ec2ac6d90c6d0cd1c940a48"
       }
     },
     "diagram-source": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/diagram-source.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/diagram-source.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/diagram-source.log",
-        "sha256": "4841dc122b49b1776b7835d978f62320376ec1079af1ba6dbd3eac11dca6e1c7"
+        "path": "inventory/evidence/design-system-keyboard-replay/diagram-source.stdout",
+        "sha256": "1a7e3347512c43fe4f45b3b06a1949186c5b5a12e840751f4917735a51c1b6d0"
       }
     },
     "vitest": {
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/vitest.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/design-system-keyboard-replay/vitest.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/vitest.log",
-        "sha256": "6a1e02e1608442bd4f6da311e595b63b2f65c9aa60bf7b2ffc7a65354dbcaed9"
+        "path": "inventory/evidence/design-system-keyboard-replay/vitest.stdout",
+        "sha256": "dee20a560f4866ce8e3b7f45aa9b3b948925bf73904c32cdf5a79b1ffb99a25f"
       }
     }
   },
   "vitest": {
     "junit": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/vitest.xml",
-      "sha256": "df7f1ed6641ce13597cd74a05fed419e2ab49ce7e677e8b6b2b5df5435ff81bd"
+      "path": "inventory/evidence/design-system-keyboard-replay/vitest.xml",
+      "sha256": "696b2f688dcba41628874799dfe25a0a6053c6b80e9b340554808b9ce18dc0bf"
     },
     "passed": 73,
     "files": 3
   },
   "live": {
     "artifact": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.json",
+      "path": "inventory/evidence/design-system-keyboard-replay/live-assets.json",
       "sha256": "548f1aae84306b8e25d2dbbdfd6d4de8b4cee292e5d45d277949b43a770e1b16"
     },
     "script": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.py",
+      "path": "inventory/evidence/design-system-keyboard-replay/historical/live-assets.py",
       "sha256": "46a60e70ccc1f84ed2c4bdf99e917c1968f485f3d3def72beca876a42106a812"
     },
     "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
@@ -321,17 +321,21 @@
   },
   "ui": {
     "paths": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-paths.json",
+      "path": "inventory/evidence/design-system-keyboard-replay/ui-paths.json",
       "sha256": "82376b7de15ab31c7640b2459269eaa604911657346b20bc3e18be2e25181356"
     },
     "declarations": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-sources.json",
+      "path": "inventory/evidence/design-system-keyboard-replay/ui-sources.json",
       "sha256": "0bd08812759a8ad1317781d4f229bc6f9608e81665ad34a5c1ded0eb379eacba"
     },
     "diagram_source": {
-      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/diagram-source.json",
+      "path": "inventory/evidence/design-system-keyboard-replay/diagram-source.json",
       "sha256": "c613ee6bb85fbe3a0374784655c046d68191c4a7432e8ed373f9fd8fc154bf42"
     },
     "diagram_modules": 27
+  },
+  "installed_replay": {
+    "path": "inventory/evidence/design-system-keyboard-replay/installed.json",
+    "sha256": "d0f8cc96956891d723836a287b6a2985c93020bd4d00340f18e872ec19215211"
   }
 }

@@ -7355,6 +7355,8 @@ All 73 focused frontend tests passed. The installed wheels served
 retained the same 1,409 members outside the frontend and package
 RECORD. The pinned comparison verified all 27 diagram modules in the
 corrected package. A62 remains partial for the remaining flows.
+The two pinned installations reproduced the keyboard results and all
+four REST readbacks at each installation. All 73 tests passed again.
 [Installed keyboard and package verification](inventory/r5-design-system-keyboard-verification.json).
 
 ### Pinned Python typing contracts
