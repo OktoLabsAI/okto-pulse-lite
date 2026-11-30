@@ -1,0 +1,26 @@
+{
+  "group": "guideline-root",
+  "selectors": [
+    "tests/test_skb_b12_guideline_import_export_persistence.py::test_lite_text_import_preserves_existing_metric_definitions"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_skb_b12_guideline_import_export_persistence::test_lite_text_import_preserves_existing_metric_definitions": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/guidelines/export",
+        "status": 200,
+        "requests": 4
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/guidelines/import",
+        "status": 200,
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/guidelines/import",
+        "status": 400,
+        "requests": 2
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_standard_followups import verify_file
-from verify_lite_standard_qualification import observe_junit
+from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
 EVIDENCE = Path("inventory/r5-rest-regression-and-preset-evidence.json")
@@ -110,6 +110,39 @@ def verify_preset_restart(raw):
             raise ValueError(f"Preset state changed after restart: {name}")
 
 
+def verify_rest_witness_control(root, report):
+    control = report["qualified_rest_witnesses"]
+    verify_file(root, control["runner"])
+    verify_file(root, report["lite_wheel"])
+    witnesses = report["installed_witnesses"]
+    runs = control["runs"]
+    if set(runs) != {witness["group"] for witness in witnesses.values()}:
+        raise ValueError("Missing groups in the installed REST witness replay")
+    installed = 0
+    commit = report["lite_source_commit"]
+    for group, artifacts in runs.items():
+        selected = {operation: witness for operation, witness in witnesses.items() if witness["group"] == group}
+        nodes = {f"{witness['test_source']['path']}::{witness['case'].partition('::')[2]}"
+                 for witness in selected.values()}
+        verify_file(root, artifacts["log"])
+        raw = json.loads(verify_file(root, artifacts["observations"]).read_bytes())
+        results = observe_junit(verify_file(root, artifacts["junit"]))
+        if (raw["group"] != group or raw["exit"] != 0 or set(raw["selectors"]) != nodes
+                or results != {junit_identity(node): ["passed"] for node in nodes}):
+            raise ValueError(f"The installed REST witness selection changed for {group}")
+        installed += len(results)
+        for operation, witness in selected.items():
+            proof = witness["test_source"]
+            source = git("show", f"{commit}:{proof['path']}").replace(b"\r\n", b"\n")
+            if proof["sha256"] not in {sha256(source).hexdigest(), sha256(source.replace(b"\n", b"\r\n")).hexdigest()}:
+                raise ValueError(f"The pinned REST witness source differs for {operation}")
+            statuses = sorted(row["status"] for row in raw["cases"][witness["case"]]
+                              if row["operation"] == operation and row["requests"] > 0)
+            if statuses != witness["statuses"]:
+                raise ValueError(f"The installed REST witness responses differ for {operation}")
+    return {"operations": len(witnesses), "installed_tests": installed}
+
+
 def verify_rest_regressions(root, routes, entries, matrix, normalize, *, verify_artifacts):
     report = json.loads((root / EVIDENCE).read_bytes())
     preceding = json.loads((root / "inventory/r5-story-intake-rest-replay.json").read_bytes())
@@ -152,6 +185,8 @@ def verify_rest_regressions(root, routes, entries, matrix, normalize, *, verify_
             or coverage["remaining_contract_only_total"] != previously_contract_only - len(audited)):
         raise ValueError("REST regression gap counts do not reconcile with the prior audit")
     if verify_artifacts:
+        if "qualified_rest_witnesses" in report:
+            verify_rest_witness_control(root, report)
         for proof in (report["lite_wheel"], *report["tagged_wheels"].values(), *presets["runners"]):
             verify_file(root, proof)
         for edition, artifacts in presets["observations"].items():

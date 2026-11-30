@@ -679,5 +679,69 @@
     ],
     "initial_contract_only_total": 157,
     "remaining_contract_only_total": 124
+  },
+  "qualified_rest_witnesses": {
+    "runner": {
+      "path": "inventory/evidence/rest-regression-witnesses/observe_rest_witnesses.py",
+      "sha256": "d8cdd000f292957e2080dc0be54f2798542df677646065088b645370069efc77"
+    },
+    "runs": {
+      "governance-fixed": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/governance-fixed-pytest.log",
+          "sha256": "33bd14565d693213ca5a6698d3374ba916d37cc0c917db358b776d604d197e26"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/governance-fixed-junit.xml",
+          "sha256": "0856ec77cc7820066f1b3563667eee46379b8d8106d60a0b79814fd8bfe4c928"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/governance-fixed-observed.json",
+          "sha256": "413acaa0cb3e9f43a3a48469ba87796a3c6fc4770bb7d5d6dedf52d67cea71df"
+        }
+      },
+      "guideline-root": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/guideline-root-pytest.log",
+          "sha256": "9ebd49634bb1056c3e2261d5bcbeb702f5e32121d54faeae7c2323d527b1d79c"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/guideline-root-junit.xml",
+          "sha256": "f7b62a5d52345c39cfe9734f79e9da4e0ebdc8cc28a7af0fcdbd5f838da5c761"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/guideline-root-observed.json",
+          "sha256": "4bfa4887ca986c59ccf2072014e7e38092adbe48c1f2e750c223c8dc5ba73bd2"
+        }
+      },
+      "planning": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/planning-pytest.log",
+          "sha256": "8fb4bfe30821ededc0d0f1bf662c15a5e8d29e58adc8c8495f06e93693bd4626"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/planning-junit.xml",
+          "sha256": "0f235f1c0336303c7d9aeb7c16be0d6063c2122700bfe87f5eb8f0c388afe6bc"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/planning-observed.json",
+          "sha256": "af161aa5deb45955867b133a02c97e3eaed3d3882164b76b9f5741348035fc7b"
+        }
+      },
+      "supplemental": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/supplemental-pytest.log",
+          "sha256": "5cd80eae6d9642afe70269988ac5353fca349ec6dc7a87bfee911f77978b7d0d"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/supplemental-junit.xml",
+          "sha256": "3e886801a2eb7a6d0b9df75b79584aed5f2a30a2d2cc2ecaff4c319fe7a1f54e"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/supplemental-observed.json",
+          "sha256": "2b29ddf01e1860a6b659c3c45c4bf53c2db18b9f77de1d7d12322e9e0271ce30"
+        }
+      }
+    }
   }
 }

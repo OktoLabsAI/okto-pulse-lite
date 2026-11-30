@@ -1,0 +1,96 @@
+{
+  "group": "planning",
+  "selectors": [
+    "tests/test_lite_spec_child_migration.py::test_legacy_spec_child_creates_and_api_update_preserve_authored_values",
+    "tests/test_lite_task_link_transport.py::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+    "tests/test_lite_task_link_transport.py::test_task_spec_link_version_permissions_and_single_receipt",
+    "tests/test_scenario_verification_method.py::test_rest_mcp_same_body_writer_version_conflict_and_closed_method[integration]",
+    "tests/test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]",
+    "tests/test_structured_spec_transport.py::test_project_structure_collection_replays_across_transports"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_lite_spec_child_migration::test_legacy_spec_child_creates_and_api_update_preserve_authored_values": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
+        "status": 200,
+        "requests": 1
+      }
+    ],
+    "test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}",
+        "status": 200,
+        "requests": 1
+      }
+    ],
+    "test_lite_task_link_transport::test_task_spec_link_version_permissions_and_single_receipt": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/link-card/{card_id}",
+        "status": 200,
+        "requests": 1
+      }
+    ],
+    "test_scenario_verification_method::test_rest_mcp_same_body_writer_version_conflict_and_closed_method[integration]": [
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method",
+        "status": 409,
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method",
+        "status": 422,
+        "requests": 2
+      }
+    ],
+    "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 404,
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 201,
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 409,
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+        "status": 200,
+        "requests": 1
+      }
+    ],
+    "test_structured_spec_transport::test_project_structure_collection_replays_across_transports": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+        "status": 200,
+        "requests": 1
+      }
+    ]
+  }
+}

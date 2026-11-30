@@ -1,0 +1,60 @@
+{
+  "group": "supplemental",
+  "selectors": [
+    "tests/test_lite_architecture_mockup_migration.py::test_mockup_direct_pages_and_design_gate_match_native_mcp",
+    "tests/test_lite_quality_assessment_transport.py::test_ideation_ambiguity_skip_remains_a_fenced_human_operation",
+    "tests/test_lite_quality_assessment_transport.py::test_publish_health_uses_the_edition_route_and_the_same_local_projection",
+    "tests/test_lite_quality_assessment_transport.py::test_requirement_lint_keeps_native_scale_receipt_and_replay"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_lite_architecture_mockup_migration::test_mockup_direct_pages_and_design_gate_match_native_mcp": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}",
+        "status": 200,
+        "requests": 2
+      }
+    ],
+    "test_lite_quality_assessment_transport::test_ideation_ambiguity_skip_remains_a_fenced_human_operation": [
+      {
+        "operation": "PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+        "status": 409,
+        "requests": 1
+      }
+    ],
+    "test_lite_quality_assessment_transport::test_publish_health_uses_the_edition_route_and_the_same_local_projection": [
+      {
+        "operation": "GET:/api/v1/metrics/publish-health",
+        "status": 200,
+        "requests": 1
+      }
+    ],
+    "test_lite_quality_assessment_transport::test_requirement_lint_keeps_native_scale_receipt_and_replay": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}",
+        "status": 200,
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}",
+        "status": 200,
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments/current",
+        "status": 200,
+        "requests": 1
+      }
+    ]
+  }
+}

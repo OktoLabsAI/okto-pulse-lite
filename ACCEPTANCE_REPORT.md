@@ -318,6 +318,11 @@ the corrected wheel.
 [Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json) ·
 [Spec preset manifest evidence](inventory/r5-spec-preset-manifest-verification.json).
 
+The installed REST witness replay passed all 13 selected tests and
+recorded the expected response statuses for 25 operations. The strict
+audit reached the missing historical preset pair replay script.
+[Installed REST witnesses](inventory/r5-rest-regression-and-preset-evidence.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed
