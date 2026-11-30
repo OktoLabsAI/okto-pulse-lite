@@ -10,7 +10,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | A02 · Partial | The integrated audit reconciled 33,587 identities. It regenerated all 27,565 frozen source rows directly from the two tags. The tagged frontend inventory covers 3,762 declarations. Forty-two overlay renderers have matched desktop and mobile captures in both editions. The two Preset renderers have tagged captures and runtime evidence of the R04 launcher restriction. The four application routes and five Board tabs have paired desktop and mobile captures. The five tabs also have paired loading, error and empty captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Reconcile contextual renderer reachability and remaining evidence for domain and gate semantics. [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) [Frozen source replay](inventory/r5-frozen-tagged-source-replay.json) · [Tagged JSX renderers](inventory/r5-tagged-ui-renderers.json) · [Board stage states](inventory/r5-board-stage-states-verification.json) · [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files at `9ef65d8a`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
-| A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
+| A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the four partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
 **A16 passes.** The user can edit the retained gate settings, read them
@@ -10330,3 +10330,19 @@ override assigned to the wrong predicate.
 The Spec planning parity and native Resource Gate suites passed 39 cases.
 [Gate matrix](GATE_MATRIX.csv) ·
 [Board settings replay](inventory/r5-board-settings-runtime-verification.json).
+
+### Entity Export keyboard dismissal
+
+Playwright exercised Escape from the Preview tab, Enter on Cancel, and
+Space on the close button for both Story and Spec at desktop and mobile
+widths in both installed editions. All 24 applications of those controls
+closed the export dialog and restored focus and modal ownership.
+
+The four sandboxed HTML preview cases reproduced the same inherited
+focus limitation. Two Tab presses from the Preview tab reached the
+frame. Escape left the dialog open, and 12 forward Tab presses left
+focus in the frame. The driver then focused Cancel directly and verified
+restoration. Neither edition issued a download or wrote either subject.
+The disposable stores retained the same records after restart and
+passed SQLite integrity checks. A62 remains partial.
+[Paired dismissal replay](inventory/r5-entity-export-viewport-pair.json).

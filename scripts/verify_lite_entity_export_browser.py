@@ -32,6 +32,50 @@ LAUNCHERS = {
 }
 
 
+def verify_keyboard_dismissal(root, report):
+    evidence = report["keyboard_dismissal"]
+    observations = evidence["observations"]
+    installed = json.loads((root / report["installation_evidence"]).read_bytes())["editions"]
+    cases = [(subject, width, height) for width, height in report["viewports"].values() for subject in SUBJECTS]
+    controls = ("escapeFromPreviewTab", "cancelWithEnter", "closeWithSpace")
+    require(set(observations) == {"baseline", "lite"}, "Missing paired Entity Export dismissal observations")
+    verify_file(root, evidence["browser_driver"])
+    browsers = {}
+    preview_focus_cases = 0
+    for edition, artifacts in observations.items():
+        require(artifacts["installation"] == installed[edition], f"Entity Export installation differs for {edition}")
+        verify_file(root, artifacts["installation"])
+        browser = json.loads(verify_file(root, artifacts["browser"]).read_bytes())
+        readbacks = json.loads(verify_file(root, artifacts["readbacks"]).read_bytes())
+        require(readbacks["edition"] == edition and readbacks["sqlite_integrity"] == "ok"
+                and readbacks["original_stores_used"] is False
+                and readbacks["before"] == readbacks["after"] == readbacks["restart"]
+                and set(readbacks["before"]) == set(SUBJECTS),
+                f"Entity Export dismissal readbacks differ for {edition}")
+        runs = browser["runs"]
+        require(browser["browserVersion"] and browser["exportDownloads"] == browser["subjectWrites"] == 0
+                and [(run["entity"], run["width"], run["height"]) for run in runs] == cases,
+                f"Entity Export dismissal coverage differs for {edition}")
+        for run in runs:
+            require(all(run[key] is True for key in (*controls, "restoredFocusAndParent")),
+                    f"Entity Export dialog controls or focus restoration differ for {edition}")
+            preview = run["sandboxedPreview"]
+            if run["entity"] == "story":
+                require(preview is None, f"Markdown preview reported a frame in {edition}")
+                continue
+            require(preview["tabCount"] > 0 and preview["reachedByTab"] is True and preview["escapeClosed"] is False
+                    and preview["tabExit"] == {"presses": 12, "leftFrame": False, "stayedInDialog": True}
+                    and preview["recovery"] == "focus-cancel-then-enter" and preview["restored"] is True,
+                    f"The inherited HTML preview focus result differs for {edition}")
+            preview_focus_cases += 1
+        browsers[edition] = browser
+    require(browsers["baseline"] == browsers["lite"], "Entity Export dismissal behavior differs between editions")
+    return {
+        "verified_dismissal_controls": len(controls) * len(cases) * len(observations),
+        "inherited_html_preview_focus_cases": preview_focus_cases,
+    }
+
+
 def verify_viewport_replay(root, *, verify_artifacts):
     report = json.loads((root / VIEWPORT_REPORT).read_bytes())
     viewports = {"desktop": [1440, 960], "mobile": [390, 844]}
@@ -86,7 +130,10 @@ def verify_viewport_replay(root, *, verify_artifacts):
     if verify_artifacts:
         verify_file(root, report["fixture_runner"])
         verify_file(root, report["browser_driver"])
-    return {"viewport_cases_per_edition": len(cases), "viewport_captures": len(sizes) * len(editions)}
+    return {
+        "viewport_cases_per_edition": len(cases), "viewport_captures": len(sizes) * len(editions),
+        **verify_keyboard_dismissal(root, report),
+    }
 
 
 def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):

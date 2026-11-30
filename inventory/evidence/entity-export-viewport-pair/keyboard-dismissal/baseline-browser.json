@@ -1,0 +1,69 @@
+{
+  "browserVersion": "158.0.8127.18",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 960,
+      "entity": "story",
+      "escapeFromPreviewTab": true,
+      "cancelWithEnter": true,
+      "closeWithSpace": true,
+      "restoredFocusAndParent": true,
+      "sandboxedPreview": null
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "entity": "spec",
+      "escapeFromPreviewTab": true,
+      "cancelWithEnter": true,
+      "closeWithSpace": true,
+      "restoredFocusAndParent": true,
+      "sandboxedPreview": {
+        "tabCount": 2,
+        "reachedByTab": true,
+        "escapeClosed": false,
+        "tabExit": {
+          "presses": 12,
+          "leftFrame": false,
+          "stayedInDialog": true
+        },
+        "recovery": "focus-cancel-then-enter",
+        "restored": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "entity": "story",
+      "escapeFromPreviewTab": true,
+      "cancelWithEnter": true,
+      "closeWithSpace": true,
+      "restoredFocusAndParent": true,
+      "sandboxedPreview": null
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "entity": "spec",
+      "escapeFromPreviewTab": true,
+      "cancelWithEnter": true,
+      "closeWithSpace": true,
+      "restoredFocusAndParent": true,
+      "sandboxedPreview": {
+        "tabCount": 2,
+        "reachedByTab": true,
+        "escapeClosed": false,
+        "tabExit": {
+          "presses": 12,
+          "leftFrame": false,
+          "stayedInDialog": true
+        },
+        "recovery": "focus-cancel-then-enter",
+        "restored": true
+      }
+    }
+  ],
+  "exportDownloads": 0,
+  "subjectWrites": 0
+}

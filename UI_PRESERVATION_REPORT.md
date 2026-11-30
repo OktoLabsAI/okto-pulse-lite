@@ -1082,6 +1082,14 @@ The viewport map uses the Story settings captures.
 [Lite frames](output/playwright/r5-entity-export-viewport-pair/lite) ·
 [Installed replay](inventory/r5-entity-export-viewport-pair.json).
 
+In a separate dismissal replay, both editions restored launcher focus and
+parent modal ownership after Escape from the Preview tab, Enter on Cancel,
+or Space on the close button. The sandboxed Spec HTML preview received
+focus through Tab at both widths. Inside that frame, Escape left the
+dialog open and focus remained in the frame after 12 forward Tab presses.
+The driver restored focus by targeting Cancel directly. The observed
+frame behavior remains open under A62.
+
 The tagged and Lite exports opened from Story and Spec and kept keyboard
 focus inside the dialog. Both editions rendered the selected structural
 preview and downloaded the report for the current scope. The HTML preview

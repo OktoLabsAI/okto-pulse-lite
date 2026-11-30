@@ -384,5 +384,42 @@
       "settings-spec-390.png": "A graph refresh banner temporarily covers the tagged dialog heading.",
       "settings-story": "Used for the viewport inventory's representative Entity Export state."
     }
+  },
+  "keyboard_dismissal": {
+    "scope": "Keyboard dismissal in the native dialog and focus delivery into the sandboxed Spec HTML preview.",
+    "browser_driver": {
+      "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/browser.js",
+      "sha256": "14fed8cf93d084efd022e48ec009e300ec693920661b7dcc6313c600401fc4c4"
+    },
+    "observations": {
+      "baseline": {
+        "browser": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/baseline-browser.json",
+          "sha256": "2f42b014c4fab30c491ba1c30a285e72a4cc8dd7de8486673e2a36694a10d923"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/baseline-readbacks.json",
+          "sha256": "a8c9e177897bb1b433c1cc134f30d316475effeeae1b95587a21c12f0d1445c2"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "browser": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/lite-browser.json",
+          "sha256": "2f42b014c4fab30c491ba1c30a285e72a4cc8dd7de8486673e2a36694a10d923"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/lite-readbacks.json",
+          "sha256": "03e0407b7610dc4c56dc647f53b288fbad6e666a52b7cbbf70f9878c4efcabe2"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+          "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+        }
+      }
+    }
   }
 }
