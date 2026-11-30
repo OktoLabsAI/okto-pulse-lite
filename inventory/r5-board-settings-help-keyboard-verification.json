@@ -361,5 +361,120 @@
       ]
     }
   },
-  "a62_status": "PARTIAL"
+  "a62_status": "PARTIAL",
+  "qualified_replay": {
+    "runner": {
+      "path": "inventory/evidence/board-settings-help-replay/historical/settings.js",
+      "sha256": "08f932ffae70f661e89f720b4d9f159e52ffcfb9940aa8b070fc25e2ae01aa39"
+    },
+    "controller": {
+      "path": "inventory/evidence/board-settings-help-replay/verify.py",
+      "sha256": "b97da656343274dbbc90d67793738c171e252878b45323af3586a916f462271e"
+    },
+    "runtime_script": {
+      "path": "inventory/evidence/board-settings-help-replay/settings.js",
+      "sha256": "47b1fc903c6ccec09c741bd383d8da69ac312fe8d8732fb03ec15205c14dee1e"
+    },
+    "helper": {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    },
+    "editions": {
+      "tagged": {
+        "browser_log": {
+          "path": "inventory/evidence/board-settings-help-replay/tagged-browser.stdout",
+          "sha256": "afb4dfc4537c97be8a37275a0916269cfa81f1c0b2acda76786a67bfed7097e2"
+        },
+        "fixture": {
+          "path": "inventory/evidence/board-settings-help-replay/tagged-fixture.json",
+          "sha256": "df6828d40e94c7792823dd149c76ce16a7018e69c4683c6ca6c81fde5620e912"
+        },
+        "terminal": {
+          "path": "inventory/evidence/board-settings-help-replay/tagged.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "screenshots": [
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/tagged/1440-global.png",
+            "sha256": "994d0edc03df9dba6fce874565de811c6769291c964f00555b17000e61723cad",
+            "width": 1440,
+            "state": "global"
+          },
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/tagged/1440-help.png",
+            "sha256": "913938409047502a97def7c33362c075803b8c72a8f9aa220246a7805ee9c997",
+            "width": 1440,
+            "state": "help"
+          },
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/tagged/390-global.png",
+            "sha256": "ba1ec119cd6ea1022fd0790d8f6d8f30a85419619c56c813be86c3a4598ab42b",
+            "width": 390,
+            "state": "global"
+          },
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/tagged/390-help.png",
+            "sha256": "b15c33a6c1f455622931216f03adfca21c6f8df1912eb019e9a90a33c864ea39",
+            "width": 390,
+            "state": "help"
+          }
+        ]
+      },
+      "lite": {
+        "browser_log": {
+          "path": "inventory/evidence/board-settings-help-replay/lite-browser.stdout",
+          "sha256": "e117229a58abe6a4bb0563843cca74a9826722874039f18f47d8a55c06f7647e"
+        },
+        "fixture": {
+          "path": "inventory/evidence/board-settings-help-replay/lite-fixture.json",
+          "sha256": "2b27377454d60c0d59c92134e25638c200e11a76cc645998ddd1d0ae54006363"
+        },
+        "terminal": {
+          "path": "inventory/evidence/board-settings-help-replay/lite.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "screenshots": [
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/lite/1440-global.png",
+            "sha256": "994d0edc03df9dba6fce874565de811c6769291c964f00555b17000e61723cad",
+            "width": 1440,
+            "state": "global"
+          },
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/lite/1440-help.png",
+            "sha256": "67a87f943b595e653b1465bd33f59e83ba5e146d4bc94694f163fd3b7d7b9f62",
+            "width": 1440,
+            "state": "help"
+          },
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/lite/390-global.png",
+            "sha256": "854d40560ce3bfa8f9a3879e9771b6497ba10351eddb61686fe1f3bbbbde21a6",
+            "width": 390,
+            "state": "global"
+          },
+          {
+            "path": "output/playwright/r5-board-settings-help-verified/lite/390-help.png",
+            "sha256": "dbc5e1aa6b94a5d1252fef1c1b3521397e8bee6458465e204d88289f2219b00e",
+            "width": 390,
+            "state": "help"
+          }
+        ]
+      }
+    },
+    "frontend_tests": {
+      "source_commit": "f3b064e22ba9666dcd55a1ede4963b4358f9c183",
+      "junit": {
+        "path": "inventory/evidence/board-settings-help-replay/frontend.xml",
+        "sha256": "80b8ac79b1dcd0ca5a75dd33a0ab713f407618012f81050dd8cfdd5e5e6f2dc4"
+      },
+      "terminal": {
+        "path": "inventory/evidence/board-settings-help-replay/frontend.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/board-settings-help-replay/frontend.stdout",
+        "sha256": "97e83f4ce84fac3ee1771bbd0a2d2f068cd6fee241cd47dd460aeb8d4e5721d4"
+      }
+    }
+  }
 }

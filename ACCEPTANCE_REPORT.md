@@ -7922,8 +7922,12 @@ the REST readbacks. Browser writes were limited to runtime activation.
 The Lite menu had an accessible name. Board settings and About placed and
 contained visible focus and returned it to the menu on dismissal. Board
 settings exposed labelled tab panels. Arrow keys, Home and End moved
-focus, while Enter or Space selected the tab. The 71 focused frontend
-tests passed. A62 remains partial for the rest of the interface.
+focus, while Enter or Space selected the tab. The archived rerun kept
+these checkpoints at both sizes and captured Global Default after it
+loaded. Help on Board Config took 66 tab presses in the fresh fixture
+and 61 in the earlier fixture. All 72 focused frontend tests passed,
+including the added native disclosure check. A62 remains partial across
+the wider interface.
 [Installed Board settings keyboard replay](inventory/r5-board-settings-help-keyboard-verification.json).
 
 
@@ -8834,8 +8838,11 @@ gate contracts and 58 persisted Board Settings paths. The installed
 replays also verified Task Validation switches and defaults, independent
 ambiguity controls, and scenario evidence and linking policies after
 restart. Both editions also replayed five Bug Learning policy decisions,
-including three after restart. A16 remains partial pending behavioral
-coverage across the full gate inventory.
+including three after restart. The two installed Design System replays
+reproduced nine matching decisions per edition, including six after
+restart, while retaining the pinned revision and advisory audit.
+A16 remains partial pending behavioral coverage across the full gate
+inventory.
 
 ### Investigation receipt revocation focus
 
