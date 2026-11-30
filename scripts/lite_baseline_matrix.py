@@ -5238,6 +5238,32 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     return rows
 
 
+def code_traceability_scope_bindings(pinned_source) -> dict:
+    native = SourceDeclarations(pinned_source, OPERATIONAL_GATE_CORE)
+    path = "services/main.py"
+    symbol = "evaluate_code_traceability_transition"
+    source, evaluator = native.declaration(path, symbol)
+    fields = {"settings", "board_id", "subject_id", "version_field", "subject_version"}
+    assignments = {
+        target.id: ast.get_source_segment(source, statement.value)
+        for statement in evaluator.body if isinstance(statement, ast.Assign)
+        for target in statement.targets if isinstance(target, ast.Name) and target.id in fields
+    }
+    if assignments.keys() != fields:
+        raise ValueError("Missing a pinned Code Traceability scope field")
+    fallback, = (
+        node for node in evaluator.body if isinstance(node, ast.If)
+        and any(isinstance(statement, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "subject_version" for target in statement.targets
+        ) for statement in node.body)
+    )
+    return {
+        "source": native.reference(path, symbol),
+        "selectors": assignments,
+        "revision_fallback": ast.get_source_segment(source, fallback),
+    }
+
+
 def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> list[dict]:
     """Classify each native Code Traceability phase against its pinned declaration."""
     service_path = "src/okto_pulse/core/services/code_traceability_gate.py"
@@ -5264,6 +5290,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
     }
     settings = {item["setting"]: item for item in board_settings}
+    scope_bindings = code_traceability_scope_bindings(lambda path: (core_snapshot / path).read_bytes())
     receipt_fields = (
         "code_traceability.preflight_freshness_seconds",
         "code_traceability.minimum_trust",
@@ -5333,6 +5360,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "baseline_contract": json.dumps({
                 "entity": contract["entity"],
                 "stage": phase,
+                "scope": {"subject_type": contract["entity"].lower(), **scope_bindings},
                 "transition": contract["baseline_transition"],
                 "purpose": contract["condition"],
                 "board_settings": {

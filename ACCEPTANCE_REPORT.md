@@ -10235,10 +10235,21 @@ On the final Lite wheel, 33 cases passed across 28 selected tests. The
 archive links the JUnit results to each gate's bound selectors and records
 the installed package hashes. The fixtures used disposable data.
 
-Of the 63 normalized gate contracts, 59 have an explicit scope. Four
-Code Traceability contracts still need this field, covering Refinement
-evidence, Spec evidence disposition, Card target and Card execution.
 [Gate matrix](GATE_MATRIX.csv) ·
 [Installed replay](inventory/r5-final-sdlc-gate-entrypoints.json).
+
+### Code Traceability phase scopes
+
+The matrix records the native Board, subject and revision selectors for
+Refinement evidence, Spec evidence disposition, Card target and Card
+execution. The Card scope includes the policy version and fallback source
+revision. All 63 normalized gate contracts now have explicit scopes.
+
+The installed 0.4.3 and Lite packages each evaluated 138 status pairs.
+The two changes match the approved direct transitions for Refinement
+completion and Spec execution start. The final Lite wheel passed all
+17 native evaluator tests with disposable data.
+[Gate matrix](GATE_MATRIX.csv) ·
+[Installed comparison](inventory/r5-final-code-traceability-scopes.json).
 
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).

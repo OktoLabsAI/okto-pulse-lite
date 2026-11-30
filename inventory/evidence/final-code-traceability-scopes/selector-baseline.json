@@ -1,0 +1,217 @@
+{
+  "sources": {
+    "selector": "4518ef7497f5d6fc06c8a41d7aa42ae9b379533fc9a9f0ab33268c4788ba53d0",
+    "enums": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e",
+    "service": "9e3714ffcb8e7a380146c69b0542378193cbfc95be6484d2573b2d9bce6dd43d"
+  },
+  "results": {
+    "refinement": {
+      "draft->draft": [],
+      "draft->review": [],
+      "draft->approved": [],
+      "draft->done": [],
+      "draft->cancelled": [],
+      "review->draft": [],
+      "review->review": [],
+      "review->approved": [
+        "refinement_evidence"
+      ],
+      "review->done": [],
+      "review->cancelled": [],
+      "approved->draft": [],
+      "approved->review": [],
+      "approved->approved": [],
+      "approved->done": [
+        "refinement_evidence"
+      ],
+      "approved->cancelled": [],
+      "done->draft": [],
+      "done->review": [],
+      "done->approved": [],
+      "done->done": [],
+      "done->cancelled": [],
+      "cancelled->draft": [],
+      "cancelled->review": [],
+      "cancelled->approved": [],
+      "cancelled->done": [],
+      "cancelled->cancelled": []
+    },
+    "spec": {
+      "draft->draft": [],
+      "draft->review": [
+        "spec_evidence_disposition"
+      ],
+      "draft->approved": [],
+      "draft->validated": [],
+      "draft->in_progress": [],
+      "draft->done": [],
+      "draft->cancelled": [],
+      "review->draft": [],
+      "review->review": [],
+      "review->approved": [
+        "spec_evidence_disposition"
+      ],
+      "review->validated": [],
+      "review->in_progress": [],
+      "review->done": [],
+      "review->cancelled": [],
+      "approved->draft": [],
+      "approved->review": [],
+      "approved->approved": [],
+      "approved->validated": [],
+      "approved->in_progress": [],
+      "approved->done": [],
+      "approved->cancelled": [],
+      "validated->draft": [],
+      "validated->review": [],
+      "validated->approved": [],
+      "validated->validated": [],
+      "validated->in_progress": [],
+      "validated->done": [],
+      "validated->cancelled": [],
+      "in_progress->draft": [],
+      "in_progress->review": [],
+      "in_progress->approved": [],
+      "in_progress->validated": [],
+      "in_progress->in_progress": [],
+      "in_progress->done": [],
+      "in_progress->cancelled": [],
+      "done->draft": [],
+      "done->review": [],
+      "done->approved": [],
+      "done->validated": [],
+      "done->in_progress": [],
+      "done->done": [],
+      "done->cancelled": [],
+      "cancelled->draft": [],
+      "cancelled->review": [],
+      "cancelled->approved": [],
+      "cancelled->validated": [],
+      "cancelled->in_progress": [],
+      "cancelled->done": [],
+      "cancelled->cancelled": []
+    },
+    "card": {
+      "not_started->not_started": [],
+      "not_started->started": {
+        "error": "card_started_target_removed"
+      },
+      "not_started->in_progress": [
+        "card_target"
+      ],
+      "not_started->validation": [
+        "card_execution"
+      ],
+      "not_started->rejected": [],
+      "not_started->on_hold": [],
+      "not_started->done": [
+        "card_execution"
+      ],
+      "not_started->cancelled": [],
+      "started->not_started": [],
+      "started->started": {
+        "error": "card_started_target_removed"
+      },
+      "started->in_progress": [
+        "card_target"
+      ],
+      "started->validation": [
+        "card_execution"
+      ],
+      "started->rejected": [],
+      "started->on_hold": [],
+      "started->done": [
+        "card_execution"
+      ],
+      "started->cancelled": [],
+      "in_progress->not_started": [],
+      "in_progress->started": {
+        "error": "card_started_target_removed"
+      },
+      "in_progress->in_progress": [],
+      "in_progress->validation": [
+        "card_execution"
+      ],
+      "in_progress->rejected": [],
+      "in_progress->on_hold": [],
+      "in_progress->done": [
+        "card_execution"
+      ],
+      "in_progress->cancelled": [],
+      "validation->not_started": [],
+      "validation->started": {
+        "error": "card_started_target_removed"
+      },
+      "validation->in_progress": [
+        "card_target"
+      ],
+      "validation->validation": [],
+      "validation->rejected": [],
+      "validation->on_hold": [],
+      "validation->done": [
+        "card_execution"
+      ],
+      "validation->cancelled": [],
+      "rejected->not_started": [],
+      "rejected->started": {
+        "error": "card_started_target_removed"
+      },
+      "rejected->in_progress": [
+        "card_target"
+      ],
+      "rejected->validation": [
+        "card_execution"
+      ],
+      "rejected->rejected": [],
+      "rejected->on_hold": [],
+      "rejected->done": [
+        "card_execution"
+      ],
+      "rejected->cancelled": [],
+      "on_hold->not_started": [],
+      "on_hold->started": {
+        "error": "card_started_target_removed"
+      },
+      "on_hold->in_progress": [
+        "card_target"
+      ],
+      "on_hold->validation": [
+        "card_execution"
+      ],
+      "on_hold->rejected": [],
+      "on_hold->on_hold": [],
+      "on_hold->done": [
+        "card_execution"
+      ],
+      "on_hold->cancelled": [],
+      "done->not_started": [],
+      "done->started": {
+        "error": "card_started_target_removed"
+      },
+      "done->in_progress": [],
+      "done->validation": [
+        "card_execution"
+      ],
+      "done->rejected": [],
+      "done->on_hold": [],
+      "done->done": [],
+      "done->cancelled": [],
+      "cancelled->not_started": [],
+      "cancelled->started": {
+        "error": "card_started_target_removed"
+      },
+      "cancelled->in_progress": [
+        "card_target"
+      ],
+      "cancelled->validation": [
+        "card_execution"
+      ],
+      "cancelled->rejected": [],
+      "cancelled->on_hold": [],
+      "cancelled->done": [
+        "card_execution"
+      ],
+      "cancelled->cancelled": []
+    }
+  }
+}

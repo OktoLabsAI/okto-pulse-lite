@@ -54,6 +54,7 @@ from lite_baseline_matrix import (
     PLANNING_REGISTRY_PATH,
     TRACEABILITY_PHASE_INVENTORY_EVIDENCE,
     build_matrix,
+    code_traceability_scope_bindings,
     pinned_planning_components,
     ui_inventory_classification,
 )
@@ -541,6 +542,66 @@ def verify_planning_gate_inventory(gates: dict[str, dict], installed: dict, pinn
                 if board_setting is None or json.loads(board_setting["baseline_contract"]).get("default") != default:
                     raise ValueError(f"Missing or changed Board setting {field} for {identity}")
     return len(components)
+
+
+def verify_traceability_scope_replay(root, gates, phase_report, report, *, verify_artifacts):
+    contracts = {identity: json.loads(row["baseline_contract"]) for identity, row in gates.items()
+                 if identity.startswith("gate_contract:")}
+    scopes = {identity: contract["scope"] for identity, contract in contracts.items()
+              if identity.startswith("gate_contract:code_traceability_")}
+    release = json.loads((root / INVENTORY / "r5-f16-readme-wheel-verification.json").read_bytes())
+    counts = {"refinement": 25, "spec": 49, "card": 64}
+    require_fields("Installed traceability scope replay", report, {
+        "pinned_core": BASELINES["core"][1], "lite_product_source": release["product_source_commit"],
+        "original_stores_used": False, "normalized_gate_contracts_with_scope": len(contracts),
+        "phase_scopes": scopes, "evaluated_status_pairs_per_edition": counts,
+        "selector_changes": phase_report["selector_changes"], "passed": 17,
+    })
+    require_fields("Traceability final wheel", report["installed"], {
+        "wheel_sha256": release["wheel"]["after_wheel_sha256"],
+        "payload_sha256": release["wheel"]["identical_payload_sha256"],
+    })
+    sources = {"selector": "services/code_traceability_gate.py", "enums": "domain/enums.py", "service": "services/main.py"}
+    if verify_artifacts:
+        editions = {"baseline": (report["pinned_core"], "src/okto_pulse/core"),
+                    "lite": (report["lite_product_source"], "src/core")}
+        replay = {}
+        for edition, (commit, prefix) in editions.items():
+            digests = {key: sha256(git("show", f"{commit}:{prefix}/{path}").replace(b"\r\n", b"\n")).hexdigest()
+                       for key, path in sources.items()}
+            record = json.loads(verify_file(root, report["selector_artifacts"][edition]).read_bytes())
+            if record["sources"] != digests or report["selector_sources"][edition] != digests:
+                raise ValueError(f"Traceability phase source differs for {edition}")
+            replay[edition] = record["results"]
+            same_ids(f"Traceability subject types for {edition}", counts, record["results"])
+            observed = {entity: len(pairs) for entity, pairs in record["results"].items()}
+            require_fields(f"Traceability selection counts for {edition}", observed, counts)
+        changes = []
+        for entity, pairs in replay["baseline"].items():
+            candidate = replay["lite"][entity]
+            same_ids(f"Traceability status pairs for {entity}", pairs, candidate)
+            for pair, before in pairs.items():
+                after = candidate[pair]
+                if before != after:
+                    source, target = pair.split("->", 1)
+                    changes.append({"subject": entity, "from": source, "to": target, "baseline": before, "lite": after})
+        if changes != report["selector_changes"]:
+            raise ValueError("Traceability phase changes differ from the installed observations")
+        artifacts = report["artifacts"]
+        if (verify_file(root, artifacts["exit.txt"]).read_text().strip() != "0"
+                or json.loads(verify_file(root, artifacts["installation.json"]).read_bytes()) != report["installed"]
+                or json.loads(verify_file(root, artifacts["selection.json"]).read_bytes())
+                != ["upstream/core/tests/test_code_traceability_gate.py"]):
+            raise ValueError("Traceability suite missed its final installation or successful exit")
+        cases = observe_junit(verify_file(root, artifacts["junit.xml"]))
+        if (len(cases) != report["passed"] or sorted(name for _, name in cases) != report["test_cases"]
+                or any(owner != "upstream.core.tests.test_code_traceability_gate" or result != ["passed"]
+                       for (owner, _), result in cases.items())):
+            raise ValueError("Traceability suite outcomes differ from the final report")
+        for reference in (report["selector_runner"], report["runner"], artifacts["pytest.log"]):
+            verify_file(root, reference)
+    return {"scope_records": len(scopes), "status_pairs_per_edition": sum(counts.values()),
+            "selected_phase_changes": len(report["selector_changes"]), "passing_tests": report["passed"]}
 
 
 def verify_rest_contracts(routes: dict[str, dict], openapi: dict) -> dict:
@@ -4477,6 +4538,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     phase_report = document(Path(TRACEABILITY_PHASE_INVENTORY_EVIDENCE).name)["phase_selector"]
     phase_prefix = "gate_contract:code_traceability_"
+    traceability_scope = code_traceability_scope_bindings(pinned_source)
     same_ids(
         "Pinned Code Traceability gate phases",
         (phase_prefix + phase for phase in phase_report["baseline_selected_edges_by_phase"]),
@@ -4488,6 +4550,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         contract = json.loads(gate["baseline_contract"])
         if (
             contract["stage"] != phase
+            or contract.get("scope") != {"subject_type": contract["entity"].lower(), **traceability_scope}
             or "code_traceability.mode" not in contract["board_settings"]
             or not json.loads(gate["test_reference_candidates"])
             or not json.loads(gate["service_reference_candidates"])
@@ -4497,6 +4560,13 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             setting = gates.get(f"board_setting:{field}")
             if setting is None or json.loads(setting["baseline_contract"]).get("default") != default:
                 raise ValueError(f"Missing or changed Board setting {field} for {identity}")
+    for identity, row in gates.items():
+        if identity.startswith("gate_contract:") and not json.loads(row["baseline_contract"]).get("scope"):
+            raise ValueError(f"Missing scope for normalized gate {identity}")
+    traceability_scope_replay = verify_traceability_scope_replay(
+        root, gates, phase_report, document("r5-final-code-traceability-scopes.json"),
+        verify_artifacts=verify_replay_artifacts,
+    )
     addendum = indexed_csv(root, INVENTORY / "r5-addendum-crosswalk.csv")
     same_ids("R5-A1 addendum", (f"A1-{number:02d}" for number in range(1, 16)), addendum)
     for identity, row in addendum.items():
@@ -4914,6 +4984,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "gate_source_references": gate_sources,
             "normalized_gate_contracts": len(native_rows),
             "spec_planning_gate_components": planning_gate_count,
+            "code_traceability_scope_replay": traceability_scope_replay,
             "sdlc_transition_gate_contracts": transition_gate_count,
             "operational_gate_contracts": len(operational_rows),
             "operational_gate_declarations": len(operational_sources),
