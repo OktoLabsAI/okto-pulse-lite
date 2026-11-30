@@ -30,6 +30,7 @@ from verify_lite_current_release_delta import PROGRESS_PAGINATION
 
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
+SPEC_DELIVERY_RESTART = "inventory/r5-spec-delivery-policy-restart.json"
 REQUIREMENT_LINT_ADMISSION = "inventory/r5-requirement-lint-rest-admission.json"
 REFINEMENT_RECEIPT_ROUTES = {
     "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
@@ -362,6 +363,8 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     impact_evidence = verify_impact_evidence_restart(root, gates, entries)
+    require(report["spec_delivery_policy"] == SPEC_DELIVERY_RESTART, "Missing the installed Spec delivery replay")
+    spec_delivery = verify_spec_delivery_restart(root, gates, verify_artifacts=verify_artifacts)
     gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
     without_literal_reference = sorted(
         field for field in gate_fields
@@ -381,6 +384,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
             "spec_coverage_closeout": spec_coverage_closeout,
+            "spec_delivery_policy_restart": spec_delivery,
             "spec_requirement_lint_editions": requirement_lint,
             "spec_requirement_lint_board_controls": lint_controls,
             "spec_missing_link_closeout": spec_references,
@@ -395,6 +399,50 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_spec_delivery_restart(root, gates, *, verify_artifacts):
+    report = read_json(root / SPEC_DELIVERY_RESTART)
+    release = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
+    identities = {SETTING_PREFIX + "delivery_evidence_gate", GATE_PREFIX + "delivery_evidence"}
+    require(set(report["gate_ids"]) == identities <= gates.keys()
+            and report["source_commit"] == release["lite_source_commit"] and report["wheel"] == release["lite_wheel"],
+            "Spec delivery replay differs from the Board gate or qualified installation")
+    proof = report["capture"]
+    capture = read_json(verify_file(root, proof) if verify_artifacts else root / proof["path"])
+    package = capture["installed_wheel"]
+    require(capture["original_stores_used"] is False and package["wheel_sha256"] == report["wheel"]["sha256"]
+            and package["installed_member_count"] > package["source_member_count"] > 0,
+            "Spec delivery replay did not verify the installed wheel or used original stores")
+    observed = capture["observations"]
+    after_restart = observed["after_restart"]
+    strict, advisory = after_restart["strict"], after_restart["advisory"]
+    edited = observed["after_edit_restart"]
+    require(observed["before_restart"] == after_restart and observed["after_policy_edit"] == edited
+            and strict["state"] == edited["state"] and strict["policy_revision"] != edited["policy_revision"],
+            "Spec delivery policy or policy revision did not survive restart")
+    metrics = dict.fromkeys(("implementation", "validation"), {"completed": 0, "total": 1, "percent": 0})
+    flags = ("implementation_results_required", "criterion_links_required", "scenario_results_required")
+    for row, blocking in ((strict, True), (advisory, False), (edited, False)):
+        gate = row["gate"]
+        reason = row["edge"]["blocked_reason"]
+        require(row["state"]["status"] == "in_progress" and row["metrics"] == metrics
+                and gate["id"] == "spec.done.scope_progress" and gate["configuration"] == dict.fromkeys(flags, blocking)
+                and gate["enabled"] is blocking and gate["result"] == ("fail" if blocking else "skipped")
+                and ((reason or "").startswith("scope_progress_incomplete:") if blocking else reason is None),
+                "Spec delivery policy changed the progression facts or returned the wrong decision")
+    refusals = observed["refusals"]
+    require(refusals["rest"]["status"] == 409 and refusals["rest"]["code"] == "scope_progress_incomplete"
+            and {"criterion_unassigned", "scenario_not_run"} <= set(refusals["rest"]["pending"])
+            and refusals["mcp"] == {"code": "POLICY_BLOCKED", "reason": "scope_progress_incomplete"}
+            and observed["advisory_completion"] == {"state": "done"}
+            and observed["edited_completion"] == {"status": 200, "state": "done"},
+            "Spec delivery mutations do not agree with the installed previews")
+    if verify_artifacts:
+        for artifact in (report["runner"], report["wheel"], report["process_logs"][0]):
+            verify_file(root, artifact)
+        verify_two_restarts(root, report["process_logs"][1:], "Lite Spec delivery")
+    return {"board_modes": 2, "native_refusals": 2, "native_completions": 2, "restart_comparisons": 2}
 
 
 def verify_impact_evidence_restart(root, gates, entries):

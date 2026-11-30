@@ -1,0 +1,55 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-spec-delivery-policy-c272940c\attempt-2\lite-home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Pulse Lite...
+  App:  http://127.0.0.1:65324  (API + Frontend)
+  MCP:  http://127.0.0.1:65325/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [40504]
+INFO:     Waiting for application startup.
+INFO:     Started server process [40504]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:65325 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:65324 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"a8432e9e3f744f46bbfecbe7a1ef62f6","elapsed_ms":374.561,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"feb578d87e6a131ad0726b9488a3e58f7af34050820a6cbe0a884875900c9295","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"a8432e9e3f744f46bbfecbe7a1ef62f6","claimed_count":0,"elapsed_ms":6.121,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"feb578d87e6a131ad0726b9488a3e58f7af34050820a6cbe0a884875900c9295","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"a8432e9e3f744f46bbfecbe7a1ef62f6","elapsed_ms":8.381,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"feb578d87e6a131ad0726b9488a3e58f7af34050820a6cbe0a884875900c9295","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"a8432e9e3f744f46bbfecbe7a1ef62f6","elapsed_ms":14.72,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"feb578d87e6a131ad0726b9488a3e58f7af34050820a6cbe0a884875900c9295","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"a8432e9e3f744f46bbfecbe7a1ef62f6","elapsed_ms":419.082,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"feb578d87e6a131ad0726b9488a3e58f7af34050820a6cbe0a884875900c9295","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     API Server initialized successfully - http://127.0.0.1:65324/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:65324
+INFO:     MCP Server initialized successfully - http://127.0.0.1:65325/mcp
+INFO:     Startup complete - The application is ready
+INFO:     127.0.0.1:65381 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65384 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65384 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:65385 - "GET /api/v1/boards/c2c4e371-bc56-4f6b-a790-fa8187c7ead8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65386 - "GET /api/v1/boards/c8fa1824-78e1-446d-85c6-020ac4bcfb7d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65387 - "GET /api/v1/specs/857cd5ec-7c54-44b7-99e4-61fcba9bc4c3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65388 - "GET /api/v1/specs/93c895b3-a3c1-4545-92ce-900fe5865cb2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65389 - "GET /api/v1/boards/c2c4e371-bc56-4f6b-a790-fa8187c7ead8/specs/93c895b3-a3c1-4545-92ce-900fe5865cb2/scope-progress HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65384 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65390 - "GET /api/v1/boards/c2c4e371-bc56-4f6b-a790-fa8187c7ead8/allowed-transitions?entity_type=spec&entity_id=93c895b3-a3c1-4545-92ce-900fe5865cb2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65391 - "GET /api/v1/specs/93c895b3-a3c1-4545-92ce-900fe5865cb2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65392 - "GET /api/v1/specs/93c895b3-a3c1-4545-92ce-900fe5865cb2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65393 - "POST /api/v1/specs/93c895b3-a3c1-4545-92ce-900fe5865cb2/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65394 - "GET /api/v1/specs/93c895b3-a3c1-4545-92ce-900fe5865cb2 HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) — starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40504]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 0, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 2}
+INFO:     KG graphs closed on shutdown (boards_closed=0 boards_failed=0 duration_ms=2)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40504]

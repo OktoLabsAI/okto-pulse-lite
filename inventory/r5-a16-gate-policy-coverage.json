@@ -2334,5 +2334,6 @@
       "path": "inventory/evidence/board-settings/installed-runtime.json.gz",
       "sha256": "5f17be42fad17c2b2efa9c4bae1c2da10fd42a72515a107b280ee640aea91e0a"
     }
-  }
+  },
+  "spec_delivery_policy": "inventory/r5-spec-delivery-policy-restart.json"
 }

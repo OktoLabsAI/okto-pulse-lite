@@ -196,6 +196,14 @@ test source rechecks. It then stopped at the missing historical failure
 log `D:/tmp/r5r74/community-01.log`.
 [Historical failure replay](inventory/r5-current-historical-failure-replay.json).
 
+The installed wheel replayed Spec completion on two disposable Boards
+with the same unfinished criterion and scenario. The Blocking policy
+refused completion through REST and MCP after restart. Advisory allowed
+completion through MCP. After changing the Blocking Board to Advisory and
+restarting, REST completed the previously refused Spec with the same
+progress facts. This adds direct evidence for the A16 Spec delivery gate.
+[Spec delivery policy replay](inventory/r5-spec-delivery-policy-restart.json).
+
 The predecessor admission case passed separately using the exact
 historical Community wheel and a fresh Core 0.4.2 build from the recorded
 commit. All 930 Core package members matched the source export. The fresh

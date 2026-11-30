@@ -1,0 +1,446 @@
+{
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "installed_member_count": 1489
+  },
+  "original_stores_used": false,
+  "observations": {
+    "before_restart": {
+      "strict": {
+        "gate": {
+          "id": "spec.done.scope_progress",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "spec",
+            "id": "93c895b3-a3c1-4545-92ce-900fe5865cb2"
+          },
+          "revision": 1,
+          "origin": "lite_scope_progress",
+          "configuration": {
+            "implementation_results_required": true,
+            "criterion_links_required": true,
+            "scenario_results_required": true
+          },
+          "evaluation_reason": "Current scope has blocking progress items.",
+          "result": "fail"
+        },
+        "edge": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "coverage_and_tasks",
+          "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (2 pending items).",
+          "blocked_facts": null,
+          "preconditions": [
+            "spec_gate_matrix_ready",
+            "all_cards_terminal",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "coverage_incomplete",
+            "cards_incomplete",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "metrics": {
+          "implementation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "validation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          }
+        },
+        "revision": 923787151349616,
+        "policy_revision": "3b7b2e4c2b921231179749254808928c6e669160ae01bd35a62490c32b2c131c",
+        "state": {
+          "status": "in_progress",
+          "version": 1,
+          "edition": 1
+        }
+      },
+      "advisory": {
+        "gate": {
+          "id": "spec.done.scope_progress",
+          "enabled": false,
+          "severity": "advisory",
+          "scope": {
+            "type": "spec",
+            "id": "857cd5ec-7c54-44b7-99e4-61fcba9bc4c3"
+          },
+          "revision": 1,
+          "origin": "lite_scope_progress",
+          "configuration": {
+            "implementation_results_required": false,
+            "criterion_links_required": false,
+            "scenario_results_required": false
+          },
+          "evaluation_reason": "Progress is advisory for this scope.",
+          "result": "skipped"
+        },
+        "edge": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "coverage_and_tasks",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [
+            "spec_gate_matrix_ready",
+            "all_cards_terminal",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "coverage_incomplete",
+            "cards_incomplete",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "metrics": {
+          "implementation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "validation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          }
+        },
+        "revision": 1370609575185215,
+        "policy_revision": "aef9de431f0eef8507632d2a1f7d4f492c714b60393d205cddfce4a89395aac3",
+        "state": {
+          "status": "in_progress",
+          "version": 1,
+          "edition": 1
+        }
+      }
+    },
+    "after_restart": {
+      "strict": {
+        "gate": {
+          "id": "spec.done.scope_progress",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "spec",
+            "id": "93c895b3-a3c1-4545-92ce-900fe5865cb2"
+          },
+          "revision": 1,
+          "origin": "lite_scope_progress",
+          "configuration": {
+            "implementation_results_required": true,
+            "criterion_links_required": true,
+            "scenario_results_required": true
+          },
+          "evaluation_reason": "Current scope has blocking progress items.",
+          "result": "fail"
+        },
+        "edge": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "coverage_and_tasks",
+          "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (2 pending items).",
+          "blocked_facts": null,
+          "preconditions": [
+            "spec_gate_matrix_ready",
+            "all_cards_terminal",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "coverage_incomplete",
+            "cards_incomplete",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "metrics": {
+          "implementation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "validation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          }
+        },
+        "revision": 923787151349616,
+        "policy_revision": "3b7b2e4c2b921231179749254808928c6e669160ae01bd35a62490c32b2c131c",
+        "state": {
+          "status": "in_progress",
+          "version": 1,
+          "edition": 1
+        }
+      },
+      "advisory": {
+        "gate": {
+          "id": "spec.done.scope_progress",
+          "enabled": false,
+          "severity": "advisory",
+          "scope": {
+            "type": "spec",
+            "id": "857cd5ec-7c54-44b7-99e4-61fcba9bc4c3"
+          },
+          "revision": 1,
+          "origin": "lite_scope_progress",
+          "configuration": {
+            "implementation_results_required": false,
+            "criterion_links_required": false,
+            "scenario_results_required": false
+          },
+          "evaluation_reason": "Progress is advisory for this scope.",
+          "result": "skipped"
+        },
+        "edge": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "coverage_and_tasks",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [
+            "spec_gate_matrix_ready",
+            "all_cards_terminal",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "coverage_incomplete",
+            "cards_incomplete",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "metrics": {
+          "implementation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "validation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          }
+        },
+        "revision": 1370609575185215,
+        "policy_revision": "aef9de431f0eef8507632d2a1f7d4f492c714b60393d205cddfce4a89395aac3",
+        "state": {
+          "status": "in_progress",
+          "version": 1,
+          "edition": 1
+        }
+      }
+    },
+    "refusals": {
+      "rest": {
+        "status": 409,
+        "code": "scope_progress_incomplete",
+        "pending": [
+          "criterion_unassigned",
+          "scenario_not_run"
+        ]
+      },
+      "mcp": {
+        "code": "POLICY_BLOCKED",
+        "reason": "scope_progress_incomplete"
+      }
+    },
+    "advisory_completion": {
+      "state": "done"
+    },
+    "after_policy_edit": {
+      "gate": {
+        "id": "spec.done.scope_progress",
+        "enabled": false,
+        "severity": "advisory",
+        "scope": {
+          "type": "spec",
+          "id": "93c895b3-a3c1-4545-92ce-900fe5865cb2"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": false
+        },
+        "evaluation_reason": "Progress is advisory for this scope.",
+        "result": "skipped"
+      },
+      "edge": {
+        "to_status": "done",
+        "label": "Done",
+        "gate": "coverage_and_tasks",
+        "blocked_reason": null,
+        "blocked_facts": null,
+        "preconditions": [
+          "spec_gate_matrix_ready",
+          "all_cards_terminal",
+          "resource_gate_ready",
+          "cognitive_gate_ready"
+        ],
+        "capabilities": [
+          "complete"
+        ],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "coverage_incomplete",
+          "cards_incomplete",
+          "resource_gate_blocked",
+          "cognitive_gate_blocked",
+          "transition_not_allowed"
+        ],
+        "policy_compliance": false,
+        "policy_compliance_decision": null
+      },
+      "metrics": {
+        "implementation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        },
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "revision": 923787151349616,
+      "policy_revision": "aef9de431f0eef8507632d2a1f7d4f492c714b60393d205cddfce4a89395aac3",
+      "state": {
+        "status": "in_progress",
+        "version": 1,
+        "edition": 1
+      }
+    },
+    "after_edit_restart": {
+      "gate": {
+        "id": "spec.done.scope_progress",
+        "enabled": false,
+        "severity": "advisory",
+        "scope": {
+          "type": "spec",
+          "id": "93c895b3-a3c1-4545-92ce-900fe5865cb2"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": false
+        },
+        "evaluation_reason": "Progress is advisory for this scope.",
+        "result": "skipped"
+      },
+      "edge": {
+        "to_status": "done",
+        "label": "Done",
+        "gate": "coverage_and_tasks",
+        "blocked_reason": null,
+        "blocked_facts": null,
+        "preconditions": [
+          "spec_gate_matrix_ready",
+          "all_cards_terminal",
+          "resource_gate_ready",
+          "cognitive_gate_ready"
+        ],
+        "capabilities": [
+          "complete"
+        ],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "coverage_incomplete",
+          "cards_incomplete",
+          "resource_gate_blocked",
+          "cognitive_gate_blocked",
+          "transition_not_allowed"
+        ],
+        "policy_compliance": false,
+        "policy_compliance_decision": null
+      },
+      "metrics": {
+        "implementation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        },
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "revision": 923787151349616,
+      "policy_revision": "aef9de431f0eef8507632d2a1f7d4f492c714b60393d205cddfce4a89395aac3",
+      "state": {
+        "status": "in_progress",
+        "version": 1,
+        "edition": 1
+      }
+    },
+    "edited_completion": {
+      "status": 200,
+      "state": "done"
+    }
+  }
+}

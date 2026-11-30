@@ -349,6 +349,12 @@
         "typed_diagnostics": 2,
         "completed_per_edition": 2
       },
+      "spec_delivery_policy_restart": {
+        "board_modes": 2,
+        "native_refusals": 2,
+        "native_completions": 2,
+        "restart_comparisons": 2
+      },
       "spec_requirement_lint_editions": {
         "paired_decisions": 10,
         "restarts_per_edition": 2,
