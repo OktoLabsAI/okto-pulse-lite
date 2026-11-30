@@ -1,0 +1,152 @@
+{
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+    "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+    "installed_member_count": 1488
+  },
+  "board_untouched": true,
+  "spec_id": "5e15fb6b-1308-4bd2-a816-6fbe30ec55c5",
+  "evidence_id": "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453",
+  "receipt_id": "code_receipt_6e82ab15675c45448ff0896d8e2734f5",
+  "observations": {
+    "strict": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "blocked",
+        "mode": "blocking",
+        "applicable": true,
+        "native_result": "failed",
+        "result_ids": [],
+        "reason_codes": [
+          "code_evidence_disposition_required"
+        ],
+        "message": "Every active inherited Evidence needs a link or final disposition.",
+        "next_action": "review_planning_content"
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": false
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 1,
+        "edition": 1,
+        "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+      },
+      "board_skip": false,
+      "spec_skip": false
+    },
+    "board_override": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "ready",
+        "mode": "off",
+        "applicable": true,
+        "native_result": "off",
+        "result_ids": [],
+        "reason_codes": [
+          "disabled_by_board_policy"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": true
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 1,
+        "edition": 1,
+        "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+      },
+      "board_skip": true,
+      "spec_skip": false
+    },
+    "spec_override": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "ready",
+        "mode": "off",
+        "applicable": true,
+        "native_result": "off",
+        "result_ids": [],
+        "reason_codes": [
+          "disabled_by_spec_exception"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": true
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 2,
+        "edition": 1,
+        "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+      },
+      "board_skip": false,
+      "spec_skip": true
+    },
+    "strict_restored": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "blocked",
+        "mode": "blocking",
+        "applicable": true,
+        "native_result": "failed",
+        "result_ids": [],
+        "reason_codes": [
+          "code_evidence_disposition_required"
+        ],
+        "message": "Every active inherited Evidence needs a link or final disposition.",
+        "next_action": "review_planning_content"
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": false
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 3,
+        "edition": 1,
+        "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+      },
+      "board_skip": false,
+      "spec_skip": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/source-0/frontend
+
+ ✓ src/components/specs/__tests__/SpecModal.activity.test.tsx (49 tests | 47 skipped) 1211ms
+     ✓ persists the same-version Draft-only Code Evidence coverage skip from its own tab  806ms
+     ✓ passes the effective Board-wide Code Evidence coverage skip to the matrix  401ms
+ ✓ src/components/board/__tests__/BoardSettingsForm.test.tsx (40 tests | 39 skipped) 540ms
+     ✓ configures the Board-wide Code Evidence Matrix skip independently  537ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed | 86 skipped (89)
+   Start at  05:02:41
+   Duration  25.21s (transform 3.73s, setup 1.07s, import 13.78s, tests 1.75s, environment 7.35s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/frontend.xml

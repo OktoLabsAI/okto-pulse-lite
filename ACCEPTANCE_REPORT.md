@@ -7306,6 +7306,7 @@ to Review with the inherited evidence still pending. The operator
 settings passed 12 targeted Python cases and three frontend cases.
 This adds three matrix bindings to the A16 evidence. The full gate
 audit remains open.
+The fresh installed replay reproduced all four policy observations and both Draft-to-Review decisions. All 12 source tests and three frontend tests passed.
 [Installed policy and transition replay](inventory/r5-code-evidence-skip-restart-verification.json).
 
 ### Code Evidence remediation on Lite transports

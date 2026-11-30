@@ -259,7 +259,7 @@
         "sha256": "8670d8e3210faf34a184eb01cd48c72127cd25066495ebe9320bf2767df12050"
       },
       "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/replay.py",
+        "path": "inventory/evidence/code-evidence-skip-replay/historical/policy.py",
         "sha256": "e896b09ce0f4a3cb8bec77394d84cff060c792d314361c64a9c465d7fb48d923"
       },
       "log": {
@@ -277,7 +277,7 @@
         "sha256": "504ca29a4a20657a7bc33766c7ebad3c43ff175af4c1e5b232a1fd6d7b371d19"
       },
       "runner": {
-        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/transition.py",
+        "path": "inventory/evidence/code-evidence-skip-replay/historical/transition.py",
         "sha256": "aa0d099cfce0bbf1bc45f2808715583871c2c56b694f512696e01c5c6787aff8"
       },
       "log": {
@@ -387,6 +387,109 @@
           "src/components/specs/__tests__/SpecModal.activity.test.tsx",
           "SpecModal Activity tab > persists the same-version Draft-only Code Evidence coverage skip from its own tab"
         ]
+      ]
+    }
+  },
+  "qualified_replay": {
+    "runs": {
+      "policy": {
+        "observations": {
+          "path": "inventory/evidence/code-evidence-skip-replay/observations.json",
+          "sha256": "707bd689217cc51ca7bc71fb0da68b1f947f64eac491e03b9866c9433080b643"
+        },
+        "runner": {
+          "path": "inventory/evidence/code-evidence-skip-replay/historical/policy.py",
+          "sha256": "e896b09ce0f4a3cb8bec77394d84cff060c792d314361c64a9c465d7fb48d923"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/policy.stdout",
+          "sha256": "fd22073d02ab0f3c01160bb411518ff9a8113d27f5b463090e42f073d22dab62"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/policy.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "transition": {
+        "observations": {
+          "path": "inventory/evidence/code-evidence-skip-replay/transition.json",
+          "sha256": "13ce32e40b569e0c9a8a46c83e1beb4bb27940d16a197c884b23e21b0885e6b0"
+        },
+        "runner": {
+          "path": "inventory/evidence/code-evidence-skip-replay/historical/transition.py",
+          "sha256": "aa0d099cfce0bbf1bc45f2808715583871c2c56b694f512696e01c5c6787aff8"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/transition.stdout",
+          "sha256": "a8117b7792bf6fc3d59fa8c1659da58fc236376c507fc51e2155ed7dd51341cd"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/transition.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "source": {
+        "junit": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source-cases.xml",
+          "sha256": "12ac6586fdf5bc222960009df81945d55faec0a679afe64e4c9fbf80dd878785"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source.stdout",
+          "sha256": "08d40ceb4549b4b0919f127eba02ca045663653826084f045a244fd1eb65be34"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "runner": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source-cases.py",
+          "sha256": "ee8493e1c258e0630b1e0b6345a4e93b562f548bd942357bcdea89eb0ae1dbbb"
+        }
+      },
+      "frontend": {
+        "junit": {
+          "path": "inventory/evidence/code-evidence-skip-replay/frontend.xml",
+          "sha256": "b1cd5c2547c776e5e57ebe34ff0406f817b9917c6b09dbc3d9c09188150d92cc"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/frontend.stdout",
+          "sha256": "ae23f594b9a26293a12c0ec3837b9ceec26e0addb3ccf44b7f79c81f327d18cd"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/frontend.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    "inputs": {
+      "source": [
+        {
+          "path": "tests/test_code_evidence_board_skip_persistence.py",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "6314e371b2ca3e46559cb5056a27b6c6feb745b775d52839abaccb234c9557ad"
+        },
+        {
+          "path": "tests/test_code_evidence_coverage_gate_persistence.py",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "61e50536945a9454d6cd34a1c728013dc4bd7a92b7ca6fc984cc8443df84f4b5"
+        },
+        {
+          "path": "tests/test_code_traceability_persistence.py",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "3df95eb69527da49caf0ad3df8accb503408dbec680941c036d70979d937b5de"
+        }
+      ],
+      "frontend": [
+        {
+          "path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "310347542f585121d9744621939d0c85c7af6f1332ffaa1418fdb3c5df4e2524"
+        },
+        {
+          "path": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "db523ceb94eb4b006a1aff9dffb7a0fa2eade01dd25017e8cb39bdfd1dbe7144"
+        }
       ]
     }
   }

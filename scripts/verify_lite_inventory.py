@@ -1791,6 +1791,20 @@ def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifa
             "refinement_attestation_effects_after_restart": len(observations), **additional}
 
 
+def restore_code_evidence_fixture_ids(policy: dict, observed: dict, value: dict) -> dict:
+    expected = dict(policy["fixture"])
+    actual = {key: observed[key] for key in expected}
+    snapshot = "source_refinement_snapshot_id"
+    expected[snapshot] = policy["observations"]["strict"]["spec_state"][snapshot]
+    actual[snapshot] = observed["observations"]["strict"]["spec_state"][snapshot]
+    if len(set(actual.values())) != len(expected) or any(not item for item in actual.values()):
+        raise ValueError("Code Evidence fixtures must have distinct generated identities")
+    raw = json.dumps(value, ensure_ascii=False)
+    for key, target in expected.items():
+        raw = raw.replace(actual[key], target)
+    return json.loads(raw)
+
+
 def verify_code_evidence_skip_restart(root: Path, gates: dict, *, verify_artifacts: bool) -> dict:
     report = json.loads((root / CODE_EVIDENCE_SKIP_RESTART).read_bytes())
     fixture = report["fixture"]
@@ -1853,9 +1867,23 @@ def verify_code_evidence_skip_restart(root: Path, gates: dict, *, verify_artifac
     same_ids("Code Evidence replay runs", runs, ("policy", "transition", "source", "frontend"))
     if verify_artifacts:
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        fresh = report.get("qualified_replay")
+        if fresh:
+            same_ids("Fresh Code Evidence policy runs", runs, fresh["runs"])
+            same_ids("Fresh Code Evidence source test suites", ("source", "frontend"), fresh["inputs"])
+            for label, inputs in fresh["inputs"].items():
+                if label == "source":
+                    expected_inputs = {module.replace(".", "/") + ".py" for module, _ in runs[label]["passed"]}
+                else:
+                    expected_inputs = {"frontend/" + file for file, _ in runs[label]["passed"]}
+                same_ids(label, expected_inputs, (item["path"] for item in inputs))
+                for source in inputs:
+                    require_fields(label, source, {"commit": report["wheel_source_commit"]})
+                    verify_replay_source(root, source)
         raw = {}
         for label, run in runs.items():
-            artifacts = {key: verify_file(root, value) for key, value in run.items() if key != "passed"}
+            used = fresh["runs"][label] if fresh else run
+            artifacts = {key: verify_file(root, value) for key, value in used.items() if key != "passed"}
             if artifacts["terminal"].read_text(encoding="utf-8-sig").strip() != "0":
                 raise ValueError(f"Code Evidence {label} run did not pass")
             if "observations" in artifacts:
@@ -1867,6 +1895,8 @@ def verify_code_evidence_skip_restart(root: Path, gates: dict, *, verify_artifac
                 if (any(outcome not in allowed for outcome in outcomes.values())
                         or {key: value for key, value in outcomes.items() if value == ["passed"]} != expected):
                     raise ValueError(f"Code Evidence {label} raw results differ")
+        if fresh:
+            raw = restore_code_evidence_fixture_ids(report, raw["policy"], raw)
         require_fields("Installed policy raw observations", raw["policy"], {
             **fixture, "board_untouched": True, "observations": observations,
             "installed_wheel": {name: value for name, value in wheel.items() if name != "path"},
