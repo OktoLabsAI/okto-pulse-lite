@@ -46,19 +46,19 @@
   "normalized_replay_sha256": "246f80d34c9ab4a6b23936d50b108811c7c4cdc421fb376260f1253e1fcb212b",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/inventory-route-286dc058/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/inventory-route-286dc058/probe.py",
+      "path": "inventory/evidence/cognitive-inventory-historical-runners/probe.py",
       "sha256": "c0ade378031ca8d7281d5c8562b65a2781e910ff131b5a3e783c5d8e1a66160e"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/inventory-route-286dc058/legacy.py",
+      "path": "inventory/evidence/cognitive-inventory-historical-runners/legacy.py",
       "sha256": "a5cf1ed02dd4beec1b0e21ca3b15eca780404f00aea88949877d2aa5189b3844"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/inventory-route-286dc058/qualify.py",
+      "path": "inventory/evidence/cognitive-inventory-historical-runners/qualify.py",
       "sha256": "93e9d39ee9dca82c91e4ba44fbcbce3749196fc6d0aeb1fec954bd99504474ba"
     }
   ],
