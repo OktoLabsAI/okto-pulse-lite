@@ -1,0 +1,47 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "retained": [
+      "test_grafx_observations.py",
+      "test_grafx_ranked_search.py",
+      "test_lineage_dependency_graph.py",
+      "test_discovery_sprint_retirement.py",
+      "test_rest_board_scope_hardening.py"
+    ],
+    "lite_corrects": [
+      "test_lite_mcp_corrections.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_grafx_observations.py": {
+      "git_blob": "784b56951881be8ae24eaf048b12955a5d70bc35",
+      "sha256_lf": "f8109e4c0e0302f0d352bab8720ce9856b70a015c8e3cc10b2b97887d8ceece5"
+    },
+    "tests/test_grafx_ranked_search.py": {
+      "git_blob": "0dbfc7733131639a9bff30872156b431203ba9f7",
+      "sha256_lf": "7dce96983c71388d9b4946983875331d53f405d81f5a90531da7d51d0d11242a"
+    },
+    "tests/test_lineage_dependency_graph.py": {
+      "git_blob": "3a8d04530b06b9558e6d5822fad45f816a0c49f4",
+      "sha256_lf": "e0953427c5d39baf38596626583c2e83a3cd4a304aefa50d2f37616e42dc4d5f"
+    },
+    "tests/test_discovery_sprint_retirement.py": {
+      "git_blob": "41933d06159fb9a609421944f26153ce06c8abbf",
+      "sha256_lf": "61cef901e59b3a5d3f37483129498e15e2fe3359729126bd0dfdb65035eaf063"
+    },
+    "tests/test_rest_board_scope_hardening.py": {
+      "git_blob": "ea29cf2762ba7d5817fc764b50e7b84c9463ae10",
+      "sha256_lf": "5d52cceb576f5f86d884a55b79160df4fdd50427ffaa522f5210d679ea3a9be8"
+    },
+    "tests/test_lite_mcp_corrections.py": {
+      "git_blob": "fe8c7dbdfeb1ca3b2f205f2001212da49c789ec1",
+      "sha256_lf": "9ea3d0934809d0c070920e1dcac44153b42ad5815f3bbf354621a700bae97861"
+    }
+  }
+}

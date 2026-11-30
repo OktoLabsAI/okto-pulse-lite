@@ -1,0 +1,290 @@
+{
+  "fixture.history.ready.0": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.1": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.2": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.3": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.4": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.5": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.6": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.7": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.8": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.9": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.10": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.11": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.12": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.13": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.14": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.15": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.16": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.17": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.18": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.19": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.20": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.21": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.22": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  },
+  "fixture.history.ready.23": {
+    "method": "GET",
+    "route": null,
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "commits failed in Okto Grafx (unsupported_operation).",
+      "instance": ""
+    }
+  }
+}

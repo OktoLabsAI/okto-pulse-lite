@@ -9,7 +9,7 @@ import re
 from uuid import UUID
 
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -171,16 +171,33 @@ def verify_exploration_replay(root, routes, entries, matrix, *, verify_artifacts
     if verify_artifacts:
         for artifact in report["runners"]:
             verify_file(root, artifact)
+        suites = report["installed_tests"]
+        installed = report.get("qualified_test_replay")
+        if installed:
+            verify_file(root, installed["runner"])
+            plan = verify_replayed_test_plan(
+                root, installed["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            if plan != {name: suite["suite"] for name, suite in suites.items()} or installed["suites"].keys() != suites.keys():
+                raise ValueError("The exploration replay used an unexpected test selection")
+        for name, suite in suites.items():
+            proof = suite["junit"]
+            if installed:
+                fresh = installed["suites"][name]
+                observed = json.loads(verify_file(root, fresh["observed"]).read_bytes())
+                if observed["exit"] != 0 or observed["suite"] != suite["suite"]:
+                    raise ValueError(f"Installed exploration test selection differs: {name}")
+                proof = fresh["junit"]
+            results = observe_junit(verify_file(root, proof))
+            if Counter(outcome for test in results.values() for outcome in test) != {"passed": suite["passed"]}:
+                raise ValueError("Installed graph test results differ from the capture")
         for edition, proofs in report["observations"].items():
             files = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             raw = merge_observations(files)
             runtime_round_trips(raw, files["native_fixture"])
             if qualified_exploration_cases(raw, files["identifiers"], files["native_fixture"]) != cases:
                 raise ValueError(f"Graph or Discovery wire results differ in {edition}")
-        for suite in report["installed_tests"].values():
-            results = observe_junit(verify_file(root, suite["junit"]))
-            if Counter(outcome for test in results.values() for outcome in test) != {"passed": suite["passed"]}:
-                raise ValueError("Installed graph test results differ from the capture")
     return {
         "paired_cases": len(cases), "newly_qualified_operations": len(operations),
         "remaining_contract_only_operations": sum(
