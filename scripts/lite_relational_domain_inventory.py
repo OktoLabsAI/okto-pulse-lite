@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from gzip import decompress
 from hashlib import sha1, sha256
 from importlib import import_module, metadata
 import inspect
@@ -12,6 +14,11 @@ import sqlite3
 import subprocess
 import sys
 import sysconfig
+
+from verify_lite_standard_followups import verify_file
+
+
+NAVIGATION_REPORT = "inventory/r5-relational-navigation-verification.json"
 
 def model_registry(base) -> dict:
     base.registry.configure()
@@ -133,6 +140,81 @@ def verify_relational_domain(domain: dict, files: dict, catalog: dict, storage_r
         "relational_relationships": sum(len(model["relationships"]) for model in models.values()),
         "relational_sqlite_objects": len(objects),
     }
+
+
+def verify_relational_navigation(root: Path, catalog: dict, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / NAVIGATION_REPORT).read_bytes())
+    authority = json.loads((root / "inventory/r5-current-generated-frontend-review.json").read_bytes())
+    structure = json.loads((root / "inventory/r5-relational-domain-verification.json").read_bytes())
+    additions = set(structure["comparison"]["lite_only_mapped_classes"].values())
+    if (report["baseline_commit"] != catalog["baseline_community_commit"]
+            or report["source_commit"] != authority["source_commit"]
+            or set(report["authorized_lite_tables"]) != additions
+            or report["original_stores_used"] is not False):
+        raise ValueError("Relational navigation did not use the qualified installed sources")
+
+    expected = {
+        f"{name}.{key}": {
+            "target": definition["target"],
+            "direction": definition["direction"],
+            "cases": {"matching": 2 if definition["uselist"] else 1, "unmatched": 0, "decoy": 1},
+        }
+        for name, model in catalog["models"].items()
+        for key, definition in model["relationships"].items()
+    }
+    inherited = sum(len(table["foreign_keys"]) for table in catalog["tables"].values())
+    formats = {"tagged": catalog["format"], "lite": structure["recorded_runtime"]["lite"]["format"]}
+    if set(report["editions"]) != formats.keys():
+        raise ValueError("Relational navigation requires both installed editions")
+    counts = {
+        "relationships": len(expected),
+        "navigation_reads": sum(len(record["cases"]) for record in expected.values()),
+        "by_direction": dict(Counter(record["direction"] for record in expected.values())),
+        "inherited_foreign_keys": inherited,
+    }
+    if verify_artifacts:
+        verify_file(root, report["runner"])
+        control = report["negative_control"]
+        error = verify_file(root, control["log"]).read_text(encoding="utf-8")
+        exit_code = verify_file(root, control["exit"]).read_text().strip()
+        if (exit_code != "1" or not error.rstrip().endswith("AssertionError: Pinned join mismatch: Agent.board_grants")):
+            raise ValueError("The relational navigation replay accepted an incorrect join")
+
+    native_by_edition = {}
+    for edition, record in report["editions"].items():
+        if record["format"] != formats[edition] or any(record["counts"][key] != value for key, value in counts.items()):
+            raise ValueError(f"Incomplete relational navigation census in {edition}")
+        if not verify_artifacts:
+            continue
+        raw = json.loads(decompress(verify_file(root, record["observation"]).read_bytes()))
+        installed = json.loads(verify_file(root, record["installed"]).read_bytes())
+        qualified = root / f"inventory/evidence/current-writer-authority/{edition}/installed.json"
+        if installed != json.loads(qualified.read_bytes()):
+            raise ValueError(f"Relational navigation used different installed {edition} packages")
+        log = verify_file(root, record["terminal_log"]).read_text(encoding="utf-8")
+        exit_code = verify_file(root, record["exit"]).read_text().strip()
+        if (exit_code != "0" or not log.startswith(edition)
+                or raw["edition"] != edition or raw["format"] != formats[edition]
+                or raw["relationships"] != expected or raw["counts"] != record["counts"]
+                or raw["original_stores_used"] is not False or raw["native_integrity_check"] != "ok"
+                or raw["native_foreign_key_check"] != []):
+            raise ValueError(f"Relational navigation or SQLite integrity replay differs for {edition}")
+        native = raw["inherited_native_foreign_keys"]
+        additional = raw["additional_table_foreign_keys"]
+        if (native.keys() != catalog["tables"].keys() or native.keys() & additional.keys()
+                or len(native) + len(additional) != record["counts"]["native_tables"]
+                or sum(map(len, native.values())) != inherited
+                or sum(map(len, additional.values())) + inherited != record["counts"]["native_foreign_keys"]):
+            raise ValueError(f"Native SQLite foreign key accounting disagrees in {edition}")
+        native_by_edition[edition] = native
+        if edition == "tagged" and additional:
+            raise ValueError("Unexpected additional tables in tagged SQLite")
+        if edition == "lite" and additional.keys() != additions:
+            raise ValueError("Unexpected additional tables in Lite SQLite")
+
+    if verify_artifacts and native_by_edition["tagged"] != native_by_edition["lite"]:
+        raise ValueError("Native SQLite changed a retained foreign key")
+    return {**counts, "installed_editions": len(formats)}
 
 
 def add_baseline_provenance(output: dict, files: dict, root: Path) -> None:

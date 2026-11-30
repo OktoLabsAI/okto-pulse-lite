@@ -56,7 +56,7 @@ from lite_baseline_matrix import (
     pinned_planning_components,
     ui_inventory_classification,
 )
-from lite_relational_domain_inventory import verify_relational_domain
+from lite_relational_domain_inventory import verify_relational_domain, verify_relational_navigation
 from lite_grafx_schema_inventory import schema_rows as grafx_schema_rows, verify_grafx_schema_inventory
 from lite_sqlite_schema_inventory import (
     PREFIX as SQLITE_SCHEMA_PREFIX, read_storage_artifact, schema_descriptors, verify_sqlite_schema_inventory,
@@ -3962,6 +3962,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         snapshots["domain"], files, relational_catalog,
         document("r5-installed-sqlite-preservation.json"),
     )
+    relational_navigation = verify_relational_navigation(
+        root, relational_catalog, verify_artifacts=verify_replay_artifacts,
+    )
 
     tools = indexed_csv(root, INVENTORY / "mcp_tools.csv")
     routes = indexed_csv(root, INVENTORY / "api_routes.csv")
@@ -4520,6 +4523,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "task_threshold_labels": task_threshold_labels,
             "excalidraw_import_keyboard": excalidraw_import,
             **relational_domain,
+            "relational_navigation": relational_navigation,
             "domain_enums": domain_enums,
             "domain_pydantic": pydantic_domain,
             "domain_dataclasses": dataclass_domain,

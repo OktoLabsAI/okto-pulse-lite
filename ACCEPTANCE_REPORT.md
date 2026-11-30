@@ -7,7 +7,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
-| A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
+| A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Finish rendered modal and editor bindings and the remaining domain and gate checks. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector, plus a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
@@ -9954,3 +9954,17 @@ focus to the dependencies heading after removal. At mobile width, Tab
 did not reach the prerequisite radio in either edition. The runner focused
 it programmatically and then selected it with Space. A62 remains partial.
 [Installed browser and restart evidence](inventory/r5-spec-dependency-dialogs-verification.json).
+
+### Installed ORM relationship navigation
+
+Both editions executed 261 SQLite navigation reads through their installed
+SQLAlchemy models. The replay used a matching owner, an unmatched owner
+and an owner linked to a distinct row for all 87 tagged relationships.
+It covered 42 collection relationships and 45 scalar relationships. A
+substituted join column for Agent Board grants failed the replay.
+
+The native schemas independently returned identical definitions for the
+276 inherited foreign keys, including column order and update and delete
+actions. Nine additional foreign keys belong to the four authorized Lite
+tables. SQLite integrity checks passed on both fresh in-memory schemas.
+[Runner, package identity and observations](inventory/r5-relational-navigation-verification.json).
