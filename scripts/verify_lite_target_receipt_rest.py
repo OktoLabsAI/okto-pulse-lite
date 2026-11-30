@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_code_traceability_rest import AUTHORITY, BOARD, EXECUTION
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit, read_json
 
@@ -17,6 +17,7 @@ MODULES = {"pulse_lite/api/auth_deps.py", "pulse_lite/api/code_traceability.py"}
 TEST = "tests/test_code_traceability_rest.py"
 EXPECTED_MEMBERS = MODULES | {"okto_pulse_lite-0.4.3.dist-info/RECORD"}
 CREDENTIALS = {"no_key": 403, "invalid_key": 401, "unassigned_key": 404, "assigned": 200, "repeat": 200}
+RETAINED_SUITE = ["test_code_traceability_rest.py", "test_code_traceability_transport_parity.py"]
 
 
 def check_receipts(raw):
@@ -83,12 +84,25 @@ def verify_target_receipt_rest(root, routes, matrix, entries, *, verify_artifact
             require(members == set(new.namelist()) and len(members) == 1490
                     and {name for name in members if old.read(name) != new.read(name)} == EXPECTED_MEMBERS,
                     "The receipt wheel changed beyond the authorized REST adapter")
-        captures = report["captures"]
+        fresh = report.get("qualified_replay")
+        captures = fresh["captures"] if fresh else report["captures"]
+        runners = [*report["runners"], *fresh["runners"]] if fresh else report["runners"]
+        if fresh:
+            plan = verify_replayed_test_plan(
+                root, fresh["selection"], report["source_commit"], report["wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            require(plan == {"target-tests": RETAINED_SUITE}, "The retained target receipt test selection changed")
         install = read_json(verify_file(root, captures["installation"]))
         require(install["wheel_sha256"] == report["wheel"]["sha256"] and install["installed_member_count"] == 1489,
                 "The receipt fixture used the wrong installed wheel")
         raw = read_json(verify_file(root, captures["http"]))
         check_receipts(raw)
+        if fresh:
+            initial = raw["cases"]["fixture.card.before_target"]["body"]
+            final = raw["cases"]["final.card"]["body"]
+            require(all(initial[key] == final[key] for key in ("subject_version", "status")),
+                    "Writing or replaying the target receipts changed the Task")
         audited = read_json(root / "inventory/r5-current-release-delta-audit.json")
         require(raw["checks"]["openapi_sha256"] == audited["rest"]["canonical_openapi_sha256"],
                 "The local credential adaptation changed the published OpenAPI")
@@ -96,12 +110,12 @@ def verify_target_receipt_rest(root, routes, matrix, entries, *, verify_artifact
         require(Counter(outcome for result in outcomes.values() for outcome in result) == {"passed": 48},
                 "The receipt test run lost cases or contains a failure")
         observed = read_json(verify_file(root, captures["test_routes"]))
-        require(observed["exit"] == 0 and any(
+        require(observed["exit"] == 0 and (not fresh or observed["suite"] == RETAINED_SUITE) and any(
             case.endswith("::test_code_evidence_rest_authenticates_active_agent_and_checks_board")
             and {row["operation"] for row in rows if row["status"] == 200} >= set(OPERATIONS.values())
             for case, rows in observed["cases"].items()
         ), "The installed credential regression did not reach both receipt handlers")
-        for runner in report["runners"]:
+        for runner in runners:
             verify_file(root, runner)
     return {"credential_cases": report["credential_cases"], "installed_tests": report["installed_tests"],
             "operations_replayed_after_restart": len(OPERATIONS), "remaining_contract_only_operations": len(remaining)}

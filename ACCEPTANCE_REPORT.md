@@ -8207,8 +8207,10 @@ Each had one audit event, and exact retries returned the same records.
 Requests without a key returned 403. Invalid keys returned 401, and a
 valid key without Board assignment returned 404. A different execution
 payload with the same idempotency key returned 409. The Task's lifecycle
-and subject revision stayed the same. All 48 focused tests passed on the
-installed wheel.
+and subject revision stayed the same. A fresh run on the reconstructed
+wheel reproduced all 20 credential cases, both persisted receipts and
+all 48 focused tests. The installation check verified 1,489 wheel
+members. Both wheels were reconstructed at their original digests.
 
 This qualifies the missing positive execution REST path for A03. Four
 inherited REST operations still lack a qualifying positive replay.

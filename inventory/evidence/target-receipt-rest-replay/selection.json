@@ -1,0 +1,25 @@
+{
+  "source_commit": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+  "installed": [
+    {
+      "wheel_sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "target-tests": [
+      "test_code_traceability_rest.py",
+      "test_code_traceability_transport_parity.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_code_traceability_rest.py": {
+      "git_blob": "bb93402ff69184b07ae8698e7dde4d275e1d973a",
+      "sha256_lf": "bb86db2781022ae6b0d95a963f53e0a47cb98deb6a7d6f01f78721954d6a32d8"
+    },
+    "tests/test_code_traceability_transport_parity.py": {
+      "git_blob": "83bf00931caf96b6b7e2beffd9bac3ae2037423a",
+      "sha256_lf": "60cc869173a3a19a3d72e79a5a10e0f48de39864032dd554869706b77fcf1f98"
+    }
+  }
+}
