@@ -3422,24 +3422,24 @@
       },
       "artifacts": {
         "selection": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/selection.json",
-          "sha256": "84c631e48a12987705d8fbf69c8808bde1417c901917131ad73c032754005c36"
+          "path": "inventory/evidence/current-test-blobs/community/selection.json",
+          "sha256": "2a992c07178511df2cb59ebf0cf4dccd8cffa8ab6341aa1cdf50b5eba644f644"
         },
         "collected": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/collected.json",
-          "sha256": "8c1683b7244b78ce40c06c7a41ca9e562637227512b62a1d5efc9dedf0f88c02"
+          "path": "inventory/evidence/current-test-blobs/community/collected.json",
+          "sha256": "f545043ebbc688b78c3d0b47c74cfb3cd59d4001dddfe40b75c617803521d34d"
         },
         "exit": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/exit.json",
-          "sha256": "3c0fbf469f06b64b9c92e1c972d44a43f2918fd36dbd6fa26b98cba5230c0446"
+          "path": "inventory/evidence/current-test-blobs/community/exit.json",
+          "sha256": "f3b07e632b3835caf8ae30957bb0dbb6f86e5e999d7d2de61b55acd4249e3b8d"
         },
         "junit": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/junit.xml",
-          "sha256": "b50c88d1182dbecf69c3ebbd6cec744da933318c5b4a621c192960203572cd21"
+          "path": "inventory/evidence/current-test-blobs/community/junit.xml",
+          "sha256": "6dd32cdbe20e73de5e0a9269e625f61ec580c5ea5e80bf43bfc079e3cb6335d8"
         },
         "pytest": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-community-current-test-blobs-5e585df2/pytest.log",
-          "sha256": "7fcfb4e06da8e018f225fcdf1adf1c1dc5ff3d6910d771d16ee0b4731b6045ae"
+          "path": "inventory/evidence/current-test-blobs/community/pytest.log",
+          "sha256": "58cc636c5e3b662976f0e394ec34aefaf37593874341455bbdcc6564147b133f"
         }
       },
       "test_source_comparison_commit": "5e585df217a9c218794fa82297bb5200802b831e"
@@ -3468,24 +3468,24 @@
       },
       "artifacts": {
         "selection": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/selection.json",
-          "sha256": "714550d93d2e7ede2abd970f631f1e65527d05d6b8bbd30d2975700bb0d2a512"
+          "path": "inventory/evidence/current-test-blobs/core/selection.json",
+          "sha256": "e18a87ec06f7edef0af9c62102f20be3fcf619e1e7f56f9daf6fd793e4314e5b"
         },
         "collected": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/collected.json",
-          "sha256": "724446ea7234f33795df101f9873aa7194afcd07cbf65fe4a96deb76807409d0"
+          "path": "inventory/evidence/current-test-blobs/core/collected.json",
+          "sha256": "e06bb8095587e32985720b183cae774b35b744e815a00c0c9bd510da07e5d58d"
         },
         "exit": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/exit.json",
-          "sha256": "3c0fbf469f06b64b9c92e1c972d44a43f2918fd36dbd6fa26b98cba5230c0446"
+          "path": "inventory/evidence/current-test-blobs/core/exit.json",
+          "sha256": "f3b07e632b3835caf8ae30957bb0dbb6f86e5e999d7d2de61b55acd4249e3b8d"
         },
         "junit": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/junit.xml",
-          "sha256": "07137e91386b931873d52b49912a5dbe668cae3b931e801516497523ba820a0a"
+          "path": "inventory/evidence/current-test-blobs/core/junit.xml",
+          "sha256": "c2f40532109323b67a6153b5be21bc59c94e0aa9eeb7429852b7a50d247a3b73"
         },
         "pytest": {
-          "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-current-test-blobs-pass-5e585df2/pytest.log",
-          "sha256": "c88f9fdc191a1ab4a85e37f5c8e14d3e2c897539a2aba7b10284d471cdd96d45"
+          "path": "inventory/evidence/current-test-blobs/core/pytest.log",
+          "sha256": "6a6d5760e3d0e13081f3d253f3a118c1db6b7476d9bbb1b5dbb858a339585305"
         }
       },
       "test_source_comparison_commit": "5e585df217a9c218794fa82297bb5200802b831e"

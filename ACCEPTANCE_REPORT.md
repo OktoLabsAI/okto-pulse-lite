@@ -177,6 +177,11 @@ gate reviews, 1,547 case executions passed and their terminal
 records are archived in Git.
 [Delivery Readiness](inventory/r5-delivery-readiness-candidate-review.json).
 
+The retained test source replay passed all 65 variants across 52
+declarations at the recorded commit. The strict source check matched the
+collected selectors, test blobs and JUnit results in the archive.
+[Retained test source replay](inventory/r5-current-test-blob-recheck.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.

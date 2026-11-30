@@ -30,9 +30,7 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def replay(source, output, group, selectors):
-    data = output / "data"
-    data.mkdir(parents=True)
+def isolated_environment(data):
     excluded = {"API_KEY", "APPDATA", "DATABASE_URL", "DATA_DIR", "HOME", "KG_BASE_DIR", "LOCALAPPDATA",
                 "METRICS_DIR", "OKTO_PULSE_API_KEY", "OKTO_PULSE_COMMUNITY_REPO", "OKTO_PULSE_CORE_REPO",
                 "OKTO_PULSE_CREDENTIALS", "OKTO_PULSE_DATA_DIR", "OKTO_PULSE_DATA_HOME", "PYTHONHOME",
@@ -44,10 +42,17 @@ def replay(source, output, group, selectors):
                KG_BASE_DIR=str(data), KG_EMBEDDING_MODE="stub", KG_CLEANUP_ENABLED="false",
                DATABASE_URL=f"sqlite+aiosqlite:///{data.as_posix()}/pulse-test.db", HF_HUB_OFFLINE="1",
                TRANSFORMERS_OFFLINE="1", PYTHONIOENCODING="utf-8")
+    return env
+
+
+def replay(source, output, group, selectors):
+    data = output / "data"
+    data.mkdir(parents=True)
     command = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", "--tb=short",
                "--basetemp", str(data / "pytest"), "--junitxml", str(output / "junit.xml"), *selectors]
     with (output / "pytest.log").open("wb") as log:
-        result = subprocess.run(command, cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=900)
+        result = subprocess.run(command, cwd=source, env=isolated_environment(data), stdout=log,
+                                stderr=subprocess.STDOUT, timeout=900)
     (output / "exit.txt").write_text(f"{result.returncode}\n", encoding="ascii", newline="\n")
     print(f"{group}: {len(selectors)} suite files, pytest exit {result.returncode}", flush=True)
     return result.returncode

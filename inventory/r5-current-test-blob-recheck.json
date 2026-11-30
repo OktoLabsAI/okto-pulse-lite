@@ -15,29 +15,29 @@
     "tested_git_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
     "artifacts": {
       "selection": {
-        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/selection.json",
-        "sha256": "7f1c6bf9d3a127d5b5384f2db7f3dd2b25392532ccb87975d84388ce9bf4d511"
+        "path": "inventory/evidence/current-test-blobs/replacement/selection.json",
+        "sha256": "8d8e4f0eb6ec73bbc9b00c75841e8648fa721bdd917f019b4ea84f5ce289e3b2"
       },
       "collected": {
-        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/collected.json",
-        "sha256": "0b93c1d2980a8f1b0038bbf1c38b7422d6c2a01319d94b59eb2c1b833cbefc07"
+        "path": "inventory/evidence/current-test-blobs/replacement/collected.json",
+        "sha256": "88662e6798d7a134eb39ab05d737c81e5e33be21b3269441b1913c45cc528c0f"
       },
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/junit.xml",
-        "sha256": "d015c91024374f5a8ec38e814b8240d7a8d70ba57a0f1af7a19e0621c64904cd"
+        "path": "inventory/evidence/current-test-blobs/replacement/junit.xml",
+        "sha256": "8467b65680f2e9d063965319fed9a896d9e73c413eea22ce01529f3afc7c6e67"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/exit.json",
-        "sha256": "3c0fbf469f06b64b9c92e1c972d44a43f2918fd36dbd6fa26b98cba5230c0446"
+        "path": "inventory/evidence/current-test-blobs/replacement/exit.json",
+        "sha256": "f3b07e632b3835caf8ae30957bb0dbb6f86e5e999d7d2de61b55acd4249e3b8d"
       },
       "pytest": {
-        "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/replay-core-qa-replacement-5e585df2/pytest.log",
-        "sha256": "e62b94ea12513cb6f0e0ebf7c446d887e85b25e26a7deba66dac2df5affbd304"
+        "path": "inventory/evidence/current-test-blobs/replacement/pytest.log",
+        "sha256": "c2587abf08ca16470d37036a94ae103fd2d5e371a20e7235d39b1cca9871b40d"
       }
     }
   },
   "runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/current-test-blobs-5e585df2/run.py",
-    "sha256": "1df9ae743b537e2e4bde95eccfbbd20ecf58e27e11af7e1809fedd3228acb6b9"
+    "path": "scripts/replay_lite_current_test_blobs.py",
+    "sha256": "f78f1307ef37a12f69ea01a6d49189a2f10dec12a631e62af6442946eb401c31"
   }
 }
