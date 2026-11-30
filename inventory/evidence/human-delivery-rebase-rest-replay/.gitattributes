@@ -1,0 +1,3 @@
+* text eol=lf
+*-historical.py -text -diff
+*.py whitespace=-blank-at-eof

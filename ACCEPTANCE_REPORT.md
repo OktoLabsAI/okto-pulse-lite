@@ -7796,8 +7796,9 @@ showed the proposed delivery context change from brownfield to hybrid.
 A wrong digest was rejected. Applying the valid preview returned HTTP 500
 in both packages. The SQLite adapter's signature lacks eight context
 parameters required by the Core port. The Spec stayed tied to its
-original version and snapshot. Four readbacks per package were identical
-after restart. All 26 selected tests passed.
+original version and snapshot. The fresh paired run reproduced all 14
+normalized responses and all four persisted reads per package after
+restart. All 26 selected tests passed again on the installed Lite wheel.
 
 Six native REST operations still lack qualifying positive behavior.
 A03 and A04 remain partial, and A92 remains pending.

@@ -1,0 +1,32 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "test_human_task_submission_route.py",
+      "test_human_task_submissions.py",
+      "test_code_traceability_rest.py::test_transport_bodies_exclude_every_path_owned_identifier",
+      "test_code_traceability_rest.py::test_routes_are_board_scoped_and_overlap_ack_is_card_scoped",
+      "test_code_traceability_rest.py::test_rest_v2_openapi_contracts_are_closed_and_version_visible"
+    ]
+  },
+  "inputs": {
+    "tests/test_human_task_submission_route.py": {
+      "git_blob": "c6d9b7b79ecf1ea2fda50cd84bf534f8fd6a1509",
+      "sha256_lf": "4d8fe221e963ffd011dada6b6e83c5180554a994d56c4b02feb663ab6ad44569"
+    },
+    "tests/test_human_task_submissions.py": {
+      "git_blob": "d2661474d5d2db50e2359f7d2c16857f83a49d1e",
+      "sha256_lf": "fc29b679550fa30a63319363ff0657e2f813ec6e342c8a89a343c5ef8391fa5c"
+    },
+    "tests/test_code_traceability_rest.py": {
+      "git_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b"
+    }
+  }
+}

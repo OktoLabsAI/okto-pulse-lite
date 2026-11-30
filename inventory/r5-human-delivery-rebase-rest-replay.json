@@ -25,23 +25,23 @@
   "comparison": "Complete qualified REST responses with generated identifiers normalized. The verifier recomputes each preview digest and human declaration digest, compares persisted rows and post-restart reads, and verifies the retained apply failure.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/fixture.py",
+      "path": "inventory/evidence/human-delivery-rebase-rest-replay/fixture-historical.py",
       "sha256": "c6b99761a949902a43c9fd1f140c6daf111b33b32d586c329207cedfd04d54cd"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/replay.py",
+      "path": "inventory/evidence/human-delivery-rebase-rest-replay/replay-historical.py",
       "sha256": "2fb2b779ebb00b52b7058dce881b4509ad4349eb71e68131e91bb46f896e66a1"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/faults.py",
+      "path": "inventory/evidence/human-delivery-rebase-rest-replay/faults-historical.py",
       "sha256": "8089c1da0c61a5529081ddd3f4de92ac93a31ebc9bbe57516d0d217504b9f2ff"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     }
   ],
@@ -174,6 +174,106 @@
       "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
       "status": 200,
       "body_sha256": "34138f6880636e1a54b96c7cdfb8dde35fa02563a2c2dde4512afe39dcf40812"
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/drive.py",
+        "sha256": "9eb4d4c5b2413fcdd2e71b45c00e38eef6b9e8ac28bb209df7a70a90e46d1922"
+      },
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/observe.py",
+        "sha256": "e8d0e4960dae05d42a000f85a0abf5caf683ca56721a0e9f3b3edf171632a729"
+      },
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/fixture.py",
+        "sha256": "d0ea3ce742ad84e53c36cb6c4dfec562a8592711d22a24f6ee8e5ea988cf2a38"
+      },
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/resume.py",
+        "sha256": "ff1a32962f8c846f94d46c8d517173fa68cac53cb3928e65c5d50011bed3f981"
+      },
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/resume_server.py",
+        "sha256": "ac017252116c9c266778ebb0edf4ce536ae37480536b90f0fd5ed4e906296eaa"
+      },
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/replay-historical.py",
+        "sha256": "2fb2b779ebb00b52b7058dce881b4509ad4349eb71e68131e91bb46f896e66a1"
+      },
+      {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/faults-historical.py",
+        "sha256": "8089c1da0c61a5529081ddd3f4de92ac93a31ebc9bbe57516d0d217504b9f2ff"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "selection": {
+      "path": "inventory/evidence/human-delivery-rebase-rest-replay/selection.json",
+      "sha256": "79133e6e46010a43ac284bd8ed4449e8a0e1653e84fa1b05159632b4e3e8b714"
+    },
+    "runtime": {
+      "path": "inventory/evidence/cognitive-rest-replay/runtime.json",
+      "sha256": "466c3c2c0914568b134929efa787dc2fac3e74585c213e8cdebb37cf14c5f47c"
+    },
+    "editions": {
+      "tagged": {
+        "initial": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/tagged/initial.json",
+          "sha256": "5e7254a469b10d089cd7df73a6b03f2eadd850954afc4a6cd44958530c18b884"
+        },
+        "restart": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/tagged/restart.json",
+          "sha256": "af7570368bed659654ee736e40492559df1a1f1450afa11b8590ba1d552643d5"
+        },
+        "ledger_initial": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/tagged/ledger_initial.json",
+          "sha256": "c0567bad0eff73ed7eabd70fc8804f6fa86f4530010b8e59ae14eb263ccf59b6"
+        },
+        "ledger_restart": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/tagged/ledger_restart.json",
+          "sha256": "c0567bad0eff73ed7eabd70fc8804f6fa86f4530010b8e59ae14eb263ccf59b6"
+        },
+        "faults": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/tagged/faults.json",
+          "sha256": "cf5ea60a75cbb20e973482fb652d1b1e7579a96b984d24c468834cf554a75f88"
+        }
+      },
+      "lite": {
+        "initial": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/lite/initial.json",
+          "sha256": "622a28a73711a211ba0f654f18e11c8ed52717a65a6bd48ed2304869b6671573"
+        },
+        "restart": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/lite/restart.json",
+          "sha256": "edee4fa5841f56071d9a5b50a8cd1981596bf3f442e4c19e4c41cead298b380d"
+        },
+        "ledger_initial": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/lite/ledger_initial.json",
+          "sha256": "41fbd2129f097ce567261fe0fe728c946597725c02528633da9dfb4a412f5907"
+        },
+        "ledger_restart": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/lite/ledger_restart.json",
+          "sha256": "41fbd2129f097ce567261fe0fe728c946597725c02528633da9dfb4a412f5907"
+        },
+        "faults": {
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/lite/faults.json",
+          "sha256": "cfe589bd77fdc92598944a9ca67dabcee9c70374ee49472f95fdb9a972aabb18"
+        }
+      }
+    },
+    "installed_tests": {
+      "junit": {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/junit.xml",
+        "sha256": "b806741af582d0d0345d8b4c8219772f83ee2045dfa4ac7815f84704d3bfad5d"
+      },
+      "test_routes": {
+        "path": "inventory/evidence/human-delivery-rebase-rest-replay/observed.json",
+        "sha256": "8f927c7e422d45e7107f2762d8bdbe1dc0aa560b24bdbb351b9e80d25bcc40cb"
+      }
     }
   }
 }

@@ -7,7 +7,9 @@ from pathlib import Path
 import re
 
 from verify_lite_cognitive_rest import normalize
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import (
+    CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -23,6 +25,13 @@ MISSING_PARAMETERS = {
     ("delivery_context", "delivery_context_provenance", "source_context_manifest", "source_context_sha256")
 }
 FAILURE = "TypeError: CommunitySqlAlchemyCodeTraceabilityStore.apply_spec_evidence_rebase() got an unexpected keyword argument 'expected_delivery_context'"
+RETAINED_SUITE = [
+    "test_human_task_submission_route.py",
+    "test_human_task_submissions.py",
+    "test_code_traceability_rest.py::test_transport_bodies_exclude_every_path_owned_identifier",
+    "test_code_traceability_rest.py::test_routes_are_board_scoped_and_overlap_ack_is_card_scoped",
+    "test_code_traceability_rest.py::test_rest_v2_openapi_contracts_are_closed_and_version_visible",
+]
 
 
 def digest(value):
@@ -144,11 +153,30 @@ def verify_human_delivery_rebase_rest(root, routes, entries, matrix, *, verify_a
     if verify_artifacts:
         for runner in report["runners"]:
             verify_file(root, runner)
-        for edition, proofs in report["editions"].items():
+        replay = report.get("qualified_replay")
+        editions, tests = report["editions"], report["installed_tests"]
+        if replay:
+            for runner in replay["runners"]:
+                verify_file(root, runner)
+            runtime = json.loads(verify_file(root, replay["runtime"]).read_bytes())
+            require(runtime == {
+                "tagged": installed_members(root, report["tagged_wheels"].values()),
+                "lite": installed_members(root, (report["lite_wheel"],)),
+            }, "The human progress and rebase replay used unexpected installed packages")
+            plan = verify_replayed_test_plan(
+                root, replay["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            editions, tests = replay["editions"], replay["installed_tests"]
+            recorded = json.loads(verify_file(root, tests["test_routes"]).read_bytes())
+            require(plan == {"installed": RETAINED_SUITE} and recorded["suite"] == RETAINED_SUITE
+                    and recorded["exit"] == 0 and editions.keys() == report["editions"].keys(),
+                    "The human progress and rebase replay omitted an edition or selected test")
+        for edition, proofs in editions.items():
             data = [json.loads(verify_file(root, proofs[key]).read_bytes()) for key in
                     ("initial", "restart", "ledger_initial", "ledger_restart", "faults")]
             require(inspect_replay(*data) == report["cases"], f"Human or rebase observations changed in {edition}")
-        observed = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
+        observed = observe_junit(verify_file(root, tests["junit"]))
         require(Counter(result for outcomes in observed.values() for result in outcomes) == {"passed": 26},
                 "Installed human or rebase test outcomes differ")
     return {
