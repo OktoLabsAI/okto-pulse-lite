@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { topLevelSymbols } from './lite_ui_symbols.mjs';
+import { restEntrypointReport, restEntrypoints } from './lite_ui_rest_entrypoints.mjs';
 
 const repository = fileURLToPath(new URL('..', import.meta.url));
 const inventory = new URL('../inventory/', import.meta.url);
@@ -538,7 +539,39 @@ function rendererCoverage(jsx, expressions, checker, program, sources, mounts, o
   };
 }
 
-function extract(includeRenderers) {
+function directFunctionCalls(calls, identities, checker) {
+  const edges = new Map();
+  for (const { node, owner, source } of calls) {
+    const resolved = checker.getResolvedSignature(node)?.getDeclaration();
+    const declarations = new Set([
+      ...(resolved ? [resolved] : []),
+      ...symbolDeclarations(checker, node.expression),
+    ]);
+    for (const declaration of declarations) {
+      let target;
+      if (ts.isFunctionDeclaration(declaration) && declaration.body) {
+        target = identities.get(declaration);
+      } else if (ts.isVariableDeclaration(declaration) && declaration.initializer
+          && (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer))) {
+        target = identities.get(declaration);
+      } else if ((ts.isArrowFunction(declaration) || ts.isFunctionExpression(declaration))
+          && ts.isVariableDeclaration(declaration.parent)) {
+        target = identities.get(declaration.parent);
+      }
+      if (!target || owner === target) continue;
+      const key = `${owner}\n${target}`;
+      if (!edges.has(key)) {
+        edges.set(key, {
+          owner, target, path: source.path, git_blob: source.blob, callee: node.expression.text,
+          ...location(node.getSourceFile(), node.expression),
+        });
+      }
+    }
+  }
+  return [...edges.keys()].sort().map(key => edges.get(key));
+}
+
+function extract(includeRenderers, includeRest) {
   const sourceCommit = git(['rev-parse', ref + '^{commit}'], { encoding: 'utf8' }).trim();
   const captureCatalog = JSON.parse(readFileSync(new URL('ui-baseline-captures.json', inventory), 'utf8'));
   if (captureCatalog.baseline_commit !== sourceCommit) throw new Error('Overlay and capture baselines differ');
@@ -554,11 +587,18 @@ function extract(includeRenderers) {
   const jsx = [];
   const expressions = [];
   const mounts = [];
+  const calls = [];
+  const identities = new Map();
   for (const tree of program.getSourceFiles()) {
     if (tree.parseDiagnostics.length) throw new Error('Invalid pinned JSX source: ' + tree.fileName);
     const source = sources.get(tree.fileName.replaceAll('\\', '/'));
     if (source.path === 'frontend/src/main.tsx') mounts.push(...applicationMounts(tree, checker, source));
     const declarations = new Map(topLevelSymbols(ts, tree).map(entry => [entry.node, entry]));
+    if (includeRest) {
+      for (const entry of declarations.values()) {
+        identities.set(entry.node, `ui_components:community:${source.path}#${entry.symbol}:${entry.exported_as}:${entry.line}`);
+      }
+    }
     const namedCandidates = new Map();
     function bind(surface, owner) {
       if (!owner) return;
@@ -567,6 +607,9 @@ function extract(includeRenderers) {
     }
     function visit(node, owner) {
       owner = declarations.get(node) ?? owner;
+      if (includeRest && ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
+        calls.push({ node, source, owner: identities.get(owner?.node) ?? `ui_components:community:${source.path}#<module>::1` });
+      }
       if (includeRenderers && owner && ts.isJsxExpression(node) && node.expression) {
         expressions.push({
           expression: node.expression, source,
@@ -651,24 +694,35 @@ function extract(includeRenderers) {
     scope: 'Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Contextual controls include guarded Spec filtering, mention completion and architecture connection details. Component call sites and declaration captures are source references.',
     counts, overlays, named_renderers: namedRenderers, inline_menus: menuBranches, contextual_controls: contextualControls,
   };
-  return includeRenderers
-    ? rendererCoverage(jsx, expressions, checker, program, sources, mounts, census, captureCatalog)
-    : census;
+  if (!includeRenderers) return { current: census };
+  const current = rendererCoverage(jsx, expressions, checker, program, sources, mounts, census, captureCatalog);
+  const rest = includeRest ? restEntrypoints(current, directFunctionCalls(calls, identities, checker)) : null;
+  return { current, rest };
 }
 
 const [mode = '--verify', destination] = process.argv.slice(2);
-const forRenderers = mode === '--verify-renderers' || mode === '--output-renderers';
+const forRest = mode === '--output-rest-entrypoints';
+const includeRest = forRest || (mode === '--verify-renderers' && !destination);
+const forRenderers = forRest || mode === '--verify-renderers' || mode === '--output-renderers';
 const basename = forRenderers ? 'r5-tagged-ui-renderers.json' : 'r5-tagged-ui-overlays.json';
 const path = destination ?? fileURLToPath(new URL(basename, inventory));
-const current = extract(forRenderers);
-if (mode === '--output' || mode === '--output-renderers') {
+const { current, rest } = extract(forRenderers, includeRest);
+if (forRest) {
+  writeFileSync(destination ?? new URL(restEntrypointReport, inventory), JSON.stringify(rest, null, 2) + '\n');
+} else if (mode === '--output' || mode === '--output-renderers') {
   writeFileSync(path, JSON.stringify(current, null, 2) + '\n');
 } else if (mode === '--verify' || mode === '--verify-renderers') {
   const recorded = JSON.parse(readFileSync(path, 'utf8'));
   if (JSON.stringify(recorded) !== JSON.stringify(current)) {
     throw new Error(forRenderers ? 'Pinned UI renderer inventory differs from replay' : 'Pinned UI overlay inventory differs from replay');
   }
+  if (includeRest) {
+    const dependencies = JSON.parse(readFileSync(new URL(restEntrypointReport, inventory), 'utf8'));
+    if (JSON.stringify(dependencies) !== JSON.stringify(rest)) {
+      throw new Error('Pinned UI entrypoint REST dependencies differ from source replay');
+    }
+  }
 } else {
-  throw new Error('Expected --output, --verify, --output-renderers or --verify-renderers');
+  throw new Error('Expected --output, --verify, --output-renderers, --verify-renderers or --output-rest-entrypoints');
 }
-console.log(JSON.stringify(current.counts));
+console.log(JSON.stringify(forRest ? rest.counts : current.counts));

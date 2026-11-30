@@ -60,6 +60,10 @@ from lite_baseline_matrix import (
     ui_inventory_classification,
 )
 from lite_relational_domain_inventory import verify_relational_domain, verify_relational_navigation
+from verify_lite_ui_rest_entrypoints import (
+    DIRECT_CONSUMERS as UI_REST_CONSUMERS, RENDERERS as UI_RENDERERS, REPORT as UI_REST_ENTRYPOINTS,
+    verify_ui_rest_entrypoints,
+)
 from lite_grafx_schema_inventory import schema_rows as grafx_schema_rows, verify_grafx_schema_inventory
 from lite_sqlite_schema_inventory import (
     PREFIX as SQLITE_SCHEMA_PREFIX, read_storage_artifact, schema_descriptors, verify_sqlite_schema_inventory,
@@ -4948,8 +4952,12 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     if document("r5-ui-navigation-capture-map.json") != ui_navigation_captures:
         raise ValueError("The tagged navigation capture map differs from the canonical evidence")
+    renderer_catalog = document(UI_RENDERERS)
     ui_renderers = verify_ui_renderer_inventory(
-        root, ui, ui_catalog, overlay_catalog, ui_navigation_captures, document("r5-tagged-ui-renderers.json"),
+        root, ui, ui_catalog, overlay_catalog, ui_navigation_captures, renderer_catalog,
+    )
+    ui_rest_entrypoints = verify_ui_rest_entrypoints(
+        document(UI_REST_ENTRYPOINTS), renderer_catalog, document(UI_REST_CONSUMERS)["editions"]["tagged"], ui, routes,
     )
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
         root, ui_screenshot_index["screenshots"], {"core": pinned, "community": pinned_community},
@@ -5321,6 +5329,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "tagged_overlay_viewports": overlay_viewports,
             "story_topic_menu": story_topic_menu,
             "tagged_ui_renderers": ui_renderers,
+            "tagged_ui_rest_entrypoints": ui_rest_entrypoints,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
             "architecture_boundaries": architecture_boundaries,
             "card_impact_selection": card_impact_selection,

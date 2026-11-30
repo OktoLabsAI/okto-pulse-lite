@@ -8898,6 +8898,15 @@ Guidelines client uses the authorized A1-13 import envelope type and
 retains its transport calls.
 
 The CI check regenerates both sets of bindings from the pinned sources.
+
+The tagged renderer audit follows JSX, registered render slots and
+type-resolved function calls from 51 UI entrypoints. Thirty-five
+entrypoints connect 131 source consumers to 309 registered REST
+operations. The audit recorded 47 entrypoint-to-consumer paths through
+local functions beyond the JSX paths. For example, `App` calls
+`useTermsAcceptance`, which reads `GET /api/v1/me/system-flags`. The
+source dependency report complements the installed runtime captures.
+[Tagged UI entrypoint REST dependencies](inventory/r5-tagged-ui-rest-entrypoints.json).
 The regeneration now uses OpenAPI served by the current installed Lite wheel.
 All 463 registered Lite operations and 324 operations with frontend consumers
 match the previous inventory. The source locations were refreshed for
