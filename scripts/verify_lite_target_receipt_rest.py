@@ -5,7 +5,9 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_code_traceability_rest import AUTHORITY, BOARD, EXECUTION
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
+from verify_lite_rest_regressions import (
+    contract_only_operations_at, current_contract_only_operations, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit, read_json
 
@@ -69,8 +71,7 @@ def verify_target_receipt_rest(root, routes, matrix, entries, *, verify_artifact
         require(routes[identity]["disposition"] == matrix[identity]["disposition"] == "MODIFY"
                 and matrix[identity]["authority"] == AUTHORITY and REPORT in entries[identity]["evidence"],
                 f"Missing authorization or qualifying replay for {operation}")
-    remaining = {identity for identity, row in entries.items()
-                 if identity.startswith("api_routes:community:") and set(row["evidence"]) == CONTRACT_REPORTS}
+    remaining = current_contract_only_operations(entries)
     before = contract_only_operations_at(report["input_commit"])
     expected_remaining = before - {"api_routes:community:" + EXECUTION}
     require(len(before) == 5 and remaining <= expected_remaining

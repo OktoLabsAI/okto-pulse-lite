@@ -11,7 +11,9 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan
+from verify_lite_rest_regressions import (
+    contract_only_operations_at, current_contract_only_operations, installed_members, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
@@ -308,8 +310,5 @@ def verify_cold_board_delete_fix(root, entries, matrix, *, verify_artifacts):
         "paired_delete_cases": len(deletions),
         "installed_test_passes": report["installed_tests"]["passed"],
         "newly_qualified_operations": len(linked),
-        "remaining_contract_only_operations": sum(
-            identity.startswith("api_routes:community:") and set(row["evidence"]) == CONTRACT_REPORTS
-            for identity, row in entries.items()
-        ),
+        "remaining_contract_only_operations": len(current_contract_only_operations(entries)),
     }

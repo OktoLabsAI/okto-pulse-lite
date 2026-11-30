@@ -8,7 +8,7 @@ import re
 
 from verify_lite_cognitive_rest import normalize
 from verify_lite_rest_regressions import (
-    CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan,
+    contract_only_operations_at, current_contract_only_operations, installed_members, verify_replayed_test_plan,
 )
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
@@ -185,8 +185,5 @@ def verify_human_delivery_rebase_rest(root, routes, entries, matrix, *, verify_a
         "stable_reads_after_restart_per_edition": len(PERSISTED),
         "installed_test_passes": 26,
         "apply_http_status": 500,
-        "remaining_contract_only_operations": sum(
-            identity.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
-            for identity, entry in entries.items()
-        ),
+        "remaining_contract_only_operations": len(current_contract_only_operations(entries)),
     }

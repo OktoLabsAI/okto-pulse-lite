@@ -1,0 +1,566 @@
+{
+  "cases": {
+    "final.skip.revoked": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 200,
+      "body": {
+        "skip": {
+          "projection": "full",
+          "skip_id": "529469c70b4876cb4c34be05704549ea8741b4201a803bf8909cb8b99f471149",
+          "board_id": "b742be8a-3262-4844-ad2e-469863db894a",
+          "entity_type": "ideation",
+          "subject_id": "abdc4f15-cb3c-433d-af01-22d2e1e600c3",
+          "subject_version": 1,
+          "validation_edition": 1,
+          "lifecycle_state": "current",
+          "guideline_id": "05c19c77-b87a-4bd6-bae4-abd8290a1f17",
+          "guideline_revision_id": "12960f7c-9099-4301-9675-2eced37ab06e",
+          "binding_id": "c5f5f718-def5-5935-9eae-043eba1b60df",
+          "status": "revoked",
+          "skip_revision": 2,
+          "currentness": "current",
+          "currentness_reasons": [],
+          "created_at": "2026-11-30T19:01:30.655901Z",
+          "last_event_type": "revoke",
+          "last_event_at": "2026-11-30T19:31:30.655901Z",
+          "binding_revision": 1,
+          "reason": "Historical scoped exception.",
+          "created_by": "local-user",
+          "revoked_by": "local-user",
+          "revoked_at": "2026-11-30T19:31:30.655901Z",
+          "revocation_reason": "Historical revocation.",
+          "subject_content_digest": "1e6fcdedb78915800477b139e3b634c1cfd4d0169d6ca6c80d785463f87c8fa8",
+          "guideline_revision_digest": "32e25e56c1f87bdf80c87a4dd5448f9ecfe8e6f956113fd0cb306b267879877e",
+          "binding_configuration_digest": "e96f8207268d64411afd1eea1536961a47224a7bd94653954285e3577340d0bc",
+          "scope_digest": "a441480d868499dcd17afbb707726ed72c45be5ebbb541900622efae381a412b",
+          "last_event_id": "518177adba97d444d712c05644f371f6b7272c941706391bbff33cd075d21d1a",
+          "idempotency_key": "historic-revoke",
+          "request_digest": "9ada3f5a27f048f4ad751d40d7acc4ec5ee29d3ba226f0495cd3b6a76a63aead",
+          "skip_digest": "bf7f31a0d7d5070c517ce7bcdaf3fe20edddf9421cbeb010f5714f3e7df725a2"
+        }
+      }
+    },
+    "final.skip.active": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 200,
+      "body": {
+        "skip": {
+          "projection": "full",
+          "skip_id": "7b3e980774279011460a6a8030c355df58b28d648e67b3f9ed4ba5c25d505d46",
+          "board_id": "b742be8a-3262-4844-ad2e-469863db894a",
+          "entity_type": "ideation",
+          "subject_id": "abdc4f15-cb3c-433d-af01-22d2e1e600c3",
+          "subject_version": 1,
+          "validation_edition": 1,
+          "lifecycle_state": "current",
+          "guideline_id": "05c19c77-b87a-4bd6-bae4-abd8290a1f17",
+          "guideline_revision_id": "12960f7c-9099-4301-9675-2eced37ab06e",
+          "binding_id": "c5f5f718-def5-5935-9eae-043eba1b60df",
+          "status": "active",
+          "skip_revision": 1,
+          "currentness": "current",
+          "currentness_reasons": [],
+          "created_at": "2026-11-30T20:01:30.655901Z",
+          "last_event_type": "create",
+          "last_event_at": "2026-11-30T20:01:30.655901Z",
+          "binding_revision": 1,
+          "reason": "Historical scoped exception.",
+          "created_by": "local-user",
+          "revoked_by": null,
+          "revoked_at": null,
+          "revocation_reason": null,
+          "subject_content_digest": "1e6fcdedb78915800477b139e3b634c1cfd4d0169d6ca6c80d785463f87c8fa8",
+          "guideline_revision_digest": "32e25e56c1f87bdf80c87a4dd5448f9ecfe8e6f956113fd0cb306b267879877e",
+          "binding_configuration_digest": "e96f8207268d64411afd1eea1536961a47224a7bd94653954285e3577340d0bc",
+          "scope_digest": "a441480d868499dcd17afbb707726ed72c45be5ebbb541900622efae381a412b",
+          "last_event_id": "44b8d10d60898d1e412d41121b6146d3370adebae0efcff025a97cb58bec364e",
+          "idempotency_key": "historic-active",
+          "request_digest": "a68c7ccc6dca1a51bf60e8f64c54887b62cc0ea0d55749a08884031d42d0ed02",
+          "skip_digest": "dd16bf7f6f9bd373dc6b9dae19777da7de14edbab75ecf36faa3449c53004473"
+        }
+      }
+    },
+    "final.skip.active_list": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body": {
+        "projection": "full",
+        "next_cursor": null,
+        "has_more": false,
+        "items": [
+          {
+            "projection": "full",
+            "skip_id": "7b3e980774279011460a6a8030c355df58b28d648e67b3f9ed4ba5c25d505d46",
+            "board_id": "b742be8a-3262-4844-ad2e-469863db894a",
+            "entity_type": "ideation",
+            "subject_id": "abdc4f15-cb3c-433d-af01-22d2e1e600c3",
+            "subject_version": 1,
+            "validation_edition": 1,
+            "lifecycle_state": "current",
+            "guideline_id": "05c19c77-b87a-4bd6-bae4-abd8290a1f17",
+            "guideline_revision_id": "12960f7c-9099-4301-9675-2eced37ab06e",
+            "binding_id": "c5f5f718-def5-5935-9eae-043eba1b60df",
+            "status": "active",
+            "skip_revision": 1,
+            "currentness": "current",
+            "currentness_reasons": [],
+            "created_at": "2026-11-30T20:01:30.655901Z",
+            "last_event_type": "create",
+            "last_event_at": "2026-11-30T20:01:30.655901Z",
+            "binding_revision": 1,
+            "reason": "Historical scoped exception.",
+            "created_by": "local-user",
+            "revoked_by": null,
+            "revoked_at": null,
+            "revocation_reason": null,
+            "subject_content_digest": "1e6fcdedb78915800477b139e3b634c1cfd4d0169d6ca6c80d785463f87c8fa8",
+            "guideline_revision_digest": "32e25e56c1f87bdf80c87a4dd5448f9ecfe8e6f956113fd0cb306b267879877e",
+            "binding_configuration_digest": "e96f8207268d64411afd1eea1536961a47224a7bd94653954285e3577340d0bc",
+            "scope_digest": "a441480d868499dcd17afbb707726ed72c45be5ebbb541900622efae381a412b",
+            "last_event_id": "44b8d10d60898d1e412d41121b6146d3370adebae0efcff025a97cb58bec364e",
+            "idempotency_key": "historic-active",
+            "request_digest": "a68c7ccc6dca1a51bf60e8f64c54887b62cc0ea0d55749a08884031d42d0ed02",
+            "skip_digest": "dd16bf7f6f9bd373dc6b9dae19777da7de14edbab75ecf36faa3449c53004473"
+          }
+        ]
+      }
+    },
+    "final.skip.revoked_list": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body": {
+        "projection": "full",
+        "next_cursor": null,
+        "has_more": false,
+        "items": [
+          {
+            "projection": "full",
+            "skip_id": "529469c70b4876cb4c34be05704549ea8741b4201a803bf8909cb8b99f471149",
+            "board_id": "b742be8a-3262-4844-ad2e-469863db894a",
+            "entity_type": "ideation",
+            "subject_id": "abdc4f15-cb3c-433d-af01-22d2e1e600c3",
+            "subject_version": 1,
+            "validation_edition": 1,
+            "lifecycle_state": "current",
+            "guideline_id": "05c19c77-b87a-4bd6-bae4-abd8290a1f17",
+            "guideline_revision_id": "12960f7c-9099-4301-9675-2eced37ab06e",
+            "binding_id": "c5f5f718-def5-5935-9eae-043eba1b60df",
+            "status": "revoked",
+            "skip_revision": 2,
+            "currentness": "current",
+            "currentness_reasons": [],
+            "created_at": "2026-11-30T19:01:30.655901Z",
+            "last_event_type": "revoke",
+            "last_event_at": "2026-11-30T19:31:30.655901Z",
+            "binding_revision": 1,
+            "reason": "Historical scoped exception.",
+            "created_by": "local-user",
+            "revoked_by": "local-user",
+            "revoked_at": "2026-11-30T19:31:30.655901Z",
+            "revocation_reason": "Historical revocation.",
+            "subject_content_digest": "1e6fcdedb78915800477b139e3b634c1cfd4d0169d6ca6c80d785463f87c8fa8",
+            "guideline_revision_digest": "32e25e56c1f87bdf80c87a4dd5448f9ecfe8e6f956113fd0cb306b267879877e",
+            "binding_configuration_digest": "e96f8207268d64411afd1eea1536961a47224a7bd94653954285e3577340d0bc",
+            "scope_digest": "a441480d868499dcd17afbb707726ed72c45be5ebbb541900622efae381a412b",
+            "last_event_id": "518177adba97d444d712c05644f371f6b7272c941706391bbff33cd075d21d1a",
+            "idempotency_key": "historic-revoke",
+            "request_digest": "9ada3f5a27f048f4ad751d40d7acc4ec5ee29d3ba226f0495cd3b6a76a63aead",
+            "skip_digest": "bf7f31a0d7d5070c517ce7bcdaf3fe20edddf9421cbeb010f5714f3e7df725a2"
+          }
+        ]
+      }
+    },
+    "final.skip.page_one": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body": {
+        "projection": "summary",
+        "next_cursor": "eyJjcmVhdGVkX2F0IjoiMjAyNi0xMS0zMFQyMDowMTozMC42NTU5MDFaIiwiZmlsdGVyX2RpZ2VzdCI6IjIyOWY3ZTA3NDg2NGI4OTlkNzVlZmU5YTk3ZmVkODJjOWYwYzg4YTE5NDQ2YzM0NDIwN2E4NTNhZGNlMGI1NWMiLCJpdGVtX2lkIjoiN2IzZTk4MDc3NDI3OTAxMTQ2MGE2YTgwMzBjMzU1ZGY1OGIyOGQ2NDhlNjdiM2Y5ZWQ0YmE1YzI1ZDUwNWQ0NiIsImtpbmQiOiJzZW1hbnRpY19za2lwIiwib3JkZXJpbmciOlsiY3JlYXRlZF9hdCBERVNDIiwic2tpcF9pZCBERVNDIl0sInByb2plY3Rpb25fZGlnZXN0IjoiZTViZjg4YmI3NjlmMTVkN2RhMzVmOGE1MWM4MjhlMzQ1NzNkOTgyZTAzNTcxNmRkYmFlM2E2Y2JmZDcwZmJlYiIsInNjaGVtYV92ZXJzaW9uIjoic2VtYW50aWMtZ3VpZGVsaW5lLWtleXNldC92MSJ9.Z-LcvU7YghiTZRAfZH6DPyLORHaMCoLWavCdOmUtQro",
+        "has_more": true,
+        "items": [
+          {
+            "projection": "summary",
+            "skip_id": "7b3e980774279011460a6a8030c355df58b28d648e67b3f9ed4ba5c25d505d46",
+            "board_id": "b742be8a-3262-4844-ad2e-469863db894a",
+            "entity_type": "ideation",
+            "subject_id": "abdc4f15-cb3c-433d-af01-22d2e1e600c3",
+            "subject_version": 1,
+            "validation_edition": 1,
+            "lifecycle_state": "current",
+            "guideline_id": "05c19c77-b87a-4bd6-bae4-abd8290a1f17",
+            "guideline_revision_id": "12960f7c-9099-4301-9675-2eced37ab06e",
+            "binding_id": "c5f5f718-def5-5935-9eae-043eba1b60df",
+            "status": "active",
+            "skip_revision": 1,
+            "currentness": "current",
+            "currentness_reasons": [],
+            "created_at": "2026-11-30T20:01:30.655901Z",
+            "last_event_type": "create",
+            "last_event_at": "2026-11-30T20:01:30.655901Z"
+          }
+        ]
+      }
+    },
+    "final.skip.page_two": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body": {
+        "projection": "summary",
+        "next_cursor": null,
+        "has_more": false,
+        "items": [
+          {
+            "projection": "summary",
+            "skip_id": "529469c70b4876cb4c34be05704549ea8741b4201a803bf8909cb8b99f471149",
+            "board_id": "b742be8a-3262-4844-ad2e-469863db894a",
+            "entity_type": "ideation",
+            "subject_id": "abdc4f15-cb3c-433d-af01-22d2e1e600c3",
+            "subject_version": 1,
+            "validation_edition": 1,
+            "lifecycle_state": "current",
+            "guideline_id": "05c19c77-b87a-4bd6-bae4-abd8290a1f17",
+            "guideline_revision_id": "12960f7c-9099-4301-9675-2eced37ab06e",
+            "binding_id": "c5f5f718-def5-5935-9eae-043eba1b60df",
+            "status": "revoked",
+            "skip_revision": 2,
+            "currentness": "current",
+            "currentness_reasons": [],
+            "created_at": "2026-11-30T19:01:30.655901Z",
+            "last_event_type": "revoke",
+            "last_event_at": "2026-11-30T19:31:30.655901Z"
+          }
+        ]
+      }
+    },
+    "final.review.detail": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+      "status": 200,
+      "body": {
+        "waiver": {
+          "projection": "full",
+          "waiver_id": "b9762fbd-0a58-5779-80a0-3427931e58a0",
+          "board_id": "96c4cccd-b823-4053-8234-2941cad22d77",
+          "entity_type": "ideation",
+          "subject_id": "88653bde-6f96-40b1-bfc2-79a2076f7a8d",
+          "subject_version": 1,
+          "validation_edition": 1,
+          "lifecycle_state": "current",
+          "finding_id": "8387981409836c807c4369251f81ef7911d772837bae1390ceaf98cc995388f2",
+          "receipt_id": "5815b0afec83aeaa86a4d11efae3448f8eb84d6fbb9299434801c4bdb995ec1e",
+          "guideline_id": "2768b2c1-621d-493a-a710-f98cd3135f35",
+          "guideline_revision_id": "2746e504-f647-4802-bad2-4354cd9f8b0a",
+          "binding_id": "f1c447b3-793b-500c-a79d-03cf093ed3ab",
+          "metric_id": "metric-1",
+          "metric_code": "metric_1",
+          "status": "revoked",
+          "waiver_revision": 3,
+          "currentness": "current",
+          "currentness_reasons": [],
+          "requested_at": "2026-11-30T20:01:30.983283Z",
+          "expires_at": "2026-12-01T20:01:30.917223Z",
+          "last_event_type": "revoke",
+          "last_event_at": "2026-11-30T20:01:34.446021Z",
+          "justification": "Bounded fixture exception to the native assessment.",
+          "requested_by": "fixture-requester",
+          "original_expires_at": "2026-12-01T20:01:30.917223Z",
+          "reviewed_by": "local-user",
+          "reviewed_at": "2026-11-30T20:01:33.997538Z",
+          "review_reason": "The bounded independent review accepts the exception.",
+          "revoked_by": "local-user",
+          "revoked_at": "2026-11-30T20:01:34.446021Z",
+          "expire_reason": null,
+          "evidence_refs": [
+            {
+              "source_type": "ideation",
+              "source_id": "88653bde-6f96-40b1-bfc2-79a2076f7a8d",
+              "source_version": 1,
+              "content_hash": "ef97cfe4c5470525dc15bf1e4a6ca71410ec5bbf124470aea693038ef01331be"
+            }
+          ],
+          "metric_result_id": "41434a0fa5079bd7101160dc52285792b84b1b8d2bfae001dc4854917aead052",
+          "metric_result_digest": "5640a1b0f5470c29dbeb8d29415e277fd02b17dfd3e2812524ae060192c9d016",
+          "finding_digest": "e45a0800427ea4cc151b2245b44bb761278375663f23f81109e0355154accc82",
+          "receipt_digest": "fbb105e7bb424a1eb18ac993c84dbfba5b27e7a19b494ec29fc89ff428952b5a",
+          "subject_content_digest": "1e6fcdedb78915800477b139e3b634c1cfd4d0169d6ca6c80d785463f87c8fa8",
+          "guideline_revision_digest": "f06c2a813dcb68becf59bd4d0836b6723913154a40e1184d06d8eb8a344f71ab",
+          "binding_revision": 1,
+          "binding_configuration_digest": "2c4dd1b9c8d0b30287386f48f9da3f10a21f542a52ba3b27a098c9b621150027",
+          "scope_digest": "aefdc96be3a5ba7a6b3950514f7a0ec8de181e501114cbc92e4940de9cc833e7",
+          "head_digest": "a06b429037c87641c4e54e7e88f1b98dbd69516863eae73b47d87af362e874aa",
+          "last_event_id": "e29307f5-8340-5197-bf86-c80244efc3c7",
+          "last_event_idempotency_key": "waiver-revoke",
+          "assessment_assessor_id": "independent-reviewer",
+          "last_revalidation_status": null,
+          "last_revalidation_current": null,
+          "last_revalidation_reason_code": null,
+          "last_revalidation_evaluated_at": null,
+          "last_revalidation_currentness_reasons": [],
+          "last_revalidation_scheduled_expiry_observed": false
+        }
+      }
+    },
+    "final.review.events": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+      "status": 200,
+      "body": {
+        "events": [
+          {
+            "event_id": "e29307f5-8340-5197-bf86-c80244efc3c7",
+            "predecessor_event_id": "b833e2b2-658e-5fbc-8395-04353ee45c4e",
+            "waiver_id": "b9762fbd-0a58-5779-80a0-3427931e58a0",
+            "waiver_revision": 3,
+            "event_type": "revoke",
+            "from_status": "approved",
+            "to_status": "revoked",
+            "actor_id": "local-user",
+            "occurred_at": "2026-11-30T20:01:34.446021Z",
+            "reason": "The review exception is withdrawn after verification.",
+            "evidence_refs": [
+              {
+                "source_type": "ideation",
+                "source_id": "88653bde-6f96-40b1-bfc2-79a2076f7a8d",
+                "source_version": 1,
+                "content_hash": "ef97cfe4c5470525dc15bf1e4a6ca71410ec5bbf124470aea693038ef01331be"
+              }
+            ],
+            "expires_at": "2026-12-01T20:01:30.917223Z",
+            "scope_digest": "aefdc96be3a5ba7a6b3950514f7a0ec8de181e501114cbc92e4940de9cc833e7",
+            "waiver_digest": "a06b429037c87641c4e54e7e88f1b98dbd69516863eae73b47d87af362e874aa",
+            "idempotency_key": "waiver-revoke",
+            "request_digest": "fad1bb5593f665a4c3ef2850074e13aa7f14a044cff8e6eff503b050971011ab",
+            "expire_reason": null,
+            "evaluated_at": null,
+            "revalidation_status": null,
+            "revalidation_current": null,
+            "revalidation_reason_code": null,
+            "currentness_reasons": [],
+            "scheduled_expiry_observed": false
+          },
+          {
+            "event_id": "b833e2b2-658e-5fbc-8395-04353ee45c4e",
+            "predecessor_event_id": "335a796a-8638-5c91-bdf8-38a1ebfcba92",
+            "waiver_id": "b9762fbd-0a58-5779-80a0-3427931e58a0",
+            "waiver_revision": 2,
+            "event_type": "approve",
+            "from_status": "requested",
+            "to_status": "approved",
+            "actor_id": "local-user",
+            "occurred_at": "2026-11-30T20:01:33.997538Z",
+            "reason": "The bounded independent review accepts the exception.",
+            "evidence_refs": [
+              {
+                "source_type": "ideation",
+                "source_id": "88653bde-6f96-40b1-bfc2-79a2076f7a8d",
+                "source_version": 1,
+                "content_hash": "ef97cfe4c5470525dc15bf1e4a6ca71410ec5bbf124470aea693038ef01331be"
+              }
+            ],
+            "expires_at": "2026-12-01T20:01:30.917223Z",
+            "scope_digest": "aefdc96be3a5ba7a6b3950514f7a0ec8de181e501114cbc92e4940de9cc833e7",
+            "waiver_digest": "8ff1c71856c1db6992a21769d9deb19e21ec0b637f0c67746ea0ac125e65cbe5",
+            "idempotency_key": "waiver-approve",
+            "request_digest": "cd4e70e615de48c47b08802991c6f00a5f66f3eb3ec58884d464a3245d2f7e9d",
+            "expire_reason": null,
+            "evaluated_at": null,
+            "revalidation_status": null,
+            "revalidation_current": null,
+            "revalidation_reason_code": null,
+            "currentness_reasons": [],
+            "scheduled_expiry_observed": false
+          },
+          {
+            "event_id": "335a796a-8638-5c91-bdf8-38a1ebfcba92",
+            "predecessor_event_id": null,
+            "waiver_id": "b9762fbd-0a58-5779-80a0-3427931e58a0",
+            "waiver_revision": 1,
+            "event_type": "request",
+            "from_status": null,
+            "to_status": "requested",
+            "actor_id": "fixture-requester",
+            "occurred_at": "2026-11-30T20:01:30.983283Z",
+            "reason": "Bounded fixture exception to the native assessment.",
+            "evidence_refs": [
+              {
+                "source_type": "ideation",
+                "source_id": "88653bde-6f96-40b1-bfc2-79a2076f7a8d",
+                "source_version": 1,
+                "content_hash": "ef97cfe4c5470525dc15bf1e4a6ca71410ec5bbf124470aea693038ef01331be"
+              }
+            ],
+            "expires_at": "2026-12-01T20:01:30.917223Z",
+            "scope_digest": "aefdc96be3a5ba7a6b3950514f7a0ec8de181e501114cbc92e4940de9cc833e7",
+            "waiver_digest": "4caaaeffe0c898f34ce32ac5b5692071d3b28cac34c9045c38614c6751b26fab",
+            "idempotency_key": "fixture-request",
+            "request_digest": "c454d0852dceef129773e29169eca87c14c9ad33137988c27b3e7b0d193ef391",
+            "expire_reason": null,
+            "evaluated_at": null,
+            "revalidation_status": null,
+            "revalidation_current": null,
+            "revalidation_reason_code": null,
+            "currentness_reasons": [],
+            "scheduled_expiry_observed": false
+          }
+        ]
+      }
+    },
+    "final.reject.detail": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+      "status": 200,
+      "body": {
+        "waiver": {
+          "projection": "full",
+          "waiver_id": "c4477f4a-7cf2-59fb-86ee-c9f970c7b5f4",
+          "board_id": "95127184-048c-4a3f-9574-2d01b828e454",
+          "entity_type": "ideation",
+          "subject_id": "c9f96f41-3c9f-498d-9f2f-7a982148732c",
+          "subject_version": 1,
+          "validation_edition": 1,
+          "lifecycle_state": "current",
+          "finding_id": "d63c95d7dc34e3aee5f19ddfad3373538269364fa7af652ee5815d4aa5c2a513",
+          "receipt_id": "57a567bf0f1715701f4f44f81c20420ab7dd81fcb27ae30e750924744ea064ce",
+          "guideline_id": "0f6901e5-8da5-4ed0-8329-bc3b6ba49aa2",
+          "guideline_revision_id": "8b91a7c0-bdde-456a-a625-b4e4c7237a00",
+          "binding_id": "a14d7da8-f9fe-52ce-907b-7968301288ca",
+          "metric_id": "metric-1",
+          "metric_code": "metric_1",
+          "status": "rejected",
+          "waiver_revision": 2,
+          "currentness": "current",
+          "currentness_reasons": [],
+          "requested_at": "2026-11-30T20:01:31.273159Z",
+          "expires_at": "2026-12-01T20:01:31.220701Z",
+          "last_event_type": "reject",
+          "last_event_at": "2026-11-30T20:01:34.525658Z",
+          "justification": "Bounded fixture exception to the native assessment.",
+          "requested_by": "fixture-requester",
+          "original_expires_at": "2026-12-01T20:01:31.220701Z",
+          "reviewed_by": "local-user",
+          "reviewed_at": "2026-11-30T20:01:34.525658Z",
+          "review_reason": "The independent review declines this fixture exception.",
+          "revoked_by": null,
+          "revoked_at": null,
+          "expire_reason": null,
+          "evidence_refs": [
+            {
+              "source_type": "ideation",
+              "source_id": "c9f96f41-3c9f-498d-9f2f-7a982148732c",
+              "source_version": 1,
+              "content_hash": "0e8777752531a9c373c275fa1532f071a9fdbd09a047b2b76e3ec7def9eb8a4a"
+            }
+          ],
+          "metric_result_id": "1eb8138fa524301f198cb15dd2514f8e86ee28e24d44bb85a1d907640b1ddd1a",
+          "metric_result_digest": "a1e31ba71b94913356ad0235733a9572df317dad80ca5822da635b94823d4f80",
+          "finding_digest": "ab7a36e9152be6fc8cd3e56ca599dadb6e132f145046c9dfa30074c40dc2bdbe",
+          "receipt_digest": "5068e43c20a6625ef54d394de7f0dd0df8ae62473f3a58d50224a38e55c941b6",
+          "subject_content_digest": "1e6fcdedb78915800477b139e3b634c1cfd4d0169d6ca6c80d785463f87c8fa8",
+          "guideline_revision_digest": "f06c2a813dcb68becf59bd4d0836b6723913154a40e1184d06d8eb8a344f71ab",
+          "binding_revision": 1,
+          "binding_configuration_digest": "76344973fb5033180b722acf7f83577f4a73e2db3177d3f25590f6d0c9c77abb",
+          "scope_digest": "0eafb92c3632b7c2501b3b79f0f5eb14dc4284ad8c1b4b2671292a8c5b410f99",
+          "head_digest": "eb96250dc0cef5dea5e8d4749c7dfa55103e3e02fe9be1c1e14c005365c8a702",
+          "last_event_id": "5e5ea364-b0a8-5b48-be8a-d051a1b77b97",
+          "last_event_idempotency_key": "waiver-reject",
+          "assessment_assessor_id": "independent-reviewer",
+          "last_revalidation_status": null,
+          "last_revalidation_current": null,
+          "last_revalidation_reason_code": null,
+          "last_revalidation_evaluated_at": null,
+          "last_revalidation_currentness_reasons": [],
+          "last_revalidation_scheduled_expiry_observed": false
+        }
+      }
+    },
+    "final.reject.events": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+      "status": 200,
+      "body": {
+        "events": [
+          {
+            "event_id": "5e5ea364-b0a8-5b48-be8a-d051a1b77b97",
+            "predecessor_event_id": "38b7f19d-6547-5eef-8588-ea39dbac35c8",
+            "waiver_id": "c4477f4a-7cf2-59fb-86ee-c9f970c7b5f4",
+            "waiver_revision": 2,
+            "event_type": "reject",
+            "from_status": "requested",
+            "to_status": "rejected",
+            "actor_id": "local-user",
+            "occurred_at": "2026-11-30T20:01:34.525658Z",
+            "reason": "The independent review declines this fixture exception.",
+            "evidence_refs": [
+              {
+                "source_type": "ideation",
+                "source_id": "c9f96f41-3c9f-498d-9f2f-7a982148732c",
+                "source_version": 1,
+                "content_hash": "0e8777752531a9c373c275fa1532f071a9fdbd09a047b2b76e3ec7def9eb8a4a"
+              }
+            ],
+            "expires_at": "2026-12-01T20:01:31.220701Z",
+            "scope_digest": "0eafb92c3632b7c2501b3b79f0f5eb14dc4284ad8c1b4b2671292a8c5b410f99",
+            "waiver_digest": "eb96250dc0cef5dea5e8d4749c7dfa55103e3e02fe9be1c1e14c005365c8a702",
+            "idempotency_key": "waiver-reject",
+            "request_digest": "bdb5738a20df57da6dcd9e95f953998d7f8afaf0da567b06df57e8b2d25f5416",
+            "expire_reason": null,
+            "evaluated_at": null,
+            "revalidation_status": null,
+            "revalidation_current": null,
+            "revalidation_reason_code": null,
+            "currentness_reasons": [],
+            "scheduled_expiry_observed": false
+          },
+          {
+            "event_id": "38b7f19d-6547-5eef-8588-ea39dbac35c8",
+            "predecessor_event_id": null,
+            "waiver_id": "c4477f4a-7cf2-59fb-86ee-c9f970c7b5f4",
+            "waiver_revision": 1,
+            "event_type": "request",
+            "from_status": null,
+            "to_status": "requested",
+            "actor_id": "fixture-requester",
+            "occurred_at": "2026-11-30T20:01:31.273159Z",
+            "reason": "Bounded fixture exception to the native assessment.",
+            "evidence_refs": [
+              {
+                "source_type": "ideation",
+                "source_id": "c9f96f41-3c9f-498d-9f2f-7a982148732c",
+                "source_version": 1,
+                "content_hash": "0e8777752531a9c373c275fa1532f071a9fdbd09a047b2b76e3ec7def9eb8a4a"
+              }
+            ],
+            "expires_at": "2026-12-01T20:01:31.220701Z",
+            "scope_digest": "0eafb92c3632b7c2501b3b79f0f5eb14dc4284ad8c1b4b2671292a8c5b410f99",
+            "waiver_digest": "e2b68b3269960e1bbb042dc3238e03140145814c8945a2d496589cf3173b7029",
+            "idempotency_key": "fixture-request",
+            "request_digest": "a4be9be269ae4dd9c214dc138b24c8c74b648422eb9a765f997979301e03f0de",
+            "expire_reason": null,
+            "evaluated_at": null,
+            "revalidation_status": null,
+            "revalidation_current": null,
+            "revalidation_reason_code": null,
+            "currentness_reasons": [],
+            "scheduled_expiry_observed": false
+          }
+        ]
+      }
+    }
+  },
+  "state": {
+    "skip_id": "529469c70b4876cb4c34be05704549ea8741b4201a803bf8909cb8b99f471149",
+    "replacement_skip_id": "7b3e980774279011460a6a8030c355df58b28d648e67b3f9ed4ba5c25d505d46",
+    "evaluated_at": "2026-11-30T20:01:34.589803+00:00",
+    "revalidate": {
+      "expected_waiver_revision": 2,
+      "evaluated_at": "2026-11-30T20:01:34.087137+00:00",
+      "idempotency_key": "waiver-revalidate"
+    }
+  }
+}

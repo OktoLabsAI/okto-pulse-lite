@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from verify_lite_rest_regressions import (
-    CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan,
+    contract_only_operations_at, current_contract_only_operations, installed_members, verify_replayed_test_plan,
 )
 from verify_lite_standard_followups import require, verify_file, verify_replay_source
 from verify_lite_standard_qualification import observe_junit
@@ -209,10 +209,7 @@ def verify_cognitive_rest(root, routes, entries, matrix, *, verify_artifacts):
         "paired_cases": len(report["cases"]),
         "stable_reads_after_restart_per_edition": len(RESTARTS),
         "installed_test_passes": 48,
-        "remaining_contract_only_operations": sum(
-            identity.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
-            for identity, entry in entries.items()
-        ),
+        "remaining_contract_only_operations": len(current_contract_only_operations(entries)),
     }
 
 
@@ -590,8 +587,5 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
         "materialized_repeatability": verify_cognitive_repeatability_replay(
             root, report["materialized_repeatability"], report["settled_materialized_graph"],
         ),
-        "remaining_contract_only_operations": sum(
-            key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
-            for key, entry in entries.items()
-        ),
+        "remaining_contract_only_operations": len(current_contract_only_operations(entries)),
     }

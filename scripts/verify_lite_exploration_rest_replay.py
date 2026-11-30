@@ -9,7 +9,9 @@ import re
 from uuid import UUID
 
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
+from verify_lite_rest_regressions import (
+    contract_only_operations_at, current_contract_only_operations, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -264,9 +266,6 @@ def verify_exploration_replay(root, routes, entries, matrix, *, verify_artifacts
                 raise ValueError(f"Graph or Discovery wire results differ in {edition}")
     return {
         "paired_cases": len(cases), "newly_qualified_operations": len(operations),
-        "remaining_contract_only_operations": sum(
-            identity.startswith("api_routes:community:") and set(entry["evidence"]) == CONTRACT_REPORTS
-            for identity, entry in entries.items()
-        ),
+        "remaining_contract_only_operations": len(current_contract_only_operations(entries)),
         "installed_test_passes": sum(suite["passed"] for suite in report["installed_tests"].values()),
     }

@@ -1,0 +1,154 @@
+{
+  "rows": [
+    [
+      "human_submission_92ca127f45b745ceaffba28e2588befd",
+      "progress",
+      "local-user",
+      "human",
+      {
+        "kind": "human_submission",
+        "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+        "bindings": [],
+        "justification": "Revise the note.\nKeep its boundary.",
+        "human_submission": {
+          "contract_version": "human-task-submission/v1",
+          "action": "progress",
+          "remaining": "Review the second format.",
+          "receipt": {
+            "contract_version": "human-submission-receipt/v1",
+            "kind": "human_submission",
+            "authority": "human_declaration",
+            "origin": "human_task_submission",
+            "id": "human_receipt_06fb766fa77c4a47af08cd50bf2dfd40",
+            "submission_id": "human_submission_92ca127f45b745ceaffba28e2588befd",
+            "board_id": "e5e32a6c-45dc-40b0-bd72-59893f65085f",
+            "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+            "spec_id": "472dadb5-23f3-4f56-893c-af38d7668e3c",
+            "spec_edition": 1,
+            "actor_id": "local-user",
+            "actor_kind": "human",
+            "received_at": "2026-11-30T20:01:53.762120Z",
+            "action": "progress",
+            "before_card_version": 1,
+            "after_card_version": 1,
+            "content_sha256": "be18fc326e6a9325b910ff80886421c765ed9da650921d9a4f0ab32f90871f8f",
+            "intent_sha256": "46896249b66e18f4cb2c4540ab913165a70faa9981306294bbc31a109c0aba4d",
+            "supersedes_submission_id": null
+          },
+          "report_link": null,
+          "result": {
+            "contract_version": "human-task-submission-result/v1",
+            "submission_id": "human_submission_92ca127f45b745ceaffba28e2588befd",
+            "receipt_id": "human_receipt_06fb766fa77c4a47af08cd50bf2dfd40",
+            "card_version": 1,
+            "spec_edition": 1,
+            "status": "in_progress",
+            "replayed": false,
+            "summary": {
+              "contract_version": "task-delivery-summary/v1",
+              "board_id": "e5e32a6c-45dc-40b0-bd72-59893f65085f",
+              "spec_id": "472dadb5-23f3-4f56-893c-af38d7668e3c",
+              "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+              "spec_edition": 1,
+              "card_version": 1,
+              "snapshot_id": null,
+              "population_known": false,
+              "evaluation_complete": false,
+              "state": "updating_or_unknown",
+              "reason_code": "updating",
+              "reason": "Updating delivery status. Please wait for confirmation.",
+              "next_action": null,
+              "pending_count": null,
+              "historical_status": "in_progress",
+              "last_update": null
+            }
+          }
+        }
+      }
+    ],
+    [
+      "human_submission_86d1c1c7c113400388aedefec1574079",
+      "progress",
+      "local-user",
+      "human",
+      {
+        "kind": "human_submission",
+        "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+        "bindings": [],
+        "justification": "Use both note formats.",
+        "human_submission": {
+          "contract_version": "human-task-submission/v1",
+          "action": "progress",
+          "remaining": "Review the second format.",
+          "receipt": {
+            "contract_version": "human-submission-receipt/v1",
+            "kind": "human_submission",
+            "authority": "human_declaration",
+            "origin": "human_task_submission",
+            "id": "human_receipt_90228c46789b4ed4be23c918bae9437d",
+            "submission_id": "human_submission_86d1c1c7c113400388aedefec1574079",
+            "board_id": "e5e32a6c-45dc-40b0-bd72-59893f65085f",
+            "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+            "spec_id": "472dadb5-23f3-4f56-893c-af38d7668e3c",
+            "spec_edition": 1,
+            "actor_id": "local-user",
+            "actor_kind": "human",
+            "received_at": "2026-11-30T20:01:53.914534Z",
+            "action": "progress",
+            "before_card_version": 1,
+            "after_card_version": 1,
+            "content_sha256": "e4d3b2d153a8a7c056e9a9e14ef61c5eeb6323cd873157f9a112ca67fe380de4",
+            "intent_sha256": "ccae95f5413914d70ad9cb430bd5bb7e92fa174847846f2ae0e2587d2310898f",
+            "supersedes_submission_id": "human_submission_92ca127f45b745ceaffba28e2588befd"
+          },
+          "report_link": null,
+          "result": {
+            "contract_version": "human-task-submission-result/v1",
+            "submission_id": "human_submission_86d1c1c7c113400388aedefec1574079",
+            "receipt_id": "human_receipt_90228c46789b4ed4be23c918bae9437d",
+            "card_version": 1,
+            "spec_edition": 1,
+            "status": "in_progress",
+            "replayed": false,
+            "summary": {
+              "contract_version": "task-delivery-summary/v1",
+              "board_id": "e5e32a6c-45dc-40b0-bd72-59893f65085f",
+              "spec_id": "472dadb5-23f3-4f56-893c-af38d7668e3c",
+              "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+              "spec_edition": 1,
+              "card_version": 1,
+              "snapshot_id": null,
+              "population_known": false,
+              "evaluation_complete": false,
+              "state": "updating_or_unknown",
+              "reason_code": "updating",
+              "reason": "Updating delivery status. Please wait for confirmation.",
+              "next_action": null,
+              "pending_count": null,
+              "historical_status": "in_progress",
+              "last_update": null
+            }
+          }
+        }
+      }
+    ]
+  ],
+  "events": [
+    {
+      "submission_id": "human_submission_92ca127f45b745ceaffba28e2588befd",
+      "receipt_id": "human_receipt_06fb766fa77c4a47af08cd50bf2dfd40",
+      "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+      "spec_id": "472dadb5-23f3-4f56-893c-af38d7668e3c",
+      "action": "progress",
+      "content_sha256": "be18fc326e6a9325b910ff80886421c765ed9da650921d9a4f0ab32f90871f8f"
+    },
+    {
+      "submission_id": "human_submission_86d1c1c7c113400388aedefec1574079",
+      "receipt_id": "human_receipt_90228c46789b4ed4be23c918bae9437d",
+      "card_id": "7c3431c3-6962-5a08-9bcb-069177c25a6e",
+      "spec_id": "472dadb5-23f3-4f56-893c-af38d7668e3c",
+      "action": "progress",
+      "content_sha256": "e4d3b2d153a8a7c056e9a9e14ef61c5eeb6323cd873157f9a112ca67fe380de4"
+    }
+  ]
+}

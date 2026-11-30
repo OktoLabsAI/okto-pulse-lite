@@ -40,6 +40,17 @@ CONTRACT_REPORTS = {
     "inventory/r5-a92-installed-rest-contract.json",
     "inventory/r5-current-rest-wire-contracts.json",
 }
+REST_CONSUMER_REFERENCES = "inventory/r5-frontend-rest-consumer-bindings.json"
+
+
+def current_contract_only_operations(entries):
+    """List current native routes supported only by contracts or frontend call sites."""
+    without_behavior = CONTRACT_REPORTS | {REST_CONSUMER_REFERENCES}
+    return {
+        identity for identity, row in entries.items()
+        if identity.startswith("api_routes:community:")
+        and CONTRACT_REPORTS <= set(row["evidence"]) <= without_behavior
+    }
 
 
 def contract_only_operations_at(commit):

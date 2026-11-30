@@ -6,7 +6,9 @@ from pathlib import Path
 import re
 
 from lite_operational_gate_inventory import RECEIPT_CONTENT_PAIRED_EVIDENCE
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
+from verify_lite_rest_regressions import (
+    contract_only_operations_at, current_contract_only_operations, verify_replayed_test_plan,
+)
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -339,10 +341,7 @@ def verify_code_traceability_rest(root, routes, entries, matrix, *, verify_artif
         "paired_rest_cases": len(REST_WITNESSES),
         "stable_reads_after_restart_per_edition": len(PERSISTED),
         "installed_test_passes": report["installed_tests"]["passed"],
-        "remaining_contract_only_operations": sum(
-            identity.startswith("api_routes:community:") and set(entry["evidence"]) == CONTRACT_REPORTS
-            for identity, entry in entries.items()
-        ),
+        "remaining_contract_only_operations": len(current_contract_only_operations(entries)),
     }
 
 

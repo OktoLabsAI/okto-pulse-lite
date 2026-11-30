@@ -1,0 +1,34 @@
+{
+  "basis": "ef77c9b17c3bff82aff66c918fb0cc2a9c663da7",
+  "coverage_git_blob": "7bcb1ff095c22007ef59ab9153c564a20fa91ddb",
+  "native_routes": 425,
+  "matching_exact_contract_references_only": [
+    "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase"
+  ],
+  "contract_or_frontend_references_only": {
+    "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": [
+      "inventory/r5-a92-installed-rest-contract.json",
+      "inventory/r5-current-rest-wire-contracts.json",
+      "inventory/r5-frontend-rest-consumer-bindings.json"
+    ],
+    "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips": [
+      "inventory/r5-a92-installed-rest-contract.json",
+      "inventory/r5-current-rest-wire-contracts.json",
+      "inventory/r5-frontend-rest-consumer-bindings.json"
+    ],
+    "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke": [
+      "inventory/r5-a92-installed-rest-contract.json",
+      "inventory/r5-current-rest-wire-contracts.json",
+      "inventory/r5-frontend-rest-consumer-bindings.json"
+    ],
+    "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": [
+      "inventory/r5-a92-installed-rest-contract.json",
+      "inventory/r5-current-rest-wire-contracts.json"
+    ]
+  },
+  "controls": {
+    "frontend_reference_never_changes_gap": true,
+    "behavioral_reference_removes_gap": true,
+    "lite_only_route_is_outside_native_census": true
+  }
+}

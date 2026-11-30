@@ -146,7 +146,9 @@ from verify_lite_a16_gate_coverage import (
 )
 from compare_lite_rest_contracts import rest_wire_authority
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
-from verify_lite_rest_regressions import installed_members, verify_rest_regressions, verify_spec_preset_manifest
+from verify_lite_rest_regressions import (
+    current_contract_only_operations, installed_members, verify_rest_regressions, verify_spec_preset_manifest,
+)
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
 from verify_lite_standard_followups import verify_current_writer_pair, verify_file, verify_replay_source
 from verify_lite_standard_qualification import junit_identity, observe_junit
@@ -4578,6 +4580,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "derived_inventories": {
             "rest_application_registrations": len(app_routes),
             "rest_framework_registrations": sorted(framework_routes),
+            "rest_contract_only_operations": sorted(current_contract_only_operations(entries)),
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
             "analytics_file_review": analytics_file_review,
