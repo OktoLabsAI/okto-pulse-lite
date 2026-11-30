@@ -1349,6 +1349,14 @@
     "output/playwright/r5-architecture-boundaries/lite": [
       "output/playwright/r5-architecture-boundaries/lite/desktop-boundaries.png",
       "output/playwright/r5-architecture-boundaries/lite/mobile-boundaries.png"
+    ],
+    "output/playwright/r5-card-impact-selection/baseline": [
+      "output/playwright/r5-card-impact-selection/baseline/desktop-impact-editor.png",
+      "output/playwright/r5-card-impact-selection/baseline/mobile-impact-editor.png"
+    ],
+    "output/playwright/r5-card-impact-selection/lite": [
+      "output/playwright/r5-card-impact-selection/lite/desktop-impact-editor.png",
+      "output/playwright/r5-card-impact-selection/lite/mobile-impact-editor.png"
     ]
   },
   "screenshots": {
@@ -6326,6 +6334,26 @@
       "sha256": "4b8d2f07214450a5cd2f712a0b1395cc970f9694ecec9fdfa0b8e31519ee0ef9",
       "width": 256,
       "height": 209
+    },
+    "output/playwright/r5-card-impact-selection/baseline/desktop-impact-editor.png": {
+      "sha256": "63c8a9b07c640962799c1fa389cb4742e56df7897aba8822c2e491adb612f01f",
+      "width": 846,
+      "height": 243
+    },
+    "output/playwright/r5-card-impact-selection/baseline/mobile-impact-editor.png": {
+      "sha256": "dcdd3175b1bdacff4699b710856c82cb2318fe1a3ec85e78bd1f95e3dcb6d248",
+      "width": 340,
+      "height": 259
+    },
+    "output/playwright/r5-card-impact-selection/lite/desktop-impact-editor.png": {
+      "sha256": "63c8a9b07c640962799c1fa389cb4742e56df7897aba8822c2e491adb612f01f",
+      "width": 846,
+      "height": 243
+    },
+    "output/playwright/r5-card-impact-selection/lite/mobile-impact-editor.png": {
+      "sha256": "dcdd3175b1bdacff4699b710856c82cb2318fe1a3ec85e78bd1f95e3dcb6d248",
+      "width": 340,
+      "height": 259
     }
   }
 }

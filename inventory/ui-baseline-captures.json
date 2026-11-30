@@ -157,6 +157,10 @@
     "architecture_boundaries": {
       "report": "inventory/r5-architecture-boundaries-browser-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "card_impact_selection": {
+      "report": "inventory/r5-card-impact-selection-browser-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -887,6 +891,12 @@
     "ui_components:community:frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx#ArchitectureBoundariesEditor:ArchitectureBoundariesEditor:8": {
       "path": "output/playwright/r5-architecture-boundaries/baseline/desktop-boundaries.png",
       "source": "architecture_boundaries",
+      "path_pointer": "/editions/tagged/screenshots/desktop/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/sha256"
+    },
+    "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#ImpactEvidenceEditor:ImpactEvidenceEditor:123": {
+      "path": "output/playwright/r5-card-impact-selection/baseline/desktop-impact-editor.png",
+      "source": "card_impact_selection",
       "path_pointer": "/editions/tagged/screenshots/desktop/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/sha256"
     }
@@ -4712,6 +4722,15 @@
         "view": "Mobile boundary editor focused on the second row",
         "path": "output/playwright/r5-architecture-boundaries/baseline/mobile-boundaries.png",
         "source": "architecture_boundaries",
+        "path_pointer": "/editions/tagged/screenshots/mobile/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#ImpactEvidenceEditor:ImpactEvidenceEditor:123": [
+      {
+        "view": "Mobile impact report with a declared file",
+        "path": "output/playwright/r5-card-impact-selection/baseline/mobile-impact-editor.png",
+        "source": "card_impact_selection",
         "path_pointer": "/editions/tagged/screenshots/mobile/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/sha256"
       }

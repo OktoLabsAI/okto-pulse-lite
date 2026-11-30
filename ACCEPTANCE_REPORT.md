@@ -9658,3 +9658,20 @@ wide in the Lite desktop and mobile captures. The surrounding workspace
 uses different responsive column widths in the embedded Spec view.
 The comparisons cover this editor, its save flow, and the warning rule.
 [Installed editor and restart evidence](inventory/r5-architecture-boundaries-browser-verification.json).
+
+### Impact evidence and a selected delivery receipt
+
+Both installed editions reproduced the same four browser cases for
+existing unlinked Tasks. With impact required, the execution report was
+refused with HTTP 409 and the draft stayed open. Adding one declared file
+allowed the move to Validation with one stored report. The native create
+command still required a Spec, so the unlinked cases were prepared on
+stopped disposable copies. The paired editor PNGs matched at both widths.
+
+The linked Task opened the human Delivery report from its normal status
+action in both editions. Native REST refused a separate submission with an
+old delivery revision and left the Task unchanged. With the current
+revision, it sealed exactly one of two recorded entries and kept both
+entries available in the ledger. Each edition read all three reports back
+after restart. All 13 focused component tests passed.
+[Browser, native selection and restart evidence](inventory/r5-card-impact-selection-browser-verification.json).

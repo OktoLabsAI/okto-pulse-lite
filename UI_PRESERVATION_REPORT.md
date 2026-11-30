@@ -902,6 +902,19 @@ from the disposable fixture.
 [Update form](output/playwright/r5-installed-human-delivery/human-update.png) and
 [Delivery form](output/playwright/r5-installed-human-delivery/human-report.png).
 
+### Impact evidence in an existing unlinked Task
+
+The tagged and Lite packages both opened the legacy execution report for
+an existing Task without a Spec. At 1,440 and 390 pixels, the impact editor
+produced identical cropped PNGs. A missing impact claim kept the typed
+report open, and the keyboard could add the file declaration and submit.
+In both editions the normal status action for a linked Task opened the
+human Delivery report form. The native delivery selection has separate
+REST evidence.
+[Tagged captures](output/playwright/r5-card-impact-selection/baseline) ·
+[Lite captures](output/playwright/r5-card-impact-selection/lite) ·
+[Paired application evidence](inventory/r5-card-impact-selection-browser-verification.json).
+
 ### Historical A/B delivery on the unified Lite wheel
 
 The original edition 3 fixture passed all 11 Task delivery checkpoints on a

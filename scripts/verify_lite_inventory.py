@@ -123,6 +123,7 @@ from verify_lite_current_release_delta import (
 )
 from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
 from verify_lite_architecture_boundaries import verify_architecture_boundaries
+from verify_lite_card_impact_selection import verify_card_impact_selection
 from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage_node_keyboard
 from verify_lite_rendered_baseline import (
     verify_dialog_analytics_captures,
@@ -4420,6 +4421,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     lineage_keyboard = verify_lineage_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     lineage_node_keyboard = verify_lineage_node_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     architecture_boundaries = verify_architecture_boundaries(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    card_impact_selection = verify_card_impact_selection(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -4491,6 +4493,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "sdlc_transition_counts": sdlc_census["transition_counts"],
             **ui_captures,
             "architecture_boundaries": architecture_boundaries,
+            "card_impact_selection": card_impact_selection,
             "rendered_baseline": rendered_baseline,
             **ui_screenshots,
             "stage_creation_visual_pair": stage_creation_visual_pair,
