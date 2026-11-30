@@ -325,5 +325,43 @@
     "A16": "PARTIAL",
     "A68": "PARTIAL",
     "A92": "PENDING"
+  },
+  "paired_native_switch_after_restart": {
+    "scope": "The installed editions persist and restore the Spec Validation switch. After restart, disabling it admits the native direct move without an assessment, and enabling it refuses that move and admits the assessed route. The restored Board uses a separately authored Spec and preserves the earlier direct promotion history.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-native-switch-restart/spec-switch.py",
+      "sha256": "741bdd721c10174f0818a8b2517780694d01a4940aca9ff34a863fcf02684c1c"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-native-switch-restart/tagged/observed.json.gz",
+          "sha256": "fe7789fcd128041d272ca5d7bf81abe4e895f4f5c71095a033121be39a1d7b21"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-native-switch-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-native-switch-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-native-switch-restart/lite/observed.json.gz",
+          "sha256": "4e9a73e0756bc5c29c588f81d6ca8c160762355b214058f121d30d01611521f6"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-native-switch-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-native-switch-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

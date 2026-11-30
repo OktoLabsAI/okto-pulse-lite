@@ -7020,6 +7020,15 @@ The Boards seeded with the historical metric had no graph catalogs.
 Their background Policy Constraint projection reported unavailable graph
 capability. The replay covers native validation and relational storage.
 A16 remains partial and A92 remains pending.
+
+The current paired installations saved `require_spec_validation` off and
+reopened the same edited Board. Native assessment returned 409 with
+`gate_disabled`, and a direct move reached Validated with an empty
+assessment history. The control Board refused the direct move and
+required a native assessment. After restoring the edited Board and
+restarting, another Spec on that Board required the same assessment.
+Every refusal preserved the Spec state. Restoring the policy also
+preserved the earlier direct promotion's empty assessment history.
 [Installed native validation evidence](inventory/r5-native-spec-validation-policy-verification.json).
 
 The gate generator reproduced all 116 committed records by ID and field

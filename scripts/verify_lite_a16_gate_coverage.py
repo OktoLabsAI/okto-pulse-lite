@@ -577,6 +577,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
+    spec_validation_switch = verify_installed_spec_validation_switch(root, gates, entries)
     numeric_thresholds = verify_independent_task_thresholds(root, gates, entries)
     spec_thresholds = verify_independent_spec_thresholds(root, gates, entries)
     spec_resources = verify_installed_spec_resource_policy(root, gates, entries)
@@ -603,6 +604,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "test_card_required_coverage_restart": test_card_coverage,
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
+            "spec_validation_switch": spec_validation_switch,
             "independent_task_validation_thresholds": numeric_thresholds,
             "independent_spec_validation_thresholds": spec_thresholds,
             "installed_spec_resource_policies": spec_resources,
@@ -1555,6 +1557,72 @@ def verify_installed_spec_resource_policy(root, gates, entries):
                 verify_installed_resource_policy_result(restored, spec, boards[label], scores, blocked=None, tagged=tagged)
     return {"isolated_board_settings": len(changed), "denied_writes_per_edition": len(changed),
             "validated_specs_per_edition": len(labels), "restarts_per_edition": 2}
+
+
+def verify_installed_spec_validation_switch(root, gates, entries):
+    path = "inventory/r5-native-spec-validation-policy-verification.json"
+    field = "require_spec_validation"
+    linked = {SETTING_PREFIX + field, GATE_PREFIX + "spec_validation"}
+    transition = json.loads(gates[GATE_PREFIX + "sdlc_spec_validation"]["baseline_contract"])
+    require(transition["board_controls"] == {field: True}
+            and all(path in gates[key]["test_evidence"].split("; ") and path in entries[key]["evidence"] for key in linked),
+            "The installed Spec Validation switch lacks the native gate and Board policy inventory")
+    replay = read_json(root / path)["paired_native_switch_after_restart"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"] and replay["editions"].keys() == {"tagged", "lite"},
+            "Unexpected Spec Validation switch installation")
+    verify_file(root, replay["runner"])
+    for edition, proof in replay["editions"].items():
+        installed = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, proof["terminal"]).read_text().strip() == "0"
+                and verify_file(root, proof["installed"]).read_bytes() == verify_file(root, installed).read_bytes(),
+                f"The {edition} native Spec switch did not finish on the qualified wheel")
+        trial = json.loads(gzip.decompress(verify_file(root, proof["observed"]).read_bytes()))
+        boards, specs = (trial["fixtures"][name] for name in ("boards", "specs"))
+        labels = {"direct", "restored", "control"}
+        require(trial["edition"] == edition and trial["original_stores_used"] is False and trial["sqlite_integrity"] == "ok"
+                and boards.keys() == {"edited", "control"} and specs.keys() == trial["decisions"].keys() == labels
+                and len({board["id"] for board in boards.values()}) == len(boards)
+                and len({spec["id"] for spec in specs.values()}) == len(specs)
+                and trial["old_direct_after_restore"] == [],
+                f"The {edition} native Spec switch fixture or preserved history changed")
+        restored = {label: item["initial"] for label, item in boards.items()}
+        require(trial["saved"] == trial["after_first_restart"] == {
+                    **restored, "edited": {**restored["edited"], field: False},
+                } and trial["restored"] == trial["after_second_restart"] == restored
+                and all(policy[field] is True for policy in restored.values()),
+                f"The {edition} Spec switch did not persist only its configured policy")
+        tagged = edition == "tagged"
+        scores = {"confidence": 95, "clarity": 95, "assertiveness": 95, "decidability": 95, "ambiguity": 5}
+        require(trial["scores"] == scores, f"The {edition} assessment scores differ")
+        for label, case in trial["decisions"].items():
+            spec = specs[label]
+            before, after, refusal = (case[key] for key in ("before", "after", "refused"))
+            required = label != "direct"
+            require(spec["draft"] == "draft" and spec["review"] == "review" and spec["decomposition"] is True
+                    and spec["approval"] == ("approved" if tagged else None) and spec["lint_id"]
+                    and spec["status"] == ("approved" if tagged else "review") == before["status"]
+                    and case["required"] is required and before == case["denied_state"]
+                    and before["id"] == after["id"] == spec["id"] and before["edition"] == after["edition"] == spec["edition"]
+                    and after["status"] == "validated" and refusal["status"] == 409,
+                    f"The {edition} {label} Spec did not preserve native admission and refusal")
+            if required:
+                assessment, = case["history"]
+                board = boards["control" if label == "control" else "edited"]["id"]
+                require(refusal["route"] == "direct" and refusal["detail"]["code"] == "spec_validation_gate_required"
+                        and case["accepted"] == {"route": "validation", "status": 201}
+                        and assessment["board_id"] == board and assessment["spec_id"] == spec["id"]
+                        and assessment["head_revision"] == 1 and assessment["validation_edition"] == spec["edition"]
+                        and assessment["outcome"] == "success" and assessment["threshold_violations"] == []
+                        and {field: assessment[field] for field in scores} == scores,
+                        f"The {edition} {label} Spec bypassed the configured native validation")
+            else:
+                require(refusal["route"] == "validation" and refusal["detail"]["code"] == "spec_validation_gate_not_ready"
+                        and refusal["detail"]["details"]["reason"] == "gate_disabled"
+                        and case["accepted"] == {"route": "direct", "status": 200} and case["history"] == [],
+                        f"The {edition} disabled gate created a synthetic validation")
+    return {"editions": len(replay["editions"]), "restarts_per_edition": 2,
+            "decisions_per_edition": 3, "direct_promotions_without_assessment_per_edition": 1}
 
 
 def verify_one_spec_threshold_result(capture, spec, board, scores, bounds, violation, *, head):
