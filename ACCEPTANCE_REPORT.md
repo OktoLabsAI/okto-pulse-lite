@@ -8595,6 +8595,13 @@ returned ready at 20.2 seconds. Its graph and Topics remained readable,
 and both copies of the relational fixture retained the same digest.
 The initial four-attempt window can expire before the cold copy is ready.
 
+The fresh replay recreated the canonical Board root in both editions
+and exercised the installed writer lock directly. Each edition
+preserved the root and all five relational tables. After the peer
+Board opened, the tagged copy returned one additional typed 503 and
+then reached ready. The isolated Lite probe scheduled at 15 seconds
+returned ready at 22.725 seconds on the original copied Board.
+
 The latest Lite wheel also passed the installed check from a fresh home
 through restart and full backup restoration. Both Board graphs reopened
 on all three starts. The saved Topic, authenticated MCP read and restored

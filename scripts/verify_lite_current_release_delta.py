@@ -808,12 +808,26 @@ def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
     ready = {"status": 200, "code": None, "retry_after": None}
     busy = {"status": 503, "code": "board_runtime_busy", "retry_after": "1"}
     success = {"activation": [ready], "graph": 200, "topics": 200}
+    fixtures = {}
+    if verify_artifacts and "fixtures" in replay:
+        fixtures = {edition: read(verify_file(root, proof)) for edition, proof in replay["fixtures"].items()}
+        require(fixtures.keys() == replay["editions"].keys(), "Missing populated Lineage fixture")
+        require(replay["terminals"].keys() == set(fixtures) | {"elapsed", "smoke"}
+                and all(verify_file(root, proof).read_text(encoding="utf-8-sig").strip() == "0"
+                        for proof in replay["terminals"].values()),
+                "The populated Lineage replay did not finish successfully")
     for edition, capture in replay["editions"].items():
         outcomes = {"copied": {**success, "activation": [busy] * 4}, "fresh": success,
                     "copied_after_peer": success, "fresh_restarted": success,
                     "copied_restarted": success if edition == "tagged" else {**success, "activation": [busy, busy, ready]}}
         require(capture["outcomes"] == outcomes, f"Unexpected copied or fresh Board decisions in {edition}")
         if verify_artifacts:
+            fixture = fixtures.get(edition)
+            if fixture:
+                if edition == "tagged":
+                    outcomes["copied_after_peer"] = {**success, "activation": [busy, ready]}
+                require(capture["replayed_outcomes"] == outcomes,
+                        f"Unexpected populated-fixture activation sequence in {edition}")
             result = read(verify_file(root, capture["result"]))
             raw = read(verify_file(root, capture["http"]))
             packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
@@ -826,6 +840,15 @@ def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
             require(raw["copied.board"]["status"] == 200 and raw["fresh.board"]["status"] == 201
                     and raw["copied.board"]["body"]["id"] != raw["fresh.board"]["body"]["id"],
                     f"Copied and fresh Board were not distinct in {edition}")
+            if fixture:
+                require(fixture["original_stores_used"] is False and fixture["sqlite_input_unchanged"]
+                        and fixture["packages"] == result["packages"]
+                        and fixture["board"] == raw["copied.board"]["body"]["id"]
+                        and fixture["marker"] == result["copied_graph_marker"]
+                        and fixture["rows_sha256"] == result["copied_relational_before"]
+                        and fixture["tables"] == {"ideations": 2, "specs": 5, "cards": 6,
+                                                  "spec_dependencies": 5, "card_dependencies": 4},
+                        f"Unexpected populated Lineage source in {edition}")
             for phase, expected in outcomes.items():
                 board = raw["fresh.board" if phase.startswith("fresh") else "copied.board"]["body"]["id"]
                 for attempt, status in enumerate(expected["activation"], 1):
@@ -841,6 +864,10 @@ def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
                         and graph["body"]["metadata"]["edge_read_status"] == "ok"
                         and graph["body"]["metadata"]["edge_tables_failed"] == 0,
                         f"Graph or Topics read changed in {edition} {phase}")
+                if fixture and expected_nodes:
+                    node, = graph["body"]["nodes"]
+                    require(node["id"] == fixture["node_id"] and node["title"] == fixture["node_title"],
+                            f"The seeded node changed in {edition} {phase}")
     elapsed = replay["elapsed_control"]
     require(elapsed["initial"] == [busy] * 4 and elapsed["graph"] == elapsed["topics"] == 200
             and len(elapsed["probes"]) == 1 and elapsed["probes"][0]["scheduled_seconds"] == 15
@@ -863,6 +890,11 @@ def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
                 and response["body"] == {"board_id": board, "state": "ready"}
                 and wire["copied.graph"]["status"] == wire["copied.topics"]["status"] == 200,
                 "The retry relied on a second Board or failed to recover graph reads")
+        if fixture := fixtures.get("lite"):
+            node, = wire["copied.graph"]["body"]["nodes"]
+            require(board == fixture["board"] and observed["before_sha256"] == fixture["rows_sha256"]
+                    and node["id"] == fixture["node_id"] and node["title"] == fixture["node_title"],
+                    "The elapsed probe changed the populated graph fixture")
         smoke = replay["installation_smoke"]
         installed = read(verify_file(root, smoke["result"]))
         require(installed["provenance"]["wheel_sha256"] == replay["wheel"]["sha256"]
