@@ -87,5 +87,23 @@
     "reference_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
     "python": "3.13.1",
     "zlib": "1.3.1"
+  },
+  "target_receipt_previous_rebuild": {
+    "role": "target-receipt-previous",
+    "commit": "c46c9df3086b5c56a693f43a82490befa95a14ad",
+    "path": "dist/historical/321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "target_receipt_rebuild": {
+    "role": "target-receipt",
+    "commit": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+    "path": "dist/historical/80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
   }
 }

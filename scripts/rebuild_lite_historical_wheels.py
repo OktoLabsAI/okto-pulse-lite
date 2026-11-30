@@ -30,8 +30,13 @@ REPORTS = {
     "preset-manifest": ("r5-spec-preset-manifest-verification.json", "candidate_commit", ("wheels", "after", "sha256")),
     "cold-board-delete": ("r5-cold-board-delete-fix.json", "lite_source_commit", ("lite_wheel", "sha256")),
     "execution-credential": ("r5-target-execution-credential-replay.json", "lite_source_commit", ("lite_wheel", "sha256")),
+    "target-receipt-previous": ("r5-target-receipt-rest-admission.json", "previous_source", ("previous_wheel", "sha256")),
+    "target-receipt": ("r5-target-receipt-rest-admission.json", "source_commit", ("wheel", "sha256")),
 }
-BACKEND_CHANGE_ROLES = {"analytics", "stage", "kg-health", "story-intake", "preset-manifest", "cold-board-delete"}
+BACKEND_CHANGE_ROLES = {
+    "analytics", "stage", "kg-health", "story-intake", "preset-manifest", "cold-board-delete",
+    "target-receipt-previous",
+}
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")
 
