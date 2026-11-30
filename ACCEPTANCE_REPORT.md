@@ -319,8 +319,15 @@ the corrected wheel.
 [Spec preset manifest evidence](inventory/r5-spec-preset-manifest-verification.json).
 
 The installed REST witness replay passed all 13 selected tests and
-recorded the expected response statuses for 25 operations. The strict
-audit reached the missing historical preset pair replay script.
+recorded the expected response statuses for 25 operations. The 312-case
+replay recovered the original suite selections and test observer digest.
+One static Code Traceability case needed the pinned CLI source file in
+the disposable checkout and passed when repeated with all six inputs.
+Both editions matched across 33 Preset cases, including the five reads
+after restart and the imported preset timestamp refresh. Both original
+Spec Preset wheels returned equivalent responses across all three routes
+and identical OpenAPI documents with 463 operations. The source and
+installed Spec Preset suites passed 28 and 25 cases, respectively.
 [Installed REST witnesses](inventory/r5-rest-regression-and-preset-evidence.json).
 
 The installed wheel replayed Spec completion on two disposable Boards

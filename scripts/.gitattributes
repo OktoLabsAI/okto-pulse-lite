@@ -4,3 +4,5 @@
 /replay_lite_stage_rest.py text eol=lf
 /replay_lite_story_intake.py text eol=lf
 /finish_lite_story_intake.py text eol=lf
+/replay_lite_preset_pair.py text eol=lf
+/replay_lite_spec_preset_wire.py text eol=lf

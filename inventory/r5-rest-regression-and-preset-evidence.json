@@ -603,6 +603,50 @@
         "status": 200,
         "body_sha256": "bcfb3dee891cb3b250f41a9c42c26630fff4d85ed3fc92abd312512f6b2ddd2f"
       }
+    },
+    "qualified_replay": {
+      "runner": {
+        "path": "scripts/replay_lite_preset_pair.py",
+        "sha256": "ce2ac7ca045911c27934f2538553e33e62e5c213753cb8b2ce4ede182c8d4c4d"
+      },
+      "observations": {
+        "tagged": {
+          "raw": {
+            "path": "inventory/evidence/preset-pair/tagged-http.json",
+            "sha256": "3f3651fe4118c0360a3cd40064fc839aadf51c5892cece965b5d424314e00c0c"
+          },
+          "identifiers": {
+            "path": "inventory/evidence/preset-pair/tagged-ids.json",
+            "sha256": "8be066440bd6d2d72afba5b8cdcff340af4710be14e77cda718056a3d50b0139"
+          },
+          "runtime": {
+            "path": "inventory/evidence/preset-pair/tagged-observed.json",
+            "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+          },
+          "invalid_leaf_log": {
+            "path": "inventory/evidence/preset-pair/tagged-serve-1.log",
+            "sha256": "0d932c4f68acf98eec39a62383e4d6bcab1d814d2dbfab87180d086d525ce226"
+          }
+        },
+        "lite": {
+          "raw": {
+            "path": "inventory/evidence/preset-pair/lite-http.json",
+            "sha256": "1d424fc85afb62175ca825396a4995bf75fec76cc02bc503a41356bcc85ad09b"
+          },
+          "identifiers": {
+            "path": "inventory/evidence/preset-pair/lite-ids.json",
+            "sha256": "cba6cc716419a98e0572ac8aced429100e9852e9ed9b667402aecea058e9df7d"
+          },
+          "runtime": {
+            "path": "inventory/evidence/preset-pair/lite-observed.json",
+            "sha256": "e12a1c09746787024b70d0585121a8014471c02f68750e0717a2a429f1104265"
+          },
+          "invalid_leaf_log": {
+            "path": "inventory/evidence/preset-pair/lite-serve-1.log",
+            "sha256": "c96daa15f0aef9cc8112816e891df5ffc3a687f870330a941f4f0a7472f4447e"
+          }
+        }
+      }
     }
   },
   "coverage": {
@@ -740,6 +784,104 @@
         "observations": {
           "path": "inventory/evidence/rest-regression-witnesses/supplemental-observed.json",
           "sha256": "2b29ddf01e1860a6b659c3c45c4bf53c2db18b9f77de1d7d12322e9e0271ce30"
+        }
+      }
+    }
+  },
+  "qualified_installed_suites": {
+    "historical_runner": {
+      "path": "inventory/evidence/rest-regression-full/historical-observe.py",
+      "sha256": "463b70ad7cdc59625112cfe827a6798d9cb61ce777954d0d9c2567f4b7897a0f"
+    },
+    "selection": {
+      "path": "inventory/evidence/rest-regression-full/selection.json",
+      "sha256": "7b92896c6a3bc82847da41704602b39eae3bdd20307f1a7934235752c3ef0b07"
+    },
+    "runs": {
+      "planning": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe.py",
+          "sha256": "511fc49aa4905bb5b6fbcbd036d4d9522f101dd8cfe8b760be1e87d584634ebc"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/planning.log",
+          "sha256": "73d3046af75ebc56db24960e4f841fce73158b10ad0f2d14b89dda9bc2059984"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/planning-junit.xml",
+          "sha256": "b38b432577905b6df1c7324d62460cb8fcb644a495fe70d5a867095b166f6cb5"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/planning-observed.json",
+          "sha256": "d95c9d0d968a8e32fbae4c17afd6b4f2ce882279de56eed31b758b049b55e89c"
+        }
+      },
+      "governance-fixed": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe-governance.py",
+          "sha256": "78a2c9e4d1a9b5b7d623433798af80dbb857e87f2d7c47ee6701cf5ff32843dd"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/governance-fixed.log",
+          "sha256": "d0fd055a697a78702bc16b1998ccecfbae0cfb3cd3fa20d75140f72c40cd9f31"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/governance-fixed-junit.xml",
+          "sha256": "1e676d286c4d66ff03b797d9dd192388c04e50bfd0587903fdb0a38ca3ab77f0"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/governance-fixed-observed.json",
+          "sha256": "0a81d1ffc66310391cda4238a8a3197e2aad7bec2d9ca73ec35df2b0181bd1bb"
+        }
+      },
+      "guideline-root": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe-guideline-root.py",
+          "sha256": "2a8433309a532a911daf2624451ce65453f794a384aeb2cbc456d3871976620c"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/guideline-root.log",
+          "sha256": "989495479e6f6236d866f0f0ee36d6c65edbfa81e3b1f415ee9429598c0a31e4"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/guideline-root-junit.xml",
+          "sha256": "bf5a75f8b0140f43e438b0c96a645716e08ec29a399f63fbd042ae7a1eb19af1"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/guideline-root-observed.json",
+          "sha256": "982e9aa1b655f2064bdd1044624a6840a9a689645e633cecd0dcb90b9363e557"
+        }
+      },
+      "supplemental": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe.py",
+          "sha256": "511fc49aa4905bb5b6fbcbd036d4d9522f101dd8cfe8b760be1e87d584634ebc"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/supplemental.log",
+          "sha256": "9fdf8a95cc4636cb298010d1934dfdcf437c907239919e277790a4d5f8027753"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/supplemental-junit.xml",
+          "sha256": "603126e68b10a0f8a701369a6b1658b2af5b282fa2370217c66a827761ef80a0"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/supplemental-observed.json",
+          "sha256": "37c4178e9eb5a9ec97c6a40603778187008ea5e8682ba9441a7d16824c9910cb"
+        },
+        "static_recheck": {
+          "log": {
+            "path": "inventory/evidence/rest-regression-full/static-control.log",
+            "sha256": "932a05e6701cb0c73b0956391a50073eeb5d0d23cd7080ef72f5f64cd31030eb"
+          },
+          "junit": {
+            "path": "inventory/evidence/rest-regression-full/static-control-junit.xml",
+            "sha256": "c299a712ad5cbac3429c3cb49047e0c915f18bdb3459e1cc5d3270671dfaf4d5"
+          },
+          "observations": {
+            "path": "inventory/evidence/rest-regression-full/static-control-observed.json",
+            "sha256": "5c98aff61c10feada7c431159b755328d4fc3dda1fe07d2bd3c7704422d4fd7b"
+          }
         }
       }
     }

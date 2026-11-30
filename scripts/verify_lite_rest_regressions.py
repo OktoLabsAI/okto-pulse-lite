@@ -6,6 +6,7 @@ from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from zipfile import ZipFile
 
 from lite_baseline_inventory import git
@@ -143,6 +144,99 @@ def verify_rest_witness_control(root, report):
     return {"operations": len(witnesses), "installed_tests": installed}
 
 
+def installed_members(root, proofs):
+    result = []
+    for proof in proofs:
+        with ZipFile(verify_file(root, proof)) as wheel:
+            members = sum(not item.is_dir() and not item.filename.endswith(".dist-info/RECORD") for item in wheel.infolist())
+        result.append({"wheel_sha256": proof["sha256"], "package_members": members})
+    return result
+
+
+def verify_replayed_test_plan(root, proof, commit, wheel, *, selector_key, relative_to_tests=False):
+    plan = json.loads(verify_file(root, proof).read_bytes())
+    if plan["source_commit"] != commit or plan["installed"] != installed_members(root, (wheel,)):
+        raise ValueError("The replay used an unexpected source or installed package")
+    source_paths = {("tests/" if relative_to_tests else "") + selector.partition("::")[0]
+                    for selectors in plan[selector_key].values() for selector in selectors}
+    if set(plan["inputs"]) != source_paths:
+        raise ValueError("The replay sources do not cover every selected test file")
+    inputs = plan["inputs"] | plan.get("supplemental_sources", {})
+    for path, proof in inputs.items():
+        blob = git("rev-parse", f"{commit}:{path}").decode().strip()
+        data = git("cat-file", "blob", blob).replace(b"\r\n", b"\n")
+        if proof != {"git_blob": blob, "sha256_lf": sha256(data).hexdigest()}:
+            raise ValueError(f"The replay test file differs from Git: {path}")
+    return plan[selector_key]
+
+
+def verify_qualified_preset_pair(root, report, normalize):
+    presets = report["preset_replay"]
+    qualified = presets["qualified_replay"]
+    verify_file(root, qualified["runner"])
+    wheels = {"tagged": list(report["tagged_wheels"].values()), "lite": [report["lite_wheel"]]}
+    if qualified["observations"].keys() != wheels.keys():
+        raise ValueError("The preset replay must include both installed editions")
+    expected = {name: (record["operation"], record["status"]) for name, record in presets["cases"].items()}
+    fingerprints = {}
+    for edition, artifacts in qualified["observations"].items():
+        raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+        ids = json.loads(verify_file(root, artifacts["identifiers"]).read_bytes())
+        metadata = json.loads(verify_file(root, artifacts["runtime"]).read_bytes())
+        if metadata != {"edition": edition, "installed": installed_members(root, wheels[edition]),
+                        "original_stores_used": False, "sqlite_integrity": "ok"}:
+            raise ValueError(f"Unexpected installed preset runtime for {edition}")
+        verify_preset_restart(raw)
+        for name, row in raw.items():
+            route = row["route"].removeprefix("/api/v1")
+            pattern = re.escape(route).replace(r"\{preset_id\}", "[a-z0-9-]+")
+            if not re.fullmatch(pattern, row["request_path"].partition("?")[0]):
+                raise ValueError(f"Preset replay sent a different path for {edition} {name}")
+        log = verify_file(root, artifacts["invalid_leaf_log"]).read_bytes()
+        if b"TypeError: Object of type ValueError is not JSON serializable" not in log:
+            raise ValueError(f"The inherited import validation response is missing for {edition}")
+        result = preset_case_fingerprints(raw, ids, lite=edition == "lite", normalize=normalize)
+        if {name: (record["operation"], record["status"]) for name, record in result.items()} != expected:
+            raise ValueError(f"Preset replay case coverage differs for {edition}")
+        fingerprints[edition] = result
+    if fingerprints["tagged"] != fingerprints["lite"]:
+        raise ValueError("The installed preset response bodies differ across editions")
+
+
+def verify_qualified_rest_suite_plan(root, report):
+    qualified = report["qualified_installed_suites"]
+    historical = qualified["historical_runner"]
+    if historical["sha256"] != report["installed_suites"]["planning"]["runner"]["sha256"]:
+        raise ValueError("The exact historical REST test observer is missing")
+    verify_file(root, historical)
+    plan = verify_replayed_test_plan(root, qualified["selection"], report["lite_source_commit"], report["lite_wheel"],
+                                    selector_key="selectors", relative_to_tests=True)
+    if plan.keys() != report["installed_suites"].keys() or qualified["runs"].keys() != plan.keys():
+        raise ValueError("The full REST test replay omitted an original group")
+    for group, artifacts in qualified["runs"].items():
+        verify_file(root, artifacts["log"])
+        raw = json.loads(verify_file(root, artifacts["observations"]).read_bytes())
+        outcomes = observe_junit(verify_file(root, artifacts["junit"]))
+        modules = {junit_identity(f"tests/{selector}")[0] for selector in plan[group]}
+        if raw["suite"] != plan[group] or {module for module, _ in outcomes} != modules:
+            raise ValueError(f"The full REST test replay changed the selection for {group}")
+
+
+def verify_static_rest_recheck(root, group, artifacts, raw, outcomes):
+    selector = "test_code_traceability_rest.py::test_code_traceability_community_modules_have_no_source_acquisition"
+    node = junit_identity(f"tests/{selector}")
+    recheck = artifacts["static_recheck"]
+    log = re.sub(r"[\\/]+", "/", verify_file(root, artifacts["log"]).read_text(encoding="utf-8"))
+    retry = json.loads(verify_file(root, recheck["observations"]).read_bytes())
+    verify_file(root, recheck["log"])
+    passing = observe_junit(verify_file(root, recheck["junit"]))
+    if (group != "supplemental" or raw["exit"] != 1 or outcomes.get(node) != ["failure"]
+            or "FileNotFoundError" not in log or "/source-suite/src/pulse_lite/cli.py" not in log
+            or retry["suite"] != [selector] or retry["exit"] != 0 or retry["cases"] or passing != {node: ["passed"]}):
+        raise ValueError("The REST suite recheck did not resolve the recorded missing static source file")
+    return {**outcomes, **passing}
+
+
 def verify_rest_regressions(root, routes, entries, matrix, normalize, *, verify_artifacts):
     report = json.loads((root / EVIDENCE).read_bytes())
     preceding = json.loads((root / "inventory/r5-story-intake-rest-replay.json").read_bytes())
@@ -187,29 +281,41 @@ def verify_rest_regressions(root, routes, entries, matrix, normalize, *, verify_
     if verify_artifacts:
         if "qualified_rest_witnesses" in report:
             verify_rest_witness_control(root, report)
-        for proof in (report["lite_wheel"], *report["tagged_wheels"].values(), *presets["runners"]):
-            verify_file(root, proof)
-        for edition, artifacts in presets["observations"].items():
-            raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
-            identifiers = json.loads(verify_file(root, artifacts["identifiers"]).read_bytes())
-            if preset_case_fingerprints(raw, identifiers, lite=edition == "lite", normalize=normalize) != cases:
-                raise ValueError(f"Preset response fingerprints differ for {edition}")
-            verify_preset_restart(raw)
-            error_log = verify_file(root, artifacts["invalid_leaf_log"]).read_bytes()
-            if b"TypeError: Object of type ValueError is not JSON serializable" not in error_log:
-                raise ValueError(f"Shared preset validation failure is absent for {edition}")
+        if "qualified_replay" in presets:
+            verify_qualified_preset_pair(root, report, normalize)
+        else:
+            for proof in (report["lite_wheel"], *report["tagged_wheels"].values(), *presets["runners"]):
+                verify_file(root, proof)
+            for edition, artifacts in presets["observations"].items():
+                raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+                identifiers = json.loads(verify_file(root, artifacts["identifiers"]).read_bytes())
+                if preset_case_fingerprints(raw, identifiers, lite=edition == "lite", normalize=normalize) != cases:
+                    raise ValueError(f"Preset response fingerprints differ for {edition}")
+                verify_preset_restart(raw)
+                error_log = verify_file(root, artifacts["invalid_leaf_log"]).read_bytes()
+                if b"TypeError: Object of type ValueError is not JSON serializable" not in error_log:
+                    raise ValueError(f"Shared preset validation failure is absent for {edition}")
         suites = {}
-        for group, artifacts in report["installed_suites"].items():
+        artifacts_by_group = report["installed_suites"]
+        if "qualified_installed_suites" in report:
+            verify_qualified_rest_suite_plan(root, report)
+            artifacts_by_group = report["qualified_installed_suites"]["runs"]
+        for group, artifacts in artifacts_by_group.items():
             verify_file(root, artifacts["runner"])
             outcomes = observe_junit(verify_file(root, artifacts["junit"]))
             raw = json.loads(verify_file(root, artifacts["observations"]).read_bytes())
-            if raw["exit"] != 0 or len(outcomes) != artifacts["passed"] or any(
+            if "static_recheck" in artifacts:
+                outcomes = verify_static_rest_recheck(root, group, artifacts, raw, outcomes)
+            elif raw["exit"] != 0:
+                raise ValueError(f"REST regression installed suite failed for {group}")
+            if len(outcomes) != report["installed_suites"][group]["passed"] or any(
                 result != ["passed"] for result in outcomes.values()
             ):
                 raise ValueError(f"REST regression installed test outcomes differ for {group}")
             suites[group] = (outcomes, raw["cases"])
         for operation, witness in installed.items():
-            verify_file(root, witness["test_source"])
+            if "qualified_installed_suites" not in report:
+                verify_file(root, witness["test_source"])
             outcomes, observed = suites[witness["group"]]
             module, name = witness["case"].split("::", 1)
             statuses = Counter(row["status"] for row in observed[witness["case"]]
@@ -260,6 +366,46 @@ def verify_spec_preset_control(root, report):
             raise ValueError(f"Unexpected installed regression outcomes on the {edition} Spec preset wheel")
 
 
+def verify_spec_preset_qualified_suites(root, report):
+    qualified = report["qualified_suites"]
+    verify_file(root, qualified["runner"])
+    selection = verify_replayed_test_plan(root, qualified["selection"], report["candidate_commit"],
+                                          report["wheels"]["after"], selector_key="suites")
+    if set(selection) != {"source", "installed"} or selection.keys() != qualified["runs"].keys():
+        raise ValueError("The Spec preset test replay missed an original suite")
+    for mode, artifacts in qualified["runs"].items():
+        verify_file(root, artifacts["log"])
+        recorded = observe_junit(verify_file(root, artifacts["junit"]))
+        modules = {junit_identity(path)[0] for path in selection[mode]}
+        if ({module for module, _ in recorded} != modules
+                or verify_file(root, artifacts["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+            raise ValueError(f"The Spec preset test replay changed the {mode} selection")
+    return qualified["runs"]
+
+
+def spec_qualified_wire_inputs(root, report):
+    replay = report["qualified_wire"]
+    verify_file(root, replay["runner"])
+    if replay["observations"].keys() != report["wheels"].keys():
+        raise ValueError("The Spec preset wire replay needs both original wheels")
+    data = {}
+    for stage, proofs in replay["observations"].items():
+        metadata = json.loads(verify_file(root, proofs["runtime"]).read_bytes())
+        if metadata != {"stage": stage, "installed": installed_members(root, (report["wheels"][stage],)),
+                        "original_stores_used": False, "sqlite_integrity": "ok"}:
+            raise ValueError(f"Unexpected Spec preset wire runtime for {stage}")
+        data[stage] = {key: json.loads(verify_file(root, proofs[key]).read_bytes())
+                       for key in ("rest", "ids", "permissions", "openapi")}
+        rest = data[stage]["rest"]
+        board = rest["fixture.board"]["body"]["id"]
+        expected = {"list": "/presets", "export": "/presets/export", "board_permissions": f"/me/permissions?board_id={board}"}
+        if {name: (row["method"], row["status"], row["request_path"]) for name, row in rest.items() if row["route"]} != {
+            name: ("GET", 200, path) for name, path in expected.items()
+        }:
+            raise ValueError(f"Unexpected Spec preset wire requests for {stage}")
+    return data
+
+
 def verify_spec_preset_manifest(root, entries, normalize, *, verify_artifacts):
     evidence = PRESET_MANIFEST_EVIDENCE.as_posix()
     report = json.loads((root / evidence).read_bytes())
@@ -305,19 +451,28 @@ def verify_spec_preset_manifest(root, entries, normalize, *, verify_artifacts):
             if (names != set(after.namelist()) or len(names) != report["wheel_delta"]["total_members"]
                     or {name for name in names if before.read(name) != after.read(name)} != members):
                 raise ValueError("The installed Spec permission wheel contains an unexplained member delta")
-        verify_file(root, report["runner"])
-        verify_file(root, report["installed_test_runner"])
+        qualified_suites = {}
+        if "qualified_suites" in report:
+            qualified_suites = verify_spec_preset_qualified_suites(root, report)
+        else:
+            verify_file(root, report["installed_test_runner"])
         for name, (passed, failed) in suite_expectations.items():
             suite = report["tests"][name]
-            junit = control["before"]["junit"] if name == "before" and control else suite["junit"]
+            if name == "before" and control:
+                junit = control["before"]["junit"]
+            else:
+                junit = qualified_suites.get(name, suite)["junit"]
             observations = observe_junit(verify_file(root, junit))
             if Counter(outcome for result in observations.values() for outcome in result) != {
                 key: count for key, count in (("passed", passed), ("failure", failed)) if count
             } or suite["passed"] != passed or suite["failed"] != failed:
                 raise ValueError(f"Unexpected Spec preset test outcomes: {name}")
-        data = {}
-        for edition, proofs in report["observations"].items():
-            data[edition] = {key: json.loads(verify_file(root, proof).read_bytes()) for key, proof in proofs.items()}
+        if "qualified_wire" in report:
+            data = spec_qualified_wire_inputs(root, report)
+        else:
+            verify_file(root, report["runner"])
+            data = {edition: {key: json.loads(verify_file(root, proof).read_bytes()) for key, proof in proofs.items()}
+                    for edition, proofs in report["observations"].items()}
         manifests_before = deepcopy(data["before"]["permissions"])
         for version, leaf in expected_manifests.items():
             manifest = manifests_before[version]

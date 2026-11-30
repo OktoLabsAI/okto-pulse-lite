@@ -1,0 +1,46 @@
+{
+  "source_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "installed": [
+    {
+      "wheel_sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "tests/test_lite_preset_introduction_grants.py",
+      "tests/test_me_permissions_introduction_projection.py",
+      "upstream/core/tests/test_permission_namespace_introductions.py",
+      "upstream/core/tests/test_sdlc_transition_permissions.py"
+    ],
+    "source": [
+      "tests/test_lite_preset_introduction_grants.py",
+      "tests/test_me_permissions_introduction_projection.py",
+      "upstream/core/tests/test_permission_namespace_introductions.py",
+      "upstream/core/tests/test_sdlc_transition_permissions.py",
+      "tests/test_permission_preset_reconciliation_adapter.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_lite_preset_introduction_grants.py": {
+      "git_blob": "18b31532cfddff0930d6b1a0211eeeb82ad62671",
+      "sha256_lf": "44de3a9be5cf8be446cd5e6c138a663e931bd65fba0947dcc4cd90527531db86"
+    },
+    "tests/test_me_permissions_introduction_projection.py": {
+      "git_blob": "6af1335849acabdeb9d7b8488463f72fd9324dec",
+      "sha256_lf": "4b6a3dc5a02ad84822e1734cba58a41d329092fc468110db12b96fa9088cd434"
+    },
+    "upstream/core/tests/test_permission_namespace_introductions.py": {
+      "git_blob": "93f83c0fbb632a43068aa12045e98d3888bcd6e5",
+      "sha256_lf": "5c7de2b100c46963c50af281a2f22283f000f89c99d60d417a0bcc8426e878c3"
+    },
+    "upstream/core/tests/test_sdlc_transition_permissions.py": {
+      "git_blob": "a7a4d0af709812122334bdbd2e682e370e5253cf",
+      "sha256_lf": "39a7565d80d992522cb3aa8459dbec85d3c286c13581ad9a268250a144dd781b"
+    },
+    "tests/test_permission_preset_reconciliation_adapter.py": {
+      "git_blob": "71b371fe5a7480a009ccfba90ee7ed73efdafec8",
+      "sha256_lf": "d259a9f0af1a0de56005fbc5017cc6ab37ee8ed3dc795f462a73d051b928f788"
+    }
+  }
+}

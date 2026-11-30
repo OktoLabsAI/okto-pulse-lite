@@ -1,0 +1,178 @@
+{
+  "source_commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+  "installed": [
+    {
+      "wheel_sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536",
+      "package_members": 1489
+    }
+  ],
+  "selectors": {
+    "planning": [
+      "test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite",
+      "test_checklist_routes_contract.py",
+      "test_structured_spec_transport.py",
+      "test_lite_spec_child_migration.py",
+      "test_lite_task_link_transport.py",
+      "test_scenario_verification_method.py",
+      "test_project_structure_rest_adapter.py",
+      "test_task_requirement_routes.py",
+      "test_spec_coverage_transport.py",
+      "test_decision_impact_transport.py"
+    ],
+    "supplemental": [
+      "test_lite_scenario_card_coverage.py",
+      "test_lite_quality_assessment_transport.py",
+      "test_lite_architecture_mockup_migration.py",
+      "test_agent_self_profile_rest.py",
+      "test_admin_namespace_rest_permission_projection.py",
+      "test_entity_exports.py",
+      "test_code_traceability_rest.py",
+      "test_code_traceability_transport_parity.py",
+      "test_spec_lineage_design_system_conformance.py"
+    ],
+    "governance-fixed": [
+      "test_skb_b12_guideline_import_export_persistence.py",
+      "test_guideline_transport.py",
+      "test_skb_b13_policy_governance_rest.py::test_revision_projection_and_closed_body_plumb_to_one_facade",
+      "test_skb3_semantic_policy_governance_rest.py",
+      "test_lite_guideline_migration.py",
+      "test_native_semantic_waiver_persistence.py",
+      "test_delivery_readiness_waivers.py"
+    ],
+    "guideline-root": [
+      "test_skb_b12_guideline_import_export_persistence.py::test_lite_text_import_preserves_existing_metric_definitions"
+    ]
+  },
+  "inputs": {
+    "tests/test_admin_namespace_rest_permission_projection.py": {
+      "git_blob": "5e3b60be295dd9a71a3464235759421f75f7a21a",
+      "sha256_lf": "7b6611e8ef63b64f4b09d72c73f97133914793a771a5c52768f05b8cc6f15685"
+    },
+    "tests/test_agent_self_profile_rest.py": {
+      "git_blob": "e8ed0b16640968d7b4bae117b2cbc55c175cfde9",
+      "sha256_lf": "ba37fa51b92e7745edb3b1f646727bf0541e6eb52879fb0d40c1579a36b75e1f"
+    },
+    "tests/test_checklist_routes_contract.py": {
+      "git_blob": "b93f0119f1dd1e497d13aca3ab6cd4ae099980bc",
+      "sha256_lf": "21e78e4767306986ebf33fb5269c403393a5a853751e3107af53cecbb4c9d754"
+    },
+    "tests/test_code_traceability_rest.py": {
+      "git_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b"
+    },
+    "tests/test_code_traceability_transport_parity.py": {
+      "git_blob": "83bf00931caf96b6b7e2beffd9bac3ae2037423a",
+      "sha256_lf": "60cc869173a3a19a3d72e79a5a10e0f48de39864032dd554869706b77fcf1f98"
+    },
+    "tests/test_decision_impact_transport.py": {
+      "git_blob": "ff9d615aa0c8ba15226754b548844513216affdb",
+      "sha256_lf": "dceed62e95b75eabbbe90d04e18fb1b1e377b3fef3dbb23d258db342df16446f"
+    },
+    "tests/test_delivery_readiness_waivers.py": {
+      "git_blob": "397554824d788d42c7473be6466cbaab014e2014",
+      "sha256_lf": "a8c96b8bc0f07313088ff68fdacf0553701159c500e92c064af5956e7d5349e3"
+    },
+    "tests/test_entity_exports.py": {
+      "git_blob": "9b3cc9adf49919145f99a8252573918389f851bd",
+      "sha256_lf": "c4538787e4c3c440c1880538ebf5c0bb097d0807bc5cc597c46297d7755123e7"
+    },
+    "tests/test_guideline_transport.py": {
+      "git_blob": "0ce7878752fa9783ff3bb0fc35daff4e2b708b7c",
+      "sha256_lf": "7359502d57545fb57d30c9e4194ceae25c97f6c7451214602f48f5e341109cbe"
+    },
+    "tests/test_lite_architecture_mockup_migration.py": {
+      "git_blob": "25cd1d3b9f45b19f02514befdd07aad339b56e70",
+      "sha256_lf": "7ac136e5fe11e89f4bc99c4b60d15efba5d02083604614de2b3495a70ee5c2ec"
+    },
+    "tests/test_lite_guideline_migration.py": {
+      "git_blob": "73ea700c341ecbfeb73adb3e1b75c600c019a923",
+      "sha256_lf": "b02b7d1b168ace3a488e2c4846e2da87f9bb03e7515f269202610a6334515f14"
+    },
+    "tests/test_lite_quality_assessment_transport.py": {
+      "git_blob": "ba75fd495d1b7c0c0c3e179fa0ca74a9ddf247d3",
+      "sha256_lf": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+    },
+    "tests/test_lite_scenario_card_coverage.py": {
+      "git_blob": "2c84bfeab2ab6d49692cff82a8bbe3b15c16228f",
+      "sha256_lf": "fb194783b86d8fd028d88b1dd04adb6a3c2353e5feaddc1a3969773cdc0463fd"
+    },
+    "tests/test_lite_spec_child_migration.py": {
+      "git_blob": "14d4860b459bbfed243d8c416646e00bc38832d1",
+      "sha256_lf": "f1dd1beb933fe55db9e6df94885516d6ef5939efaf521b5a4f27524a2970905b"
+    },
+    "tests/test_lite_task_link_transport.py": {
+      "git_blob": "8b94742436661858deb942a701530e3ab251f6b3",
+      "sha256_lf": "54e07ed7077d03f29c776d9585735d003f3ab1f37ed8bdaddc5de2bcbb96e8c2"
+    },
+    "tests/test_native_semantic_waiver_persistence.py": {
+      "git_blob": "e05d265d13f597c44eac0e1f96861f58a0e42671",
+      "sha256_lf": "99427f5aea8a88d545100878c87c468e7386c97f88f5c6de78143096c0096ca7"
+    },
+    "tests/test_project_structure_rest_adapter.py": {
+      "git_blob": "cf1022a73acbd2860f57b20fdf991579253c0c82",
+      "sha256_lf": "53e831f07e23f4b0c677e56c1563178518f6b589224c3ea718c7e880ebce30d4"
+    },
+    "tests/test_scenario_verification_method.py": {
+      "git_blob": "888d346880af7cbbe83722365138148a7512af15",
+      "sha256_lf": "225c1480ad6f9d7d9ea23a7d7ecabf52236b2f05661f8013f207d6bdde80b4d8"
+    },
+    "tests/test_skb3_semantic_policy_governance_rest.py": {
+      "git_blob": "18ff1b069b5b444c5dcbe50132904bde42cafdb3",
+      "sha256_lf": "27ec50d3d33a4e5e657de25ca9d197fd2c84c58ed20bcae76965b55d1fe1a1ac"
+    },
+    "tests/test_skb_b12_guideline_import_export_persistence.py": {
+      "git_blob": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd",
+      "sha256_lf": "e8942c7c296479c4e21b99ad89e10c8090040fe3153fd188d30538ffa9b2c97c"
+    },
+    "tests/test_skb_b13_policy_governance_rest.py": {
+      "git_blob": "0ec62b517e8423049fc5e3a041aa482e0031f262",
+      "sha256_lf": "3586e6ae773441e93dd2842aaa83b4e1be98229efd8179c510c82be55813b300"
+    },
+    "tests/test_spec_coverage_transport.py": {
+      "git_blob": "c7d4600f1e6c213c49951ff6028b6c4fee44bf15",
+      "sha256_lf": "95eaa1a8b23bb5798370e0d0fdb3c75a6e102ad015766fba9e8d6a65cacb5014"
+    },
+    "tests/test_spec_lineage_design_system_conformance.py": {
+      "git_blob": "79a463a51b1783b0957cd8db5b505b2441b9f64f",
+      "sha256_lf": "e04fa515d40cfccf5edfafd8c88ccd7ac056e19d0f5c045944660cc676787817"
+    },
+    "tests/test_sqlalchemy_checklist.py": {
+      "git_blob": "0d89e08779f779126229538619fa1140805b931f",
+      "sha256_lf": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+    },
+    "tests/test_structured_spec_transport.py": {
+      "git_blob": "f08819a22f419cb0acfb2a48aa0ee3d219d3d83e",
+      "sha256_lf": "79ea3e0afb1c281df05d72e128be6de6919784cf9a9d12ffa4d8f898d5b3efc0"
+    },
+    "tests/test_task_requirement_routes.py": {
+      "git_blob": "c551593de3f19d9e91b6eaa5ffc39c1d636136e9",
+      "sha256_lf": "3955050131b6409db3e23d57300a4ec7eeb0b32c1b1ad497fb2c5b6c709465e3"
+    }
+  },
+  "supplemental_sources": {
+    "src/pulse_lite/adapters/sqlalchemy_code_traceability.py": {
+      "git_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+      "sha256_lf": "d1dd00502af4d9100d87e3c39d620b2d0402336a98b7a5aaf888308783a4ff64"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_code_traceability_event_effects.py": {
+      "git_blob": "7c6c246ea38425bf6e6179c61c70d810f1300916",
+      "sha256_lf": "7a6499d9cf5a2cc590a3a47972763e9cb6eecacb1b5408e6315c3c0c17114396"
+    },
+    "src/pulse_lite/adapters/relational_application.py": {
+      "git_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+      "sha256_lf": "f3df6817524875a13e823317159855e683ab37dd6f773b86cd49833a2af0dc9e"
+    },
+    "src/pulse_lite/api/code_traceability.py": {
+      "git_blob": "5eed273ffdd33188419586d81eafd86957ef17a4",
+      "sha256_lf": "63280c8cf66438d82e53a6d74542cd4c98831ca5897cc8f8871af1ba046b4d47"
+    },
+    "src/pulse_lite/commands/code_traceability_diagnostics.py": {
+      "git_blob": "5195c9239d9bae95e49b324ebc22a0cc040db62f",
+      "sha256_lf": "129a6dbe72b309ea9123a5993e07c832939ea7013785dccc62eea5b946354ee4"
+    },
+    "src/pulse_lite/cli.py": {
+      "git_blob": "5bb92b8301855220adecb863254f2c79415d3b78",
+      "sha256_lf": "b8a260d56b9e0b2e0b42dd602c8d3ad59dc7df09d955be1d9c56728d17290556"
+    }
+  }
+}

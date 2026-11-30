@@ -1,0 +1,183 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-preset-pair-08f4d10f\lite-v2\home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Pulse Lite...
+  App:  http://127.0.0.1:55975  (API + Frontend)
+  MCP:  http://127.0.0.1:55976/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [37804]
+INFO:     Waiting for application startup.
+INFO:     Started server process [37804]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:55976 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+
+============================================================
+  Okto Pulse Community � First Boot Setup
+============================================================
+  Board created: My Board (b37e5106-4f4c-4ed1-bcf4-7847f6fff3ec)
+  Agent created: Local Agent
+  API Key: [redacted]
+  MCP URL: http://localhost:55976/mcp?api_key=[redacted]
+============================================================
+
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:55975 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"c4d774dee2374e7096b9b8efeb347620","elapsed_ms":432.615,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7fd717b05b39f46f4f2e2e3d137e7bd4523130339ba88917aaaa26611e7dcbcb","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"c4d774dee2374e7096b9b8efeb347620","claimed_count":0,"elapsed_ms":8.689,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7fd717b05b39f46f4f2e2e3d137e7bd4523130339ba88917aaaa26611e7dcbcb","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"c4d774dee2374e7096b9b8efeb347620","elapsed_ms":18.931,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"7fd717b05b39f46f4f2e2e3d137e7bd4523130339ba88917aaaa26611e7dcbcb","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:55975/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:55975
+INFO:     MCP Server initialized successfully - http://127.0.0.1:55976/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"c4d774dee2374e7096b9b8efeb347620","elapsed_ms":20.142,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7fd717b05b39f46f4f2e2e3d137e7bd4523130339ba88917aaaa26611e7dcbcb","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"c4d774dee2374e7096b9b8efeb347620","elapsed_ms":500.297,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7fd717b05b39f46f4f2e2e3d137e7bd4523130339ba88917aaaa26611e7dcbcb","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:56059 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56064 - "GET /api/v1/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56065 - "POST /api/v1/presets HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:56066 - "POST /api/v1/presets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56067 - "POST /api/v1/presets/00000000-0000-4000-8000-000000000078/clone HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56068 - "POST /api/v1/presets/4e27fed3-84c3-47de-8079-c4297b17caef/clone HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56069 - "DELETE /api/v1/presets/4e27fed3-84c3-47de-8079-c4297b17caef HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:56072 - "PUT /api/v1/presets/0f3c2acd-9ec6-48d5-82e2-4d389527ff9d HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:56073 - "DELETE /api/v1/presets/0f3c2acd-9ec6-48d5-82e2-4d389527ff9d HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:56074 - "PUT /api/v1/presets/4e27fed3-84c3-47de-8079-c4297b17caef HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56077 - "GET /api/v1/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56078 - "GET /api/v1/presets/4e27fed3-84c3-47de-8079-c4297b17caef/export HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56079 - "GET /api/v1/presets/00000000-0000-4000-8000-000000000078/export HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56080 - "POST /api/v1/presets/import HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:56081 - "POST /api/v1/presets/import HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\api\presets.py", line 208, in import_presets
+    raise HTTPException(
+    ...<2 lines>...
+    )
+fastapi.exceptions.HTTPException: 400: {'created': 0, 'skipped': [], 'errors': [{'index': 1, 'detail': [{'type': 'value_error', 'loc': ('flags',), 'msg': "Value error, permission flag 'board.read' must be boolean", 'input': {'board': {'read': 'not-a-boolean'}}, 'ctx': {'error': ValueError("permission flag 'board.read' must be boolean")}}]}]}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 56, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\runtime.py", line 198, in __call__
+    await self.app(application_scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\main.py", line 585, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\app.py", line 76, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\app.py", line 114, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py", line 670, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py", line 690, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py", line 280, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py", line 59, in wrapped_app
+    response = await handler(conn, exc)  # type: ignore[arg-type]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\exception_handlers.py", line 15, in http_exception_handler
+    return JSONResponse(
+        {"detail": exc.detail}, status_code=exc.status_code, headers=headers
+    )
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\responses.py", line 192, in __init__
+    super().__init__(content, status_code, headers, media_type, background)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\responses.py", line 45, in __init__
+    self.body = self.render(content)
+                ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\responses.py", line 195, in render
+    return json.dumps(
+           ~~~~~~~~~~^
+        content,
+        ^^^^^^^^
+    ...<3 lines>...
+        separators=(",", ":"),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).encode("utf-8")
+    ^
+  File "C:\Python313\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "C:\Python313\Lib\json\encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "C:\Python313\Lib\json\encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "C:\Python313\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type ValueError is not JSON serializable
+INFO:     127.0.0.1:56082 - "GET /api/v1/presets/r5-fixture-rejected-preset/export HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56083 - "POST /api/v1/presets/import HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:56084 - "POST /api/v1/presets/import?dry_run=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56085 - "GET /api/v1/presets/r5-fixture-imported-preset/export HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56086 - "POST /api/v1/presets/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56087 - "POST /api/v1/presets/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56088 - "POST /api/v1/presets/import?replace_existing=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56089 - "GET /api/v1/presets/4e27fed3-84c3-47de-8079-c4297b17caef/export HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56090 - "DELETE /api/v1/presets/32da3ca1-2a92-492a-87ee-ec8e04a22c6a HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:56091 - "DELETE /api/v1/presets/32da3ca1-2a92-492a-87ee-ec8e04a22c6a HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56092 - "GET /api/v1/presets/32da3ca1-2a92-492a-87ee-ec8e04a22c6a/export HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56094 - "GET /api/v1/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56095 - "GET /api/v1/presets/export HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56096 - "GET /api/v1/presets/r5-fixture-imported-preset/export HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) � starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37804]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 1, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 38}
+INFO:     KG graphs closed on shutdown (boards_closed=1 boards_failed=0 duration_ms=38)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37804]
