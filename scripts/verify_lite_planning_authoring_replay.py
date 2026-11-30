@@ -9,7 +9,7 @@ import re
 from uuid import UUID
 
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -188,6 +188,35 @@ def verify_planning_authoring_replay(root, routes, entries, matrix, *, verify_ar
     if verify_artifacts:
         for runner in report["runners"]:
             verify_file(root, runner)
+        suite = report["installed_tests"]
+        junit = suite["junit"]
+        fresh = report.get("qualified_test_replay")
+        if fresh:
+            verify_file(root, fresh["runner"])
+            plan = verify_replayed_test_plan(
+                root, fresh["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            test_run = json.loads(verify_file(root, fresh["observed"]).read_bytes())
+            if (plan != {"installed-tests": suite["suite"]} or test_run["exit"] != 0
+                    or test_run["suite"] != suite["suite"]):
+                raise ValueError("Installed planning tests used an unexpected selection")
+            junit = fresh["junit"]
+        observed = observe_junit(verify_file(root, junit))
+        if Counter(outcome for result in observed.values() for outcome in result) != {"passed": 76}:
+            raise ValueError("The installed planning tests differ from the recorded result")
+        mermaid = report.get("fresh_mermaid_witness")
+        if mermaid:
+            if mermaid.keys() != report["observations"].keys():
+                raise ValueError("The Mermaid replay must cover both installed editions")
+            for edition, proof in mermaid.items():
+                raw = json.loads(verify_file(root, proof).read_bytes())
+                if mermaid_result(raw, lite=edition == "lite") != report["authorized_mermaid_outcome"][edition]:
+                    raise ValueError(f"The authorized Mermaid behavior changed in {edition}")
+                if edition == "lite":
+                    for name in ("lite.mermaid.historic", "fixture.diagram.latest"):
+                        if raw[name] != raw[name + ".restart"]:
+                            raise ValueError(f"The Mermaid source changed after restart: {name}")
         for edition, proofs in report["observations"].items():
             data = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             raw = assembled_cases(data)
@@ -196,9 +225,6 @@ def verify_planning_authoring_replay(root, routes, entries, matrix, *, verify_ar
                 raise ValueError(f"The authored Mermaid delta differs from its capture in {edition}")
             if qualified_planning_cases(raw, data["identifiers"]) != cases:
                 raise ValueError(f"Planning or legacy diagram wire results differ in {edition}")
-        observed = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
-        if Counter(outcome for result in observed.values() for outcome in result) != {"passed": 76}:
-            raise ValueError("The installed planning tests differ from the recorded result")
     return {
         "paired_cases": len(cases), "newly_qualified_operations": len(operations),
         "remaining_contract_only_operations": sum(

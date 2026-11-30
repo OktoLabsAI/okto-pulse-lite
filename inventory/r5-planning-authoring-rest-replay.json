@@ -346,5 +346,33 @@
       "status": 200,
       "response_sha256": "6921da6331ab605467ab5d6e2f3d9ff4f31d07fd87eb66f065e540fa76af360b"
     }
+  },
+  "qualified_test_replay": {
+    "runner": {
+      "path": "inventory/evidence/planning-authoring-installed-replay/observe.py",
+      "sha256": "0bff538af41f12d401a45b8417595cf93dae437757705f7b35fce7e43406b955"
+    },
+    "selection": {
+      "path": "inventory/evidence/planning-authoring-installed-replay/selection.json",
+      "sha256": "7f4dd4e50308284e5f399c42908b1ebba245acb5eb61cc004f2cae1011ab08e0"
+    },
+    "observed": {
+      "path": "inventory/evidence/planning-authoring-installed-replay/observed.json",
+      "sha256": "52f85edf0ddb75e8d5e07f45aa8f46fff720c0954afdf8d31205422a7aa8bde4"
+    },
+    "junit": {
+      "path": "inventory/evidence/planning-authoring-installed-replay/junit.xml",
+      "sha256": "43bc6c5b9da7ab0d74db4ba4ceb20be8567a83719b58741bf6bf11881ffe89d9"
+    }
+  },
+  "fresh_mermaid_witness": {
+    "tagged": {
+      "path": "inventory/evidence/planning-authoring-installed-replay/tagged-mermaid.json",
+      "sha256": "b2bb7ac2e0e2d717b574fd62cbb6ac3aa9a6103cd920e0d62ed5e5451fcdb59a"
+    },
+    "lite": {
+      "path": "inventory/evidence/planning-authoring-installed-replay/lite-mermaid.json",
+      "sha256": "3759104662df31a6fa17365c9111200a751328a749a34d13ae982463d6d01dcc"
+    }
   }
 }

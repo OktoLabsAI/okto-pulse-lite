@@ -1,0 +1,50 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed-tests": [
+      "test_task_requirement_routes.py",
+      "test_task_requirement_commands.py",
+      "test_task_requirement_decision_store.py",
+      "test_spec_coverage_transport.py",
+      "test_decision_impact_transport.py",
+      "test_structured_spec_transport.py",
+      "test_lite_architecture_mockup_migration.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_task_requirement_routes.py": {
+      "git_blob": "c551593de3f19d9e91b6eaa5ffc39c1d636136e9",
+      "sha256_lf": "3955050131b6409db3e23d57300a4ec7eeb0b32c1b1ad497fb2c5b6c709465e3"
+    },
+    "tests/test_task_requirement_commands.py": {
+      "git_blob": "7098aa48d98027c4e9a7d4202003fc73e78b8dd5",
+      "sha256_lf": "b77423f31b796308bac3f542d644829cb13535fcd88192fd5fea9b99282bedc9"
+    },
+    "tests/test_task_requirement_decision_store.py": {
+      "git_blob": "2a2d00300f13cc6eb8bc79474e76d2f532397e74",
+      "sha256_lf": "d82205d816c0fefe3b2edf47ff492f3fca7bf8e0ea7c649ccfe60c4a70499df1"
+    },
+    "tests/test_spec_coverage_transport.py": {
+      "git_blob": "c7d4600f1e6c213c49951ff6028b6c4fee44bf15",
+      "sha256_lf": "95eaa1a8b23bb5798370e0d0fdb3c75a6e102ad015766fba9e8d6a65cacb5014"
+    },
+    "tests/test_decision_impact_transport.py": {
+      "git_blob": "ff9d615aa0c8ba15226754b548844513216affdb",
+      "sha256_lf": "dceed62e95b75eabbbe90d04e18fb1b1e377b3fef3dbb23d258db342df16446f"
+    },
+    "tests/test_structured_spec_transport.py": {
+      "git_blob": "f08819a22f419cb0acfb2a48aa0ee3d219d3d83e",
+      "sha256_lf": "79ea3e0afb1c281df05d72e128be6de6919784cf9a9d12ffa4d8f898d5b3efc0"
+    },
+    "tests/test_lite_architecture_mockup_migration.py": {
+      "git_blob": "25cd1d3b9f45b19f02514befdd07aad339b56e70",
+      "sha256_lf": "7ac136e5fe11e89f4bc99c4b60d15efba5d02083604614de2b3495a70ee5c2ec"
+    }
+  }
+}

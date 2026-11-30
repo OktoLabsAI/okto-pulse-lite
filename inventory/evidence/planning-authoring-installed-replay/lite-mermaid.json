@@ -1,0 +1,199 @@
+{
+  "fixture.arch.create": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/architecture",
+    "status": 201,
+    "body": {
+      "title": "Paired service diagram",
+      "global_description": "The client calls one service.",
+      "entities": [],
+      "interfaces": [],
+      "diagrams": [
+        {
+          "id": "service-flow",
+          "title": "Service flow",
+          "diagram_type": "other",
+          "format": "mermaid",
+          "is_conceptual": true,
+          "connectivity_justifications": null,
+          "adapter_payload_ref": "1b725a7d-ecc0-44c6-b3a7-47a187692818",
+          "adapter_payload": null,
+          "description": null,
+          "order_index": 0,
+          "content_hash": "776c0bc6b40a22ba835618a43dc48c7cbed1ce06e99760eab55c586c68302e57",
+          "preview_ref": null,
+          "render_metadata": null,
+          "size_bytes": 63,
+          "source_diagram_id": null,
+          "source_payload_ref": null
+        }
+      ],
+      "source_ref": null,
+      "source_version": null,
+      "source_design_id": null,
+      "stale": false,
+      "breaking_change_flag": false,
+      "requires_arch_review": false,
+      "id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+      "parent_type": "spec",
+      "parent_id": "853150e1-78c4-46eb-8881-4941a2f261d0",
+      "version": 1,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:57:12",
+      "updated_at": "2026-11-30T05:57:12"
+    }
+  },
+  "lite.mermaid.rejected": {
+    "method": "PUT",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 422,
+    "body": {
+      "detail": "Architecture payload rejected: 1 issue(s): diagrams[0].adapter_payload: Parsing failed:  Parse error on line 2, column 10: Expecting token of type 'ARROW_DIRECTION' but found `"
+    }
+  },
+  "fixture.diagram.original": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "diagram_id": "service-flow",
+      "format": "mermaid",
+      "content_hash": "776c0bc6b40a22ba835618a43dc48c7cbed1ce06e99760eab55c586c68302e57",
+      "size_bytes": 63,
+      "payload": "flowchart LR\n  Client[\"Client\"] --> Service[\"Service\"]\n"
+    }
+  },
+  "fixture.diagram.latest": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "diagram_id": "service-flow",
+      "format": "mermaid",
+      "content_hash": "1b2fea984d99a190fd710bd0b80e3858e1c9bd02a0a194f2550a9ec73c4796f6",
+      "size_bytes": 88,
+      "payload": "flowchart LR\n  Client[\"Client\"] --> Service[\"Service\"] --> Storage[\"Storage\"]\n"
+    }
+  },
+  "arch.payload.update": {
+    "method": "PUT",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "title": "Paired service diagram",
+      "global_description": "The client calls one service.",
+      "entities": [],
+      "interfaces": [],
+      "diagrams": [
+        {
+          "id": "service-flow",
+          "title": "Service flow",
+          "diagram_type": "other",
+          "format": "mermaid",
+          "is_conceptual": true,
+          "connectivity_justifications": null,
+          "adapter_payload_ref": "1b725a7d-ecc0-44c6-b3a7-47a187692818",
+          "adapter_payload": null,
+          "description": null,
+          "order_index": 0,
+          "content_hash": "1b2fea984d99a190fd710bd0b80e3858e1c9bd02a0a194f2550a9ec73c4796f6",
+          "preview_ref": null,
+          "render_metadata": null,
+          "size_bytes": 88,
+          "source_diagram_id": null,
+          "source_payload_ref": null
+        }
+      ],
+      "source_ref": null,
+      "source_version": null,
+      "source_design_id": null,
+      "stale": false,
+      "breaking_change_flag": false,
+      "requires_arch_review": false,
+      "id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "board_id": "02e991b7-e039-41a6-ab86-efc90cf9a737",
+      "parent_type": "spec",
+      "parent_id": "853150e1-78c4-46eb-8881-4941a2f261d0",
+      "version": 2,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:57:12",
+      "updated_at": "2026-11-30T05:57:13"
+    }
+  },
+  "lite.mermaid.historic": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "diagram_id": "service-flow",
+      "format": "mermaid",
+      "content_hash": "776c0bc6b40a22ba835618a43dc48c7cbed1ce06e99760eab55c586c68302e57",
+      "size_bytes": 63,
+      "payload": "flowchart LR\n  Client[\"Client\"] --> Service[\"Service\"]\n"
+    }
+  },
+  "lite.mermaid.retained": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "diagram_id": "service-flow",
+      "format": "mermaid",
+      "content_hash": "1b2fea984d99a190fd710bd0b80e3858e1c9bd02a0a194f2550a9ec73c4796f6",
+      "size_bytes": 88,
+      "payload": "flowchart LR\n  Client[\"Client\"] --> Service[\"Service\"] --> Storage[\"Storage\"]\n"
+    }
+  },
+  "lite.mermaid.historic.restart": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "diagram_id": "service-flow",
+      "format": "mermaid",
+      "content_hash": "776c0bc6b40a22ba835618a43dc48c7cbed1ce06e99760eab55c586c68302e57",
+      "size_bytes": 63,
+      "payload": "flowchart LR\n  Client[\"Client\"] --> Service[\"Service\"]\n"
+    }
+  },
+  "fixture.diagram.latest.restart": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "diagram_id": "service-flow",
+      "format": "mermaid",
+      "content_hash": "1b2fea984d99a190fd710bd0b80e3858e1c9bd02a0a194f2550a9ec73c4796f6",
+      "size_bytes": 88,
+      "payload": "flowchart LR\n  Client[\"Client\"] --> Service[\"Service\"] --> Storage[\"Storage\"]\n"
+    }
+  },
+  "arch.diff.restart": {
+    "method": "GET",
+    "route": "/api/v1/architecture/{design_id}/diff",
+    "status": 200,
+    "body": {
+      "design_id": "ebe1f6aa-ac70-49fb-b2c4-6d467dc471be",
+      "from_version": 1,
+      "to_version": 2,
+      "changed_fields": [
+        "diagrams"
+      ],
+      "semantic_changes": [],
+      "layout_changes": [
+        {
+          "field": "diagrams"
+        }
+      ],
+      "breaking_change_flag": false,
+      "requires_arch_review": false
+    }
+  }
+}

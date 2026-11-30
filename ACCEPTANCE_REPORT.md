@@ -7694,7 +7694,10 @@ accepted a new Mermaid diagram on a Spec where the tagged server required
 Excalidraw. Lite rejected invalid Mermaid syntax with HTTP 422 and returned
 the current and earlier sources intact after restart.
 
-All 76 selected installed tests passed. The inventory has 23 native
+All 76 selected installed tests passed again on the recorded wheel. The
+fresh Mermaid replay verified the authorized difference and both Lite
+revisions after restart. The full paired REST replay remains open.
+The inventory has 23 native
 operations with only contract evidence. A03, A04 and A92 remain open.
 [Paired planning and architecture replay](inventory/r5-planning-authoring-rest-replay.json).
 
