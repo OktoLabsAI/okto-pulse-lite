@@ -2429,7 +2429,8 @@ def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, 
     require_fields("Spec validation frontend tests", tests, {"passed": 30, "files": 2})
     if verify_artifacts:
         for proof in (*report["wheels"].values(), report["browser_runner"], report["serve_runner"],
-                      report["ui_paths"], report["ui_declarations"], report["diagram_source"], package["runner"], tests["log"]):
+                      report["ui_paths"], report["ui_declarations"], report["diagram_source"], package["runner"],
+                      tests["log"], *report.get("historical_runners", ())):
             verify_file(root, proof)
         installed = json.loads(verify_file(root, package["observations"]).read_bytes())
         if (len(installed["assets"]) != package["manifest_entries"]

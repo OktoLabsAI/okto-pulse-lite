@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="30" failures="0" errors="0" time="11.1678604">
+    <testsuite name="src/hooks/__tests__/useDialogFocusTrap.test.tsx" timestamp="2026-11-30T08:26:12.420Z" hostname="Alienware_m15" tests="2" failures="0" errors="0" skipped="0" time="0.4318745">
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; preserves focus deliberately set inside the dialog before the initial frame" time="0.2810842">
+        </testcase>
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; sets initial focus, wraps Tab in both directions, and restores the opener" time="0.1454854">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" timestamp="2026-11-30T08:26:12.422Z" hostname="Alienware_m15" tests="28" failures="0" errors="0" skipped="0" time="10.7359859">
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; contains keyboard focus in the named planning validation dialog and restores its opener" time="0.9488986">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; restores focus to the Spec control when a transition refresh removes the launcher" time="0.5815082">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; preserves a complete draft on external changes and requires review before a fresh execution" time="0.6280865">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; does not silently transfer a draft to another edition" time="0.1821399">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; discards stale reads and clears protected drafts when access is revoked" time="0.1258483">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; defers external reads while the section is hidden" time="0.021589">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; shows all immutable checklist items on a draft before execution starts" time="0.0149366">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; keeps all persisted outcomes, anchors and rationales visible after submit" time="0.0213842">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; submits exactly the ten ordered template items with required anchors" time="0.3854563">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; loads lifecycle history once on first open and caches reopens" time="0.0706135">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; projects stale checklist evidence as not assessed without technical labels" time="0.0251343">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refuses incompatible history instead of displaying Legacy: {&quot;spec_edition&quot;:null,&quot;source&quot;:&quot;native&quot;}" time="0.0661937">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refuses incompatible history instead of displaying Legacy: {&quot;spec_edition&quot;:1,&quot;source&quot;:&quot;legacy_unverified&quot;}" time="0.0626366">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; keeps native history pagination and page-size selection" time="0.1313885">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; does not assume edition 1 when the host supplies an invalid edition" time="0.0220245">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refuses an execution from another edition before opening the form" time="0.0588957">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; blocks an open execution when its permission is revoked" time="0.3910388">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; blocks an open execution when its stage is revoked" time="0.398902">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; keeps Spec Validation fail-closed until a blocking receipt is current" time="0.6193347">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; submits five justified scores and a metric-tagged pinpoint" time="0.9796296">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; keeps the operation key on retry and replaces it only when the submitted content changes" time="0.5300899">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; includes a separately authored decomposition only when the evaluator opts in with permission" time="0.8460018">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; does not offer a decomposition contribution without its independent permission" time="0.5951067">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refuses a missing planning basis" time="0.6554921">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refuses a foreign-board planning basis" time="0.5971469">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refuses a foreign-spec planning basis" time="0.3250545">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refreshes the basis only if the draft is clean (dirty=false)" time="0.6559514">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecChecklistPanel.test.tsx" name="SpecChecklistPanel &gt; refreshes the basis only if the draft is clean (dirty=true)" time="0.7902504">
+        </testcase>
+    </testsuite>
+</testsuites>

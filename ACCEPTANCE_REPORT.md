@@ -7466,6 +7466,8 @@ The before and after REST responses matched within each installation.
 All 30 frontend cases passed. The corrected wheel served its 79
 manifest assets, retained 1,409 non-frontend members byte-for-byte,
 and matched all 463 OpenAPI operations. A62 remains partial.
+Fresh installations reproduced both viewport results and unchanged REST
+readbacks. The four screenshots and 30 passing tests are archived.
 [Installed keyboard and package results](inventory/r5-spec-validation-keyboard-verification.json).
 
 ### Topics and Stories through Ideation conversion
