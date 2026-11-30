@@ -9,7 +9,8 @@ import json
 from pathlib import Path
 import re
 
-from lite_baseline_inventory import ROOT, write_csv, write_json
+from lite_baseline_inventory import BASELINES, ROOT, write_csv, write_json
+from lite_baseline_rest_handlers import frontend_consumers_by_operation
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_test_references
 from lite_grafx_schema_inventory import OBJECTS as GRAFX_SCHEMA_OBJECTS, PREFIX as GRAFX_SCHEMA_PREFIX
@@ -5561,10 +5562,16 @@ def bind_api_clients(routes: list[dict]) -> None:
         clients[(row["method"], route_key(row["route"]))].append(
             f'{row["path"]}:{row["line"]}#{row["owner"]}'
         )
+    tagged = read_json(INVENTORY / "r5-frontend-rest-consumer-bindings.json")["editions"]["tagged"]
+    if tagged["source_commit"] != BASELINES["community"][1]:
+        raise ValueError("Frontend REST bindings use a different tagged Community tree")
+    confirmed_consumers = frontend_consumers_by_operation(tagged["ui_route_dependencies"])
     for route in routes:
         route["frontend_callsite_candidates"] = json.dumps(
             clients.get((route["method"], route_key(route["route"])), []),
         )
+        operation = f'{route["method"]}:{route["openapi_path"]}'
+        route["confirmed_frontend_declarations"] = json.dumps(confirmed_consumers.get(operation, []))
 
 
 # Apply the reviewed delta to each affected surface. A file can carry

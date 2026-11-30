@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from compare_lite_rest_contracts import canonical, compare
 from lite_baseline_inventory import BASELINES, git
+from lite_baseline_rest_handlers import frontend_consumers_by_operation
 from verify_lite_agent_guidance import CHANGED as GUIDANCE_AUTHORITIES, CLIPBOARD_REPORT, compare_backend
 from verify_lite_frontend_test_qualification import (
     passing_cases, passing_report, reconcile_case_timeouts, records,
@@ -754,7 +755,29 @@ def verify_rendered_receipt_read_bindings(root, tagged_ui, lite_ui, release_comm
     return counts
 
 
-def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
+def verify_frontend_csv_bindings(routes, ui, tagged):
+    dependencies = tagged["ui_route_dependencies"]
+    consumers = frontend_consumers_by_operation(dependencies)
+    require(dependencies.keys() <= ui.keys(), "The REST index points to unknown UI declarations")
+    for identity, row in ui.items():
+        operations = dependencies.get(identity, {}).get("operations", [])
+        require(json.loads(row["confirmed_rest_operations"]) == operations,
+                f"UI inventory has incorrect REST bindings for {identity}")
+    registered = set()
+    for row in routes.values():
+        operation = f'{row["method"]}:{row["openapi_path"]}'
+        if row["include_in_schema"] == "true":
+            registered.add(operation)
+        require(json.loads(row["confirmed_frontend_declarations"]) == consumers.get(operation, []),
+                f"REST inventory has incorrect frontend consumers for {operation}")
+    require(registered == set(tagged["registered_operations"]) and consumers.keys() <= registered,
+            "Frontend consumer inventory differs from tagged OpenAPI registrations")
+    return {"operations_with_confirmed_frontend_consumers": len(consumers),
+            "ui_declarations_with_confirmed_operations": len(dependencies),
+            "published_operations_without_confirmed_consumer": len(registered - consumers.keys())}
+
+
+def verify_frontend_rest_consumers(root, matrix, entries, routes, ui, *, verify_artifacts):
     catalog = read(root / FRONTEND_REST_CONSUMERS)
     release_path = "inventory/r5-current-generated-frontend-review.json"
     release = read(root / release_path)
@@ -885,6 +908,7 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
 
     tagged_ui, tagged_sites = frontend_ui_dependencies(editions["tagged"], "community")
     lite_ui, lite_sites = frontend_ui_dependencies(editions["lite"], "lite")
+    csv_bindings = verify_frontend_csv_bindings(routes, ui, editions["tagged"])
     rendered_saves = verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release["source_commit"], matrix)
     architecture_and_card = verify_rendered_architecture_and_card_bindings(
         root, tagged_ui, lite_ui, release["source_commit"], matrix,
@@ -929,6 +953,7 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
             "ui_declarations_tagged": len(tagged_ui), "ui_declarations_lite": len(lite_ui),
             "ui_rest_sites_tagged": tagged_sites, "ui_rest_sites_lite": lite_sites,
             "ui_declarations_with_changed_rest_operations": len(ui_delta),
+            "baseline_csv_bindings": csv_bindings,
             "rendered_spec_save_requests": rendered_saves,
             "rendered_architecture_and_card_requests": architecture_and_card,
             "rendered_receipt_reads": receipt_reads}

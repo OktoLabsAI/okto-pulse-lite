@@ -8779,6 +8779,17 @@ under A62.
 [Task reports](inventory/r5-card-impact-selection-browser-verification.json) ·
 [Receipt dialog](inventory/r5-receipt-revocation-keyboard-verification.json).
 
+The baseline CSVs now carry the same typed bindings in both directions.
+`api_routes.csv` lists the confirmed frontend declaration IDs for 323 of
+424 published operations. `ui_components.csv` lists the dependent REST
+operations for the 152 declarations identified by the compiler. An
+empty list records that the typed scan established no binding. The audit
+checks both columns against the pinned source index and the tagged
+OpenAPI operation IDs. Regeneration preserved the existing inventory
+rows and fields and passed on Python 3.12 and 3.13. Both omitted-binding
+controls were rejected.
+[REST inventory](inventory/api_routes.csv) · [UI inventory](inventory/ui_components.csv).
+
 ### Current Knowledge Graph source checks
 
 Two Core tests now have passing results on the current test source. They

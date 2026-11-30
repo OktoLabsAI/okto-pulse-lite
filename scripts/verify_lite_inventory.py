@@ -4416,7 +4416,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     restored_graph_activation = verify_restored_graph_activation(root, verify_artifacts=verify_replay_artifacts)
     lineage_board_runtime = verify_lineage_board_runtime(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
-    frontend_rest_consumers = verify_frontend_rest_consumers(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    frontend_rest_consumers = verify_frontend_rest_consumers(
+        root, matrix, entries, routes, ui, verify_artifacts=verify_replay_artifacts,
+    )
     agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     guide_clipboard = verify_submission_guide_clipboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     lineage_keyboard = verify_lineage_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)

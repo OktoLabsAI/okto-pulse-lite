@@ -45,12 +45,12 @@
   },
   "source_hashes": {
     ".github/workflows/ci.yml": "7d7640e91a3b97fad6ef1d95ed2d2468f3c926ca6247f4a37e1266a110afaf1d",
-    "scripts/lite_baseline_ui.mjs": "0f39807a22f535ae87bcab4997da6ef09d9e4f9215cc01ce608243a2d3779a6c",
+    "scripts/lite_baseline_ui.mjs": "6090e14ec8ce4e071893d1008b71696058703fb19cece8b9e158342ec804bbc5",
     "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
     "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
   },
   "artifact_hashes": {
-    "ui_components.csv": "1c6a7140f808fe79a37bfe77f5399b37863430802c9996ae4e2eb146dbbb0881",
+    "ui_components.csv": "2068565a68ed70698e26ab726eb70b7fe891597fbbcdbad5982d72a2acab9572",
     "frontend_tests.csv": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c",
     "frontend_api_calls.csv": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2",
     "frontend-api-reference-candidates.json": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628",

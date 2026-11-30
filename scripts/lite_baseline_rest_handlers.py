@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import ast
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from importlib.util import resolve_name
 import json
@@ -17,6 +17,14 @@ from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_json
 REPORT = Path("inventory/baseline-rest-handler-bindings.json")
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 SUBJECTS = {"ideations": "ideation", "refinements": "refinement", "specs": "spec"}
+
+
+def frontend_consumers_by_operation(dependencies: dict) -> dict[str, list[str]]:
+    consumers = defaultdict(list)
+    for declaration, binding in dependencies.items():
+        for operation in binding["operations"]:
+            consumers[operation].append(declaration)
+    return {operation: sorted(owners) for operation, owners in consumers.items()}
 
 
 def reference(node: ast.AST) -> str | None:
