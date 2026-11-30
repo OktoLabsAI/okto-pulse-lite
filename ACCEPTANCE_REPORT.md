@@ -247,6 +247,14 @@ original `kg-health-recheck.xml` reference remains in the manifest. The
 strict check now validates the fresh paired and controlled evidence.
 [Changed test replay](inventory/r5-current-changed-test-verification.json).
 
+The installed declaration review passed all 21 Core and 19 Community
+regressions for the 69 reconciled declarations. The replay used the exact
+historical wheel digest and the six test files from the recorded Git
+commit. The isolated Core harness pointed both edition bindings at the
+installed wheel so it initialized the Community tables and triggers.
+The proof checks the 1,489 installed members and the recorded import
+origins. [Installed declaration replay](inventory/r5-current-declaration-review-reconciliation.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

@@ -1,0 +1,13 @@
+{
+  "core": [
+    "upstream/core/tests/test_quality_assessment_lifecycle.py",
+    "upstream/core/tests/test_spec_validation_composition.py::test_replay_requires_current_read_authority",
+    "upstream/core/tests/test_spec_validation_composition.py::test_replay_after_reopening_returns_original_without_promoting"
+  ],
+  "community": [
+    "tests/test_lite_review_policy.py",
+    "tests/test_skb31_semantic_guideline_v2_transport.py",
+    "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+    "tests/test_lite_validation_transport.py::test_spec_validation_cycle_and_history_across_transports"
+  ]
+}

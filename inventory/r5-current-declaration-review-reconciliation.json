@@ -564,5 +564,65 @@
         "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
       }
     }
+  },
+  "qualified_replay": {
+    "selection": {
+      "path": "inventory/evidence/declaration-review/selection.json",
+      "sha256": "dd5ab7df45d1cbfaaa9dcb0b2dd9c19d649b9568dac88022b99e7ce17b95a858"
+    },
+    "runs": {
+      "core": {
+        "junit": {
+          "path": "inventory/evidence/declaration-review/core/junit.xml",
+          "sha256": "53d26961a639e01da972e31a4d908acc8b071c5e48e161b9cec6b90a9e5cf63d"
+        },
+        "log": {
+          "path": "inventory/evidence/declaration-review/core/pytest.log",
+          "sha256": "3a5fb52cccd6d369b763b951e356fab1b56279a7447e38cb50f1315e9063de44"
+        },
+        "exit": {
+          "path": "inventory/evidence/declaration-review/core/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "imports": {
+          "path": "inventory/evidence/declaration-review/core/imports.json",
+          "sha256": "5fcb768b052f1ec6b28453f0f931aeaaf1aff25cd8054d2b8d21f5332379646a"
+        },
+        "runner": {
+          "path": "inventory/evidence/declaration-review/core/runner.py",
+          "sha256": "d2ac5046e0a8fc70755843457130ca48818ce954232c38695b18d3678a36c25f"
+        },
+        "provenance": {
+          "path": "inventory/evidence/declaration-review/core/provenance.json",
+          "sha256": "7314508a075c33ec379719326576b63e14faea2ed8f0664772c832993c11e179"
+        }
+      },
+      "community": {
+        "junit": {
+          "path": "inventory/evidence/declaration-review/community/junit.xml",
+          "sha256": "386456beeb4f86af9ce4ff681eb8108e5d8449521f3d7fbb5c82fb732c519e1c"
+        },
+        "log": {
+          "path": "inventory/evidence/declaration-review/community/pytest.log",
+          "sha256": "4801264203f3c1495342c86dafe535dcae42870c09717840efc28c66406e7523"
+        },
+        "exit": {
+          "path": "inventory/evidence/declaration-review/community/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "imports": {
+          "path": "inventory/evidence/declaration-review/community/imports.json",
+          "sha256": "add452d6f2b55ee98c2673d73203e71677dd041a32ce14f6222efebb9087f461"
+        },
+        "runner": {
+          "path": "inventory/evidence/declaration-review/community/runner.py",
+          "sha256": "812747355e0ec701d434c27c8957264e696ef413c74f930a378d236e981a3501"
+        },
+        "provenance": {
+          "path": "inventory/evidence/declaration-review/community/provenance.json",
+          "sha256": "ba1bcaca8e8436d32928ac7c536bed81e9356ffcf700c63250ecd08ef4e87e48"
+        }
+      }
+    }
   }
 }

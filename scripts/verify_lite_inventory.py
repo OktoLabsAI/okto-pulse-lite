@@ -2929,15 +2929,53 @@ def verify_current_declaration_reviews(root, matrix, entries, *, verify_artifact
     require_fields("Current declaration review test blobs", report, {"tests": {path: source[path][1] for path in test_paths}})
     same_ids("Current declaration review test editions", DECLARATION_REVIEW_TESTS, report["runs"])
     if verify_artifacts:
-        verify_file(root, report["wheel"])
-        for proof in report["harness"]:
-            verify_file(root, proof)
-        selection = json.loads(verify_file(root, report["selection"]).read_bytes())
+        wheel = verify_file(root, report["wheel"])
+        replay = report.get("qualified_replay")
+        if replay:
+            conftest = git("show", f"{report['test_source_commit']}:upstream/core/tests/conftest.py")
+            original_site = b'_CORE_SRC = Path(__file__).resolve().parents[3] / "src"'
+            installed_site = b'_CORE_SRC = Path(os.environ["PULSE_DECLARATION_INSTALLED_SITE"]).resolve(strict=True)'
+            community_source = b'        if checkout.edition == "community"\n    ),\n    None,\n)'
+            if conftest.count(original_site) != 1 or conftest.count(community_source) != 1:
+                raise ValueError("The installed declaration test harness no longer has its original source binding")
+            installed_conftest = conftest.replace(original_site, installed_site)
+            composed_conftest = installed_conftest.replace(
+                community_source, community_source.replace(b"    None,", b"    _CORE_SRC,"),
+            )
+            with ZipFile(wheel) as archive:
+                members = {entry.filename for entry in archive.infolist()
+                           if not entry.is_dir() and not entry.filename.endswith(".dist-info/RECORD")}
+            runs = replay["runs"]
+            for edition, run in runs.items():
+                verify_file(root, run["runner"])
+                expected_conftest = composed_conftest if edition == "core" else installed_conftest
+                provenance = json.loads(verify_file(root, run["provenance"]).read_bytes())
+                require_fields(f"Installed declaration replay provenance for {edition}", provenance, {
+                    "test_source_commit": report["test_source_commit"], "test_blobs": report["tests"],
+                    "wheel": report["wheel"], "wheel_source_commit": report["wheel_source_commit"],
+                    "original_stores_used": False, "installed_members_checked": len(members),
+                    "core_conftest_before_sha256": sha256(conftest).hexdigest(),
+                    "core_conftest_after_sha256": sha256(expected_conftest).hexdigest(),
+                    "pytest": "9.1.1", "pytest_asyncio": "1.4.0",
+                })
+                imports = json.loads(verify_file(root, run["imports"]).read_bytes())
+                require_fields(f"Installed declaration import origins for {edition}", imports, {
+                    "core": "core/__init__.py", "pulse_lite": "pulse_lite/__init__.py",
+                })
+                if not set(imports.values()) <= members:
+                    raise ValueError(f"The {edition} declaration replay loaded modules outside the wheel")
+        else:
+            for proof in report["harness"]:
+                verify_file(root, proof)
+            runs = report["runs"]
+        same_ids("Installed declaration review editions", DECLARATION_REVIEW_TESTS, runs)
+        selection = json.loads(verify_file(root, (replay or report)["selection"]).read_bytes())
         if selection != DECLARATION_REVIEW_TESTS:
             raise ValueError("The declaration review did not select the expected regression tests")
-        for edition, run in report["runs"].items():
+        for edition, run in runs.items():
             verify_file(root, run["log"])
-            if verify_file(root, run["exit"]).read_text().strip() != "0":
+            terminal = verify_file(root, run["exit"]).read_text(encoding="utf-8")
+            if (replay and json.loads(terminal) != {"exit_code": 0}) or (not replay and terminal.strip() != "0"):
                 raise ValueError(f"The installed declaration review did not pass for {edition}")
             seen = observe_junit(verify_file(root, run["junit"]))
             remaining = set(seen)
@@ -2951,7 +2989,7 @@ def verify_current_declaration_reviews(root, matrix, entries, *, verify_artifact
                 if not matching or any(seen[key] != ["passed"] for key in matching):
                     raise ValueError(f"Missing passing installed review test: {selector}")
                 remaining.difference_update(matching)
-            if remaining or len(seen) != run["passed"]:
+            if remaining or len(seen) != report["runs"][edition]["passed"]:
                 raise ValueError(f"The installed declaration replay contains unexpected cases for {edition}")
     return {"reviewed_declarations": len(actual), "by_outcome": by_outcome,
             "installed_regressions": sum(run["passed"] for run in report["runs"].values())}

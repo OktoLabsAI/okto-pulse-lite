@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-declaration-replay-445ea523\test-source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 21 items
+
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_archive_and_cancel_preserve_history_and_hide_current_projection[transition0-archive] PASSED [  4%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_archive_and_cancel_preserve_history_and_hide_current_projection[transition1-cancel] PASSED [  9%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_restore_recomputes_head_from_latest_current_edition_receipt PASSED [ 14%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_restore_keeps_already_correct_head_without_revision_bump PASSED [ 19%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_restore_uses_edition_without_reactivating_previous_history[1] PASSED [ 23%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_restore_uses_edition_without_reactivating_previous_history[2] PASSED [ 28%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_lifecycle_refuses_missing_edition_instead_of_version_fallback PASSED [ 33%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_reopen_clears_current_head_and_preserves_previous_receipt_identity PASSED [ 38%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_orphan_head_is_invalidated_but_not_misreported_as_stale PASSED [ 42%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_invalid_transition_and_cross_subject_receipt_fail_closed PASSED [ 47%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_subject_purge_is_ordered_idempotent_and_scoped PASSED [ 52%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_board_purge_requires_permit_and_removes_board_bindings_last PASSED [ 57%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_outer_board_erasure_alone_attests_permit_release PASSED [ 61%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_purge_postcondition_is_complete_zero_orphan_and_retry_safe PASSED [ 66%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_purge_postcondition_failures_are_closed[residual-row] PASSED [ 71%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_purge_postcondition_failures_are_closed[orphan] PASSED [ 76%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_purge_postcondition_failures_are_closed[projection] PASSED [ 80%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_purge_postcondition_failures_are_closed[outbox] PASSED [ 85%]
+upstream/core/tests/test_quality_assessment_lifecycle.py::test_missing_purge_residual_evidence_fails_closed PASSED [ 90%]
+upstream/core/tests/test_spec_validation_composition.py::test_replay_requires_current_read_authority PASSED [ 95%]
+upstream/core/tests/test_spec_validation_composition.py::test_replay_after_reopening_returns_original_without_promoting PASSED [100%]
+
+============================== warnings summary ===============================
+upstream/core/tests/test_spec_validation_composition.py::test_replay_requires_current_read_authority
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-declaration-replay-445ea523\core-with-installed-community\junit.xml -
+======================= 21 passed, 1 warning in 19.08s ========================
