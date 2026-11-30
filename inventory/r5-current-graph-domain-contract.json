@@ -1070,5 +1070,26 @@
     "A10",
     "A87"
   ],
-  "limits": "This report qualifies the native graph vocabulary, endpoint resolver and selected graph operations. Earlier installed screenshots and UI journeys remain the evidence for rendering."
+  "limits": "This report qualifies the native graph vocabulary, endpoint resolver and selected graph operations. Earlier installed screenshots and UI journeys remain the evidence for rendering.",
+  "installed_endpoint_resolution": {
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/graph-endpoint-resolution/resolve-installed.py",
+      "sha256": "a7bd25bd9c37f2aff2990db503d4056f4f1792f67a8efe457073851c5af5fa58"
+    },
+    "matrix": {
+      "path": "inventory/evidence/graph-endpoint-resolution/endpoint-matrix.json.gz",
+      "sha256": "47c6593e89e824fde63a03bc9bfc4cb94b153ee93b445b6b2818cbbe188168ff"
+    },
+    "runtimes": {
+      "tagged": {
+        "path": "inventory/evidence/graph-endpoint-resolution/tagged.json",
+        "sha256": "297bb614b78b4ef5bee01dd950beffbe07f7a0e516e672a05d484742a6826ce2"
+      },
+      "lite": {
+        "path": "inventory/evidence/graph-endpoint-resolution/lite.json",
+        "sha256": "4cf1ec159890fcb6c45e669e3b6f6c200fff0a1e684d1e075fa608ba583df0dc"
+      }
+    }
+  }
 }

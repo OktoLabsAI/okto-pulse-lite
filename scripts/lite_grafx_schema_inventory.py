@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import gzip
 from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -21,6 +22,7 @@ SOURCES = {"board": "grafx_schema_manifest.py", "global_discovery": "grafx_globa
 TYPES = {"node": "node_tables", "rel": "relationship_tables", "embedding_space": "embedding_spaces"}
 PINNED_ADAPTERS = "src/okto_pulse/community/adapters/"
 INSTALLED_ADAPTERS = "src/pulse_lite/adapters/"
+ENDPOINT_REPORT = "inventory/r5-current-graph-domain-contract.json"
 
 
 def read_json(path):
@@ -71,6 +73,59 @@ def catalog_definitions(rows):
                     for table in objects["tables"] if table["kind"] == "rel"),
                 "A Grafx relationship points outside its catalog")
     return definitions
+
+
+def verify_graph_endpoint_resolution(root, *, verify_artifacts):
+    report = read_json(root / ENDPOINT_REPORT)
+    replay = report["installed_endpoint_resolution"]
+    current = read_json(root / "inventory/r5-current-generated-frontend-review.json")
+    require(report["baseline_core"] == BASELINES["core"][1] and replay["lite_source_commit"] == current["source_commit"]
+            and replay["runtimes"].keys() == {"tagged", "lite"}, "The endpoint comparison uses unexpected releases")
+    definitions = report["complete_definitions"]
+    nodes = definitions["query"]["node_types"]
+    definitions_by_name = {}
+    for group in definitions["declaration_groups"]:
+        pairs = definitions_by_name.setdefault(group["name"], [])
+        for pair in group.get("pairs", (group,)):
+            endpoints = [pair["from"], pair["to"]]
+            if endpoints not in pairs:
+                pairs.append(endpoints)
+    counts = {
+        "node_types": len(nodes), "relationship_names": len(definitions_by_name),
+        "directed_endpoint_pairs": sum(map(len, definitions_by_name.values())),
+        "resolver_cases": (len(definitions_by_name) + 1) * (len(nodes) + 1) ** 2,
+        "resolver_accepted": sum(len(pairs) + (len(pairs) == 1) for pairs in definitions_by_name.values()),
+    }
+    counts["resolver_denials"] = counts["resolver_cases"] - counts["resolver_accepted"]
+    require(counts == report["measurements"], "Unexpected pinned graph vocabulary or resolution counts")
+    if verify_artifacts:
+        verify_file(root, replay["runner"])
+        raw = gzip.decompress(verify_file(root, replay["matrix"]).read_bytes())
+        data = json.loads(raw)
+        require(data["schema"] == definitions["schema_version"] and data["node_types"] == nodes
+                and data["pairs"] == definitions_by_name, "Installed relationship declarations differ from the pinned inventory")
+        inputs = product([*sorted(definitions_by_name), "__unknown_r5_relationship__"], [None, *nodes], [None, *nodes])
+        for actual, (name, before, after) in zip(data["results"], inputs, strict=True):
+            pairs = definitions_by_name.get(name, [])
+            selected = [before, after]
+            expected = pairs[0] if before is None and after is None and len(pairs) == 1 else selected
+            resolved = expected in pairs
+            require(actual[:4] == [name, before, after, "resolved" if resolved else "denied"]
+                    and (actual[4] == expected if resolved else isinstance(actual[4], str) and bool(actual[4])),
+                    f"Unexpected graph endpoint resolution for {name} {selected}")
+        tagged_wheel = read_json(root / "inventory/r5-spec-missing-link-policy-restart.json")["tagged_wheels"]["core"]
+        for edition, wheel, member in (
+            ("tagged", tagged_wheel, "okto_pulse/core/kg/schema_contract.py"),
+            ("lite", current["wheel"], "core/kg/schema_contract.py"),
+        ):
+            runtime = read_json(verify_file(root, replay["runtimes"][edition]))
+            with ZipFile(verify_file(root, wheel)) as archive:
+                module_digest = sha256(archive.read(member)).hexdigest()
+            require(runtime == {"edition": edition, "package_module_sha256": module_digest,
+                                "result_sha256": sha256(raw).hexdigest(), "cases": counts["resolver_cases"],
+                                "resolved": counts["resolver_accepted"], "denied": counts["resolver_denials"]},
+                    f"The {edition} resolver did not reproduce the pinned graph contract")
+    return counts
 
 
 def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifacts):
@@ -155,4 +210,5 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
         require(definitions == {name: catalogs for name in homes},
                 "Physical Grafx definitions differ between the measured homes")
     return {"rows": len(rows), "by_scope": objects_by_scope,
-            "catalogs_checked": sum(info["catalogs_checked"] for home in homes.values() for info in home.values())}
+            "catalogs_checked": sum(info["catalogs_checked"] for home in homes.values() for info in home.values()),
+            "installed_endpoint_resolution": verify_graph_endpoint_resolution(root, verify_artifacts=verify_artifacts)}
