@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from lite_baseline_inventory import BASELINES, git
 from lite_sqlite_schema_inventory import read_storage_artifact
 from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_qualification import observe_junit
 
 
 OBJECTS = "inventory/grafx_schema_objects.csv"
@@ -133,6 +134,36 @@ def verify_graph_endpoint_resolution(root, *, verify_artifacts):
     return counts
 
 
+def verify_graph_projection_suite(root, replay):
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["editions"].keys() == {"tagged", "lite"} and replay["source_commit"] == writer["source_commit"],
+            "The projection suite did not use the current installed pair")
+    selected = replay["selectors"]
+    expected_modules = {path.removesuffix(".py").replace("/", ".") for path in selected}
+    require(len(selected) == len(expected_modules) == 5 and set(replay["cases_by_module"]) == expected_modules,
+            "The projection suite omitted a test module")
+    observed = {}
+    for role, run in replay["editions"].items():
+        expected_source = BASELINES["community"][1] if role == "tagged" else replay["source_commit"]
+        expected_installation = writer["editions"][role]["artifacts"]["installed.json"]
+        require(run["source_commit"] == expected_source and run["installation"] == expected_installation
+                and run["test_inputs"].keys() == {*selected, "tests/conftest.py"},
+                f"The {role} projection suite lacks source or installation evidence")
+        verify_file(root, run["installation"])
+        for path, blob in run["test_inputs"].items():
+            require(git("rev-parse", f"{expected_source}:{path}").decode().strip() == blob,
+                    f"The {role} projection test source changed for {path}")
+        artifacts = {label: verify_file(root, proof) for label, proof in run["artifacts"].items()}
+        results = observe_junit(artifacts["junit"])
+        require(artifacts["terminal"].read_text().strip() == "0"
+                and Counter(module for module, _ in results) == replay["cases_by_module"]
+                and len(results) == 60 and all(result == ["passed"] for result in results.values()),
+                f"The {role} projection suite did not pass all 60 selected cases")
+        observed[role] = results
+    require(observed["tagged"] == observed["lite"], "The two projections did not execute the same cases")
+    return {"modules": len(selected), "passed_in_both": len(observed["lite"])}
+
+
 def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifacts):
     report = read_json(root / REPORT)
     locked = read_json(root / "inventory/r5-installed-grafx-preservation.json")
@@ -216,4 +247,5 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
                 "Physical Grafx definitions differ between the measured homes")
     return {"rows": len(rows), "by_scope": objects_by_scope,
             "catalogs_checked": sum(info["catalogs_checked"] for home in homes.values() for info in home.values()),
-            "installed_endpoint_resolution": verify_graph_endpoint_resolution(root, verify_artifacts=verify_artifacts)}
+            "installed_endpoint_resolution": verify_graph_endpoint_resolution(root, verify_artifacts=verify_artifacts),
+            "installed_projection_suite": verify_graph_projection_suite(root, read_json(root / ENDPOINT_REPORT)["installed_projection_suite"])}

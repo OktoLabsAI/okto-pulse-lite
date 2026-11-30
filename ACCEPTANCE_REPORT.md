@@ -5721,6 +5721,13 @@ All 60 focused tests passed across dependency persistence and projection,
 physical Grafx layouts, related-context filters and native Spec relation
 parity.
 
+The installed Community and Lite replay passed the same 60 cases in each
+edition across five test modules. The JUnit results cover Card dependency
+ownership and removal, physical relationship layouts, related-context
+filters, native FR/TR link projection, and queue reconciliation after
+rebuild and replay. The test runs completed with optional timeout marker
+and JUnit metadata warnings.
+
 The current source audit replayed 1,280 pinned Python declarations and
 found zero unreviewed KEEP changes in its scope. The only stale comparison
 entry was the Git blob and line for the already classified Spec planning

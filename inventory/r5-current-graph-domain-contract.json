@@ -1091,5 +1091,102 @@
         "sha256": "4cf1ec159890fcb6c45e669e3b6f6c200fff0a1e684d1e075fa608ba583df0dc"
       }
     }
+  },
+  "installed_projection_suite": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "selectors": [
+      "tests/test_grafx_card_dependency_projection.py",
+      "tests/test_kg_routes_grafx_relationship_layout.py",
+      "tests/test_grafx_related_context_filters.py",
+      "tests/test_native_spec_relationship_parity.py",
+      "tests/test_projection_materialized_parity.py"
+    ],
+    "cases_by_module": {
+      "tests.test_grafx_card_dependency_projection": 4,
+      "tests.test_grafx_related_context_filters": 19,
+      "tests.test_kg_routes_grafx_relationship_layout": 14,
+      "tests.test_native_spec_relationship_parity": 2,
+      "tests.test_projection_materialized_parity": 21
+    },
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--basetemp",
+      "<disposable>/pytest-temp",
+      "--junitxml",
+      "<disposable>/pytest.xml",
+      "tests/test_grafx_card_dependency_projection.py",
+      "tests/test_kg_routes_grafx_relationship_layout.py",
+      "tests/test_grafx_related_context_filters.py",
+      "tests/test_native_spec_relationship_parity.py",
+      "tests/test_projection_materialized_parity.py"
+    ],
+    "execution_scope": "Current tagged Community and Lite test blobs, their installed packages and disposable storage. Pytest reported optional timeout marks and JUnit property warnings.",
+    "editions": {
+      "tagged": {
+        "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        },
+        "test_inputs": {
+          "tests/test_grafx_card_dependency_projection.py": "8a6a3c6ce8e7b24ea26062c8fe4da3c4894b4338",
+          "tests/test_kg_routes_grafx_relationship_layout.py": "a593aa80c0471ae4c58edd971815400929669b23",
+          "tests/test_grafx_related_context_filters.py": "045c49cac0203a927803ccec6c965f0bcbe052d3",
+          "tests/test_native_spec_relationship_parity.py": "1d4870116efe2ad5b7639a193f74648fef04440a",
+          "tests/test_projection_materialized_parity.py": "fd11803275b9ae80e72ec0040e7a6234def7f2e5",
+          "tests/conftest.py": "baa45f0cbce4c2304cd07b359420d006fa3845e0"
+        },
+        "artifacts": {
+          "junit": {
+            "path": "inventory/evidence/graph-installed-projection-suite/tagged-pytest.xml",
+            "sha256": "e8ca75c724084c7845edcf34312bd2eb24109e8aceef1d917eeaa766c83ef8b3"
+          },
+          "log": {
+            "path": "inventory/evidence/graph-installed-projection-suite/tagged-pytest.log",
+            "sha256": "4278325d9219ef94c35f4dd00819dbc69e45b5db1c0db93e8f0a49fa74d567f1"
+          },
+          "terminal": {
+            "path": "inventory/evidence/graph-installed-projection-suite/tagged-pytest.exit",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        }
+      },
+      "lite": {
+        "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        },
+        "test_inputs": {
+          "tests/test_grafx_card_dependency_projection.py": "1153c88c5745ad2a9a2e95b51edc1ddeda447330",
+          "tests/test_kg_routes_grafx_relationship_layout.py": "7cfe2b287886bfaf707ddc1d8c930d2e4bf11ac4",
+          "tests/test_grafx_related_context_filters.py": "d6c019133572e1626a8b077460668dda66fdb49e",
+          "tests/test_native_spec_relationship_parity.py": "344abe6a62ec74183896bcb1cc5212d48f743a69",
+          "tests/test_projection_materialized_parity.py": "189f457b460dafe95599347865b570dac7c7d6bf",
+          "tests/conftest.py": "98d4c2a44fe12a5692ada79a6aaf1bf12d09a3b2"
+        },
+        "artifacts": {
+          "junit": {
+            "path": "inventory/evidence/graph-installed-projection-suite/lite-pytest.xml",
+            "sha256": "874e8b12b5a3bf41ddd0cd7e52cb73f246e001c5ae22d59dfa89369195eca832"
+          },
+          "log": {
+            "path": "inventory/evidence/graph-installed-projection-suite/lite-pytest.log",
+            "sha256": "e3a6c8405c7f2fe270681d13ac6e1f9c429f7e1eb666476f2b760b2bac32d59e"
+          },
+          "terminal": {
+            "path": "inventory/evidence/graph-installed-projection-suite/lite-pytest.exit",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        }
+      }
+    }
   }
 }
