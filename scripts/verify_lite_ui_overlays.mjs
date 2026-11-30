@@ -539,9 +539,18 @@ function rendererCoverage(jsx, expressions, checker, program, sources, mounts, o
   };
 }
 
+function callName(expression, checker) {
+  if (ts.isIdentifier(expression)) return expression;
+  if (ts.isPropertyAccessExpression(expression) && ts.isIdentifier(expression.expression)
+    && checker.getSymbolAtLocation(expression.expression)?.declarations?.some(ts.isNamespaceImport)) {
+    return expression.name;
+  }
+  return null;
+}
+
 function directFunctionCalls(calls, identities, checker) {
   const edges = new Map();
-  for (const { node, owner, source } of calls) {
+  for (const { node, name, owner, source } of calls) {
     const resolved = checker.getResolvedSignature(node)?.getDeclaration();
     const declarations = new Set([
       ...(resolved ? [resolved] : []),
@@ -562,8 +571,8 @@ function directFunctionCalls(calls, identities, checker) {
       const key = `${owner}\n${target}`;
       if (!edges.has(key)) {
         edges.set(key, {
-          owner, target, path: source.path, git_blob: source.blob, callee: node.expression.text,
-          ...location(node.getSourceFile(), node.expression),
+          owner, target, path: source.path, git_blob: source.blob, callee: name.text,
+          ...location(node.getSourceFile(), name),
         });
       }
     }
@@ -589,6 +598,7 @@ function extract(includeRenderers, includeRest) {
   const mounts = [];
   const calls = [];
   const identities = new Map();
+  const localFunctions = new Map();
   for (const tree of program.getSourceFiles()) {
     if (tree.parseDiagnostics.length) throw new Error('Invalid pinned JSX source: ' + tree.fileName);
     const source = sources.get(tree.fileName.replaceAll('\\', '/'));
@@ -598,6 +608,14 @@ function extract(includeRenderers, includeRest) {
       for (const entry of declarations.values()) {
         identities.set(entry.node, `ui_components:community:${source.path}#${entry.symbol}:${entry.exported_as}:${entry.line}`);
       }
+      for (const statement of tree.statements) {
+        if (!ts.isFunctionDeclaration(statement) || !statement.name || !statement.body || identities.has(statement)) continue;
+        const place = location(tree, statement.name);
+        const name = statement.name.text;
+        const identity = `tagged_local_functions:${source.path}#${name}:${place.line}`;
+        identities.set(statement, identity);
+        localFunctions.set(identity, { path: source.path, git_blob: source.blob, name, ...place });
+      }
     }
     const namedCandidates = new Map();
     function bind(surface, owner) {
@@ -605,10 +623,14 @@ function extract(includeRenderers, includeRest) {
       if (!sourcesByDeclaration.has(owner.node)) sourcesByDeclaration.set(owner.node, []);
       sourcesByDeclaration.get(owner.node).push(surface);
     }
-    function visit(node, owner) {
+    function visit(node, owner, callOwner) {
       owner = declarations.get(node) ?? owner;
-      if (includeRest && ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
-        calls.push({ node, source, owner: identities.get(owner?.node) ?? `ui_components:community:${source.path}#<module>::1` });
+      if (includeRest) {
+        callOwner = identities.get(node) ?? callOwner;
+        if (ts.isCallExpression(node)) {
+          const name = callName(node.expression, checker);
+          if (name) calls.push({ node, name, source, owner: callOwner });
+        }
       }
       if (includeRenderers && owner && ts.isJsxExpression(node) && node.expression) {
         expressions.push({
@@ -650,9 +672,9 @@ function extract(includeRenderers, includeRest) {
         }
         jsx.push({ node, place, source, props, identity, owner });
       }
-      ts.forEachChild(node, child => visit(child, owner));
+      ts.forEachChild(node, child => visit(child, owner, callOwner));
     }
-    visit(tree);
+    visit(tree, undefined, `ui_components:community:${source.path}#<module>::1`);
     for (const [owner, candidate] of namedCandidates) {
       if (!sourcesByDeclaration.has(owner.node)) {
         const renderer = { ...candidate, name: owner.symbol, component_uses: [] };
@@ -696,7 +718,7 @@ function extract(includeRenderers, includeRest) {
   };
   if (!includeRenderers) return { current: census };
   const current = rendererCoverage(jsx, expressions, checker, program, sources, mounts, census, captureCatalog);
-  const rest = includeRest ? restEntrypoints(current, directFunctionCalls(calls, identities, checker)) : null;
+  const rest = includeRest ? restEntrypoints(current, directFunctionCalls(calls, identities, checker), localFunctions) : null;
   return { current, rest };
 }
 

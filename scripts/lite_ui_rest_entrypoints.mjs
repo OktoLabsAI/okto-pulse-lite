@@ -15,7 +15,7 @@ function reachable(root, entrypoints, edges) {
   return reached;
 }
 
-export function restEntrypoints(renderers, sourceCalls) {
+export function restEntrypoints(renderers, sourceCalls, localFunctions) {
   const tagged = JSON.parse(readFileSync(new URL(dependencyReport, inventory), 'utf8')).editions.tagged;
   if (tagged.source_commit !== renderers.baseline_commit) {
     throw new Error('Tagged JSX and frontend REST baselines differ');
@@ -62,20 +62,34 @@ export function restEntrypoints(renderers, sourceCalls) {
     }
   }
   const orderedCalls = sourceCalls.filter(call => callWitnesses.has(call));
+  const referencedFunctions = new Set(orderedCalls.flatMap(call => [call.owner, call.target]));
+  const witnesses = Object.fromEntries([...referencedFunctions].sort()
+    .filter(identity => localFunctions.has(identity))
+    .map(identity => [identity, localFunctions.get(identity)]));
+  const unlinked = Object.fromEntries([...directBindings]
+    .filter(([identity]) => !allConsumers.has(identity))
+    .map(([identity, row]) => [identity, row.operations]));
+  const operationsWithoutEntrypoints = [...new Set(Object.values(unlinked).flat())]
+    .filter(operation => !allOperations.has(operation)).sort();
   return {
     baseline_commit: renderers.baseline_commit,
     typescript: renderers.typescript,
-    scope: 'Tagged route, Board tab, overlay and application roots followed through JSX, registered render slots and resolved direct calls to local top-level functions. Traversal stops at other named entrypoints. Operations are source dependencies.',
+    scope: 'Tagged route, Board tab, overlay and application roots followed through JSX, registered render slots and resolved direct calls including namespace imports and private top-level function declarations. Traversal stops at other named entrypoints. The recorded unlinked consumers have no path in this source graph.',
     inputs: { renderers: 'r5-tagged-ui-renderers.json', direct_consumers: dependencyReport },
     counts: {
       entrypoints: roots.size,
       entrypoints_with_rest_dependencies: Object.values(entrypoints).filter(row => row.operations.length).length,
       connected_direct_consumers: allConsumers.size,
       distinct_rest_operations: allOperations.size,
+      unlinked_direct_consumers: Object.keys(unlinked).length,
+      operations_without_entrypoints: operationsWithoutEntrypoints.length,
       additional_call_consumer_bindings: delegationBindings,
       call_witnesses: orderedCalls.length,
     },
+    local_function_declarations: witnesses,
     call_witnesses: orderedCalls,
     entrypoints,
+    unlinked_consumers: unlinked,
+    operations_without_entrypoints: operationsWithoutEntrypoints,
   };
 }

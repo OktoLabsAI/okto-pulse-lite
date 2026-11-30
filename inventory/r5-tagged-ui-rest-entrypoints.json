@@ -1,20 +1,49 @@
 {
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "scope": "Tagged route, Board tab, overlay and application roots followed through JSX, registered render slots and resolved direct calls to local top-level functions. Traversal stops at other named entrypoints. Operations are source dependencies.",
+  "scope": "Tagged route, Board tab, overlay and application roots followed through JSX, registered render slots and resolved direct calls including namespace imports and private top-level function declarations. Traversal stops at other named entrypoints. The recorded unlinked consumers have no path in this source graph.",
   "inputs": {
     "renderers": "r5-tagged-ui-renderers.json",
     "direct_consumers": "r5-frontend-rest-consumer-bindings.json"
   },
   "counts": {
     "entrypoints": 51,
-    "entrypoints_with_rest_dependencies": 35,
-    "connected_direct_consumers": 131,
-    "distinct_rest_operations": 309,
-    "additional_call_consumer_bindings": 47,
-    "call_witnesses": 47
+    "entrypoints_with_rest_dependencies": 36,
+    "connected_direct_consumers": 135,
+    "distinct_rest_operations": 313,
+    "unlinked_direct_consumers": 17,
+    "operations_without_entrypoints": 10,
+    "additional_call_consumer_bindings": 73,
+    "call_witnesses": 77
+  },
+  "local_function_declarations": {
+    "tagged_local_functions:frontend/src/hooks/usePermissions.ts#fetchWithCache:78": {
+      "path": "frontend/src/hooks/usePermissions.ts",
+      "git_blob": "963e024feafb00145a3e9b076396c579547f5bd8",
+      "name": "fetchWithCache",
+      "line": 78,
+      "column": 16
+    }
   },
   "call_witnesses": [
+    {
+      "owner": "tagged_local_functions:frontend/src/hooks/usePermissions.ts#fetchWithCache:78",
+      "target": "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
+      "path": "frontend/src/hooks/usePermissions.ts",
+      "git_blob": "963e024feafb00145a3e9b076396c579547f5bd8",
+      "callee": "getMyPermissions",
+      "line": 87,
+      "column": 13
+    },
+    {
+      "owner": "ui_components:community:frontend/src/App.tsx#App::154",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/App.tsx",
+      "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+      "callee": "usePermissions",
+      "line": 160,
+      "column": 23
+    },
     {
       "owner": "ui_components:community:frontend/src/App.tsx#App::154",
       "target": "ui_components:community:frontend/src/hooks/useTermsAcceptance.ts#useTermsAcceptance:useTermsAcceptance:32",
@@ -79,6 +108,15 @@
       "column": 22
     },
     {
+      "owner": "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41",
+      "target": "ui_components:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts#useCodeTraceabilityAuthority:useCodeTraceabilityAuthority:28",
+      "path": "frontend/src/components/code-traceability/ReceiptDetailModal.tsx",
+      "git_blob": "fd2883850699ddfe98e5a1cb70aac1369064cce3",
+      "callee": "useCodeTraceabilityAuthority",
+      "line": 44,
+      "column": 5
+    },
+    {
       "owner": "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx#TaskDeliveryDiagnosis:TaskDeliveryDiagnosis:9",
       "target": "ui_components:community:frontend/src/components/code-traceability/useNativeReadinessNavigation.ts#useNativeReadinessNavigation:useNativeReadinessNavigation:6",
       "path": "frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx",
@@ -86,6 +124,15 @@
       "callee": "useNativeReadinessNavigation",
       "line": 14,
       "column": 22
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts#useCodeTraceabilityAuthority:useCodeTraceabilityAuthority:28",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts",
+      "git_blob": "26ecd683591e6ad23be551be27265320ce63b371",
+      "callee": "usePermissions",
+      "line": 31,
+      "column": 23
     },
     {
       "owner": "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118",
@@ -98,12 +145,30 @@
     },
     {
       "owner": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
+      "git_blob": "9aa2373ef1bfd7d790046673f1bd1e496b929690",
+      "callee": "usePermissions",
+      "line": 324,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
       "target": "ui_components:community:frontend/src/services/policy-governance-api.ts#usePolicyGovernanceApi:usePolicyGovernanceApi:727",
       "path": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
       "git_blob": "9aa2373ef1bfd7d790046673f1bd1e496b929690",
       "callee": "usePolicyGovernanceApi",
       "line": 323,
       "column": 15
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "git_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "callee": "usePermissions",
+      "line": 661,
+      "column": 23
     },
     {
       "owner": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651",
@@ -116,12 +181,30 @@
     },
     {
       "owner": "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
+      "git_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
+      "callee": "usePermissions",
+      "line": 88,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85",
       "target": "ui_components:community:frontend/src/services/policy-governance-api.ts#usePolicyGovernanceApi:usePolicyGovernanceApi:727",
       "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
       "git_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
       "callee": "usePolicyGovernanceApi",
       "line": 87,
       "column": 21
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/ideations/IdeationModal.tsx",
+      "git_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
+      "callee": "usePermissions",
+      "line": 973,
+      "column": 17
     },
     {
       "owner": "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
@@ -134,12 +217,30 @@
     },
     {
       "owner": "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#refreshBoardPermissions:refreshBoardPermissions:45",
+      "path": "frontend/src/components/kanban/CardModal.tsx",
+      "git_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+      "callee": "refreshBoardPermissions",
+      "line": 1164,
+      "column": 35
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
       "target": "ui_components:community:frontend/src/hooks/useWorkspaceRevisions.ts#useWorkspaceRevisions:useWorkspaceRevisions:11",
       "path": "frontend/src/components/kanban/CardModal.tsx",
       "git_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
       "callee": "useWorkspaceRevisions",
       "line": 1177,
       "column": 21
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/kanban/CreateCardModal.tsx",
+      "git_blob": "5d872e438c41b352ccaba2068c51c8f021e38b40",
+      "callee": "usePermissions",
+      "line": 46,
+      "column": 23
     },
     {
       "owner": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
@@ -158,6 +259,15 @@
       "callee": "useCognitivePendingBadges",
       "line": 533,
       "column": 39
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#refreshBoardPermissions:refreshBoardPermissions:45",
+      "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+      "git_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
+      "callee": "refreshBoardPermissions",
+      "line": 267,
+      "column": 35
     },
     {
       "owner": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
@@ -194,6 +304,15 @@
       "callee": "submitCandidateDecisionCommand",
       "line": 148,
       "column": 13
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/knowledge/CognitiveActionCenterView.tsx",
+      "git_blob": "e095ef1b20f315b40046653926f18be43b09fc37",
+      "callee": "usePermissions",
+      "line": 144,
+      "column": 23
     },
     {
       "owner": "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143",
@@ -241,6 +360,33 @@
       "column": 16
     },
     {
+      "owner": "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#BoardDiscoveryView::183",
+      "target": "ui_components:community:frontend/src/services/discovery-api.ts#executeIntent:executeIntent:117",
+      "path": "frontend/src/components/knowledge/GlobalSearchView.tsx",
+      "git_blob": "ebe8e6d34c465321aa4bbced360b5ffddbc0ccc3",
+      "callee": "executeIntent",
+      "line": 550,
+      "column": 39
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#BoardDiscoveryView::183",
+      "target": "ui_components:community:frontend/src/services/discovery-api.ts#listIntents:listIntents:68",
+      "path": "frontend/src/components/knowledge/GlobalSearchView.tsx",
+      "git_blob": "ebe8e6d34c465321aa4bbced360b5ffddbc0ccc3",
+      "callee": "listIntents",
+      "line": 248,
+      "column": 41
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#BoardDiscoveryView::183",
+      "target": "ui_components:community:frontend/src/services/discovery-api.ts#listSelectorOptions:listSelectorOptions:93",
+      "path": "frontend/src/components/knowledge/GlobalSearchView.tsx",
+      "git_blob": "ebe8e6d34c465321aa4bbced360b5ffddbc0ccc3",
+      "callee": "listSelectorOptions",
+      "line": 277,
+      "column": 41
+    },
+    {
       "owner": "ui_components:community:frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx#KGHealthCognitivePendingPanel:KGHealthCognitivePendingPanel:47",
       "target": "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingItems:getKGCognitivePendingItems:228",
       "path": "frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx",
@@ -248,6 +394,15 @@
       "callee": "getKGCognitivePendingItems",
       "line": 96,
       "column": 26
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/knowledge/KGHealthView.tsx",
+      "git_blob": "d316a1cae7ada4516548c6ce93ca9a8f3228f425",
+      "callee": "usePermissions",
+      "line": 63,
+      "column": 23
     },
     {
       "owner": "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57",
@@ -277,6 +432,42 @@
       "column": 42
     },
     {
+      "owner": "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#NodeDetailPanel:NodeDetailPanel:42",
+      "target": "ui_components:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts#useCodeTraceabilityAuthority:useCodeTraceabilityAuthority:28",
+      "path": "frontend/src/components/knowledge/NodeDetailPanel.tsx",
+      "git_blob": "f30532b38b18464f90ab774a5142e487b59e973d",
+      "callee": "useCodeTraceabilityAuthority",
+      "line": 44,
+      "column": 5
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/layout/AgentsModal.tsx",
+      "git_blob": "c6a62c74b129cbfd1fc9f13c1b8f8acae2a0c09a",
+      "callee": "usePermissions",
+      "line": 94,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/layout/CreateBoardModal.tsx",
+      "git_blob": "91719a8f623c56f9774fcc53b17ca8e781ed4ff1",
+      "callee": "usePermissions",
+      "line": 23,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/layout/Header.tsx",
+      "git_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+      "callee": "usePermissions",
+      "line": 62,
+      "column": 23
+    },
+    {
       "owner": "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanel:MetricsSettingsPanel:60",
       "target": "ui_components:community:frontend/src/services/metrics-api.ts#getMetricsSummary:getMetricsSummary:50",
       "path": "frontend/src/components/layout/MetricsSettingsPanel.tsx",
@@ -293,6 +484,24 @@
       "callee": "updateMetricsMode",
       "line": 107,
       "column": 13
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/permissions/PresetEditorModal.tsx",
+      "git_blob": "e8a9af3fc1da4f094dcdb8e379de3e25b33d15d5",
+      "callee": "usePermissions",
+      "line": 41,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/permissions/PresetListModal.tsx",
+      "git_blob": "71c60a879f26b9252f591ec4fdf02a279a9dffb6",
+      "callee": "usePermissions",
+      "line": 43,
+      "column": 23
     },
     {
       "owner": "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34",
@@ -332,12 +541,30 @@
     },
     {
       "owner": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+      "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "callee": "usePermissions",
+      "line": 652,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
       "target": "ui_components:community:frontend/src/services/policy-governance-api.ts#usePolicyGovernanceApi:usePolicyGovernanceApi:727",
       "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
       "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
       "callee": "usePolicyGovernanceApi",
       "line": 651,
       "column": 15
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/refinements/RefinementModal.tsx",
+      "git_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
+      "callee": "usePermissions",
+      "line": 971,
+      "column": 17
     },
     {
       "owner": "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
@@ -368,6 +595,15 @@
     },
     {
       "owner": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#refreshBoardPermissions:refreshBoardPermissions:45",
+      "path": "frontend/src/components/specs/SpecModal.tsx",
+      "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+      "callee": "refreshBoardPermissions",
+      "line": 1974,
+      "column": 37
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
       "target": "ui_components:community:frontend/src/hooks/useWorkspaceRevisions.ts#useWorkspaceRevisions:useWorkspaceRevisions:11",
       "path": "frontend/src/components/specs/SpecModal.tsx",
       "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
@@ -383,6 +619,15 @@
       "callee": "useCognitivePendingBadges",
       "line": 285,
       "column": 39
+    },
+    {
+      "owner": "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#refreshBoardPermissions:refreshBoardPermissions:45",
+      "path": "frontend/src/components/specs/SpecsPanel.tsx",
+      "git_blob": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+      "callee": "refreshBoardPermissions",
+      "line": 161,
+      "column": 37
     },
     {
       "owner": "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111",
@@ -403,6 +648,15 @@
       "column": 21
     },
     {
+      "owner": "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/components/stories/StoriesPanel.tsx",
+      "git_blob": "150b982b7f96bd3120757453049320897e95dc16",
+      "callee": "usePermissions",
+      "line": 79,
+      "column": 23
+    },
+    {
       "owner": "ui_components:community:frontend/src/hooks/useCandidateDecisions.ts#useCandidateDecisions:useCandidateDecisions:49",
       "target": "ui_components:community:frontend/src/services/candidate-decisions-api.ts#listCandidateDecisions:listCandidateDecisions:125",
       "path": "frontend/src/hooks/useCandidateDecisions.ts",
@@ -413,12 +667,39 @@
     },
     {
       "owner": "ui_components:community:frontend/src/hooks/useCognitivePendingBadges.ts#useCognitivePendingBadges:useCognitivePendingBadges:37",
+      "target": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "path": "frontend/src/hooks/useCognitivePendingBadges.ts",
+      "git_blob": "8694ccc35c3e764bf0a6a4f02215f96983e06c8d",
+      "callee": "usePermissions",
+      "line": 42,
+      "column": 23
+    },
+    {
+      "owner": "ui_components:community:frontend/src/hooks/useCognitivePendingBadges.ts#useCognitivePendingBadges:useCognitivePendingBadges:37",
       "target": "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322",
       "path": "frontend/src/hooks/useCognitivePendingBadges.ts",
       "git_blob": "8694ccc35c3e764bf0a6a4f02215f96983e06c8d",
       "callee": "getKGCognitivePendingBadges",
       "line": 76,
       "column": 5
+    },
+    {
+      "owner": "ui_components:community:frontend/src/hooks/usePermissions.ts#refreshBoardPermissions:refreshBoardPermissions:45",
+      "target": "tagged_local_functions:frontend/src/hooks/usePermissions.ts#fetchWithCache:78",
+      "path": "frontend/src/hooks/usePermissions.ts",
+      "git_blob": "963e024feafb00145a3e9b076396c579547f5bd8",
+      "callee": "fetchWithCache",
+      "line": 51,
+      "column": 26
+    },
+    {
+      "owner": "ui_components:community:frontend/src/hooks/usePermissions.ts#usePermissions:usePermissions:160",
+      "target": "tagged_local_functions:frontend/src/hooks/usePermissions.ts#fetchWithCache:78",
+      "path": "frontend/src/hooks/usePermissions.ts",
+      "git_blob": "963e024feafb00145a3e9b076396c579547f5bd8",
+      "callee": "fetchWithCache",
+      "line": 200,
+      "column": 7
     },
     {
       "owner": "ui_components:community:frontend/src/services/policy-governance-api.ts#usePolicyGovernanceApi:usePolicyGovernanceApi:727",
@@ -450,7 +731,8 @@
         "ui_components:community:frontend/src/hooks/useTermsAcceptance.ts#useTermsAcceptance:useTermsAcceptance:32",
         "ui_components:community:frontend/src/services/board-settings-api.ts#getBoardSettings:getBoardSettings:14",
         "ui_components:community:frontend/src/services/metrics-api.ts#getMetricsSummary:getMetricsSummary:50",
-        "ui_components:community:frontend/src/services/metrics-api.ts#updateMetricsMode:updateMetricsMode:55"
+        "ui_components:community:frontend/src/services/metrics-api.ts#updateMetricsMode:updateMetricsMode:55",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "DELETE:/api/v1/boards/{board_id}",
@@ -459,6 +741,7 @@
         "GET:/api/v1/boards/{board_id}/topics",
         "GET:/api/v1/kg/boards/{board_id}/events",
         "GET:/api/v1/kg/boards/{board_id}/events/poll",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/me/system-flags",
         "GET:/api/v1/metrics/local/summary",
         "POST:/api/v1/boards/{board_id}/runtime/activate",
@@ -525,9 +808,12 @@
       "jsx_consumers": [
         "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41"
       ],
-      "additional_call_consumers": [],
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
       "operations": [
         "GET:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}/revoke"
       ]
     },
@@ -554,6 +840,7 @@
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307": {
       "jsx_consumers": [],
       "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -570,6 +857,7 @@
         "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
         "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
         "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/guidelines/import",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
@@ -586,6 +874,7 @@
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651": {
       "jsx_consumers": [],
       "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -602,6 +891,7 @@
         "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
         "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
         "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/guidelines/import",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
@@ -625,6 +915,7 @@
         "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85"
       ],
       "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -645,6 +936,7 @@
         "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
         "GET:/api/v1/guidelines",
         "GET:/api/v1/guidelines/default-candidates",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/guidelines",
         "POST:/api/v1/boards/{board_id}/guidelines/import",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
@@ -692,6 +984,7 @@
         "ui_components:community:frontend/src/components/specs/MockupsTab.tsx#MockupsTab:MockupsTab:91"
       ],
       "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -728,6 +1021,7 @@
         "GET:/api/v1/ideations/{ideation_id}/snapshots/{version}",
         "GET:/api/v1/ideations/{subject_id}/validation-cycle",
         "GET:/api/v1/ideations/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/refinements/{refinement_id}/architecture",
         "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
         "GET:/api/v1/refinements/{refinement_id}/quality-assessments/current",
@@ -821,6 +1115,7 @@
         "ui_components:community:frontend/src/components/policy-compliance/usePolicyTransitionAuthority.ts#usePolicyTransitionAuthority:usePolicyTransitionAuthority:52",
         "ui_components:community:frontend/src/hooks/useWorkspaceRevisions.ts#useWorkspaceRevisions:useWorkspaceRevisions:11",
         "ui_components:community:frontend/src/services/learning-capture-api.ts#useLearningCaptureApi:useLearningCaptureApi:151",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -869,6 +1164,7 @@
         "GET:/api/v1/cards/{card_id}/regression-scenario-candidates",
         "GET:/api/v1/cards/{card_id}/seen",
         "GET:/api/v1/ideations/{ideation_id}/architecture",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/refinements/{refinement_id}/architecture",
         "GET:/api/v1/resource-gate/{entity_type}/{entity_id}",
         "GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources",
@@ -926,10 +1222,13 @@
       "jsx_consumers": [
         "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44"
       ],
-      "additional_call_consumers": [],
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
       "operations": [
         "GET:/api/v1/agents/board/{board_id}",
         "GET:/api/v1/boards/{board_id}/specs",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources",
         "GET:/api/v1/specs/{spec_id}",
         "POST:/api/v1/boards/{board_id}/cards"
@@ -943,7 +1242,8 @@
       "additional_call_consumers": [
         "ui_components:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts#useBoardDeliveryReadiness:useBoardDeliveryReadiness:11",
         "ui_components:community:frontend/src/hooks/useWorkspaceRevisions.ts#useWorkspaceRevisions:useWorkspaceRevisions:11",
-        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322"
+        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "GET:/api/v1/boards/{board_id}",
@@ -952,6 +1252,7 @@
         "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection",
         "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary",
         "GET:/api/v1/kg/cognitive-pending/badges",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/cards/{card_id}/move",
         "POST:/api/v1/workspace-revisions/query"
       ]
@@ -964,13 +1265,15 @@
         "ui_components:community:frontend/src/services/cognitive-readiness-api.ts#clearCognitiveSkip:clearCognitiveSkip:123",
         "ui_components:community:frontend/src/services/cognitive-readiness-api.ts#getReadinessItems:getReadinessItems:51",
         "ui_components:community:frontend/src/services/cognitive-readiness-api.ts#getReadinessMetrics:getReadinessMetrics:77",
-        "ui_components:community:frontend/src/services/cognitive-readiness-api.ts#recordCognitiveSkip:recordCognitiveSkip:99"
+        "ui_components:community:frontend/src/services/cognitive-readiness-api.ts#recordCognitiveSkip:recordCognitiveSkip:99",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "GET:/api/v1/cards/{card_id}",
         "GET:/api/v1/ideations/{ideation_id}",
         "GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
         "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/refinements/{refinement_id}",
         "GET:/api/v1/specs/{spec_id}",
         "GET:/api/v1/stories/{story_id}",
@@ -984,12 +1287,14 @@
         "ui_components:community:frontend/src/services/candidate-decisions-api.ts#listCandidateDecisions:listCandidateDecisions:125",
         "ui_components:community:frontend/src/services/candidate-decisions-api.ts#submitCandidateDecisionCommand:submitCandidateDecisionCommand:144",
         "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingItems:getKGCognitivePendingItems:228",
-        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGHealth:getKGHealth:159"
+        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGHealth:getKGHealth:159",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "GET:/api/v1/kg/cognitive-pending",
         "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
         "GET:/api/v1/kg/health",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command"
       ]
     },
@@ -1005,8 +1310,12 @@
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35": {
       "jsx_consumers": [],
-      "additional_call_consumers": [],
-      "operations": []
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
+      "operations": [
+        "GET:/api/v1/me/permissions"
+      ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28": {
       "jsx_consumers": [],
@@ -1017,12 +1326,15 @@
       "jsx_consumers": [
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91"
       ],
-      "additional_call_consumers": [],
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
       "operations": [
         "DELETE:/api/v1/agents/{agent_id}",
         "DELETE:/api/v1/agents/{agent_id}/boards/{board_id}",
         "GET:/api/v1/agents",
         "GET:/api/v1/agents/board/{board_id}",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/presets",
         "PATCH:/api/v1/agents/{agent_id}",
         "PATCH:/api/v1/agents/{agent_id}/boards/{board_id}",
@@ -1035,8 +1347,11 @@
       "jsx_consumers": [
         "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20"
       ],
-      "additional_call_consumers": [],
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
       "operations": [
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards"
       ]
     },
@@ -1049,10 +1364,14 @@
       ],
       "additional_call_consumers": [
         "ui_components:community:frontend/src/hooks/useKgLiveEvents.ts#useKgLiveEvents:useKgLiveEvents:227",
+        "ui_components:community:frontend/src/services/discovery-api.ts#executeIntent:executeIntent:117",
+        "ui_components:community:frontend/src/services/discovery-api.ts#listIntents:listIntents:68",
+        "ui_components:community:frontend/src/services/discovery-api.ts#listSelectorOptions:listSelectorOptions:93",
         "ui_components:community:frontend/src/services/import-export-api.ts#useImportExportApi:useImportExportApi:64",
         "ui_components:community:frontend/src/services/kg-health-api.ts#getKGHealth:getKGHealth:159",
         "ui_components:community:frontend/src/services/metrics-api.ts#getMetricsSummary:getMetricsSummary:50",
-        "ui_components:community:frontend/src/services/metrics-api.ts#updateMetricsMode:updateMetricsMode:55"
+        "ui_components:community:frontend/src/services/metrics-api.ts#updateMetricsMode:updateMetricsMode:55",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "DELETE:/api/v1/boards/{board_id}/design-system",
@@ -1069,10 +1388,13 @@
         "GET:/api/v1/design-systems/export",
         "GET:/api/v1/design-systems/{design_system_id}",
         "GET:/api/v1/design-systems/{design_system_id}/export",
+        "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+        "GET:/api/v1/discovery/intents",
         "GET:/api/v1/guidelines/default-candidates",
         "GET:/api/v1/kg/boards/{board_id}/events",
         "GET:/api/v1/kg/boards/{board_id}/events/poll",
         "GET:/api/v1/kg/health",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/metrics/local/summary",
         "GET:/api/v1/presets/export",
         "GET:/api/v1/presets/{preset_id}/export",
@@ -1086,6 +1408,7 @@
         "POST:/api/v1/default-board-configurations/{template_id}/design-system",
         "POST:/api/v1/design-systems",
         "POST:/api/v1/design-systems/import",
+        "POST:/api/v1/discovery/intents/{intent_id}/execute",
         "POST:/api/v1/metrics/settings",
         "POST:/api/v1/presets/import",
         "PUT:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}"
@@ -1105,8 +1428,11 @@
       "jsx_consumers": [
         "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31"
       ],
-      "additional_call_consumers": [],
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
       "operations": [
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/presets",
         "POST:/api/v1/presets/{preset_id}/clone",
         "PUT:/api/v1/presets/{preset_id}"
@@ -1117,13 +1443,15 @@
         "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34"
       ],
       "additional_call_consumers": [
-        "ui_components:community:frontend/src/services/import-export-api.ts#useImportExportApi:useImportExportApi:64"
+        "ui_components:community:frontend/src/services/import-export-api.ts#useImportExportApi:useImportExportApi:64",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "DELETE:/api/v1/presets/{preset_id}",
         "GET:/api/v1/default-board-config/export",
         "GET:/api/v1/design-systems/export",
         "GET:/api/v1/design-systems/{design_system_id}/export",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/presets",
         "GET:/api/v1/presets/export",
         "GET:/api/v1/presets/{preset_id}/export",
@@ -1205,6 +1533,7 @@
     "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636": {
       "jsx_consumers": [],
       "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -1221,6 +1550,7 @@
         "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
         "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
         "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/guidelines/import",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
         "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
@@ -1262,6 +1592,7 @@
         "ui_components:community:frontend/src/components/specs/MockupsTab.tsx#MockupsTab:MockupsTab:91"
       ],
       "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380",
         "ui_components:community:frontend/src/services/research-decisions-api.ts#createResearchDecisionsApi:createResearchDecisionsApi:131"
       ],
@@ -1296,6 +1627,7 @@
         "GET:/api/v1/ideations/{ideation_id}/quality-findings",
         "GET:/api/v1/ideations/{subject_id}/validation-cycle",
         "GET:/api/v1/ideations/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/refinements/{refinement_id}",
         "GET:/api/v1/refinements/{refinement_id}/architecture",
         "GET:/api/v1/refinements/{refinement_id}/history",
@@ -1356,11 +1688,13 @@
         "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65"
       ],
       "additional_call_consumers": [
-        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322"
+        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "GET:/api/v1/boards/{board_id}/refinements",
         "GET:/api/v1/kg/cognitive-pending/badges",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
         "POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}"
       ]
@@ -1449,6 +1783,7 @@
         "ui_components:community:frontend/src/components/policy-compliance/usePolicyTransitionAuthority.ts#usePolicyTransitionAuthority:usePolicyTransitionAuthority:52",
         "ui_components:community:frontend/src/hooks/useWorkspaceRevisions.ts#useWorkspaceRevisions:useWorkspaceRevisions:11",
         "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380"
       ],
       "operations": [
@@ -1500,6 +1835,7 @@
         "GET:/api/v1/ideations/{subject_id}/validation-cycle",
         "GET:/api/v1/ideations/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
         "GET:/api/v1/kg/cognitive-pending/badges",
+        "GET:/api/v1/me/permissions",
         "GET:/api/v1/refinements/{refinement_id}",
         "GET:/api/v1/refinements/{refinement_id}/architecture",
         "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
@@ -1575,7 +1911,8 @@
       ],
       "additional_call_consumers": [
         "ui_components:community:frontend/src/hooks/useWorkspaceRevisions.ts#useWorkspaceRevisions:useWorkspaceRevisions:11",
-        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322"
+        "ui_components:community:frontend/src/services/kg-health-api.ts#getKGCognitivePendingBadges:getKGCognitivePendingBadges:322",
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
       ],
       "operations": [
         "GET:/api/v1/boards/{board_id}",
@@ -1583,6 +1920,7 @@
         "GET:/api/v1/boards/{board_id}/refinements",
         "GET:/api/v1/boards/{board_id}/specs",
         "GET:/api/v1/kg/cognitive-pending/badges",
+        "GET:/api/v1/me/permissions",
         "POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
         "POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}",
         "POST:/api/v1/workspace-revisions/query"
@@ -1605,11 +1943,14 @@
       "jsx_consumers": [
         "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75"
       ],
-      "additional_call_consumers": [],
+      "additional_call_consumers": [
+        "ui_components:community:frontend/src/services/permissions-api.ts#getMyPermissions:getMyPermissions:21"
+      ],
       "operations": [
         "DELETE:/api/v1/topics/{topic_id}",
         "GET:/api/v1/boards/{board_id}/stories",
         "GET:/api/v1/boards/{board_id}/topics",
+        "GET:/api/v1/me/permissions",
         "PATCH:/api/v1/topics/{topic_id}",
         "POST:/api/v1/boards/{board_id}/topics",
         "POST:/api/v1/topics/{source_topic_id}/merge"
@@ -1650,5 +1991,104 @@
       "additional_call_consumers": [],
       "operations": []
     }
-  }
+  },
+  "unlinked_consumers": {
+    "ui_components:community:frontend/src/components/code-traceability/CardProgressHistory.tsx#CardProgressHistory:CardProgressHistory:6": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence"
+    ],
+    "ui_components:community:frontend/src/components/code-traceability/CardProgressPanel.tsx#CardProgressPanel:CardProgressPanel:9": [
+      "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence"
+    ],
+    "ui_components:community:frontend/src/components/code-traceability/CardResumePanel.tsx#CardResumePanel:CardResumePanel:8": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence"
+    ],
+    "ui_components:community:frontend/src/components/code-traceability/DeliverySummaryPanel.tsx#DeliverySummaryPanel:DeliverySummaryPanel:19": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-summary"
+    ],
+    "ui_components:community:frontend/src/components/guided-help/telemetry.ts#<module>::1": [
+      "POST:/api/v1/metrics/local/events"
+    ],
+    "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20": [
+      "DELETE:/api/v1/boards/{board_id}/shares/{share_id}",
+      "GET:/api/v1/boards/{board_id}/shares",
+      "PATCH:/api/v1/boards/{board_id}/shares/{share_id}",
+      "POST:/api/v1/boards/{board_id}/shares"
+    ],
+    "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115": [
+      "GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
+      "GET:/api/v1/refinements/{refinement_id}/quality-assessments/current",
+      "GET:/api/v1/specs/{spec_id}/quality-assessments/current"
+    ],
+    "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#ArchitectureCandidatesPanel:ArchitectureCandidatesPanel:67": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates"
+    ],
+    "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#CandidateDetails::27": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates"
+    ],
+    "ui_components:community:frontend/src/services/board-settings-api.ts#patchBoardSettings:patchBoardSettings:28": [
+      "PATCH:/api/v1/boards/{board_id}"
+    ],
+    "ui_components:community:frontend/src/services/discovery-api.ts#<module>::1": [
+      "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "GET:/api/v1/discovery/intents",
+      "POST:/api/v1/discovery/intents/{intent_id}/execute"
+    ],
+    "ui_components:community:frontend/src/services/discovery-api.ts#listSavedSearches:listSavedSearches:72": [
+      "GET:/api/v1/discovery/boards/{board_id}/saved-searches"
+    ],
+    "ui_components:community:frontend/src/services/discovery-api.ts#listSearchHistory:listSearchHistory:76": [
+      "GET:/api/v1/discovery/boards/{board_id}/search-history"
+    ],
+    "ui_components:community:frontend/src/services/metrics-api.ts#exportLocalMetrics:exportLocalMetrics:81": [
+      "POST:/api/v1/metrics/local/export"
+    ],
+    "ui_components:community:frontend/src/services/metrics-api.ts#purgeLocalMetrics:purgeLocalMetrics:86": [
+      "DELETE:/api/v1/metrics/local"
+    ],
+    "ui_components:community:frontend/src/services/policy-governance-api.ts#<module>::1": [
+      "GET:/api/v1/boards/{board_id}/guidelines/export",
+      "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}",
+      "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items",
+      "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+      "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}",
+      "GET:/api/v1/boards/{board_id}/policy-waivers",
+      "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+      "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+      "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments",
+      "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current",
+      "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
+      "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
+      "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "POST:/api/v1/boards/{board_id}/guidelines/import",
+      "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
+      "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+      "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire",
+      "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+      "POST:/api/v1/boards/{board_id}/policy-waivers",
+      "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate",
+      "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+      "POST:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke"
+    ],
+    "ui_components:community:frontend/src/services/research-decisions-api.ts#<module>::1": [
+      "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+      "GET:/api/v1/refinements/{refinement_id}/research-decisions/head",
+      "POST:/api/v1/refinements/{refinement_id}/research-decisions"
+    ]
+  },
+  "operations_without_entrypoints": [
+    "DELETE:/api/v1/boards/{board_id}/shares/{share_id}",
+    "DELETE:/api/v1/metrics/local",
+    "GET:/api/v1/boards/{board_id}/shares",
+    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates",
+    "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+    "GET:/api/v1/discovery/boards/{board_id}/search-history",
+    "PATCH:/api/v1/boards/{board_id}/shares/{share_id}",
+    "POST:/api/v1/boards/{board_id}/shares",
+    "POST:/api/v1/metrics/local/events",
+    "POST:/api/v1/metrics/local/export"
+  ]
 }

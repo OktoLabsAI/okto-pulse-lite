@@ -8900,12 +8900,21 @@ retains its transport calls.
 The CI check regenerates both sets of bindings from the pinned sources.
 
 The tagged renderer audit follows JSX, registered render slots and
-type-resolved function calls from 51 UI entrypoints. Thirty-five
-entrypoints connect 131 source consumers to 309 registered REST
-operations. The audit recorded 47 entrypoint-to-consumer paths through
-local functions beyond the JSX paths. For example, `App` calls
-`useTermsAcceptance`, which reads `GET /api/v1/me/system-flags`. The
-source dependency report complements the installed runtime captures.
+type-resolved function calls from 51 UI entrypoints. Thirty-six
+entrypoints connect 135 source consumers to 313 registered REST
+operations. The call paths include the Knowledge Graph's Discovery
+intent and selector requests and the permissions request delegated
+through `fetchWithCache`. The 17 consumers without a path in this
+graph account for the other 10 operations and include duplicate
+module-level bindings for already connected operations. The standalone
+portal adapter sets its Board-sharing slot to `null`. The other
+unconnected operations concern Architecture Candidates, saved searches,
+search history, local metrics export, purge and guided help telemetry.
+
+All 65 focused Lite frontend tests passed across Discovery, permissions
+refresh, Board sharing, Architecture Candidates, metrics settings and
+guided help telemetry. These are component and hook tests. The source
+dependency report complements the installed runtime captures.
 [Tagged UI entrypoint REST dependencies](inventory/r5-tagged-ui-rest-entrypoints.json).
 The regeneration now uses OpenAPI served by the current installed Lite wheel.
 All 463 registered Lite operations and 324 operations with frontend consumers
