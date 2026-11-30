@@ -11,9 +11,9 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
-from verify_lite_standard_qualification import observe_junit
+from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
 EVIDENCE = Path("inventory/r5-agent-board-admin-rest-replay.json")
@@ -95,6 +95,36 @@ def administration_cases(raw, identifiers, *, lite, normalize):
     }
 
 
+def verify_qualified_admin_tests(root, report):
+    qualified = report.get("qualified_tests")
+    if qualified:
+        for proof in qualified["runners"].values():
+            verify_file(root, proof)
+        plan = verify_replayed_test_plan(root, qualified["selection"], report["lite_source_commit"], report["lite_wheel"],
+                                         selector_key="suites")
+        if plan.keys() != report["tests"].keys() or qualified["test_suites"].keys() != plan.keys():
+            raise ValueError("The Agent administration test replay missed an original suite")
+        capture = json.loads(verify_file(root, qualified["capture"]).read_bytes())
+        if capture["exit"] != 0 or capture["suite"] != [path.removeprefix("tests/") for path in plan["installed"]]:
+            raise ValueError("The installed Agent administration observer used different selectors")
+    else:
+        plan = {}
+    test_proofs = qualified["test_suites"] if qualified else report["tests"]
+    for name, proof in test_proofs.items():
+        outcomes = observe_junit(verify_file(root, proof["junit"]))
+        if Counter(outcome for result in outcomes.values() for outcome in result) != {"passed": report["tests"][name]["passed"]}:
+            raise ValueError(f"Agent administration test results differ for {name}")
+        if not qualified:
+            continue
+        verify_file(root, proof["log"])
+        modules = {junit_identity(selector.partition("::")[0])[0] for selector in plan[name]}
+        if ({module for module, _ in outcomes} != modules
+                or verify_file(root, proof["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+            raise ValueError(f"The Agent administration test replay changed the {name} selection")
+        if name == "source_origin" and set(outcomes) != {junit_identity(selector) for selector in plan[name]}:
+            raise ValueError("The Agent administration source origin witness changed")
+
+
 def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_artifacts):
     report = json.loads((root / EVIDENCE).read_bytes())
     preceding = json.loads((root / "inventory/r5-card-spec-native-rest-replay.json").read_bytes())
@@ -135,6 +165,7 @@ def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_
     if verify_artifacts:
         for artifact in (report["lite_wheel"], *report["tagged_wheels"].values(), *report["runners"]):
             verify_file(root, artifact)
+        verify_qualified_admin_tests(root, report)
         for edition, artifacts in report["observations"].items():
             raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
             ids = json.loads(verify_file(root, artifacts["ids"]).read_bytes())
@@ -150,10 +181,6 @@ def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_
             expected = AUTHENTICATION if edition == "lite" else {}
             if auth != expected or any(raw[name]["status"] != status for name, status in expected.items()):
                 raise ValueError(f"Agent key lifecycle outcomes differ in {edition}")
-        for name, proof in report["tests"].items():
-            outcomes = observe_junit(verify_file(root, proof["junit"]))
-            if Counter(outcome for result in outcomes.values() for outcome in result) != {"passed": proof["passed"]}:
-                raise ValueError(f"Agent administration test results differ for {name}")
         for name, observation in recovery.items():
             if json.loads(verify_file(root, observation["capture"]).read_bytes()) != observation["result"]:
                 raise ValueError(f"Recorded Board Graph recovery differs: {name}")

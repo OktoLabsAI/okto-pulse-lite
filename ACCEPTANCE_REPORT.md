@@ -338,6 +338,11 @@ source tests passed. The six historical scripts retain their original
 SHA-256 digests in Git.
 [Card and Spec replay](inventory/r5-card-spec-native-rest-replay.json).
 
+The Agent and Board administration suite reproduced 65 installed test
+passes and the source checkout origin test. The seven original runner
+digests are verified in Git. The paired HTTP observations remain open.
+[Agent and Board administration replay](inventory/r5-agent-board-admin-rest-replay.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

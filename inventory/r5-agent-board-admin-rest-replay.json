@@ -448,5 +448,55 @@
       "status": 200,
       "response_sha256": "27ea6af75621503c474ef4fcb44804640ccef3a754cf69782ea6e3b3e25f9466"
     }
+  },
+  "qualified_tests": {
+    "selection": {
+      "path": "inventory/evidence/agent-admin-test-replay/selection.json",
+      "sha256": "f1075e3c7a9b1dad91c4a0367a4341fa019b2b8acbce70d328d68341b546b8b8"
+    },
+    "capture": {
+      "path": "inventory/evidence/agent-admin-test-replay/installed-capture.json",
+      "sha256": "7af0439a026582c59bfa5db60e1c433d0042be7456e2e208f2d62cbed0572db9"
+    },
+    "runners": {
+      "observe-installed.py": {
+        "path": "inventory/evidence/agent-admin-test-replay/observe-installed.py",
+        "sha256": "6d6b8d1be8cfd09359273c9f31ff807de9ff82b430469fbff047c7cf751d561d"
+      },
+      "run-source.py": {
+        "path": "inventory/evidence/agent-admin-test-replay/run-source.py",
+        "sha256": "079b1ce64aa53c0d2b4c05bd63bc31ee5357ba94dc8a6b11b6bebdea40ce3a24"
+      }
+    },
+    "test_suites": {
+      "installed": {
+        "junit": {
+          "path": "inventory/evidence/agent-admin-test-replay/installed-junit.xml",
+          "sha256": "73f383f1b347712f227f834f5672c5118a930b8c115089499dd4f382a010d03e"
+        },
+        "log": {
+          "path": "inventory/evidence/agent-admin-test-replay/installed.log",
+          "sha256": "cd7cb867492db6c299f042e2808bfd26a9ed0ddfe5e6b00ba2a5307ef1b32e75"
+        },
+        "terminal": {
+          "path": "inventory/evidence/agent-admin-test-replay/installed-exit.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "source_origin": {
+        "junit": {
+          "path": "inventory/evidence/agent-admin-test-replay/source_origin-junit.xml",
+          "sha256": "58b20ae3b8966fd0006067396eefd481e7b2811f5631f3f790260d752eb24cd0"
+        },
+        "log": {
+          "path": "inventory/evidence/agent-admin-test-replay/source_origin.log",
+          "sha256": "dc381cb895d467fee537e3527f55cd81e4ee1f077b4703cfe92f7558ef226205"
+        },
+        "terminal": {
+          "path": "inventory/evidence/agent-admin-test-replay/source_origin-exit.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    }
   }
 }

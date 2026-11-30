@@ -1,0 +1,120 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\preset-runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\preset-runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_agent_self_profile_rest.py",
+    "test_native_agent_authentication.py",
+    "test_agent_mentions_rest.py",
+    "test_agent_card_dependencies_rest.py",
+    "test_admin_namespace_rest_permission_projection.py",
+    "test_ska_permission_lineage_adapter.py",
+    "test_permission_preset_reconciliation_adapter.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_agent_card_dependencies_rest::test_agent_card_dependencies_match_native_and_stay_on_assigned_board": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies",
+        "status": 401,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies",
+        "status": 404,
+        "module": "pulse_lite.api.boards",
+        "requests": 4
+      }
+    ],
+    "test_agent_mentions_rest::test_agent_mentions_rest_matches_native_and_serializes_seen_replay": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/me/mentions",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 5
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/me/mentions",
+        "status": 401,
+        "module": "pulse_lite.api.me",
+        "requests": 3
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/me/mentions",
+        "status": 404,
+        "module": "pulse_lite.api.me",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/me/mentions/summary",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/me/mentions/summary",
+        "status": 404,
+        "module": "pulse_lite.api.me",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/me/mentions/seen",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/me/mentions/seen",
+        "status": 404,
+        "module": "pulse_lite.api.me",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/me/mentions/seen",
+        "status": 422,
+        "module": "pulse_lite.api.me",
+        "requests": 2
+      }
+    ],
+    "test_agent_self_profile_rest::test_agent_self_profile_preserves_native_fields_and_authentication": [
+      {
+        "operation": "GET:/api/v1/me/agent-profile",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/me/agent-profile",
+        "status": 401,
+        "module": "pulse_lite.api.me",
+        "requests": 3
+      },
+      {
+        "operation": "PATCH:/api/v1/me/agent-profile",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 5
+      },
+      {
+        "operation": "PATCH:/api/v1/me/agent-profile",
+        "status": 401,
+        "module": "pulse_lite.api.me",
+        "requests": 3
+      },
+      {
+        "operation": "PATCH:/api/v1/me/agent-profile",
+        "status": 422,
+        "module": "pulse_lite.api.me",
+        "requests": 4
+      }
+    ]
+  }
+}
