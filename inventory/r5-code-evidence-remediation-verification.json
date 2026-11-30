@@ -9,7 +9,7 @@
   "fixture_setup": "Two independent copies of the prior disposable fixture. SHA-256 matched before either replay.",
   "fixture_report": "inventory/r5-code-evidence-skip-restart-verification.json",
   "replay": {
-    "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/replay.py",
+    "path": "inventory/evidence/code-evidence-remediation-replay/historical/guidance.py",
     "sha256": "e5fa321b705788d26f1558aade98d007ecdd8c3e672128145e13296e249b9195"
   },
   "before": {
@@ -334,6 +334,96 @@
     "runner": {
       "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/pytest_current.py",
       "sha256": "b02d8a243061194c550cc6b44fbb2965531fb75cd0c48cdb78a3272d35ea3d52"
+    }
+  },
+  "qualified_replay": {
+    "runs": {
+      "before": {
+        "wheel_path": "dist/historical/09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "raw_report": {
+          "path": "inventory/evidence/code-evidence-remediation-replay/before.json",
+          "sha256": "0a654da18e4dc3b4cef4b3048dbd0805c9b3f2b0f09e35b23455ee3863da9239"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-remediation-replay/before.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-remediation-replay/before.stdout",
+          "sha256": "8a3f014fa47bea999bc11e6fcd4506c37a429b0d0601451c480f9f93e160d554"
+        }
+      },
+      "after": {
+        "wheel_path": "dist/historical/47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "raw_report": {
+          "path": "inventory/evidence/code-evidence-remediation-replay/after.json",
+          "sha256": "8cf8989b26d42fd1413ae46e655e055b70a40c2ae600b088897c5c755e6f5812"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-remediation-replay/after.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-remediation-replay/after.stdout",
+          "sha256": "3d4d06fec1dce94e364d7be157e0f8bd27f0eacad1de6f11a46e249d625938e1"
+        }
+      }
+    },
+    "fixture_db": {
+      "path": "inventory/evidence/code-evidence-remediation-replay/fixture.sqlite.gz",
+      "sha256": "d4242396d18a803cda81dbe886aeeb0770d5306e74ceb1ad13f2522a7a52945a"
+    },
+    "fixture_fingerprints": {
+      "path": "inventory/evidence/code-evidence-remediation-replay/fixture-fingerprints.json",
+      "sha256": "c4936d29aa9745498720b00153a647ced897ab650fa06e97fabe64787dc4d349"
+    },
+    "clone_runner": {
+      "path": "inventory/evidence/code-evidence-remediation-replay/clone-fixture.py",
+      "sha256": "f072b76995c10f0b92c9a8cd5520b20d58803e9e48dd169799dc9d46fa27a3e8"
+    },
+    "source_compare": {
+      "path": "inventory/evidence/code-evidence-remediation-replay/pinned-source.json",
+      "sha256": "ca7848ac3036fde436bfd57e652ee7421dcb22473e8bb2745288ba57d48c9155"
+    },
+    "source_tests": {
+      "junit": {
+        "path": "inventory/evidence/code-evidence-remediation-replay/source.xml",
+        "sha256": "b84b7a29d4d40eef5c0e694b7fce707a0caed208f3e211ee6cd2b569d1f81ebb"
+      },
+      "log": {
+        "path": "inventory/evidence/code-evidence-remediation-replay/source.stdout",
+        "sha256": "69b15c7d3ab1777afc1262b0e9c9819f7d2690a139055d1662e2dd0f55625cb8"
+      },
+      "terminal": {
+        "path": "inventory/evidence/code-evidence-remediation-replay/source.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "runner": {
+        "path": "inventory/evidence/code-evidence-remediation-replay/source-cases.py",
+        "sha256": "def956bc86014077a85642f82eb904278e144da9fe16cb3023e76ee168587d48"
+      },
+      "sources": [
+        {
+          "path": "tests/test_lite_code_evidence_remediation.py",
+          "commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+          "sha256_lf": "eb9eff6c240b35913787c75f2ffa0ab8748076bd3558c6cf7a05ed9fe65eade8"
+        },
+        {
+          "path": "tests/test_code_traceability_rest.py",
+          "commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+          "sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b"
+        },
+        {
+          "path": "tests/test_spec_planning_code_evidence_parity.py",
+          "commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+          "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+        },
+        {
+          "path": "tests/test_spec_validation_lifecycle_gate.py",
+          "commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+          "sha256_lf": "7c3a9cfdc4c8f1200dca45b9f57c586afc5b98d7bf5b7d6d574f768efde8cebf"
+        }
+      ]
     }
   }
 }

@@ -7,6 +7,7 @@ import ast
 from collections import Counter, defaultdict
 import csv
 from datetime import datetime, timezone
+from gzip import decompress
 from hashlib import file_digest, sha256
 from itertools import groupby
 import json
@@ -1960,28 +1961,80 @@ def verify_code_evidence_remediation(root: Path, entries: dict, *, verify_artifa
                      "pulse_lite/inbound/lite_mcp_transition.py"],
     })
     if verify_artifacts:
+        fresh = report.get("qualified_replay")
+        wheel_contents = {}
+        if fresh:
+            require_fields("Code Evidence fixture lineage", report, {"fixture_report": CODE_EVIDENCE_SKIP_RESTART.as_posix()})
+            policy = json.loads((root / CODE_EVIDENCE_SKIP_RESTART).read_bytes())
+            policy_capture = policy["qualified_replay"]["runs"]["policy"]["observations"]
+            policy_observed = json.loads(verify_file(root, policy_capture).read_bytes())
+            fixture = decompress(verify_file(root, fresh["fixture_db"]).read_bytes())
+            fingerprint = sha256(fixture).hexdigest()
+            fingerprints = json.loads(verify_file(root, fresh["fixture_fingerprints"]).read_bytes())
+            if not fixture.startswith(b"SQLite format 3\0") or fingerprints != {
+                "initial_database_sha256": fingerprint,
+                "copies_before_launch": dict.fromkeys(("before", "after"), fingerprint),
+            }:
+                raise ValueError("Code Evidence wheels did not start from the same disposable fixture")
+            verify_file(root, fresh["clone_runner"])
         for label in ("before", "after"):
             run = report[label]
             wheel = run["wheel"]
-            verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
-            observe = json.loads(verify_file(root, run["raw_report"]).read_bytes())
-            if observe != run["observations"] or verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+            proof = fresh["runs"][label] if fresh else run
+            wheel_path = proof["wheel_path"] if fresh else wheel["path"]
+            artifact = verify_file(root, {"path": wheel_path, "sha256": wheel["wheel_sha256"]})
+            observed = json.loads(verify_file(root, proof["raw_report"]).read_bytes())
+            if fresh:
+                observed = restore_code_evidence_fixture_ids(policy, policy_observed, observed)
+                with ZipFile(artifact) as archive:
+                    wheel_contents[label] = {
+                        name: sha256(archive.read(name)).hexdigest() for name in archive.namelist()
+                        if not name.endswith(".dist-info/RECORD")
+                    }
+            if observed != run["observations"] or verify_file(root, proof["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
                 raise ValueError(f"The Code Evidence replay disagrees for {label}")
-            verify_file(root, run["log"])
+            verify_file(root, proof["log"])
+        if fresh:
+            before, after = wheel_contents["before"], wheel_contents["after"]
+            common = before.keys() & after.keys()
+            unchanged = {name for name in common if before[name] == after[name]}
+            actual_delta = {
+                "added": sorted(after.keys() - before.keys()), "removed": sorted(before.keys() - after.keys()),
+                "modified": sorted(common - unchanged), "unchanged": len(unchanged),
+                "unchanged_frontend_members": sum(name.startswith("pulse_lite/frontend_dist/") for name in unchanged),
+            }
+            if report["delta"] != actual_delta:
+                raise ValueError("The recovered Code Evidence wheel delta differs from the recorded package comparison")
+        else:
+            verify_file(root, report["fixture_database"])
         verify_file(root, report["replay"])
-        verify_file(root, report["fixture_database"])
-        source = json.loads(verify_file(root, report["source_compare"]).read_bytes())
+        source = json.loads(verify_file(root, (fresh or report)["source_compare"]).read_bytes())
         require_fields("Current pinned file comparison", source, {
             "candidate_commit": report["source_commit"], "pinned_git_files": 5338,
             "keep_files_requiring_review": [], "stale_file_review_ids": [],
             "m01_files_requiring_review_beyond_namespace_rewrite": [],
         })
         tests = report["source_tests"]
-        artifacts = {key: verify_file(root, item) for key, item in tests.items() if key != "passed"}
+        if fresh:
+            test_proof = fresh["source_tests"]
+            artifacts = {key: verify_file(root, test_proof[key]) for key in ("junit", "terminal", "log", "runner")}
+            expected_sources = {
+                "tests/test_lite_code_evidence_remediation.py", "tests/test_code_traceability_rest.py",
+                "tests/test_spec_planning_code_evidence_parity.py", "tests/test_spec_validation_lifecycle_gate.py",
+            }
+            same_ids("Code Evidence remediation test sources", (item["path"] for item in test_proof["sources"]), expected_sources)
+            for item in test_proof["sources"]:
+                require_fields("Code Evidence remediation test commit", item, {"commit": report["source_commit"]})
+                verify_replay_source(root, item)
+        else:
+            artifacts = {key: verify_file(root, item) for key, item in tests.items() if key != "passed"}
         outcomes = observe_junit(artifacts["junit"])
         if (len(outcomes) != tests["passed"] or any(outcome != ["passed"] for outcome in outcomes.values())
                 or artifacts["terminal"].read_text(encoding="utf-8-sig").strip() != "0"):
             raise ValueError("The Code Evidence source tests disagree")
+        if fresh:
+            wanted = {path.removesuffix(".py").replace("/", ".") for path in expected_sources}
+            same_ids("Code Evidence remediation JUnit modules", {".".join(owner.split(".")[:2]) for owner, _ in outcomes}, wanted)
     return {"rest_actions_executed": len(rest_routes), "mcp_tool_count": len(updated["tool_names"]),
             "source_tests": report["source_tests"]["passed"]}
 

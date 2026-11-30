@@ -7330,6 +7330,9 @@ contains one new adapter module and three changed modules, with no
 members removed and all 80 embedded frontend members byte-identical.
 The pinned-file comparison found no new unreviewed source deltas.
 All 42 focused Python cases passed.
+Fresh installations of both pinned wheels reproduced the comparison
+from identical disposable database copies. Both REST actions led to an
+accepted transition, and all 42 focused tests passed again.
 [Installed comparison and test results](inventory/r5-code-evidence-remediation-verification.json).
 
 ### Design System dialog and form focus

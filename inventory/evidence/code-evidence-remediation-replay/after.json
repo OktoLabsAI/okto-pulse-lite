@@ -1,0 +1,147 @@
+{
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1031d2d281c5ca4ee53e8513728b3ceff272a4eb8faf894b4a0b41c8215166f3",
+    "wheel_sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5",
+    "installed_member_count": 1489
+  },
+  "initial_coverage": {
+    "total": 1,
+    "linked": 0,
+    "dispositioned": 0,
+    "pending": 1,
+    "pending_ids": [
+      "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+    ],
+    "coverage_pct": 0.0,
+    "skipped": false
+  },
+  "rest_error": {
+    "code": "code_evidence_disposition_required",
+    "message": "Every active inherited Evidence needs a link or final disposition.",
+    "details": {
+      "evidence_pending_ids": [
+        "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+      ],
+      "evidence_disposition_coverage_pct": 0.0,
+      "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132",
+      "gate_phases": [
+        "spec_evidence_disposition"
+      ],
+      "blockers": [
+        {
+          "code": "code_evidence_disposition_required",
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "blocking": true,
+          "details": {
+            "evidence_pending_ids": [
+              "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+            ],
+            "evidence_disposition_coverage_pct": 0.0,
+            "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+          },
+          "remediation": [
+            {
+              "action": "link_evidence_or_set_final_disposition",
+              "tool": null,
+              "ui": "Code Evidence Matrix",
+              "rest_actions": [
+                {
+                  "method": "POST",
+                  "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+                },
+                {
+                  "method": "PUT",
+                  "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "remediation": [
+      {
+        "action": "link_evidence_or_set_final_disposition",
+        "tool": null,
+        "ui": "Code Evidence Matrix",
+        "rest_actions": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+          }
+        ]
+      }
+    ]
+  },
+  "mcp_error": {
+    "code": "POLICY_BLOCKED",
+    "message": "Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+    "details": {
+      "remediation": {
+        "action": "link_evidence_or_set_final_disposition",
+        "tool": null,
+        "ui": "Code Evidence Matrix",
+        "rest_actions": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+          }
+        ]
+      },
+      "reason": "code_evidence_disposition_required"
+    },
+    "retryable": false
+  },
+  "guide_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+  "tool_names": [
+    "pulse_card_save",
+    "pulse_criterion_save",
+    "pulse_decision_save",
+    "pulse_discovery_save",
+    "pulse_knowledge_propose",
+    "pulse_knowledge_search",
+    "pulse_list",
+    "pulse_message_post",
+    "pulse_next",
+    "pulse_project_save",
+    "pulse_read",
+    "pulse_relation_save",
+    "pulse_report_progress",
+    "pulse_requirement_save",
+    "pulse_resource_save",
+    "pulse_retire",
+    "pulse_scenario_save",
+    "pulse_spec_save",
+    "pulse_transition"
+  ],
+  "after_link": {
+    "total": 1,
+    "linked": 1,
+    "dispositioned": 0,
+    "pending": 0,
+    "pending_ids": [],
+    "coverage_pct": 100.0,
+    "skipped": false
+  },
+  "after_disposition": {
+    "total": 1,
+    "linked": 0,
+    "dispositioned": 1,
+    "pending": 0,
+    "pending_ids": [],
+    "coverage_pct": 100.0,
+    "skipped": false
+  },
+  "accepted_state": "review"
+}
