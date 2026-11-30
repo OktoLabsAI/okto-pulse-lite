@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 
 from verify_lite_standard_followups import require, verify_file
 
@@ -52,9 +53,29 @@ def verify_bug_learning_board_policy(root, gates, entries, *, verify_artifacts):
     case_count = sum(len(cases) for cases in EXPECTED_CASES.values())
     require(report["cases_per_edition"] == case_count, "Bug Learning replay has the wrong case count")
     if verify_artifacts:
-        for proof in (*report["runners"], *report["tagged_wheels"].values(), report["lite_wheel"]):
+        fresh = report.get("qualified_replay")
+        runners = fresh["runners"] if fresh else report["runners"]
+        for proof in (*runners, *report["tagged_wheels"].values(), report["lite_wheel"]):
             verify_file(root, proof)
-        for edition, phases in report["captures"].items():
+        captures = report["captures"]
+        if fresh:
+            require([proof["sha256"] for proof in runners[:2]] == [proof["sha256"] for proof in report["runners"]],
+                    "Bug Learning replay historical runner checksums differ")
+            require(fresh["editions"].keys() == captures.keys(), "Bug Learning replay must cover both editions")
+            captures = {edition: run["captures"] for edition, run in fresh["editions"].items()}
+            for edition, run in fresh["editions"].items():
+                require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed Bug Learning replay exited unsuccessfully in {edition}")
+                verify_file(root, run["log"])
+                pids = set()
+                for artifact in run["process_logs"]:
+                    log = verify_file(root, artifact).read_bytes()
+                    started = set(re.findall(rb"Started server process \[(\d+)\]", log))
+                    stopped = set(re.findall(rb"Finished server process \[(\d+)\]", log))
+                    require(len(started) == 1 and started == stopped, f"Bug Learning server did not shut down in {edition}")
+                    pids.update(started)
+                require(len(run["process_logs"]) == len(pids) == 2, f"Bug Learning replay missed a restart in {edition}")
+        for edition, phases in captures.items():
             require(set(phases) == set(EXPECTED_CASES), f"Bug Learning capture phases changed for {edition}")
             for phase, proof in phases.items():
                 raw = json.loads(verify_file(root, proof).read_bytes())

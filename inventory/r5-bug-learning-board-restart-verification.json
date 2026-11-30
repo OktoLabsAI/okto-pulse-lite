@@ -196,5 +196,91 @@
       }
     }
   },
-  "a16_status": "PARTIAL"
+  "a16_status": "PARTIAL",
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/hold.py",
+        "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+      },
+      {
+        "path": "inventory/evidence/bug-learning-board-replay/historical/replay.py",
+        "sha256": "cc1ef3045b99c28a786b16525aa54ad656ddb67504d45624be43d03792fb1dfe"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      },
+      {
+        "path": "inventory/evidence/bug-learning-board-replay/local/hold.py",
+        "sha256": "4cdcae3b92854691358334d476ff0eb6af570f2bc845cbcb956007cdf846f418"
+      },
+      {
+        "path": "inventory/evidence/bug-learning-board-replay/local/verify.py",
+        "sha256": "4ed2ae99d3cd134eade9c8ad6315b7374300279454a4afdebc67b2aef84907d3"
+      }
+    ],
+    "editions": {
+      "tagged": {
+        "captures": {
+          "before": {
+            "path": "inventory/evidence/bug-learning-board-replay/tagged-before.json",
+            "sha256": "27c3dff850791082327a00b063b2c649b6603bcffb234ad56cb11cee10d377e2"
+          },
+          "restart": {
+            "path": "inventory/evidence/bug-learning-board-replay/tagged-restart.json",
+            "sha256": "9e19679867f08e8726a014c1e1ff950e5d5912b9006711974cb439743c16aee5"
+          }
+        },
+        "terminal": {
+          "path": "inventory/evidence/bug-learning-board-replay/tagged.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/bug-learning-board-replay/tagged.stdout",
+          "sha256": "cab719d2d4e1b16a664390b621fa6a8544b6e9fe994230696948257e0d797d14"
+        },
+        "process_logs": [
+          {
+            "path": "inventory/evidence/bug-learning-board-replay/tagged-serve-1.stdout",
+            "sha256": "53f921648c9b12e8e2d5f2f52dd3835109b4f1babd5604baf449f37895f1e1a4"
+          },
+          {
+            "path": "inventory/evidence/bug-learning-board-replay/tagged-serve-2.stdout",
+            "sha256": "c443d742ca1570153e6ac85d49a3f9dfdcb9fa5f877bed6b01fa57f527f81e7b"
+          }
+        ]
+      },
+      "lite": {
+        "captures": {
+          "before": {
+            "path": "inventory/evidence/bug-learning-board-replay/lite-before.json",
+            "sha256": "2debbc961d0e7f07846fd272c155009c8a6d16f3eeb425ae32cbc49a387d17c9"
+          },
+          "restart": {
+            "path": "inventory/evidence/bug-learning-board-replay/lite-restart.json",
+            "sha256": "e075acd1789e6b271226ad2ce34d6feea211f8b9f977a1076cd4422fc9c9b984"
+          }
+        },
+        "terminal": {
+          "path": "inventory/evidence/bug-learning-board-replay/lite.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/bug-learning-board-replay/lite.stdout",
+          "sha256": "fc9d0c9bcc624e3aaa0b550a7d32ab797aa6b4d6a85b9f2098c0fb03db3d6021"
+        },
+        "process_logs": [
+          {
+            "path": "inventory/evidence/bug-learning-board-replay/lite-serve-1.stdout",
+            "sha256": "5c6014ffcd705a6f7ce4750f23a49a4e9675cceda86c03e7f00e9d8fee016939"
+          },
+          {
+            "path": "inventory/evidence/bug-learning-board-replay/lite-serve-2.stdout",
+            "sha256": "c025b2759bb133749efcfbb849bee500b2b526fcdc258ca745a8f4819577338d"
+          }
+        ]
+      }
+    }
+  }
 }

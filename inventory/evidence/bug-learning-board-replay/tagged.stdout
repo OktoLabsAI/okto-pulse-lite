@@ -1,0 +1,15 @@
+edited resource architecture 200 None
+edited resource mockup 200 None
+control resource architecture 200 None
+control resource mockup 200 None
+edited targets ['done', 'on_hold', 'cancelled']
+edited outcome blocking None 409 {'code': 'bug_learning_capture_required', 'message': 'Submit a valid Learning with the Bug report, or select a saved capture during task validation.', 'remediation': 'submit_durable_learning_capture', 'facts': {'card_id': 'def57c52-e945-569a-8443-e47750e5766e'}}
+control targets ['done', 'on_hold', 'cancelled']
+control outcome blocking None 409 {'code': 'bug_learning_capture_required', 'message': 'Submit a valid Learning with the Bug report, or select a saved capture during task validation.', 'remediation': 'submit_durable_learning_capture', 'facts': {'card_id': '71f2e847-7f5f-5872-a404-83f61902c03d'}}
+edited targets ['done', 'on_hold', 'cancelled']
+edited outcome advisory None 200 None
+control targets ['done', 'on_hold', 'cancelled']
+control outcome blocking None 409 {'code': 'bug_learning_capture_required', 'message': 'Submit a valid Learning with the Bug report, or select a saved capture during task validation.', 'remediation': 'submit_durable_learning_capture', 'facts': {'card_id': '71f2e847-7f5f-5872-a404-83f61902c03d'}}
+control_with_cognitive_skip targets ['done', 'on_hold', 'cancelled']
+control_with_cognitive_skip outcome blocking None 409 {'code': 'bug_learning_capture_required', 'message': 'Submit a valid Learning with the Bug report, or select a saved capture during task validation.', 'remediation': 'submit_durable_learning_capture', 'facts': {'card_id': '71f2e847-7f5f-5872-a404-83f61902c03d'}}
+baseline verified paired closeout policy across restart

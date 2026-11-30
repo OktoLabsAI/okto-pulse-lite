@@ -8183,8 +8183,9 @@ scope progress and bound Amendment coverage confirmation. The earlier
 live records show non-empty Board and Spec progress across restart and
 confirmation advancing Path B from `coverage_pending` to `path_b_ready`.
 The matrix now links behavioral evidence to all eleven Lite-only routes
-that previously had contract evidence alone. Five inherited Community
-routes still lack a qualifying positive replay, so A03 remains partial.
+that previously had contract evidence alone. Four inherited Community
+routes still lack a qualifying positive replay, as listed below. A03
+remains partial.
 The strict verifier passed the archived replay and both integration
 tests against the rebuilt package from the same source commit.
 [Installed Lite REST evidence](inventory/r5-lite-added-rest-replay.json).
@@ -8832,8 +8833,9 @@ The strict A16 verifier passed for the current evidence. It reconciled 63
 gate contracts and 58 persisted Board Settings paths. The installed
 replays also verified Task Validation switches and defaults, independent
 ambiguity controls, and scenario evidence and linking policies after
-restart. A16 remains partial pending behavioral coverage across the
-full gate inventory.
+restart. Both editions also replayed five Bug Learning policy decisions,
+including three after restart. A16 remains partial pending behavioral
+coverage across the full gate inventory.
 
 ### Investigation receipt revocation focus
 

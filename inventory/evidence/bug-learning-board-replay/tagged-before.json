@@ -1,0 +1,31 @@
+{
+  "edited": {
+    "policy": "blocking",
+    "has_learning_precondition": true,
+    "rest_http": 409,
+    "rest_code": "bug_learning_capture_required",
+    "preview_reason": null,
+    "guide": null,
+    "after": {
+      "status": "validation",
+      "conclusions": 0
+    }
+  },
+  "control": {
+    "policy": "blocking",
+    "has_learning_precondition": true,
+    "rest_http": 409,
+    "rest_code": "bug_learning_capture_required",
+    "preview_reason": null,
+    "guide": null,
+    "after": {
+      "status": "validation",
+      "conclusions": 0
+    }
+  },
+  "edit": {
+    "invalid_http": 422,
+    "edited": "advisory",
+    "control": "blocking"
+  }
+}
