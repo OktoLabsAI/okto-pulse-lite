@@ -17,7 +17,7 @@ from lite_baseline_matrix import (
     TEST_CARD_COVERAGE_POLICY_EVIDENCE,
     QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_CONTROLS, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
     REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
-    SPEC_VALIDATION_CYCLE_ROUTE,
+    SPEC_VALIDATION_CYCLE_ROUTE, read_csv,
 )
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
@@ -537,8 +537,11 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "A16 evidence invents a typed write for the legacy cognitive policy")
     require(set(report["changed_planning_components"]) == set(NATIVE_PLANNING.values())
             and report["public_settings_write_and_restart"] and report["pulse_next_matches_rest"]
-            and report["a16_status"] == "PARTIAL",
+            and report["a16_status"] == "PASS",
             "A16 scope or installed decision witness is missing")
+    acceptance, = (row for row in read_csv(root / "inventory/acceptance-cases.csv") if row["id"] == "A16")
+    require(acceptance["status"] == report["a16_status"] and REPORT in acceptance["evidence"].split("; "),
+            "The A16 acceptance row does not match the qualified evidence")
     verify_board_settings_runtime(root, report, fields, verify_artifacts=verify_artifacts)
     if verify_artifacts:
         verify_board_settings_frontend(root, report["frontend"])
@@ -593,14 +596,17 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     spec_delivery = verify_spec_delivery_restart(root, gates, verify_artifacts=verify_artifacts)
     gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
     effect_index = verify_typed_field_effect_index(root, report, gate_fields)
+    architecture_start = verify_architecture_start_after_restart(root, gates, entries)
     without_literal_reference = sorted(
         field for field in gate_fields
         if all("/models/schemas.py:" in reference for reference in
                json.loads(gates[SETTING_PREFIX + field]["service_reference_candidates"]))
     )
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
+            "acceptance_status": report["a16_status"],
             "typed_gate_fields": len(gate_fields),
             "gate_effect_index": effect_index,
+            "architecture_start_after_restart": architecture_start,
             "gate_fields_without_literal_service_mentions": without_literal_reference,
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
@@ -1489,6 +1495,58 @@ def verify_typed_field_effect_index(root, report, gate_fields):
             "A16 status does not match the unresolved stored configuration evidence")
     return {"typed_fields_indexed": len(by_field), "stored_configurations_indexed": len(index["other_configuration"]),
             "remaining_stored_configurations": pending}
+
+
+def verify_architecture_start_after_restart(root, gates, entries):
+    path = "inventory/r5-architecture-first-start-gate-verification.json"
+    key = GATE_PREFIX + "spec_architecture_classification"
+    require(path in gates[key]["test_evidence"].split("; ") and path in entries[key]["evidence"],
+            "The first-start restart evidence is missing its native architecture gate link")
+    evidence = read_json(root / path)
+    replay = evidence["restarted_architecture_classifications"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == evidence["source_commit"] == writer["source_commit"]
+            and replay["editions"].keys() == {"tagged", "lite"}, "Unexpected architecture classification installation")
+    verify_file(root, replay["runner"])
+    for edition, proof in replay["editions"].items():
+        installation = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, proof["terminal"]).read_text().strip() == "0"
+                and verify_file(root, proof["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
+                f"The {edition} architecture classification replay did not finish on the qualified wheel")
+        result = json.loads(gzip.decompress(verify_file(root, proof["observed"]).read_bytes()))
+        cases, starts = result["cases"], result["starts"]
+        require(result["edition"] == edition and result["original_stores_used"] is False and result["sqlite_integrity"] == "ok"
+                and cases.keys() == starts.keys() == {"classified", "pending"}
+                and len({case["board"] for case in cases.values()}) == len({case["spec"] for case in cases.values()}) == 2,
+                f"The {edition} architecture start cases have unexpected fixtures")
+        for label, case in cases.items():
+            allowed = label == "classified"
+            current = 3 if allowed else 2
+            start = starts[label]
+            before, after = start["before"], start["after"]
+            require(len(set(case["designs"])) == len(set(case["candidates"])) == 3
+                    and case["unreviewed"]["state_counts"]["pending"] == 3
+                    and case["saved"] == start["classification"]
+                    and case["saved"]["state_counts"]["current"] == current
+                    and case["saved"]["state_counts"]["pending"] == 3 - current
+                    and set(case["pending"]) <= set(case["candidates"]) and len(case["pending"]) == 3 - current
+                    and start["cards_unchanged"] is True
+                    and before == case["spec_before"] and before["id"] == case["spec"] and before["status"] == "validated"
+                    and len(before["functional_requirements"]) == len(before["test_scenarios"]) == 1,
+                    f"The {edition} {label} architecture decisions or Spec state changed after restart")
+            if allowed:
+                require(start["http"] == 200 and start["outcome"] == "started"
+                        and after == {**before, "status": "in_progress", "version": before["version"] + 1}
+                        and result["stored_starts"][label] == [before["version"]],
+                        f"The {edition} classification did not admit the same Spec through native start")
+            else:
+                refusal = start["outcome"]
+                require(start["http"] == 409 and before == after and result["stored_starts"][label] == []
+                        and refusal["code"] == "spec_architecture_classification_incomplete"
+                        and refusal["details"]["blocking_candidate_count"] == 1
+                        and refusal["details"]["blocking_candidate_ids"] == case["pending"],
+                        f"The {edition} refused first start did not identify the persisted pending candidate")
+    return {"editions": len(replay["editions"]), "starts_per_edition": 1, "refusals_per_edition": 1}
 
 
 def verify_structural_spec_admission(root, gates, entries):

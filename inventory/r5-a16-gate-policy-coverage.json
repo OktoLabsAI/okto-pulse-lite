@@ -2063,7 +2063,7 @@
       "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     }
   },
-  "a16_status": "PARTIAL",
+  "a16_status": "PASS",
   "bug_regression_threshold": {
     "gate_id": "gate_contract:bug_regression",
     "method": "Native REST created Boards, Specs, origin Tasks and Bugs. Only the in-progress Spec and completed origin statuses were seeded in disposable SQLite. The replay changed only the threshold through Board PATCH, then compared allowed-transitions, actual move and persisted Bug status on both installed editions. The tag used fresh matching Bugs after restart because the earlier moves already advanced the first set.",
@@ -2939,9 +2939,14 @@
             "section": [
               "passing_variants"
             ]
+          },
+          {
+            "report": "inventory/r5-architecture-first-start-gate-verification.json",
+            "section": [
+              "restarted_architecture_classifications"
+            ]
           }
-        ],
-        "pending": "The installed in-process regression exercises the saved classification and native first start. A restarted-process replay has yet to show that the persisted classification is used to admit the same Spec."
+        ]
       }
     }
   }
