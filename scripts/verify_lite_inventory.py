@@ -116,6 +116,7 @@ from verify_lite_receipt_revocation_keyboard import verify_receipt_revocation_ke
 from verify_lite_release_config import verify_release_config
 from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
 from verify_lite_product_file_authority import verify_product_file_authority
+from verify_lite_core_test_paths import verify_core_test_paths
 from replay_lite_architecture_closeout import installed_fixture
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
 from verify_lite_analytics_review import verify_analytics_review_replay
@@ -5018,6 +5019,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community, verify_artifacts=verify_replay_artifacts)
     frontend_inventory_replay = verify_frontend_inventory_replay(root, ui, entries, verify_artifacts=verify_replay_artifacts)
     product_files = verify_product_file_authority(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    core_test_paths = verify_core_test_paths(root, matrix)
     writer_pair = verify_current_writer_pair(root) if verify_replay_artifacts else None
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -5324,6 +5326,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "story_form_accessibility": story_form_accessibility,
             "current_generated_frontend": generated_frontend,
             "product_file_authority": product_files,
+            "core_test_source_path_review": core_test_paths,
             "task_threshold_labels": task_threshold_labels,
             "excalidraw_import_keyboard": excalidraw_import,
             **relational_domain,

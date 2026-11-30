@@ -10372,3 +10372,19 @@ edge at both widths. The Lite panel fit within the viewport and the
 connection type control was visible in all four cases. A02, A04 and A62
 remain partial across the wider inventory, behavior and navigation.
 [Contextual controls replay](inventory/r5-contextual-controls-viewports.json).
+
+### Core test paths and native Code Traceability declarations
+
+The current A04 review examined 44 changed Core test files classified
+under M01/R07. Seventeen had identical Python structure after applying
+the namespace relocation and resolving equivalent Core source
+paths. The comparison kept the test assertions, decorators and
+selectors intact. Changing an assertion or pointing Lite back to the
+old checkout depth failed the focused comparison.
+
+Another test file changes a native Code Traceability catalog assertion
+from 21 to 26. The installed tagged and Lite runtimes both registered
+the same 26 native names, and both omitted the retired legacy mutation.
+The 17 path-qualified files and this targeted registration test passed
+131 Lite checkout cases. A04 remains partial for the wider file deltas.
+[Core test source review](inventory/r5-core-test-source-path-review.json).
