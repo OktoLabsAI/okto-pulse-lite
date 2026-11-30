@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+
+upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan PASSED [  6%]
+upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution PASSED [ 12%]
+upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_applies_in_review_and_approved PASSED [ 18%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_all_active_qa_services_record_same_actor_on_one_board PASSED [ 25%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_accepts_same_actor_with_legacy_false_flag PASSED [ 31%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_preserves_legacy_setting_and_records_same_actor PASSED [ 37%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag PASSED [ 43%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_records_same_actor_and_audit PASSED [ 50%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag PASSED [ 56%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_records_same_actor_and_audit PASSED [ 62%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_hides_questions_on_an_inaccessible_board PASSED [ 68%]
+upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag PASSED [ 75%]
+upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[cancelled-False-test-False] PASSED [ 81%]
+upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[done-True-test-False] PASSED [ 87%]
+upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-normal-True] PASSED [ 93%]
+upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-test-True] PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\replay\replacements\junit.xml -
+======================= 16 passed, 1 warning in 23.37s ========================

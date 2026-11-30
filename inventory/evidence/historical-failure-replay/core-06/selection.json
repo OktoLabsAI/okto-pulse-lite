@@ -1,0 +1,19 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "selectors": [
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_done_spec_test_card_can_record_evidence_then_move_done",
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_rest_status_endpoint_gate_and_scoped",
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_in_progress_blocked_validated_done",
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card",
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_path_does_not_call_update_spec",
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_path_preserves_non_target_scenarios",
+    "upstream/core/tests/test_ts_3ab9c08b_resource_gate_authority.py::test_ts_3ab9c08b_level2_kb_is_history_not_blocking_obligation",
+    "upstream/core/tests/test_validation_gates_unchanged.py::TestValidationGatesUnchanged::test_submit_spec_validation_has_marker_strings",
+    "upstream/core/tests/test_validation_gates_unchanged.py::TestValidationGatesUnchanged::test_versioned_baseline_hashes_are_unchanged"
+  ],
+  "marker_expression": "not e2e and not stress",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "ast_unparser_interpreter": "3.12.12"
+}

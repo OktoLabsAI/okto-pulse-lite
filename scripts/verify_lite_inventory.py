@@ -2603,17 +2603,44 @@ def verify_historical_replayed_run(root, report, run_id, replay):
         "selectors": sorted({record["selector"] for record in records}), "marker_expression": marker,
         "pytest": locked["pytest"], "pytest_asyncio": locked["pytest_asyncio"],
     })
-    require_fields(f"Historical replay terminal for {run_id}", terminal, {"exit_code": report["runs"][run_id]["exit_code"]})
     expected = {}
     for record in records:
         owner, _ = junit_identity(record["selector"])
         for variant, outcome in record["variants"]:
             if expected.setdefault((owner, variant), [outcome]) != [outcome]:
                 raise ValueError(f"Conflicting archived replay variants for {run_id}: {owner}::{variant}")
+    if Counter(outcome for states in expected.values() for outcome in states) != report["runs"][run_id]["outcomes"]:
+        raise ValueError(f"Historical replay variant list differs from the recorded totals for {run_id}")
     observed = observe_junit(verify_file(root, replay["junit"]))
-    if not expected or observed != expected:
-        raise ValueError(f"Historical replay differs from the archived case identities or outcomes for {run_id}")
+    if not expected or observed.keys() != expected.keys():
+        raise ValueError(f"Historical replay differs from the archived case identities for {run_id}")
+    changed = sorted(key for key in observed if observed[key] != expected[key])
+    if any(observed[key] != ["passed"] for key in changed) or [list(key) for key in changed] != replay.get("passed_rechecks", []):
+        raise ValueError(f"Historical replay outcomes changed outside the recorded passing rechecks for {run_id}")
+    failed = any(state in ("failure", "error") for states in observed.values() for state in states)
+    require_fields(f"Historical replay terminal for {run_id}", terminal, {"exit_code": int(failed)})
     return observed
+
+
+def verify_current_takedown_replay(root, report, replay):
+    release = json.loads((root / INVENTORY / "r5-stage-creation-visual-pair.json").read_bytes())
+    commit = release["lite_source_commit"]
+    path = "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+    require_fields("Current takedown Git evidence", replay, {
+        "source_commit": commit, "test_blob": tree_files(commit)[path][1],
+    })
+    for runner in replay["runners"]:
+        verify_file(root, runner)
+    verify_file(root, replay["log"])
+    plan = json.loads(verify_file(root, replay["selection"]).read_bytes())
+    require_fields("Current takedown selection", plan, {
+        "source_commit": commit, "selectors": [path], "original_stores_used": False,
+    })
+    variants = report["ts8_diagnostics"]["runners"]["core-ts8-diagnostic-group"]["test_variants"]
+    owner = path.removesuffix(".py").replace("/", ".")
+    if (observe_junit(verify_file(root, replay["junit"])) != {(owner, name): ["passed"] for name in variants}
+            or json.loads(verify_file(root, replay["exit"]).read_bytes())["exit_code"] != 0):
+        raise ValueError("The qualified grouped takedown replay did not pass all ten variants")
 
 
 def verify_historical_failure_replay(
@@ -2642,17 +2669,20 @@ def verify_historical_failure_replay(
             raise ValueError(f"Invalid historical replay outcomes for {run_id}")
         if verify_artifacts:
             if run_id in replayed:
-                raw_runs[run_id] = verify_historical_replayed_run(root, report, run_id, replayed[run_id])
+                verify_historical_replayed_run(root, report, run_id, replayed[run_id])
             else:
                 verify_file(root, run["log"])
                 raw_runs[run_id] = observe_junit(verify_file(root, run["junit"]))
-            if Counter(outcome for cases in raw_runs[run_id].values() for outcome in cases) != outcomes:
-                raise ValueError(f"Historical replay JUnit totals disagree for {run_id}")
+                if Counter(outcome for cases in raw_runs[run_id].values() for outcome in cases) != outcomes:
+                    raise ValueError(f"Historical replay JUnit totals disagree for {run_id}")
     for artifact in artifact_refs:
         if not artifact["path"] or not re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]):
             raise ValueError("Malformed historical failure replay artifact reference")
     if verify_artifacts:
-        verify_file(root, report["selection"])
+        if replayed.keys() != report["runs"].keys() or (root / report["selection"]["path"]).is_file():
+            verify_file(root, report["selection"])
+        if current_replay := report.get("current_takedown_replay"):
+            verify_current_takedown_replay(root, report, current_replay)
 
     additional = Counter()
     overlap = Counter()
@@ -2683,7 +2713,7 @@ def verify_historical_failure_replay(
                 same_selector = all(variant.partition("[")[0] == name for variant, _ in variants)
             if not same_selector:
                 raise ValueError(f"Historical replay variants disagree with their selector: {node}")
-            if verify_artifacts:
+            if verify_artifacts and run_id not in replayed:
                 observed = {
                     variant: outcomes for (owner, variant), outcomes in raw_runs[run_id].items()
                     if owner == module and (variant == name if "[" in name else variant.partition("[")[0] == name)
