@@ -312,7 +312,20 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
     if verify_artifacts:
         for proof in (*report["runners"], *report["tagged_wheels"].values(), report["lite_wheel"]):
             verify_file(root, proof)
-        for edition, proofs in report["editions"].items():
+        readbacks = report.get("qualified_readbacks")
+        editions = report["editions"]
+        if readbacks:
+            for runner in readbacks["runners"]:
+                verify_file(root, runner)
+            runtime = json.loads(verify_file(root, readbacks["runtime"]).read_bytes())
+            require(runtime == {
+                "tagged": installed_members(root, report["tagged_wheels"].values()),
+                "lite": installed_members(root, (report["lite_wheel"],)),
+            }, "The cognitive inventory replay used an unexpected installed package")
+            editions = readbacks["editions"]
+            require(editions.keys() == report["editions"].keys(),
+                    "The cognitive inventory replay omitted an installed edition")
+        for edition, proofs in editions.items():
             for phase in ("initial", "restarted"):
                 capture = verify_file(root, proofs[phase]).read_bytes()
                 require(sha256(capture).hexdigest() == report["normalized_replay_sha256"],

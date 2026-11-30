@@ -1,0 +1,18 @@
+{
+  "tagged": [
+    {
+      "wheel_sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "package_members": 952
+    },
+    {
+      "wheel_sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "package_members": 436
+    }
+  ],
+  "lite": [
+    {
+      "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+      "package_members": 1489
+    }
+  ]
+}
