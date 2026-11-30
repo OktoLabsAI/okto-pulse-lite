@@ -876,6 +876,79 @@ def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):
             "fresh_restart_and_restore_verified": True}
 
 
+def verify_graph_retry_contract(results, expected_count):
+    require(len(results) == expected_count
+            and results["last-allowed-retry"] == {"attempts": 4, "delays": [1, 2, 4], "final_http_error": None}
+            and results["exhausted"] == {"attempts": 4, "delays": [1, 2, 4], "final_http_error": 503}
+            and all(results[name]["attempts"] == 1 for name in (
+                "generic-unavailable", "busy-without-hint", "busy-without-retryable", "malformed", "non-503",
+            )), "The smoke client retries more than typed and bounded contention")
+
+
+def verify_restored_graph_replay(root, report, release, orders):
+    replay = report["replay"]
+    restoration = release["restoration_replay"]
+    require(replay["snapshot_manifest"] == restoration["backup_manifest"]
+            and replay["retry_contract"]["sha256"] == report["artifacts"]["retry_contract"]["sha256"],
+            "The cold graph replay used an unrelated backup or retry contract")
+    verify_qualified_restoration(root, release, restoration)
+    snapshot = read(verify_file(root, replay["snapshot_manifest"]))
+    smoke = read(verify_file(root, restoration["smoke"]))
+    runtime = smoke["runtime"]
+    members = smoke["provenance"]["source_member_count"]
+    for edition in ("wheel", "previous_wheel"):
+        verify_file(root, release[edition])
+    peer = runtime["created_project_id"]
+    starter, = set(runtime["boards"]) - {peer}
+    identities = {"starter": starter, "peer": peer}
+    cases = orders | {
+        "current-held": orders["current-starter"], "previous-held": orders["previous-starter"],
+        "current-held-bounded": orders["current-bounded"],
+    }
+    held_requests = {"current-held": 1, "previous-held": 1, "current-held-bounded": 2}
+    require(replay["cases"].keys() == cases.keys(), "The cold graph replay omitted an order or writer-lock case")
+    require(replay["runners"].keys() == {"manual", "bounded", "held_writer", "held_bounded", "retry_contract"},
+            "The cold graph replay is missing runner sources")
+    for proof in replay["runners"].values():
+        verify_file(root, proof)
+    for name, (edition, order) in cases.items():
+        case = replay["cases"][name]
+        capture = read(verify_file(root, case["capture"]))
+        log = verify_file(root, case["log"]).read_text(encoding="utf-8-sig", errors="replace")
+        terminal = verify_file(root, case["terminal"]).read_text(encoding="utf-8-sig").strip()
+        boards = [identities[role] for role in order]
+        require(terminal == "0" and capture["case"] == name and capture["wheel"] == release[edition]
+                and capture["activated_in_order"] == boards and capture["boards"].keys() == set(boards)
+                and capture["restored_database_before_boot_sha256"] == snapshot["sha256"][snapshot["database"]]
+                and capture["backup_manifest_sha256"] == replay["snapshot_manifest"]["sha256"]
+                and capture["backup_manifest_preserved"] and capture["original_stores_used"] is False
+                and capture["restored_topics"] == ["Local operator smoke"]
+                and capture["verified_installed_members"] == members,
+                f"Cold graph case {name} used unexpected package bytes or backup data")
+        for board in boards:
+            witness = capture["boards"][board]
+            busy_count = held_requests.get(name, 0) if board == starter else 0
+            expected = [503] * busy_count + [200]
+            observed = re.findall(rf'POST /api/v1/boards/{board}/runtime/activate HTTP/1\.1" (\d+)', log)
+            require([int(code) for code in observed] == expected
+                    and log.count(f"board_runtime.activation_busy board={board} phase=acquire_writer") == busy_count
+                    and witness["graph"]["status"] == 200 and witness["graph"]["body"] == {"nodes": [], "edges": []},
+                    f"Unexpected activation sequence or graph in {name}")
+            if name.endswith("-bounded"):
+                require(witness["automatic_attempt_statuses"] == expected, "The bounded client result differs from the wire")
+                continue
+            attempts = witness["attempts"]
+            require([row["status"] for row in attempts] == expected
+                    and attempts[-1]["body"] == {"board_id": board, "state": "ready"},
+                    f"The typed activation reply changed in {name}")
+            if busy_count:
+                busy = attempts[0]
+                require(busy["retry_after"] == "1" and busy["body"]["detail"]["code"] == "board_runtime_busy"
+                        and busy["body"]["detail"]["retryable"] is True,
+                        f"The held writer did not exercise real retryable contention in {name}")
+    verify_graph_retry_contract(read(verify_file(root, replay["retry_contract"])), report["retry_contract_cases"])
+
+
 def verify_restored_graph_activation(root, *, verify_artifacts):
     report = read(root / RESTORED_GRAPH)
     release = read(root / QUALIFICATION)
@@ -895,6 +968,10 @@ def verify_restored_graph_activation(root, *, verify_artifacts):
     for name, (edition, order) in orders.items():
         case = report["cases"][name]
         require(case["wheel"] == release[edition] and case["order"] == order, f"Unexpected restore case: {name}")
+    if verify_artifacts and "replay" in report:
+        verify_restored_graph_replay(root, report, release, orders)
+        return {"fresh_restore_cases": len(orders), "controlled_writer_cases": len(report["replay"]["cases"]) - len(orders),
+                "retry_contract_cases": report["retry_contract_cases"], "full_smoke_completed": True}
     if verify_artifacts:
         artifacts = {key: verify_file(root, proof) for key, proof in report["artifacts"].items()}
         verify_file(root, report["snapshot_manifest"])
@@ -939,13 +1016,7 @@ def verify_restored_graph_activation(root, *, verify_artifacts):
                 require(case["statuses"]["starter"][0] == 503
                         and any(f"board={starter} phase=acquire_writer" in log for log in capture["diagnostics"]),
                         f"The cold writer contention did not reproduce in {name}")
-        results = read(artifacts["retry_contract"])
-        require(len(results) == report["retry_contract_cases"]
-                and results["last-allowed-retry"] == {"attempts": 4, "delays": [1, 2, 4], "final_http_error": None}
-                and results["exhausted"] == {"attempts": 4, "delays": [1, 2, 4], "final_http_error": 503}
-                and all(results[name]["attempts"] == 1 for name in (
-                    "generic-unavailable", "busy-without-hint", "busy-without-retryable", "malformed", "non-503",
-                )), "The smoke client retries more than typed and bounded contention")
+        verify_graph_retry_contract(read(artifacts["retry_contract"]), report["retry_contract_cases"])
         smoke = read(artifacts["smoke"])
         require(artifacts["smoke_exit"].read_text(encoding="utf-8-sig").strip() == "0"
                 and smoke["provenance"]["wheel_sha256"] == release["wheel"]["sha256"]

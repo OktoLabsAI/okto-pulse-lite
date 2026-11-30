@@ -8368,8 +8368,8 @@ remain open for the remaining functional comparisons beyond this run.
 
 ### Cold graph activation after restoring a copy
 
-Fresh copies of the same backup reproduced HTTP 503 on the first
-activation of the starter Board in the current and preceding wheels.
+The historical backup copies reproduced HTTP 503 on the first
+activation of the starter Board in the `036fbe8e` and `d83efa3e` wheels.
 Both responses carried `board_runtime_busy` and `Retry-After: 1`.
 The runtime log reported writer contention first and a busy reader
 probe on the one-second repeat. The original release smoke had
@@ -8382,6 +8382,13 @@ same server process. The peer Board returned 200 on its first request.
 Both graph reads and the saved Topic were verified. Nine focused
 checks covered retry limits and failure handling. The complete
 installed smoke passed restart, backup and restored startup.
+
+Four runs with a newly verified backup returned 200 on first activation
+in both Board orders. Holding the actual writer lock in separate
+disposable copies produced the typed 503 in both wheels. Releasing it
+allowed both Board graphs to open. The installed retry client also
+recovered after two typed 503 responses in the controlled run. The
+nine retry contract results reproduced the recorded checksum.
 [Restored graph replay](inventory/r5-restored-graph-activation-replay.json).
 
 ### Tagged overview, menus and dialogs
