@@ -1,0 +1,2013 @@
+{
+  "ideation.cycle.before_first": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "ideation",
+      "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "edition": 1,
+      "subject_status": "evaluating",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "pending",
+      "current_result": null,
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 5,
+        "expected_head_revision": 0
+      }
+    }
+  },
+  "fixture.ideation.record_first": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/quality-assessments",
+    "status": 201,
+    "body": {
+      "result_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+      "subject_edition": 1,
+      "status": "accepted"
+    }
+  },
+  "ideation.cycle.assessed": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "ideation",
+      "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "edition": 1,
+      "subject_status": "evaluating",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "completed",
+      "current_result": {
+        "result_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+        "result_type": "ambiguity_assessment",
+        "subject_edition": 1,
+        "status": "passed",
+        "summary": {
+          "score": 0.0,
+          "scale_minimum": 0.0,
+          "scale_maximum": 5.0,
+          "scale_direction": "lower_better",
+          "justification": "Independent fixture ambiguity review.",
+          "created_at": "2026-11-30T05:47:39.282576+00:00",
+          "enabled": false,
+          "allowed": true,
+          "reason_code": "ambiguity_gate_disabled",
+          "threshold": 3,
+          "skipped": false,
+          "headline": "Ambiguity gate is disabled",
+          "created_by": "local-user"
+        }
+      },
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 5,
+        "expected_head_revision": 1
+      }
+    }
+  },
+  "ideation.audit.current": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 200,
+    "body": {
+      "subject_type": "ideation",
+      "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "result_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+      "result_type": "ambiguity_assessment",
+      "subject_edition": 1,
+      "technical_audit": {
+        "receipt_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+        "subject_version": 5,
+        "head_revision": 1,
+        "digests": {
+          "content": "ab7ae94250b380cff5f6ec769f7837336ae8e7e272bd7ba76cdbfc3e3f7530c2",
+          "clarification": "f177a798966971458314efc8c1856bbd534b75e1bc6afb1761a6d46dcbb35301",
+          "ruleset": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy": "c59fcc368a2c8a549e27ab7f8c8448a5baa7c1bfa1add6c660d8511bfc651b55",
+          "input": "d5d7745c8075fa8a2c905b6875420c5521ae35139a1615b19524afee36b3d4ec"
+        },
+        "visible_exception_types": [
+          "ambiguity_gate_skip",
+          "policy_waiver"
+        ],
+        "exceptions": []
+      }
+    }
+  },
+  "ideation.audit.missing": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 404,
+    "body": {
+      "detail": {
+        "error_code": "validation_result_not_found",
+        "retryable": false
+      }
+    }
+  },
+  "ideation.quality.current": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/quality-assessments/current",
+    "status": 200,
+    "body": {
+      "receipt": {
+        "id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "subject_type": "ideation",
+        "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+        "subject_version": 5,
+        "subject_edition": 1,
+        "assessment_kind": "ambiguity",
+        "origin": "human_or_agent",
+        "source": "native",
+        "channel": "rest:quality_assess",
+        "outcome": "recorded",
+        "scale": {
+          "kind": "ambiguity_score",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "direction": "lower_better"
+        },
+        "score": 0.0,
+        "justification": "Independent fixture ambiguity review.",
+        "digests": {
+          "content_digest": "ab7ae94250b380cff5f6ec769f7837336ae8e7e272bd7ba76cdbfc3e3f7530c2",
+          "clarification_digest": "f177a798966971458314efc8c1856bbd534b75e1bc6afb1761a6d46dcbb35301",
+          "ruleset_digest": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy_digest": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy_digest": "c59fcc368a2c8a549e27ab7f8c8448a5baa7c1bfa1add6c660d8511bfc651b55",
+          "input_digest": "d5d7745c8075fa8a2c905b6875420c5521ae35139a1615b19524afee36b3d4ec",
+          "canonicalization_version": "canonical-json/v1"
+        },
+        "versions": {
+          "ruleset_version": "ambiguity-assessment-ruleset/v1",
+          "taxonomy_version": "ambiguity_taxonomy/v1",
+          "analyzer_version": "ambiguity-assessment-analyzer/v1",
+          "policy_version": "ambiguity-assessment-policy/v1"
+        },
+        "run_identity_digest": "abdbe3c751ca5b5b621552fce66be024138ae3206d747b9da177fc8cd9a3d98f",
+        "authority_digest": "2953dcb26f7639d21eae057fc0836f62413b601a70ad4d1f3e1b23e33b39ed5c",
+        "idempotency_key": "r5-ideation-first",
+        "request_digest": "419fd047e96abaff74c37f08ed1a4ebfde80aac45cfbfdaaca94a2163e229540",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:39.282576+00:00",
+        "predecessor_receipt_id": null,
+        "contract_version": "quality-assessment/v1"
+      },
+      "edition": 1,
+      "lifecycle_state": "current",
+      "head_revision": 1,
+      "currentness": "current",
+      "stale_reasons": [],
+      "gate_preview": {
+        "applicable": true,
+        "enabled": false,
+        "allowed": true,
+        "reason_code": "ambiguity_gate_disabled",
+        "threshold": 3,
+        "score": 0.0,
+        "skipped": false
+      }
+    }
+  },
+  "ideation.move.done": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/move",
+    "status": 200,
+    "body": {
+      "id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Durable validation shared path",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": {
+        "domains": 2,
+        "ambiguity": 2,
+        "dependencies": 3,
+        "domains_justification": "One local feature",
+        "ambiguity_justification": "Clarify edge cases",
+        "dependencies_justification": "Three paths"
+      },
+      "complexity": "large",
+      "screen_mockups": null,
+      "status": "done",
+      "edition": 1,
+      "version": 6,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:36",
+      "updated_at": "2026-11-30T05:47:39",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "ideation.snapshots": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/snapshots",
+    "status": 200,
+    "body": [
+      {
+        "id": "186fe4fe-bc40-4d5e-953a-a3f848cef4fa",
+        "version": 5,
+        "title": "Durable validation shared path",
+        "complexity": "large",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:39"
+      }
+    ]
+  },
+  "refinement.create.inherited": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/refinements",
+    "status": 201,
+    "body": {
+      "id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+      "ideation_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Qualified refinement",
+      "description": "Local review fixture.\n\n## Parent Ideation Context\n- Title: Durable validation shared path\n- Version: 6\n\n### Description\nFixture for installed validation.\n\n### Problem Statement\nA deterministic local comparison needs an authored problem.\n\n### Proposed Approach\nCompare immutable observations after restart.\n\n### Scope Assessment\n- Domains: 2/5\n- Ambiguity: 2/5\n- Dependencies: 3/5\n- Complexity: large",
+      "in_scope": [
+        "Compare durable draft metadata"
+      ],
+      "out_of_scope": null,
+      "analysis": null,
+      "decisions": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "delivery_context": "greenfield",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:39",
+      "updated_at": "2026-11-30T05:47:39",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "refinement",
+        "subject_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "refinement.quality.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/quality-assessments/current",
+    "status": 404,
+    "body": {
+      "detail": {
+        "outcome": "error",
+        "error": "not_found",
+        "code": "not_found",
+        "error_code": "not_found",
+        "message": "assessment_current_not_found",
+        "category": "not_found",
+        "retryable": false,
+        "next_action": "verify_reference",
+        "details": {
+          "reason_code": "assessment_current_not_found"
+        }
+      }
+    }
+  },
+  "fixture.refinement.na.architecture": {
+    "method": "POST",
+    "route": "/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable",
+    "status": 200,
+    "body": {
+      "success": true,
+      "mark_id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+      "summary": {
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "entity_type": "refinement",
+        "entity_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "resources": [
+          {
+            "resource_type": "architecture",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "8200e374-bb04-4d21-934c-842dded280f6",
+              "active": true,
+              "effective": true,
+              "inherited": true,
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:36"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "knowledge_base",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "active": true,
+              "effective": true,
+              "inherited": true,
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:36"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "advisory"
+          }
+        ],
+        "blocking": false,
+        "missing_resources": [],
+        "advisory_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "active": true,
+              "effective": true,
+              "inherited": true,
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:36"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "advisory"
+          }
+        ],
+        "advisory_missing_resources": [],
+        "authority_policy": {
+          "version": 1,
+          "context": "entity_completion",
+          "blocking_resource_types": [
+            "architecture",
+            "mockup"
+          ],
+          "advisory_resource_types": [
+            "knowledge_base"
+          ]
+        },
+        "warnings": [
+          {
+            "code": "resource_not_applicable_risk",
+            "message": "WARNING: marking this resource as N/A may lead to partial or incorrect solutions if the resource is actually needed.",
+            "resource_type": "architecture"
+          }
+        ],
+        "architecture_findings": {
+          "owner_type": "refinement",
+          "owner_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+          "design_count": 0,
+          "active_count": 0,
+          "resolved_count": 0,
+          "superseded_count": 0,
+          "by_code": {},
+          "by_design": [],
+          "top_remediation": [],
+          "blocking": false,
+          "remediation": null
+        },
+        "architecture_findings_blocking": false,
+        "architecture_propagation": {
+          "blocking": false,
+          "ineligible_sources": [],
+          "remediation": null
+        },
+        "architecture_propagation_blocking": false,
+        "resource_lineage": {
+          "contract_version": 2,
+          "owner": {
+            "entity_type": "refinement",
+            "entity_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+            "title": "Qualified refinement"
+          },
+          "unique_resources": [],
+          "attachments": [
+            {
+              "contract_version": 2,
+              "resource_type": "architecture",
+              "resource_id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "title": null,
+              "unique_resource_id": "architecture:not_applicable:5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            },
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "8200e374-bb04-4d21-934c-842dded280f6",
+              "id": "8200e374-bb04-4d21-934c-842dded280f6",
+              "title": null,
+              "unique_resource_id": "mockup:not_applicable:8200e374-bb04-4d21-934c-842dded280f6",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "8200e374-bb04-4d21-934c-842dded280f6"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": true,
+              "raw": {
+                "id": "8200e374-bb04-4d21-934c-842dded280f6",
+                "active": true,
+                "effective": true,
+                "inherited": true,
+                "source_entity_type": "ideation",
+                "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:36"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            },
+            {
+              "contract_version": 2,
+              "resource_type": "knowledge_base",
+              "resource_id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "title": null,
+              "unique_resource_id": "knowledge_base:not_applicable:658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": true,
+              "raw": {
+                "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+                "active": true,
+                "effective": true,
+                "inherited": true,
+                "source_entity_type": "ideation",
+                "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:36"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            }
+          ],
+          "counts": {
+            "unique_resources_count": 0,
+            "attachment_count": 3,
+            "unique_effective_count": 0,
+            "raw_attachment_count": 3,
+            "effective_attachment_count": 3,
+            "history_attachment_count": 0,
+            "coverage_basis": "unique_effective",
+            "direct_resources_count": 0,
+            "inherited_references_count": 0,
+            "not_applicable_count": 3,
+            "covered_required_resources_count": 0,
+            "uncovered_required_resources_count": 0,
+            "dedup_groups_count": 0,
+            "by_unique_resource": [],
+            "by_resource_type": {
+              "architecture": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "mockup": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "knowledge_base": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              }
+            }
+          },
+          "resource_states": [
+            {
+              "resource_type": "architecture",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "mockup",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "8200e374-bb04-4d21-934c-842dded280f6",
+                "active": true,
+                "effective": true,
+                "inherited": true,
+                "source_entity_type": "ideation",
+                "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:36"
+              },
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "knowledge_base",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+                "active": true,
+                "effective": true,
+                "inherited": true,
+                "source_entity_type": "ideation",
+                "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:36"
+              },
+              "blocking": false,
+              "authority": "advisory"
+            }
+          ],
+          "coverage_obligations": [],
+          "uncovered_required_resources": [],
+          "advisory_coverage_resources": [],
+          "authority_policy": {
+            "version": 1,
+            "context": "entity_completion",
+            "blocking_resource_types": [
+              "architecture",
+              "mockup"
+            ],
+            "advisory_resource_types": [
+              "knowledge_base"
+            ]
+          }
+        },
+        "lineage_counts": {
+          "unique_resources_count": 0,
+          "attachment_count": 3,
+          "unique_effective_count": 0,
+          "raw_attachment_count": 3,
+          "effective_attachment_count": 3,
+          "history_attachment_count": 0,
+          "coverage_basis": "unique_effective",
+          "direct_resources_count": 0,
+          "inherited_references_count": 0,
+          "not_applicable_count": 3,
+          "covered_required_resources_count": 0,
+          "uncovered_required_resources_count": 0,
+          "dedup_groups_count": 0,
+          "by_unique_resource": [],
+          "by_resource_type": {
+            "architecture": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "mockup": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "knowledge_base": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            }
+          }
+        }
+      },
+      "warning": "WARNING: marking this resource as N/A may lead to partial or incorrect solutions if the resource is actually needed."
+    }
+  },
+  "fixture.refinement.na.mockup": {
+    "method": "POST",
+    "route": "/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable",
+    "status": 200,
+    "body": {
+      "success": true,
+      "mark_id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+      "summary": {
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "entity_type": "refinement",
+        "entity_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "resources": [
+          {
+            "resource_type": "architecture",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "knowledge_base",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "active": true,
+              "effective": true,
+              "inherited": true,
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:36"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "advisory"
+          }
+        ],
+        "blocking": false,
+        "missing_resources": [],
+        "advisory_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "active": true,
+              "effective": true,
+              "inherited": true,
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:36"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "advisory"
+          }
+        ],
+        "advisory_missing_resources": [],
+        "authority_policy": {
+          "version": 1,
+          "context": "entity_completion",
+          "blocking_resource_types": [
+            "architecture",
+            "mockup"
+          ],
+          "advisory_resource_types": [
+            "knowledge_base"
+          ]
+        },
+        "warnings": [
+          {
+            "code": "resource_not_applicable_risk",
+            "message": "WARNING: marking this resource as N/A may lead to partial or incorrect solutions if the resource is actually needed.",
+            "resource_type": "mockup"
+          }
+        ],
+        "architecture_findings": {
+          "owner_type": "refinement",
+          "owner_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+          "design_count": 0,
+          "active_count": 0,
+          "resolved_count": 0,
+          "superseded_count": 0,
+          "by_code": {},
+          "by_design": [],
+          "top_remediation": [],
+          "blocking": false,
+          "remediation": null
+        },
+        "architecture_findings_blocking": false,
+        "architecture_propagation": {
+          "blocking": false,
+          "ineligible_sources": [],
+          "remediation": null
+        },
+        "architecture_propagation_blocking": false,
+        "resource_lineage": {
+          "contract_version": 2,
+          "owner": {
+            "entity_type": "refinement",
+            "entity_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+            "title": "Qualified refinement"
+          },
+          "unique_resources": [],
+          "attachments": [
+            {
+              "contract_version": 2,
+              "resource_type": "architecture",
+              "resource_id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "title": null,
+              "unique_resource_id": "architecture:not_applicable:5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            },
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "title": null,
+              "unique_resource_id": "mockup:not_applicable:c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            },
+            {
+              "contract_version": 2,
+              "resource_type": "knowledge_base",
+              "resource_id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "title": null,
+              "unique_resource_id": "knowledge_base:not_applicable:658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": "ideation",
+              "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": true,
+              "raw": {
+                "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+                "active": true,
+                "effective": true,
+                "inherited": true,
+                "source_entity_type": "ideation",
+                "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:36"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            }
+          ],
+          "counts": {
+            "unique_resources_count": 0,
+            "attachment_count": 3,
+            "unique_effective_count": 0,
+            "raw_attachment_count": 3,
+            "effective_attachment_count": 3,
+            "history_attachment_count": 0,
+            "coverage_basis": "unique_effective",
+            "direct_resources_count": 0,
+            "inherited_references_count": 0,
+            "not_applicable_count": 3,
+            "covered_required_resources_count": 0,
+            "uncovered_required_resources_count": 0,
+            "dedup_groups_count": 0,
+            "by_unique_resource": [],
+            "by_resource_type": {
+              "architecture": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "mockup": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "knowledge_base": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              }
+            }
+          },
+          "resource_states": [
+            {
+              "resource_type": "architecture",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "mockup",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "knowledge_base",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "658ff75f-bf13-4e58-8300-1ca7c8b9f2e2",
+                "active": true,
+                "effective": true,
+                "inherited": true,
+                "source_entity_type": "ideation",
+                "source_entity_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:36"
+              },
+              "blocking": false,
+              "authority": "advisory"
+            }
+          ],
+          "coverage_obligations": [],
+          "uncovered_required_resources": [],
+          "advisory_coverage_resources": [],
+          "authority_policy": {
+            "version": 1,
+            "context": "entity_completion",
+            "blocking_resource_types": [
+              "architecture",
+              "mockup"
+            ],
+            "advisory_resource_types": [
+              "knowledge_base"
+            ]
+          }
+        },
+        "lineage_counts": {
+          "unique_resources_count": 0,
+          "attachment_count": 3,
+          "unique_effective_count": 0,
+          "raw_attachment_count": 3,
+          "effective_attachment_count": 3,
+          "history_attachment_count": 0,
+          "coverage_basis": "unique_effective",
+          "direct_resources_count": 0,
+          "inherited_references_count": 0,
+          "not_applicable_count": 3,
+          "covered_required_resources_count": 0,
+          "uncovered_required_resources_count": 0,
+          "dedup_groups_count": 0,
+          "by_unique_resource": [],
+          "by_resource_type": {
+            "architecture": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "mockup": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "knowledge_base": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            }
+          }
+        }
+      },
+      "warning": "WARNING: marking this resource as N/A may lead to partial or incorrect solutions if the resource is actually needed."
+    }
+  },
+  "fixture.refinement.na.knowledge_base": {
+    "method": "POST",
+    "route": "/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable",
+    "status": 200,
+    "body": {
+      "success": true,
+      "mark_id": "49e17336-5514-47c5-a112-2762ec16bc60",
+      "summary": {
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "entity_type": "refinement",
+        "entity_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "resources": [
+          {
+            "resource_type": "architecture",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "knowledge_base",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "49e17336-5514-47c5-a112-2762ec16bc60",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "advisory"
+          }
+        ],
+        "blocking": false,
+        "missing_resources": [],
+        "advisory_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "not_applicable",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": {
+              "id": "49e17336-5514-47c5-a112-2762ec16bc60",
+              "active": true,
+              "effective": true,
+              "inherited": false,
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "justification": "This metadata-only fixture has no applicable resource.",
+              "source_channel": "api",
+              "created_by": "local-user",
+              "created_at": "2026-11-30T05:47:40"
+            },
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "advisory"
+          }
+        ],
+        "advisory_missing_resources": [],
+        "authority_policy": {
+          "version": 1,
+          "context": "entity_completion",
+          "blocking_resource_types": [
+            "architecture",
+            "mockup"
+          ],
+          "advisory_resource_types": [
+            "knowledge_base"
+          ]
+        },
+        "warnings": [
+          {
+            "code": "resource_not_applicable_risk",
+            "message": "WARNING: marking this resource as N/A may lead to partial or incorrect solutions if the resource is actually needed.",
+            "resource_type": "knowledge_base"
+          }
+        ],
+        "architecture_findings": {
+          "owner_type": "refinement",
+          "owner_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+          "design_count": 0,
+          "active_count": 0,
+          "resolved_count": 0,
+          "superseded_count": 0,
+          "by_code": {},
+          "by_design": [],
+          "top_remediation": [],
+          "blocking": false,
+          "remediation": null
+        },
+        "architecture_findings_blocking": false,
+        "architecture_propagation": {
+          "blocking": false,
+          "ineligible_sources": [],
+          "remediation": null
+        },
+        "architecture_propagation_blocking": false,
+        "resource_lineage": {
+          "contract_version": 2,
+          "owner": {
+            "entity_type": "refinement",
+            "entity_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+            "title": "Qualified refinement"
+          },
+          "unique_resources": [],
+          "attachments": [
+            {
+              "contract_version": 2,
+              "resource_type": "architecture",
+              "resource_id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "title": null,
+              "unique_resource_id": "architecture:not_applicable:5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            },
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "title": null,
+              "unique_resource_id": "mockup:not_applicable:c04bd93a-d7bf-4a5c-be54-4a2071131724",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            },
+            {
+              "contract_version": 2,
+              "resource_type": "knowledge_base",
+              "resource_id": "49e17336-5514-47c5-a112-2762ec16bc60",
+              "id": "49e17336-5514-47c5-a112-2762ec16bc60",
+              "title": null,
+              "unique_resource_id": "knowledge_base:not_applicable:49e17336-5514-47c5-a112-2762ec16bc60",
+              "attachment_kind": "not_applicable",
+              "source_entity_type": null,
+              "source_entity_id": null,
+              "source_entity_title": null,
+              "coverage_state": "not_applicable",
+              "origin_evidence": {
+                "id": "49e17336-5514-47c5-a112-2762ec16bc60"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "49e17336-5514-47c5-a112-2762ec16bc60",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "root_id": null,
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": null
+            }
+          ],
+          "counts": {
+            "unique_resources_count": 0,
+            "attachment_count": 3,
+            "unique_effective_count": 0,
+            "raw_attachment_count": 3,
+            "effective_attachment_count": 3,
+            "history_attachment_count": 0,
+            "coverage_basis": "unique_effective",
+            "direct_resources_count": 0,
+            "inherited_references_count": 0,
+            "not_applicable_count": 3,
+            "covered_required_resources_count": 0,
+            "uncovered_required_resources_count": 0,
+            "dedup_groups_count": 0,
+            "by_unique_resource": [],
+            "by_resource_type": {
+              "architecture": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "mockup": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "knowledge_base": {
+                "state": "not_applicable",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              }
+            }
+          },
+          "resource_states": [
+            {
+              "resource_type": "architecture",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "5a8cf44a-5c89-4587-86b0-22cdcc65975e",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "mockup",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "c04bd93a-d7bf-4a5c-be54-4a2071131724",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "knowledge_base",
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": {
+                "id": "49e17336-5514-47c5-a112-2762ec16bc60",
+                "active": true,
+                "effective": true,
+                "inherited": false,
+                "source_entity_type": null,
+                "source_entity_id": null,
+                "justification": "This metadata-only fixture has no applicable resource.",
+                "source_channel": "api",
+                "created_by": "local-user",
+                "created_at": "2026-11-30T05:47:40"
+              },
+              "blocking": false,
+              "authority": "advisory"
+            }
+          ],
+          "coverage_obligations": [],
+          "uncovered_required_resources": [],
+          "advisory_coverage_resources": [],
+          "authority_policy": {
+            "version": 1,
+            "context": "entity_completion",
+            "blocking_resource_types": [
+              "architecture",
+              "mockup"
+            ],
+            "advisory_resource_types": [
+              "knowledge_base"
+            ]
+          }
+        },
+        "lineage_counts": {
+          "unique_resources_count": 0,
+          "attachment_count": 3,
+          "unique_effective_count": 0,
+          "raw_attachment_count": 3,
+          "effective_attachment_count": 3,
+          "history_attachment_count": 0,
+          "coverage_basis": "unique_effective",
+          "direct_resources_count": 0,
+          "inherited_references_count": 0,
+          "not_applicable_count": 3,
+          "covered_required_resources_count": 0,
+          "uncovered_required_resources_count": 0,
+          "dedup_groups_count": 0,
+          "by_unique_resource": [],
+          "by_resource_type": {
+            "architecture": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "mockup": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "knowledge_base": {
+              "state": "not_applicable",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            }
+          }
+        }
+      },
+      "warning": "WARNING: marking this resource as N/A may lead to partial or incorrect solutions if the resource is actually needed."
+    }
+  },
+  "fixture.refinement.qa": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "eef2e23c-2212-44de-9f4d-aa547f090891",
+      "refinement_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+      "question": "Which filter is retained?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T05:47:40",
+      "answered_at": null
+    }
+  },
+  "fixture.research.append": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/research-decisions",
+    "status": 201,
+    "body": {
+      "entry_id": "rdle_db53fe12b95f44e99663dda4b9c139d6",
+      "thread_id": "rdl_32dd99899ae64594a5a80b7e532eb035",
+      "sequence": 1,
+      "head_revision": 1,
+      "refinement_version": 3,
+      "replayed": false,
+      "entry": {
+        "id": "rdle_db53fe12b95f44e99663dda4b9c139d6",
+        "ledger_id": "rdl_32dd99899ae64594a5a80b7e532eb035",
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "refinement_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "refinement_version": 3,
+        "predecessor_entry_id": null,
+        "content": {
+          "unknown": "Which filter should remain persisted?",
+          "status": "open",
+          "anchor": {
+            "anchor_type": "qa",
+            "anchor_ref": "eef2e23c-2212-44de-9f4d-aa547f090891"
+          },
+          "evidence_refs": [],
+          "alternatives": [],
+          "decision": null,
+          "rationale": null,
+          "confidence": null,
+          "evidence_absence_justification": null
+        },
+        "content_digest": "48f7b69ed1b97e87a92e1e0a63042e06dd5976cf654302aada3200c2fd2603ee",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:40.416235Z"
+      }
+    }
+  },
+  "refinement.research.head": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/research-decisions/head",
+    "status": 200,
+    "body": {
+      "entry": {
+        "id": "rdle_db53fe12b95f44e99663dda4b9c139d6",
+        "ledger_id": "rdl_32dd99899ae64594a5a80b7e532eb035",
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "refinement_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "refinement_version": 3,
+        "predecessor_entry_id": null,
+        "content": {
+          "unknown": "Which filter should remain persisted?",
+          "status": "open",
+          "anchor": {
+            "anchor_type": "qa",
+            "anchor_ref": "eef2e23c-2212-44de-9f4d-aa547f090891"
+          },
+          "evidence_refs": [],
+          "alternatives": [],
+          "decision": null,
+          "rationale": null,
+          "confidence": null,
+          "evidence_absence_justification": null
+        },
+        "content_digest": "48f7b69ed1b97e87a92e1e0a63042e06dd5976cf654302aada3200c2fd2603ee",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:40.416235Z"
+      },
+      "head_revision": 1
+    }
+  },
+  "refinement.research.missing": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/research-decisions/head",
+    "status": 404,
+    "body": {
+      "detail": {
+        "error_code": "research_decision_not_found",
+        "message": "not_found",
+        "retryable": false,
+        "details": {}
+      }
+    }
+  },
+  "fixture.refinement.answer": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+    "status": 403,
+    "body": {
+      "detail": {
+        "reason": "self_answering_not_allowed",
+        "message": "self_answering_not_allowed: the same principal who asked this question cannot answer it unless allow_agent_self_answering is enabled on the board."
+      }
+    }
+  },
+  "ideation.move.control_review": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/move",
+    "status": 200,
+    "body": {
+      "id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Shared resource gate control",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "review",
+      "edition": 1,
+      "version": 2,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:36",
+      "updated_at": "2026-11-30T05:47:40",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "ideation.move.control_approved": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/move",
+    "status": 200,
+    "body": {
+      "id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Shared resource gate control",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "approved",
+      "edition": 1,
+      "version": 3,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:36",
+      "updated_at": "2026-11-30T05:47:40",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "ideation.move.control_evaluating": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/move",
+    "status": 200,
+    "body": {
+      "id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Shared resource gate control",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "evaluating",
+      "edition": 1,
+      "version": 4,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:36",
+      "updated_at": "2026-11-30T05:47:41",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.control.score": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/evaluate",
+    "status": 200,
+    "body": {
+      "id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Shared resource gate control",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": {
+        "domains": 2,
+        "ambiguity": 1,
+        "dependencies": 2,
+        "domains_justification": "One feature",
+        "ambiguity_justification": "No ambiguity remains",
+        "dependencies_justification": "Two paths"
+      },
+      "complexity": "medium",
+      "screen_mockups": null,
+      "status": "evaluating",
+      "edition": 1,
+      "version": 5,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:36",
+      "updated_at": "2026-11-30T05:47:42",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "ideation.move.resource_refused": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/move",
+    "status": 500,
+    "body": "Internal Server Error"
+  },
+  "fixture.resource_control.read": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}",
+    "status": 200,
+    "body": {
+      "id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Shared resource gate control",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": {
+        "domains": 2,
+        "ambiguity": 1,
+        "dependencies": 2,
+        "domains_justification": "One feature",
+        "ambiguity_justification": "No ambiguity remains",
+        "dependencies_justification": "Two paths"
+      },
+      "complexity": "medium",
+      "screen_mockups": null,
+      "status": "evaluating",
+      "edition": 1,
+      "version": 5,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:36",
+      "updated_at": "2026-11-30T05:47:42",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "8078d60e-78bc-40b8-8637-5c9c7a0366bc",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  }
+}

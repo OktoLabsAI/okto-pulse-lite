@@ -502,5 +502,109 @@
       "native.search.revised": "body.snapshot",
       "native.search.none": "body.snapshot"
     }
+  },
+  "qualified_rest_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/exploration-rest-replay/check_projection.py",
+        "sha256": "01d217043145fcbac1a7687b75f25d3764b5d2f8f054d683f0f32f46a276a4af"
+      },
+      {
+        "path": "inventory/evidence/exploration-rest-replay/check_topology.py",
+        "sha256": "cd9d802848520e4f7d38775e4d4b6a3344c7817a018f616521fc7fd5ef2a2b1a"
+      },
+      {
+        "path": "inventory/evidence/exploration-rest-replay/explore_before.py",
+        "sha256": "fc7db79f9d30cb1cf2a24b836ad99fa07bdbc970745918fec5f364b8fa2c1f78"
+      }
+    ],
+    "timing_digests": {
+      "analytics.components": "5abd1d8038c01c60121f2d8ec2b26112f8c237cb492ebc80988e6cfe14a3ece9",
+      "exploration.history.initial": "8016edd6cc980bcbb026ef6890a1223b1272810aa38c50665ff3403d026b35a1"
+    },
+    "observations": {
+      "tagged": {
+        "first": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-before.json",
+          "sha256": "91ba5480070a87f418b97f4671b1e3fd34d79da246072604af16bf72f83502ee"
+        },
+        "first_completed": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-resume.json",
+          "sha256": "015613eeff8d3a6d6557d133f9032af63a16a4439f35dd12962c29bf6f9cf237"
+        },
+        "restart": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-after.json",
+          "sha256": "e3198108acf336520f39032627247a4f312dcb4af8c056210c744be58048ed55"
+        },
+        "projected_graph": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-analytics.json",
+          "sha256": "47daea01fa61cd78118c8d973b3d39504e19d16752815f685f186ebcf2adeeb8"
+        },
+        "native_fixture_reads": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-native.json",
+          "sha256": "e0a17aae0e496781d05e830aed2109088c32f63163913ab3bfff2f426c34ebc4"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/ids-before.json",
+          "sha256": "5ac82cc7da4164f3cb302fe84fa88e0b4056f0c73fe26b110d5e75eedd716400"
+        },
+        "native_fixture": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/native-fixture.json",
+          "sha256": "773161aa2694c56f60e3bbe8b83c19d2c25c7758d6e5f0d242de1594d262be86"
+        }
+      },
+      "lite": {
+        "first": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-before.json",
+          "sha256": "eb984981c945bb73612ddb347f094bab8a5e756731c77a3246e5c1e9943ce787"
+        },
+        "first_completed": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-resume.json",
+          "sha256": "eb5f1ae05d4fb05692d2bc017a75fd21157f3b9c771216be7687c903d6591e68"
+        },
+        "restart": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-after.json",
+          "sha256": "10e54ddcc7cad88a6a83668b49872c52354edefdcbe46cec9fd9f9d0ea1675f0"
+        },
+        "projected_graph": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-analytics.json",
+          "sha256": "5999c6a46c97b2b88de3999ed9e72231c421a31f771bbf940665d852c08dd1e2"
+        },
+        "native_fixture_reads": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-native.json",
+          "sha256": "65f44781e503da4556c294d9e1ee0f56e8787ba2c71e61b15cb5d77cdf4ab1b8"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/ids-before.json",
+          "sha256": "5ebd6109100f903f09ea7ba925c56ee44cb61fd004533a30d734c95a237b3af9"
+        },
+        "native_fixture": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/native-fixture.json",
+          "sha256": "5aa740fe4c4eabd9de95ab25492ee6113987f7e071f474b600e2503652f75ddf"
+        }
+      }
+    },
+    "readiness": {
+      "tagged": {
+        "projection-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/projection-progress.json",
+          "sha256": "4536a1d37d93e71068d88519e7379f090bd3ad0f49bfcfa61a90a984641803e3"
+        },
+        "topology-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/topology-progress.json",
+          "sha256": "b2927e56d544b46be10a62b7701b63828a963940c20ad80dff9bd63226cfa5ac"
+        }
+      },
+      "lite": {
+        "projection-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/projection-progress.json",
+          "sha256": "43db4d2e69d0ef3012e80c1940342d91e29d5b9fe870243a02593af1497c03d1"
+        },
+        "topology-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/topology-progress.json",
+          "sha256": "51833d0480ba68cee18e1eba4e33f82d1db97bbe7acad4c2868b7129a4ab115f"
+        }
+      }
+    }
   }
 }

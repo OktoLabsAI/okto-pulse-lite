@@ -1,0 +1,271 @@
+{
+  "history.commits.projected": {
+    "method": "GET",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/commits",
+    "status": 200,
+    "body": {
+      "entries": [
+        {
+          "commit": "50e6292bafb84fa99e775f3650f4cec2:00000000000000ea",
+          "kind": "data",
+          "observed_at": "2026-11-30T05:43:05.011568+00:00",
+          "ordered_at": "2026-11-30T05:43:05.011568+00:00",
+          "clock_adjusted": false,
+          "metadata": {
+            "actor": null,
+            "origin": "okto-pulse.community",
+            "reason": "graph_transaction",
+            "correlation_id": "d57c4bda-5704-5c4d-aa7c-d7008515fb08",
+            "attributes": {
+              "board_id": "0f9d4fef-fbf7-4ac4-bb16-17bd8ca792f4"
+            }
+          }
+        },
+        {
+          "commit": "50e6292bafb84fa99e775f3650f4cec2:00000000000000ef",
+          "kind": "maintenance",
+          "observed_at": "2026-11-30T05:43:25.135145+00:00",
+          "ordered_at": "2026-11-30T05:43:25.135145+00:00",
+          "clock_adjusted": false,
+          "metadata": null
+        },
+        {
+          "commit": "50e6292bafb84fa99e775f3650f4cec2:0000000000000116",
+          "kind": "data",
+          "observed_at": "2026-11-30T05:43:25.158917+00:00",
+          "ordered_at": "2026-11-30T05:43:25.158917+00:00",
+          "clock_adjusted": false,
+          "metadata": {
+            "actor": null,
+            "origin": "okto-pulse.community",
+            "reason": "graph_transaction",
+            "correlation_id": "dd21eae3-1cfc-5033-8d04-c2f7a395e8a3",
+            "attributes": {
+              "board_id": "0f9d4fef-fbf7-4ac4-bb16-17bd8ca792f4"
+            }
+          }
+        },
+        {
+          "commit": "50e6292bafb84fa99e775f3650f4cec2:000000000000011b",
+          "kind": "maintenance",
+          "observed_at": "2026-11-30T05:49:27.981934+00:00",
+          "ordered_at": "2026-11-30T05:49:27.981934+00:00",
+          "clock_adjusted": false,
+          "metadata": null
+        },
+        {
+          "commit": "50e6292bafb84fa99e775f3650f4cec2:000000000000014f",
+          "kind": "data",
+          "observed_at": "2026-11-30T05:49:28.000482+00:00",
+          "ordered_at": "2026-11-30T05:49:28.000482+00:00",
+          "clock_adjusted": false,
+          "metadata": {
+            "actor": null,
+            "origin": "okto-pulse.community",
+            "reason": "graph_transaction",
+            "correlation_id": "e8a21f55-9851-537c-b0b8-5c78f1a3f962",
+            "attributes": {
+              "board_id": "0f9d4fef-fbf7-4ac4-bb16-17bd8ca792f4"
+            }
+          }
+        }
+      ],
+      "snapshot": "50e6292bafb84fa99e775f3650f4cec2:000000000000014f",
+      "tracked_after": "50e6292bafb84fa99e775f3650f4cec2:00000000000000d6",
+      "has_more": false,
+      "next_after": null
+    }
+  },
+  "history.as_of.untracked": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/as-of",
+    "status": 500,
+    "body": {
+      "type": "/errors/graph_error",
+      "title": "graph_error",
+      "status": 500,
+      "detail": "as_of failed in Okto Grafx (history_unavailable).",
+      "instance": ""
+    }
+  },
+  "history.diff.untracked": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/diff",
+    "status": 500,
+    "body": {
+      "type": "/errors/graph_error",
+      "title": "graph_error",
+      "status": 500,
+      "detail": "diff failed in Okto Grafx (history_unavailable).",
+      "instance": ""
+    }
+  },
+  "analytics.components": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/analytics",
+    "status": 200,
+    "body": {
+      "algorithm": "components",
+      "complete": true,
+      "scope": {
+        "node_types": [
+          "Entity"
+        ],
+        "relationship_types": [
+          "precedes"
+        ],
+        "graph_layer": "all"
+      },
+      "nodes": 4,
+      "edges": 3,
+      "snapshot": "335",
+      "components": [
+        [
+          {
+            "type": "Entity",
+            "id": "entity_6d836ee1813b46534605a1cf",
+            "title": "Cedar destination"
+          },
+          {
+            "type": "Entity",
+            "id": "entity_3e494d33c0df4ab561cd07f7",
+            "title": "Cedar source"
+          },
+          {
+            "type": "Entity",
+            "id": "entity_c8fe29e38b78844eb8acbf6d",
+            "title": "Cedar intermediate"
+          }
+        ],
+        [
+          {
+            "type": "Entity",
+            "id": "entity_0f9b15cb3c7f1809868bfb84",
+            "title": "Board 0f9d4fef-fbf7-4ac4-bb16-17bd8ca792f4"
+          }
+        ]
+      ]
+    }
+  },
+  "analytics.cycles": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/analytics",
+    "status": 200,
+    "body": {
+      "algorithm": "cycles",
+      "complete": true,
+      "scope": {
+        "node_types": [
+          "Entity"
+        ],
+        "relationship_types": [
+          "precedes"
+        ],
+        "graph_layer": "all"
+      },
+      "nodes": 4,
+      "edges": 3,
+      "snapshot": "335",
+      "acyclic": true,
+      "order": [
+        {
+          "type": "Entity",
+          "id": "entity_0f9b15cb3c7f1809868bfb84",
+          "title": "Board 0f9d4fef-fbf7-4ac4-bb16-17bd8ca792f4"
+        },
+        {
+          "type": "Entity",
+          "id": "entity_3e494d33c0df4ab561cd07f7",
+          "title": "Cedar source"
+        },
+        {
+          "type": "Entity",
+          "id": "entity_c8fe29e38b78844eb8acbf6d",
+          "title": "Cedar intermediate"
+        },
+        {
+          "type": "Entity",
+          "id": "entity_6d836ee1813b46534605a1cf",
+          "title": "Cedar destination"
+        }
+      ],
+      "blocked": [],
+      "cyclic_components": []
+    }
+  },
+  "analytics.impact": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/analytics",
+    "status": 200,
+    "body": {
+      "algorithm": "dependency_impact",
+      "complete": true,
+      "scope": {
+        "node_types": [
+          "Entity"
+        ],
+        "relationship_types": [
+          "precedes"
+        ],
+        "graph_layer": "all"
+      },
+      "nodes": 4,
+      "edges": 3,
+      "snapshot": "335",
+      "reachable": [
+        {
+          "type": "Entity",
+          "id": "entity_3e494d33c0df4ab561cd07f7",
+          "title": "Cedar source"
+        },
+        {
+          "type": "Entity",
+          "id": "entity_c8fe29e38b78844eb8acbf6d",
+          "title": "Cedar intermediate"
+        },
+        {
+          "type": "Entity",
+          "id": "entity_6d836ee1813b46534605a1cf",
+          "title": "Cedar destination"
+        }
+      ]
+    }
+  },
+  "analytics.peer": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/analytics",
+    "status": 200,
+    "body": {
+      "algorithm": "components",
+      "complete": true,
+      "scope": {
+        "node_types": [
+          "Entity"
+        ],
+        "relationship_types": [
+          "precedes"
+        ],
+        "graph_layer": "all"
+      },
+      "nodes": 2,
+      "edges": 0,
+      "snapshot": "234",
+      "components": [
+        [
+          {
+            "type": "Entity",
+            "id": "entity_a238d8be6d68bfb3a4106c87",
+            "title": "Cedar peer-only"
+          }
+        ],
+        [
+          {
+            "type": "Entity",
+            "id": "entity_7da424c01c4be08352d4f267",
+            "title": "Board 7d00db6e-f50c-43dc-8375-1b476a9463a0"
+          }
+        ]
+      ]
+    }
+  }
+}

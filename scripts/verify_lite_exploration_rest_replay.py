@@ -17,6 +17,7 @@ from verify_lite_standard_qualification import observe_junit
 EVIDENCE = Path("inventory/r5-exploration-rest-replay.json")
 LINEAGE = "api_routes:community:GET:/api/v1/boards/{board_id}/lineage"
 COMMIT = re.compile(r"(?P<database>[0-9a-f]{32}):(?P<sequence>[0-9a-f]{16})")
+TIMING_CASES = {"analytics.components", "exploration.history.initial"}
 
 
 def observation_clock(value):
@@ -107,6 +108,42 @@ def runtime_round_trips(raw, native):
         raise ValueError("The branching and merge fixture lost precedence edges")
 
 
+def normalize_lineage_pages(raw, identifiers):
+    observations = raw.copy()
+    labels = {f"spec:{identity}": label for identity, label in identifiers.items() if label in {"A", "B"}}
+    if set(labels.values()) != {"A", "B"}:
+        raise ValueError("Missing a paginated predecessor fixture")
+    for suffix in ("", ".restart"):
+        names = tuple("lineage." + name + suffix for name in ("read", "first", "next"))
+        complete, first, second = (raw[name]["body"] for name in names)
+        items = complete["items"]
+        if (len(items) != 2 or {row["subject_ref"] for row in items} != labels.keys()
+                or items != sorted(items, key=lambda row: (row["depth"], row["subject_ref"]))
+                or (first["items"], second["items"]) != (items[:1], items[1:])
+                or complete["next_cursor"] is not None or second["next_cursor"] is not None
+                or not (first["next_cursor"] or "").endswith(":1")):
+            raise ValueError("Lineage pagination did not preserve the ordered predecessor set")
+        canonical = sorted(items, key=lambda row: (row["depth"], labels[row["subject_ref"]]))
+        for name, body, rows in zip(names, (complete, first, second), (canonical, canonical[:1], canonical[1:])):
+            observations[name] = raw[name] | {"body": body | {"items": rows}}
+    return observations
+
+
+def verify_projection_witnesses(raw, native):
+    early, later = (raw[name]["body"] for name in ("exploration.history.initial", "history.commits.projected"))
+    size = len(early["entries"])
+    if (size < 3 or early["entries"] != later["entries"][:size]
+            or early["tracked_after"] != later["tracked_after"]
+            or early["snapshot"] != early["entries"][-1]["commit"]
+            or early["next_after"] is not None or early["has_more"]):
+        raise ValueError("The first projected history did not retain an ordered prefix of the later read")
+    graph = raw["analytics.components"]["body"]
+    components = sorted(sorted(node["title"] for node in group) for group in graph["components"])
+    expected = [[f"Board {native['board']}"], ["Cedar destination", "Cedar intermediate", "Cedar source"]]
+    if not graph["complete"] or (graph["nodes"], graph["edges"]) != (4, 3) or components != expected:
+        raise ValueError("The materialized graph lost the expected dependency graph or isolated Board root")
+
+
 def qualified_exploration_cases(raw, identifiers, native):
     identities = generated_identities(raw, identifiers)
     database = COMMIT.fullmatch(native["before"])["database"]
@@ -192,10 +229,37 @@ def verify_exploration_replay(root, routes, entries, matrix, *, verify_artifacts
             results = observe_junit(verify_file(root, proof))
             if Counter(outcome for test in results.values() for outcome in test) != {"passed": suite["passed"]}:
                 raise ValueError("Installed graph test results differ from the capture")
-        for edition, proofs in report["observations"].items():
+        observations = report["observations"]
+        replay = report.get("qualified_rest_replay")
+        if replay:
+            for proof in replay["runners"]:
+                verify_file(root, proof)
+            observations = replay["observations"]
+            if (observations.keys() != report["observations"].keys()
+                    or replay["readiness"].keys() != observations.keys()
+                    or replay["timing_digests"].keys() != TIMING_CASES):
+                raise ValueError("Expected both installed replays and the timed projection observations")
+            cases = cases | {
+                name: cases[name] | {"response_sha256": value}
+                for name, value in replay["timing_digests"].items()
+            }
+        for edition, proofs in observations.items():
             files = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             raw = merge_observations(files)
             runtime_round_trips(raw, files["native_fixture"])
+            if replay:
+                progress = {
+                    name: json.loads(verify_file(root, proof).read_bytes())[-1]
+                    for name, proof in replay["readiness"][edition].items()
+                }
+                history = progress["projection-progress.json"]["responses"]
+                topology = progress["topology-progress.json"]
+                if (history["board"]["status"] != 200 or history["board"]["entries"] < 3
+                        or history["peer"]["status"] != 200
+                        or (topology["nodes"], topology["edges"], topology["complete"]) != (4, 3, True)):
+                    raise ValueError(f"The projection replay did not reach both readiness conditions: {edition}")
+                verify_projection_witnesses(raw, files["native_fixture"])
+                raw = normalize_lineage_pages(raw, files["identifiers"])
             if qualified_exploration_cases(raw, files["identifiers"], files["native_fixture"]) != cases:
                 raise ValueError(f"Graph or Discovery wire results differ in {edition}")
     return {

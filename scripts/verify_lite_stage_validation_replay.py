@@ -2,7 +2,7 @@
 
 from collections import Counter
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -21,6 +21,7 @@ RECEIPT_DIGESTS = ("authority_digest", "request_digest", "run_identity_digest")
 EXPORT_CLOCK = re.compile(
     r"(?P<label>\*\*Generated at:\*\* |<b>Generated at</b>)(?P<time>[\dT:+.\-]+)"
 )
+EXPORT_CASES = {"export.download.markdown", "export.download.html"}
 
 
 def assembled_cases(observed):
@@ -128,7 +129,23 @@ def verify_stage_round_trips(raw):
             raise ValueError(f"The {format_name} attachment does not describe the confirmed snapshot")
 
 
-def qualified_stage_cases(raw, ids, *, lite):
+def normalize_export_record_clocks(document, record):
+    for field, label in (("created_at", "Created At"), ("updated_at", "Updated At")):
+        expected = datetime.fromisoformat(record[field])
+        if expected.tzinfo is None:
+            expected = expected.replace(tzinfo=timezone.utc)
+        pattern = re.compile(
+            rf'(?P<label>\*\*{label}\*\*\n\n|<span class="record-time">{label}: )'
+            r'(?P<time>[\dT:+.\-]+)(?=</span>|\n|$)'
+        )
+        matches = list(pattern.finditer(document))
+        if len(matches) != 1 or datetime.fromisoformat(matches[0]["time"]) != expected:
+            raise ValueError(f"The report clock differs from the authored entity: {field}")
+        document = pattern.sub(r"\g<label>" + f"<fixture {field}>", document)
+    return document
+
+
+def qualified_stage_cases(raw, ids, *, lite, normalize_record_clocks=False):
     identities = dict(ids)
     policy_offset = add_workspace_identities(raw, identities, lite=lite)
     cases = {}
@@ -151,13 +168,17 @@ def qualified_stage_cases(raw, ids, *, lite):
         if name in {"workspace.final", "workspace.final.restart"}:
             body["authority"]["revision"] -= policy_offset
             body["subjects"][2]["token"]["revision"] -= policy_offset
-        if name in {"export.download.markdown", "export.download.html"}:
+        if name in EXPORT_CASES:
             def export_clock(match):
                 clock_value(match["time"])
                 return match["label"] + "<fixture generation clock>"
             body["document"], count = EXPORT_CLOCK.subn(export_clock, body["document"])
             if count != 1:
                 raise ValueError("Expected a single document generation clock")
+            if normalize_record_clocks:
+                body["document"] = normalize_export_record_clocks(
+                    body["document"], raw["fixture.export.change"]["body"]
+                )
         normalized = fixture_value(case, identities)
         cases[name] = {"operation": f"{case['method']}:{case['route']}",
                        "status": case["status"], "response_sha256": digest(normalized)}
@@ -215,11 +236,24 @@ def verify_stage_validation_replay(root, routes, entries, matrix, *, verify_arti
         tests = observe_junit(verify_file(root, junit))
         if Counter(outcome for result in tests.values() for outcome in result) != {"passed": 186}:
             raise ValueError("Installed stage validation tests differ from their captured result")
-        for edition, proofs in report["observations"].items():
+        observations = report["observations"]
+        replay = report.get("qualified_rest_replay")
+        if replay:
+            for proof in replay["runners"]:
+                verify_file(root, proof)
+            observations = replay["observations"]
+            if observations.keys() != report["observations"].keys() or replay["export_digests"].keys() != EXPORT_CASES:
+                raise ValueError("Expected both installed stage captures and both report formats")
+            cases = cases | {
+                name: cases[name] | {"response_sha256": value}
+                for name, value in replay["export_digests"].items()
+            }
+        for edition, proofs in observations.items():
             data = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             raw = assembled_cases(data)
             verify_stage_round_trips(raw)
-            if qualified_stage_cases(raw, data["identifiers"], lite=edition == "lite") != cases:
+            if qualified_stage_cases(raw, data["identifiers"], lite=edition == "lite",
+                                     normalize_record_clocks=bool(replay)) != cases:
                 raise ValueError(f"Stage validation or export wire results differ in {edition}")
             if resource_transition_outcome(raw, lite=edition == "lite") != report["authorized_resource_conflict"][edition]:
                 raise ValueError(f"Resource Gate witness differs from the recorded delta in {edition}")

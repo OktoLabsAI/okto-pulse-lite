@@ -7624,11 +7624,16 @@ All 66 retained graph tests passed. The separate installed Lite MCP
 correction test passed and verified the authorized `corrects` relation.
 The repeat of all 67 installed tests passed on the same wheel and the
 repository now holds the JUnit results and pinned test selection.
-The fresh automatic projection probe returned HTTP 503 in all 24 attempts
+The earlier automatic projection probe returned HTTP 503 in all 24 attempts
 per edition. After the runner enabled temporal tracking and lexical
 indexing in the disposable graphs, eight native requests returned HTTP 200
 in each edition. Four paired responses differed in their snapshot sequence
-values. The full 58-case historical replay still requires verification.
+values. A subsequent replay waited for the commit catalog and then for the
+complete topology of four nodes and three edges. All 58 paired cases and
+19 restart reads verified. The initial commit history remained a prefix
+of the later read. The verifier checked predecessor order and page
+boundaries against the actual Spec IDs before comparing the fixture labels.
+The repository holds the paired captures and readiness measurements.
 The inventory has 52 retained operations with only contract evidence.
 A03, A04 and A92 remain open.
 [Paired graph exploration and Discovery replay](inventory/r5-exploration-rest-replay.json).
@@ -7658,7 +7663,11 @@ advanced the tagged Board revision once because its R02 default differed.
 All 12 restart responses matched their captures in the same edition. All
 186 selected installed tests passed. A new run on the same wheel passed
 all 186 tests again. The repository holds the JUnit results, test selection
-and the eight original runner hashes. The inventory has 34 native operations
+and the eight original runner hashes. The fresh paired REST replay verified
+all 67 cases, including both export formats. Both rendered record dates
+matched the authored REST record before clock normalization. The Resource
+Gate reproduced both authorized status codes and preserved the Ideation's
+state. The inventory has 34 native operations
 with only contract evidence. A03, A04, A16 and A92 remain open.
 [Paired stage validation and report export replay](inventory/r5-stage-validation-rest-replay.json).
 

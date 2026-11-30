@@ -513,5 +513,103 @@
       "path": "inventory/evidence/stage-validation-installed-replay/junit.xml",
       "sha256": "f8502103e0c3c05f00cb8e2b6ad36643907651f07b1ae2c1d79ce9f305a6e487"
     }
+  },
+  "qualified_rest_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/stage-validation-rest-replay/drive_stage.py",
+        "sha256": "1829d8d201b7eb6eb9368e36fe18cab9c534a2aedf0f3e768326d316ab1cffce"
+      },
+      {
+        "path": "inventory/evidence/stage-validation-rest-replay/stage_cycles.finish.txt",
+        "sha256": "70c45b878edefea5e3d907e81701d69d4f57479b33d6133c947c508f5660a345"
+      },
+      {
+        "path": "inventory/evidence/stage-validation-rest-replay/stage_cycles.initial.txt",
+        "sha256": "1e3e6e928e5c2e3556faee81488e22962c64bc6db9dea2ba29bade291fcc4d45"
+      },
+      {
+        "path": "inventory/evidence/stage-validation-rest-replay/stage_cycles.qualified.txt",
+        "sha256": "4f1fef038cec24a2d32f3111a69edeb612d010c7bcc586d1ecd659182ef7fb2f"
+      },
+      {
+        "path": "inventory/evidence/stage-validation-rest-replay/stage_cycles.resume.txt",
+        "sha256": "d5a9d5b8e6d9132950f3d9489f5fc8d5c01e707f2b0a5cf02c873f3134f920c0"
+      }
+    ],
+    "export_digests": {
+      "export.download.html": "daee0a0ddd10eac4d11425cd76de82b29082fd190516d089b2665904fd7000e5",
+      "export.download.markdown": "e0a2df654981e138e1dd8e5c901ee0a35abcaa25f31aa7e0923a5a7f99585e7d"
+    },
+    "observations": {
+      "lite": {
+        "setup": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-before.json",
+          "sha256": "50d91cb65a8be7de1219e2da7a6b7c5c27151d0b1f5339d66d7bd66236e1f8d0"
+        },
+        "lint": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-resume.json",
+          "sha256": "63d5a67e151fd28454abdbd10760389784ba0af1b31b22da216cf1da019651f1"
+        },
+        "common": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-qualified.json",
+          "sha256": "b45902b2f096c4472a3dc888d037ad30ca11a530e9ee7bdffbe4a3de113b06e1"
+        },
+        "ledger": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-finish.json",
+          "sha256": "cef61882ea33268df33cbc0d37c4b98b6e3e019cda9136dded33b4a1228f5111"
+        },
+        "stage_readbacks": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-complete.json",
+          "sha256": "55efae9f722b3970d7aa86ecf44271fe13bce1cd16f2a5cbdc06221372f0f401"
+        },
+        "approved_refinement": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-paired.json",
+          "sha256": "4f04bd72eb014471bf2ae4df621f2d4a844b1a95f677b4f4f311f0718d563b73"
+        },
+        "restart": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/raw-after-restart.json",
+          "sha256": "610a410d291e20e4b56196ac510ccd5819a4cc3f026437689fc5f9d78fd6c209"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/stage-validation-rest-replay/lite/ids-paired.json",
+          "sha256": "82f29a624b3f5c030f64e868ffcb7e18d4d43c459a11ae8583f17f32e60bee2a"
+        }
+      },
+      "tagged": {
+        "setup": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-before.json",
+          "sha256": "861c664ab3f5f019fd15de97e1d3dabcbb43373ea8bc35d28227e1632fb937aa"
+        },
+        "lint": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-resume.json",
+          "sha256": "ea99e1b5b2e7fcadd6e8bb119d8030167eea70b44ffb45f2b4bfa0a2094f405d"
+        },
+        "common": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-qualified.json",
+          "sha256": "b755e7be11f7689103f7134de6d46c24fe9d6a353f1384198e68824882ecf936"
+        },
+        "ledger": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-finish.json",
+          "sha256": "d65010cd7430565ac95e6d026b9fca0213f9c1456d5d45d5d39e6af3a8b2d589"
+        },
+        "stage_readbacks": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-complete.json",
+          "sha256": "ada5b2ae5bc59a3df74ab9aea2bea30e9b0f0d4b8e36a2ff41e7f4ff642a4a34"
+        },
+        "approved_refinement": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-paired.json",
+          "sha256": "30bf62153e20d53c4482c35bd0a1c00c73e000563f0c3f8a9305f911e692b1ae"
+        },
+        "restart": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/raw-after-restart.json",
+          "sha256": "38c763be2e6ca8d9d9642250e706752aeae7053d8de6bfd0734de044d793956e"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/stage-validation-rest-replay/tagged/ids-paired.json",
+          "sha256": "56dd7dded311e035d89bc0119907f3e9500f5bcf6c3f0ab281b67af5cedad034"
+        }
+      }
+    }
   }
 }
