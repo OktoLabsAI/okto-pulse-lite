@@ -7409,11 +7409,12 @@ The pinned pair and installed Lite matched across 59 requests on eight
 native GET routes. Board lists returned 25 records and then two, with
 stable totals and no duplicates. The replay covered search, archives,
 parent and Board scope, Card-to-Spec filters, column continuation and
-typed errors. Each edition repeated 13 reads unchanged after restart.
+typed errors. The fresh installed comparison matched all 59 normalized
+responses and 13 unchanged restart reads in each edition.
 
 The fixtures lived in separate temporary SQLite homes. The REST
-inventory now has 174 native operations with only contract evidence,
-down from 182 before this replay. A03 and A92 remain open.
+inventory had 174 native operations with only contract evidence at this
+stage, down from 182 before this replay. A03 and A92 remain open.
 [Paired Board pagination and lookup replay](inventory/r5-board-stage-pagination-replay.json).
 
 ### Stage Q&A writes, deletion and revision history

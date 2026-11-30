@@ -139,7 +139,7 @@ from verify_lite_a16_gate_coverage import (
 )
 from compare_lite_rest_contracts import rest_wire_authority
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
-from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
+from verify_lite_rest_regressions import installed_members, verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
@@ -1009,7 +1009,17 @@ def verify_board_stage_pagination(root: Path, routes: dict, entries: dict, *, ve
     if verify_artifacts:
         for artifact in (report["lite_wheel"], report["runner"], report["launcher"], *report["tagged_wheels"].values()):
             verify_file(root, artifact)
-        for edition, proof in report["raw_artifacts"].items():
+        fresh = report.get("qualified_replay")
+        raw_artifacts = report["raw_artifacts"]
+        if fresh:
+            runtime = json.loads(verify_file(root, fresh["runtime"]).read_bytes())
+            require_fields("Installed Board pagination packages", runtime, {
+                "tagged": installed_members(root, report["tagged_wheels"].values()),
+                "lite": installed_members(root, (report["lite_wheel"],)),
+            })
+            raw_artifacts = fresh["raw_artifacts"]
+            same_ids("Board pagination rerun editions", report["raw_artifacts"], raw_artifacts)
+        for edition, proof in raw_artifacts.items():
             raw = json.loads(verify_file(root, proof["raw"]).read_bytes())
             ids = json.loads(verify_file(root, proof["ids"]).read_bytes())
             observations = normalize_generated_rest_values(raw, ids)

@@ -1,0 +1,20 @@
+{
+  "93ddb75c-5134-4c49-8a37-e490b79b4127": "board:main",
+  "db8d6355-b7bf-41cc-adee-fc77f7564b0e": "board:control",
+  "3d5acb06-0bdc-4a42-9292-9e9a8f30e92c": "ideations:First",
+  "a9ac65e4-89fe-4f69-a864-a5afc1591c9b": "specs:First",
+  "108c8878-b64d-4db0-b9e2-9089daa895e4": "refinements:First",
+  "5c563afa-389c-5788-818c-695e45396714": "cards:First",
+  "3e5b2a45-8087-478a-b63f-1a3fc2bba55e": "ideations:Second",
+  "6bc22582-1563-4978-97cc-444117cf0975": "specs:Second",
+  "9b6f362f-f68e-4589-9be4-d928814ed3c4": "refinements:Second",
+  "7b02132c-cc30-5668-a2e0-b050545cb794": "cards:Second",
+  "c06e66c4-bb7c-4157-9437-380110e56e41": "ideations:Archived",
+  "3b5e7e19-f826-42d9-a11b-92dd501e2f4f": "specs:Archived",
+  "64b14e28-dc88-462a-a774-21c1c964fd6c": "refinements:Archived",
+  "f2e21601-55a1-59d6-9ddf-ba9058f88f8b": "cards:Archived",
+  "1d9a02ec-c85e-491a-b2e7-6eccead4ef0f": "ideations:Foreign",
+  "70dbe5d0-5d9e-46ed-8f3f-1ee420960b15": "specs:Foreign",
+  "3a948a25-9288-46ec-ba1d-2effb6d18b3d": "refinements:Foreign",
+  "57d2ee39-45e4-5f8e-8c89-b648a80ef1be": "cards:Foreign"
+}

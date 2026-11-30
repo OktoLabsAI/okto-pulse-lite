@@ -70,11 +70,11 @@
     }
   },
   "runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/board-stage-pagination-58138750/replay.py",
+    "path": "inventory/evidence/board-stage-pagination-replay/replay.py",
     "sha256": "8ed16888548e6a6c894bc86850aee259d2a241176e94e05c46c8b5cb793d07ef"
   },
   "launcher": {
-    "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+    "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
     "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
   },
   "cases": {
@@ -372,6 +372,34 @@
       "route": "/api/v1/boards/{board_id}/columns",
       "status": 200,
       "body_sha256": "0c29f1b7474d6017e066b84f2474dd6f844bc10d68ddb53381ea48e7735c8044"
+    }
+  },
+  "qualified_replay": {
+    "runtime": {
+      "path": "inventory/evidence/board-stage-pagination-replay/package-proof.json",
+      "sha256": "c012778a9e5c9ada0dab5f5a23f3111c218093e259985860adb2d0cfa8958632"
+    },
+    "raw_artifacts": {
+      "tagged": {
+        "raw": {
+          "path": "inventory/evidence/board-stage-pagination-replay/tagged/raw.json",
+          "sha256": "eec25cb94d242d210e1ff8ff100c3fa68398d615b6cb1f9159b7b082d057f5bf"
+        },
+        "ids": {
+          "path": "inventory/evidence/board-stage-pagination-replay/tagged/ids.json",
+          "sha256": "967b0fb4743cc221f8aaabb5099fefda4a125e6e4c46f5e078dc851f36f3a573"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "inventory/evidence/board-stage-pagination-replay/lite/raw.json",
+          "sha256": "cc683cb1a6bc2d0c17c455338d876a3e7d02093b98255689c2400198659a51a9"
+        },
+        "ids": {
+          "path": "inventory/evidence/board-stage-pagination-replay/lite/ids.json",
+          "sha256": "2f0c9bee1c9f1fc8627cb9e1b5feb65cf419d63119c3abea6e009347bcb6e18c"
+        }
+      }
     }
   }
 }
