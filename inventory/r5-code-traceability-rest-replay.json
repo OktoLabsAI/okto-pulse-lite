@@ -34,19 +34,19 @@
   ],
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/replay.py",
+      "path": "inventory/evidence/code-traceability-historical-runners/replay.py",
       "sha256": "a19a8b89d7db8d8a19c83e1e58ed3f44ed9457b2dbdc691bc2d6b1126c55c984"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/observe-execution.py",
+      "path": "inventory/evidence/code-traceability-historical-runners/observe-execution.py",
       "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
     }
   ],
