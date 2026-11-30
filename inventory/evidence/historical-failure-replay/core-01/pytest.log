@@ -1,0 +1,63 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 46 items
+
+upstream/core/tests/test_boundary_wheel_metadata_input.py::test_all_boundary_consumers_fail_closed_on_ambiguous_wheel PASSED [  2%]
+upstream/core/tests/test_bug_workflow_remediation.py::test_builder_formats_path_b_coverage_pending_without_path_a_guidance PASSED [  4%]
+upstream/core/tests/test_card_resequence.py::test_minus_one_and_none_append_to_end_of_active_range PASSED [  6%]
+upstream/core/tests/test_card_resequence.py::test_positional_move_resequences_both_columns PASSED [  8%]
+upstream/core/tests/test_card_resequence_contract.py::test_move_card_forwards_anchor_selectors PASSED [ 10%]
+upstream/core/tests/test_code_traceability_application.py::test_application_layer_has_no_repository_reader_imports PASSED [ 13%]
+upstream/core/tests/test_code_traceability_contracts.py::test_public_contracts_do_not_import_repository_access_mechanisms PASSED [ 15%]
+upstream/core/tests/test_code_traceability_events_kg.py::test_event_registry_contains_exact_current_traceability_event_names PASSED [ 17%]
+upstream/core/tests/test_code_traceability_mcp_surface.py::test_mcp_adapter_has_no_source_acquisition_capability PASSED [ 19%]
+upstream/core/tests/test_cognitive_action_center_s3_1.py::test_rest_happy_path PASSED [ 21%]
+upstream/core/tests/test_cognitive_action_center_s3_1.py::test_signal_filter_and_pagination PASSED [ 23%]
+upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_290926c7_read_model_never_writes PASSED [ 26%]
+upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_95b27c55_skip_valid_vs_expired PASSED [ 28%]
+upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_d3ae61b3_all_tiers_and_task_advisory PASSED [ 30%]
+upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_ee91c90f_card_bug_aliases_one_precedence PASSED [ 32%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_advisory_default_board_does_not_block_on_open_debt PASSED [ 34%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_advisory_default_does_not_instantiate_readiness_service PASSED [ 36%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_blocking_policy_no_debt_passes PASSED [ 39%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_board_skip_allows_done_but_keeps_pending_item_visible_and_status_done PASSED [ 41%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_done_does_not_require_technical_dlq_maintenance PASSED [ 43%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_done_preserves_validation_with_only_projection_debt PASSED [ 45%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_move_card_done_blocks_task_and_test_before_status_mutation[normal-task] PASSED [ 47%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_move_card_done_blocks_task_and_test_before_status_mutation[test-test] PASSED [ 50%]
+upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_submit_task_validation_records_cognitive_rejection PASSED [ 52%]
+upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py::test_ts2_extractor_triggered_but_not_persisted_inferred PASSED [ 54%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_evaluate_tool_mirrors_service PASSED [ 56%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_record_then_clear_reopen_central PASSED [ 58%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_revisit_required_needs_future_revisit_at PASSED [ 60%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_87b584b4_reason_code_registry_closed PASSED [ 63%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_9862838e_list_all_signals PASSED [ 65%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_d3ae61b3_mcp_all_tiers_task_advisory PASSED [ 67%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_d5d8b99e_bug_twin_in_catalog PASSED [ 69%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_e1b66ffa_skip_blocked_by_dlq_409_no_write PASSED [ 71%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_ee91c90f_mcp_aliases_one_precedence PASSED [ 73%]
+upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_would_block_done_enforcement PASSED [ 76%]
+upstream/core/tests/test_conformance_suite_15.py::test_conformance_suite_reports_per_axis PASSED [ 78%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_execution_use_case_binds_receipt_to_full_scope PASSED [ 80%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_execution_use_case_passes_inline_replay_as_opaque_transport PASSED [ 82%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_issuer_output_is_reverified_before_return PASSED [ 84%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[publication] PASSED [ 86%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[verification] PASSED [ 89%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[mixed_failure] PASSED [ 91%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input PASSED [ 93%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_status_adapter_projects_service_verification_status PASSED [ 95%]
+upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_status_use_case_delegates_to_central_service_write_gate PASSED [ 97%]
+upstream/core/tests/test_f01_repository_domain_ports.py::test_f01_repository_ports_use_pure_domain_entities PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\replay\core-01\junit.xml -
+================== 46 passed, 1 warning in 165.45s (0:02:45) ==================

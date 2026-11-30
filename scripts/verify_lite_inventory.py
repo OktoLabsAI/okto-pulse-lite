@@ -2577,6 +2577,45 @@ def verify_current_test_blob_recheck(root, declarations, entries, *, verify_arti
     return replacement
 
 
+def historical_run_records(report, run_id):
+    declarations = (
+        record for entry in report["declarations"].values()
+        for record in (*entry["selection"], *entry.get("fixture_replays", ()))
+    )
+    e2e = report["separate_traceability_e2e"]["declarations"].values()
+    return [record for record in (*declarations, *e2e) if record["run"] == run_id]
+
+
+def verify_historical_replayed_run(root, report, run_id, replay):
+    if not replay["runners"]:
+        raise ValueError(f"Historical replay has no runner provenance for {run_id}")
+    for runner in replay["runners"]:
+        verify_file(root, runner)
+    verify_file(root, replay["log"])
+    plan = json.loads(verify_file(root, replay["selection"]).read_bytes())
+    terminal = json.loads(verify_file(root, replay["exit"]).read_bytes())
+    locked = report["runner_versions"]["core_targeted_replays"]
+    marker = (report["separate_traceability_e2e"]["marker_expression"] if run_id == "community-traceability-e2e"
+              else report["marker_expression"])
+    records = historical_run_records(report, run_id)
+    require_fields(f"Historical replay selection for {run_id}", plan, {
+        "source_commit": report["candidate"], "original_stores_used": False,
+        "selectors": sorted({record["selector"] for record in records}), "marker_expression": marker,
+        "pytest": locked["pytest"], "pytest_asyncio": locked["pytest_asyncio"],
+    })
+    require_fields(f"Historical replay terminal for {run_id}", terminal, {"exit_code": report["runs"][run_id]["exit_code"]})
+    expected = {}
+    for record in records:
+        owner, _ = junit_identity(record["selector"])
+        for variant, outcome in record["variants"]:
+            if expected.setdefault((owner, variant), [outcome]) != [outcome]:
+                raise ValueError(f"Conflicting archived replay variants for {run_id}: {owner}::{variant}")
+    observed = observe_junit(verify_file(root, replay["junit"]))
+    if not expected or observed != expected:
+        raise ValueError(f"Historical replay differs from the archived case identities or outcomes for {run_id}")
+    return observed
+
+
 def verify_historical_failure_replay(
     root: Path, declarations: dict, entries: dict, observations: tuple[dict, ...], *,
     verify_artifacts: bool = False,
@@ -2589,6 +2628,9 @@ def verify_historical_failure_replay(
         raise ValueError("Historical failure replay declaration totals disagree")
     reported_source = tree_files(report["candidate"])
     current_source = tree_files("HEAD")
+    replayed = report.get("replayed_runs", {})
+    if replayed.keys() - report["runs"].keys():
+        raise ValueError("Historical failure replay cites unknown replacement observations")
     artifact_refs = [report["selection"]]
     raw_runs = {}
     for run_id, run in report["runs"].items():
@@ -2599,8 +2641,11 @@ def verify_historical_failure_replay(
                 or run["exit_code"] != int(bool(outcomes.get("failure") or outcomes.get("error")))):
             raise ValueError(f"Invalid historical replay outcomes for {run_id}")
         if verify_artifacts:
-            verify_file(root, run["log"])
-            raw_runs[run_id] = observe_junit(verify_file(root, run["junit"]))
+            if run_id in replayed:
+                raw_runs[run_id] = verify_historical_replayed_run(root, report, run_id, replayed[run_id])
+            else:
+                verify_file(root, run["log"])
+                raw_runs[run_id] = observe_junit(verify_file(root, run["junit"]))
             if Counter(outcome for cases in raw_runs[run_id].values() for outcome in cases) != outcomes:
                 raise ValueError(f"Historical replay JUnit totals disagree for {run_id}")
     for artifact in artifact_refs:

@@ -196,6 +196,15 @@ test source rechecks. It then stopped at the missing historical failure
 log `D:/tmp/r5r74/community-01.log`.
 [Historical failure replay](inventory/r5-current-historical-failure-replay.json).
 
+New runs on the recorded historical Git revision reproduced all case
+identities and outcomes for Community 01, Core 01 and the separate Code
+Traceability end-to-end selection. Across those three runs, 82 cases
+passed and the Community Card snapshot setup recorded one error. The
+strict verifier checks the new selection, exit, logs and JUnit against
+the original case inventory. The report retains the historical paths
+and digests.
+[Archived historical replays](inventory/r5-current-historical-failure-replay.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

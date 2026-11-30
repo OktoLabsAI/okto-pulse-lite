@@ -8356,5 +8356,83 @@
       "original_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
       "routed_composition_git_blob": "f65e9da55ee8a13034876cffcaf3060ca5a07d70"
     }
+  },
+  "replayed_runs": {
+    "community-01": {
+      "runners": [
+        {
+          "path": "inventory/evidence/historical-failure-replay/replay-historical-failures.py",
+          "sha256": "77125f66a539dfdc8ae4f2db0afbe252d97ec7e685d2f0280165f45a3125cf15"
+        }
+      ],
+      "selection": {
+        "path": "inventory/evidence/historical-failure-replay/community-01/selection.json",
+        "sha256": "781f480d02545fa1d0237cb81cf1a8faaa0b21b27967c988cc4996fe9e89c676"
+      },
+      "log": {
+        "path": "inventory/evidence/historical-failure-replay/community-01/pytest.log",
+        "sha256": "7370d7425c64cc4c5a8c375c9debdd9dbfe9260a6772154c076cdeed193ccd08"
+      },
+      "exit": {
+        "path": "inventory/evidence/historical-failure-replay/community-01/exit.json",
+        "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+      },
+      "junit": {
+        "path": "inventory/evidence/historical-failure-replay/community-01/junit.xml",
+        "sha256": "67906106bf94cc2bd87ec3b10b0cd3398f764dd6d102c2e5e9685eb3388042c3"
+      }
+    },
+    "core-01": {
+      "runners": [
+        {
+          "path": "inventory/evidence/historical-failure-replay/replay-historical-failures.py",
+          "sha256": "77125f66a539dfdc8ae4f2db0afbe252d97ec7e685d2f0280165f45a3125cf15"
+        }
+      ],
+      "selection": {
+        "path": "inventory/evidence/historical-failure-replay/core-01/selection.json",
+        "sha256": "ab29c311c25e093b5521a4cf0d4d7fdd0a0634ad06b3820a2e4d2da037532cf9"
+      },
+      "log": {
+        "path": "inventory/evidence/historical-failure-replay/core-01/pytest.log",
+        "sha256": "30067ca6aa6057f8289a46311daa7fbb3fdc95cdf668de523c25851792f388f1"
+      },
+      "exit": {
+        "path": "inventory/evidence/historical-failure-replay/core-01/exit.json",
+        "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+      },
+      "junit": {
+        "path": "inventory/evidence/historical-failure-replay/core-01/junit.xml",
+        "sha256": "14daca239106db4bc61f45fedecf37e9ce81ce4118405be475af23b52766c3f7"
+      }
+    },
+    "community-traceability-e2e": {
+      "runners": [
+        {
+          "path": "inventory/evidence/historical-failure-replay/replay-historical-failures.py",
+          "sha256": "77125f66a539dfdc8ae4f2db0afbe252d97ec7e685d2f0280165f45a3125cf15"
+        },
+        {
+          "path": "inventory/evidence/historical-failure-replay/replay-targeted-historical.py",
+          "sha256": "d778ec7d596187b9fac65457d89fc03cac09f12fb55ad2d932025348c7f52234"
+        }
+      ],
+      "selection": {
+        "path": "inventory/evidence/historical-failure-replay/community-traceability-e2e/selection.json",
+        "sha256": "837dcef98cc4851a0b8a35901767384bc763244a43d4a26d8de4b34cf5a09ec7"
+      },
+      "log": {
+        "path": "inventory/evidence/historical-failure-replay/community-traceability-e2e/pytest.log",
+        "sha256": "76dfb6750730d580835c9d46776b932566ff9a8812aa6e4bc3b05c763fb4362d"
+      },
+      "exit": {
+        "path": "inventory/evidence/historical-failure-replay/community-traceability-e2e/exit.json",
+        "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+      },
+      "junit": {
+        "path": "inventory/evidence/historical-failure-replay/community-traceability-e2e/junit.xml",
+        "sha256": "874672559d07475956151499b273e040793f043886cc8e2bcf13b960eeeca54d"
+      }
+    }
   }
 }
