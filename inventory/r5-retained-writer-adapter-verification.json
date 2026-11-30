@@ -89,5 +89,82 @@
       "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/writer-counterparts.log",
       "sha256": "fa46f6804b1f5aba9dbfcd47555a7923c6f072067152b4c34616a0751bdc568a"
     }
+  },
+  "current_installed_pair": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "test_path": "tests/test_af29_s2_write_lock_quarantine_adapters.py",
+    "installed_package_probe": {
+      "path": "inventory/evidence/current-writer-authority/verify-install.py",
+      "sha256": "233e4defebc97aea46d6fa642ffb76b39ef3c7a97f83fe9029970f67d52cf564"
+    },
+    "editions": {
+      "tagged": {
+        "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "test_blob": "b2d973c2094aa0dd2a64efd55b5bbf01e8aac14d",
+        "passed": 12,
+        "artifacts": {
+          "installed.json": {
+            "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+            "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+          },
+          "pytest.xml": {
+            "path": "inventory/evidence/current-writer-authority/tagged/pytest.xml",
+            "sha256": "19a4e5fa1c2a84a23dc364d05ac60848154212af83c616aebe2e2623e65858b6"
+          },
+          "pytest.log": {
+            "path": "inventory/evidence/current-writer-authority/tagged/pytest.log",
+            "sha256": "82a2600bbf539d4c0c95d7c145a494e7c45856ef1a0f1fe9b6eecd1478dbc31e"
+          },
+          "pytest.exit": {
+            "path": "inventory/evidence/current-writer-authority/tagged/pytest.exit",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        }
+      },
+      "lite": {
+        "commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+        "test_blob": "9dd66aeed6e7fe53ce59be567218d03cc7c08231",
+        "passed": 12,
+        "artifacts": {
+          "installed.json": {
+            "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+            "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+          },
+          "pytest.xml": {
+            "path": "inventory/evidence/current-writer-authority/lite/pytest.xml",
+            "sha256": "1c73efd8610cf83856b3ecf9fbbbf8f9753bd34e0c0ccafc5ec844480009f56d"
+          },
+          "pytest.log": {
+            "path": "inventory/evidence/current-writer-authority/lite/pytest.log",
+            "sha256": "2bc8ba46bf7a2eefe9bc1830d36ccfebd5753496a2fb426a8de3b7255ad5b779"
+          },
+          "pytest.exit": {
+            "path": "inventory/evidence/current-writer-authority/lite/pytest.exit",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        }
+      }
+    },
+    "matched_case_names": [
+      "test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
+      "test_af29_s2_community_quarantine_adapter_preserves_manifest_and_scope",
+      "test_af29_s2_community_recovery_lock_serializes_fresh_holder",
+      "test_af29_s2_community_single_writer_preserves_local_semantics",
+      "test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+      "test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+      "test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+      "test_kernel_mutex_allows_only_one_multiprocess_stale_recoverer",
+      "test_live_kernel_mutex_blocks_acquire_renew_and_release_without_mutation",
+      "test_protocol_marker_cleanup_does_not_unlink_foreign_replacement_token",
+      "test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex",
+      "test_renew_and_release_reclaim_orphaned_protocol_markers_safely"
+    ],
+    "verified_delegated_core_cases": {
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_recovery_lock_serializes_fresh_holder",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary"
+    }
   }
 }

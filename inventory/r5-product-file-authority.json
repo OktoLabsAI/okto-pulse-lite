@@ -653,5 +653,32 @@
       "matrix_id": "files:lite:src/pulse_lite/resources/lite/specification.md",
       "authority": "M02/M13/A43"
     }
+  },
+  "latest_pinned_file_check": {
+    "tested_commit": "7554d3825591cdfc32938da79555d8d43ad78979",
+    "change_matrix_git_blob": "55186c4e0bf2040429573a4b3eed332bcf07adc3",
+    "command": [
+      "python",
+      "-B",
+      "scripts/verify_lite_file_delta.py",
+      "--check"
+    ],
+    "pinned_files": 5338,
+    "verified_file_reviews": 182,
+    "analytics_files_checked": 45,
+    "artifacts": {
+      "terminal": {
+        "path": "inventory/evidence/current-writer-authority/file-delta.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/current-writer-authority/file-delta.log",
+        "sha256": "f84e0af9d76ba052260582150d4bb543c5056e8df38373fc81eed00ac3f61670"
+      },
+      "result": {
+        "path": "inventory/evidence/current-writer-authority/file-delta.json",
+        "sha256": "bed08639a79b57258709024477d4011dfb4259442b0548bb5d958eadf089b3cb"
+      }
+    }
   }
 }
