@@ -1,0 +1,4 @@
+Seeded two disposable Refinements.
+Saved the blocking and advisory policies with safe_excerpt.
+restore_content: blocking policy read after restart, completed through rest.
+advisory: advisory policy read after restart, completed through mcp.

@@ -8,38 +8,49 @@
   "original_stores_used": false,
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/replay.py",
+      "path": "inventory/evidence/refinement-receipt-modes-replay/historical/replay.py",
       "sha256": "c30cb5aac499d7e164f63fba605cc90773ec66962e20abcf448b5bd1d6aca3df"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/replay.py",
+      "path": "inventory/evidence/refinement-receipt-controls-replay/historical/replay.py",
       "sha256": "49a2c1e71f4ff6f7f3437ecea3b12842c4f7c01e90da80c22ac9a6714c08e21a"
     }
   ],
   "observed": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/observed.json",
-    "sha256": "d0694b5d874469d5c6286843839f9a27c8f2fc8aa7521fc92a20214647ab3c6c"
+    "path": "inventory/evidence/refinement-receipt-modes-replay/observed.json",
+    "sha256": "61c325cc0afa3da7051b2c4b9a7c85c7731f899ebb0af09930ce130ba7bcbdb6"
   },
   "log": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified.log",
-    "sha256": "94c4fa37eb6ae2c076c7e7384a757ce30cce7d7662590830c29847ba740db6e3"
+    "path": "inventory/evidence/refinement-receipt-modes-replay/runner.stdout",
+    "sha256": "6ff6ec7abb9dd78993aa90dac40b72545be36f98be7daa98f080a3faf3955bbf"
   },
   "terminal": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified.exit",
-    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    "path": "inventory/evidence/refinement-receipt-modes-replay/runner.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
   },
   "server_logs": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/serve-1.log",
-      "sha256": "2410ab93ebdc41e132dc25c89c852e7c9671ba8f3abc22188ec9dbe0c44e5a38"
+      "path": "inventory/evidence/refinement-receipt-modes-replay/serve-1.stdout",
+      "sha256": "26caa56d2afe9cb911a20557830034441a58900a4b8efc7f97887f1b68894f4b"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/serve-2.log",
-      "sha256": "52bfb013d5da45271507eb4011e29c1548512cd35a311976972dd2137361fbef"
+      "path": "inventory/evidence/refinement-receipt-modes-replay/serve-2.stdout",
+      "sha256": "d1b4d46f7a8ae26cd54063d3690bfbe821ce412f21c913bdcceace11bf5a8d3b"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-modes-ad1c8e37/verified/serve-3.log",
-      "sha256": "390a6b24ada780db09be3d4b20ad9a0c5293984c9f2921d483d13a4b5eb311d8"
+      "path": "inventory/evidence/refinement-receipt-modes-replay/serve-3.stdout",
+      "sha256": "f89edb6b7b98fe3b30569e97d83bc2087d767e72f7a845e676961dea95cc5cbc"
+    }
+  ],
+  "archive_path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "local_runners": [
+    {
+      "path": "inventory/evidence/refinement-receipt-modes-replay/local/replay.py",
+      "sha256": "c5d58f8b3254dd5e553c79420ff3d3c7492727b74c81abfa5e70820fec2cc6c9"
+    },
+    {
+      "path": "inventory/evidence/refinement-receipt-controls-replay/local/replay.py",
+      "sha256": "a55ba5a0714c23d02fa8bd4d90e956feb4d92c298287d4db7d2d28077ae3ce2a"
     }
   ]
 }

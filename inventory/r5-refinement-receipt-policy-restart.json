@@ -12,33 +12,38 @@
     "workspace": "code_investigation_unavailable"
   },
   "runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/replay.py",
+    "path": "inventory/evidence/refinement-receipt-controls-replay/historical/replay.py",
     "sha256": "49a2c1e71f4ff6f7f3437ecea3b12842c4f7c01e90da80c22ac9a6714c08e21a"
   },
   "observed": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/observed.json",
-    "sha256": "d9d95077b43de01a5d1eede68f9dd52e7d7e155536e9667f2dee55cc0a0a1a0c"
+    "path": "inventory/evidence/refinement-receipt-controls-replay/observed.json",
+    "sha256": "5e7cb2991adfb5fb4fc008ec589f8d2589ae6afc14c74a02bbd8716291b96c76"
   },
   "log": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed.log",
-    "sha256": "02b6dd38e4a7acf8c45b77cf6abd4ea25e5438f59cb7bfe7250e68c461d22644"
+    "path": "inventory/evidence/refinement-receipt-controls-replay/runner.stdout",
+    "sha256": "aeda5cef3ee2ed849de32e0c97eae4eafc489244d49d848b1eedb6a06f24291e"
   },
   "terminal": {
-    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed.exit",
-    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    "path": "inventory/evidence/refinement-receipt-controls-replay/runner.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
   },
   "server_logs": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/serve-1.log",
-      "sha256": "bde52036ac26ed915bbb70a029383813fa8548fa75fc67fd84c4694dc89092ae"
+      "path": "inventory/evidence/refinement-receipt-controls-replay/serve-1.stdout",
+      "sha256": "7af63084575cead1f3dda0ac18869133146b93c2f1d1f3ddb5f2fcb2fbbfa77b"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/serve-2.log",
-      "sha256": "c47adf877e9de3464f494f49af3a71dd681a04fd0a1512e15d12ba593034d6da"
+      "path": "inventory/evidence/refinement-receipt-controls-replay/serve-2.stdout",
+      "sha256": "6ebb9ea51dc80044c2ad167861ecaee66540699c1c567a7be1d32084357db6be"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/serve-3.log",
-      "sha256": "5444964b4f69f2054511dca62a75fcd0366008e0bfe06d9488cebee27d483367"
+      "path": "inventory/evidence/refinement-receipt-controls-replay/serve-3.stdout",
+      "sha256": "6e1db6784f5918dda7a0a50b8d969c356960a189e413bddee568db2cf82de173"
     }
-  ]
+  ],
+  "archive_path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "local_runner": {
+    "path": "inventory/evidence/refinement-receipt-controls-replay/local/replay.py",
+    "sha256": "a55ba5a0714c23d02fa8bd4d90e956feb4d92c298287d4db7d2d28077ae3ce2a"
+  }
 }

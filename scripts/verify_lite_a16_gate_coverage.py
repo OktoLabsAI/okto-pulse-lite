@@ -1,6 +1,7 @@
 """Reconcile Board settings and installed planning decisions with the gate matrix."""
 
 import ast
+from collections import Counter
 import gzip
 from hashlib import sha256
 import json
@@ -214,6 +215,11 @@ def verify_paired_package_archives(root, report, *, lite_key="lite_wheel"):
         require(paths.keys() == packages.keys(), "The replay needs all three installed packages")
     for label, package in packages.items():
         verify_file(root, {**package, "path": package["path"] if paths is None else paths[label]})
+
+
+def verify_single_package_archive(root, report):
+    wheel = report["wheel"]
+    verify_file(root, {**wheel, "path": report.get("archive_path", wheel["path"])})
 
 
 def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
@@ -1132,8 +1138,13 @@ def verify_card_overlap_policy(root, gates, entries, *, verify_artifacts):
     if verify_artifacts:
         require(read_json(verify_file(root, report["runtime"])) == outcome,
                 "Raw installed overlap results differ from the report")
-        for proof in (report["wheel"], report["runner"], *report["process_logs"]):
+        verify_single_package_archive(root, report)
+        for proof in (report["runner"], *report["process_logs"]):
             verify_file(root, proof)
+        if "terminal" in report:
+            require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    "The installed overlap replay did not exit successfully")
+            verify_file(root, report["log"])
     return {"decisions_after_restart": len(decisions), "blocked_writes": 2, "starts_after_peer_pause": 1}
 
 
@@ -1615,8 +1626,10 @@ def verify_refinement_receipt_policy(root, gates, entries, *, verify_artifacts):
     require(report["blockers"] == {name: result[2] for name, result in expected.items()},
             "Refinement receipt replay omits an independent policy effect")
     if verify_artifacts:
-        verify_file(root, report["wheel"])
+        verify_single_package_archive(root, report)
         verify_file(root, report["runner"])
+        if "local_runner" in report:
+            verify_file(root, report["local_runner"])
         verify_file(root, report["log"])
         require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                 "Refinement receipt replay did not finish")
@@ -1704,7 +1717,8 @@ def verify_refinement_receipt_modes(root, gates, entries, *, verify_artifacts):
     require(ast.dump(before.declaration(path, symbol)[1]) == ast.dump(after.declaration(path, symbol)[1]),
             "The prior Refinement attestation replay used a different predicate")
     if verify_artifacts:
-        for proof in (*report["runners"], report["log"], report["wheel"]):
+        verify_single_package_archive(root, report)
+        for proof in (*report["runners"], *report.get("local_runners", ()), report["log"]):
             verify_file(root, proof)
         require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                 "Refinement receipt mode replay did not finish")
@@ -1788,11 +1802,27 @@ def verify_spec_disposition_policy(root, gates, entries, *, verify_artifacts):
                 f"Spec disposition policy changes the pinned evaluator: {symbol}")
     trials = {"blocking": ("blocking", False), "advisory": ("advisory", False), "bypass": ("blocking", True)}
     if verify_artifacts:
-        for proof in (report["runner"], report["fixture_runner"], report["wheel"], report["log"]):
+        verify_single_package_archive(root, report)
+        for proof in (report["runner"], report["fixture_runner"], *report.get("local_runners", ()), report["log"]):
             verify_file(root, proof)
         require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                 "The Spec disposition replay did not exit successfully")
         verify_two_restarts(root, report["server_logs"], "Spec disposition policy")
+        if checks := report.get("source_tests"):
+            expected = {"test_spec_planning_code_evidence_parity": 39,
+                        "test_code_evidence_coverage_gate_persistence": 5,
+                        "test_board_coverage_override_parity": 3, "test_lite_code_evidence_remediation": 1}
+            require(checks["files"].keys() == expected.keys(), "Spec disposition source test scope changed")
+            for name, blob in checks["files"].items():
+                require(git("rev-parse", f"{checks['commit']}:tests/{name}.py").decode().strip() == blob,
+                        f"Spec disposition did not use the recorded test source {name}")
+            cases = ElementTree.parse(verify_file(root, checks["junit"])).findall(".//testcase")
+            require(Counter(node.attrib["classname"] for node in cases)
+                    == {f"tests.{name}": count for name, count in expected.items()}
+                    and all(all(node.find(tag) is None for tag in ("failure", "error", "skipped")) for node in cases)
+                    and verify_file(root, checks["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    "The Spec disposition source tests did not all pass")
+            verify_file(root, checks["log"])
         observed = read_json(verify_file(root, report["observed"]))
         require(observed["wheel"] == report["wheel"] and observed["original_stores_used"] is False
                 and observed["server_starts"] == 3 and observed["control_board_unchanged"]

@@ -9281,6 +9281,8 @@ original versions. Restoring each Board policy allowed the same
 evidence to pass, and REST persisted all three completions. The
 control Board retained its settings. The receipt predicates match
 the pinned Core after namespace relocation.
+The fresh installation reproduced all three refusals and successful
+completions. The evidence includes both restarts and clean shutdowns.
 [Refinement receipt policy replay](inventory/r5-refinement-receipt-policy-restart.json).
 
 ### Receipt content and enforcement mode in Refinement
@@ -9296,6 +9298,7 @@ HTTP 422 for an authored `off` mode and preserved the saved policy.
 
 This evidence and the earlier attestation and receipt-policy replays
 cover the six Board settings listed for the Refinement evidence gate.
+The fresh installation reproduced the REST and MCP completion paths.
 [Refinement receipt mode replay](inventory/r5-refinement-receipt-mode-restart.json).
 
 ### Spec Code Evidence disposition after restart
@@ -9311,6 +9314,8 @@ The independent planning coverage check stayed blocking under Advisory
 and switched off with the coverage bypass. All three projections retained
 their original pending item with zero disposition coverage. The pinned
 Core and Lite use the same disposition and blocker predicates.
+The fresh installation reproduced all three decisions across two
+restarts. All 48 selected source tests passed.
 [Installed Spec disposition replay](inventory/r5-spec-disposition-policy-restart.json).
 
 ### Resource Gate source review
