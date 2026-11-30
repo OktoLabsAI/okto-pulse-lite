@@ -3,6 +3,7 @@
 from collections import Counter
 import json
 from pathlib import Path
+import re
 
 from lite_operational_gate_inventory import RECEIPT_CONTENT_PAIRED_EVIDENCE
 from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
@@ -78,6 +79,10 @@ def verify_receipt_content_restart(root, gates, entries, *, verify_artifacts):
     require(all(evidence in gates[identity]["test_evidence"].split("; ") for identity in RECEIPT_CONTENT_GATES),
             "The paired receipt policy outcome is missing from the gate matrix")
 
+    qualified = report.get("qualified_replay")
+    if verify_artifacts and qualified:
+        require(qualified["editions"].keys() == report["editions"].keys(),
+                "The receipt policy repeat omitted an installed edition")
     modes = {"edited": "safe_excerpt", "control": "safe_excerpt"}
     for edition, run in report["editions"].items():
         tagged = edition == "baseline"
@@ -115,17 +120,44 @@ def verify_receipt_content_restart(root, gates, entries, *, verify_artifacts):
         if verify_artifacts:
             require(json.loads(verify_file(root, run["observations"]).read_bytes()) == replay,
                     f"Receipt policy runtime observations changed for {edition}")
-            require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+            artifacts = qualified["editions"][edition] if qualified else run
+            if qualified:
+                require(json.loads(verify_file(root, artifacts["observations"]).read_bytes()) == replay,
+                        f"The repeated receipt policy observations differ for {edition}")
+            require(verify_file(root, artifacts["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
                     f"Receipt policy replay returned an error for {edition}")
-            verify_file(root, run["log"])
-            for log in run["server_logs"]:
-                verify_file(root, log)
+            verify_file(root, artifacts["log"])
+            processes = set()
+            for log in artifacts["server_logs"]:
+                path = verify_file(root, log)
+                if qualified:
+                    output = path.read_bytes()
+                    started = set(re.findall(rb"Started server process \[(\d+)\]", output))
+                    stopped = set(re.findall(rb"Finished server process \[(\d+)\]", output))
+                    require(len(started) == 1 and started == stopped,
+                            f"A receipt policy process did not complete: {log['path']}")
+                    processes.update(started)
+            if qualified:
+                require(len(artifacts["server_logs"]) == len(processes) == 3,
+                        f"The reproduced receipt fixture did not use three processes for {edition}")
+                for wheel in wanted_wheels:
+                    verify_file(root, wheel)
     if verify_artifacts:
         for runner in report["runners"]:
             verify_file(root, runner)
-        for witness in report["earlier_observations"].values():
-            verify_file(root, witness)
-        regression = report["source_regression"]
+        if qualified:
+            for runner in qualified["runners"]:
+                verify_file(root, runner)
+            denied = json.loads(verify_file(root, qualified["tagged_rest_refusal"]).read_bytes())["cases"]
+            for subject in ("spec", "card"):
+                refusal = denied[f"{subject}-1.capture.agent_denied"]
+                require(refusal["status"] == 403
+                        and refusal["body"]["detail"]["code"] == "code_investigation_actor_kind_required",
+                        f"The tagged REST denial differs for {subject} receipt capture")
+        else:
+            for witness in report["earlier_observations"].values():
+                verify_file(root, witness)
+        regression = qualified["source_regression"] if qualified else report["source_regression"]
         observed = observe_junit(verify_file(root, regression["junit"]))
         require(observed == {("tests.test_code_traceability_rest", "test_saved_board_receipt_content_controls_real_evidence_writes"): ["passed"]},
                 "The receipt policy source regression did not pass")

@@ -9468,5 +9468,8 @@ After restoring `safe_excerpt` and restarting, both replayed the original
 request and accepted the fresh excerpt. Supersession still required a
 new receipt for the same source. It then recorded the predecessor link
 and preserved its excerpt and the metadata-only record. The focused
-source regression passed. A16 remains partial across the wider gate set.
+source regression passed again. The repeat reproduced both original
+observation files byte for byte across six server processes. The archived
+server logs redact generated fixture credentials. A16 remains partial
+across the wider gate set.
 [Paired restart and history evidence](inventory/r5-receipt-content-paired-restart.json).
