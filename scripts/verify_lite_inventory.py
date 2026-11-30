@@ -73,7 +73,9 @@ from lite_operational_gate_inventory import (
     operational_gate_rows, operational_gate_sources,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
-from lite_sdlc_transition_census import REGISTRY_SOURCE, SPEC_COMPLETION_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows
+from lite_sdlc_transition_census import (
+    REGISTRY_SOURCE, SPEC_COMPLETION_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows, verify_rest_transition_bindings,
+)
 from verify_lite_file_delta import (
     FILE_REVIEW,
     SOURCE_PROOF_FIELDS,
@@ -4075,6 +4077,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         raise ValueError("SDLC transition census differs from the pinned registry replay")
     if SDLC_TRANSITION_CENSUS not in gates["gate_contract:state_transition"]["test_evidence"].split("; "):
         raise ValueError("The state transition gate is missing its registry census")
+    rest_transition_replay = verify_rest_transition_bindings(root, sdlc_census, routes, gates)
     transition_gate_count = verify_transition_gate_inventory(
         gates, pinned_source(f"src/okto_pulse/{REGISTRY_SOURCE}"), sdlc_census, board_fields,
         snapshots["test_baseline"],
@@ -4504,6 +4507,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "operational_gate_contracts": len(operational_rows),
             "operational_gate_declarations": len(operational_sources),
             "sdlc_transition_counts": sdlc_census["transition_counts"],
+            "sdlc_rest_transition_bindings": rest_transition_replay,
             **ui_captures,
             "architecture_boundaries": architecture_boundaries,
             "card_impact_selection": card_impact_selection,

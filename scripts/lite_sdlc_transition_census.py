@@ -6,6 +6,7 @@ import argparse
 import ast
 from collections import Counter
 from dataclasses import asdict
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ from types import ModuleType
 
 from lite_baseline_inventory import BASELINES, ROOT, git, write_json
 from lite_operational_gate_inventory import SCENARIO_BOARD_POLICIES, SourceDeclarations
+from verify_lite_standard_followups import require, verify_file
 
 
 CENSUS = "inventory/r5-sdlc-transition-census.json"
@@ -24,6 +26,15 @@ SPEC_COMPLETION_COVERAGE = "inventory/r5-spec-completion-coverage-restart.json"
 CARD_COGNITIVE_POLICY = "inventory/r5-card-cognitive-readiness-restart.json"
 TASK_VALIDATION_SWITCH = "inventory/r5-task-validation-switch-restart.json"
 TRANSITION_GATE_PREFIX = "gate_contract:sdlc_"
+REST_TRANSITION_ROUTES = {
+    "preview": ("GET:/api/v1/boards/{board_id}/allowed-transitions", "allowed_transitions.ListAllowedTransitionsUseCase"),
+    "story": ("POST:/api/v1/stories/{story_id}/move", "stories_crud.MoveStoryUseCase"),
+    "ideation": ("POST:/api/v1/ideations/{ideation_id}/move", "MoveIdeationUseCase"),
+    "refinement": ("POST:/api/v1/refinements/{refinement_id}/move", "refinements_crud.MoveRefinementUseCase"),
+    "spec": ("POST:/api/v1/specs/{spec_id}/move", "MoveSpecUseCase"),
+    "card": ("POST:/api/v1/cards/{card_id}/move", "MoveCardUseCase"),
+    "test_scenario": ("PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status", "SetTestScenarioStatusUseCase"),
+}
 DOMAIN = "core/domain"
 REGISTRY_SOURCE = f"{DOMAIN}/sdlc_registry.py"
 ENUM_SOURCE = f"{DOMAIN}/enums.py"
@@ -182,6 +193,103 @@ def compare_registries(baseline_states: dict, baseline_edges: dict, states: dict
             raise ValueError(f"Unexpected contract for approved SDLC transition {key}")
         additions[key] = {"authority": authority, "baseline_template": baseline_template, "contract": edges[key]}
     return additions
+
+
+def rest_transition_bindings(census: dict) -> dict:
+    public = {key: edge for key, edge in census["pinned_transitions"].items() if edge["visibility"] == "public"}
+    bindings = {}
+    for entity, (operation, use_case) in REST_TRANSITION_ROUTES.items():
+        edges = {key: edge for key, edge in public.items() if entity == "preview" or key.startswith(entity + ":")}
+        bindings[f"api_routes:community:{operation}"] = {
+            "role": "preview" if entity == "preview" else "mutation_entrypoint",
+            "entity_types": list(census["states"]) if entity == "preview" else [entity],
+            "source_use_case": "okto_pulse.core.application.use_cases." + use_case,
+            "public_transition_ids": list(edges),
+            "gate_ids": sorted({TRANSITION_GATE_PREFIX + edge["gate"] for edge in edges.values()
+                                if edge["gate"] != "none"}),
+        }
+    return bindings
+
+
+def verify_explicit_status_reads(census, edition, transcript, lite_revision):
+    tagged = edition == "tagged"
+    revision = census["baseline_core"] if tagged else lite_revision
+    namespace = "src/okto_pulse/" if tagged else "src/"
+    states, edges = read_registry(*(git("show", f"{revision}:{namespace}{path}")
+                                    for path in (REGISTRY_SOURCE, ENUM_SOURCE)))
+    if tagged:
+        require(states == census["states"] and edges == census["pinned_transitions"], "Tagged registry drifted")
+    else:
+        require(compare_registries(census["states"], census["pinned_transitions"], states, edges) == census["lite_additions"],
+                "The Lite REST registry differs from the authorized lifecycle")
+    route = REST_TRANSITION_ROUTES["preview"][0]
+    require(transcript["edition"] == edition and transcript["route"] == route
+            and transcript["original_stores_used"] is False and transcript["sqlite_integrity"] == "ok"
+            and transcript["fixtures"] == dict.fromkeys(("stories", "ideations", "refinements", "specs", "cards"), 0),
+            f"The {edition} transition replay did not use an intact empty fixture Board")
+    cases = transcript["cases"]
+    require(cases.keys() == {f"{kind}:{status}" for kind, statuses in states.items() for status in statuses},
+            f"The {edition} replay omitted an explicit status")
+    card_statuses = [status for status in states["card"] if status != "started"]
+    status_error = lambda detail: {"status": 400, "body": {"detail": detail}}
+    require(cases["card:started"] == status_error(f"Invalid status for card. Must be one of: {card_statuses}")
+            and transcript["errors"] == {
+                "unknown_type": status_error("Invalid entity_type. Must be one of: " + ", ".join(sorted(states))),
+                "unknown_status": status_error(f"Invalid status for spec. Must be one of: {states['spec']}"),
+                "missing_status": status_error("current_status is required when entity_id is not provided"),
+            }, f"The {edition} explicit status validation changed")
+    checked = 0
+    projected = set()
+    for state, case in cases.items():
+        if state == "card:started":
+            continue
+        kind, status = state.split(":")
+        transitions = []
+        for key, edge in edges.items():
+            if not (key.startswith(state + "->") and edge["visibility"] == "public" and not edge["card_types"]):
+                continue
+            projected.add(key)
+            wire = {name: value for name, value in edge.items() if name not in {"visibility", "card_types"}}
+            wire.update(blocked_reason=None, blocked_facts=None, policy_compliance_decision=None)
+            if edge["policy_compliance"]:
+                wire["blocked_reason"] = "policy_subject_required: entity_id is required to evaluate Policy Compliance."
+                wire["policy_compliance_decision"] = {"projection": "redacted", "state": "policy_subject_required",
+                                                      "allowed": None, "policy_compliance_required": True}
+            transitions.append(wire)
+        require(case == {"status": 200, "body": {
+            "board_id": transcript["board"], "entity_type": kind, "entity_id": None, "current_status": status,
+            "allowed_transitions": transitions, "source": "core_sdlc_registry_v1",
+        }}, f"The {edition} REST projection diverged for {state}")
+        checked += 1
+    return {"successful_status_reads": checked, "http_400_responses": 1 + len(transcript["errors"]),
+            "projected_transitions": len(projected), "transitions_requiring_other_proof": sorted(edges.keys() - projected)}
+
+
+def verify_rest_transition_bindings(root, census, routes, gates):
+    bindings = rest_transition_bindings(census)
+    require(bindings.keys() <= routes.keys(), "A canonical SDLC REST entrypoint disappeared")
+    for identity, row in routes.items():
+        binding = bindings.get(identity)
+        require(json.loads(row["sdlc_registry_binding"]) == binding, f"REST lifecycle binding differs for {identity}")
+        if binding:
+            require(binding["source_use_case"] in json.loads(row["source_service_references"])
+                    and set(binding["gate_ids"]) <= gates.keys(),
+                    f"The pinned handler or gate binding is missing for {identity}")
+    report = json.loads((root / VERIFICATION).read_bytes())["native_rest_status_replay"]
+    runner = verify_file(root, report["runner"])
+    require(runner.name == "read-transitions.py", "Unexpected REST lifecycle replay runner")
+    writer = json.loads((root / "inventory/r5-retained-writer-adapter-verification.json").read_bytes())["current_installed_pair"]
+    require(report["lite_source_commit"] == writer["source_commit"] and report["editions"].keys() == {"tagged", "lite"},
+            "The REST lifecycle replay is missing a qualified wheel")
+    outcomes = {}
+    for edition, trial in report["editions"].items():
+        require(verify_file(root, trial["terminal"]).read_text().strip() == "0", f"The {edition} REST replay failed")
+        installation = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, trial["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
+                f"The {edition} REST replay used different package bytes")
+        observation = json.loads(gzip.decompress(verify_file(root, trial["observed"]).read_bytes()))
+        outcomes[edition] = verify_explicit_status_reads(census, edition, observation, report["lite_source_commit"])
+    return {"linked_rest_routes": len(bindings), "editions": outcomes}
 
 
 def spec_completion_diagnostics(source):

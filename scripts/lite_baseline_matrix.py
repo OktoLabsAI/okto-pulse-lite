@@ -33,7 +33,8 @@ from lite_operational_gate_inventory import (
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
     CARD_COGNITIVE_POLICY, ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
-    SPEC_COMPLETION_COVERAGE, SPEC_COMPLETION_SOURCE, TASK_VALIDATION_SWITCH, read_registry, transition_gate_rows,
+    SPEC_COMPLETION_COVERAGE, SPEC_COMPLETION_SOURCE, TASK_VALIDATION_SWITCH, read_registry, rest_transition_bindings,
+    transition_gate_rows,
 )
 
 
@@ -6720,9 +6721,11 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         route["id"] for route in routes if route["repository"] == "community"
     }:
         raise ValueError("REST handler bindings do not match the tagged application routes")
+    transitions = rest_transition_bindings(read_json(ROOT / SDLC_TRANSITION_CENSUS))
     for route in routes:
         route["disposition"] = matrix[route["id"]]["disposition"]
         route.update(handler_inventory_fields(route["id"], handlers))
+        route["sdlc_registry_binding"] = json.dumps(transitions.get(route["id"]))
     write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
     write_ui_classifications(INVENTORY / "ui_components.csv", matrix)
     write_domain_classifications(INVENTORY / "domain.csv", matrix)

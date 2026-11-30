@@ -164,5 +164,43 @@
       "sha256_lf": "3f33a79bd825e9aed8384a3f8a3018d8d6a2e79367af6ea478773221b60b0c9a"
     },
     "scope": "Registry contracts, their Board controls linked to the pinned schema, and the exact packaged registry. Service evaluation has separate qualification."
+  },
+  "native_rest_status_replay": {
+    "scope": "Native read-only REST projection by explicit status on the Community tag and current Lite. Subtype-specific and internal Card transitions remain covered by their dedicated cases.",
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/sdlc-rest-status-replay/read-transitions.py",
+      "sha256": "d1b4bca462fca022acf1bae112dd41648a2bfe12b3d6a13e4a892dbcf4672769"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/tagged.json.gz",
+          "sha256": "63266341d13575c0db64a51e19898d0871bc3b6f3df412f5867017e937172342"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/tagged-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/lite.json.gz",
+          "sha256": "165b4a59bec8868be56be51ac3f84e9f04ec54b86dd0cffc3a64e72be5485adc"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/lite-installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

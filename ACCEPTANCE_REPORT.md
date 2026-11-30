@@ -5376,6 +5376,21 @@ partial for inventory coverage outside the SDLC registry.
 [Registry census](inventory/r5-sdlc-transition-census.json) ·
 [Installed and test verification](inventory/r5-sdlc-transition-verification.json).
 
+The installed REST replay queried every explicit lifecycle status. Each
+edition accepted 34 status reads and returned HTTP 400 for three malformed
+requests and the legacy Card `started` enum. The tagged response exposed
+73 transitions and the Lite response exposed 79, including the six
+authorized additions. The audit matched the order, gate labels,
+preconditions and Policy Compliance responses against the respective
+registries. Four subtype-specific Card transitions and the internal
+rejection transition are outside the status-only projection. Both fixture
+Boards stayed empty and passed SQLite integrity checks.
+
+The REST inventory links the preview and six mutation entrypoints to
+their source use cases, public transition IDs and classified gates.
+[REST inventory](inventory/api_routes.csv) ·
+[Installed and test verification](inventory/r5-sdlc-transition-verification.json).
+
 The gate matrix now indexes each of the 18 labels used by 51 pinned SDLC
 transitions and four approved Lite additions. Each row includes the original
 preconditions, reason codes, side effects and visibility. Eight linked Board
