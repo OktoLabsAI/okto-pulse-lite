@@ -215,10 +215,15 @@ on the qualified Lite source. The historical mixed TS8 record remains in
 the manifest.
 [Archived historical replays](inventory/r5-current-historical-failure-replay.json).
 
-The latest full strict run passed the historical replay section and
-stopped at the missing archived KG Health wheel. The embedded smoke
-observations reproduced the original bytes and SHA-256, and the report
-now points to the copy stored in Git.
+The pre-fix KG Health replay reproduced the missing digest mismatch when
+the graph probe exceeded its budget. The parity timeout control passed.
+On the qualified Lite source, all 13 focused tests and all 56 Core
+boundary tests passed, including Spec takedown TS8. The qualified wheel
+reproduced the historical smoke observations with 19 MCP tools, eight
+resources, 463 OpenAPI operations and a passing SQLite integrity check.
+The pinned-file audit passed for all 5,338 files. Git stores the JUnit
+results, server observations and audit. The report retains the original
+hash of the unavailable historical wheel alongside the qualified replay.
 [KG Health archive](inventory/r5-kg-health-parity-probe-verification.json).
 
 The installed wheel replayed Spec completion on two disposable Boards

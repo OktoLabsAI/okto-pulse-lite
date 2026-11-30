@@ -97,6 +97,7 @@ from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
 from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
 from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
 from verify_lite_bug_learning_board_policy import verify_bug_learning_board_policy
+from verify_lite_kg_health_replay import verify_kg_health_replay
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
@@ -2195,7 +2196,9 @@ def verify_kg_health_parity(root: Path, matrix: dict, entries: dict, *, verify_a
         files = tree_files(commit)
         if any(recheck["source_blobs"][path] != files[path][1] for path in paths):
             raise ValueError(f"KG health qualification needs a new recheck at {commit}")
-    if verify_artifacts:
+    if verify_artifacts and "qualified_replay" in report:
+        verify_kg_health_replay(root, report, changed)
+    elif verify_artifacts:
         wheel = report["wheel"]
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
         installed = json.loads(verify_file(root, report["wheel_observations_artifact"]).read_bytes())

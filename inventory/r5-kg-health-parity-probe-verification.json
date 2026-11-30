@@ -188,5 +188,91 @@
       "path": "D:/tmp/r5qa-5ff971bc/kg-current-focused-15c6e4fb/focused.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     }
+  },
+  "qualified_replay": {
+    "before": {
+      "selection": {
+        "path": "inventory/evidence/kg-health-parity/replay/before/selection.json",
+        "sha256": "2eceb7adfdc741cccc8f4a5535f6cf23800f965b298d1fb2cd930d394b41db70"
+      },
+      "terminal": {
+        "path": "inventory/evidence/kg-health-parity/replay/before/exit.json",
+        "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+      },
+      "junit": {
+        "path": "inventory/evidence/kg-health-parity/replay/before/junit.xml",
+        "sha256": "b50cf18be3323875efd39cd3533f7cc83fcd4a17395396bb153b8631d91e6009"
+      },
+      "log": {
+        "path": "inventory/evidence/kg-health-parity/replay/before/pytest.log",
+        "sha256": "8f3d2fe667c4d5d1b80a7a915e187bae4226e9241f5772c5eda5893179e8f324"
+      },
+      "runner": {
+        "path": "inventory/evidence/kg-health-parity/replay/replay-kg-health-before-diagnostic.py",
+        "sha256": "cafbb82cf8dc6975af613a6e7a51cccf55e81f0fde8fb5a6296896e16bf2cfc8"
+      }
+    },
+    "focused": {
+      "selection": {
+        "path": "inventory/evidence/kg-health-parity/replay/focused/selection.json",
+        "sha256": "0d44a96b3c52c923ef2a7837250f4ca6517cff42ccd2b770e8a46fe9f60c78d5"
+      },
+      "terminal": {
+        "path": "inventory/evidence/kg-health-parity/replay/focused/exit.json",
+        "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+      },
+      "junit": {
+        "path": "inventory/evidence/kg-health-parity/replay/focused/junit.xml",
+        "sha256": "454b35afc84fb34c9cef65a5e6b3f79c620fa53e61019a7c75eb4de326c3721b"
+      },
+      "log": {
+        "path": "inventory/evidence/kg-health-parity/replay/focused/pytest.log",
+        "sha256": "dd8636a766f6b447ec97e2584f4083691155de5cc1bd078ae2123cbcfc7a406c"
+      },
+      "runner": {
+        "path": "inventory/evidence/kg-health-parity/replay/replay-kg-health-tests.py",
+        "sha256": "1098d8f8962d9e9987227f516894d3ca56a9b68adc7487c4bc58aaedab5e86d3"
+      }
+    },
+    "core-boundaries": {
+      "selection": {
+        "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/selection.json",
+        "sha256": "170081b9d10efc1999fa7880e6420752e25f479adb23bae046273a51192d0fea"
+      },
+      "terminal": {
+        "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/exit.json",
+        "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+      },
+      "junit": {
+        "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/junit.xml",
+        "sha256": "113d7661223c92b44096688ed0558e5ee3b37a9c36d8cd28f101b1f7dd8e4028"
+      },
+      "log": {
+        "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/pytest.log",
+        "sha256": "3bcb47a6b11a938b40a0e1185b5fdb4497c19fffd9e70daa7be0c8ee494292f8"
+      },
+      "runner": {
+        "path": "inventory/evidence/kg-health-parity/replay/replay-kg-health-tests.py",
+        "sha256": "1098d8f8962d9e9987227f516894d3ca56a9b68adc7487c4bc58aaedab5e86d3"
+      }
+    },
+    "installed": {
+      "observations": {
+        "path": "inventory/evidence/kg-health-parity/replay/installed/observations.json",
+        "sha256": "7c677f8c40755569e85a787a98f2ed532da22de074fd1b44cb6b645a50128ed0"
+      },
+      "log": {
+        "path": "inventory/evidence/kg-health-parity/replay/installed/serve-1.log",
+        "sha256": "ecb96a85870d52125518fdb0de856db384d669d3e878fa6c5db1af7e331e3ca3"
+      },
+      "runner": {
+        "path": "inventory/evidence/kg-health-parity/replay/replay-installed-kg-health.py",
+        "sha256": "730aeb2300eba469fb85a3044fe2cbc0c630867e15d1a4d2a3e55407d55681d6"
+      }
+    },
+    "pinned_file_audit": {
+      "path": "inventory/evidence/kg-health-parity/replay/pinned-file-audit.json",
+      "sha256": "ffa7054d8dcdb586e3f3adab7a657c1b987b9943e9642f3f6c7988e83ed35231"
+    }
   }
 }
