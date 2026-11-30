@@ -8901,17 +8901,20 @@ image tag and package build argument. Setting `PULSE_LITE_VERSION` to
 `0.4.3.post1` updated both values together.
 
 The qualified wheel started twice on the host with `DATA_DIR` and
-`KG_BASE_DIR` pointing to the same disposable directory. The API reached
-health in 48.21 and 25.62 seconds, the SPA returned HTTP 200, and the terms
-flag required acceptance on both launches. Both stops exited cleanly. The
+`KG_BASE_DIR` pointing to the same disposable directory. The fresh replay
+reached API health in 78.83 and 25.65 seconds. The SPA returned HTTP 200,
+the terms flag required acceptance, and both stops exited cleanly. The
 ownership marker and 172-table schema matched across restarts, and SQLite
-reported `quick_check=ok` twice. An instrumented `build.sh` run proceeded to
+reported `quick_check=ok` twice. The archived boot logs redact temporary
+test credentials. An instrumented `build.sh` run proceeded to
 the wheel only after frontend verification passed. A simulated frontend
 verification failure exited with status 27 before the wheel step.
 
-The Docker daemon was stopped. The Compose replay exercised configuration
-resolution, and the installed wheel replay used host loopback and stub
-embeddings. The earlier live-container checks remain recorded separately.
+The Compose CLI resolved all five profiles without the daemon. After
+mapping the isolated build contexts back to the recorded paths, the five
+configurations and both build traces reproduced the historical checksums.
+The installed wheel replay used host loopback and stub embeddings. The
+earlier live-container checks remain recorded separately.
 Five exact Git file reviews and the replay artifacts are linked under A04.
 See [Compose isolation replay](inventory/r5-compose-isolation-verification.json)
 and [live container verification](inventory/r5-docker-runtime-verification.json).

@@ -1,0 +1,68 @@
+{
+  "name": "r5-isolation",
+  "networks": {
+    "default": {
+      "name": "r5-isolation_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "okto-pulse": {
+      "build": {
+        "context": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c\\okto-pulse",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "OKTO_PULSE_VERSION": "0.4.2"
+        },
+        "target": "pypi-runtime"
+      },
+      "command": null,
+      "container_name": "okto-pulse",
+      "entrypoint": null,
+      "environment": {
+        "DATA_DIR": "/data",
+        "HF_HOME": "/opt/hf-cache",
+        "HOST": "0.0.0.0",
+        "KG_BASE_DIR": "/data",
+        "MCP_HOST": "0.0.0.0",
+        "MCP_TRACE_DIR": "/data/mcp_traces",
+        "MCP_TRACE_ENABLED": "",
+        "METRICS_BEACON_URL": "https://metrics.oktolabs.ai"
+      },
+      "image": "okto-pulse:0.4.2",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8100,
+          "published": "8100",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8101,
+          "published": "8101",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "okto-pulse-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "okto-pulse-data": {
+      "name": "r5-isolation_okto-pulse-data"
+    }
+  }
+}

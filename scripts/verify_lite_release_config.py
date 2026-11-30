@@ -86,6 +86,7 @@ def verify_compose_isolation(root, matrix, entries, *, verify_artifacts):
     release = json.loads((root / "inventory/r5-task-threshold-labels-verification.json").read_bytes())
     runs = boot["runs"]
     require(boot["wheel"] == release["wheel"] and boot["wheel_product_commit"] == release["source_commit"]
+            and boot["data_environment"]["DATA_DIR"] == boot["data_environment"]["KG_BASE_DIR"]
             and report["original_stores_used"] is False and [run["run"] for run in runs] == [1, 2]
             and all(run["exit_code"] == 0 and run["spa_http_status"] == 200 and run["sqlite_quick_check"] == "ok"
                     and run["terms_preaccepted"] is False and run["terms_source"] is None for run in runs)
@@ -98,8 +99,16 @@ def verify_compose_isolation(root, matrix, entries, *, verify_artifacts):
             and build[0]["commands"][-1].startswith("uv|build --wheel "),
             "The wheel build ran after a failing frontend verification")
     if verify_artifacts:
-        for proof in [boot["wheel"], *(run["log"] for run in runs), *(run["trace"] for run in build)]:
-            verify_file(root, proof)
+        verify_file(root, boot["wheel"])
+        for run in runs:
+            log = verify_file(root, run["log"]).read_bytes()
+            require(all(line in log for line in (
+                b'GET / HTTP/1.1" 200', b'GET /api/v1/me/system-flags HTTP/1.1" 200', b"Finished server process",
+            )), f"Installed wheel boot {run['run']} did not serve the SPA and stop cleanly")
+        for run in build:
+            trace = verify_file(root, run["trace"]).read_text(encoding="utf-8").splitlines()
+            require([line.partition("|")[2] for line in trace] == run["commands"],
+                    f"Build trace differs from the recorded {run['mode']} command order")
     return {"reviewed_files": len(CONTAINER_FILES), "resolved_compose_profiles": len(profiles),
             "installed_wheel_boots": len(runs), "sqlite_tables": runs[0]["sqlite_tables"], "build_script_paths": len(build)}
 
