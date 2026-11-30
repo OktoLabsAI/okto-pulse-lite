@@ -272,6 +272,15 @@ Lite wheel with its original digest. Both installed editions matched all
 JSON files reproduce their original SHA-256 values.
 [Analytics evidence](inventory/r5-analytics-transport-replay.json).
 
+The installed Analytics file review now has a fresh capture from the
+exact historical wheel. It verified all 11 metrics, the Board and agent
+access rules, the UTC boundaries, and matching requirement and Decision
+rows for the operator and the assigned agent. The recovered frontend
+proof selects the same 20 Analytics and Scope Progress suites and all
+114 passing cases from the archived release run. The historical file
+guard also rejected all five changes before their reviews were recorded.
+[Installed Analytics file review](inventory/r5-analytics-file-review.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

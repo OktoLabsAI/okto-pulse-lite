@@ -1,0 +1,5 @@
+{
+  "candidate_commit": "b48e885097ea9acbe428cdac7834ec2b615fe655",
+  "exit_code": 1,
+  "diagnostic": "Analytics files changed without a matching review:\nfrontend/src/components/analytics/AnalyticsPage.tsx\nfrontend/src/components/analytics/BoardDashboard.tsx\nfrontend/src/components/analytics/DateFilter.tsx\nsrc/pulse_lite/api/analytics.py\nsrc/pulse_lite/api/analytics_transport.py"
+}

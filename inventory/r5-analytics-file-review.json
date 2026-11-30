@@ -250,5 +250,53 @@
   "before_review_failure": {
     "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/missing-analytics-reviews-rejected.json",
     "sha256": "edb304a5b4329d8ecbdce720bcf39512131bb8a1723577a7dd002a7ba441d475"
+  },
+  "qualified_replay": {
+    "runtime": {
+      "path": "inventory/evidence/analytics-file-review/http.json",
+      "sha256": "49eae60ad2ce13da92eb8737bd3d2f7b4024acc24f66e0ac742bb1463862f38b"
+    },
+    "provenance": {
+      "path": "inventory/evidence/analytics-file-review/provenance.json",
+      "sha256": "fc42bcdd5ebe675eb99c60a9f39e370a1560e7e89ebed4672acb40e8c2bc46d1"
+    },
+    "runner": {
+      "path": "inventory/evidence/analytics-file-review/runner.py",
+      "sha256": "48202037b1426dfde7e7604ae074318341b29a03d0d25219f5293fe9d6696a59"
+    },
+    "serve_log": {
+      "path": "inventory/evidence/analytics-file-review/serve-1.log",
+      "sha256": "d167a3390af012607638a35d1af7d73f5313d93e6bbd865c3d7645a345a55c37"
+    },
+    "before_review_failure": {
+      "path": "inventory/evidence/analytics-file-review/before-review-rejection.json",
+      "sha256": "2fbca15460a264e974c416528d0b2298e21cbf76f60dc3044425850e790ecd3c"
+    },
+    "before_review_file_audit": {
+      "path": "inventory/evidence/analytics-file-review/before-review-files.json",
+      "sha256": "fbd39884212998ef8f5440b9606c8e7955e53150a46191667f3fb7836332645f"
+    },
+    "frontend_test_blobs": {
+      "frontend/src/components/analytics/BugClustersView.test.tsx": "6084af1ca4a4af0a2326b700a10590473e683e96",
+      "frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx": "9e9cc42872235fc854c679839a68c2bf9c4c68a7",
+      "frontend/src/components/analytics/KgEffectivenessFullView.test.tsx": "5b6491b9e85da74c1fb56be1857597cfbb97535b",
+      "frontend/src/components/analytics/analyticsBugClustersRoute.test.tsx": "1802a6d3fb459d8cafb394f7459ba3c82bec4361",
+      "frontend/src/components/analytics/analyticsCanonicalPanels.test.tsx": "46c6039f6e44393597b00462fe429b17b2e1c68a",
+      "frontend/src/components/analytics/analyticsDeliveryIntelligenceRoutes.test.tsx": "4b9794d62758a7d35ff94cb9810661ac18dc4206",
+      "frontend/src/components/analytics/analyticsDeliveryKgPanels.test.tsx": "c2242a470ec9583f323969c4c75d58628b88024d",
+      "frontend/src/components/analytics/analyticsFlowHealthRoutes.test.tsx": "df159742d9d0f0fa418845338f856d5d5323e0e0",
+      "frontend/src/components/analytics/analyticsInitiativeRoutes.test.tsx": "8dbad7821e00ee93956e8b1c8a5a1c68084c4668",
+      "frontend/src/components/analytics/analyticsIrOrCoverage.test.tsx": "2e685d2077613e37af6801e8b0f6db08a76cd2f0",
+      "frontend/src/components/analytics/analyticsKgEffectivenessRoute.test.tsx": "6bdecd253c2c172e61b3201b09065401f3189265",
+      "frontend/src/components/analytics/boardDashboardInitiativesIntegration.test.tsx": "69ad4ee2c4fbca5ca8c0bb1944358328e7743fbe",
+      "frontend/src/components/analytics/canonicalCoverageFullView.test.tsx": "aa6dc767007728a27add5402e519399034d3ca41",
+      "frontend/src/components/analytics/canonicalCoverageRoute.test.tsx": "a6a5325709fa8312d508a65b4749400ef3c721f9",
+      "frontend/src/components/analytics/deliveryIntelligenceQueryState.test.ts": "2c3b0fc1c6ad8ab092ba470ecd3de19311fce1ce",
+      "frontend/src/components/analytics/driftIcon.test.ts": "11d0eec06be8730ecd186aac723239922618609a",
+      "frontend/src/components/analytics/flowHealthMetrics.test.ts": "1abccf7f3536dfd067512e9453d7ac6a193683dd",
+      "frontend/src/components/analytics/flowHealthSurfaces.test.tsx": "595a2b076ec78f0ed2888df87eab2313d1a691e8",
+      "frontend/src/components/analytics/overviewSprintRetirement.test.tsx": "c00e957d812f3eaf326eb906cb099709a0fcc99b",
+      "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "d623062ceef1256b8f18263ad130944470af67e5"
+    }
   }
 }

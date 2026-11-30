@@ -109,6 +109,7 @@ from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE
 from verify_lite_product_file_authority import verify_product_file_authority
 from replay_lite_architecture_closeout import installed_fixture
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
+from verify_lite_analytics_review import verify_analytics_review_replay
 from verify_lite_transplant import TRANSPLANT, verify as verify_transplant
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
@@ -711,7 +712,9 @@ def verify_analytics_file_review(root, matrix, entries, *, verify_artifacts):
         if sha256(git("show", f"HEAD:{path}")).hexdigest() != digest:
             raise ValueError(f"Historical verified Decision coverage evidence is stale for {path}")
     frontend = report["frontend"]
-    if verify_artifacts:
+    if verify_artifacts and "qualified_replay" in report:
+        verify_analytics_review_replay(root, report, release)
+    elif verify_artifacts:
         raw = json.loads(verify_file(root, report["runtime"]).read_bytes())
         require_fields("Installed Analytics replay", raw, {"original_stores_used": False, "observations": observations})
         if raw["wheel"]["wheel_sha256"] != report["wheel"]["sha256"]:

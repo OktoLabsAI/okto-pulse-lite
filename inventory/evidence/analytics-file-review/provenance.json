@@ -1,0 +1,12 @@
+{
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "installed_members_checked": 1489,
+  "original_stores_used": false,
+  "sqlite_integrity": "ok",
+  "day": "2026-11-30",
+  "source_runner_sha256": "48202037b1426dfde7e7604ae074318341b29a03d0d25219f5293fe9d6696a59"
+}

@@ -1,0 +1,1985 @@
+{
+  "board": {
+    "method": "POST",
+    "route": "/boards",
+    "status": 201,
+    "body": {
+      "id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+      "name": "Analytics review fixture",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T03:23:22",
+      "updated_at": "2026-11-30T03:23:22",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "unassigned_board": {
+    "method": "POST",
+    "route": "/boards",
+    "status": 201,
+    "body": {
+      "id": "2e512e15-59d7-4db5-bae3-56c2b908f2d4",
+      "name": "Analytics unassigned fixture",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T03:23:41",
+      "updated_at": "2026-11-30T03:23:41",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "spec": {
+    "method": "POST",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/specs",
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+        "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+      "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+      "title": "Store a note",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "id": "fr_note",
+          "text": "Persist a note.",
+          "status": "active"
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [
+        {
+          "id": "dec_store",
+          "title": "Local storage",
+          "rationale": "Retain the note.",
+          "context": null,
+          "alternatives_considered": null,
+          "supersedes_decision_id": null,
+          "linked_requirements": null,
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null,
+          "verification": null
+        }
+      ],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:23:59",
+      "updated_at": "2026-11-30T03:23:59",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "9f44f014c95b46d75552e864b3e9dab21f7712ecb85429aaed57acacdd26d637",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "2bcd4a1d00de2e291bf08219465732d394fbcb56bcbe0b92508b2da1ea1231fc",
+      "scenario_snapshot": "68a525d979e28291ae87ba9b58bbc7a865704641fc28d0ad27fe6fe2d097fbee"
+    }
+  },
+  "card.1": {
+    "method": "POST",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/cards",
+    "status": 201,
+    "body": {
+      "contract_version": 2,
+      "card": {
+        "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+        "card_type": "normal",
+        "description": null,
+        "details": null,
+        "id": "e69f03a8-60ed-5ded-814d-859381edc616",
+        "priority": "none",
+        "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+        "status": "not_started",
+        "title": "Persist note 1"
+      },
+      "operation_id": "kbop_9a2ee58b715b48c8b74e862c561944ff",
+      "revision": 1,
+      "replayed": false,
+      "selection_state": "omitted",
+      "assignments": []
+    }
+  },
+  "card.2": {
+    "method": "POST",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/cards",
+    "status": 201,
+    "body": {
+      "contract_version": 2,
+      "card": {
+        "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+        "card_type": "normal",
+        "description": null,
+        "details": null,
+        "id": "7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+        "priority": "none",
+        "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+        "status": "not_started",
+        "title": "Persist note 2"
+      },
+      "operation_id": "kbop_b2bf3afefb2245e29075b9db8f1f9963",
+      "revision": 1,
+      "replayed": false,
+      "selection_state": "omitted",
+      "assignments": []
+    }
+  },
+  "grant": {
+    "method": "POST",
+    "route": "/agents/693e517e-fa3b-481a-9e20-d9bc4c99ead9/boards/a69a80ae-4edd-4531-9abd-b82d3512091f",
+    "status": 201,
+    "body": {
+      "id": "18e5dbc1-41bf-4a60-acc0-b374966e9ef8",
+      "agent_id": "693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+      "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+      "granted_by": "local-user",
+      "granted_at": "2026-11-30T03:23:59",
+      "permission_overrides": null
+    }
+  },
+  "metric.overview": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=overview",
+    "status": 200,
+    "body": {
+      "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+      "ideation_count": 0,
+      "refinement_count": 0,
+      "spec_count": 1,
+      "task_count": {
+        "total": 2,
+        "impl": 2,
+        "tests": 0,
+        "bugs": 0
+      },
+      "avg_completeness": null,
+      "avg_drift": null,
+      "avg_cycle_hours": null,
+      "cycle_time": {
+        "ideation": null,
+        "refinement": null,
+        "spec": null,
+        "card": null
+      },
+      "task_validation_gate": {
+        "total_submitted": 0,
+        "total_success": 0,
+        "total_failed": 0,
+        "success_rate": null,
+        "avg_attempts_per_card": null,
+        "first_pass_rate": null,
+        "avg_scores": {
+          "confidence": null,
+          "completeness": null,
+          "drift": null
+        },
+        "rejection_reasons": {
+          "confidence_below": 0,
+          "completeness_below": 0,
+          "drift_above": 0,
+          "reject_recommendation": 0
+        },
+        "cards_with_validation": 0
+      },
+      "spec_validation_gate": {
+        "total_submitted": 0,
+        "total_success": 0,
+        "total_failed": 0,
+        "success_rate": null,
+        "avg_attempts_per_spec": null,
+        "avg_scores": {
+          "confidence": null,
+          "clarity": null,
+          "assertiveness": null,
+          "decidability": null,
+          "ambiguity": null
+        },
+        "rejection_reasons": {
+          "confidence_below": 0,
+          "clarity_below": 0,
+          "assertiveness_below": 0,
+          "decidability_below": 0,
+          "ambiguity_above": 0,
+          "reject_recommendation": 0
+        },
+        "specs_with_validation": 0
+      },
+      "funnel": {
+        "ideations": 0,
+        "refinements": 0,
+        "specs": 1,
+        "cards": 2,
+        "done": 0
+      },
+      "bugs": {
+        "total": 0,
+        "open": 0,
+        "done": 0,
+        "by_severity": {
+          "critical": 0,
+          "major": 0,
+          "minor": 0
+        }
+      }
+    }
+  },
+  "metric.funnel": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel",
+    "status": 200,
+    "body": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 1,
+      "cards": 2,
+      "stories_converted": 0,
+      "story_conversion_pct": 0,
+      "story_ideation_links": 0,
+      "done": 0,
+      "ideations_done": 0,
+      "specs_done": 0,
+      "cards_impl": 2,
+      "cards_test": 0,
+      "cards_bug": 0,
+      "rules_count": 0,
+      "contracts_count": 0,
+      "specs_with_rules": 0,
+      "specs_with_contracts": 0,
+      "specs_with_tests": 0,
+      "spec_status_breakdown": {
+        "draft": 1,
+        "review": 0,
+        "approved": 0,
+        "validated": 0,
+        "in_progress": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "card_status_breakdown": {
+        "not_started": 2,
+        "started": 0,
+        "in_progress": 0,
+        "validation": 0,
+        "rejected": 0,
+        "on_hold": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "bugs_total": 0,
+      "bugs_open": 0,
+      "bugs_by_severity": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "avg_cycle_hours": null,
+      "cycle_time_by_phase": {
+        "story": null,
+        "ideation": null,
+        "refinement": null,
+        "spec": null,
+        "card": null
+      },
+      "refinements_done": 0,
+      "story_status_breakdown": {
+        "draft": 0,
+        "triage": 0,
+        "ready": 0,
+        "converted": 0
+      },
+      "stories_by_topic": []
+    }
+  },
+  "metric.quality": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=quality",
+    "status": 200,
+    "body": []
+  },
+  "metric.velocity": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=velocity",
+    "status": 200,
+    "body": [
+      {
+        "week": "2026-09-14",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-09-21",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-09-28",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-10-05",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-10-12",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-10-19",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-10-26",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-11-02",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-11-09",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-11-16",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-11-23",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      },
+      {
+        "week": "2026-11-30",
+        "impl": 0,
+        "test": 0,
+        "bug": 0,
+        "validation_bounce": 0,
+        "spec_done": 0
+      }
+    ]
+  },
+  "metric.coverage": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=coverage",
+    "status": 200,
+    "body": [
+      {
+        "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+        "title": "Store a note",
+        "total_ac": 0,
+        "covered_ac": 0,
+        "total_scenarios": 0,
+        "scenario_status_counts": {},
+        "business_rules_count": 0,
+        "api_contracts_count": 0,
+        "fr_with_rules_pct": 0.0,
+        "fr_with_contracts_pct": 0.0,
+        "ac_coverage_pct": 100,
+        "fr_coverage_pct": 0.0,
+        "decisions_planning_pct": 0.0,
+        "decisions_total": 1,
+        "decisions_planned": 0,
+        "decisions_pending_ids": [
+          "dec_store"
+        ],
+        "skip_decisions_coverage": false,
+        "tr_task_linkage_pct": 100,
+        "trs_total": 0,
+        "irs_linked": 0,
+        "irs_total": 0,
+        "ir_task_linkage_pct": 100,
+        "irs_uncovered_ids": [],
+        "skip_ir_coverage": false,
+        "ors_linked": 0,
+        "ors_total": 0,
+        "or_task_linkage_pct": 100,
+        "ors_uncovered_ids": [],
+        "skip_or_coverage": false
+      }
+    ]
+  },
+  "metric.agents": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=agents",
+    "status": 200,
+    "body": [
+      {
+        "actor_id": "local-user",
+        "total_cards": 2,
+        "done_cards": 0,
+        "avg_completeness": null,
+        "avg_drift": null
+      }
+    ]
+  },
+  "metric.board_kg": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=board_kg",
+    "status": 200,
+    "body": {
+      "contract_version": "2",
+      "foundation_version": "3",
+      "query_fingerprint": "820ddb1041434bf6471b8f3aa1beaff0eca94a1aa1fa8200e91c2a1e1731cbda",
+      "query": {
+        "window": {
+          "from": "1970-01-01T00:00:00.000000Z",
+          "to": "2026-11-30T03:24:00.077371Z"
+        },
+        "cognitive_status": [],
+        "artifact_types": [],
+        "cursor": null,
+        "limit": 100
+      },
+      "filters": [],
+      "as_of": "2026-11-30T03:24:00.077370Z",
+      "board_id": "a69a80ae-4edd-4531-9abd-b82d3512091f",
+      "result_state": "partial",
+      "provenance": {
+        "observed_at": "2026-11-30T03:24:00.077370Z",
+        "currentness": "partial",
+        "reason": "kg_health_evidence_partial",
+        "sources": [
+          {
+            "authority": "community_relational_kg_evidence",
+            "reference": "board:a69a80ae-4edd-4531-9abd-b82d3512091f:kg-operational-domains:v2",
+            "timestamp_field": "observed_at"
+          }
+        ]
+      },
+      "health": {
+        "state": "at_risk",
+        "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity",
+        "reason_codes": [
+          "board_graph_metadata_present",
+          "graph:metric.unavailable",
+          "graph_metrics_observation_incomplete",
+          "health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+        ],
+        "availability": {
+          "discovery": "available",
+          "graph": "unavailable",
+          "active_queue": "available",
+          "technical_dlq": "empty",
+          "canonical_debt": "empty",
+          "policy_projection_debt": "empty",
+          "cognitive_backlog": "empty"
+        },
+        "components": [
+          {
+            "component": "discovery",
+            "health_state": "healthy",
+            "result_state": "available",
+            "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+          },
+          {
+            "component": "graph",
+            "health_state": "at_risk",
+            "result_state": "unavailable",
+            "classification_reason": "graph_snapshot:unavailable;graph_metrics:unavailable"
+          }
+        ]
+      },
+      "domains": [
+        {
+          "domain": "active_queue",
+          "result_state": "available",
+          "count": 3,
+          "severity": "at_risk",
+          "age": {
+            "result_state": "available",
+            "sample_count": 3,
+            "p50_hours": 0.000299,
+            "p95_hours": 0.000299,
+            "oldest_hours": 0.000299,
+            "reason": null
+          },
+          "drill_down": {
+            "allowed": true,
+            "target": "/api/v1/kg/health?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          },
+          "reason": "open_operational_debt"
+        },
+        {
+          "domain": "technical_dlq",
+          "result_state": "empty",
+          "count": 0,
+          "severity": "informational",
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "drill_down": {
+            "allowed": true,
+            "target": "/api/v1/kg/health?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          },
+          "reason": "no_open_operational_debt"
+        },
+        {
+          "domain": "canonical_debt",
+          "result_state": "empty",
+          "count": 0,
+          "severity": "informational",
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "drill_down": {
+            "allowed": true,
+            "target": "/api/v1/kg/health?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          },
+          "reason": "no_open_operational_debt"
+        },
+        {
+          "domain": "policy_projection_debt",
+          "result_state": "empty",
+          "count": 0,
+          "severity": "informational",
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "drill_down": {
+            "allowed": true,
+            "target": "/api/v1/kg/health-readiness?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          },
+          "reason": "no_open_operational_debt"
+        },
+        {
+          "domain": "cognitive_backlog",
+          "result_state": "empty",
+          "count": 0,
+          "severity": "informational",
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "drill_down": {
+            "allowed": true,
+            "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          },
+          "reason": "no_open_operational_debt"
+        }
+      ],
+      "cognitive_inventory": {
+        "result_state": "empty",
+        "by_status": {
+          "pending": 0,
+          "in_progress": 0,
+          "consolidated": 0,
+          "skipped": 0,
+          "failed": 0,
+          "no_action": 0
+        },
+        "total": 0,
+        "overdue_revisits": 0,
+        "age": {
+          "result_state": "empty",
+          "sample_count": 0,
+          "p50_hours": null,
+          "p95_hours": null,
+          "oldest_hours": null,
+          "reason": "no_age_samples"
+        },
+        "reason": null
+      },
+      "effectiveness": {
+        "state": "empty",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "candidate_count": 0,
+        "persisted_count": 0,
+        "conversion_rate": null,
+        "method_version": "cognitive-effectiveness-v1",
+        "sample_period": {
+          "from": "1970-01-01T00:00:00.000000Z",
+          "to": "2026-11-30T03:24:00.077371Z"
+        },
+        "timing": {
+          "state": "empty",
+          "sample_count": 0,
+          "p50_hours": null,
+          "p95_hours": null,
+          "reason": "empty_cognitive_denominator"
+        },
+        "reason": "empty_cognitive_denominator"
+      },
+      "provenance_mix": {
+        "result_state": "empty",
+        "total": 0,
+        "by_kind": {
+          "deterministic": {
+            "count": 0,
+            "rate": null
+          },
+          "cognitive": {
+            "count": 0,
+            "rate": null
+          },
+          "fallback": {
+            "count": 0,
+            "rate": null
+          },
+          "legacy": {
+            "count": 0,
+            "rate": null
+          }
+        },
+        "reason": "empty_cognitive_inventory"
+      },
+      "diagnostics": [
+        {
+          "domain": "health:graph",
+          "severity": "at_risk",
+          "reason": "graph_snapshot:unavailable;graph_metrics:unavailable",
+          "next_step": {
+            "allowed": true,
+            "target": "/api/v1/kg/health?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          }
+        },
+        {
+          "domain": "active_queue",
+          "severity": "at_risk",
+          "reason": "open_operational_debt",
+          "next_step": {
+            "allowed": true,
+            "target": "/api/v1/kg/health?board_id=a69a80ae-4edd-4531-9abd-b82d3512091f"
+          }
+        }
+      ],
+      "redactions": [],
+      "population_scope": {
+        "scope_ref": "actor:693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+        "accessible_count": 1,
+        "excluded_count": 0
+      },
+      "exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "next_cursor": null
+    }
+  },
+  "metric.canonical_coverage": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=canonical_coverage",
+    "status": 200,
+    "body": {
+      "contract_version": "1",
+      "foundation_version": "3",
+      "query_fingerprint": "190dd520260c8a5d5175d7665dab1b01b121b9435537419157f3b35085a22aed",
+      "filters": [],
+      "as_of": "2026-11-30T03:24:00.826661Z",
+      "population_scope": {
+        "scope_ref": "actor:693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+        "accessible_count": 2,
+        "excluded_count": 0
+      },
+      "exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "evidence_population_scope": {
+        "scope_ref": "actor:693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+        "accessible_count": 2,
+        "excluded_count": 0
+      },
+      "evidence_exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "totals": {
+        "state": "unavailable",
+        "applicable": null,
+        "covered": null,
+        "uncovered": null,
+        "skipped": null,
+        "value": null,
+        "n": null,
+        "reason": "coverage_unavailable"
+      },
+      "coverage": [
+        {
+          "obligation_type": "ac",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        },
+        {
+          "obligation_type": "fr",
+          "state": "available",
+          "applicable": 1,
+          "covered": 1,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": 100.0,
+          "n": 1,
+          "reason": null,
+          "rows": [
+            {
+              "identity": {
+                "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                "obligation_type": "fr",
+                "obligation_id": "fr_note",
+                "edition": 1,
+                "currentness": "current"
+              },
+              "state": "covered",
+              "applicable": true,
+              "covered": true,
+              "skip": {
+                "state": "not_skipped",
+                "effective": false,
+                "authority_ref": null,
+                "reason_code": null,
+                "currentness": null
+              },
+              "authority_ref": "spec:fd05ed36-952b-4afa-9146-5be5f2164d92:edition:1:functional_requirements:fr_note",
+              "reason": null,
+              "evidence": [
+                {
+                  "evidence_id": "coverage:fd05ed36-952b-4afa-9146-5be5f2164d92:fr:fr_note:7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+                  "evidence_type": "behavior",
+                  "source_ref": "card:7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+                  "obligation": {
+                    "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                    "obligation_type": "fr",
+                    "obligation_id": "fr_note",
+                    "edition": 1,
+                    "currentness": "current"
+                  },
+                  "relation_type": "implements",
+                  "evidence_content_sha256": "6ab4c040aee1e79c88300c449d8e64393dd3216f34dba490642f5dff53c00531",
+                  "parent_card_id": "7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+                  "delivery_state": "active",
+                  "lifecycle_status": "active",
+                  "currentness": "current",
+                  "currentness_reason": null,
+                  "authority_ref": "card:7a8a0843-9c76-5556-9d4e-d5582d04c9d3:policy:1",
+                  "eligibility": "eligible"
+                },
+                {
+                  "evidence_id": "coverage:fd05ed36-952b-4afa-9146-5be5f2164d92:fr:fr_note:e69f03a8-60ed-5ded-814d-859381edc616",
+                  "evidence_type": "behavior",
+                  "source_ref": "card:e69f03a8-60ed-5ded-814d-859381edc616",
+                  "obligation": {
+                    "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                    "obligation_type": "fr",
+                    "obligation_id": "fr_note",
+                    "edition": 1,
+                    "currentness": "current"
+                  },
+                  "relation_type": "implements",
+                  "evidence_content_sha256": "2dbddbb0ba6426c4254c274c349931a9797fe4596e9084c62e38b01ccb62af37",
+                  "parent_card_id": "e69f03a8-60ed-5ded-814d-859381edc616",
+                  "delivery_state": "active",
+                  "lifecycle_status": "active",
+                  "currentness": "current",
+                  "currentness_reason": null,
+                  "authority_ref": "card:e69f03a8-60ed-5ded-814d-859381edc616:policy:1",
+                  "eligibility": "eligible"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "obligation_type": "test_scenario",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        },
+        {
+          "obligation_type": "business_rule",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        },
+        {
+          "obligation_type": "api_contract",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        },
+        {
+          "obligation_type": "technical_requirement",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        },
+        {
+          "obligation_type": "decision",
+          "state": "unavailable",
+          "applicable": null,
+          "covered": null,
+          "uncovered": null,
+          "skipped": null,
+          "value": null,
+          "n": null,
+          "reason": "coverage_unavailable",
+          "rows": [
+            {
+              "identity": {
+                "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                "obligation_type": "decision",
+                "obligation_id": "dec_store",
+                "edition": 1,
+                "currentness": "current"
+              },
+              "state": "unavailable",
+              "applicable": true,
+              "covered": null,
+              "skip": {
+                "state": "not_skipped",
+                "effective": false,
+                "authority_ref": null,
+                "reason_code": null,
+                "currentness": null
+              },
+              "authority_ref": null,
+              "reason": "decision_verification_unavailable",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "obligation_type": "integration_requirement",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        },
+        {
+          "obligation_type": "observability_requirement",
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "rows": []
+        }
+      ],
+      "code_evidence": {
+        "state": "not_applicable",
+        "reason": "zero_code_evidence_targets",
+        "targets": [],
+        "resolutions": [],
+        "executions": [],
+        "overlaps": [],
+        "waivers": []
+      },
+      "next_cursor": null
+    }
+  },
+  "metric.flow_health": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=flow_health",
+    "status": 200,
+    "body": {
+      "contract_version": "1",
+      "foundation_version": "3",
+      "query_fingerprint": "51f6344be1f4a5c5e6ab62281de346ca3866b44406733dde8ec529dc620afd49",
+      "filters": [],
+      "as_of": "2026-11-30T03:24:01.024063Z",
+      "effective_policy": {
+        "version": 1,
+        "authority_ref": "board:a69a80ae-4edd-4531-9abd-b82d3512091f:settings:analytics:flow-health:v1",
+        "general_stale_hours": 72,
+        "rejected_stale_hours": 96,
+        "overrides": []
+      },
+      "population_scope": {
+        "scope_ref": "actor:693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+        "accessible_count": 3,
+        "excluded_count": 0
+      },
+      "exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "summary": {
+        "healthy": 3,
+        "at_risk": 0,
+        "blocked": 0,
+        "stale": 0,
+        "restricted": 0,
+        "unavailable": 0,
+        "inconsistent": 0
+      },
+      "items": [
+        {
+          "subject": {
+            "type": "card",
+            "id": "7a8a0843-9c76-5556-9d4e-d5582d04c9d3"
+          },
+          "state": "healthy",
+          "reason_codes": [],
+          "threshold": {
+            "state": "pending",
+            "stale_hours": 72,
+            "provenance": "default",
+            "policy_version": 1,
+            "authority_ref": "board:a69a80ae-4edd-4531-9abd-b82d3512091f:settings:analytics:flow-health:v1"
+          },
+          "current_episode": {
+            "state": "pending",
+            "entered_at": "2026-11-30T03:23:59.717784Z",
+            "age_seconds": 1,
+            "entry_event_id": "f917d5a8-bb67-4a30-b7fb-ef397f29b5fb",
+            "authority_ref": "domain-event:f917d5a8-bb67-4a30-b7fb-ef397f29b5fb"
+          },
+          "rework": [],
+          "blockers": [],
+          "source_authority": {
+            "authority": "domain_events",
+            "reference": "domain-events:a69a80ae-4edd-4531-9abd-b82d3512091f:card:7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+            "timestamp_field": "occurred_at"
+          }
+        },
+        {
+          "subject": {
+            "type": "card",
+            "id": "e69f03a8-60ed-5ded-814d-859381edc616"
+          },
+          "state": "healthy",
+          "reason_codes": [],
+          "threshold": {
+            "state": "pending",
+            "stale_hours": 72,
+            "provenance": "default",
+            "policy_version": 1,
+            "authority_ref": "board:a69a80ae-4edd-4531-9abd-b82d3512091f:settings:analytics:flow-health:v1"
+          },
+          "current_episode": {
+            "state": "pending",
+            "entered_at": "2026-11-30T03:23:59.570180Z",
+            "age_seconds": 1,
+            "entry_event_id": "60a73931-b3b0-4854-87f7-e096987d4582",
+            "authority_ref": "domain-event:60a73931-b3b0-4854-87f7-e096987d4582"
+          },
+          "rework": [],
+          "blockers": [],
+          "source_authority": {
+            "authority": "domain_events",
+            "reference": "domain-events:a69a80ae-4edd-4531-9abd-b82d3512091f:card:e69f03a8-60ed-5ded-814d-859381edc616",
+            "timestamp_field": "occurred_at"
+          }
+        },
+        {
+          "subject": {
+            "type": "spec",
+            "id": "fd05ed36-952b-4afa-9146-5be5f2164d92"
+          },
+          "state": "healthy",
+          "reason_codes": [],
+          "threshold": {
+            "state": "backlog",
+            "stale_hours": 72,
+            "provenance": "default",
+            "policy_version": 1,
+            "authority_ref": "board:a69a80ae-4edd-4531-9abd-b82d3512091f:settings:analytics:flow-health:v1"
+          },
+          "current_episode": {
+            "state": "backlog",
+            "entered_at": "2026-11-30T03:23:59.343400Z",
+            "age_seconds": 1,
+            "entry_event_id": "53c94157-8e73-40e7-bb74-b53a7fc1bc80",
+            "authority_ref": "domain-event:53c94157-8e73-40e7-bb74-b53a7fc1bc80"
+          },
+          "rework": [],
+          "blockers": [],
+          "source_authority": {
+            "authority": "domain_events",
+            "reference": "domain-events:a69a80ae-4edd-4531-9abd-b82d3512091f:spec:fd05ed36-952b-4afa-9146-5be5f2164d92",
+            "timestamp_field": "occurred_at"
+          }
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "metric.spec_readiness": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=spec_readiness",
+    "status": 200,
+    "body": {
+      "contract_version": "1",
+      "foundation_version": "3",
+      "query_fingerprint": "fd0ed2a0fa64cb977f6d652944f6c31e195e1f93ab8777916b8e997448ce74d0",
+      "filters": [],
+      "as_of": "2026-11-30T03:24:01.129524Z",
+      "population_scope": {
+        "scope_ref": "actor:693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+        "accessible_count": 1,
+        "excluded_count": 0
+      },
+      "exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "specs": [
+        {
+          "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+          "edition": 1,
+          "validation": {
+            "state": "missing",
+            "validation_id": null,
+            "authority_ref": null,
+            "evidence_edition": null,
+            "measures": {
+              "confidence": null,
+              "clarity": null,
+              "assertiveness": null,
+              "decidability": null,
+              "ambiguity": null,
+              "legacy_completeness": null
+            },
+            "attempts": 0,
+            "first_pass": null,
+            "revalidation_count": 0,
+            "lifecycle_ready": null
+          },
+          "checklist": [],
+          "requirement_lint": [],
+          "lifecycle": {
+            "spec_pending_validation": true
+          }
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "metric.policy_resource_readiness": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=policy_resource_readiness",
+    "status": 200,
+    "body": {
+      "contract_version": "1",
+      "foundation_version": "3",
+      "query_fingerprint": "725fdd5af372086ba2aa1df131f9a6e9eaaaa809ac40e6e3f3165d90fd1634ed",
+      "filters": [],
+      "as_of": "2026-11-30T03:24:01.210586Z",
+      "population_scope": {
+        "scope_ref": "actor:693e517e-fa3b-481a-9e20-d9bc4c99ead9",
+        "accessible_count": 1,
+        "excluded_count": 0
+      },
+      "exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "specs": [
+        {
+          "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+          "edition": 1,
+          "policy": {
+            "totals": {
+              "applicable": 1,
+              "completed": 0,
+              "native_pass": 0,
+              "blocking_pending": 1,
+              "blocking_failed": 0,
+              "advisory_failed": 0,
+              "waived": 0,
+              "skipped": 0,
+              "inconsistent": 0,
+              "stale": 0,
+              "restricted": 0,
+              "not_applicable": 0
+            },
+            "facts": [
+              {
+                "policy_id": "spec_validation",
+                "state": "blocking_pending",
+                "authority": "blocking",
+                "authority_ref": "spec:fd05ed36-952b-4afa-9146-5be5f2164d92:policy:validation",
+                "evidence_ref": null,
+                "currentness_reason": null,
+                "exception": null
+              }
+            ]
+          },
+          "resources": {
+            "l1": [
+              {
+                "resource_type": "architecture",
+                "state": "missing",
+                "authority": "blocking",
+                "authority_ref": "spec:fd05ed36-952b-4afa-9146-5be5f2164d92:resource:architecture",
+                "evidence_ref": null,
+                "currentness_reason": null
+              },
+              {
+                "resource_type": "mockup",
+                "state": "missing",
+                "authority": "blocking",
+                "authority_ref": "spec:fd05ed36-952b-4afa-9146-5be5f2164d92:resource:mockup",
+                "evidence_ref": null,
+                "currentness_reason": null
+              },
+              {
+                "resource_type": "knowledge_base",
+                "state": "missing",
+                "authority": "blocking",
+                "authority_ref": "spec:fd05ed36-952b-4afa-9146-5be5f2164d92:resource:knowledge_base",
+                "evidence_ref": null,
+                "currentness_reason": null
+              }
+            ],
+            "l2": [
+              {
+                "resource_type": "architecture",
+                "state": "uncovered",
+                "eligible_card_count": 2,
+                "covered_card_count": 0,
+                "cancelled_or_archived_link_count": 0,
+                "covered_only_by_cancelled_task": false,
+                "evidence_refs": [],
+                "currentness_reason": null
+              },
+              {
+                "resource_type": "mockup",
+                "state": "uncovered",
+                "eligible_card_count": 2,
+                "covered_card_count": 0,
+                "cancelled_or_archived_link_count": 0,
+                "covered_only_by_cancelled_task": false,
+                "evidence_refs": [],
+                "currentness_reason": null
+              },
+              {
+                "resource_type": "knowledge_base",
+                "state": "uncovered",
+                "eligible_card_count": 2,
+                "covered_card_count": 0,
+                "cancelled_or_archived_link_count": 0,
+                "covered_only_by_cancelled_task": false,
+                "evidence_refs": [],
+                "currentness_reason": null
+              }
+            ],
+            "covered_only_by_cancelled_task": 0
+          }
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "invalid_key": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=overview",
+    "status": 401,
+    "body": {
+      "detail": "Authentication required"
+    }
+  },
+  "unauthorized": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=overview",
+    "status": 401,
+    "body": {
+      "detail": "Authentication required"
+    }
+  },
+  "unassigned": {
+    "method": "GET",
+    "route": "/boards/2e512e15-59d7-4db5-bae3-56c2b908f2d4/analytics/metrics?metric_type=overview",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "missing": {
+    "method": "GET",
+    "route": "/boards/00000000-0000-4000-8000-000000000099/analytics/metrics?metric_type=overview",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "unknown_metric": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=unknown",
+    "status": 400,
+    "body": {
+      "detail": {
+        "error": "Unknown metric_type: unknown. Use one of: overview, funnel, quality, velocity, coverage, agents"
+      }
+    }
+  },
+  "invalid_temporal_query": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=canonical_coverage&from_date=2000-01-03&to_date=2000-01-01",
+    "status": 400,
+    "body": {
+      "detail": {
+        "error": "analytics_temporal_query_invalid"
+      }
+    }
+  },
+  "calendar_day": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel&from_date=2026-11-30&to_date=2026-11-30",
+    "status": 200,
+    "body": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 1,
+      "cards": 2,
+      "stories_converted": 0,
+      "story_conversion_pct": 0,
+      "story_ideation_links": 0,
+      "done": 0,
+      "ideations_done": 0,
+      "specs_done": 0,
+      "cards_impl": 2,
+      "cards_test": 0,
+      "cards_bug": 0,
+      "rules_count": 0,
+      "contracts_count": 0,
+      "specs_with_rules": 0,
+      "specs_with_contracts": 0,
+      "specs_with_tests": 0,
+      "spec_status_breakdown": {
+        "draft": 1,
+        "review": 0,
+        "approved": 0,
+        "validated": 0,
+        "in_progress": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "card_status_breakdown": {
+        "not_started": 2,
+        "started": 0,
+        "in_progress": 0,
+        "validation": 0,
+        "rejected": 0,
+        "on_hold": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "bugs_total": 0,
+      "bugs_open": 0,
+      "bugs_by_severity": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "avg_cycle_hours": null,
+      "cycle_time_by_phase": {
+        "story": null,
+        "ideation": null,
+        "refinement": null,
+        "spec": null,
+        "card": null
+      },
+      "refinements_done": 0,
+      "story_status_breakdown": {
+        "draft": 0,
+        "triage": 0,
+        "ready": 0,
+        "converted": 0
+      },
+      "stories_by_topic": []
+    }
+  },
+  "exclusive_midnight": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel&from_date=2026-11-29&to_date=2026-11-30T00%3A00%3A00Z",
+    "status": 200,
+    "body": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0,
+      "stories_converted": 0,
+      "story_conversion_pct": 0,
+      "story_ideation_links": 0,
+      "done": 0,
+      "ideations_done": 0,
+      "specs_done": 0,
+      "cards_impl": 0,
+      "cards_test": 0,
+      "cards_bug": 0,
+      "rules_count": 0,
+      "contracts_count": 0,
+      "specs_with_rules": 0,
+      "specs_with_contracts": 0,
+      "specs_with_tests": 0,
+      "spec_status_breakdown": {
+        "draft": 0,
+        "review": 0,
+        "approved": 0,
+        "validated": 0,
+        "in_progress": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "card_status_breakdown": {
+        "not_started": 0,
+        "started": 0,
+        "in_progress": 0,
+        "validation": 0,
+        "rejected": 0,
+        "on_hold": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "bugs_total": 0,
+      "bugs_open": 0,
+      "bugs_by_severity": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "avg_cycle_hours": null,
+      "cycle_time_by_phase": {
+        "story": null,
+        "ideation": null,
+        "refinement": null,
+        "spec": null,
+        "card": null
+      },
+      "refinements_done": 0,
+      "story_status_breakdown": {
+        "draft": 0,
+        "triage": 0,
+        "ready": 0,
+        "converted": 0
+      },
+      "stories_by_topic": []
+    }
+  },
+  "legacy_invalid_date": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel&from_date=not-a-date&to_date=not-a-date",
+    "status": 200,
+    "body": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 1,
+      "cards": 2,
+      "stories_converted": 0,
+      "story_conversion_pct": 0,
+      "story_ideation_links": 0,
+      "done": 0,
+      "ideations_done": 0,
+      "specs_done": 0,
+      "cards_impl": 2,
+      "cards_test": 0,
+      "cards_bug": 0,
+      "rules_count": 0,
+      "contracts_count": 0,
+      "specs_with_rules": 0,
+      "specs_with_contracts": 0,
+      "specs_with_tests": 0,
+      "spec_status_breakdown": {
+        "draft": 1,
+        "review": 0,
+        "approved": 0,
+        "validated": 0,
+        "in_progress": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "card_status_breakdown": {
+        "not_started": 2,
+        "started": 0,
+        "in_progress": 0,
+        "validation": 0,
+        "rejected": 0,
+        "on_hold": 0,
+        "done": 0,
+        "cancelled": 0
+      },
+      "bugs_total": 0,
+      "bugs_open": 0,
+      "bugs_by_severity": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "avg_cycle_hours": null,
+      "cycle_time_by_phase": {
+        "story": null,
+        "ideation": null,
+        "refinement": null,
+        "spec": null,
+        "card": null
+      },
+      "refinements_done": 0,
+      "story_status_breakdown": {
+        "draft": 0,
+        "triage": 0,
+        "ready": 0,
+        "converted": 0
+      },
+      "stories_by_topic": []
+    }
+  },
+  "operator_canonical": {
+    "method": "GET",
+    "route": "/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/coverage/canonical",
+    "status": 200,
+    "body": {
+      "contract_version": "1",
+      "foundation_version": "3",
+      "query_fingerprint": "cabd0a60da8338a820df8055341e2c5dd014824e8a6aaae9edb9c62bb8dbcb45",
+      "filters": [],
+      "as_of": "2026-11-30T03:24:02.369842Z",
+      "population_scope": {
+        "scope_ref": "actor:local-user",
+        "accessible_count": 2,
+        "excluded_count": 0
+      },
+      "exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "evidence_population_scope": {
+        "scope_ref": "actor:local-user",
+        "accessible_count": 2,
+        "excluded_count": 0
+      },
+      "evidence_exclusions": {
+        "restricted_count": 0,
+        "excluded_count": 0,
+        "reasons": []
+      },
+      "totals": {
+        "state": "unavailable",
+        "applicable": null,
+        "covered": null,
+        "uncovered": null,
+        "skipped": null,
+        "value": null,
+        "n": null,
+        "reason": "coverage_unavailable"
+      },
+      "coverage": [
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "ac",
+          "rows": []
+        },
+        {
+          "state": "available",
+          "applicable": 1,
+          "covered": 1,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": 100.0,
+          "n": 1,
+          "reason": null,
+          "obligation_type": "fr",
+          "rows": [
+            {
+              "identity": {
+                "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                "obligation_type": "fr",
+                "obligation_id": "fr_note",
+                "edition": 1,
+                "currentness": "current"
+              },
+              "state": "covered",
+              "applicable": true,
+              "covered": true,
+              "skip": {
+                "state": "not_skipped",
+                "effective": false,
+                "authority_ref": null,
+                "reason_code": null,
+                "currentness": null
+              },
+              "authority_ref": "spec:fd05ed36-952b-4afa-9146-5be5f2164d92:edition:1:functional_requirements:fr_note",
+              "reason": null,
+              "evidence": [
+                {
+                  "evidence_id": "coverage:fd05ed36-952b-4afa-9146-5be5f2164d92:fr:fr_note:7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+                  "evidence_type": "behavior",
+                  "source_ref": "card:7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+                  "obligation": {
+                    "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                    "obligation_type": "fr",
+                    "obligation_id": "fr_note",
+                    "edition": 1,
+                    "currentness": "current"
+                  },
+                  "relation_type": "implements",
+                  "evidence_content_sha256": "6ab4c040aee1e79c88300c449d8e64393dd3216f34dba490642f5dff53c00531",
+                  "parent_card_id": "7a8a0843-9c76-5556-9d4e-d5582d04c9d3",
+                  "delivery_state": "active",
+                  "lifecycle_status": "active",
+                  "currentness": "current",
+                  "currentness_reason": null,
+                  "authority_ref": "card:7a8a0843-9c76-5556-9d4e-d5582d04c9d3:policy:1",
+                  "eligibility": "eligible"
+                },
+                {
+                  "evidence_id": "coverage:fd05ed36-952b-4afa-9146-5be5f2164d92:fr:fr_note:e69f03a8-60ed-5ded-814d-859381edc616",
+                  "evidence_type": "behavior",
+                  "source_ref": "card:e69f03a8-60ed-5ded-814d-859381edc616",
+                  "obligation": {
+                    "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                    "obligation_type": "fr",
+                    "obligation_id": "fr_note",
+                    "edition": 1,
+                    "currentness": "current"
+                  },
+                  "relation_type": "implements",
+                  "evidence_content_sha256": "2dbddbb0ba6426c4254c274c349931a9797fe4596e9084c62e38b01ccb62af37",
+                  "parent_card_id": "e69f03a8-60ed-5ded-814d-859381edc616",
+                  "delivery_state": "active",
+                  "lifecycle_status": "active",
+                  "currentness": "current",
+                  "currentness_reason": null,
+                  "authority_ref": "card:e69f03a8-60ed-5ded-814d-859381edc616:policy:1",
+                  "eligibility": "eligible"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "test_scenario",
+          "rows": []
+        },
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "business_rule",
+          "rows": []
+        },
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "api_contract",
+          "rows": []
+        },
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "technical_requirement",
+          "rows": []
+        },
+        {
+          "state": "unavailable",
+          "applicable": null,
+          "covered": null,
+          "uncovered": null,
+          "skipped": null,
+          "value": null,
+          "n": null,
+          "reason": "coverage_unavailable",
+          "obligation_type": "decision",
+          "rows": [
+            {
+              "identity": {
+                "spec_id": "fd05ed36-952b-4afa-9146-5be5f2164d92",
+                "obligation_type": "decision",
+                "obligation_id": "dec_store",
+                "edition": 1,
+                "currentness": "current"
+              },
+              "state": "unavailable",
+              "applicable": true,
+              "covered": null,
+              "skip": {
+                "state": "not_skipped",
+                "effective": false,
+                "authority_ref": null,
+                "reason_code": null,
+                "currentness": null
+              },
+              "authority_ref": null,
+              "reason": "decision_verification_unavailable",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "integration_requirement",
+          "rows": []
+        },
+        {
+          "state": "not_applicable",
+          "applicable": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "skipped": 0,
+          "value": null,
+          "n": 0,
+          "reason": "zero_applicable_obligations",
+          "obligation_type": "observability_requirement",
+          "rows": []
+        }
+      ],
+      "code_evidence": {
+        "state": "not_applicable",
+        "reason": "zero_code_evidence_targets",
+        "targets": [],
+        "resolutions": [],
+        "executions": [],
+        "overlaps": [],
+        "waivers": []
+      },
+      "next_cursor": null
+    }
+  }
+}
