@@ -38,8 +38,9 @@ from index_retained_pytest_results import (
     SUMMARY_FILE,
 )
 from lite_baseline_inventory import (
-    BASELINES, ROOT, dataclass_declarations, dataclass_inventory_fields, enum_declarations, enum_inventory_fields,
-    git, pydantic_inventory_fields, tree_files, typing_domain_symbol, typing_inventory_fields, write_json,
+    BASELINES, ROOT, collect_source_inventory, dataclass_declarations, dataclass_inventory_fields,
+    enum_declarations, enum_inventory_fields, git, pydantic_inventory_fields, python_file_blobs, tree_files,
+    typing_domain_symbol, typing_inventory_fields, write_json,
 )
 from lite_baseline_rest_handlers import (
     REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings, handler_inventory_fields,
@@ -241,6 +242,77 @@ def same_ids(label: str, expected, actual) -> None:
 def require_fields(label: str, recorded: dict, expected: dict) -> None:
     if any(recorded.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{label} disagrees with {expected}")
+
+
+def compact_ast_dump(node: object) -> str:
+    """Use the compact form recorded in the declaration evidence across Python versions."""
+    if isinstance(node, ast.AST):
+        node_type = type(node)
+        fields = (
+            f"{name}={compact_ast_dump(value)}"
+            for name, value in ast.iter_fields(node)
+            if (value is not None or getattr(node_type, name, ...) is not None)
+            and (isinstance(node, (ast.Constant, ast.MatchSingleton)) or (value is not None and value != []))
+        )
+        return f"{node_type.__name__}({', '.join(fields)})"
+    if isinstance(node, list):
+        return f"[{', '.join(map(compact_ast_dump, node))}]"
+    return repr(node)
+
+
+def same_tagged_expression(column: str, row: dict, recorded: str | None) -> bool:
+    # Python 3.12 and 3.13 can unparse the same f-string with different quotes.
+    try:
+        if column == "fields" and row.get("kind") == "assignment":
+            original = json.loads(recorded)
+            if not isinstance(original, dict) or set(original) != {"expression"}:
+                return False
+            before = [original["expression"]]
+            after = [json.loads(row[column])["expression"]]
+        elif column == "markers" and row["id"].startswith("test_baseline:"):
+            before, after = json.loads(recorded), json.loads(row[column])
+            if not isinstance(before, list):
+                return False
+        else:
+            return False
+        return [ast.dump(ast.parse(value, mode="eval")) for value in before] == [
+            ast.dump(ast.parse(value, mode="eval")) for value in after
+        ]
+    except (SyntaxError, TypeError, ValueError):
+        return False
+
+
+def verify_frozen_source_inventory(snapshots: dict, source_matrix: dict, origins: dict) -> dict:
+    source_blobs = python_file_blobs()
+    blobs = read_blobs(set(source_blobs.values()))
+    replayed, identities = collect_source_inventory({key: blobs[blob] for key, blob in source_blobs.items()})
+    require_fields("Tagged source identity", origins, identities)
+    same_ids("Tagged source inventory tables", replayed.surfaces, snapshots)
+    for surface, rows in replayed.surfaces.items():
+        tagged = {row["id"]: row for row in rows}
+        if len(tagged) != len(rows):
+            raise ValueError(f"Duplicate source identities generated for {surface}")
+        same_ids(f"{surface}.csv from tagged source", tagged, snapshots[surface])
+        for identity, row in tagged.items():
+            recorded = snapshots[surface][identity]
+            expected = {column: str(value) for column, value in row.items()}
+            # The domain export carries the final classifications. The source
+            # matrix retains the original default, independently of that export.
+            if surface == "domain":
+                expected["disposition"] = recorded["disposition"]
+            for column in recorded.keys() | expected.keys():
+                actual = recorded.get(column)
+                if actual != expected.get(column) and not same_tagged_expression(column, row, actual):
+                    raise ValueError(f"{surface}.csv differs from tagged source at {identity}, column {column}")
+            require_fields(f"Frozen source classification for {identity}", source_matrix[identity], {
+                "disposition": row["disposition"],
+                "authority": "DEFAULT KEEP",
+                "justification": "Baseline preservation",
+            })
+    return {
+        "tables": {surface: len(rows) for surface, rows in sorted(replayed.surfaces.items())},
+        "python_source_files": dict(sorted(Counter(repo for repo, _ in source_blobs).items())),
+    }
 
 
 def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> dict:
@@ -3872,14 +3944,14 @@ def verify_domain_typing_contracts(domain: dict, matrix: dict) -> tuple[dict, di
             found = current.get(("lite", target), {}).get(name)
             if found is None or found[0] != kind:
                 raise ValueError(f"Missing or retyped pinned contract: {identity}")
-            after = ast.dump(found[1])
-            before = ast.dump(source)
+            after = compact_ast_dump(found[1])
+            before = compact_ast_dump(source)
             if before == after:
                 continue
             decision = matrix.get(identity, {})
             if (identity not in OPTIONAL_PORT_PARAMETERS or decision.get("disposition") != "MODIFY"
                     or decision["authority"] == "DEFAULT KEEP" or not isinstance(source, ast.ClassDef)
-                    or ast.dump(optional_port_extension(identity, source)) != after):
+                    or compact_ast_dump(optional_port_extension(identity, source)) != after):
                 raise ValueError(f"Unapproved typing contract difference: {identity}")
             method, parameter = OPTIONAL_PORT_PARAMETERS[identity]
             changes[identity] = {
@@ -4003,9 +4075,9 @@ def verify_domain_pydantic(domain: dict, matrix: dict) -> tuple[dict, dict]:
                 **pydantic_inventory_fields(original),
             }
             pinned, = [node for node in original_index[name] if node.lineno == original.lineno]
-            before = ast.dump(pinned)
+            before = compact_ast_dump(pinned)
             found = current.get(name)
-            after = ast.dump(found) if found is not None else None
+            after = compact_ast_dump(found) if found is not None else None
             if before == after:
                 observations["unchanged"] += 1
                 continue
@@ -4117,6 +4189,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "counts": counts, "total": len(all_source),
         "dispositions": dict(Counter(row["disposition"] for row in source.values())),
     })
+    tagged_source_replay = verify_frozen_source_inventory(snapshots, source, origins)
 
     files = snapshots["files"]
     file_counts = Counter(row["repository"] for row in files.values())
@@ -4637,6 +4710,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "matrix_sha256": matrix_sha256,
         "baseline_git_files": dict(file_counts),
         "source_inventory_counts": counts,
+        "tagged_source_replay": tagged_source_replay,
         "derived_inventories": {
             "rest_application_registrations": len(app_routes),
             "rest_framework_registrations": sorted(framework_routes),
