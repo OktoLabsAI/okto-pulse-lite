@@ -1,0 +1,437 @@
+{
+  "cases": {
+    "knowledge.work": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "id": "04573a79-77e8-4978-9299-904cfd51b4f1",
+        "name": "REST knowledge work main",
+        "description": null,
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "enforce",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "default_config_snapshot": null,
+        "created_at": "2026-11-30T04:42:44",
+        "updated_at": "2026-11-30T04:42:44",
+        "cards": [],
+        "agents": [],
+        "counts": null
+      }
+    },
+    "knowledge.spec": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "missing_link_context": null,
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "04573a79-77e8-4978-9299-904cfd51b4f1",
+          "spec_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "4566e04f-503b-4b7f-92c5-4144df822444",
+        "board_id": "04573a79-77e8-4978-9299-904cfd51b4f1",
+        "title": "Fixture Spec",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": null,
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:43:04",
+        "updated_at": "2026-11-30T04:43:04",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "4e214c984bc7036b67b78151d7335ac28362d9a025379ce66a2d1e7fda65218a",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "b6307ab53e8f28b3a877093ba8d541e63cd1be0038bfd19c786d27834f3e39c0",
+        "scenario_snapshot": "cb12f33bcfb24546d53570507a306e249cb9929a36ec792bce10b88ffd335976"
+      }
+    },
+    "knowledge.knowledge.source": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "governance_metadata": null,
+        "id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+        "spec_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+        "title": "Release notes R5",
+        "description": "Deployment note",
+        "content": "Use a disposable native fixture.\n",
+        "mime_type": "text/markdown",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+        "immediate_parent_kb_id": null,
+        "content_hash": "fb7c2a205fa096f18be2f8291c888c0f51a0ab302e6f66a987e8e3fee852b751",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:43:05.050877Z",
+        "updated_at": "2026-11-30T04:43:05",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    },
+    "knowledge.consumer": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "04573a79-77e8-4978-9299-904cfd51b4f1",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "a503e9ef-ea82-5953-93f7-1021d0ad9a48",
+          "priority": "none",
+          "spec_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+          "status": "not_started",
+          "title": "Fixture consumer"
+        },
+        "operation_id": "kbop_83b370b57000420a869ea77fccd938f0",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "knowledge.sibling": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "04573a79-77e8-4978-9299-904cfd51b4f1",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "92b8e9cb-89e8-51f8-9a01-b1d76fbd1a1f",
+          "priority": "none",
+          "spec_id": "4566e04f-503b-4b7f-92c5-4144df822444",
+          "status": "not_started",
+          "title": "Fixture sibling"
+        },
+        "operation_id": "kbop_70f36f02efcd4deeb333fa443f7f9bc1",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "knowledge.knowledge.empty": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge",
+      "status": 200,
+      "body": {
+        "card_id": "92b8e9cb-89e8-51f8-9a01-b1d76fbd1a1f",
+        "knowledge": []
+      }
+    },
+    "knowledge.knowledge.assign": {
+      "method": "PUT",
+      "route": null,
+      "status": 200,
+      "body": {
+        "contract_version": 2,
+        "target_type": "card",
+        "target_id": "a503e9ef-ea82-5953-93f7-1021d0ad9a48",
+        "operation_id": "kbop_66c3ad74249841bbb9753f48f0fa9a01",
+        "revision": 2,
+        "replayed": false,
+        "selection_state": "explicit_ids",
+        "assignments": [
+          {
+            "root_knowledge_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+            "source_knowledge_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+            "mode": "reference",
+            "state": "active",
+            "stale": false
+          }
+        ]
+      }
+    },
+    "knowledge.knowledge.list": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge",
+      "status": 200,
+      "body": {
+        "card_id": "a503e9ef-ea82-5953-93f7-1021d0ad9a48",
+        "knowledge": [
+          {
+            "content": "Use a disposable native fixture.\n",
+            "description": "Deployment note",
+            "id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+            "mime_type": "text/markdown",
+            "title": "Release notes R5",
+            "governance_metadata": null,
+            "content_hash": "fb7c2a205fa096f18be2f8291c888c0f51a0ab302e6f66a987e8e3fee852b751",
+            "root_resource_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+            "immediate_parent_resource_id": null,
+            "source_revision": "1",
+            "source_content_sha256": "fb7c2a205fa096f18be2f8291c888c0f51a0ab302e6f66a987e8e3fee852b751",
+            "root_source_kb_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+            "source_version": "1",
+            "immediate_parent_kb_id": null,
+            "governance": {
+              "authority": "advisory",
+              "metadata_status": "omitted",
+              "missing_fields": [
+                "governance_metadata"
+              ],
+              "metadata": null
+            },
+            "knowledge_assignment": {
+              "assignment_id": "kbasg_42f937402017491c9d340532c86b8c15",
+              "mode": "reference",
+              "state": "active",
+              "stale": false,
+              "origin_class": "v2"
+            }
+          }
+        ]
+      }
+    },
+    "knowledge.knowledge.detail": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "status": 200,
+      "body": {
+        "content": "Use a disposable native fixture.\n",
+        "description": "Deployment note",
+        "id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+        "mime_type": "text/markdown",
+        "title": "Release notes R5",
+        "governance_metadata": null,
+        "content_hash": "fb7c2a205fa096f18be2f8291c888c0f51a0ab302e6f66a987e8e3fee852b751",
+        "root_resource_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+        "immediate_parent_resource_id": null,
+        "source_revision": "1",
+        "source_content_sha256": "fb7c2a205fa096f18be2f8291c888c0f51a0ab302e6f66a987e8e3fee852b751",
+        "root_source_kb_id": "3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+        "source_version": "1",
+        "immediate_parent_kb_id": null,
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        },
+        "knowledge_assignment": {
+          "assignment_id": "kbasg_42f937402017491c9d340532c86b8c15",
+          "mode": "reference",
+          "state": "active",
+          "stale": false,
+          "origin_class": "v2"
+        }
+      }
+    },
+    "knowledge.knowledge.download": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "status": 200,
+      "body": "# Release notes R5\n\n> Deployment note\n\nUse a disposable native fixture.\n\n",
+      "download_headers": {
+        "media_type": "text/markdown",
+        "disposition": "attachment; filename=\"Release_notes_R5.md\""
+      }
+    },
+    "knowledge.knowledge.sibling": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "status": 404,
+      "body": {
+        "detail": "Knowledge entry not found"
+      }
+    },
+    "knowledge.download.sibling": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "status": 404,
+      "body": {
+        "detail": "Knowledge entry not found"
+      }
+    },
+    "knowledge.knowledge.no_card": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge",
+      "status": 404,
+      "body": {
+        "detail": "Card not found"
+      }
+    }
+  },
+  "ids": {
+    "04573a79-77e8-4978-9299-904cfd51b4f1": "knowledge:work",
+    "4566e04f-503b-4b7f-92c5-4144df822444": "knowledge:spec",
+    "3b4b00c3-e85a-4e34-90cb-320e7ff597ce": "knowledge:source",
+    "a503e9ef-ea82-5953-93f7-1021d0ad9a48": "knowledge:consumer",
+    "92b8e9cb-89e8-51f8-9a01-b1d76fbd1a1f": "knowledge:sibling"
+  },
+  "readbacks": {
+    "knowledge.knowledge.list": [
+      "/cards/a503e9ef-ea82-5953-93f7-1021d0ad9a48/knowledge",
+      "/api/v1/cards/{card_id}/knowledge",
+      200
+    ],
+    "knowledge.knowledge.detail": [
+      "/cards/a503e9ef-ea82-5953-93f7-1021d0ad9a48/knowledge/3b4b00c3-e85a-4e34-90cb-320e7ff597ce",
+      "/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      200
+    ],
+    "knowledge.knowledge.download": [
+      "/cards/a503e9ef-ea82-5953-93f7-1021d0ad9a48/knowledge/3b4b00c3-e85a-4e34-90cb-320e7ff597ce/download",
+      "/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      200
+    ]
+  },
+  "outcome": "passed"
+}

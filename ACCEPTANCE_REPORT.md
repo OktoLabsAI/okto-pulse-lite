@@ -330,9 +330,12 @@ and identical OpenAPI documents with 463 operations. The source and
 installed Spec Preset suites passed 28 and 25 cases, respectively.
 [Installed REST witnesses](inventory/r5-rest-regression-and-preset-evidence.json).
 
-The strict audit advanced to the Card and Spec REST replay. The six
-historical scripts now match their original SHA-256 digests in Git.
-The installed observations and test records still need recovery.
+Both installed editions reproduced all 55 historical Card and Spec REST
+response fingerprints across 17 operations. Eleven responses remained
+identical when read again after restart, and both disposable SQLite
+stores passed integrity checks. The original 102 installed tests and 12
+source tests passed. The six historical scripts retain their original
+SHA-256 digests in Git.
 [Card and Spec replay](inventory/r5-card-spec-native-rest-replay.json).
 
 The installed wheel replayed Spec completion on two disposable Boards

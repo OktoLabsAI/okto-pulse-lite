@@ -1,0 +1,567 @@
+{
+  "cases": {
+    "collaboration.work": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "id": "99cc3956-b3da-498b-9fc5-f56dd815d49d",
+        "name": "REST collaboration work main",
+        "description": null,
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "enforce",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "default_config_snapshot": null,
+        "created_at": "2026-11-30T04:42:22",
+        "updated_at": "2026-11-30T04:42:22",
+        "cards": [],
+        "agents": [],
+        "counts": null
+      }
+    },
+    "collaboration.spec-discussion": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "missing_link_context": null,
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "99cc3956-b3da-498b-9fc5-f56dd815d49d",
+          "spec_id": "d6509d39-b016-49b6-9468-790433518c6f",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "d6509d39-b016-49b6-9468-790433518c6f",
+        "board_id": "99cc3956-b3da-498b-9fc5-f56dd815d49d",
+        "title": "Fixture Spec",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": null,
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:42:43",
+        "updated_at": "2026-11-30T04:42:43",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "d6509d39-b016-49b6-9468-790433518c6f",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "d6509d39-b016-49b6-9468-790433518c6f",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "d6509d39-b016-49b6-9468-790433518c6f",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "0d7ffda14a21f75014929de36916ec7503a20ddd07975690b494255f979c702b",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "8181320b6757a886ef51c806f497a7c43d5a974ffe034930f18ad0e7a8e4df5a",
+        "scenario_snapshot": "82283c7eabb1339ffa83a6973684cbc24d97a2bd088a965d6fb594dc383a205d"
+      }
+    },
+    "collaboration.discussion": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "99cc3956-b3da-498b-9fc5-f56dd815d49d",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+          "priority": "none",
+          "spec_id": "d6509d39-b016-49b6-9468-790433518c6f",
+          "status": "not_started",
+          "title": "Fixture discussion"
+        },
+        "operation_id": "kbop_db7fccb2f6934843a7368271c0dcc5ac",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "collaboration.comment.choice": {
+      "method": "POST",
+      "route": "/api/v1/comments/card/{card_id}",
+      "status": 201,
+      "body": {
+        "id": "fa2c29c9-8d1c-4136-af73-3cd68ed32330",
+        "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+        "content": "Select release plan",
+        "author_id": "local-user",
+        "comment_type": "choice",
+        "choices": [
+          {
+            "id": "A",
+            "label": "First",
+            "recommended": false,
+            "tradeoff": null
+          },
+          {
+            "id": "B",
+            "label": "Second",
+            "recommended": false,
+            "tradeoff": null
+          }
+        ],
+        "responses": [],
+        "allow_free_text": false,
+        "created_at": "2026-11-30T04:42:43",
+        "updated_at": "2026-11-30T04:42:43"
+      }
+    },
+    "collaboration.reply.invalid": {
+      "method": "POST",
+      "route": "/api/v1/comments/{comment_id}/respond",
+      "status": 422,
+      "body": {
+        "detail": {
+          "error": "invalid_qa_selection",
+          "code": "invalid_qa_selection",
+          "message": "Unknown choice option id(s): ['Z'].",
+          "details": {
+            "selected": [
+              "Z"
+            ],
+            "allowed_option_ids": [
+              "A",
+              "B"
+            ]
+          },
+          "mutation_applied": false
+        }
+      }
+    },
+    "collaboration.reply.first": {
+      "method": "POST",
+      "route": "/api/v1/comments/{comment_id}/respond",
+      "status": 200,
+      "body": {
+        "id": "fa2c29c9-8d1c-4136-af73-3cd68ed32330",
+        "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+        "content": "Select release plan",
+        "author_id": "local-user",
+        "comment_type": "choice",
+        "choices": [
+          {
+            "id": "A",
+            "label": "First",
+            "recommended": false,
+            "tradeoff": null
+          },
+          {
+            "id": "B",
+            "label": "Second",
+            "recommended": false,
+            "tradeoff": null
+          }
+        ],
+        "responses": [
+          {
+            "responder_id": "local-user",
+            "responder_name": "Owner",
+            "selected": [
+              "A"
+            ],
+            "free_text": null
+          }
+        ],
+        "allow_free_text": false,
+        "created_at": "2026-11-30T04:42:43",
+        "updated_at": "2026-11-30T04:42:43"
+      }
+    },
+    "collaboration.reply.replace": {
+      "method": "POST",
+      "route": "/api/v1/comments/{comment_id}/respond",
+      "status": 200,
+      "body": {
+        "id": "fa2c29c9-8d1c-4136-af73-3cd68ed32330",
+        "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+        "content": "Select release plan",
+        "author_id": "local-user",
+        "comment_type": "choice",
+        "choices": [
+          {
+            "id": "A",
+            "label": "First",
+            "recommended": false,
+            "tradeoff": null
+          },
+          {
+            "id": "B",
+            "label": "Second",
+            "recommended": false,
+            "tradeoff": null
+          }
+        ],
+        "responses": [
+          {
+            "responder_id": "local-user",
+            "responder_name": "Owner",
+            "selected": [
+              "B"
+            ],
+            "free_text": null
+          }
+        ],
+        "allow_free_text": false,
+        "created_at": "2026-11-30T04:42:43",
+        "updated_at": "2026-11-30T04:42:43"
+      }
+    },
+    "collaboration.reply.missing": {
+      "method": "POST",
+      "route": "/api/v1/comments/{comment_id}/respond",
+      "status": 404,
+      "body": {
+        "detail": "Comment not found"
+      }
+    },
+    "collaboration.qa.ask": {
+      "method": "POST",
+      "route": "/api/v1/qa/card/{card_id}",
+      "status": 201,
+      "body": {
+        "id": "1ab8d5a4-252b-4d8c-affb-1be72ec84b68",
+        "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+        "question": "Which environment should be used?",
+        "answer": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T04:42:43",
+        "answered_at": null
+      }
+    },
+    "collaboration.qa.answer": {
+      "method": "POST",
+      "route": "/api/v1/qa/{qa_id}/answer",
+      "status": 200,
+      "body": {
+        "id": "1ab8d5a4-252b-4d8c-affb-1be72ec84b68",
+        "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+        "question": "Which environment should be used?",
+        "answer": "Use the disposable environment.",
+        "asked_by": "local-user",
+        "answered_by": "local-user",
+        "created_at": "2026-11-30T04:42:43",
+        "answered_at": "2026-11-30T04:42:43.981374"
+      }
+    },
+    "collaboration.qa.answer_missing": {
+      "method": "POST",
+      "route": "/api/v1/qa/{qa_id}/answer",
+      "status": 404,
+      "body": {
+        "detail": "Q&A item not found"
+      }
+    },
+    "collaboration.comment.parent_missing": {
+      "method": "POST",
+      "route": "/api/v1/comments/card/{card_id}",
+      "status": 404,
+      "body": {
+        "detail": "Card not found"
+      }
+    },
+    "collaboration.qa.parent_missing": {
+      "method": "POST",
+      "route": "/api/v1/qa/card/{card_id}",
+      "status": 404,
+      "body": {
+        "detail": "Card not found"
+      }
+    },
+    "collaboration.seen.populated": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/seen",
+      "status": 200,
+      "body": {
+        "items": {}
+      }
+    },
+    "collaboration.seen.missing": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/seen",
+      "status": 404,
+      "body": {
+        "detail": "Card not found"
+      }
+    },
+    "collaboration.readback": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+        "board_id": "99cc3956-b3da-498b-9fc5-f56dd815d49d",
+        "spec_id": "d6509d39-b016-49b6-9468-790433518c6f",
+        "scenario_reference_context": {
+          "contract_version": "card-scenario-reference-context/v1",
+          "status": "available",
+          "source_fingerprint": "e8f894a606c4066e8da77165dfaed5f60713d7ca245551c5504d2824e241a5aa",
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "validation_config": {
+          "required": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "title": "Fixture discussion",
+        "description": null,
+        "details": null,
+        "status": "not_started",
+        "subject_version": 3,
+        "priority": "none",
+        "position": 0,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:42:43",
+        "updated_at": "2026-11-30T04:42:43",
+        "due_date": null,
+        "labels": null,
+        "test_scenario_ids": null,
+        "screen_mockups": null,
+        "knowledge_bases": [],
+        "conclusions": null,
+        "architecture_designs": [],
+        "attachments": [],
+        "qa_items": [
+          {
+            "id": "1ab8d5a4-252b-4d8c-affb-1be72ec84b68",
+            "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+            "question": "Which environment should be used?",
+            "answer": "Use the disposable environment.",
+            "asked_by": "local-user",
+            "answered_by": "local-user",
+            "created_at": "2026-11-30T04:42:43",
+            "answered_at": "2026-11-30T04:42:43.981374"
+          }
+        ],
+        "comments": [
+          {
+            "id": "fa2c29c9-8d1c-4136-af73-3cd68ed32330",
+            "card_id": "c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+            "content": "Select release plan",
+            "author_id": "local-user",
+            "comment_type": "choice",
+            "choices": [
+              {
+                "id": "A",
+                "label": "First",
+                "recommended": false,
+                "tradeoff": null
+              },
+              {
+                "id": "B",
+                "label": "Second",
+                "recommended": false,
+                "tradeoff": null
+              }
+            ],
+            "responses": [
+              {
+                "responder_id": "local-user",
+                "responder_name": "Owner",
+                "selected": [
+                  "B"
+                ],
+                "free_text": null
+              }
+            ],
+            "allow_free_text": false,
+            "created_at": "2026-11-30T04:42:43",
+            "updated_at": "2026-11-30T04:42:43"
+          }
+        ],
+        "card_type": "normal",
+        "origin_task_id": null,
+        "severity": null,
+        "expected_behavior": null,
+        "observed_behavior": null,
+        "steps_to_reproduce": null,
+        "action_plan": null,
+        "linked_test_task_ids": null,
+        "skip_task_requirement_link_gate": false,
+        "validations": null,
+        "rejection_records": [],
+        "current_rejection_kind": null,
+        "current_rejection_id": null,
+        "current_rejection_code": null,
+        "current_rejection_summary": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null
+      }
+    }
+  },
+  "ids": {
+    "99cc3956-b3da-498b-9fc5-f56dd815d49d": "collaboration:work",
+    "d6509d39-b016-49b6-9468-790433518c6f": "collaboration:spec-discussion",
+    "c016f7dc-72c0-54cf-9a39-ed2fc022bc98": "collaboration:discussion",
+    "fa2c29c9-8d1c-4136-af73-3cd68ed32330": "collaboration:choice",
+    "1ab8d5a4-252b-4d8c-affb-1be72ec84b68": "collaboration:question"
+  },
+  "readbacks": {
+    "collaboration.seen.populated": [
+      "/cards/c016f7dc-72c0-54cf-9a39-ed2fc022bc98/seen",
+      "/api/v1/cards/{card_id}/seen",
+      200
+    ],
+    "collaboration.readback": [
+      "/cards/c016f7dc-72c0-54cf-9a39-ed2fc022bc98",
+      "/api/v1/cards/{card_id}",
+      200
+    ]
+  },
+  "outcome": "passed"
+}

@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 from uuid import UUID
 
-from verify_lite_rest_regressions import contract_only_operations_at
+from lite_baseline_inventory import git
+from verify_lite_rest_regressions import contract_only_operations_at, installed_members, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
@@ -81,6 +82,46 @@ def planning_cases(group, exercise, restart, normalize):
     }
 
 
+def verify_qualified_planning_tests(root, report, fresh):
+    for proof in fresh["runners"].values():
+        verify_file(root, proof)
+    plan = verify_replayed_test_plan(root, fresh["selection"], report["lite_source_commit"], report["lite_wheel"],
+                                    selector_key="suites")
+    if plan.keys() != report["test_suites"].keys() or fresh["test_suites"].keys() != plan.keys():
+        raise ValueError("The Card and Spec test replay missed an original suite")
+    for suite, artifacts in fresh["test_suites"].items():
+        verify_file(root, artifacts["log"])
+        outcomes = observe_junit(verify_file(root, artifacts["junit"]))
+        modules = {junit_identity(selector.partition("::")[0])[0] for selector in plan[suite]}
+        if ({module for module, _ in outcomes} != modules
+                or verify_file(root, artifacts["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+            raise ValueError(f"The Card and Spec test replay changed the {suite} selection")
+    installed = json.loads(verify_file(root, fresh["test_suites"]["installed"]["capture"]).read_bytes())
+    if installed["suite"] != [selector.removeprefix("tests/") for selector in plan["installed"]]:
+        raise ValueError("The installed Card and Spec observer used different selectors")
+
+
+def verify_qualified_planning_observations(root, report, fresh, normalize):
+    verify_file(root, fresh["runner"])
+    wheels = {"tagged": list(report["tagged_wheels"].values()), "lite": [report["lite_wheel"]]}
+    if fresh["observations"].keys() != wheels.keys() or fresh["runtime"].keys() != wheels.keys():
+        raise ValueError("The Card and Spec replay needs both installed editions")
+    expected = report["paired_cases"]
+    for edition, groups in fresh["observations"].items():
+        metadata = json.loads(verify_file(root, fresh["runtime"][edition]).read_bytes())
+        if metadata != {"edition": edition, "installed": installed_members(root, wheels[edition]),
+                        "original_stores_used": False, "sqlite_integrity": "ok"} or set(groups) != GROUPS:
+            raise ValueError(f"The Card and Spec runtime differs for {edition}")
+        reproduced = {}
+        for group, proofs in groups.items():
+            exercise, restart = (json.loads(verify_file(root, proofs[key]).read_bytes())
+                                 for key in ("exercise", "restart"))
+            reproduced.update(planning_cases(group, exercise, restart, normalize))
+        if reproduced != expected:
+            differing = sorted(name for name in expected.keys() | reproduced.keys() if expected.get(name) != reproduced.get(name))
+            raise ValueError(f"The installed Card and Spec response fingerprints differ for {edition}: {differing}")
+
+
 def verify_planning_rest_replay(root, routes, entries, normalize, *, verify_artifacts):
     report = json.loads((root / EVIDENCE).read_bytes())
     preceding = json.loads((root / "inventory/r5-spec-preset-manifest-verification.json").read_bytes())
@@ -125,26 +166,41 @@ def verify_planning_rest_replay(root, routes, entries, normalize, *, verify_arti
     if verify_artifacts:
         for proof in (report["lite_wheel"], *report["tagged_wheels"].values(), *report["runners"]):
             verify_file(root, proof)
-        for edition, groups in report["observations"].items():
-            reproduced = {}
-            for group, proofs in groups.items():
-                exercise, restart = (json.loads(verify_file(root, proofs[key]).read_bytes())
-                                     for key in ("exercise", "restart"))
-                reproduced.update(planning_cases(group, exercise, restart, normalize))
-            if reproduced != cases:
-                raise ValueError(f"Card and Spec response fingerprints differ for {edition}")
+        fresh = report.get("qualified_replay")
+        if fresh:
+            verify_qualified_planning_observations(root, report, fresh, normalize)
+            verify_qualified_planning_tests(root, report, fresh)
+            test_proofs = fresh["test_suites"]
+        else:
+            test_proofs = report["test_suites"]
+            for edition, groups in report["observations"].items():
+                reproduced = {}
+                for group, proofs in groups.items():
+                    exercise, restart = (json.loads(verify_file(root, proofs[key]).read_bytes())
+                                         for key in ("exercise", "restart"))
+                    reproduced.update(planning_cases(group, exercise, restart, normalize))
+                if reproduced != cases:
+                    raise ValueError(f"Card and Spec response fingerprints differ for {edition}")
         all_tests = {}
-        for suite, artifacts in report["test_suites"].items():
+        for suite, artifacts in test_proofs.items():
             outcomes = observe_junit(verify_file(root, artifacts["junit"]))
-            if len(outcomes) != artifacts["passed"] or any(result != ["passed"] for result in outcomes.values()):
+            if len(outcomes) != report["test_suites"][suite]["passed"] or any(
+                result != ["passed"] for result in outcomes.values()
+            ):
                 raise ValueError(f"Card and Spec test suite differs from its recorded outcomes: {suite}")
             all_tests[suite] = outcomes
-        observed = json.loads(verify_file(root, report["test_suites"]["installed"]["capture"]).read_bytes())
+        observed = json.loads(verify_file(root, test_proofs["installed"]["capture"]).read_bytes())
         if observed["exit"] != 0:
             raise ValueError("The installed Card and Spec tests did not finish successfully")
         for witness in (*installed, *source):
-            verify_file(root, witness["test_source"])
-            case = witness["test_source"]["path"] + "::" + witness["test"]
+            proof = witness["test_source"]
+            if fresh:
+                data = git("show", f"{report['lite_source_commit']}:{proof['path']}").replace(b"\r\n", b"\n")
+                if proof["sha256"] not in {sha256(data).hexdigest(), sha256(data.replace(b"\n", b"\r\n")).hexdigest()}:
+                    raise ValueError(f"The Card and Spec witness source differs for {proof['path']}")
+            else:
+                verify_file(root, proof)
+            case = proof["path"] + "::" + witness["test"]
             if all_tests[witness["suite"]].get(junit_identity(case)) != ["passed"]:
                 raise ValueError(f"No passing result for the cited Card or Spec witness: {case}")
         for witness in installed:

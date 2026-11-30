@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "dependencies.list.after.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "body": []
+    },
+    "dependencies.list.peer.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "body": [
+        {
+          "id": "dd53289a-47c7-5468-8378-6bf6eaafb7cf",
+          "title": "Fixture upstream",
+          "status": "not_started"
+        }
+      ]
+    }
+  },
+  "ids": {
+    "dd8cb2f7-dc02-4925-9db0-cef4eb0e684c": "dependencies:work",
+    "cf42bea0-e369-4c65-8751-e1d66a0183a6": "dependencies:foreign",
+    "c836e842-baa8-40e6-bd5b-7c64d547ecdb": "dependencies:spec-current",
+    "10ddd495-6edb-59bf-8e57-a3a1ba2d77d2": "dependencies:current",
+    "dd53289a-47c7-5468-8378-6bf6eaafb7cf": "dependencies:upstream",
+    "c3d9cfa5-6137-5172-a253-e3544854c4cc": "dependencies:extra",
+    "0c6bd84d-f268-458c-bbcf-b6bd947dad24": "dependencies:spec-foreign-card",
+    "a0bbb3da-a24e-51d1-9acd-c7fd69ec00e4": "dependencies:foreign-card",
+    "f6bc4e59-1ae4-4446-9519-d7f21b5baa2a": "dependencies:primary-edge",
+    "f198abfc-d9e6-4ebc-9fed-801ceca3263d": "dependencies:peer-edge"
+  },
+  "readbacks": {},
+  "outcome": "passed"
+}

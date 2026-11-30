@@ -1,0 +1,349 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\preset-runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\preset-runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_lite_validation_transport.py",
+    "test_research_decision_ledger_route.py",
+    "test_lite_mcp_specs.py",
+    "test_code_traceability_transport_parity.py",
+    "test_code_traceability_rest.py",
+    "test_project_structure_community_persistence.py",
+    "test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite",
+    "test_lite_task_link_transport.py",
+    "test_card_rejected_rest_contract.py",
+    "test_spec_coverage_transport.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_lite_task_link_transport::test_task_scenario_link_cap_keeps_native_error_details": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_lite_task_link_transport::test_task_spec_link_version_permissions_and_single_receipt": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/link-card/{card_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_lite_validation_transport::test_card_conclusions_and_regression_scenario_selection_across_transports": [
+      {
+        "operation": "GET:/api/v1/cards/{card_id}",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 3
+      },
+      {
+        "operation": "GET:/api/v1/cards/{card_id}/regression-scenario-candidates",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/specs/{spec_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/specs/{spec_id}",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_lite_validation_transport::test_spec_validation_cycle_and_history_across_transports": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/validations",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 3
+      },
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 3
+      }
+    ],
+    "test_lite_validation_transport::test_spec_validation_fails_closed_without_planning_authority[board-work]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/validations",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 503,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 503,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_lite_validation_transport::test_spec_validation_fails_closed_without_planning_authority[spec-spec]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/validations",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 503,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 503,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_lite_validation_transport::test_task_validation_submit_and_retained_history_across_transports": [
+      {
+        "operation": "GET:/api/v1/cards/{card_id}/validations",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/cards/{card_id}/validations/{validation_id}",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/validate",
+        "status": 201,
+        "module": "pulse_lite.api.cards",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/validate",
+        "status": 409,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_all_domain_conflicts_are_409[research_decision_refinement_archived]": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_all_domain_conflicts_are_409[research_decision_refinement_not_draft]": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_api04_body_omits_client_refinement_version": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 2
+      }
+    ],
+    "test_research_decision_ledger_route::test_api04_publishes_resolved_evidence_error_alias": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[limit=20]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[limit=not-an-int]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[offset=-1]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[offset=not-an-int]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_rest_head_returns_authoritative_cas_projection": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions/head",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_rest_list_uses_exact_page_envelope": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 404,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 201,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 409,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 404,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 201,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 409,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ]
+  }
+}

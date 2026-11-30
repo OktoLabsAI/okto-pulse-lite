@@ -1,0 +1,148 @@
+{
+  "cases": {
+    "collaboration.seen.populated.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/seen",
+      "status": 200,
+      "body": {
+        "items": {}
+      }
+    },
+    "collaboration.readback.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "id": "0853f05b-821f-5c61-992c-b45943159e8c",
+        "board_id": "3a66a77c-a7c5-4847-8287-b7f03df8a8f9",
+        "spec_id": "de5cf10c-5d6e-48f0-96da-647c2bba222e",
+        "scenario_reference_context": {
+          "contract_version": "card-scenario-reference-context/v1",
+          "status": "available",
+          "source_fingerprint": "d526b67d58838968dad7ba77e876e784ace26703d66b28ea4628f414c5cba494",
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "validation_config": {
+          "required": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "title": "Fixture discussion",
+        "description": null,
+        "details": null,
+        "status": "not_started",
+        "subject_version": 3,
+        "priority": "none",
+        "position": 0,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:42:00",
+        "updated_at": "2026-11-30T04:42:00",
+        "due_date": null,
+        "labels": null,
+        "test_scenario_ids": null,
+        "screen_mockups": null,
+        "knowledge_bases": [],
+        "conclusions": null,
+        "architecture_designs": [],
+        "attachments": [],
+        "qa_items": [
+          {
+            "id": "5d340d02-3b16-4e7b-b0e2-5eb8bcfc4bbc",
+            "card_id": "0853f05b-821f-5c61-992c-b45943159e8c",
+            "question": "Which environment should be used?",
+            "answer": "Use the disposable environment.",
+            "asked_by": "local-user",
+            "answered_by": "local-user",
+            "created_at": "2026-11-30T04:42:00",
+            "answered_at": "2026-11-30T04:42:00.849164"
+          }
+        ],
+        "comments": [
+          {
+            "id": "f6186910-89d3-4846-906b-0f25d27c7823",
+            "card_id": "0853f05b-821f-5c61-992c-b45943159e8c",
+            "content": "Select release plan",
+            "author_id": "local-user",
+            "comment_type": "choice",
+            "choices": [
+              {
+                "id": "A",
+                "label": "First",
+                "recommended": false,
+                "tradeoff": null
+              },
+              {
+                "id": "B",
+                "label": "Second",
+                "recommended": false,
+                "tradeoff": null
+              }
+            ],
+            "responses": [
+              {
+                "responder_id": "local-user",
+                "responder_name": "Owner",
+                "selected": [
+                  "B"
+                ],
+                "free_text": null
+              }
+            ],
+            "allow_free_text": false,
+            "created_at": "2026-11-30T04:42:00",
+            "updated_at": "2026-11-30T04:42:00.744343"
+          }
+        ],
+        "card_type": "normal",
+        "origin_task_id": null,
+        "severity": null,
+        "expected_behavior": null,
+        "observed_behavior": null,
+        "steps_to_reproduce": null,
+        "action_plan": null,
+        "linked_test_task_ids": null,
+        "skip_task_requirement_link_gate": false,
+        "validations": null,
+        "rejection_records": [],
+        "current_rejection_kind": null,
+        "current_rejection_id": null,
+        "current_rejection_code": null,
+        "current_rejection_summary": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null
+      }
+    }
+  },
+  "ids": {
+    "3a66a77c-a7c5-4847-8287-b7f03df8a8f9": "collaboration:work",
+    "de5cf10c-5d6e-48f0-96da-647c2bba222e": "collaboration:spec-discussion",
+    "0853f05b-821f-5c61-992c-b45943159e8c": "collaboration:discussion",
+    "f6186910-89d3-4846-906b-0f25d27c7823": "collaboration:choice",
+    "5d340d02-3b16-4e7b-b0e2-5eb8bcfc4bbc": "collaboration:question"
+  },
+  "readbacks": {},
+  "outcome": "passed"
+}

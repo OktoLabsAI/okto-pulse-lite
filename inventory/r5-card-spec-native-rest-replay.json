@@ -577,5 +577,169 @@
       "api_routes:community:POST:/api/v1/specs/{spec_id}/unlink-card/{card_id}"
     ],
     "remaining_contract_only_total": 103
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "scripts/replay_lite_card_spec.py",
+      "sha256": "f8cf111dc0f5b8dbe38daea6d8d99b67c224cdba19fb08ea04c5e8a32012a38b"
+    },
+    "observations": {
+      "tagged": {
+        "collaboration": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/tagged-collaboration.json",
+            "sha256": "89f25e8c8da63c9a7fd86f105516bac938fd30839ff4a44c7d926f527eb34964"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/tagged-collaboration-restart.json",
+            "sha256": "04376542e9a30607e9f4c319c63e5eba122dee01a406f744a36e150bc45cdce8"
+          }
+        },
+        "knowledge": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/tagged-knowledge.json",
+            "sha256": "574975686881d1e5849e52ea1ef46349ada216408d2cda11cf59c93457198b63"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/tagged-knowledge-restart.json",
+            "sha256": "edc9956834d2250c24c67708e704eb99b9857a34a940d770bbcd594db3732196"
+          }
+        },
+        "dependencies": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/tagged-dependencies.json",
+            "sha256": "def71880a6032aee9029545e86bceaa0f9ee3a1018d08d989ba91f88e34b966f"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/tagged-dependencies-restart.json",
+            "sha256": "d49af8b590859c250cea345bfd3d3692da37b684a74627bba64e7f9d17ff52db"
+          }
+        },
+        "structure": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/tagged-structure.json",
+            "sha256": "1400e584cd5c3e6286d412cfea7a4782593f814a65c7f02358550f89185eb200"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/tagged-structure-restart.json",
+            "sha256": "741069245d0e47a7da99bc5720b120d00f353c21a435a955f6236c14bbd9807f"
+          }
+        }
+      },
+      "lite": {
+        "collaboration": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/lite-collaboration.json",
+            "sha256": "cd30809fddec4c90e4aecce9d3ccfe3f8ba4c603c69a549d202db461d7c9a11c"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/lite-collaboration-restart.json",
+            "sha256": "faa05245d0af20b3f765a9329d92c536c0ab12ab2727e014ef9801ad54fd1fd6"
+          }
+        },
+        "knowledge": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/lite-knowledge.json",
+            "sha256": "276f8ef8b205db8f7e0ff81eadb6e07885948f86f05e6896abb965a7d28df6aa"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/lite-knowledge-restart.json",
+            "sha256": "53c0e378ed6d95ca7463b773d01cefe534b555f7157e17bb7ea9a378c3c9f62f"
+          }
+        },
+        "dependencies": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/lite-dependencies.json",
+            "sha256": "9925b9ebf011ebcd5d076f67dbddb19474892d1011808272a47455210f62ff62"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/lite-dependencies-restart.json",
+            "sha256": "65d1def4968a37c1c91361831abf6ad3690a33f7e78b7e39897461177362a036"
+          }
+        },
+        "structure": {
+          "exercise": {
+            "path": "inventory/evidence/card-spec-replay/lite-structure.json",
+            "sha256": "22621a29d904188e484cac40467410298af575f855c5bb3fbee76951f43526a1"
+          },
+          "restart": {
+            "path": "inventory/evidence/card-spec-replay/lite-structure-restart.json",
+            "sha256": "2684c59d5f29f459f8a0c32fc49fcf709fa921c0bb4e7bd5e3c6d8e6aeeec787"
+          }
+        }
+      }
+    },
+    "runtime": {
+      "tagged": {
+        "path": "inventory/evidence/card-spec-replay/tagged-observed.json",
+        "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+      },
+      "lite": {
+        "path": "inventory/evidence/card-spec-replay/lite-observed.json",
+        "sha256": "8c1644b2bc02d111876a2591596f46238f04265b12123758dcf15ac065cc3cf1"
+      }
+    },
+    "runners": {
+      "observe.py": {
+        "path": "inventory/evidence/card-spec-replay/observe.py",
+        "sha256": "b43a30e39e3afe4a105c23d2a086ea5d769bde8c77b2efcbc45017a8ca5bf72f"
+      },
+      "run-source.py": {
+        "path": "inventory/evidence/card-spec-replay/run-source.py",
+        "sha256": "68541f6e2f3a422999cad45d91f4915ede19dfca88c6fe5c904985c4487329da"
+      }
+    },
+    "selection": {
+      "path": "inventory/evidence/card-spec-replay/selection.json",
+      "sha256": "67c07e9df308bbc61d6578b783863466cb4cd107a2d1619c13be20c533c4bbb9"
+    },
+    "test_suites": {
+      "installed": {
+        "junit": {
+          "path": "inventory/evidence/card-spec-replay/installed-junit.xml",
+          "sha256": "e86e46832f34137d61b9c86ec756b8380c1903388cfe315db351f7b589bcf3a9"
+        },
+        "terminal": {
+          "path": "inventory/evidence/card-spec-replay/installed-exit.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/card-spec-replay/installed.log",
+          "sha256": "d3d8ddf9a54ca19658fdc5c7a50b3c6c312147492176475acf36e155cc7a971c"
+        },
+        "capture": {
+          "path": "inventory/evidence/card-spec-replay/installed-capture.json",
+          "sha256": "e5945884e64e2e65bfec83ea55a09cd6aee4244a702203bcb6687dff3d8b05e8"
+        }
+      },
+      "retained_relations": {
+        "junit": {
+          "path": "inventory/evidence/card-spec-replay/retained_relations-junit.xml",
+          "sha256": "585736b42a66a9a5d69c03b42a97aad32cc8c79b4c0e33d2bd333915566776a9"
+        },
+        "terminal": {
+          "path": "inventory/evidence/card-spec-replay/retained_relations-exit.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/card-spec-replay/retained_relations.log",
+          "sha256": "81b8240f054dd1b6268e559d2f2c0584d50754cd2f5c4ba0e2eb5ecff6c5af8b"
+        }
+      },
+      "retained_seen": {
+        "junit": {
+          "path": "inventory/evidence/card-spec-replay/retained_seen-junit.xml",
+          "sha256": "5d0f48f327ac43cc4f0ac5543eb07adb07b6033e8d1afcc12a1d45b2c4c19fe8"
+        },
+        "terminal": {
+          "path": "inventory/evidence/card-spec-replay/retained_seen-exit.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/card-spec-replay/retained_seen.log",
+          "sha256": "9e09d721ceb7670b17af860a37e2e30993fe74c4bf7997849b125e176afa7344"
+        }
+      }
+    }
   }
 }
