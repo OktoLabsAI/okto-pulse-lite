@@ -169,6 +169,10 @@
     "spec_planning_editors": {
       "report": "inventory/r5-spec-planning-editors-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "help_context_guide": {
+      "report": "inventory/r5-help-context-guide-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -949,6 +953,24 @@
       "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
       "path_pointer": "/pairs/desktop-node-detail-modal/baseline/path",
       "sha256_pointer": "/pairs/desktop-node-detail-modal/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#GuidedHelpPopover:GuidedHelpPopover:32": {
+      "source": "help_context_guide",
+      "path": "output/playwright/r5-help-context-guide/baseline/desktop-guided-help.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/guided-help/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/guided-help/sha256"
+    },
+    "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45": {
+      "source": "help_context_guide",
+      "path": "output/playwright/r5-help-context-guide/baseline/desktop-context-selector.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/context-selector/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/context-selector/sha256"
+    },
+    "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#SubmissionGuideDialog:SubmissionGuideDialog:73": {
+      "source": "help_context_guide",
+      "path": "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/submission-guide/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/submission-guide/sha256"
     }
   },
   "additional_captures": {
@@ -4888,6 +4910,33 @@
         "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png",
         "path_pointer": "/pairs/mobile-node-detail-source/baseline/path",
         "sha256_pointer": "/pairs/mobile-node-detail-source/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#GuidedHelpPopover:GuidedHelpPopover:32": [
+      {
+        "view": "Mobile Board overview guided tour",
+        "source": "help_context_guide",
+        "path": "output/playwright/r5-help-context-guide/baseline/mobile-guided-help.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/guided-help/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/guided-help/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45": [
+      {
+        "view": "Mobile Ideation refinement context",
+        "source": "help_context_guide",
+        "path": "output/playwright/r5-help-context-guide/baseline/mobile-context-selector.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/context-selector/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/context-selector/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#SubmissionGuideDialog:SubmissionGuideDialog:73": [
+      {
+        "view": "Mobile Refinement submission guide",
+        "source": "help_context_guide",
+        "path": "output/playwright/r5-help-context-guide/baseline/mobile-submission-guide.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/submission-guide/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/submission-guide/sha256"
       }
     ]
   }

@@ -7,7 +7,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
-| A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The overlay inventory identifies 43 renderer declarations and 63 JSX call sites. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Review the ten overlay declarations without direct capture bindings, the remaining editor states and the outstanding domain and gate checks. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
+| A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The overlay inventory identifies 43 renderer declarations and 63 JSX call sites. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Review the seven overlay declarations without direct capture bindings, the remaining editor states and the outstanding domain and gate checks. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector, plus a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
@@ -9992,14 +9992,34 @@ Git blob, location and existing captures for each declaration. It keeps
 separate calls to a shared renderer visible for review.
 
 The paired Global Discovery captures now identify the nested
-`ScopedNodeDetail` renderer that provides the dialog. Ten renderer
-declarations still lack a direct capture binding. Two of these have no
-resolved JSX caller in the tagged application source. The standalone
+`ScopedNodeDetail` renderer that provides the dialog. The standalone
 portal adapter supplies a null Share Board slot, and the exported
 `PolicyWaiverRequestDialog` has tagged component tests and a re-export.
+Both declarations lack a resolved JSX caller in the tagged application source.
 Dynamic mounts and each visible branch remain part of the UI review.
 The source replay rejected an omitted renderer, and all 14 focused
 component tests passed.
 [Tagged overlay inventory](inventory/r5-tagged-ui-overlays.json) ·
 [Installed node detail replay](inventory/r5-installed-node-detail-modal.json) ·
 [Replay and test observations](inventory/evidence/tagged-ui-overlays/observed.json).
+
+### Board tour, derivation context and submission guide
+
+At both widths, both editions completed the Board overview tour and
+recorded both steps in browser storage. The Refinement submission
+guide copied the workflow for its edition. The test intercepted the
+Clipboard API before any platform write and matched the Community
+MCP references and the approved Lite guides and REST references.
+
+Both editions required a title, allowed excluding and restoring the
+Ideation description, and accepted Escape to cancel. The Lite context
+selector associated the title label, kept Tab inside and returned
+focus to the opener at both widths. The tagged selector left Tab and
+focus outside those controls. The current matrix records the Lite
+accessibility changes under K01 and A62.
+
+The observed Board, Ideation, Refinement and Spec records were the
+same before the browser pass and after restart. SQLite integrity
+checks and all 48 focused frontend tests passed. The three renderer
+bindings bring the number of unbound overlay declarations to seven.
+[Installed comparison](inventory/r5-help-context-guide-verification.json).

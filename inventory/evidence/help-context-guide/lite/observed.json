@@ -1,0 +1,103 @@
+{
+  "edition": "lite",
+  "before": {
+    "boards": [
+      [
+        "7b638fa7-7f2e-4277-a9d1-6b560c4c34c3",
+        "Retained help and context audit"
+      ],
+      [
+        "df680fec-27ca-4d52-b44b-0c52b22d1de3",
+        "My Board"
+      ]
+    ],
+    "ideations": [
+      [
+        "069eb1a8-5648-493b-a4d2-1db90cbdbbc3",
+        "done",
+        1
+      ],
+      [
+        "725937da-ee9c-4102-a7f2-c8c7dddf2469",
+        "done",
+        1
+      ]
+    ],
+    "refinements": [
+      [
+        "98eacdc7-5e95-4759-bd84-469e625b7e20",
+        "draft",
+        1
+      ]
+    ],
+    "specs": [],
+    "integrity": "ok"
+  },
+  "after": {
+    "boards": [
+      [
+        "7b638fa7-7f2e-4277-a9d1-6b560c4c34c3",
+        "Retained help and context audit"
+      ],
+      [
+        "df680fec-27ca-4d52-b44b-0c52b22d1de3",
+        "My Board"
+      ]
+    ],
+    "ideations": [
+      [
+        "069eb1a8-5648-493b-a4d2-1db90cbdbbc3",
+        "done",
+        1
+      ],
+      [
+        "725937da-ee9c-4102-a7f2-c8c7dddf2469",
+        "done",
+        1
+      ]
+    ],
+    "refinements": [
+      [
+        "98eacdc7-5e95-4759-bd84-469e625b7e20",
+        "draft",
+        1
+      ]
+    ],
+    "specs": [],
+    "integrity": "ok"
+  },
+  "restarted": {
+    "boards": [
+      [
+        "7b638fa7-7f2e-4277-a9d1-6b560c4c34c3",
+        "Retained help and context audit"
+      ],
+      [
+        "df680fec-27ca-4d52-b44b-0c52b22d1de3",
+        "My Board"
+      ]
+    ],
+    "ideations": [
+      [
+        "069eb1a8-5648-493b-a4d2-1db90cbdbbc3",
+        "done",
+        1
+      ],
+      [
+        "725937da-ee9c-4102-a7f2-c8c7dddf2469",
+        "done",
+        1
+      ]
+    ],
+    "refinements": [
+      [
+        "98eacdc7-5e95-4759-bd84-469e625b7e20",
+        "draft",
+        1
+      ]
+    ],
+    "specs": [],
+    "integrity": "ok"
+  },
+  "original_stores_used": false
+}

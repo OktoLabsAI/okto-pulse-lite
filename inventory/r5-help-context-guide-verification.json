@@ -1,0 +1,421 @@
+{
+  "scope": "Installed Board tour, Ideation context cancellation and Refinement submission guide at desktop and mobile widths.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "tagged": {
+      "observations": {
+        "edition": "tagged",
+        "results": {
+          "desktop": {
+            "viewport": [
+              1440,
+              960
+            ],
+            "context": {
+              "initialFocus": true,
+              "associatedLabel": false,
+              "tabStayedInside": false,
+              "focusReturned": false,
+              "cancelledWithEscape": true,
+              "descriptionRestored": true,
+              "size": [
+                672,
+                816
+              ]
+            },
+            "guide": {
+              "initialFocus": true,
+              "focusReturned": true,
+              "cancelledWithEscape": true,
+              "copyMatched": true,
+              "size": [
+                672,
+                853
+              ]
+            },
+            "guided_help": {
+              "first": "Move across work areas",
+              "second": "Refresh shared work",
+              "persistedCompletion": true,
+              "size": [
+                320,
+                206
+              ]
+            }
+          },
+          "mobile": {
+            "viewport": [
+              390,
+              844
+            ],
+            "context": {
+              "initialFocus": true,
+              "associatedLabel": false,
+              "tabStayedInside": false,
+              "focusReturned": false,
+              "cancelledWithEscape": true,
+              "descriptionRestored": true,
+              "size": [
+                358,
+                717
+              ]
+            },
+            "guide": {
+              "initialFocus": true,
+              "focusReturned": true,
+              "cancelledWithEscape": true,
+              "copyMatched": true,
+              "size": [
+                358,
+                760
+              ]
+            },
+            "guided_help": {
+              "first": "Move across work areas",
+              "second": "Refresh shared work",
+              "persistedCompletion": true,
+              "size": [
+                320,
+                206
+              ]
+            }
+          }
+        },
+        "errors": [],
+        "writes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/4c53d524-a57e-45f5-aa9e-cc4840372dab/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/4c53d524-a57e-45f5-aa9e-cc4840372dab/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/4c53d524-a57e-45f5-aa9e-cc4840372dab/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/4c53d524-a57e-45f5-aa9e-cc4840372dab/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/4c53d524-a57e-45f5-aa9e-cc4840372dab/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/4c53d524-a57e-45f5-aa9e-cc4840372dab/runtime/activate"
+          }
+        ]
+      },
+      "screenshots": {
+        "desktop": {
+          "guided-help": {
+            "path": "output/playwright/r5-help-context-guide/baseline/desktop-guided-help.png",
+            "sha256": "49e54e5a641236d6cf8f42f96c30a0d455ce39b49aaad025e25ec76f65ee18a7",
+            "width": 1440,
+            "height": 960
+          },
+          "context-selector": {
+            "path": "output/playwright/r5-help-context-guide/baseline/desktop-context-selector.png",
+            "sha256": "a391af234564cac38f065e11c8980ec298be9571ed36cc7cd70d8f830bbc4ef6",
+            "width": 1440,
+            "height": 960
+          },
+          "submission-guide": {
+            "path": "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png",
+            "sha256": "999feb6e8aac0ef165d89b806234a99219d48105619e59c6690bd330813f6e03",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "guided-help": {
+            "path": "output/playwright/r5-help-context-guide/baseline/mobile-guided-help.png",
+            "sha256": "cf88d8d867de1ba73db3389502e42b2e63057dcca4eb058c0b7275e477f764ee",
+            "width": 390,
+            "height": 844
+          },
+          "context-selector": {
+            "path": "output/playwright/r5-help-context-guide/baseline/mobile-context-selector.png",
+            "sha256": "1389daf8b28ce6f4fc6c2f867921da9b4b9231d82f26108aa9f875c34ec826a3",
+            "width": 390,
+            "height": 844
+          },
+          "submission-guide": {
+            "path": "output/playwright/r5-help-context-guide/baseline/mobile-submission-guide.png",
+            "sha256": "91ecc5c01bf8465d7022c1d77c54b92c7b1bae14b09346b6aabd8546936efb79",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/help-context-guide/tagged/browser.js",
+          "sha256": "f4813248f98e164d9d1bdd328af47f0d663052e98cd63ee51c72cc7f6a49b9be"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/help-context-guide/tagged/browser.log",
+          "sha256": "334ff941586dcaf35e54228ba8502c2d649c5a84e26da72e047f9a457efe37ca"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/help-context-guide/tagged/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "prepared-context.json": {
+          "path": "inventory/evidence/help-context-guide/tagged/prepared-context.json",
+          "sha256": "f39ebca4e9183348d9a534fb3fb8148cf57128cef67567f3dfa2d382d4401850"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/help-context-guide/tagged/observed.json",
+          "sha256": "3148dc63eb30dbce9452255912c06e69d2f3819ad3e6eeff46292e3d5444afb9"
+        }
+      },
+      "installed": {
+        "path": "inventory/evidence/help-context-guide/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/help-context-guide/tagged/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "observations": {
+        "edition": "lite",
+        "results": {
+          "desktop": {
+            "viewport": [
+              1440,
+              960
+            ],
+            "context": {
+              "initialFocus": true,
+              "associatedLabel": true,
+              "tabStayedInside": true,
+              "focusReturned": true,
+              "cancelledWithEscape": true,
+              "descriptionRestored": true,
+              "size": [
+                672,
+                816
+              ]
+            },
+            "guide": {
+              "initialFocus": true,
+              "focusReturned": true,
+              "cancelledWithEscape": true,
+              "copyMatched": true,
+              "size": [
+                672,
+                833
+              ]
+            },
+            "guided_help": {
+              "first": "Move across work areas",
+              "second": "Refresh shared work",
+              "persistedCompletion": true,
+              "size": [
+                320,
+                206
+              ]
+            }
+          },
+          "mobile": {
+            "viewport": [
+              390,
+              844
+            ],
+            "context": {
+              "initialFocus": true,
+              "associatedLabel": true,
+              "tabStayedInside": true,
+              "focusReturned": true,
+              "cancelledWithEscape": true,
+              "descriptionRestored": true,
+              "size": [
+                358,
+                717
+              ]
+            },
+            "guide": {
+              "initialFocus": true,
+              "focusReturned": true,
+              "cancelledWithEscape": true,
+              "copyMatched": true,
+              "size": [
+                358,
+                760
+              ]
+            },
+            "guided_help": {
+              "first": "Move across work areas",
+              "second": "Refresh shared work",
+              "persistedCompletion": true,
+              "size": [
+                320,
+                206
+              ]
+            }
+          }
+        },
+        "errors": [],
+        "writes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/7b638fa7-7f2e-4277-a9d1-6b560c4c34c3/runtime/activate"
+          }
+        ]
+      },
+      "screenshots": {
+        "desktop": {
+          "guided-help": {
+            "path": "output/playwright/r5-help-context-guide/lite/desktop-guided-help.png",
+            "sha256": "38e7a3b67420a884030b4619213b9875cfab78c2f543c09867baf862e3b56600",
+            "width": 1440,
+            "height": 960
+          },
+          "context-selector": {
+            "path": "output/playwright/r5-help-context-guide/lite/desktop-context-selector.png",
+            "sha256": "a391af234564cac38f065e11c8980ec298be9571ed36cc7cd70d8f830bbc4ef6",
+            "width": 1440,
+            "height": 960
+          },
+          "submission-guide": {
+            "path": "output/playwright/r5-help-context-guide/lite/desktop-submission-guide.png",
+            "sha256": "44d75a51553eb05d140d598e4bc54c5d61b041ee6c131f2c0678568a138d89eb",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "guided-help": {
+            "path": "output/playwright/r5-help-context-guide/lite/mobile-guided-help.png",
+            "sha256": "cf88d8d867de1ba73db3389502e42b2e63057dcca4eb058c0b7275e477f764ee",
+            "width": 390,
+            "height": 844
+          },
+          "context-selector": {
+            "path": "output/playwright/r5-help-context-guide/lite/mobile-context-selector.png",
+            "sha256": "1389daf8b28ce6f4fc6c2f867921da9b4b9231d82f26108aa9f875c34ec826a3",
+            "width": 390,
+            "height": 844
+          },
+          "submission-guide": {
+            "path": "output/playwright/r5-help-context-guide/lite/mobile-submission-guide.png",
+            "sha256": "e4b42942bdd55ba4003f122ed7b186853326abc8cf066ada83a2e27c852f991a",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/help-context-guide/lite/browser.js",
+          "sha256": "49834a9ed6c9e718525f81cb6a914f10eef6734f5f5f68ed84cdf30cf7b47bad"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/help-context-guide/lite/browser.log",
+          "sha256": "3393248b8cfeaa58a86b266f0f5e970a458a3874b46eb2ef3a84e2ffefd5fc94"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/help-context-guide/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "prepared-context.json": {
+          "path": "inventory/evidence/help-context-guide/lite/prepared-context.json",
+          "sha256": "63c754a281dce2c4ebc78a174017683986e564d733e6a2df2d45e2a958769717"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/help-context-guide/lite/observed.json",
+          "sha256": "12de8c3ddce8f309e621f13c26c6be6b6f49f9eb2810d2edf1781c0472252960"
+        }
+      },
+      "installed": {
+        "path": "inventory/evidence/help-context-guide/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/help-context-guide/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "limitations": "The browser records the text written through the Clipboard API in an isolated test interceptor. Guided tour progress is browser-local. Each product store was re-read after restart.",
+  "runners": [
+    {
+      "path": "inventory/evidence/help-context-guide/fixture.py",
+      "sha256": "94d01b97aa66248c26bd1a2b4750767db01e86f331a3d7c950f5af9cdf065900"
+    },
+    {
+      "path": "inventory/evidence/help-context-guide/prepare-context.py",
+      "sha256": "8932b6c8adb0ecc3e101e59437360bfd52adf68c113578af85a52fd91de1ef19"
+    }
+  ],
+  "focused_tests": {
+    "suites": 3,
+    "passed": 48,
+    "log": {
+      "path": "inventory/evidence/help-context-guide/focused.log",
+      "sha256": "77942a15209abc54020117448614014b5d7a6cf68ee64e6f29400c3c35dce432"
+    },
+    "exit": {
+      "path": "inventory/evidence/help-context-guide/focused.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "identical_pngs": {
+    "desktop": {
+      "guided-help": false,
+      "context-selector": true,
+      "submission-guide": false
+    },
+    "mobile": {
+      "guided-help": true,
+      "context-selector": true,
+      "submission-guide": false
+    }
+  }
+}

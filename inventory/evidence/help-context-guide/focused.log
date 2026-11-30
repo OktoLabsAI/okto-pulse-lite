@@ -1,0 +1,9 @@
+
+ RUN  v4.1.4 D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  15:56:30
+   Duration  20.31s (transform 1.31s, setup 2.14s, import 17.01s, tests 7.24s, environment 13.68s)
+

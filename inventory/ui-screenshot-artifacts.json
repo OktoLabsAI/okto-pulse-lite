@@ -1393,6 +1393,22 @@
       "output/playwright/r5-spec-planning-editors/lite/mobile-criterion.png",
       "output/playwright/r5-spec-planning-editors/lite/mobile-project-node.png",
       "output/playwright/r5-spec-planning-editors/lite/mobile-qualification.png"
+    ],
+    "output/playwright/r5-help-context-guide/baseline": [
+      "output/playwright/r5-help-context-guide/baseline/desktop-context-selector.png",
+      "output/playwright/r5-help-context-guide/baseline/desktop-guided-help.png",
+      "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png",
+      "output/playwright/r5-help-context-guide/baseline/mobile-context-selector.png",
+      "output/playwright/r5-help-context-guide/baseline/mobile-guided-help.png",
+      "output/playwright/r5-help-context-guide/baseline/mobile-submission-guide.png"
+    ],
+    "output/playwright/r5-help-context-guide/lite": [
+      "output/playwright/r5-help-context-guide/lite/desktop-context-selector.png",
+      "output/playwright/r5-help-context-guide/lite/desktop-guided-help.png",
+      "output/playwright/r5-help-context-guide/lite/desktop-submission-guide.png",
+      "output/playwright/r5-help-context-guide/lite/mobile-context-selector.png",
+      "output/playwright/r5-help-context-guide/lite/mobile-guided-help.png",
+      "output/playwright/r5-help-context-guide/lite/mobile-submission-guide.png"
     ]
   },
   "screenshots": {
@@ -6528,6 +6544,66 @@
     },
     "output/playwright/r5-spec-planning-editors/lite/mobile-qualification.png": {
       "sha256": "e78a807ca15ef996ffb3d4a971946a070b2b681ad254e83bad861ffab71e245a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-context-guide/baseline/desktop-guided-help.png": {
+      "sha256": "49e54e5a641236d6cf8f42f96c30a0d455ce39b49aaad025e25ec76f65ee18a7",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-help-context-guide/baseline/desktop-context-selector.png": {
+      "sha256": "a391af234564cac38f065e11c8980ec298be9571ed36cc7cd70d8f830bbc4ef6",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png": {
+      "sha256": "999feb6e8aac0ef165d89b806234a99219d48105619e59c6690bd330813f6e03",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-help-context-guide/baseline/mobile-guided-help.png": {
+      "sha256": "cf88d8d867de1ba73db3389502e42b2e63057dcca4eb058c0b7275e477f764ee",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-context-guide/baseline/mobile-context-selector.png": {
+      "sha256": "1389daf8b28ce6f4fc6c2f867921da9b4b9231d82f26108aa9f875c34ec826a3",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-context-guide/baseline/mobile-submission-guide.png": {
+      "sha256": "91ecc5c01bf8465d7022c1d77c54b92c7b1bae14b09346b6aabd8546936efb79",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-context-guide/lite/desktop-guided-help.png": {
+      "sha256": "38e7a3b67420a884030b4619213b9875cfab78c2f543c09867baf862e3b56600",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-help-context-guide/lite/desktop-context-selector.png": {
+      "sha256": "a391af234564cac38f065e11c8980ec298be9571ed36cc7cd70d8f830bbc4ef6",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-help-context-guide/lite/desktop-submission-guide.png": {
+      "sha256": "44d75a51553eb05d140d598e4bc54c5d61b041ee6c131f2c0678568a138d89eb",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-help-context-guide/lite/mobile-guided-help.png": {
+      "sha256": "cf88d8d867de1ba73db3389502e42b2e63057dcca4eb058c0b7275e477f764ee",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-context-guide/lite/mobile-context-selector.png": {
+      "sha256": "1389daf8b28ce6f4fc6c2f867921da9b4b9231d82f26108aa9f875c34ec826a3",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-context-guide/lite/mobile-submission-guide.png": {
+      "sha256": "e4b42942bdd55ba4003f122ed7b186853326abc8cf066ada83a2e27c852f991a",
       "width": 390,
       "height": 844
     }

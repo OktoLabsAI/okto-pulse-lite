@@ -1366,3 +1366,14 @@ within `NodeDetailModal`. The existing paired browser evidence covers
 unresolved and resolved source views.
 [Tagged overlay inventory](inventory/r5-tagged-ui-overlays.json) ·
 [Installed node detail replay](inventory/r5-installed-node-detail-modal.json).
+
+### Board tour, derivation context and submission guide
+
+The capture pairs show the opening Board tour step, the expanded
+Ideation description in the context selector and the native
+Refinement submission guide. The desktop and mobile context-selector
+PNGs and the mobile tour PNG matched byte for byte. The submission
+guide shows each edition's supported workflow.
+[Tagged captures](output/playwright/r5-help-context-guide/baseline) ·
+[Lite captures](output/playwright/r5-help-context-guide/lite) ·
+[Installed comparison](inventory/r5-help-context-guide-verification.json).

@@ -6,7 +6,7 @@
     "modules": 772,
     "ui_surfaces": 3762,
     "test_declarations": 2614,
-    "baseline_capture_bindings": 139
+    "baseline_capture_bindings": 142
   },
   "counts": {
     "ui_components.csv": 3762,
