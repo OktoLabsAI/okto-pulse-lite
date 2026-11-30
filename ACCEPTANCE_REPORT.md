@@ -8338,10 +8338,13 @@ access for these two guides. A62 remains partial across the rest of the UI.
 ### Same-wheel release qualification
 
 The installed wheel from `036fbe8e` served all 79 frontend assets. The
-complete frontend run on the corresponding source passed 3,185 tests in
-309 files. The pinned comparisons checked 5,338 files, 1,005 UI
+fresh frontend replay passed 3,185 tests in 309 files, retaining all
+3,184 cases from the preceding audit and passing the manual clipboard case.
+The pinned comparisons checked 5,338 files, 1,005 UI
 declarations and 27 packaged diagram modules. The seven source files
 changed since the preceding full release audit resolve to MODIFY entries.
+The source audits, installed registry captures, and live REST and MCP
+captures reproduced their recorded checksums.
 
 The live OpenAPI retained all 424 tagged operations. The matrix accounts
 for 34 changes to those contracts and 39 additions. The installation

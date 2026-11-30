@@ -283,6 +283,7 @@ def verify_current_release_frontend(root, frontend, previous, input_commit):
             and records(old_cases - cases) == frontend["previous_cases_missing"]
             and records(cases - old_cases) == frontend["new_cases"],
             "The full current frontend run has a missing or unreviewed case")
+    return files, cases
 
 
 def verify_current_release_delta(root, matrix, *, verify_artifacts):
@@ -490,9 +491,7 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
                 "The full resolved OpenAPI diff changed")
 
         frontend_files, frontend_cases = passing_cases(captures["frontend_junit"])
-        historic = prior["frontend"]
-        old_files, old_cases, _ = reconcile_case_timeouts(verify_file(root, historic["junit"]),
-                                                        verify_file(root, historic["isolated_replay"]["junit"]))
+        old_files, old_cases = verify_current_release_frontend(root, prior["frontend"], full, prior["input_commit"])
         require(frontend_files == old_files and len(frontend_files) == metrics["frontend_files"]
                 and frontend_cases.total() == metrics["frontend_passes"] and not old_cases - frontend_cases
                 and records(frontend_cases - old_cases) == [{

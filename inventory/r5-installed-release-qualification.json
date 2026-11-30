@@ -96,31 +96,31 @@
   },
   "artifacts": {
     "frontend_junit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.xml",
-      "sha256": "02b8446bcc27222f058e7ecc6f497096ce5568a33ac8bc6b2d59fae7397b1b0b"
+      "path": "inventory/evidence/installed-release-qualification-replay/frontend.xml",
+      "sha256": "a38dfd45125f550a1e970c1e43061c65d827200a0caa5d8443ad7cc4995d9259"
     },
     "frontend_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.log",
-      "sha256": "2a561f64219aeee65e943a1c7c41a61af27aea695b5ee1f7328d74cc51d7a2cf"
+      "path": "inventory/evidence/installed-release-qualification-replay/frontend.log",
+      "sha256": "d7dfca5a25aaa9654103bb98c5eb9d96e6c63ba7b20d97e3e7f4ded799e18915"
     },
     "live": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/live.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/live.json",
       "sha256": "07633be9959c60d52c3c9ae1d6d18f1c536ae979a9747e55d32f57cf601e840a"
     },
     "openapi": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/served-openapi.json",
+      "path": "inventory/evidence/current-release-delta-replay/served-openapi.json",
       "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
     },
     "rest_complete": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/rest-complete.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/rest-complete.json",
       "sha256": "cd89bf79e8bb32a85dc7d7be21bd66fc8d2ecd8421cb1195f8295852f4989ea5"
     },
     "rest_registry": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/rest-registry.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/rest-registry.json",
       "sha256": "294ceaefd7a2737ef13955128e301aca79b60cc60c7777a56fcfb6494cc9b83f"
     },
     "mcp_registry": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/mcp.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/mcp.json",
       "sha256": "ab15c509a2132e8b3b385b54fbb1ea62e32455d4c2add487a91e3332a116082c"
     },
     "smoke_log": {
@@ -132,7 +132,7 @@
       "sha256": "973b18d7ab4ffbd4c0f0b196b1393a07a839eb6ad3d6c132242f49acf6b8e854"
     },
     "source": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/pinned-source.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/pinned-source.json",
       "sha256": "8289256443175bca6becd4cc497b5b3bfe1eb3b7329604093affeb1e5c1738d6"
     },
     "first_server_log": {
@@ -168,15 +168,15 @@
       "sha256": "197c870e815d3c5b411e6210539d4a8b91bf990c49760ff736a3990966baf42a"
     },
     "ui_declarations": {
-      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/ui-declarations.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/ui-declarations.json",
       "sha256": "d4b51d6638d335f87555fd24cc96a62042d7e8c69927e56b8378ab5d941bbc6d"
     },
     "diagram_modules": {
-      "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/diagrams.json",
+      "path": "inventory/evidence/installed-release-qualification-replay/diagrams.json",
       "sha256": "f89acd7dd2d734851808ce84a0561e44d2f1c2ccbc71a1e0004d444dd4b5c27c"
     },
     "live_runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/live.py",
+      "path": "inventory/evidence/installed-release-qualification-replay/live.py",
       "sha256": "8e4ed420568a97860f58fb80c8194476c452d15426f65cf713a7aba8342680d8"
     },
     "target_runner": {
@@ -184,11 +184,11 @@
       "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
     },
     "frontend_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/frontend.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "live_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/live.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/live.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "smoke_exit": {
@@ -204,19 +204,33 @@
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "source_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/source.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/source.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "registry_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/registry.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/registry.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "rest_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/rest.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/rest.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "restored_probe_exit": {
       "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/restored-probe.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "historical_frontend": {
+    "frontend_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.xml",
+      "sha256": "02b8446bcc27222f058e7ecc6f497096ce5568a33ac8bc6b2d59fae7397b1b0b"
+    },
+    "frontend_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.log",
+      "sha256": "2a561f64219aeee65e943a1c7c41a61af27aea695b5ee1f7328d74cc51d7a2cf"
+    },
+    "frontend_exit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     }
   }
