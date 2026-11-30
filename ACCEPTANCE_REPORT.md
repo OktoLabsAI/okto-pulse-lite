@@ -8824,6 +8824,15 @@ completed server processes and four matching policy decisions. A16
 remains partial.
 [Installed overlap evidence](inventory/r5-card-overlap-policy-restart.json).
 
+### Archived Board gate replays
+
+The strict A16 verifier passed for the current evidence. It reconciled 63
+gate contracts and 58 persisted Board Settings paths. The installed
+replays also verified Task Validation switches and defaults, independent
+ambiguity controls, and scenario evidence and linking policies after
+restart. A16 remains partial pending behavioral coverage across the
+full gate inventory.
+
 ### Investigation receipt revocation focus
 
 Installed Community `v0.4.3` and Lite both kept Tab within the receipt

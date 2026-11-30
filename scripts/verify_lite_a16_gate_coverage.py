@@ -610,9 +610,16 @@ def verify_scenario_board_policies(root, gates, entries, *, verify_artifacts):
     captures = report["editions"]
     require(captures.keys() == {"tagged", "lite"}, "Scenario Board policy replay is missing an installed edition")
     if verify_artifacts:
-        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+        verify_paired_package_archives(root, report)
+        for proof in report["runners"]:
             verify_file(root, proof)
+        if local_runner := report.get("local_runner"):
+            verify_file(root, local_runner)
         for edition, capture in captures.items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed scenario Board replay did not exit successfully in {edition}")
+                verify_file(root, capture["log"])
             require(read_json(verify_file(root, capture["observed"])) == outcomes,
                     f"Scenario Board policy observations differ in the installed {edition} run")
             provenance = read_json(verify_file(root, capture["provenance"]))
@@ -1342,8 +1349,13 @@ def verify_task_validation_switch(root, gates, entries, *, verify_artifacts):
     if verify_artifacts:
         require(read_json(verify_file(root, report["runtime"])) == outcome,
                 "Raw installed Task Validation results differ from the report")
-        for proof in (report["runner"], report["wheel"]):
-            verify_file(root, proof)
+        verify_single_package_archive(root, report)
+        verify_file(root, report["runner"])
+        if "terminal" in report:
+            require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    "The installed Task Validation switch replay did not exit successfully")
+            for proof in (report["log"], report["local_runner"]):
+                verify_file(root, proof)
         for proof in process_logs:
             log = verify_file(root, proof).read_text(encoding="utf-8", errors="replace")
             require(f"Started server process [{proof['pid']}]" in log and "Application shutdown complete." in log,

@@ -12,33 +12,33 @@
     "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
   },
   "runtime": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/task-validation-switch.json",
-    "sha256": "6ef3ff0bf4f537b6d12f4f32bf9acdcd2dd8ea9762f9c8f86f3549268942edf7"
+    "path": "inventory/evidence/task-validation-switch-replay/observed.json",
+    "sha256": "c0c44a0e2c651c162a55df8a27a51e57540f95e2252ab47d8d19b18ed192409e"
   },
   "runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/replay.py",
+    "path": "inventory/evidence/task-validation-switch-replay/historical/replay.py",
     "sha256": "0c9f3a5165fadde1699b79add5eaaaf8b448da3e064d13f754adece03f9459e8"
   },
   "process_logs": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-1.log",
-      "sha256": "f7f3bcfebd32b134ba0e1c9d851a832ec15dd4b7de9be1a7af13d5483e1ba3e7",
-      "pid": 35012
+      "path": "inventory/evidence/task-validation-switch-replay/serve-1.stdout",
+      "sha256": "1cd5db59b501bd2970fdcca4fc2caaf9bf84cb08b92b0f7f467f96cea9480fd5",
+      "pid": 29676
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-2.log",
-      "sha256": "b3e8e0cfdfa799a03ea6108b6c8ab262427ee33c05bf3e4d0eaca15783d9c193",
-      "pid": 28816
+      "path": "inventory/evidence/task-validation-switch-replay/serve-2.stdout",
+      "sha256": "9b963b0cebc2116c80d2b2791335081c833cea69723acd7db1c1a60560281d93",
+      "pid": 47500
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-3.log",
-      "sha256": "5544dc5e136890293bcbbfddeda38b375ea0db4372ade4239eb1699b092c71dc",
-      "pid": 37292
+      "path": "inventory/evidence/task-validation-switch-replay/serve-3.stdout",
+      "sha256": "d6bb9aec6abeb11e5b7097afc843d546f2bc62b745f1fd79c15e5bcfedbe2aeb",
+      "pid": 32976
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-4.log",
-      "sha256": "0f6264b3a17308b07c09d9c653095a12fc2eb51ce621c32b85b7b328de3800cb",
-      "pid": 37120
+      "path": "inventory/evidence/task-validation-switch-replay/serve-4.stdout",
+      "sha256": "4fed3d3b03baf8222b4cce7af1d27ba7c11961422753cfacecc23b867cb151ec",
+      "pid": 31916
     }
   ],
   "sqlite_quick_check": "ok",
@@ -53,26 +53,26 @@
     },
     "fixture": {
       "edited": {
-        "board": "93f67ec0-6a0f-4b73-847b-3495f935e800",
-        "spec": "be92c141-425f-4478-8ffb-95c501575592",
+        "board": "af564260-53b3-422f-baff-2e64cac5162f",
+        "spec": "b781864f-d496-4bc7-bb15-becf027e8fb1",
         "cards": {
-          "mcp": "f15687a7-b381-5823-9647-c1cae776a477",
-          "rest": "e5f95b33-8966-53ad-912d-a594942bb89b",
-          "restore": "1bbc2058-e72f-5ae6-a812-291b425f41bb"
+          "mcp": "b01bd596-ed73-561f-b6b5-e50ca48984c2",
+          "rest": "827d95c7-3dd6-559b-b37b-4a1bf3a60ded",
+          "restore": "c491f495-57dc-52f2-a283-019727faedb5"
         }
       },
       "control": {
-        "board": "9790d6d1-20e5-4ab1-b7da-f252d43dc550",
-        "spec": "a931e812-ff2c-44e4-9a4a-55cf148fc6bc",
+        "board": "25e3b0a8-25a2-4f55-ab3a-6081a4f82766",
+        "spec": "e1d1838e-88b7-4095-a32f-d2f56be87a24",
         "cards": {
-          "control": "73b6b030-0ab3-57df-9563-f69dcacd0805"
+          "control": "cd7664ed-6fc2-5f95-9f53-5ca2173bc200"
         }
       }
     },
     "original_stores_used": false,
     "server_starts": 4,
     "initial": {
-      "card": "f15687a7-b381-5823-9647-c1cae776a477",
+      "card": "b01bd596-ed73-561f-b6b5-e50ca48984c2",
       "validation_required": true,
       "status_after": "in_progress",
       "validation_metrics": {
@@ -92,7 +92,7 @@
     },
     "relaxed": {
       "mcp": {
-        "card": "f15687a7-b381-5823-9647-c1cae776a477",
+        "card": "b01bd596-ed73-561f-b6b5-e50ca48984c2",
         "validation_required": false,
         "status_after": "done",
         "validation_metrics": {
@@ -109,7 +109,7 @@
         "rejection_preserved_card": null
       },
       "rest": {
-        "card": "e5f95b33-8966-53ad-912d-a594942bb89b",
+        "card": "827d95c7-3dd6-559b-b37b-4a1bf3a60ded",
         "validation_required": false,
         "status_after": "done",
         "validation_metrics": {
@@ -127,7 +127,7 @@
       }
     },
     "control": {
-      "card": "73b6b030-0ab3-57df-9563-f69dcacd0805",
+      "card": "cd7664ed-6fc2-5f95-9f53-5ca2173bc200",
       "validation_required": true,
       "status_after": "in_progress",
       "validation_metrics": {
@@ -146,7 +146,7 @@
       "rejection_preserved_card": true
     },
     "restored": {
-      "card": "1bbc2058-e72f-5ae6-a812-291b425f41bb",
+      "card": "c491f495-57dc-52f2-a283-019727faedb5",
       "validation_required": true,
       "status_after": "in_progress",
       "validation_metrics": {
@@ -168,5 +168,18 @@
       "rest": "done",
       "mcp": "done"
     }
+  },
+  "terminal": {
+    "path": "inventory/evidence/task-validation-switch-replay/verified.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "log": {
+    "path": "inventory/evidence/task-validation-switch-replay/verified.stdout",
+    "sha256": "b38ffb0cd1e0e29f99d9d05123b587c6dfdbdaf6d323d9b8a978c019f34aa43c"
+  },
+  "archive_path": "dist/historical/43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7/okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "local_runner": {
+    "path": "inventory/evidence/task-validation-switch-replay/local/replay.py",
+    "sha256": "33322569651b45ce41debf44518dfd72686191a6e6d1b94e67778f5d22145066"
   }
 }

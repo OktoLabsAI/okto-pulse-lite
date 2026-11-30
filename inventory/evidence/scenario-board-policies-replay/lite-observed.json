@@ -1,0 +1,103 @@
+{
+  "before_edit": {
+    "http": 422,
+    "detail": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+    "spec_unchanged": true
+  },
+  "after_edit_restart": {
+    "edited_settings": {
+      "max_scenarios_per_card": 1,
+      "skip_test_evidence_global": true
+    },
+    "control_settings": {
+      "max_scenarios_per_card": 3,
+      "skip_test_evidence_global": false
+    },
+    "existing_links": [
+      "ts_first",
+      "ts_second"
+    ],
+    "edited_link": {
+      "http": 409,
+      "detail": {
+        "code": "max_scenarios_per_card_exceeded",
+        "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+        "remediation": "Create separate test cards and keep each one within the board limit.",
+        "facts": {
+          "provided_count": 2,
+          "max_scenarios_per_card": 1
+        }
+      },
+      "spec_and_card_unchanged": true
+    },
+    "control_link": {
+      "http": 200,
+      "card_scenarios": [
+        "ts_first",
+        "ts_second"
+      ],
+      "reciprocal_link": true
+    },
+    "control_status": {
+      "http": 422,
+      "detail": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+      "spec_unchanged": true
+    },
+    "edited_status": {
+      "http": 200,
+      "scenario_id": "ts_first",
+      "old_status": "ready",
+      "new_status": "passed",
+      "evidence_provided": false,
+      "evidence_gate_skipped": true,
+      "evidence_verification_status": "bypassed"
+    },
+    "declared_without_authentication": {
+      "http": 422,
+      "detail": "verification_evidence_authenticated_result_required",
+      "spec_unchanged": true
+    }
+  },
+  "after_restore_restart": {
+    "edited_settings": {
+      "max_scenarios_per_card": 3,
+      "skip_test_evidence_global": false
+    },
+    "control_settings": {
+      "max_scenarios_per_card": 3,
+      "skip_test_evidence_global": false
+    },
+    "statuses_before_new_attempt": {
+      "ts_first": "passed",
+      "ts_second": "ready",
+      "ts_declared": "ready",
+      "ts_after_restore": "ready"
+    },
+    "edited_link": {
+      "http": 200,
+      "card_scenarios": [
+        "ts_first",
+        "ts_second"
+      ],
+      "reciprocal_link": true
+    },
+    "edited_status": {
+      "http": 422,
+      "detail": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+      "spec_unchanged": true
+    }
+  },
+  "durable_audit": {
+    "sqlite_quick_check": "ok",
+    "verification_acceptances": 0,
+    "activity": {
+      "scenario_id": "ts_first",
+      "from_status": "ready",
+      "to_status": "passed",
+      "actor_kind": "human",
+      "evidence_provided": false,
+      "evidence_gate_skipped": true,
+      "evidence_verification_status": "bypassed"
+    }
+  }
+}
