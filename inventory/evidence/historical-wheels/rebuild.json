@@ -132,5 +132,14 @@
     "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
     "python": "3.14.3",
     "zlib": "1.3.1.zlib-ng"
+  },
+  "guide_clipboard_rebuild": {
+    "role": "guide-clipboard",
+    "commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+    "path": "dist/historical/b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
   }
 }
