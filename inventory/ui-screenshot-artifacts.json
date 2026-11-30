@@ -1597,6 +1597,18 @@
       "output/playwright/r5-story-topic-menu/lite/mobile-topic-menu.png",
       "output/playwright/r5-story-topic-menu/lite/mobile-topic-edit.png",
       "output/playwright/r5-story-topic-menu/lite/mobile-topic-merge.png"
+    ],
+    "output/playwright/r5-contextual-controls/baseline": [
+      "output/playwright/r5-contextual-controls/baseline/kanban-filter-1440.png",
+      "output/playwright/r5-contextual-controls/baseline/kanban-filter-390.png",
+      "output/playwright/r5-contextual-controls/baseline/mention-suggestions-1440.png",
+      "output/playwright/r5-contextual-controls/baseline/mention-suggestions-390.png"
+    ],
+    "output/playwright/r5-contextual-controls/lite": [
+      "output/playwright/r5-contextual-controls/lite/kanban-filter-1440.png",
+      "output/playwright/r5-contextual-controls/lite/kanban-filter-390.png",
+      "output/playwright/r5-contextual-controls/lite/mention-suggestions-1440.png",
+      "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png"
     ]
   },
   "screenshots": {
@@ -7552,6 +7564,46 @@
     },
     "output/playwright/r5-story-topic-menu/lite/mobile-topic-merge.png": {
       "sha256": "bf9d0acffe80f3c94854b1b3bd0641ca1bf2fd1c0391c4f1ad4c70ded597c413",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-contextual-controls/baseline/kanban-filter-1440.png": {
+      "sha256": "5795a43467e5dd6901213e4188920ed6ffcfcb7c1e371527d822e7a59dfb6714",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-contextual-controls/baseline/kanban-filter-390.png": {
+      "sha256": "8066dc2b1d9667fd41acfb1bd30084c0a18b28bf5c9c5c96936ce24172ec5732",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-contextual-controls/baseline/mention-suggestions-1440.png": {
+      "sha256": "f8af65218162e0b276cb1a3f9056ff7a8c5ca64017a22589a4f8ad65c2cdb4ab",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-contextual-controls/baseline/mention-suggestions-390.png": {
+      "sha256": "44cbe59712acf77ce73afe94806ab1ce03c09e957c621fd6744e9c2786f7abe5",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-contextual-controls/lite/kanban-filter-1440.png": {
+      "sha256": "5a5f7df727a855db8139f069f17adb66a093d4dc6c3797d097898d147dabc171",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-contextual-controls/lite/kanban-filter-390.png": {
+      "sha256": "fa3dd9c270a20e5042dca10c14509f0e61178c5419d8c55653a360d2c5685eb2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-contextual-controls/lite/mention-suggestions-1440.png": {
+      "sha256": "e8a647cb5c7e5323bd1814b3641ab377c2fdcc298ffa6b68eaa96181fae5e96b",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png": {
+      "sha256": "7f1b88bd24d2b75e4378e9fd9ca06b5f40178cd9d47736d835efb9048706839b",
       "width": 390,
       "height": 844
     }

@@ -2623,6 +2623,87 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
     }
 
 
+def verify_contextual_controls(root: Path, ui: dict, tagged: dict, controls: list[dict]) -> dict:
+    kinds = {row["kind"]: row for row in controls}
+    same_ids("Tagged contextual controls", ("architecture-connection", "mention-suggestions", "spec-filter"),
+             (row["kind"] for row in controls))
+    if len(kinds) != len(controls):
+        raise ValueError("Duplicate tagged contextual control")
+    for row in controls:
+        line, column, path = row["line"], row["column"], row["path"]
+        expected = ui[row["declaration"]]
+        require_fields(row["kind"], row, {
+            "id": f"{path}:{line}:{column}", "path": expected["path"], "git_blob": expected["git_blob"],
+        })
+        source = git("show", f'{tagged["baseline_commit"]}:{path}').decode().splitlines()
+        if not (int(expected["line"]) <= line <= len(source) and column > 0
+                and source[line - 1][column - 1:].startswith("<" + row["jsx_tag"] + " ")
+                and "{" + row["guard"] + " && (" in source[line - 2]):
+            raise ValueError(f'The tagged {row["kind"]} JSX site differs from its source')
+
+    evidence = json.loads((root / "inventory/r5-contextual-controls-viewports.json").read_bytes())
+    viewports = {"desktop": [1440, 960], "mobile": [390, 844]}
+    captions = {"spec-filter": "kanban-filter", "mention-suggestions": "mention-suggestions"}
+    sites = {kind: kinds[kind]["id"] for kind in captions}
+    release = json.loads((root / "inventory/r5-entity-export-viewport-pair.json").read_bytes())
+    require_fields("Contextual browser controls", evidence, {
+        "baseline_commit": tagged["baseline_commit"], "viewports": viewports, "sites": sites,
+        "lite_runtime_payload_source": release["lite_runtime_payload_source"],
+        "fixture_runner": release["fixture_runner"], "installation_evidence": release["installation_evidence"],
+        "original_stores_used": False,
+    })
+    for proof in ("fixture_runner", "linked_card_setup", "browser_driver"):
+        verify_file(root, evidence[proof])
+    same_ids("Contextual control editions", ("baseline", "lite"), evidence["editions"])
+    frames = {f"{prefix}-{width}.png": [width, height] for prefix in captions.values()
+              for width, height in viewports.values()}
+    browser_results = {}
+    for edition, witnesses in evidence["editions"].items():
+        require_fields(edition, witnesses, {
+            "installation": release["keyboard_dismissal"]["observations"][edition]["installation"],
+        })
+        verify_file(root, witnesses["installation"])
+        observed = json.loads(verify_file(root, witnesses["browser"]).read_bytes())
+        readback = json.loads(verify_file(root, witnesses["readbacks"]).read_bytes())
+        linked_card = json.loads(verify_file(root, witnesses["linked_card"]).read_bytes())
+        require_fields(edition, readback, {
+            "edition": edition, "original_stores_used": False, "sqlite_integrity": "ok",
+            "after": readback["before"], "restart": readback["before"],
+        })
+        require_fields(edition, linked_card, {
+            "edition": edition, "spec_id": readback["before"]["spec"]["id"], "spec_unchanged": True,
+        })
+        require_fields(edition, observed, {
+            "subjectWrites": 0,
+            "runs": [{
+                "width": width, "height": height,
+                "specFilter": {
+                    "searchFocused": True, "matchingSpec": True, "filterSelected": True, "cleared": True,
+                    "escapeClosed": False, "withinHorizontalViewport": True,
+                },
+                "mentionSuggestions": {
+                    "ownerListed": True, "escapeDismissed": True, "restoredInput": True, "insertedOnEnter": True,
+                    "withinHorizontalViewport": True,
+                },
+            } for width, height in viewports.values()],
+        })
+        browser_results[edition] = observed
+        same_ids(f"{edition} contextual screenshots", frames, witnesses["screenshots"])
+        for name, image in witnesses["screenshots"].items():
+            raw = verify_file(root, image).read_bytes()
+            if raw[:8] != b"\x89PNG\r\n\x1a\n" or list(unpack(">II", raw[16:24])) != frames[name]:
+                raise ValueError(f"Invalid contextual screenshot dimensions for {edition} {name}")
+    if browser_results["baseline"] != browser_results["lite"]:
+        raise ValueError("Contextual control observations differ between editions")
+    same_ids("Contextual screenshot comparison", frames, evidence["visual_comparison"])
+    for name, comparison in evidence["visual_comparison"].items():
+        width, height = frames[name]
+        require_fields(name, comparison, {"size": [width, height], "total_pixels": width * height})
+        if not 0 <= comparison["changed_pixels"] <= comparison["total_pixels"]:
+            raise ValueError(f"Contextual screenshot pixel count exceeds frame size: {name}")
+    return {"contextual_source_sites": len(controls), "contextual_capture_pairs": len(frames)}
+
+
 def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, report: dict, navigation: dict,
                                 *, verify_artifacts: bool) -> dict:
     require_fields("Tagged overlay inventory", report, {
@@ -2631,6 +2712,7 @@ def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, rep
     overlays = report["overlays"]
     named = report["named_renderers"]
     guarded = report["inline_menus"]
+    controls = report["contextual_controls"]
     renderers = [*overlays, *named]
     all_sites = [*renderers, *guarded]
     if len({site["id"] for site in all_sites}) != len(all_sites):
@@ -2659,6 +2741,7 @@ def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, rep
         "explicit_menus": sum("menu" in site["roles"] for site in overlays),
         "additional_named_renderers": len(named),
         "inline_menu_branches": len(guarded),
+        "contextual_controls": len(controls),
         "renderer_declarations": len({site["declaration"] for site in all_sites}),
         "renderers_without_capture": len({site["declaration"] for site in all_sites if not site["primary_capture"]}),
         "renderers_without_resolved_jsx_calls": len({site["declaration"] for site in renderers if not site["component_uses"]}),
@@ -2683,7 +2766,7 @@ def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, rep
                 or f"{tests['passed']} passed ({tests['passed']})" not in log
                 or any(not (root / path).is_file() for path in tests["suite_paths"])):
             raise ValueError("Focused overlay component tests did not pass")
-    return report["counts"]
+    return {**report["counts"], **verify_contextual_controls(root, ui, report, controls)}
 
 
 def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays: dict, navigation: dict,

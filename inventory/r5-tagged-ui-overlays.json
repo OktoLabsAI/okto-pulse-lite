@@ -1,7 +1,7 @@
 {
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "scope": "Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Component call sites and declaration captures are source references. Branch behavior and names computed dynamically require runtime review.",
+  "scope": "Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Contextual controls include guarded Spec filtering, mention completion and architecture connection details. Component call sites and declaration captures are source references.",
   "counts": {
     "jsx_modules": 243,
     "explicit_overlays": 25,
@@ -9,6 +9,7 @@
     "explicit_menus": 0,
     "additional_named_renderers": 18,
     "inline_menu_branches": 2,
+    "contextual_controls": 3,
     "renderer_declarations": 44,
     "renderers_without_capture": 0,
     "renderers_without_resolved_jsx_calls": 2,
@@ -1348,6 +1349,41 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
       "additional_capture_count": 31,
       "guard": "topicMenuOpen === topic.id"
+    }
+  ],
+  "contextual_controls": [
+    {
+      "id": "frontend/src/components/shared/MentionInput.tsx:162:9",
+      "path": "frontend/src/components/shared/MentionInput.tsx",
+      "git_blob": "279cdd1c0ebe46997cca9b3c5128691951742712",
+      "line": 162,
+      "column": 9,
+      "declaration": "ui_components:community:frontend/src/components/shared/MentionInput.tsx#MentionInput:MentionInput:28",
+      "jsx_tag": "div",
+      "kind": "mention-suggestions",
+      "guard": "showDropdown && filtered.length > 0"
+    },
+    {
+      "id": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:1327:13",
+      "path": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+      "git_blob": "d15e1d19b2652331b2619b03e907b589275a3bfc",
+      "line": 1327,
+      "column": 13,
+      "declaration": "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432",
+      "jsx_tag": "aside",
+      "kind": "architecture-connection",
+      "guard": "showElementMenu && selectedElement"
+    },
+    {
+      "id": "frontend/src/components/kanban/KanbanBoard.tsx:775:13",
+      "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+      "git_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
+      "line": 775,
+      "column": 13,
+      "declaration": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
+      "jsx_tag": "div",
+      "kind": "spec-filter",
+      "guard": "specSearchOpen"
     }
   ]
 }

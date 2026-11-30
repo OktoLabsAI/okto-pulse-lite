@@ -10346,3 +10346,20 @@ restoration. Neither edition issued a download or wrote either subject.
 The disposable stores retained the same records after restart and
 passed SQLite integrity checks. A62 remains partial.
 [Paired dismissal replay](inventory/r5-entity-export-viewport-pair.json).
+
+### Contextual controls on Tasks and in Spec Q&A
+
+The tagged JSX scan records the exact guards for the Kanban Spec filter,
+mention suggestions and the diagram connection panel. The installed
+replay covers the first two controls at 1440 and 390 pixels in both
+editions. The Kanban control focused its search field, found the Spec
+linked to a fixture Task, selected it and cleared the filter. Escape
+left the filter open in all four cases. In Spec Q&A, Escape dismissed
+the Owner suggestion and kept focus in the input. ArrowDown and Enter
+inserted the mention without submitting the question.
+
+Both disposable stores preserved the records after restart. The eight
+captures show the control in context, including the Lite Reference Gate
+banner above Spec Q&A. The Architecture connection panel has a tagged
+source binding and awaits this paired capture. A02 and A62 remain partial.
+[Contextual controls replay](inventory/r5-contextual-controls-viewports.json).

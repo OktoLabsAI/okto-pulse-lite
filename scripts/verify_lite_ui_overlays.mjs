@@ -14,6 +14,11 @@ const ref = 'refs/tags/upstream/community/v0.4.3';
 const roles = new Set(['alertdialog', 'dialog', 'menu']);
 const rendererName = /^[A-Z].*(?:Modal|Dialog|Menu|Popover|Dropdown)$/;
 const menuGuardName = /^(?:show\w*menu|\w*menu(?:open|visible|expanded))$/i;
+const contextualControlNames = new Map([
+  ['specSearchOpen', 'spec-filter'],
+  ['showDropdown', 'mention-suggestions'],
+  ['showElementMenu', 'architecture-connection'],
+]);
 const virtualRoot = resolve(repository, '.tagged-ui-inventory').replaceAll('\\', '/');
 
 function git(args, options = {}) {
@@ -107,7 +112,7 @@ function directRole(node, props) {
   return values;
 }
 
-function menuGuard(node) {
+function guardedJsxCondition(node) {
   let parent = ts.isJsxOpeningElement(node) ? node.parent.parent : node.parent;
   while (ts.isParenthesizedExpression(parent)) parent = parent.parent;
   if (!ts.isBinaryExpression(parent) || parent.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken) {
@@ -115,6 +120,12 @@ function menuGuard(node) {
   }
   let condition = parent.left;
   while (ts.isParenthesizedExpression(condition)) condition = condition.expression;
+  return condition;
+}
+
+function menuGuard(node) {
+  const condition = guardedJsxCondition(node);
+  if (!condition) return null;
   const isMenuState = expression => ts.isIdentifier(expression) && menuGuardName.test(expression.text);
   if (isMenuState(condition)) return condition.text;
   if (ts.isBinaryExpression(condition) && condition.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken
@@ -122,6 +133,17 @@ function menuGuard(node) {
     return condition.getText();
   }
   return null;
+}
+
+function contextualControl(node) {
+  const condition = guardedJsxCondition(node);
+  if (!condition) return null;
+  let guard = condition;
+  while (ts.isBinaryExpression(guard) && guard.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+    guard = guard.left;
+  }
+  if (!ts.isIdentifier(guard) || !contextualControlNames.has(guard.text)) return null;
+  return { kind: contextualControlNames.get(guard.text), guard: condition.getText() };
 }
 
 function symbolDeclarations(checker, expression) {
@@ -527,6 +549,7 @@ function extract(includeRenderers) {
   const overlays = [];
   const namedRenderers = [];
   const menuBranches = [];
+  const contextualControls = [];
   const sourcesByDeclaration = new Map();
   const jsx = [];
   const expressions = [];
@@ -575,6 +598,13 @@ function extract(includeRenderers) {
         if (guard) {
           menuBranches.push({ ...surface, guard });
         }
+        const control = contextualControl(node);
+        if (control) {
+          contextualControls.push({
+            id: surface.id, path: source.path, git_blob: source.blob, ...place,
+            declaration: identity, jsx_tag: surface.jsx_tag, ...control,
+          });
+        }
         jsx.push({ node, place, source, props, identity, owner });
       }
       ts.forEachChild(node, child => visit(child, owner));
@@ -608,6 +638,7 @@ function extract(includeRenderers) {
     explicit_menus: overlays.filter(surface => surface.roles.includes('menu')).length,
     additional_named_renderers: namedRenderers.length,
     inline_menu_branches: menuBranches.length,
+    contextual_controls: contextualControls.length,
     renderer_declarations: new Set(allSites.map(surface => surface.declaration)).size,
     renderers_without_capture: new Set(allSites.filter(surface => !surface.primary_capture)
       .map(surface => surface.declaration)).size,
@@ -617,8 +648,8 @@ function extract(includeRenderers) {
   };
   const census = {
     baseline_commit: sourceCommit, typescript: ts.version,
-    scope: 'Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Component call sites and declaration captures are source references. Branch behavior and names computed dynamically require runtime review.',
-    counts, overlays, named_renderers: namedRenderers, inline_menus: menuBranches,
+    scope: 'Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Contextual controls include guarded Spec filtering, mention completion and architecture connection details. Component call sites and declaration captures are source references.',
+    counts, overlays, named_renderers: namedRenderers, inline_menus: menuBranches, contextual_controls: contextualControls,
   };
   return includeRenderers
     ? rendererCoverage(jsx, expressions, checker, program, sources, mounts, census, captureCatalog)

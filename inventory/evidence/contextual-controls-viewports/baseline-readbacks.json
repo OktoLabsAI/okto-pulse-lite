@@ -1,0 +1,71 @@
+{
+  "edition": "baseline",
+  "before": {
+    "story": {
+      "id": "af3e1124-a62d-49a9-a739-e33135070bf0",
+      "title": "Export audit Story",
+      "description": "The operator can retrieve a stable fixture report.",
+      "status": "draft",
+      "version": null,
+      "edition": null,
+      "topic_id": "12160d00-b4e5-4b7a-9642-3968767e34ad",
+      "updated_at": "2026-11-30T22:51:57"
+    },
+    "spec": {
+      "id": "76819638-84f4-47f6-abd6-3d0878883bdf",
+      "title": "Export audit Spec",
+      "description": "The preview report must preserve this exact Spec description.",
+      "status": "draft",
+      "version": 1,
+      "edition": 1,
+      "topic_id": null,
+      "updated_at": "2026-11-30T22:51:57"
+    }
+  },
+  "after": {
+    "story": {
+      "id": "af3e1124-a62d-49a9-a739-e33135070bf0",
+      "title": "Export audit Story",
+      "description": "The operator can retrieve a stable fixture report.",
+      "status": "draft",
+      "version": null,
+      "edition": null,
+      "topic_id": "12160d00-b4e5-4b7a-9642-3968767e34ad",
+      "updated_at": "2026-11-30T22:51:57"
+    },
+    "spec": {
+      "id": "76819638-84f4-47f6-abd6-3d0878883bdf",
+      "title": "Export audit Spec",
+      "description": "The preview report must preserve this exact Spec description.",
+      "status": "draft",
+      "version": 1,
+      "edition": 1,
+      "topic_id": null,
+      "updated_at": "2026-11-30T22:51:57"
+    }
+  },
+  "restart": {
+    "story": {
+      "id": "af3e1124-a62d-49a9-a739-e33135070bf0",
+      "title": "Export audit Story",
+      "description": "The operator can retrieve a stable fixture report.",
+      "status": "draft",
+      "version": null,
+      "edition": null,
+      "topic_id": "12160d00-b4e5-4b7a-9642-3968767e34ad",
+      "updated_at": "2026-11-30T22:51:57"
+    },
+    "spec": {
+      "id": "76819638-84f4-47f6-abd6-3d0878883bdf",
+      "title": "Export audit Spec",
+      "description": "The preview report must preserve this exact Spec description.",
+      "status": "draft",
+      "version": 1,
+      "edition": 1,
+      "topic_id": null,
+      "updated_at": "2026-11-30T22:51:57"
+    }
+  },
+  "sqlite_integrity": "ok",
+  "original_stores_used": false
+}

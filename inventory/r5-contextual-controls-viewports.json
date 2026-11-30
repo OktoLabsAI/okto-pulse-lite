@@ -1,0 +1,141 @@
+{
+  "scope": "Installed tagged Community and Lite Kanban Spec filtering and Spec Q&A mention suggestions.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "sites": {
+    "mention-suggestions": "frontend/src/components/shared/MentionInput.tsx:162:9",
+    "spec-filter": "frontend/src/components/kanban/KanbanBoard.tsx:775:13"
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/entity-export-viewport-pair/fixture.py",
+    "sha256": "bc5df933864e0c0a039b4205defcadf47be5dad862f9c1146d7f8027b2cc502a"
+  },
+  "installation_evidence": "inventory/r5-current-rest-qualification-gaps.json",
+  "linked_card_setup": {
+    "path": "inventory/evidence/contextual-controls-viewports/linked_card.py",
+    "sha256": "c67c7a635d31f817c54a0af291769ca74b5f1dfab906b683328a42dd58198f5e"
+  },
+  "browser_driver": {
+    "path": "inventory/evidence/contextual-controls-viewports/browser.js",
+    "sha256": "b73b08ecd39a2f0fac6028ac31125d8e4a84422967c81a5731cadbca189b65fe"
+  },
+  "editions": {
+    "baseline": {
+      "browser": {
+        "path": "inventory/evidence/contextual-controls-viewports/baseline-browser.json",
+        "sha256": "03a631725087c222a07131f22fdb447beeb4e0277ea959289b29611ccb866b2f"
+      },
+      "readbacks": {
+        "path": "inventory/evidence/contextual-controls-viewports/baseline-readbacks.json",
+        "sha256": "b55a810aa4a395b1a22e1727e6002eb9090b3182e96b8443852a65b9e0c78a6c"
+      },
+      "linked_card": {
+        "path": "inventory/evidence/contextual-controls-viewports/baseline-linked-card.json",
+        "sha256": "7e7e3e0feee9ae9dc083ad919e8a561e999b3827a6b4f59798c979dee9b782b7"
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "screenshots": {
+        "kanban-filter-1440.png": {
+          "path": "output/playwright/r5-contextual-controls/baseline/kanban-filter-1440.png",
+          "sha256": "5795a43467e5dd6901213e4188920ed6ffcfcb7c1e371527d822e7a59dfb6714"
+        },
+        "kanban-filter-390.png": {
+          "path": "output/playwright/r5-contextual-controls/baseline/kanban-filter-390.png",
+          "sha256": "8066dc2b1d9667fd41acfb1bd30084c0a18b28bf5c9c5c96936ce24172ec5732"
+        },
+        "mention-suggestions-1440.png": {
+          "path": "output/playwright/r5-contextual-controls/baseline/mention-suggestions-1440.png",
+          "sha256": "f8af65218162e0b276cb1a3f9056ff7a8c5ca64017a22589a4f8ad65c2cdb4ab"
+        },
+        "mention-suggestions-390.png": {
+          "path": "output/playwright/r5-contextual-controls/baseline/mention-suggestions-390.png",
+          "sha256": "44cbe59712acf77ce73afe94806ab1ce03c09e957c621fd6744e9c2786f7abe5"
+        }
+      }
+    },
+    "lite": {
+      "browser": {
+        "path": "inventory/evidence/contextual-controls-viewports/lite-browser.json",
+        "sha256": "03a631725087c222a07131f22fdb447beeb4e0277ea959289b29611ccb866b2f"
+      },
+      "readbacks": {
+        "path": "inventory/evidence/contextual-controls-viewports/lite-readbacks.json",
+        "sha256": "6cfa3e81eec46c46ca76e6d6b29898545c39c2679a21e922c549eaede919e84e"
+      },
+      "linked_card": {
+        "path": "inventory/evidence/contextual-controls-viewports/lite-linked-card.json",
+        "sha256": "dcfecee5d2c23f9f4a2bf7ea762f9567e80ee7eb2fdb1136ae9f04fd31758df5"
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+        "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+      },
+      "screenshots": {
+        "kanban-filter-1440.png": {
+          "path": "output/playwright/r5-contextual-controls/lite/kanban-filter-1440.png",
+          "sha256": "5a5f7df727a855db8139f069f17adb66a093d4dc6c3797d097898d147dabc171"
+        },
+        "kanban-filter-390.png": {
+          "path": "output/playwright/r5-contextual-controls/lite/kanban-filter-390.png",
+          "sha256": "fa3dd9c270a20e5042dca10c14509f0e61178c5419d8c55653a360d2c5685eb2"
+        },
+        "mention-suggestions-1440.png": {
+          "path": "output/playwright/r5-contextual-controls/lite/mention-suggestions-1440.png",
+          "sha256": "e8a647cb5c7e5323bd1814b3641ab377c2fdcc298ffa6b68eaa96181fae5e96b"
+        },
+        "mention-suggestions-390.png": {
+          "path": "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png",
+          "sha256": "7f1b88bd24d2b75e4378e9fd9ca06b5f40178cd9d47736d835efb9048706839b"
+        }
+      }
+    }
+  },
+  "visual_comparison": {
+    "kanban-filter-1440.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "changed_pixels": 3262,
+      "total_pixels": 1382400
+    },
+    "kanban-filter-390.png": {
+      "size": [
+        390,
+        844
+      ],
+      "changed_pixels": 477,
+      "total_pixels": 329160
+    },
+    "mention-suggestions-1440.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "changed_pixels": 63284,
+      "total_pixels": 1382400
+    },
+    "mention-suggestions-390.png": {
+      "size": [
+        390,
+        844
+      ],
+      "changed_pixels": 62738,
+      "total_pixels": 329160
+    }
+  }
+}
