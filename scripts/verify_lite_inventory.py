@@ -2485,6 +2485,59 @@ def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, rep
     return report["counts"]
 
 
+def verify_ui_renderer_inventory(ui: dict, captures: dict, overlays: dict, navigation: dict,
+                                 report: dict) -> dict:
+    require_fields("Tagged renderer inventory", report, {
+        "baseline_commit": captures["baseline_commit"], "typescript": overlays["typescript"],
+    })
+    declarations = report["declarations"]
+    screens = {item["declaration"] for item in navigation["navigation_captures"]}
+    overlay_roots = {item["declaration"] for section in ("overlays", "named_renderers", "inline_menus")
+                     for item in overlays[section]}
+    if not (screens | overlay_roots) <= declarations.keys():
+        raise ValueError("The tagged renderer inventory omits a screen or overlay")
+
+    counts = Counter({key: 0 for key in (
+        "screens", "overlays", "components", "with_primary_capture", "without_primary_capture",
+        "without_direct_screen_path", "missing_screen_capture", "missing_overlay_capture",
+    )})
+    for identity, renderer in declarations.items():
+        row = ui[identity]
+        role = "screen" if identity in screens else "overlay" if identity in overlay_roots else "component"
+        primary = captures["entries"].get(identity, {}).get("path")
+        require_fields(identity, renderer, {
+            "path": row["path"], "git_blob": row["git_blob"], "role": role, "primary_capture": primary,
+            "additional_capture_count": len(captures["additional_captures"].get(identity, ())),
+        })
+        location = renderer["first_jsx"]
+        if location["line"] < int(row["line"]) or location["column"] < 1 or renderer["jsx_sites"] < 1:
+            raise ValueError(f"Invalid JSX renderer source coordinate: {identity}")
+        for field, reverse in (("callers", "children"), ("children", "callers")):
+            edges = renderer[field]
+            if edges != sorted(set(edges)) or identity in edges or any(
+                neighbor not in declarations or identity not in declarations[neighbor][reverse]
+                for neighbor in edges
+            ):
+                raise ValueError(f"Invalid direct JSX {field} for {identity}")
+        counts[role + "s"] += 1
+        counts["with_primary_capture" if primary else "without_primary_capture"] += 1
+        if role != "component" and not primary:
+            counts[f"missing_{role}_capture"] += 1
+
+    reachable = set(screens)
+    pending = list(screens)
+    while pending:
+        novel = set(declarations[pending.pop()]["children"]) - reachable
+        reachable.update(novel)
+        pending.extend(novel)
+    same_ids("Tagged direct screen JSX paths", reachable, (
+        identity for identity, renderer in declarations.items() if renderer["direct_screen_path"]
+    ))
+    counts.update(renderers=len(declarations), without_direct_screen_path=len(declarations) - len(reachable))
+    require_fields("Tagged renderer counts", report["counts"], dict(counts))
+    return dict(counts)
+
+
 def ui_navigation_capture_map(root: Path, ui: dict, captures: dict, screenshots: dict, navigation: dict) -> dict:
     sources = {
         key: json.loads((root / captures["sources"][key]["report"]).read_bytes())
@@ -4277,8 +4330,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
     ui_catalog = document("ui-baseline-captures.json")
     ui_captures = verify_ui_captures(root, ui, ui_catalog)
+    overlay_catalog = document("r5-tagged-ui-overlays.json")
     ui_overlays = verify_ui_overlay_inventory(
-        root, ui, ui_catalog, document("r5-tagged-ui-overlays.json"), document("r5-ui-navigation-inventory.json"),
+        root, ui, ui_catalog, overlay_catalog, document("r5-ui-navigation-inventory.json"),
         verify_artifacts=verify_replay_artifacts,
     )
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
@@ -4288,6 +4342,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     if document("r5-ui-navigation-capture-map.json") != ui_navigation_captures:
         raise ValueError("The tagged navigation capture map differs from the canonical evidence")
+    ui_renderers = verify_ui_renderer_inventory(
+        ui, ui_catalog, overlay_catalog, ui_navigation_captures, document("r5-tagged-ui-renderers.json"),
+    )
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
         root, ui_screenshot_index["screenshots"], {"core": pinned, "community": pinned_community},
         verify_artifacts=verify_replay_artifacts,
@@ -4643,6 +4700,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "sdlc_rest_transition_bindings": rest_transition_replay,
             **ui_captures,
             "tagged_ui_overlays": ui_overlays,
+            "tagged_ui_renderers": ui_renderers,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
             "architecture_boundaries": architecture_boundaries,
             "card_impact_selection": card_impact_selection,

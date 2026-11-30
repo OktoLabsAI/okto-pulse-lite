@@ -118,7 +118,70 @@ function menuGuard(node) {
   return null;
 }
 
-function extract() {
+function rendererCoverage(jsx, checker, overlays, catalog) {
+  const navigation = JSON.parse(readFileSync(new URL('r5-ui-navigation-capture-map.json', inventory), 'utf8'));
+  if (navigation.baseline_commit !== catalog.baseline_commit) throw new Error('Renderer and navigation baselines differ');
+
+  const screenIds = new Set(navigation.navigation_captures.map(entry => entry.declaration));
+  const overlayIds = new Set([...overlays.overlays, ...overlays.named_renderers, ...overlays.inline_menus]
+    .map(entry => entry.declaration));
+  const renderers = new Map();
+  const identityByNode = new Map();
+  for (const { owner, identity, source, place } of jsx) {
+    if (owner) identityByNode.set(owner.node, identity);
+    if (!renderers.has(identity)) {
+      const role = screenIds.has(identity) ? 'screen' : overlayIds.has(identity) ? 'overlay' : 'component';
+      renderers.set(identity, {
+        path: source.path, git_blob: source.blob, first_jsx: place, role, jsx_sites: 0,
+        primary_capture: catalog.entries[identity]?.path ?? null,
+        additional_capture_count: catalog.additional_captures?.[identity]?.length ?? 0,
+        callers: new Set(), children: new Set(),
+      });
+    }
+    renderers.get(identity).jsx_sites += 1;
+  }
+  for (const { node, identity } of jsx) {
+    let symbol = checker.getSymbolAtLocation(node.tagName);
+    if (symbol?.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+    for (const declaration of symbol?.declarations ?? []) {
+      const target = identityByNode.get(declaration);
+      if (!target || target === identity) continue;
+      renderers.get(identity).children.add(target);
+      renderers.get(target).callers.add(identity);
+    }
+  }
+  for (const identity of [...screenIds, ...overlayIds]) {
+    if (!renderers.has(identity)) throw new Error('Missing tagged renderer ' + identity);
+  }
+  const reachable = new Set(screenIds);
+  for (const identity of reachable) {
+    for (const child of renderers.get(identity).children) reachable.add(child);
+  }
+  const counts = {
+    renderers: renderers.size, with_primary_capture: 0, without_primary_capture: 0,
+    screens: 0, overlays: 0, components: 0, without_direct_screen_path: 0,
+    missing_screen_capture: 0, missing_overlay_capture: 0,
+  };
+  const declarations = Object.fromEntries([...renderers].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
+    .map(([identity, { callers, children, ...renderer }]) => {
+      counts[renderer.role + 's'] += 1;
+      counts[renderer.primary_capture ? 'with_primary_capture' : 'without_primary_capture'] += 1;
+      if (renderer.role !== 'component' && !renderer.primary_capture) {
+        counts['missing_' + renderer.role + '_capture'] += 1;
+      }
+      const direct_screen_path = reachable.has(identity);
+      if (!direct_screen_path) counts.without_direct_screen_path += 1;
+      return [identity, { ...renderer, direct_screen_path,
+        callers: [...callers].sort(), children: [...children].sort() }];
+    }));
+  return {
+    baseline_commit: catalog.baseline_commit, typescript: ts.version,
+    scope: 'Declarations that own JSX in pinned Community application sources. Screens match the route and Board-tab inventory. Overlay roots match the overlay inventory. Direct JSX relations resolve in the tagged compiler program. Lazy loading, slots and native hosts can require separate review. Primary bindings record the captures explicitly tied to each declaration.',
+    counts, declarations,
+  };
+}
+
+function extract(includeRenderers) {
   const sourceCommit = git(['rev-parse', ref + '^{commit}'], { encoding: 'utf8' }).trim();
   const captureCatalog = JSON.parse(readFileSync(new URL('ui-baseline-captures.json', inventory), 'utf8'));
   if (captureCatalog.baseline_commit !== sourceCommit) throw new Error('Overlay and capture baselines differ');
@@ -168,7 +231,7 @@ function extract() {
         if (guard) {
           menuBranches.push({ ...surface, guard });
         }
-        jsx.push({ node, place, source, props, identity });
+        jsx.push({ node, place, source, props, identity, owner });
       }
       ts.forEachChild(node, child => visit(child, owner));
     }
@@ -208,21 +271,27 @@ function extract() {
       .map(surface => surface.declaration)).size,
     component_uses: renderers.reduce((sum, surface) => sum + surface.component_uses.length, 0),
   };
-  return {
+  const census = {
     baseline_commit: sourceCommit, typescript: ts.version,
     scope: 'Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Component call sites and declaration captures are source references. Branch behavior and names computed dynamically require runtime review.',
     counts, overlays, named_renderers: namedRenderers, inline_menus: menuBranches,
   };
+  return includeRenderers ? rendererCoverage(jsx, checker, census, captureCatalog) : census;
 }
 
-const [mode = '--verify', path = fileURLToPath(new URL('r5-tagged-ui-overlays.json', inventory))] = process.argv.slice(2);
-const current = extract();
-if (mode === '--output') {
+const [mode = '--verify', destination] = process.argv.slice(2);
+const forRenderers = mode === '--verify-renderers' || mode === '--output-renderers';
+const basename = forRenderers ? 'r5-tagged-ui-renderers.json' : 'r5-tagged-ui-overlays.json';
+const path = destination ?? fileURLToPath(new URL(basename, inventory));
+const current = extract(forRenderers);
+if (mode === '--output' || mode === '--output-renderers') {
   writeFileSync(path, JSON.stringify(current, null, 2) + '\n');
-} else if (mode === '--verify') {
+} else if (mode === '--verify' || mode === '--verify-renderers') {
   const recorded = JSON.parse(readFileSync(path, 'utf8'));
-  if (JSON.stringify(recorded) !== JSON.stringify(current)) throw new Error('Pinned UI overlay inventory differs from replay');
+  if (JSON.stringify(recorded) !== JSON.stringify(current)) {
+    throw new Error(forRenderers ? 'Pinned UI renderer inventory differs from replay' : 'Pinned UI overlay inventory differs from replay');
+  }
 } else {
-  throw new Error('Expected --output or --verify');
+  throw new Error('Expected --output, --verify, --output-renderers or --verify-renderers');
 }
 console.log(JSON.stringify(current.counts));

@@ -7,7 +7,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
-| A02 · Partial | The integrated audit reconciled 33,587 identities and 3,762 tagged frontend declarations. All 43 inventoried overlay renderers have captures. The four application routes and five Board tabs have paired desktop and mobile captures. The five tabs also have paired loading, error and empty captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Bind the remaining applicable UI states and reconcile outstanding domain and gate evidence. [Board stage states](inventory/r5-board-stage-states-verification.json) · [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
+| A02 · Partial | The integrated audit reconciled 33,587 identities and 3,762 tagged frontend declarations. The JSX renderer census identifies 526 declarations. All 43 inventoried overlay renderers have captures. The four application routes and five Board tabs have paired desktop and mobile captures. The five tabs also have paired loading, error and empty captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Bind the remaining applicable UI states and reconcile outstanding domain and gate evidence. [Tagged JSX renderers](inventory/r5-tagged-ui-renderers.json) · [Board stage states](inventory/r5-board-stage-states-verification.json) · [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel, and resolve the remaining functional gaps, including initial cognitive inventory availability. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files at `9ef65d8a`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
@@ -10136,3 +10136,27 @@ retry button remained visible. The browser tests left stage records
 empty, and SQLite integrity checks passed after restart. All 42
 focused frontend tests passed.
 [Installed stage states](inventory/r5-board-stage-states-verification.json).
+
+### Tagged JSX renderers and Graph Help
+
+The pinned compiler program resolves 526 declarations that own JSX.
+All nine route or Board-tab screens and 43 overlay renderers have
+direct captures. The catalog records 146 primary renderer bindings
+and lists 380 declarations without a dedicated binding. It resolves
+direct JSX paths from the screens to 467 renderers. The remaining
+59 are available for review through their imports, lazy loaders,
+component slots and hosts.
+The source replay rejected a report with one renderer omitted.
+[Tagged renderer inventory](inventory/r5-tagged-ui-renderers.json).
+
+In both installations, all five Graph Help topics had identical text
+and displayed schema version 0.7.0 at both widths. Escape closed Help
+and left the Graph open. The Lite dialog received focus on opening
+and returned it to the launcher on close. In the tagged replay, focus stayed outside Help on opening and away from the launcher on close. At 390 pixels, the available text width
+increased from 125 to 349 pixels with the Lite topic selector.
+The change is recorded under M13/K10/A62.
+
+Help interactions issued zero REST mutations. The disposable Board
+records stayed empty, SQLite passed integrity checks after restart,
+and all six focused tests passed.
+[Installed Graph Help comparison](inventory/r5-tagged-graph-help-pair.json).

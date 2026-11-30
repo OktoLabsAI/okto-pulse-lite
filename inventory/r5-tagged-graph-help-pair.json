@@ -1,0 +1,274 @@
+{
+  "scope": "Open Knowledge Graph Help in the installed tagged and Lite applications at desktop and mobile widths, visit its five topics, and dismiss it with Escape.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "authority": "M13/K10/A62",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "baseline": {
+      "browser": {
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "schema": "Schema version: 0.7.0",
+          "role": null,
+          "focusEntered": false,
+          "nativeSelect": false,
+          "contentWidths": {
+            "overview": 798,
+            "node-types": 798,
+            "connection-types": 798,
+            "consolidation-process": 798,
+            "how-to-explore": 798
+          },
+          "topicBodies": {
+            "overview": "What is the Knowledge Graph? The Knowledge Graph (KG) is the structural memory of your board. Every time you create or update an ideation, a refinement, a spec, a card, or a decision, a background pipeline consolidates that artifact into a graph of typed nodes connected by typed edges. You read the graph as a second view on top of your work — one that highlights dependencies, contradictions, supersedence chains, and coverage gaps that would be invisible in a flat list. Why bother? A flat kanban answers \"what's on my plate?\". The KG answers the harder questions: What covers this requirement? Which decisions are still active? Who depends on this card? What did we supersede in earlier work? The agent uses these queries via MCP tools. This screen exposes the same power to humans. Who is this for? The primary persona is a developer onboarding onto the project. The KG compresses weeks of \"please point me at the right file\" into a visual map of the work. PMs and stakeholders can also use it, but the information density is tuned for engineers. Start by exploring the Node Types and Connection Types sections below — they are the vocabulary you will see everywhere on the canvas.",
+            "node-types": "The graph carries 11 node types. Each one represents a different kind of artifact or claim on the board. The color + icon you see here match exactly what is drawn on the canvas and in the mini-map. ⚖️Decision An architectural or product decision recorded on the board. Captures the chosen option, the alternatives considered, and the rationale. Can be superseded by a newer Decision or revoked. ✓Criterion A measurable acceptance criterion used to validate a spec or card — the \"done line\" for a given concern. 🚫Constraint A hard boundary the solution must not cross (regulatory, compliance, performance, cost). Violating a Constraint is a blocker, not a trade-off. ❓Assumption A working assumption that is currently unverified. If it turns out to be false, the work that depends on it has to be revisited. 📋Requirement A functional or non-functional requirement. States what the system must do (or how well) without prescribing a specific implementation. 🏷️Entity A first-class domain object the product talks about — users, orders, invoices, sessions. Often surfaces in specs, contracts, and bug reports alike. 📡APIContract An HTTP/RPC contract definition: endpoint, request, response, error shape. The executable reference for integrating or regression-testing a service. 🧪TestScenario A Given/When/Then scenario that proves a requirement or business rule. Linked from cards to track \"implemented + verified\" status. 🐛Bug A defect found after work was accepted. Tracks expected vs observed behaviour, severity, and the originating task. 💡Learning A lesson distilled from shipping, operating, or debugging the system. Fuels the knowledge graph's long-term memory so mistakes are not repeated. ↔️Alternative An option that was considered but not chosen. Preserved alongside Decisions so future reviewers can see the full decision space, not just the winner.",
+            "connection-types": "The graph carries 16 connection types. Each one expresses a different semantic link between nodes — from strong ones like supersedes (hierarchical replacement) to soft ones like relates_to (shared topic). supersedes A new Decision replaces an earlier one. The older Decision stays in the graph (for audit) but is no longer active. contradicts Two nodes assert logically incompatible things. Surfaces in the Contradictions view so the team can reconcile or pick a winner. derives_from The target is the source's parent in the SDLC pipeline — a Spec derives_from a Refinement, a Refinement derives_from an Ideation. relates_to A soft semantic link without hierarchy. Use when two artifacts share a topic or theme but neither depends on the other. mentions Extracted reference: node A explicitly talks about node B (by id, title, or entity name) in its content, but has no stronger relationship. depends_on A needs B to be in place before it can be worked on or trusted. Used for cards, decisions, requirements — the core blocker relation. violates An association with a requirement, criterion or constraint. Origin proxies are inferred: they do not establish a confirmed violation, a shared cause, or a delivery gate. implements A Component, Card, or Spec concretises a Requirement or Decision — the \"this code closes that promise\" edge. tests A TestScenario exercises a Requirement, Business Rule, or API Contract. Key edge for coverage reporting. validates A successful validation run vouches for the target node. Similar to `tests` but aimed at gate outcomes rather than scenarios. precedes A prerequisite Spec must be satisfied before the dependent Spec can start execution. Projected from the authoritative Spec dependency DAG. supports Agent-attested Code Evidence supports a structured Spec entity. The link is projected from accepted Pulse records. overlaps Two Implementation Targets affect an overlapping submitted path or symbol resolution. belongs_to Hierarchy backbone linking KG nodes to their parent artifact or grouping entity. originates_from A Bug points to the entity or card where the defect originated. Used for lineage and root-cause tracing from bug reports. covered_by A Bug is covered by a regression test card or TestScenario, making the defect visible in coverage and revalidation flows.",
+            "consolidation-process": "Every artifact on the board becomes a KG node through a 5-step pipeline. Nothing is written synchronously in the request thread — the heavy work happens in the background, so creating a card or updating a spec stays fast. 1. Event A write to any SDLC artifact (ideation, refinement, spec, card, decision) publishes a domain event on the same transaction. If the write commits, the event is durably persisted; if it rolls back, no event fires. This is the outbox pattern — no chance of a silent split between what the board says and what the graph eventually shows. 2. Queue Events are processed automatically in the background. Health reports aggregate queue status and delays when available. 3. Worker A background worker claims a batch from the queue. It resolves the artifact's current content, computes a content hash, and skips the consolidation entirely if the hash matches a previously-committed version — this is what makes retry cheap and safe. 4. Embeddings Textual fields (title, content, summary) are embedded via a local sentence-transformer model (default: all-MiniLM-L6-v2, 384 dimensions). The embeddings power the similarity-based queries — \"find cards like this one\", \"what supersedes decision X\", semantic search in Global Discovery. The vector index is an HNSW inside the local graph database, so nothing leaves the machine. 5. Graph (Okto Grafx) Finally the worker writes typed nodes and edges to an Okto Grafx graph database. Existing nodes are updated (not duplicated) when the content hash changes, and supersedence chains keep the full history queryable. Once this step commits, the new state is visible on the canvas the next time the page refreshes or the live-events indicator fires. When something goes wrong Open Health to see availability and limitations when knowledge is unavailable. Graph availability does not change the status of your work or satisfy delivery requirements.",
+            "how-to-explore": "The KG screen is a read-only visual query tool — you cannot mutate the graph here, only see it and ask questions of it. Node type filter The Node Types list on the left sidebar is a checkbox per type. Hide a type to declutter (e.g. hide Assumption nodes to focus on Decisions). The heading shows the current page size (not the total in the board). Edge type chips The Edge Types row below has one colored pill per connection type. Click to toggle. Active pills carry a ✓ prefix and a ring so the \"all on\" default is visually distinct from \"I disabled some\". Relevance slider Each node has a relevance_score in [0, 1]. The slider filters out anything below the threshold. Below the slider sits a mini-histogram of the distribution — it is a diagnostic, not just decoration. If all bars are stacked in one bucket, the consolidation pipeline is not yet producing variable scores and the filter will not meaningfully change what you see. Search A substring match across node titles and content. Pairs well with the relevance slider for \"what high-importance nodes mention 'SSO'?\". Canvas + minimap + drill-down The canvas drags, zooms, and auto-fits when you load more pages. Hover a node briefly (500 ms) to see a tooltip; single-click to open the side preview; double-click to open the full detail modal. The mini-map in the corner is faithful to the canvas' current viewport and is pannable. Sidebar collapse The sidebar itself can be collapsed (right-arrow icon in its header). Use this when you want the canvas to take the whole screen. The state is persisted to localStorage so your preference survives reloads. Beyond the canvas Product views and diagnostics: Global Discovery — semantic search across boards you can access. Audit Log — every consolidation session the worker committed, with counts of nodes/edges added or superseded. Privacy — deletion of Board KG data with the dedicated erasure permission. Health — availability, aggregate signals, and limitations, from the main menu."
+          },
+          "graphStayed": true,
+          "focusReturned": false,
+          "writes": []
+        },
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "schema": "Schema version: 0.7.0",
+          "role": null,
+          "focusEntered": false,
+          "nativeSelect": false,
+          "contentWidths": {
+            "overview": 125,
+            "node-types": 125,
+            "connection-types": 125,
+            "consolidation-process": 125,
+            "how-to-explore": 125
+          },
+          "topicBodies": {
+            "overview": "What is the Knowledge Graph? The Knowledge Graph (KG) is the structural memory of your board. Every time you create or update an ideation, a refinement, a spec, a card, or a decision, a background pipeline consolidates that artifact into a graph of typed nodes connected by typed edges. You read the graph as a second view on top of your work — one that highlights dependencies, contradictions, supersedence chains, and coverage gaps that would be invisible in a flat list. Why bother? A flat kanban answers \"what's on my plate?\". The KG answers the harder questions: What covers this requirement? Which decisions are still active? Who depends on this card? What did we supersede in earlier work? The agent uses these queries via MCP tools. This screen exposes the same power to humans. Who is this for? The primary persona is a developer onboarding onto the project. The KG compresses weeks of \"please point me at the right file\" into a visual map of the work. PMs and stakeholders can also use it, but the information density is tuned for engineers. Start by exploring the Node Types and Connection Types sections below — they are the vocabulary you will see everywhere on the canvas.",
+            "node-types": "The graph carries 11 node types. Each one represents a different kind of artifact or claim on the board. The color + icon you see here match exactly what is drawn on the canvas and in the mini-map. ⚖️Decision An architectural or product decision recorded on the board. Captures the chosen option, the alternatives considered, and the rationale. Can be superseded by a newer Decision or revoked. ✓Criterion A measurable acceptance criterion used to validate a spec or card — the \"done line\" for a given concern. 🚫Constraint A hard boundary the solution must not cross (regulatory, compliance, performance, cost). Violating a Constraint is a blocker, not a trade-off. ❓Assumption A working assumption that is currently unverified. If it turns out to be false, the work that depends on it has to be revisited. 📋Requirement A functional or non-functional requirement. States what the system must do (or how well) without prescribing a specific implementation. 🏷️Entity A first-class domain object the product talks about — users, orders, invoices, sessions. Often surfaces in specs, contracts, and bug reports alike. 📡APIContract An HTTP/RPC contract definition: endpoint, request, response, error shape. The executable reference for integrating or regression-testing a service. 🧪TestScenario A Given/When/Then scenario that proves a requirement or business rule. Linked from cards to track \"implemented + verified\" status. 🐛Bug A defect found after work was accepted. Tracks expected vs observed behaviour, severity, and the originating task. 💡Learning A lesson distilled from shipping, operating, or debugging the system. Fuels the knowledge graph's long-term memory so mistakes are not repeated. ↔️Alternative An option that was considered but not chosen. Preserved alongside Decisions so future reviewers can see the full decision space, not just the winner.",
+            "connection-types": "The graph carries 16 connection types. Each one expresses a different semantic link between nodes — from strong ones like supersedes (hierarchical replacement) to soft ones like relates_to (shared topic). supersedes A new Decision replaces an earlier one. The older Decision stays in the graph (for audit) but is no longer active. contradicts Two nodes assert logically incompatible things. Surfaces in the Contradictions view so the team can reconcile or pick a winner. derives_from The target is the source's parent in the SDLC pipeline — a Spec derives_from a Refinement, a Refinement derives_from an Ideation. relates_to A soft semantic link without hierarchy. Use when two artifacts share a topic or theme but neither depends on the other. mentions Extracted reference: node A explicitly talks about node B (by id, title, or entity name) in its content, but has no stronger relationship. depends_on A needs B to be in place before it can be worked on or trusted. Used for cards, decisions, requirements — the core blocker relation. violates An association with a requirement, criterion or constraint. Origin proxies are inferred: they do not establish a confirmed violation, a shared cause, or a delivery gate. implements A Component, Card, or Spec concretises a Requirement or Decision — the \"this code closes that promise\" edge. tests A TestScenario exercises a Requirement, Business Rule, or API Contract. Key edge for coverage reporting. validates A successful validation run vouches for the target node. Similar to `tests` but aimed at gate outcomes rather than scenarios. precedes A prerequisite Spec must be satisfied before the dependent Spec can start execution. Projected from the authoritative Spec dependency DAG. supports Agent-attested Code Evidence supports a structured Spec entity. The link is projected from accepted Pulse records. overlaps Two Implementation Targets affect an overlapping submitted path or symbol resolution. belongs_to Hierarchy backbone linking KG nodes to their parent artifact or grouping entity. originates_from A Bug points to the entity or card where the defect originated. Used for lineage and root-cause tracing from bug reports. covered_by A Bug is covered by a regression test card or TestScenario, making the defect visible in coverage and revalidation flows.",
+            "consolidation-process": "Every artifact on the board becomes a KG node through a 5-step pipeline. Nothing is written synchronously in the request thread — the heavy work happens in the background, so creating a card or updating a spec stays fast. 1. Event A write to any SDLC artifact (ideation, refinement, spec, card, decision) publishes a domain event on the same transaction. If the write commits, the event is durably persisted; if it rolls back, no event fires. This is the outbox pattern — no chance of a silent split between what the board says and what the graph eventually shows. 2. Queue Events are processed automatically in the background. Health reports aggregate queue status and delays when available. 3. Worker A background worker claims a batch from the queue. It resolves the artifact's current content, computes a content hash, and skips the consolidation entirely if the hash matches a previously-committed version — this is what makes retry cheap and safe. 4. Embeddings Textual fields (title, content, summary) are embedded via a local sentence-transformer model (default: all-MiniLM-L6-v2, 384 dimensions). The embeddings power the similarity-based queries — \"find cards like this one\", \"what supersedes decision X\", semantic search in Global Discovery. The vector index is an HNSW inside the local graph database, so nothing leaves the machine. 5. Graph (Okto Grafx) Finally the worker writes typed nodes and edges to an Okto Grafx graph database. Existing nodes are updated (not duplicated) when the content hash changes, and supersedence chains keep the full history queryable. Once this step commits, the new state is visible on the canvas the next time the page refreshes or the live-events indicator fires. When something goes wrong Open Health to see availability and limitations when knowledge is unavailable. Graph availability does not change the status of your work or satisfy delivery requirements.",
+            "how-to-explore": "The KG screen is a read-only visual query tool — you cannot mutate the graph here, only see it and ask questions of it. Node type filter The Node Types list on the left sidebar is a checkbox per type. Hide a type to declutter (e.g. hide Assumption nodes to focus on Decisions). The heading shows the current page size (not the total in the board). Edge type chips The Edge Types row below has one colored pill per connection type. Click to toggle. Active pills carry a ✓ prefix and a ring so the \"all on\" default is visually distinct from \"I disabled some\". Relevance slider Each node has a relevance_score in [0, 1]. The slider filters out anything below the threshold. Below the slider sits a mini-histogram of the distribution — it is a diagnostic, not just decoration. If all bars are stacked in one bucket, the consolidation pipeline is not yet producing variable scores and the filter will not meaningfully change what you see. Search A substring match across node titles and content. Pairs well with the relevance slider for \"what high-importance nodes mention 'SSO'?\". Canvas + minimap + drill-down The canvas drags, zooms, and auto-fits when you load more pages. Hover a node briefly (500 ms) to see a tooltip; single-click to open the side preview; double-click to open the full detail modal. The mini-map in the corner is faithful to the canvas' current viewport and is pannable. Sidebar collapse The sidebar itself can be collapsed (right-arrow icon in its header). Use this when you want the canvas to take the whole screen. The state is persisted to localStorage so your preference survives reloads. Beyond the canvas Product views and diagnostics: Global Discovery — semantic search across boards you can access. Audit Log — every consolidation session the worker committed, with counts of nodes/edges added or superseded. Privacy — deletion of Board KG data with the dedicated erasure permission. Health — availability, aggregate signals, and limitations, from the main menu."
+          },
+          "graphStayed": true,
+          "focusReturned": false,
+          "writes": []
+        }
+      },
+      "screenshots": {
+        "desktop": {
+          "overview": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-overview.png",
+            "sha256": "ab52fdc2aba20918b79b532c671c35fb3c76ef30a7d4cae696817e415b89b3d5",
+            "width": 1440,
+            "height": 960
+          },
+          "connection-types": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-connection-types.png",
+            "sha256": "52cff36b560bee326c1e65eb92c1389caef8667f3d6b94164c5d06adc238d467",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "overview": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-overview.png",
+            "sha256": "31c34869d3ed9d450947da6654d639183ecfdc0fb08557a651c0e3b53cc5c9d0",
+            "width": 390,
+            "height": 844
+          },
+          "connection-types": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-connection-types.png",
+            "sha256": "6812338bf5337e5ddd0d8ee470f24896f60fe61b2ec191c0ff1de54fd15468ee",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/tagged-graph-help-pair/baseline/browser.js",
+          "sha256": "92cec6c3732d38f7a29ffd5ca3963e9961a14def0e27cebc5e32c193588dcfb4"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/tagged-graph-help-pair/baseline/browser.log",
+          "sha256": "22fe098f449c7c7ba9a72f4b09c8dcc1b4f60351700ed416382f25598d0fd857"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/tagged-graph-help-pair/baseline/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/tagged-graph-help-pair/baseline/observed.json",
+          "sha256": "7ca2cc1b7086b1c2f1f34b9386c46f41a1f2628ee8dd5ac049df1d9820a5ca0e"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/tagged-graph-help-pair/baseline/server.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    "lite": {
+      "browser": {
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "schema": "Schema version: 0.7.0",
+          "role": "dialog",
+          "focusEntered": true,
+          "nativeSelect": false,
+          "contentWidths": {
+            "overview": 798,
+            "node-types": 798,
+            "connection-types": 798,
+            "consolidation-process": 798,
+            "how-to-explore": 798
+          },
+          "topicBodies": {
+            "overview": "What is the Knowledge Graph? The Knowledge Graph (KG) is the structural memory of your board. Every time you create or update an ideation, a refinement, a spec, a card, or a decision, a background pipeline consolidates that artifact into a graph of typed nodes connected by typed edges. You read the graph as a second view on top of your work — one that highlights dependencies, contradictions, supersedence chains, and coverage gaps that would be invisible in a flat list. Why bother? A flat kanban answers \"what's on my plate?\". The KG answers the harder questions: What covers this requirement? Which decisions are still active? Who depends on this card? What did we supersede in earlier work? The agent uses these queries via MCP tools. This screen exposes the same power to humans. Who is this for? The primary persona is a developer onboarding onto the project. The KG compresses weeks of \"please point me at the right file\" into a visual map of the work. PMs and stakeholders can also use it, but the information density is tuned for engineers. Start by exploring the Node Types and Connection Types sections below — they are the vocabulary you will see everywhere on the canvas.",
+            "node-types": "The graph carries 11 node types. Each one represents a different kind of artifact or claim on the board. The color + icon you see here match exactly what is drawn on the canvas and in the mini-map. ⚖️Decision An architectural or product decision recorded on the board. Captures the chosen option, the alternatives considered, and the rationale. Can be superseded by a newer Decision or revoked. ✓Criterion A measurable acceptance criterion used to validate a spec or card — the \"done line\" for a given concern. 🚫Constraint A hard boundary the solution must not cross (regulatory, compliance, performance, cost). Violating a Constraint is a blocker, not a trade-off. ❓Assumption A working assumption that is currently unverified. If it turns out to be false, the work that depends on it has to be revisited. 📋Requirement A functional or non-functional requirement. States what the system must do (or how well) without prescribing a specific implementation. 🏷️Entity A first-class domain object the product talks about — users, orders, invoices, sessions. Often surfaces in specs, contracts, and bug reports alike. 📡APIContract An HTTP/RPC contract definition: endpoint, request, response, error shape. The executable reference for integrating or regression-testing a service. 🧪TestScenario A Given/When/Then scenario that proves a requirement or business rule. Linked from cards to track \"implemented + verified\" status. 🐛Bug A defect found after work was accepted. Tracks expected vs observed behaviour, severity, and the originating task. 💡Learning A lesson distilled from shipping, operating, or debugging the system. Fuels the knowledge graph's long-term memory so mistakes are not repeated. ↔️Alternative An option that was considered but not chosen. Preserved alongside Decisions so future reviewers can see the full decision space, not just the winner.",
+            "connection-types": "The graph carries 16 connection types. Each one expresses a different semantic link between nodes — from strong ones like supersedes (hierarchical replacement) to soft ones like relates_to (shared topic). supersedes A new Decision replaces an earlier one. The older Decision stays in the graph (for audit) but is no longer active. contradicts Two nodes assert logically incompatible things. Surfaces in the Contradictions view so the team can reconcile or pick a winner. derives_from The target is the source's parent in the SDLC pipeline — a Spec derives_from a Refinement, a Refinement derives_from an Ideation. relates_to A soft semantic link without hierarchy. Use when two artifacts share a topic or theme but neither depends on the other. mentions Extracted reference: node A explicitly talks about node B (by id, title, or entity name) in its content, but has no stronger relationship. depends_on A needs B to be in place before it can be worked on or trusted. Used for cards, decisions, requirements — the core blocker relation. violates An association with a requirement, criterion or constraint. Origin proxies are inferred: they do not establish a confirmed violation, a shared cause, or a delivery gate. implements A Component, Card, or Spec concretises a Requirement or Decision — the \"this code closes that promise\" edge. tests A TestScenario exercises a Requirement, Business Rule, or API Contract. Key edge for coverage reporting. validates A successful validation run vouches for the target node. Similar to `tests` but aimed at gate outcomes rather than scenarios. precedes A prerequisite Spec must be satisfied before the dependent Spec can start execution. Projected from the authoritative Spec dependency DAG. supports Agent-attested Code Evidence supports a structured Spec entity. The link is projected from accepted Pulse records. overlaps Two Implementation Targets affect an overlapping submitted path or symbol resolution. belongs_to Hierarchy backbone linking KG nodes to their parent artifact or grouping entity. originates_from A Bug points to the entity or card where the defect originated. Used for lineage and root-cause tracing from bug reports. covered_by A Bug is covered by a regression test card or TestScenario, making the defect visible in coverage and revalidation flows.",
+            "consolidation-process": "Every artifact on the board becomes a KG node through a 5-step pipeline. Nothing is written synchronously in the request thread — the heavy work happens in the background, so creating a card or updating a spec stays fast. 1. Event A write to any SDLC artifact (ideation, refinement, spec, card, decision) publishes a domain event on the same transaction. If the write commits, the event is durably persisted; if it rolls back, no event fires. This is the outbox pattern — no chance of a silent split between what the board says and what the graph eventually shows. 2. Queue Events are processed automatically in the background. Health reports aggregate queue status and delays when available. 3. Worker A background worker claims a batch from the queue. It resolves the artifact's current content, computes a content hash, and skips the consolidation entirely if the hash matches a previously-committed version — this is what makes retry cheap and safe. 4. Embeddings Textual fields (title, content, summary) are embedded via a local sentence-transformer model (default: all-MiniLM-L6-v2, 384 dimensions). The embeddings power the similarity-based queries — \"find cards like this one\", \"what supersedes decision X\", semantic search in Global Discovery. The vector index is an HNSW inside the local graph database, so nothing leaves the machine. 5. Graph (Okto Grafx) Finally the worker writes typed nodes and edges to an Okto Grafx graph database. Existing nodes are updated (not duplicated) when the content hash changes, and supersedence chains keep the full history queryable. Once this step commits, the new state is visible on the canvas the next time the page refreshes or the live-events indicator fires. When something goes wrong Open Health to see availability and limitations when knowledge is unavailable. Graph availability does not change the status of your work or satisfy delivery requirements.",
+            "how-to-explore": "The KG screen is a read-only visual query tool — you cannot mutate the graph here, only see it and ask questions of it. Node type filter The Node Types list on the left sidebar is a checkbox per type. Hide a type to declutter (e.g. hide Assumption nodes to focus on Decisions). The heading shows the current page size (not the total in the board). Edge type chips The Edge Types row below has one colored pill per connection type. Click to toggle. Active pills carry a ✓ prefix and a ring so the \"all on\" default is visually distinct from \"I disabled some\". Relevance slider Each node has a relevance_score in [0, 1]. The slider filters out anything below the threshold. Below the slider sits a mini-histogram of the distribution — it is a diagnostic, not just decoration. If all bars are stacked in one bucket, the consolidation pipeline is not yet producing variable scores and the filter will not meaningfully change what you see. Search A substring match across node titles and content. Pairs well with the relevance slider for \"what high-importance nodes mention 'SSO'?\". Canvas + minimap + drill-down The canvas drags, zooms, and auto-fits when you load more pages. Hover a node briefly (500 ms) to see a tooltip; single-click to open the side preview; double-click to open the full detail modal. The mini-map in the corner is faithful to the canvas' current viewport and is pannable. Sidebar collapse The sidebar itself can be collapsed (right-arrow icon in its header). Use this when you want the canvas to take the whole screen. The state is persisted to localStorage so your preference survives reloads. Beyond the canvas Product views and diagnostics: Global Discovery — semantic search across boards you can access. Audit Log — every consolidation session the worker committed, with counts of nodes/edges added or superseded. Privacy — deletion of Board KG data with the dedicated erasure permission. Health — availability, aggregate signals, and limitations, from the main menu."
+          },
+          "graphStayed": true,
+          "focusReturned": true,
+          "writes": []
+        },
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "schema": "Schema version: 0.7.0",
+          "role": "dialog",
+          "focusEntered": true,
+          "nativeSelect": true,
+          "contentWidths": {
+            "overview": 349,
+            "node-types": 349,
+            "connection-types": 349,
+            "consolidation-process": 349,
+            "how-to-explore": 349
+          },
+          "topicBodies": {
+            "overview": "What is the Knowledge Graph? The Knowledge Graph (KG) is the structural memory of your board. Every time you create or update an ideation, a refinement, a spec, a card, or a decision, a background pipeline consolidates that artifact into a graph of typed nodes connected by typed edges. You read the graph as a second view on top of your work — one that highlights dependencies, contradictions, supersedence chains, and coverage gaps that would be invisible in a flat list. Why bother? A flat kanban answers \"what's on my plate?\". The KG answers the harder questions: What covers this requirement? Which decisions are still active? Who depends on this card? What did we supersede in earlier work? The agent uses these queries via MCP tools. This screen exposes the same power to humans. Who is this for? The primary persona is a developer onboarding onto the project. The KG compresses weeks of \"please point me at the right file\" into a visual map of the work. PMs and stakeholders can also use it, but the information density is tuned for engineers. Start by exploring the Node Types and Connection Types sections below — they are the vocabulary you will see everywhere on the canvas.",
+            "node-types": "The graph carries 11 node types. Each one represents a different kind of artifact or claim on the board. The color + icon you see here match exactly what is drawn on the canvas and in the mini-map. ⚖️Decision An architectural or product decision recorded on the board. Captures the chosen option, the alternatives considered, and the rationale. Can be superseded by a newer Decision or revoked. ✓Criterion A measurable acceptance criterion used to validate a spec or card — the \"done line\" for a given concern. 🚫Constraint A hard boundary the solution must not cross (regulatory, compliance, performance, cost). Violating a Constraint is a blocker, not a trade-off. ❓Assumption A working assumption that is currently unverified. If it turns out to be false, the work that depends on it has to be revisited. 📋Requirement A functional or non-functional requirement. States what the system must do (or how well) without prescribing a specific implementation. 🏷️Entity A first-class domain object the product talks about — users, orders, invoices, sessions. Often surfaces in specs, contracts, and bug reports alike. 📡APIContract An HTTP/RPC contract definition: endpoint, request, response, error shape. The executable reference for integrating or regression-testing a service. 🧪TestScenario A Given/When/Then scenario that proves a requirement or business rule. Linked from cards to track \"implemented + verified\" status. 🐛Bug A defect found after work was accepted. Tracks expected vs observed behaviour, severity, and the originating task. 💡Learning A lesson distilled from shipping, operating, or debugging the system. Fuels the knowledge graph's long-term memory so mistakes are not repeated. ↔️Alternative An option that was considered but not chosen. Preserved alongside Decisions so future reviewers can see the full decision space, not just the winner.",
+            "connection-types": "The graph carries 16 connection types. Each one expresses a different semantic link between nodes — from strong ones like supersedes (hierarchical replacement) to soft ones like relates_to (shared topic). supersedes A new Decision replaces an earlier one. The older Decision stays in the graph (for audit) but is no longer active. contradicts Two nodes assert logically incompatible things. Surfaces in the Contradictions view so the team can reconcile or pick a winner. derives_from The target is the source's parent in the SDLC pipeline — a Spec derives_from a Refinement, a Refinement derives_from an Ideation. relates_to A soft semantic link without hierarchy. Use when two artifacts share a topic or theme but neither depends on the other. mentions Extracted reference: node A explicitly talks about node B (by id, title, or entity name) in its content, but has no stronger relationship. depends_on A needs B to be in place before it can be worked on or trusted. Used for cards, decisions, requirements — the core blocker relation. violates An association with a requirement, criterion or constraint. Origin proxies are inferred: they do not establish a confirmed violation, a shared cause, or a delivery gate. implements A Component, Card, or Spec concretises a Requirement or Decision — the \"this code closes that promise\" edge. tests A TestScenario exercises a Requirement, Business Rule, or API Contract. Key edge for coverage reporting. validates A successful validation run vouches for the target node. Similar to `tests` but aimed at gate outcomes rather than scenarios. precedes A prerequisite Spec must be satisfied before the dependent Spec can start execution. Projected from the authoritative Spec dependency DAG. supports Agent-attested Code Evidence supports a structured Spec entity. The link is projected from accepted Pulse records. overlaps Two Implementation Targets affect an overlapping submitted path or symbol resolution. belongs_to Hierarchy backbone linking KG nodes to their parent artifact or grouping entity. originates_from A Bug points to the entity or card where the defect originated. Used for lineage and root-cause tracing from bug reports. covered_by A Bug is covered by a regression test card or TestScenario, making the defect visible in coverage and revalidation flows.",
+            "consolidation-process": "Every artifact on the board becomes a KG node through a 5-step pipeline. Nothing is written synchronously in the request thread — the heavy work happens in the background, so creating a card or updating a spec stays fast. 1. Event A write to any SDLC artifact (ideation, refinement, spec, card, decision) publishes a domain event on the same transaction. If the write commits, the event is durably persisted; if it rolls back, no event fires. This is the outbox pattern — no chance of a silent split between what the board says and what the graph eventually shows. 2. Queue Events are processed automatically in the background. Health reports aggregate queue status and delays when available. 3. Worker A background worker claims a batch from the queue. It resolves the artifact's current content, computes a content hash, and skips the consolidation entirely if the hash matches a previously-committed version — this is what makes retry cheap and safe. 4. Embeddings Textual fields (title, content, summary) are embedded via a local sentence-transformer model (default: all-MiniLM-L6-v2, 384 dimensions). The embeddings power the similarity-based queries — \"find cards like this one\", \"what supersedes decision X\", semantic search in Global Discovery. The vector index is an HNSW inside the local graph database, so nothing leaves the machine. 5. Graph (Okto Grafx) Finally the worker writes typed nodes and edges to an Okto Grafx graph database. Existing nodes are updated (not duplicated) when the content hash changes, and supersedence chains keep the full history queryable. Once this step commits, the new state is visible on the canvas the next time the page refreshes or the live-events indicator fires. When something goes wrong Open Health to see availability and limitations when knowledge is unavailable. Graph availability does not change the status of your work or satisfy delivery requirements.",
+            "how-to-explore": "The KG screen is a read-only visual query tool — you cannot mutate the graph here, only see it and ask questions of it. Node type filter The Node Types list on the left sidebar is a checkbox per type. Hide a type to declutter (e.g. hide Assumption nodes to focus on Decisions). The heading shows the current page size (not the total in the board). Edge type chips The Edge Types row below has one colored pill per connection type. Click to toggle. Active pills carry a ✓ prefix and a ring so the \"all on\" default is visually distinct from \"I disabled some\". Relevance slider Each node has a relevance_score in [0, 1]. The slider filters out anything below the threshold. Below the slider sits a mini-histogram of the distribution — it is a diagnostic, not just decoration. If all bars are stacked in one bucket, the consolidation pipeline is not yet producing variable scores and the filter will not meaningfully change what you see. Search A substring match across node titles and content. Pairs well with the relevance slider for \"what high-importance nodes mention 'SSO'?\". Canvas + minimap + drill-down The canvas drags, zooms, and auto-fits when you load more pages. Hover a node briefly (500 ms) to see a tooltip; single-click to open the side preview; double-click to open the full detail modal. The mini-map in the corner is faithful to the canvas' current viewport and is pannable. Sidebar collapse The sidebar itself can be collapsed (right-arrow icon in its header). Use this when you want the canvas to take the whole screen. The state is persisted to localStorage so your preference survives reloads. Beyond the canvas Product views and diagnostics: Global Discovery — semantic search across boards you can access. Audit Log — every consolidation session the worker committed, with counts of nodes/edges added or superseded. Privacy — deletion of Board KG data with the dedicated erasure permission. Health — availability, aggregate signals, and limitations, from the main menu."
+          },
+          "graphStayed": true,
+          "focusReturned": true,
+          "writes": []
+        }
+      },
+      "screenshots": {
+        "desktop": {
+          "overview": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/lite/desktop-overview.png",
+            "sha256": "ab52fdc2aba20918b79b532c671c35fb3c76ef30a7d4cae696817e415b89b3d5",
+            "width": 1440,
+            "height": 960
+          },
+          "connection-types": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/lite/desktop-connection-types.png",
+            "sha256": "52cff36b560bee326c1e65eb92c1389caef8667f3d6b94164c5d06adc238d467",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "overview": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/lite/mobile-overview.png",
+            "sha256": "1e0ac1e78f0c605010d5d5be8601bb5cd230d9dfcf3fb32b4b33871bbbc16359",
+            "width": 390,
+            "height": 844
+          },
+          "connection-types": {
+            "path": "output/playwright/r5-tagged-graph-help-pair/lite/mobile-connection-types.png",
+            "sha256": "11312a2897308a3e53fcb3e50530b3b5d02c97ff0369f8e9c8d0e026ebb75275",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+        "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/tagged-graph-help-pair/lite/browser.js",
+          "sha256": "9383649e44771caee74c720a5d74e09a8af98448489862385d530a647aa9c86b"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/tagged-graph-help-pair/lite/browser.log",
+          "sha256": "907807ddd34cfc7aee48bfb4e4e510c9ef2cfeb05d5866ac6de9374345bdabe9"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/tagged-graph-help-pair/lite/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/tagged-graph-help-pair/lite/observed.json",
+          "sha256": "62acb1cc3c3c357d24bf69e643fd02e28f2f2a4fa987b0bb4ceee49e8bbc1156"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/tagged-graph-help-pair/lite/server.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    }
+  },
+  "comparison": {
+    "identical_topic_text_per_viewport": 5,
+    "desktop_overview_width": {
+      "baseline": 798,
+      "lite": 798
+    },
+    "mobile_overview_width": {
+      "baseline": 125,
+      "lite": 349
+    }
+  },
+  "focused_tests": {
+    "passed": 6,
+    "files": 2,
+    "log": {
+      "path": "inventory/evidence/tagged-graph-help-pair/vitest.log",
+      "sha256": "1ee6e8d3869f4c65a6a0df29a2b38ada292913c5ad137b4ea6a58724b53f5311"
+    },
+    "exit": {
+      "path": "inventory/evidence/tagged-graph-help-pair/vitest.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/tagged-graph-help-pair/fixture.py",
+    "sha256": "79b219d5db7020117c6361bd25019dacf0634731f9744a38f6c8dd65882d3ca8"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "edition": "lite",
+  "board": "8078b4d4-7f8c-4ee2-a8af-902a54d1c80f",
+  "sqlite_integrity": "ok",
+  "phase_counts": {
+    "before_browser": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0
+    },
+    "after_browser": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0
+    },
+    "after_restart": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0
+    }
+  },
+  "original_stores_used": false
+}

@@ -1533,6 +1533,18 @@
       "output/playwright/r5-board-stage-states/lite/mobile-tasks-empty.png",
       "output/playwright/r5-board-stage-states/lite/mobile-tasks-error.png",
       "output/playwright/r5-board-stage-states/lite/mobile-tasks-loading.png"
+    ],
+    "output/playwright/r5-tagged-graph-help-pair/baseline": [
+      "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-connection-types.png",
+      "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-overview.png",
+      "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-connection-types.png",
+      "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-overview.png"
+    ],
+    "output/playwright/r5-tagged-graph-help-pair/lite": [
+      "output/playwright/r5-tagged-graph-help-pair/lite/desktop-connection-types.png",
+      "output/playwright/r5-tagged-graph-help-pair/lite/desktop-overview.png",
+      "output/playwright/r5-tagged-graph-help-pair/lite/mobile-connection-types.png",
+      "output/playwright/r5-tagged-graph-help-pair/lite/mobile-overview.png"
     ]
   },
   "screenshots": {
@@ -7270,6 +7282,46 @@
       "width": 390,
       "height": 844,
       "sha256": "843da682707672f07f4959dc3b061a04a94b1a29f504448ccc03845c8bf61507"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-overview.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "ab52fdc2aba20918b79b532c671c35fb3c76ef30a7d4cae696817e415b89b3d5"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-connection-types.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "52cff36b560bee326c1e65eb92c1389caef8667f3d6b94164c5d06adc238d467"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-overview.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "31c34869d3ed9d450947da6654d639183ecfdc0fb08557a651c0e3b53cc5c9d0"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-connection-types.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "6812338bf5337e5ddd0d8ee470f24896f60fe61b2ec191c0ff1de54fd15468ee"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/lite/desktop-overview.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "ab52fdc2aba20918b79b532c671c35fb3c76ef30a7d4cae696817e415b89b3d5"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/lite/desktop-connection-types.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "52cff36b560bee326c1e65eb92c1389caef8667f3d6b94164c5d06adc238d467"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/lite/mobile-overview.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "1e0ac1e78f0c605010d5d5be8601bb5cd230d9dfcf3fb32b4b33871bbbc16359"
+    },
+    "output/playwright/r5-tagged-graph-help-pair/lite/mobile-connection-types.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "11312a2897308a3e53fcb3e50530b3b5d02c97ff0369f8e9c8d0e026ebb75275"
     }
   }
 }

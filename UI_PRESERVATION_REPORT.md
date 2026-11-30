@@ -1425,3 +1425,14 @@ renderers, the shared loader and paginator, and the empty Kanban column.
 [Tagged captures](output/playwright/r5-board-stage-states/baseline) ·
 [Lite captures](output/playwright/r5-board-stage-states/lite) ·
 [Installed comparison](inventory/r5-board-stage-states-verification.json).
+
+### Knowledge Graph Help topics
+
+The desktop and mobile pairs show Overview and Connection Types.
+Both editions expose the same five topic bodies and display schema
+version 0.7.0. The Lite dialog uses a topic selector at 390 pixels,
+where the available text width grows from 125 to 349 pixels. The
+replay also records the Lite dialog's focus entry and restoration.
+[Tagged captures](output/playwright/r5-tagged-graph-help-pair/baseline) ·
+[Lite captures](output/playwright/r5-tagged-graph-help-pair/lite) ·
+[Installed comparison](inventory/r5-tagged-graph-help-pair.json).

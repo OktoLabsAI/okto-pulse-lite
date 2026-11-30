@@ -189,6 +189,10 @@
     "board_stage_states": {
       "report": "inventory/r5-board-stage-states-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "installed_tagged_graph_help": {
+      "report": "inventory/r5-tagged-graph-help-pair.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -5483,6 +5487,36 @@
         "source": "board_stage_states",
         "path_pointer": "/editions/baseline/screenshots/mobile/specs/loading/path",
         "sha256_pointer": "/editions/baseline/screenshots/mobile/specs/loading/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25": [
+      {
+        "view": "Desktop Graph Help overview",
+        "source": "installed_tagged_graph_help",
+        "path": "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-overview.png",
+        "path_pointer": "/editions/baseline/screenshots/desktop/overview/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/overview/sha256"
+      },
+      {
+        "view": "Desktop Graph Help connection-types",
+        "source": "installed_tagged_graph_help",
+        "path": "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-connection-types.png",
+        "path_pointer": "/editions/baseline/screenshots/desktop/connection-types/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop/connection-types/sha256"
+      },
+      {
+        "view": "Mobile Graph Help overview",
+        "source": "installed_tagged_graph_help",
+        "path": "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-overview.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile/overview/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/overview/sha256"
+      },
+      {
+        "view": "Mobile Graph Help connection-types",
+        "source": "installed_tagged_graph_help",
+        "path": "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-connection-types.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile/connection-types/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/connection-types/sha256"
       }
     ]
   }
