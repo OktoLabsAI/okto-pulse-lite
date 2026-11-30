@@ -1602,13 +1602,17 @@
       "output/playwright/r5-contextual-controls/baseline/kanban-filter-1440.png",
       "output/playwright/r5-contextual-controls/baseline/kanban-filter-390.png",
       "output/playwright/r5-contextual-controls/baseline/mention-suggestions-1440.png",
-      "output/playwright/r5-contextual-controls/baseline/mention-suggestions-390.png"
+      "output/playwright/r5-contextual-controls/baseline/mention-suggestions-390.png",
+      "output/playwright/r5-contextual-controls/baseline/connection-panel-1440.png",
+      "output/playwright/r5-contextual-controls/baseline/connection-panel-390.png"
     ],
     "output/playwright/r5-contextual-controls/lite": [
       "output/playwright/r5-contextual-controls/lite/kanban-filter-1440.png",
       "output/playwright/r5-contextual-controls/lite/kanban-filter-390.png",
       "output/playwright/r5-contextual-controls/lite/mention-suggestions-1440.png",
-      "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png"
+      "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png",
+      "output/playwright/r5-contextual-controls/lite/connection-panel-1440.png",
+      "output/playwright/r5-contextual-controls/lite/connection-panel-390.png"
     ]
   },
   "screenshots": {
@@ -7604,6 +7608,26 @@
     },
     "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png": {
       "sha256": "7f1b88bd24d2b75e4378e9fd9ca06b5f40178cd9d47736d835efb9048706839b",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-contextual-controls/baseline/connection-panel-1440.png": {
+      "sha256": "a516678c4992a1d56f8ef2e04d4ebcd95961195b584b4510f4aa2bcee2a7fb97",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-contextual-controls/baseline/connection-panel-390.png": {
+      "sha256": "2b80cbbe6f72d420540456b3af701589101023d0bf2adbdea8ec54de39421645",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-contextual-controls/lite/connection-panel-1440.png": {
+      "sha256": "dec0fcd6f9b23b33802ec34685d560bb8c3cb58a5d76f76b04b3fb9c73cd9d9b",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-contextual-controls/lite/connection-panel-390.png": {
+      "sha256": "1a1acc2563b21ebc03b6fb4d1bb7771a71eb06e5d2017c7f9bd2ec09571aa5db",
       "width": 390,
       "height": 844
     }

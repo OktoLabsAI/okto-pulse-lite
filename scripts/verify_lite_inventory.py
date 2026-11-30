@@ -2623,6 +2623,89 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
     }
 
 
+def verify_contextual_frames(root: Path, evidence: dict, frames: dict) -> None:
+    for edition, witnesses in evidence["editions"].items():
+        same_ids(f"{edition} contextual screenshots", frames, witnesses["screenshots"])
+        for name, image in witnesses["screenshots"].items():
+            raw = verify_file(root, image).read_bytes()
+            if raw[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR" or list(unpack(">II", raw[16:24])) != frames[name]:
+                raise ValueError(f"Invalid contextual screenshot dimensions for {edition} {name}")
+    same_ids("Contextual screenshot comparison", frames, evidence["visual_comparison"])
+    for name, comparison in evidence["visual_comparison"].items():
+        width, height = frames[name]
+        require_fields(name, comparison, {"size": [width, height], "total_pixels": width * height})
+        if not 0 <= comparison["changed_pixels"] <= comparison["total_pixels"]:
+            raise ValueError(f"Contextual screenshot pixel count exceeds frame size: {name}")
+
+
+def verify_architecture_connection_panel(root: Path, evidence: dict, site: str, viewports: dict) -> dict:
+    panel = evidence["architecture_connection"]
+    require_fields("Architecture connection panel", panel, {"site": site, "original_stores_used": False})
+    verify_file(root, panel["fixture_runner"])
+    verify_file(root, panel["browser_driver"])
+    same_ids("Architecture connection panel editions", evidence["editions"], panel["editions"])
+    frames = {f"connection-panel-{width}.png": [width, height] for width, height in viewports.values()}
+    verify_contextual_frames(root, panel, frames)
+
+    writes = [{"method": "PATCH", "path": "/api/v1/architecture/{id}"}] * len(viewports)
+    stored_by_edition = {}
+    overflow_by_edition = {}
+    for edition, witnesses in panel["editions"].items():
+        require_fields(edition, witnesses, {"installation": evidence["editions"][edition]["installation"]})
+        verify_file(root, witnesses["installation"])
+        browser = json.loads(verify_file(root, witnesses["browser"]).read_bytes())
+        store = json.loads(verify_file(root, witnesses["readbacks"]).read_bytes())
+        require_fields(edition, browser, {"writes": writes})
+        require_fields(edition, store, {
+            "edition": edition, "original_stores_used": False, "sqlite_integrity": "ok",
+        })
+        if store["restart"] != store["after"]:
+            raise ValueError(f"Saved architecture connection differs after restart for {edition}")
+        if not browser["browserVersion"] or len(browser["runs"]) != len(viewports):
+            raise ValueError(f"Missing architecture connection browser cases for {edition}")
+        for phase in ("before", "after"):
+            same_ids(f"{edition} architecture connection {phase} readbacks",
+                     (name.title() for name in viewports), store[phase])
+        interface = [store["interface_id"]]
+        overflow = {}
+        for (viewport, (width, height)), run in zip(viewports.items(), browser["runs"], strict=True):
+            before, saved = (store[phase][viewport.title()] for phase in ("before", "after"))
+            require_fields(edition, run, {
+                "width": width, "height": height, "selectedBy": "pointer" if viewport == "desktop" else "enter",
+                "interfaceSelected": True, "connectionType": "elbow", "versionGuard": before["version"],
+                "status": 200,
+            })
+            if before["interfaces"] != interface or {"connectionType", "linkedInterfaceIds"} & before["connection"].keys():
+                raise ValueError(f"Architecture connection fixture starts with recorded edits for {edition}")
+            expected = {**before, "version": before["version"] + 1, "connection": {
+                **before["connection"], "connectionType": "elbow", "linkedInterfaceIds": interface,
+            }}
+            if saved != expected:
+                raise ValueError(f"Architecture connection save did not preserve unrelated fields for {edition} {viewport}")
+            panel_bounds, selector = run["panelBounds"], run["selectorBounds"]
+            if not (panel_bounds["x"] >= 0 and panel_bounds["width"] > 0
+                    and 0 <= panel_bounds["y"] < panel_bounds["y"] + panel_bounds["height"] <= height):
+                raise ValueError(f"Invalid architecture connection panel bounds for {edition} {viewport}")
+            overflow[viewport] = max(0, panel_bounds["x"] + panel_bounds["width"] - width)
+            if not (0 <= selector["x"] < selector["x"] + selector["width"] <= width
+                    and 0 <= selector["y"] < selector["y"] + selector["height"] <= height):
+                raise ValueError(f"Architecture connection selector is outside the viewport for {edition} {viewport}")
+        overflow_by_edition[edition] = overflow
+        stored_by_edition[edition] = {
+            viewport: {key: value for key, value in readback.items() if key != "diagram"}
+            for viewport, readback in store["after"].items()
+        }
+    if stored_by_edition["baseline"] != stored_by_edition["lite"]:
+        raise ValueError("Stored architecture connections differ between editions")
+    expected_overflow = {edition: dict.fromkeys(viewports, pixels) for edition, pixels in (("baseline", 15), ("lite", 0))}
+    if overflow_by_edition != expected_overflow:
+        raise ValueError("Recorded architecture connection panel overflow differs")
+    return {
+        "architecture_connection_capture_pairs": len(frames),
+        "architecture_connection_persisted_edits": len(writes) * len(panel["editions"]),
+    }
+
+
 def verify_contextual_controls(root: Path, ui: dict, tagged: dict, controls: list[dict]) -> dict:
     kinds = {row["kind"]: row for row in controls}
     same_ids("Tagged contextual controls", ("architecture-connection", "mention-suggestions", "spec-filter"),
@@ -2688,20 +2771,15 @@ def verify_contextual_controls(root: Path, ui: dict, tagged: dict, controls: lis
             } for width, height in viewports.values()],
         })
         browser_results[edition] = observed
-        same_ids(f"{edition} contextual screenshots", frames, witnesses["screenshots"])
-        for name, image in witnesses["screenshots"].items():
-            raw = verify_file(root, image).read_bytes()
-            if raw[:8] != b"\x89PNG\r\n\x1a\n" or list(unpack(">II", raw[16:24])) != frames[name]:
-                raise ValueError(f"Invalid contextual screenshot dimensions for {edition} {name}")
     if browser_results["baseline"] != browser_results["lite"]:
         raise ValueError("Contextual control observations differ between editions")
-    same_ids("Contextual screenshot comparison", frames, evidence["visual_comparison"])
-    for name, comparison in evidence["visual_comparison"].items():
-        width, height = frames[name]
-        require_fields(name, comparison, {"size": [width, height], "total_pixels": width * height})
-        if not 0 <= comparison["changed_pixels"] <= comparison["total_pixels"]:
-            raise ValueError(f"Contextual screenshot pixel count exceeds frame size: {name}")
-    return {"contextual_source_sites": len(controls), "contextual_capture_pairs": len(frames)}
+    verify_contextual_frames(root, evidence, frames)
+    architecture = verify_architecture_connection_panel(root, evidence, kinds["architecture-connection"]["id"], viewports)
+    return {
+        "contextual_source_sites": len(controls),
+        "contextual_capture_pairs": len(frames) + architecture["architecture_connection_capture_pairs"],
+        **architecture,
+    }
 
 
 def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, report: dict, navigation: dict,

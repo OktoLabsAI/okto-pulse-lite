@@ -1386,13 +1386,18 @@ visible above each editor and moved its form lower in the viewport.
 [Lite captures](output/playwright/r5-spec-planning-editors/lite) ·
 [Installed comparison](inventory/r5-spec-planning-editors-verification.json).
 
-### Contextual Spec filter and mention suggestions
+### Contextual controls on Tasks, in Spec Q&A and in Architecture
 
 The installed editions preserved the Spec filter on Tasks and the
 mention suggestions in Spec Q&A at both viewport sizes. Both let the
 operator select and clear the linked Spec using the keyboard. Escape
 left the Spec filter open. In Q&A, Escape closed the suggestion and
 Enter inserted the selected mention while retaining input focus.
+The Architecture connection panel opened from the arrow at both
+viewport sizes. Both editions stored the interface link and the Curved
+type after a version-checked save and restart. The tagged panel extended
+15 pixels past the right edge at each width. The Lite panel fit and
+kept the native connection controls.
 [Tagged frames](output/playwright/r5-contextual-controls/baseline) ·
 [Lite frames](output/playwright/r5-contextual-controls/lite) ·
 [Paired replay](inventory/r5-contextual-controls-viewports.json).

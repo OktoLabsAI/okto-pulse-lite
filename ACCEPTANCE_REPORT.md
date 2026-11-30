@@ -10360,6 +10360,15 @@ inserted the mention without submitting the question.
 
 Both disposable stores preserved the records after restart. The eight
 captures show the control in context, including the Lite Reference Gate
-banner above Spec Q&A. The Architecture connection panel has a tagged
-source binding and awaits this paired capture. A02 and A62 remain partial.
+banner above Spec Q&A.
+
+The Architecture connection panel was also captured in both editions at
+1440 and 390 pixels. The operator selected the connection, linked the
+Storage API interface and changed Direct to Curved. All four native PATCH
+requests returned 200, increased the design version by one and preserved
+the unrelated diagram elements. Both edits persisted after restart in
+each edition. The tagged panel extended 15 pixels beyond the right
+edge at both widths. The Lite panel fit within the viewport and the
+connection type control was visible in all four cases. A02, A04 and A62
+remain partial across the wider inventory, behavior and navigation.
 [Contextual controls replay](inventory/r5-contextual-controls-viewports.json).

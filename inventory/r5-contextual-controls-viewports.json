@@ -1,5 +1,5 @@
 {
-  "scope": "Installed tagged Community and Lite Kanban Spec filtering and Spec Q&A mention suggestions.",
+  "scope": "Installed tagged Community and Lite Kanban Spec filtering, Spec Q&A mention suggestions and Architecture connection editing.",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
   "original_stores_used": false,
@@ -136,6 +136,86 @@
       ],
       "changed_pixels": 62738,
       "total_pixels": 329160
+    }
+  },
+  "architecture_connection": {
+    "site": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:1327:13",
+    "original_stores_used": false,
+    "fixture_runner": {
+      "path": "inventory/evidence/contextual-controls-viewports/architecture-connection/fixture.py",
+      "sha256": "8b0115483203ef06191821caf322ac90adb1d34397f2eb05949b6f847a725003"
+    },
+    "browser_driver": {
+      "path": "inventory/evidence/contextual-controls-viewports/architecture-connection/browser.js",
+      "sha256": "062ee394e9662d98f3c4eb3b3badad7e0fddd22fa812f8a47d0540fee758e233"
+    },
+    "editions": {
+      "baseline": {
+        "browser": {
+          "path": "inventory/evidence/contextual-controls-viewports/architecture-connection/baseline-browser.json",
+          "sha256": "a354d52b8a6108338c19d083b3f3f061ba057ced662374f560badf1847a474f3"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/contextual-controls-viewports/architecture-connection/baseline-readbacks.json",
+          "sha256": "9f4ca801f8cc14c1435389b9bf6c042d72f97e51bbf64e337c5b2aa8e180c7eb"
+        },
+        "screenshots": {
+          "connection-panel-1440.png": {
+            "path": "output/playwright/r5-contextual-controls/baseline/connection-panel-1440.png",
+            "sha256": "a516678c4992a1d56f8ef2e04d4ebcd95961195b584b4510f4aa2bcee2a7fb97"
+          },
+          "connection-panel-390.png": {
+            "path": "output/playwright/r5-contextual-controls/baseline/connection-panel-390.png",
+            "sha256": "2b80cbbe6f72d420540456b3af701589101023d0bf2adbdea8ec54de39421645"
+          }
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "browser": {
+          "path": "inventory/evidence/contextual-controls-viewports/architecture-connection/lite-browser.json",
+          "sha256": "e9e614e003bdb1eb82c71f1f4f11e5f673aba79ea555a233958120e1f901e06c"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/contextual-controls-viewports/architecture-connection/lite-readbacks.json",
+          "sha256": "162e6d3c7a27ad923d8ff5f93596a75182a75684bc773f1881cfb67c0e9a0752"
+        },
+        "screenshots": {
+          "connection-panel-1440.png": {
+            "path": "output/playwright/r5-contextual-controls/lite/connection-panel-1440.png",
+            "sha256": "dec0fcd6f9b23b33802ec34685d560bb8c3cb58a5d76f76b04b3fb9c73cd9d9b"
+          },
+          "connection-panel-390.png": {
+            "path": "output/playwright/r5-contextual-controls/lite/connection-panel-390.png",
+            "sha256": "1a1acc2563b21ebc03b6fb4d1bb7771a71eb06e5d2017c7f9bd2ec09571aa5db"
+          }
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+          "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+        }
+      }
+    },
+    "visual_comparison": {
+      "connection-panel-1440.png": {
+        "size": [
+          1440,
+          960
+        ],
+        "changed_pixels": 74631,
+        "total_pixels": 1382400
+      },
+      "connection-panel-390.png": {
+        "size": [
+          390,
+          844
+        ],
+        "changed_pixels": 70027,
+        "total_pixels": 329160
+      }
     }
   }
 }
