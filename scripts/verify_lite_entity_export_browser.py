@@ -6,6 +6,7 @@ import re
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
+from verify_lite_a16_gate_coverage import verify_policy_lite_install
 from verify_lite_standard_followups import require, verify_file
 
 
@@ -63,8 +64,12 @@ def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
     editions = {"tagged", "lite"}
     require(set(report["browser"]) == set(report["screenshots"]) == editions,
             "Entity Export requires both installed editions")
+    fresh = report.get("qualified_replay")
+    if fresh:
+        require(set(fresh["editions"]) == editions, "Entity Export replay must cover both installed editions")
     outcomes = {}
     for edition, capture in report["browser"].items():
+        replay = fresh["editions"][edition] if fresh else None
         runs = capture["runs"]
         require(capture["subject_state_unchanged"]
                 and capture["provenance"]["original_stores_used"] is False
@@ -88,7 +93,8 @@ def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
                     f"Entity Export {edition} lost a native browser or download checkpoint")
             outcomes[edition].append(row)
             if verify_artifacts:
-                evidence = report["downloads"][edition][f"{row['entity']}-{row['width']}"]
+                downloads = replay["downloads"] if replay else report["downloads"][edition]
+                evidence = downloads[f"{row['entity']}-{row['width']}"]
                 raw = verify_file(root, evidence).read_bytes()
                 require(f"Export audit {row['entity'].capitalize()}".encode() in raw
                         and text.encode() in raw and evidence["path"].endswith(extension)
@@ -96,7 +102,18 @@ def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
                              (b"<!doctype html" in raw.lower() and b"<script" not in raw.lower())),
                         f"Downloaded Entity Export contents differ for {edition}")
         if verify_artifacts:
-            require(json.loads(verify_file(root, report["captures"][edition]).read_bytes()) == capture,
+            expected_capture = capture
+            observed = report["captures"][edition]
+            if replay:
+                observed = replay["observed"]
+                if edition == "lite":
+                    provenance = {**capture["provenance"], "artifacts": {"lite": fresh["lite"]["wheel"]}}
+                    expected_capture = {**capture, "provenance": provenance}
+                require(verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Entity Export replay exited unsuccessfully for {edition}")
+                verify_file(root, replay["log"])
+                require(len(replay["downloads"]) == len(runs), f"Entity Export download count changed for {edition}")
+            require(json.loads(verify_file(root, observed).read_bytes()) == expected_capture,
                     f"Raw Entity Export observations differ for {edition}")
             for image in report["screenshots"][edition].values():
                 verify_file(root, image)
@@ -109,9 +126,24 @@ def verify_entity_export_browser(root, ui, entries, *, verify_artifacts):
                     and row["pixels_total"] == row["viewport"][0] * row["viewport"][1] for row in comparison["pairs"]),
             "Entity Export visual comparison omitted a viewport or a measured capture")
     if verify_artifacts:
-        for witness in (report["lite_wheel"], *report["tagged_wheels"].values(), *report["runners"]):
+        tests = report["vitest"]
+        if fresh:
+            verify_policy_lite_install(root, report["lite_source_commit"], fresh["lite"])
+            verify_file(root, fresh["local_runner"])
+            verify_file(root, fresh["helper"])
+            tests = fresh["vitest"]
+            require(not git("diff", "--name-only", report["lite_source_commit"], tests["source_commit"], "--",
+                            "frontend/src/components/export", "frontend/src/lib/entity-export",
+                            "frontend/vitest.config.ts"),
+                    "Entity Export tests differ from the qualified source")
+            require(verify_file(root, tests["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    "Entity Export focused tests exited unsuccessfully")
+            verify_file(root, tests["log"])
+        else:
+            verify_file(root, report["lite_wheel"])
+        for witness in (*report["tagged_wheels"].values(), *report["runners"]):
             verify_file(root, witness)
-        testcases = ElementTree.parse(verify_file(root, report["vitest"]["junit"])).findall(".//testcase")
+        testcases = ElementTree.parse(verify_file(root, tests["junit"])).findall(".//testcase")
         require(len(testcases) == report["vitest"]["passed"] == 21
                 and all(child.tag not in {"failure", "error", "skipped"} for case in testcases for child in case),
                 "Entity Export focused tests did not all pass")
