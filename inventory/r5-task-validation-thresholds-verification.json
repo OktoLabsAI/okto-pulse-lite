@@ -294,5 +294,50 @@
       }
     ],
     "archive_path": "dist/historical/7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "independent_numeric_limits_replay": {
+    "scope": "Save one stricter bound on each of three Boards and keep one inclusive control. Apply the native validation after restart. Restore equality, restart again, and verify the historical snapshots and new tasks.",
+    "fixture": "Seven disposable Cards entered Validation in offline fixtures. The replay corrected the setup session and recorded native policy heads.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runners": {
+      "board_setup": {
+        "path": "inventory/evidence/task-thresholds-independent-restart/task-thresholds.py",
+        "sha256": "397208740d36189decbaffbcf782ebbd4758e10c6af29df08b79e47010afd714"
+      },
+      "replay": {
+        "path": "inventory/evidence/task-thresholds-independent-restart/resume-thresholds.py",
+        "sha256": "37d0ffbcc77b80aac845371e8a983e301eed983e773f70c8dc8970617dd0954c"
+      }
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/tagged.json.gz",
+          "sha256": "2e71e81756eb468458d804bfc79fcac6dea88f37c3d8265d848b2ba29760d478"
+        },
+        "terminal": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/tagged-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/lite.json.gz",
+          "sha256": "074f452f899c3302c1598430e314d6f38b7dbc116b6a6749a995c8da75ac3592"
+        },
+        "terminal": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/lite-installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

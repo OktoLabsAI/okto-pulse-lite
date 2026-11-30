@@ -5531,6 +5531,15 @@ for Task validation. The field-by-field resolver returned the same result
 for all 65,536 combinations tested against the pinned Core and the installed
 Lite wheel. The earlier installed replay also tested outcomes at the exact
 threshold and confirmed that different Board policies survived restart.
+
+The current paired REST replay changed one limit per Board. Each edition
+rejected the same scores with exactly one violation for confidence,
+completeness or drift. The inclusive control reached Done. After restoring
+the limits and restarting again, three fresh Tasks reached Done with the
+same scores and the prior rejection records kept their original limits.
+Repeated validation requests returned the existing assessments. The Tasks
+were prepared in Validation on disposable stores, and no additional
+completion gate fired in this replay.
 [Installed Task validation](inventory/r5-task-validation-thresholds-verification.json).
 
 The scenario evidence gate covers writes for automated, failed and passed

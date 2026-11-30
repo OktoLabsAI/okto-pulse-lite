@@ -575,6 +575,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
+    numeric_thresholds = verify_independent_task_thresholds(root, gates, entries)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     impact_evidence = verify_impact_evidence_restart(root, gates, entries)
     checklist_receipt = verify_paired_checklist_receipt(
@@ -598,6 +599,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "test_card_required_coverage_restart": test_card_coverage,
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
+            "independent_task_validation_thresholds": numeric_thresholds,
             "scenario_board_policies": scenario_policies,
             "impact_evidence_restart": impact_evidence,
             "bug_regression_threshold": bug_threshold,
@@ -1442,6 +1444,75 @@ def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
             expected.update(status="in_progress", blocker="scope_progress_incomplete", pending=["card_without_scenarios"])
         require(completed == expected, f"Unexpected native Task completion under {origin}")
     return summary
+
+
+def verify_numeric_task_result(result, card, board, scores, bounds, violation):
+    validation = result["validation"]
+    expected_card = "rejected" if violation else "done"
+    require(validation["card_id"] == card and validation["board_id"] == board
+            and {field: validation[field] for field in scores} == scores
+            and validation["expected_subject_version"] == result["before_subject_version"]
+            and validation["resolved_thresholds"] == {
+                **bounds, "required": True, "resolved_from": "board",
+                "resolved_sources": dict.fromkeys(("required", *bounds), "board"),
+            }
+            and validation["threshold_violations"] == ([violation] if violation else [])
+            and validation["validation_outcome"] == ("failed" if violation else "success")
+            and validation["completion_outcome"] == ("rejected" if violation else "completed")
+            and validation["card_status"] == result["persisted_status"] == expected_card
+            and validation["completion_gate_failures"] == [] and validation["replayed"] is False,
+            "The native Task result did not apply only the saved numeric limits")
+
+
+def verify_independent_task_thresholds(root, gates, entries):
+    equal = {"min_confidence": 88, "min_completeness": 90, "max_drift": 20}
+    stricter = {"min_confidence": (89, "confidence 88 < min 89"),
+                "min_completeness": (91, "completeness 90 < min 91"),
+                "max_drift": (19, "drift 20 > max 19")}
+    scores = {"confidence": 88, "estimated_completeness": 90, "estimated_drift": 20}
+    scope = {GATE_PREFIX + "task_validation_thresholds", *(SETTING_PREFIX + field for field in equal)}
+    require(all(TASK_VALIDATION in gates[key]["test_evidence"].split("; ") and TASK_VALIDATION in entries[key]["evidence"]
+                for key in scope), "Independent Task limits are missing their Board and gate inventory links")
+    replay = read_json(root / TASK_VALIDATION)["independent_numeric_limits_replay"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"] and replay["editions"].keys() == {"tagged", "lite"}
+            and replay["runners"].keys() == {"board_setup", "replay"}, "Unexpected Task threshold installation")
+    for proof in replay["runners"].values():
+        verify_file(root, proof)
+    labels = {*stricter, "control"}
+    for edition, trial in replay["editions"].items():
+        installation = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, trial["terminal"]).read_text().strip() == "0"
+                and verify_file(root, trial["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
+                f"The {edition} numeric Task replay did not finish on its qualified wheel")
+        record = json.loads(gzip.decompress(verify_file(root, trial["observed"]).read_bytes()))
+        boards, cards = (record["fixtures"][name] for name in ("boards", "cards"))
+        require(record["edition"] == edition and record["original_stores_used"] is False
+                and record["fixture_seeded_offline"] and record["sqlite_integrity"] == "ok"
+                and record["scores"] == scores and boards.keys() == cards.keys() == labels
+                and len(set(boards.values())) == 4 and len({card for cases in cards.values() for card in cases.values()}) == 7
+                and record["restored"].keys() == stricter.keys(),
+                f"The {edition} numeric Task replay used unexpected sources or fixtures")
+        for label in labels:
+            before = record["after_first_restart"][label]
+            saved = record["saved_options"][label]
+            bounds = {**equal, label: stricter[label][0]} if label in stricter else equal
+            require({key: before[key] for key in saved} == saved and before["require_task_validation"] is True
+                    and {key: before[key] for key in equal} == bounds
+                    and record["restored_policy"][label] == record["after_second_restart"][label] == {**before, **equal},
+                    f"The {edition} {label} limits changed on restart or modified an unrelated setting")
+            initial = record["initial"][label]
+            initial_card = cards[label]["initial"]
+            violation = stricter[label][1] if label in stricter else None
+            verify_numeric_task_result(initial, initial_card, boards[label], scores, bounds, violation)
+            require(record["old_history"][label] == {
+                "card_id": initial_card, "total": 1, "validations": [initial["validation"]],
+            }, f"The {edition} {label} assessment history changed when restoring the threshold")
+            if label in stricter:
+                verify_numeric_task_result(record["restored"][label], cards[label]["restored"],
+                                           boards[label], scores, equal, None)
+    return {"isolated_limits": len(stricter), "failing_assessments_per_edition": 3,
+            "completed_tasks_per_edition": 4, "restarts_per_edition": 2}
 
 
 def verify_task_validation_switch(root, gates, entries, *, verify_artifacts):
