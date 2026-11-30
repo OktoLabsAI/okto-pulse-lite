@@ -1,17 +1,20 @@
 """Bind the installed release candidates to their preservation audits."""
 
 from collections import Counter
+from gzip import open as open_gzip
 from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import re
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from compare_lite_rest_contracts import canonical, compare
 from lite_baseline_inventory import BASELINES, git
 from verify_lite_agent_guidance import CHANGED as GUIDANCE_AUTHORITIES, CLIPBOARD_REPORT, compare_backend
 from verify_lite_frontend_test_qualification import (
-    passing_cases, reconcile_case_timeouts, records, verify_terminal_log,
+    passing_cases, passing_report, reconcile_case_timeouts, records,
+    verify_frontend_collection_replay, verify_terminal_log,
 )
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_lineage_keyboard import FILES as LINEAGE_FILES, NODE_REPORT, REPORT as LINEAGE_REPORT
@@ -247,6 +250,41 @@ def verify_current_installed_preservation(root, matrix, acceptance, *, verify_ar
     return metrics
 
 
+def verify_current_release_frontend(root, frontend, previous, input_commit):
+    if replay := frontend.get("replay"):
+        inputs = ("frontend", "frontend/package-lock.json", "tests/fixtures/guideline_revision_editor_contract.json")
+        require(replay["source_commit"] == input_commit and replay["git_inputs"] == {
+            path: git("rev-parse", f"{input_commit}:{path}").decode().strip() for path in inputs
+        }, "The current frontend replay has different source files or dependencies")
+        junit = verify_file(root, replay["junit"])
+        with open_gzip(junit, "rb") as stream:
+            files, cases = passing_report(ElementTree.parse(stream).getroot(), junit)
+        verify_terminal_log(verify_file(root, replay["log"]), len(files), cases.total())
+        require(verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "The complete frontend replay did not pass")
+    else:
+        isolated = frontend["isolated_replay"]
+        files, cases, reconciled = reconcile_case_timeouts(
+            verify_file(root, frontend["junit"]), verify_file(root, isolated["junit"]),
+        )
+        verify_terminal_log(verify_file(root, isolated["log"]), 1, reconciled["isolated_passes"])
+        log = verify_file(root, frontend["log"]).read_text(encoding="utf-8-sig")
+        require(reconciled == frontend["timeouts"] and all(
+            re.findall(r"^[ \t]*" + label + r"[ \t]+(.+)$", log, flags=re.MULTILINE)
+            == [f"1 failed | {total - 1} passed ({total})"]
+            for label, total in (("Test Files", len(files)), ("Tests", cases.total()))
+        ), "The concurrent frontend timeout did not reconcile with the isolated replay")
+    previous_tests = previous["frontend"]["unit_tests"]
+    if collection := previous_tests.get("collection_recheck"):
+        old_files, old_cases = verify_frontend_collection_replay(root, collection["lite"], previous["wheel_source_commit"])
+    else:
+        old_files, old_cases = passing_cases(verify_file(root, previous_tests["current_evidence"]))
+    require(files == old_files and len(files) == frontend["files"] and cases.total() == frontend["passed_cases"]
+            and records(old_cases - cases) == frontend["previous_cases_missing"]
+            and records(cases - old_cases) == frontend["new_cases"],
+            "The full current frontend run has a missing or unreviewed case")
+
+
 def verify_current_release_delta(root, matrix, *, verify_artifacts):
     report = read(root / REPORT)
     previous = read(root / PREVIOUS)
@@ -296,24 +334,7 @@ def verify_current_release_delta(root, matrix, *, verify_artifacts):
     if verify_artifacts:
         before, after = (verify_file(root, report[key]) for key in ("previous_wheel", "current_wheel"))
         require(report["backend_payload"] == compare_wheels(before, after), "Current wheel byte comparison differs")
-        isolated = frontend["isolated_replay"]
-        isolated_junit = verify_file(root, isolated["junit"])
-        current_files, current_cases, reconciled = reconcile_case_timeouts(
-            verify_file(root, frontend["junit"]), isolated_junit,
-        )
-        verify_terminal_log(verify_file(root, isolated["log"]), 1, reconciled["isolated_passes"])
-        log = verify_file(root, frontend["log"]).read_text(encoding="utf-8-sig")
-        require(reconciled == timeout and all(
-            re.findall(rf"^[ \t]*{label}[ \t]+(.+)$", log, flags=re.MULTILINE)
-            == [f"1 failed | {total - 1} passed ({total})"]
-            for label, total in (("Test Files", len(current_files)), ("Tests", current_cases.total()))
-        ), "The concurrent frontend timeout did not reconcile with the isolated replay")
-        old_files, old_cases = passing_cases(verify_file(root, previous["frontend"]["unit_tests"]["current_evidence"]))
-        require(current_files == old_files and len(current_files) == frontend["files"]
-                and current_cases.total() == frontend["passed_cases"]
-                and records(old_cases - current_cases) == frontend["previous_cases_missing"]
-                and records(current_cases - old_cases) == frontend["new_cases"],
-                "The full current frontend run has a missing or unreviewed case")
+        verify_current_release_frontend(root, frontend, previous, report["input_commit"])
 
         live = read(verify_file(root, report["artifacts"]["live"]))
         older_live = read(verify_file(root, previous["mcp"]["authenticated_transport"]))
@@ -369,6 +390,8 @@ def verify_current_release_delta(root, matrix, *, verify_artifacts):
         exit_statuses = {"live": "0", "smoke": "0", "frontend": "1", "frontend-isolated": "0"}
         require(report["terminals"].keys() == exit_statuses.keys(), "Missing release audit exit status")
         for phase, expected in exit_statuses.items():
+            if frontend.get("replay") and phase in ("frontend", "frontend-isolated"):
+                continue
             path = verify_file(root, report["terminals"][phase])
             require(path.read_text(encoding="utf-8-sig").strip() == expected,
                     f"Unexpected current release command status: {path.name}")

@@ -8016,11 +8016,14 @@ The current wheel reproduced the previous canonical OpenAPI document with
 463 operations and eight framework documentation responses. It exposed 19
 MCP tools, returned identical content via both read paths for eight guides
 and served 79 frontend assets matching the wheel. Initialization, restart,
-backup and restoration passed in isolated homes. The frontend run covered
-3,184 cases across 309 files and passed 3,183 on the first run. One new
-Excalidraw focus test reached the five-second timeout. The full affected
-file passed in isolation, accounting for all 3,184 cases, including both new
-focus tests and all previously passing cases.
+backup and restoration passed in isolated homes.
+
+The archived wheel was recovered with its original SHA-256. The strict
+replay reproduced the live HTTP and MCP captures and both source audits
+byte for byte. A fresh install rebuilt and restored the 1,789-file backup.
+The historical frontend run needed an isolated recheck for one focus test
+that timed out. The fresh run passed all 3,184 cases in 309 files in one
+run, retaining all 3,182 prior cases and passing both new focus tests.
 
 The previous audit supplies the tagged SQLite and Grafx catalog comparisons.
 A04 and A92 remain open for the outstanding functional comparisons with the

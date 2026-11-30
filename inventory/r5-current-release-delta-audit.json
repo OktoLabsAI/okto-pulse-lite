@@ -121,6 +121,26 @@
         "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend-isolated.log",
         "sha256": "7e5d3f7877080aa1b7cd753ae5610f8dd6afa9fab423c3a3c7b0c2e1030e3165"
       }
+    },
+    "replay": {
+      "source_commit": "a50de1bc20c1b9ffab96371b3a9b5a2bc11d0e68",
+      "git_inputs": {
+        "frontend": "f71627c2871b64b8e2c2fb56408564ecb343c176",
+        "frontend/package-lock.json": "d77a73a0f13914af3a161487244675e37493724a",
+        "tests/fixtures/guideline_revision_editor_contract.json": "aa8338f6971801e9365e0ec45e3e69fc86f239db"
+      },
+      "junit": {
+        "path": "inventory/evidence/current-release-delta-replay/frontend.xml.gz",
+        "sha256": "a177dc1c898fefc9739dee50f7c684018d34655a078b4f8ea8a5434d5a88598e"
+      },
+      "log": {
+        "path": "inventory/evidence/current-release-delta-replay/frontend.log",
+        "sha256": "de972922ac0eaa92d9dd0c5f3a4cbafebea78b2ec043a0be712797c57ecd0af3"
+      },
+      "terminal": {
+        "path": "inventory/evidence/current-release-delta-replay/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
     }
   },
   "served_assets": 79,
@@ -136,29 +156,29 @@
   },
   "artifacts": {
     "live": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/live.json",
+      "path": "inventory/evidence/current-release-delta-replay/live.json",
       "sha256": "ce874db96ccf1bdce86794fbe260dd16ddb0b6eb752c1fc6e78bbdaade487d0b"
     },
     "served_openapi": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/served-openapi.json",
+      "path": "inventory/evidence/current-release-delta-replay/served-openapi.json",
       "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
     },
     "smoke": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/smoke.json",
-      "sha256": "c6f35cbb6a47aba39e17c26f2d952b942bb4eb8c7acedc22c499d221c6a4c16b"
+      "path": "inventory/evidence/current-release-delta-replay/smoke.json",
+      "sha256": "3ac453ea75b3369cc4b3c36dc953c5628f3ec8b7a0ab2d7b4c39ec9a38752ba0"
     },
     "pinned_source": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/file-delta.json",
+      "path": "inventory/evidence/current-release-delta-replay/file-delta.json",
       "sha256": "2ec5e3c5ef29edbc785c03cbb7b8e50cf3b0750fa86210b676adf90278f5ab33"
     },
     "ui_declarations": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/ui-declarations.json",
+      "path": "inventory/evidence/current-release-delta-replay/ui-declarations.json",
       "sha256": "4b78ce50009d73532485f61e7a4f557f22a19dd47f485d58b91760932e126803"
     }
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/live.py",
+      "path": "inventory/evidence/current-release-delta-replay/live.py",
       "sha256": "52a7b25e8cc799c4beaab4fd862c48c003c7e092c84ea0b7a88eab78f360095e"
     },
     {
@@ -169,11 +189,11 @@
   ],
   "terminals": {
     "live": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/live.exit",
+      "path": "inventory/evidence/current-release-delta-replay/live.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "smoke": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/smoke.exit",
+      "path": "inventory/evidence/current-release-delta-replay/smoke.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "frontend": {
@@ -188,5 +208,9 @@
   "scope": {
     "replayed": "Current installed wheel, frontend unit suite, served REST and MCP, isolated storage smoke.",
     "historical": "The preceding audit retains the tagged domain and data comparisons tied to its archived wheel."
+  },
+  "historical_smoke": {
+    "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/smoke.json",
+    "sha256": "c6f35cbb6a47aba39e17c26f2d952b942bb4eb8c7acedc22c499d221c6a4c16b"
   }
 }
