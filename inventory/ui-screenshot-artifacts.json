@@ -1357,6 +1357,26 @@
     "output/playwright/r5-card-impact-selection/lite": [
       "output/playwright/r5-card-impact-selection/lite/desktop-impact-editor.png",
       "output/playwright/r5-card-impact-selection/lite/mobile-impact-editor.png"
+    ],
+    "output/playwright/r5-spec-dependency-dialogs/baseline": [
+      "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-panel.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-removed.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-add.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-panel.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-remove.png",
+      "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-removed.png"
+    ],
+    "output/playwright/r5-spec-dependency-dialogs/lite": [
+      "output/playwright/r5-spec-dependency-dialogs/lite/desktop-add.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/desktop-panel.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/desktop-remove.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/desktop-removed.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/mobile-add.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/mobile-panel.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/mobile-remove.png",
+      "output/playwright/r5-spec-dependency-dialogs/lite/mobile-removed.png"
     ]
   },
   "screenshots": {
@@ -6354,6 +6374,86 @@
       "sha256": "dcdd3175b1bdacff4699b710856c82cb2318fe1a3ec85e78bd1f95e3dcb6d248",
       "width": 340,
       "height": 259
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-panel.png": {
+      "sha256": "2474b4f51914700ebc6b5ce79c8fc2853436de9024c1b70ad9acbf20ac3d32a2",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png": {
+      "sha256": "3b3c64991a9869086edf3bd923d0b5ca51bc19cf4fbd53b243619168c451e900",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png": {
+      "sha256": "2f7c854300ddef4964139b34fa714367a78d547c3edce278fff9f85a14b8b947",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-removed.png": {
+      "sha256": "25e374ee9fcd058d9deabd9e9d4113302a163a9c2d27fe1b26cbb0c9850c3895",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-panel.png": {
+      "sha256": "593c8688ddcc2fee4ad9c5ebe071a631d836bf44c40bf02ed8e532df62bce0f7",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-add.png": {
+      "sha256": "611786d6dca2c969d9d4490a0f07fc436386c6ad7371bce8f319617f7b701012",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-remove.png": {
+      "sha256": "e8ee4d578b1150eadf5733031d308edc79205e8704b5b8dbc1688d4771bbf531",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-removed.png": {
+      "sha256": "7e2cc5789fe6db7d935c1e8afbef6b8285f5d74f5896574a5cc0b40b96af34d1",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/desktop-panel.png": {
+      "sha256": "86ecc0f1025782d724c8fcafd33159686822a1ecdb7faab45a86aaa3bb8cd596",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/desktop-add.png": {
+      "sha256": "d8ffb4ede9480644feab05200decb3504bcb7f45cc0248cded05e94f11af1689",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/desktop-remove.png": {
+      "sha256": "ab80446e00995ed0a38f7b2fb97eb71cb7a404ce1fe5d9e993d697f2551b6b46",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/desktop-removed.png": {
+      "sha256": "6363b64ce0cf94eb573baf813e9358d8a131405548bcd89536324d2fe3d252b0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/mobile-panel.png": {
+      "sha256": "593c8688ddcc2fee4ad9c5ebe071a631d836bf44c40bf02ed8e532df62bce0f7",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/mobile-add.png": {
+      "sha256": "32dc87d9a23707588296d9d4bee3bbf368924fc753c6a94cc59c379af5b44e58",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/mobile-remove.png": {
+      "sha256": "e8ee4d578b1150eadf5733031d308edc79205e8704b5b8dbc1688d4771bbf531",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-dependency-dialogs/lite/mobile-removed.png": {
+      "sha256": "4b01dd237dbc3ce2d12a7e16800822adea05ad559748f764fddaa6a010e526f3",
+      "width": 390,
+      "height": 844
     }
   }
 }

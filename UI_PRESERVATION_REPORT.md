@@ -1323,3 +1323,15 @@ landing view, graph navigation and the fallback list without WebGL.
 [Lite graph states](output/playwright/r5-graph-browser/lite) ·
 [Tagged packaged frontend](output/playwright/r5-root-frontend/tag) ·
 [Lite packaged frontend](output/playwright/r5-root-frontend/lite).
+
+### Spec dependency dialogs and lifecycle
+
+The canonical inventory now binds the Dependencies tab, Add dependency
+and Remove dependency dialogs to tagged desktop and mobile captures. The
+paired captures show the unfinished prerequisite gate, the selected
+prerequisite and the removal dialog before confirmation. The desktop
+history shows the removal reason. The mobile history capture shows the
+Removed only filter.
+[Tagged captures](output/playwright/r5-spec-dependency-dialogs/baseline) ·
+[Lite captures](output/playwright/r5-spec-dependency-dialogs/lite) ·
+[Installed comparison](inventory/r5-spec-dependency-dialogs-verification.json).

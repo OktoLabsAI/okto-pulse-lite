@@ -1,0 +1,352 @@
+{
+  "scope": "Browser authoring, restart readback, dependency removal and retained history on installed Community 0.4.3 and Pulse Lite.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "browser": {
+    "engine": "Chrome via Playwright CLI 0.1.25",
+    "viewports": {
+      "desktop": [
+        1440,
+        960
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "original_stores_used": false,
+  "editions": {
+    "tagged": {
+      "sqlite_integrity": "ok",
+      "mobile_add_keyboard": {
+        "add_status": 201,
+        "request": {
+          "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+          "expected_spec_version": 1,
+          "expected_spec_edition": 1,
+          "idempotency_key": "spec-dependency-add-8f4ae22b-535e-4d58-a997-84b035d9d4ca"
+        },
+        "add_dialog_keyboard_focus": true,
+        "remove_dialog_keyboard_focus": true,
+        "cancel_restored_focus": true,
+        "radio_reached_by_tab": false,
+        "submit_reached_by_tab": true
+      },
+      "cases": {
+        "desktop": {
+          "addition_http": "POST /api/v1/boards/ef46b6a2-5c4a-4270-bbf6-15659590353e/specs/d02821a3-283e-421b-b646-fee17708a150/dependencies HTTP/1.1\" 201 Created",
+          "removal_http_status": 200,
+          "dependency_id": "179b56e5-e33f-40e6-8222-002f20642288",
+          "versions": [
+            1,
+            2,
+            3
+          ],
+          "prerequisite_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+          "removed_reason": "The first draft no longer depends on this prerequisite.",
+          "restart_preserved_both_directions": true,
+          "removal_reason_reached_by_tab": true,
+          "removal_confirm_reached_by_tab": true,
+          "removed_reason_visible": true,
+          "restored_panel_focus": true
+        },
+        "mobile": {
+          "addition_http": "POST /api/v1/boards/ef46b6a2-5c4a-4270-bbf6-15659590353e/specs/5ae9c300-a726-4319-a4b9-81891ca25cc7/dependencies HTTP/1.1\" 201 Created",
+          "removal_http_status": 200,
+          "dependency_id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+          "versions": [
+            1,
+            2,
+            3
+          ],
+          "prerequisite_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+          "removed_reason": "The first draft no longer depends on this prerequisite.",
+          "restart_preserved_both_directions": true,
+          "removal_reason_reached_by_tab": true,
+          "removal_confirm_reached_by_tab": true,
+          "removed_reason_visible": true,
+          "restored_panel_focus": true
+        }
+      },
+      "screenshots": {
+        "desktop": {
+          "panel": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-panel.png",
+            "sha256": "2474b4f51914700ebc6b5ce79c8fc2853436de9024c1b70ad9acbf20ac3d32a2",
+            "width": 1440,
+            "height": 960
+          },
+          "add": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png",
+            "sha256": "3b3c64991a9869086edf3bd923d0b5ca51bc19cf4fbd53b243619168c451e900",
+            "width": 1440,
+            "height": 960
+          },
+          "remove": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png",
+            "sha256": "2f7c854300ddef4964139b34fa714367a78d547c3edce278fff9f85a14b8b947",
+            "width": 1440,
+            "height": 960
+          },
+          "removed": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-removed.png",
+            "sha256": "25e374ee9fcd058d9deabd9e9d4113302a163a9c2d27fe1b26cbb0c9850c3895",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "panel": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-panel.png",
+            "sha256": "593c8688ddcc2fee4ad9c5ebe071a631d836bf44c40bf02ed8e532df62bce0f7",
+            "width": 390,
+            "height": 844
+          },
+          "add": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-add.png",
+            "sha256": "611786d6dca2c969d9d4490a0f07fc436386c6ad7371bce8f319617f7b701012",
+            "width": 390,
+            "height": 844
+          },
+          "remove": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-remove.png",
+            "sha256": "e8ee4d578b1150eadf5733031d308edc79205e8704b5b8dbc1688d4771bbf531",
+            "width": 390,
+            "height": 844
+          },
+          "removed": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-removed.png",
+            "sha256": "7e2cc5789fe6db7d935c1e8afbef6b8285f5d74f5896574a5cc0b40b96af34d1",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "artifacts": {
+        "browser-1-desktop.js": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-1-desktop.js",
+          "sha256": "beff8a1dd1df60fa4ec5851880c88e55bc3c94bb5dfdbdbbcb0f6b1770b0f47a"
+        },
+        "browser-1-desktop.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-1-desktop.log",
+          "sha256": "9ffb1d2fa221418ec1363d8ccdec2e3f4d2d01f5e523aca0ae7f3518f955e403"
+        },
+        "browser-1.js": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-1.js",
+          "sha256": "280cd13a9d06c0507d908983a58db4a193f886d60dfc7cd01dff6865324fd881"
+        },
+        "browser-1.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-1.log",
+          "sha256": "eee06149c344fffa5d620d4e7df7f38d9dc279f301c365f8ebf7e0712f7b8f67"
+        },
+        "browser-1.exit": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-1.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "browser-2.js": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-2.js",
+          "sha256": "33875a84f44ed25b20420ec2f0f4338944c667a2e44b7d8e73a592084835ce62"
+        },
+        "browser-2.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-2.log",
+          "sha256": "c409a101ac8f5c4bbd3a5b7bc3629da6c751dff4f3d2a25806ce06978ac9ed97"
+        },
+        "browser-2.exit": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/browser-2.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed.json": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/observed.json",
+          "sha256": "95f6b622d39d1c268372152fb7f26c0abcdfc8a4780ec9f6946db81f1f10045a"
+        },
+        "addition-http.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/tagged/addition-http.log",
+          "sha256": "49ed907e612b4c61d5ca786c2bde857d2709b07860999f95e055e021260d9891"
+        }
+      }
+    },
+    "lite": {
+      "sqlite_integrity": "ok",
+      "mobile_add_keyboard": {
+        "add_status": 201,
+        "request": {
+          "prerequisite_spec_id": "59787451-badf-452f-b36a-fd624e311ff8",
+          "expected_spec_version": 1,
+          "expected_spec_edition": 1,
+          "idempotency_key": "spec-dependency-add-96b58a17-9b65-4a97-a9d3-800745ff3d19"
+        },
+        "add_dialog_keyboard_focus": true,
+        "remove_dialog_keyboard_focus": true,
+        "cancel_restored_focus": true,
+        "radio_reached_by_tab": false,
+        "submit_reached_by_tab": true
+      },
+      "cases": {
+        "desktop": {
+          "addition_http": "POST /api/v1/boards/ff30698f-18c3-4634-8415-6418197f556e/specs/5ecc25a9-6593-4b06-a9f3-d2c94444d986/dependencies HTTP/1.1\" 201 Created",
+          "removal_http_status": 200,
+          "dependency_id": "e7e0c248-b30d-4e47-8e92-dbe3e80b1d02",
+          "versions": [
+            1,
+            2,
+            3
+          ],
+          "prerequisite_id": "055e807d-d583-40c8-9503-ff0e61ea709e",
+          "removed_reason": "The first draft no longer depends on this prerequisite.",
+          "restart_preserved_both_directions": true,
+          "removal_reason_reached_by_tab": true,
+          "removal_confirm_reached_by_tab": true,
+          "removed_reason_visible": true,
+          "restored_panel_focus": true
+        },
+        "mobile": {
+          "addition_http": "POST /api/v1/boards/ff30698f-18c3-4634-8415-6418197f556e/specs/34dc6f8b-4bc6-4ada-9103-3d6d479c3ab5/dependencies HTTP/1.1\" 201 Created",
+          "removal_http_status": 200,
+          "dependency_id": "1769ef0b-dafa-4ffa-9375-3c312b07e838",
+          "versions": [
+            1,
+            2,
+            3
+          ],
+          "prerequisite_id": "59787451-badf-452f-b36a-fd624e311ff8",
+          "removed_reason": "The first draft no longer depends on this prerequisite.",
+          "restart_preserved_both_directions": true,
+          "removal_reason_reached_by_tab": true,
+          "removal_confirm_reached_by_tab": true,
+          "removed_reason_visible": true,
+          "restored_panel_focus": true
+        }
+      },
+      "screenshots": {
+        "desktop": {
+          "panel": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/desktop-panel.png",
+            "sha256": "86ecc0f1025782d724c8fcafd33159686822a1ecdb7faab45a86aaa3bb8cd596",
+            "width": 1440,
+            "height": 960
+          },
+          "add": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/desktop-add.png",
+            "sha256": "d8ffb4ede9480644feab05200decb3504bcb7f45cc0248cded05e94f11af1689",
+            "width": 1440,
+            "height": 960
+          },
+          "remove": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/desktop-remove.png",
+            "sha256": "ab80446e00995ed0a38f7b2fb97eb71cb7a404ce1fe5d9e993d697f2551b6b46",
+            "width": 1440,
+            "height": 960
+          },
+          "removed": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/desktop-removed.png",
+            "sha256": "6363b64ce0cf94eb573baf813e9358d8a131405548bcd89536324d2fe3d252b0",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "panel": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/mobile-panel.png",
+            "sha256": "593c8688ddcc2fee4ad9c5ebe071a631d836bf44c40bf02ed8e532df62bce0f7",
+            "width": 390,
+            "height": 844
+          },
+          "add": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/mobile-add.png",
+            "sha256": "32dc87d9a23707588296d9d4bee3bbf368924fc753c6a94cc59c379af5b44e58",
+            "width": 390,
+            "height": 844
+          },
+          "remove": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/mobile-remove.png",
+            "sha256": "e8ee4d578b1150eadf5733031d308edc79205e8704b5b8dbc1688d4771bbf531",
+            "width": 390,
+            "height": 844
+          },
+          "removed": {
+            "path": "output/playwright/r5-spec-dependency-dialogs/lite/mobile-removed.png",
+            "sha256": "4b01dd237dbc3ce2d12a7e16800822adea05ad559748f764fddaa6a010e526f3",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "artifacts": {
+        "browser-1-desktop.js": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-1-desktop.js",
+          "sha256": "3d528ca53accb702084ec08a1a0e960c9c6651c313b35a01bce397a316d1b456"
+        },
+        "browser-1-desktop.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-1-desktop.log",
+          "sha256": "9ffb1d2fa221418ec1363d8ccdec2e3f4d2d01f5e523aca0ae7f3518f955e403"
+        },
+        "browser-1.js": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-1.js",
+          "sha256": "53e3569f75f854bfc9a104c8f94868872fd66770d90eea119b6532e295ba9fb7"
+        },
+        "browser-1.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-1.log",
+          "sha256": "075c7c27e5d06ffad00e38994a0a6a8fb72a528a402a7f190eccdd1d40f36d0c"
+        },
+        "browser-1.exit": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-1.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "browser-2.js": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-2.js",
+          "sha256": "9e1a077207092d81ec12588ae47333fcfafd095d7b810155f93cbe251240f530"
+        },
+        "browser-2.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-2.log",
+          "sha256": "0ab69c1ed86c80e23e1cc71853f062c389d329f8b30c6ce734053e1c8bbe58fb"
+        },
+        "browser-2.exit": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/browser-2.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed.json": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/observed.json",
+          "sha256": "75bcc47aeb838c85de559fab008ba316c58d7b331cb2acad557f941b896d3533"
+        },
+        "addition-http.log": {
+          "path": "inventory/evidence/spec-dependency-dialogs/lite/addition-http.log",
+          "sha256": "3ec6fd53458720bb699622eecc181c001255434bae9ae32ac6340c0121f9ecce"
+        }
+      }
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/spec-dependency-dialogs/fixture.py",
+    "sha256": "c8f73e7d92ee4422bb4da423522823f268854f129b369297cf4ad87290a86784"
+  },
+  "keyboard_limitation": "Both editions required programmatic focus for the mobile prerequisite radio after Tab failed to reach it in this replay. The selected radio was activated with Space afterward.",
+  "focused_frontend_tests": {
+    "suites": 2,
+    "passed": 22,
+    "path": "inventory/evidence/spec-dependency-dialogs/focused-vitest.log",
+    "sha256": "1f95860b68eec3de41db322dc39a1f31c85e141c55908f61d8b5f0758b0c3176"
+  },
+  "identical_pngs": {
+    "desktop": {
+      "panel": false,
+      "add": false,
+      "remove": false,
+      "removed": false
+    },
+    "mobile": {
+      "panel": true,
+      "add": false,
+      "remove": true,
+      "removed": false
+    }
+  }
+}

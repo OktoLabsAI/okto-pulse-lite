@@ -1,0 +1,12 @@
+
+ RUN  v4.1.4 D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  15:14:39
+   Duration  41.18s (transform 3.80s, setup 1.57s, import 14.19s, tests 18.50s, environment 9.85s)
+

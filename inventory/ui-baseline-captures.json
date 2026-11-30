@@ -161,6 +161,10 @@
     "card_impact_selection": {
       "report": "inventory/r5-card-impact-selection-browser-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "spec_dependency_dialogs": {
+      "report": "inventory/r5-spec-dependency-dialogs-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -899,6 +903,24 @@
       "source": "card_impact_selection",
       "path_pointer": "/editions/tagged/screenshots/desktop/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesTab:SpecDependenciesTab:808": {
+      "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-panel.png",
+      "source": "spec_dependency_dialogs",
+      "path_pointer": "/editions/tagged/screenshots/desktop/panel/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/panel/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#AddDependencyDialog::302": {
+      "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png",
+      "source": "spec_dependency_dialogs",
+      "path_pointer": "/editions/tagged/screenshots/desktop/add/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/add/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#RemoveDependencyDialog::540": {
+      "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png",
+      "source": "spec_dependency_dialogs",
+      "path_pointer": "/editions/tagged/screenshots/desktop/remove/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/remove/sha256"
     }
   },
   "additional_captures": {
@@ -4747,6 +4769,47 @@
         "source": "card_impact_selection",
         "path_pointer": "/editions/tagged/screenshots/mobile/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesTab:SpecDependenciesTab:808": [
+      {
+        "view": "Mobile Spec dependencies and unfinished prerequisite gate",
+        "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-panel.png",
+        "source": "spec_dependency_dialogs",
+        "path_pointer": "/editions/tagged/screenshots/mobile/panel/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/panel/sha256"
+      },
+      {
+        "view": "Desktop removal history",
+        "path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-removed.png",
+        "source": "spec_dependency_dialogs",
+        "path_pointer": "/editions/tagged/screenshots/desktop/removed/path",
+        "sha256_pointer": "/editions/tagged/screenshots/desktop/removed/sha256"
+      },
+      {
+        "view": "Mobile lifecycle filter set to removed only",
+        "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-removed.png",
+        "source": "spec_dependency_dialogs",
+        "path_pointer": "/editions/tagged/screenshots/mobile/removed/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/removed/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#AddDependencyDialog::302": [
+      {
+        "view": "Mobile Add dependency with prerequisite selected",
+        "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-add.png",
+        "source": "spec_dependency_dialogs",
+        "path_pointer": "/editions/tagged/screenshots/mobile/add/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/add/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#RemoveDependencyDialog::540": [
+      {
+        "view": "Mobile Remove dependency before entering the reason",
+        "path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-remove.png",
+        "source": "spec_dependency_dialogs",
+        "path_pointer": "/editions/tagged/screenshots/mobile/remove/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/remove/sha256"
       }
     ]
   }

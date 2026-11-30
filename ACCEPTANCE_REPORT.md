@@ -10,7 +10,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
-| A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation and Guideline impact preview, and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
+| A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector, plus a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the four partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
 **A16 passes.** The user can edit the retained gate settings, read them
@@ -9938,3 +9938,19 @@ revision, it sealed exactly one of two recorded entries and kept both
 entries available in the ledger. Each edition read all three reports back
 after restart. All 13 focused component tests passed.
 [Browser, native selection and restart evidence](inventory/r5-card-impact-selection-browser-verification.json).
+
+### Spec dependency authoring and removal
+
+The installed Community and Lite editors saved a prerequisite at desktop
+and mobile widths. Each edit advanced the source Spec from version 1 to
+2. A server restart preserved the dependency ID in both directions.
+Removal required a reason, advanced the source to version 3 and kept
+the same dependency ID and reason in history. The prerequisite Specs
+were unchanged, and both disposable databases passed SQLite integrity
+checks.
+
+Cancel restored focus to the Remove button. The confirmation returned
+focus to the dependencies heading after removal. At mobile width, Tab
+did not reach the prerequisite radio in either edition. The runner focused
+it programmatically and then selected it with Space. A62 remains partial.
+[Installed browser and restart evidence](inventory/r5-spec-dependency-dialogs-verification.json).
