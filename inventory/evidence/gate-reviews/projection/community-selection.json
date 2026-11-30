@@ -1,0 +1,9 @@
+{
+  "review": "projection",
+  "group": "community",
+  "selectors": [
+    "tests/test_lite_readiness_recovery.py",
+    "tests/test_readiness_invalidation.py",
+    "tests/test_readiness_schema_upgrade.py"
+  ]
+}

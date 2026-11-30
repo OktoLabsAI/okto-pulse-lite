@@ -1,0 +1,8 @@
+{
+  "review": "projection",
+  "group": "lifecycle",
+  "selectors": [
+    "tests/test_lite_completion.py",
+    "upstream/core/tests/test_delivery_readiness_lifecycle.py"
+  ]
+}

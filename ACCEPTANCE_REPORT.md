@@ -156,6 +156,13 @@ qualified source revision using disposable stores. All 153 cases
 passed, including all seven cases in the graph runtime suite.
 [Governance gate review](inventory/r5-governance-gate-candidate-review.json).
 
+The same checkout replay passed 237 Code Traceability and cognitive
+evidence cases and 112 readiness projection cases. The Core and
+Community suites used isolated test homes. The raw JUnit files and
+terminal records are archived in Git.
+[Evidence gates](inventory/r5-evidence-cognitive-gate-candidate-review.json) ·
+[Projection gates](inventory/r5-projection-gate-candidate-review.json).
+
 The qualified Lite wheel passed all 213 bound gate cases across 74
 selectors and 63 gate contracts. The Core fixtures resolved both
 packages from the isolated installation and used disposable databases.

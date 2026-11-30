@@ -1,0 +1,10 @@
+{
+  "review": "evidence",
+  "group": "community",
+  "selectors": [
+    "tests/test_code_traceability_persistence.py",
+    "tests/test_code_traceability_transport_parity.py",
+    "tests/test_cognitive_closeout_source_observation.py",
+    "tests/test_kg_cognitive_source_adapter.py"
+  ]
+}
