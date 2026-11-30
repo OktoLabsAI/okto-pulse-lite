@@ -8,7 +8,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
-| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. A fresh installed run passed the same 12 writer-adapter tests in each edition and verified five delegated Core cases. Lite returned two successful reads of the materialized cognitive inventory before restart. | Obtain successful replays for the four inherited REST failures and qualify repeatable cognitive inventory reads after restart. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
+| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. Installed replays confirmed selected policy effects after restart. | Verify the effect of the remaining editable gates after restart. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
 | A62 · Partial | Paired installed tests reproduced both inherited UI behaviors. | Decide how to handle focus when opening or cancelling investigation receipt revocation and the URL when closing the Cognitive Action Center from KG Health. Complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
@@ -8201,6 +8201,21 @@ Both successful Lite reads returned a read-only inventory with no
 cognitive artifacts for the draft fixture. The use case, parity builder,
 digest input collector and probe budgets match the pinned Core after
 namespace relocation.
+
+In a follow-up on the same stores, each unmodified installed edition
+returned two consecutive HTTP 200 responses after each of two restarts.
+The replay read the native subgraph and Global Search endpoints before
+requesting Health and the inventory. The four restart runs each returned
+three or four HTTP 503 responses before the two successes. The successful
+Community and Lite bodies matched after removing only the Board ID and
+generation timestamp. The Spec and graph identities stayed stable and
+the consolidation queues remained empty.
+
+A separate process-local experiment increased only the parity probe
+budget from 0.30 to 3.0 seconds. Both editions returned HTTP 200 on all
+four reads with that change. The stock comparison in the same experiment
+returned one of four successful reads in Community and two of four in
+Lite. The production configuration retains the pinned deadlines.
 [Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
 
 ### Excalidraw import keyboard navigation

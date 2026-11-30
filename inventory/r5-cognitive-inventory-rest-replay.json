@@ -958,5 +958,263 @@
         }
       }
     }
+  },
+  "materialized_repeatability": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "scope": "Bounded parity diagnostic and two native restarts on each settled, populated installed graph. Native readbacks follow a subgraph and Global Search read. The diagnostic changes only the parity deadline in its child process.",
+    "runners": [
+      {
+        "path": "inventory/evidence/materialized-cognitive-repeatability/replay-budgets.py",
+        "sha256": "503b5e1f320139c46060efa71f448dec652c7af3c5cc79dff05686bd2e08c9b6"
+      },
+      {
+        "path": "inventory/evidence/materialized-cognitive-repeatability/replay-native-order.py",
+        "sha256": "e42e142808b5bf1c637d82377cf3a57dd73a0c90d881841d16c843f245c19763"
+      }
+    ],
+    "editions": {
+      "baseline": {
+        "budget": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/baseline-budget.json.gz",
+          "sha256": "cfb2005d4a0f437063207d7caa236ef55326004c41e521c3cb8971b9c5c9ca46"
+        },
+        "native": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/baseline-native.json.gz",
+          "sha256": "cb3098075a312b34a05d9dbeb2136629899be88bec748dc5a7db3673348f04ad"
+        },
+        "budget_terminal": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/baseline-budget.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "native_terminal": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/baseline-native.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      },
+      "lite": {
+        "budget": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/lite-budget.json.gz",
+          "sha256": "e240f1411350acf1634deb279fb128ecb418b7172106821d8dbb2bb9661aac44"
+        },
+        "native": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/lite-native.json.gz",
+          "sha256": "5cf5546b37e110522bd5301d1429eed1063a6bb18aca23ba8c7f0ce3d355ea58"
+        },
+        "budget_terminal": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/lite-budget.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "native_terminal": {
+          "path": "inventory/evidence/materialized-cognitive-repeatability/lite-native.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "observations": {
+      "baseline": {
+        "attempts": {
+          "stock": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              200
+            ],
+            "digest_probe_reasons": [
+              "board_layer_meta_unavailable",
+              "global_discovery_read_failed",
+              "board_layer_meta_unavailable",
+              "ok"
+            ]
+          },
+          "extended_parity": {
+            "inventory_http": [
+              200,
+              200,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "ok",
+              "ok",
+              "ok",
+              "ok"
+            ]
+          },
+          "first_native_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "ok"
+            ]
+          },
+          "second_native_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              503,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "probe_budget_exceeded",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "ok",
+              "board_layer_meta_unavailable"
+            ]
+          }
+        },
+        "successes": 9,
+        "successful_payload": {
+          "read_only": true,
+          "graph_layer": "canonical",
+          "artifact_filter": null,
+          "kg_projection_available": true,
+          "cognitively_effective": true,
+          "effectiveness_blockers": [],
+          "totals": {
+            "extracted_candidate": 0,
+            "persisted_or_consolidated": 0,
+            "dlq": 0,
+            "skipped": 0,
+            "no_action_required": 0,
+            "not_applicable": 0,
+            "no_material": 0,
+            "extractor_triggered_but_not_persisted": 0,
+            "attempted": 0
+          },
+          "cognitive_graph": {
+            "node_type_counts": {
+              "Decision": 0,
+              "Alternative": 0,
+              "Assumption": 0,
+              "Learning": 0
+            },
+            "edge_type_counts": {
+              "relates_to": 0,
+              "validates": 0,
+              "supersedes": 0,
+              "contradicts": 0,
+              "derives_from": 0,
+              "depends_on": 0
+            }
+          },
+          "artifacts": []
+        }
+      },
+      "lite": {
+        "attempts": {
+          "stock": {
+            "inventory_http": [
+              503,
+              503,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "ok"
+            ]
+          },
+          "extended_parity": {
+            "inventory_http": [
+              200,
+              200,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "ok",
+              "ok",
+              "ok",
+              "ok"
+            ]
+          },
+          "first_native_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "probe_budget_exceeded",
+              "global_discovery_read_failed",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "ok"
+            ]
+          },
+          "second_native_restart": {
+            "inventory_http": [
+              503,
+              503,
+              503,
+              200,
+              200
+            ],
+            "digest_probe_reasons": [
+              "probe_budget_exceeded",
+              "global_discovery_read_failed",
+              "board_layer_meta_unavailable",
+              "board_layer_meta_unavailable",
+              "ok"
+            ]
+          }
+        },
+        "successes": 10,
+        "successful_payload": {
+          "read_only": true,
+          "graph_layer": "canonical",
+          "artifact_filter": null,
+          "kg_projection_available": true,
+          "cognitively_effective": true,
+          "effectiveness_blockers": [],
+          "totals": {
+            "extracted_candidate": 0,
+            "persisted_or_consolidated": 0,
+            "dlq": 0,
+            "skipped": 0,
+            "no_action_required": 0,
+            "not_applicable": 0,
+            "no_material": 0,
+            "extractor_triggered_but_not_persisted": 0,
+            "attempted": 0
+          },
+          "cognitive_graph": {
+            "node_type_counts": {
+              "Decision": 0,
+              "Alternative": 0,
+              "Assumption": 0,
+              "Learning": 0
+            },
+            "edge_type_counts": {
+              "relates_to": 0,
+              "validates": 0,
+              "supersedes": 0,
+              "contradicts": 0,
+              "derives_from": 0,
+              "depends_on": 0
+            }
+          },
+          "artifacts": []
+        }
+      }
+    }
   }
 }

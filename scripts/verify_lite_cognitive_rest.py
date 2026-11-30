@@ -379,6 +379,36 @@ def verify_populated_graph_replay(root, replay):
     return replay["observations"]
 
 
+def summarize_inventory_samples(samples, board, *, status_field="status"):
+    dispositions = {}
+    successful_payloads = []
+    for phase, rows in samples.items():
+        statuses = []
+        digest_reasons = []
+        for row in rows:
+            inventory = row["inventory"]
+            status, body = inventory[status_field], inventory["body"]
+            statuses.append(status)
+            diagnostic = row["health"]["probe_diagnostics"]["digest_layer_parity"]
+            digest_reasons.append(diagnostic["reason"])
+            if status == 200:
+                require(body["board_id"] == board and body["read_only"] is True
+                        and body["kg_projection_available"] is True and body["graph_layer"] == "canonical"
+                        and body["artifacts"] == [] and all(value == 0 for value in body["totals"].values()),
+                        f"Unexpected populated-graph inventory payload at {phase}")
+                require(datetime.fromisoformat(body["generated_at"]).utcoffset() is not None,
+                        f"Missing inventory timestamp at {phase}")
+                successful_payloads.append({key: value for key, value in body.items() if key not in {"board_id", "generated_at"}})
+            else:
+                require(status == 503 and body["detail"]["error"] == "kg_metric_unavailable",
+                        f"Unexpected settled inventory rejection at {phase}")
+        dispositions[phase] = {"inventory_http": statuses, "digest_probe_reasons": digest_reasons}
+    require(not successful_payloads or all(body == successful_payloads[0] for body in successful_payloads),
+            "Successful inventory readbacks changed the observed payload")
+    return {"attempts": dispositions, "successes": len(successful_payloads),
+            "successful_payload": successful_payloads[0] if successful_payloads else None}
+
+
 def settled_inventory_summary(initial, warmed):
     require(initial["original_stores_used"] is False and warmed["original_stores_used"] is False
             and initial["settings"] == {"graph_embedding_mode": "stub", "cleanup_enabled": False,
@@ -404,33 +434,7 @@ def settled_inventory_summary(initial, warmed):
             "The settled fixture changed during the warm-up")
     samples["cold_followup"] = [warmed["cold"]]
     samples["warmed_followup"] = warmed["attempts"]
-    dispositions = {}
-    successful_payloads = []
-    for phase, rows in samples.items():
-        statuses = []
-        digest_reasons = []
-        for row in rows:
-            inventory = row["inventory"]
-            status, body = inventory["status"], inventory["body"]
-            statuses.append(status)
-            diagnostic = row["health"]["probe_diagnostics"]["digest_layer_parity"]
-            digest_reasons.append(diagnostic["reason"])
-            if status == 200:
-                require(body["board_id"] == initial["board"] and body["read_only"] is True
-                        and body["kg_projection_available"] is True and body["graph_layer"] == "canonical"
-                        and body["artifacts"] == [] and all(value == 0 for value in body["totals"].values()),
-                        f"Unexpected populated-graph inventory payload at {phase}")
-                require(datetime.fromisoformat(body["generated_at"]).utcoffset() is not None,
-                        f"Missing inventory timestamp at {phase}")
-                successful_payloads.append({key: value for key, value in body.items() if key not in {"board_id", "generated_at"}})
-            else:
-                require(status == 503 and body["detail"]["error"] == "kg_metric_unavailable",
-                        f"Unexpected settled inventory rejection at {phase}")
-        dispositions[phase] = {"inventory_http": statuses, "digest_probe_reasons": digest_reasons}
-    require(not successful_payloads or all(body == successful_payloads[0] for body in successful_payloads),
-            "Successful inventory readbacks changed the observed payload")
-    return {"attempts": dispositions, "successes": len(successful_payloads),
-            "successful_payload": successful_payloads[0] if successful_payloads else None}
+    return summarize_inventory_samples(samples, initial["board"])
 
 
 def verify_settled_inventory_replay(root, replay, populated):
@@ -448,6 +452,58 @@ def verify_settled_inventory_replay(root, replay, populated):
         warmed = json.loads(gzip.decompress(verify_file(root, proofs["warm"]).read_bytes()))
         require(settled_inventory_summary(initial, warmed) == replay["observations"][edition],
                 f"The {edition} settled inventory observations changed")
+    return replay["observations"]
+
+
+def cognitive_repeatability_summary(initial, diagnostic, native):
+    fixture = initial["phases"]["after_restart"]
+    for result in (diagnostic, native):
+        require(result["original_stores_used"] is False and result["relational"] == fixture["relational"]
+                and result["board"] == initial["board"] and result["graph_id"] == fixture["graph_id"],
+                "Cognitive repeatability replay changed the settled graph or store")
+    require(diagnostic["runs"].keys() == {"stock", "extended_parity"}
+            and native["runs"].keys() == {"first_native_restart", "second_native_restart"},
+            "The cognitive repeatability replay omitted a condition")
+    samples = {}
+    for mode, parity in (("stock", 0.3), ("extended_parity", 3.0)):
+        run = diagnostic["runs"][mode]
+        require(run["graph_budget_seconds"] == 0.35 and run["parity_budget_seconds"] == parity
+                and len(run["trials"]) == 4, f"The probe budget replay differs at {mode}")
+        samples[mode] = run["trials"]
+    for mode, run in native["runs"].items():
+        trials = run["trials"]
+        require(run["graph_http"] == run["global_search_http"] == 200 and 2 <= len(trials) <= 10,
+                f"The native read conditions differ at {mode}")
+        samples[mode] = trials
+    require(all(trial["health"]["materialization_state"] == "materialized"
+                for trials in samples.values() for trial in trials),
+            "A cognitive read was taken before graph materialization")
+    return summarize_inventory_samples(samples, initial["board"], status_field="http")
+
+
+def verify_cognitive_repeatability_replay(root, replay, settled):
+    require(replay["source_commit"] == settled["source_commit"]
+            and replay["editions"].keys() == replay["observations"].keys() == settled["editions"].keys(),
+            "Cognitive repeatability evidence omitted a settled edition or changed source")
+    for runner in replay["runners"]:
+        verify_file(root, runner)
+    for edition, proofs in replay["editions"].items():
+        require(all(verify_file(root, proofs[name]).read_text().strip() == "0"
+                    for name in ("budget_terminal", "native_terminal")),
+                f"The {edition} repeatability runner did not finish")
+        initial = json.loads(gzip.decompress(verify_file(root, settled["editions"][edition]["initial"]).read_bytes()))
+        diagnostic = json.loads(gzip.decompress(verify_file(root, proofs["budget"]).read_bytes()))
+        native = json.loads(gzip.decompress(verify_file(root, proofs["native"]).read_bytes()))
+        result = cognitive_repeatability_summary(initial, diagnostic, native)
+        require(result == replay["observations"][edition],
+                f"The {edition} cognitive repeatability observations changed")
+        attempts = result["attempts"]
+        require(attempts["extended_parity"]["inventory_http"] == [200] * 4
+                and all(attempts[phase]["inventory_http"][-2:] == [200, 200]
+                        for phase in ("first_native_restart", "second_native_restart")),
+                f"The {edition} materialized inventory did not repeat the recorded successful reads")
+    baseline, lite = (replay["observations"][edition]["successful_payload"] for edition in ("baseline", "lite"))
+    require(baseline is not None and baseline == lite, "Successful materialized inventory bodies differ by edition")
     return replay["observations"]
 
 
@@ -530,6 +586,9 @@ def verify_cognitive_inventory_replay(root, routes, entries, matrix, *, verify_a
         "populated_graph": verify_populated_graph_replay(root, report["populated_graph"]),
         "settled_materialized_graph": verify_settled_inventory_replay(
             root, report["settled_materialized_graph"], report["populated_graph"],
+        ),
+        "materialized_repeatability": verify_cognitive_repeatability_replay(
+            root, report["materialized_repeatability"], report["settled_materialized_graph"],
         ),
         "remaining_contract_only_operations": sum(
             key.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
