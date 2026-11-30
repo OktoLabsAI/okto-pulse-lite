@@ -25,6 +25,7 @@ REPORTS = {
     "lineage": ("r5-lineage-node-keyboard-verification.json", "product_commit"),
     "analytics": ("r5-analytics-transport-replay.json", "lite_wheel_build_commit"),
     "stage": ("r5-stage-rest-knowledge-qa-replay.json", "wheel_source_commit"),
+    "kg-health": ("r5-kg-health-parity-probe-verification.json", "candidate_commit"),
 }
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")
@@ -130,7 +131,7 @@ def main():
             changed = list(filter(None, git(
                 "diff", "--name-only", "-z", commit, current, "--", *PACKAGE_PATHS, f":(exclude){FRONTEND_DIST}/**",
             ).decode().split("\0")))
-            if changed and role not in {"analytics", "stage"}:
+            if changed and role not in {"analytics", "stage", "kg-health"}:
                 raise ValueError(f"The {role} wheel also changed files outside the frontend")
             replacements = backend_replacements(archive, commit, current, changed) if changed else {}
             data = pack(archive, frontend_members(commit), replacements)
@@ -139,6 +140,8 @@ def main():
                 expected = report["wheel_sha256"]
             elif role == "analytics":
                 expected = report["lite_wheel"]["wheel_sha256"]
+            elif role == "kg-health":
+                expected = report["wheel"]["wheel_sha256"]
             else:
                 expected = report["wheel"]["sha256"]
             if digest != expected:

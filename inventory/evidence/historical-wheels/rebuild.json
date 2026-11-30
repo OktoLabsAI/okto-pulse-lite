@@ -42,5 +42,14 @@
     "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
     "python": "3.14.3",
     "zlib": "1.3.1.zlib-ng"
+  },
+  "kg_health_rebuild": {
+    "role": "kg-health",
+    "commit": "9956f6bb14c426def24e027c029d289bed638d3d",
+    "path": "dist/historical/23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
   }
 }
