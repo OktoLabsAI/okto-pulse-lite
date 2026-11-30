@@ -213,5 +213,63 @@
         }
       ]
     }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "scripts/replay_lite_requirement_lint.py",
+        "sha256": "ababb1c7b461f670cb8b1d1147b65faa7bcf2e6d0ed7ec641eaf3ce13b553357"
+      }
+    ],
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/restart/tagged/observed.json",
+          "sha256": "b4540ead486871a26d19f133cac7094debadd2c5f898084765ce3639309d8373"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/restart/tagged/http.json",
+          "sha256": "9d2ef82daf109224729046cb77df266972e16a31bcc2e5dba9211934079fd597"
+        },
+        "process_logs": [
+          {
+            "path": "inventory/evidence/requirement-lint/restart/tagged/serve-1.log",
+            "sha256": "2de44780dfd0303a14b1d30e510c71c58c4bc9ed22dd16c757230e5f791a6de5"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/tagged/serve-2.log",
+            "sha256": "f8f2435917bad3d53dbbbe01e94c710c3709c9a828bb9cd66ebe0b7000151ba3"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/tagged/serve-3.log",
+            "sha256": "c66bb7c20720c83b66a224dc8bf465f04669c151dece779ca32b9c94d8f13c31"
+          }
+        ]
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/restart/lite/observed.json",
+          "sha256": "cc835c6b10863cd5ee0de59ec7eb730026475f923936e68207de6812fb088def"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/restart/lite/http.json",
+          "sha256": "423a3a98948ad2c826c99eaba7a6fcdbd5ad87d390c4a0b274f51710b5ef72b2"
+        },
+        "process_logs": [
+          {
+            "path": "inventory/evidence/requirement-lint/restart/lite/serve-1.log",
+            "sha256": "d01a42f83abedecb1b1336f66d96b26cd2e3937bd324fd040ac404eb9aea06fd"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/lite/serve-2.log",
+            "sha256": "a82781cac10ea90805f3c95c86494fa7acfe99a012a7bd5bbc6450b7b699b7bd"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/lite/serve-3.log",
+            "sha256": "c8aaff37dccf91342982db75bba8de95fbad999e941cadab35ab71a9d2dd6ea5"
+          }
+        ]
+      }
+    }
   }
 }

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from lite_baseline_inventory import BASELINES, git
 from lite_baseline_matrix import (
@@ -560,6 +561,31 @@ def verify_two_restarts(root, logs, edition):
     require(len(logs) == len(processes) == 3, f"Expected three installed {edition} processes")
 
 
+def installed_lint_evidence(root, report):
+    evidence = report.get("qualified_replay", report)
+    require(evidence["editions"].keys() == report["editions"].keys(), "An installed Requirement Lint edition is missing")
+    for proof in evidence["runners"]:
+        verify_file(root, proof)
+    wheels = {"lite": [report["lite_wheel"]], "tagged": list(report["tagged_wheels"].values())}
+    binaries = {edition: [verify_file(root, proof) for proof in packages] for edition, packages in wheels.items()}
+    for edition, artifacts in evidence["editions"].items():
+        observed = read_json(verify_file(root, artifacts["observed"]))
+        require(observed["original_stores_used"] is False
+                and [record["proof"] for record in observed["packages"]] == wheels[edition]
+                and all(record["package_members"] > 0 for record in observed["packages"]),
+                f"Requirement Lint package verification differs for {edition}")
+        if evidence is not report:
+            require(observed["edition"] == edition and observed["sqlite_integrity"] == "ok",
+                    f"The disposable Requirement Lint store did not pass integrity verification for {edition}")
+            prefixes = ("okto_pulse/",) if edition == "tagged" else ("core/", "pulse_lite/")
+            for record, wheel in zip(observed["packages"], binaries[edition], strict=True):
+                with ZipFile(wheel) as package:
+                    require(record["package_members"] == sum(
+                        member.filename.startswith(prefixes) and not member.is_dir() for member in package.infolist()
+                    ), f"The installed Requirement Lint package members differ for {edition}")
+        yield edition, artifacts, observed
+
+
 def verify_requirement_lint_restart(root, gates, entries, *, verify_artifacts):
     report = read_json(root / REQUIREMENT_LINT_RESTART)
     gate = GATE_PREFIX + "spec_planning_requirement_lint"
@@ -602,19 +628,13 @@ def verify_requirement_lint_restart(root, gates, entries, *, verify_artifacts):
     } and report["off_reason_codes"] == off_reasons and report["submission_states"] == submission_states
             and report["editions"].keys() == off_reasons.keys(), "Requirement Lint state or current edition differs")
     if verify_artifacts:
-        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
-            verify_file(root, proof)
-        for edition, evidence in report["editions"].items():
-            replay = read_json(verify_file(root, evidence["observed"]))
-            packages = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
+        for edition, evidence, replay in installed_lint_evidence(root, report):
             edition_off = disabled[:3] + [off_reasons[edition]]
             edition_outcomes = {
                 name: {**outcome, "decision": edition_off} if outcome["decision"] == disabled else outcome
                 for name, outcome in report["outcomes"].items()
             }
-            require(replay["outcomes"] == edition_outcomes and replay["original_stores_used"] is False
-                    and [record["proof"] for record in replay["packages"]] == list(packages)
-                    and all(record["package_members"] > 0 for record in replay["packages"]),
+            require(replay["outcomes"] == edition_outcomes,
                     f"Installed Requirement Lint replay differs for {edition}")
             raw = read_json(verify_file(root, evidence["http"]))
             first, second = (raw[f"{label}.submit"]["body"]["result_id"] for label in ("first", "second"))
@@ -677,15 +697,7 @@ def verify_requirement_lint_rest_admission(root, routes, matrix, entries, *, ver
             and report["tagged_wheels"] == baseline["tagged_wheels"],
             "Requirement Lint REST admission used unexpected packages or stores")
     if verify_artifacts:
-        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
-            verify_file(root, proof)
-        for edition, evidence in report["editions"].items():
-            observed = read_json(verify_file(root, evidence["observed"]))
-            packages = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
-            require(observed["original_stores_used"] is False
-                    and [item["proof"] for item in observed["packages"]] == list(packages)
-                    and all(item["package_members"] > 0 for item in observed["packages"]),
-                    f"Requirement Lint REST package verification differs for {edition}")
+        for edition, evidence, _ in installed_lint_evidence(root, report):
             http = read_json(verify_file(root, evidence["http"]))
             log = verify_file(root, evidence["server_log"]).read_text(encoding="utf-8", errors="replace")
             subject = http["spec"]["body"]["id"]
@@ -729,6 +741,11 @@ def verify_requirement_lint_rest_admission(root, routes, matrix, entries, *, ver
                     and cases.index("review") < created_at < cases.index("reopen_draft")
                     and (approved_at < created_at) == (edition == "tagged"),
                     f"Requirement Lint fixtures used unexpected lifecycle states in {edition}")
+            if "qualified_replay" in report:
+                receipt = http["receipt"]
+                require(receipt["status"] == 200 and receipt["body"]["currentness"] == "current"
+                        and receipt["body"]["receipt"]["id"] == http["eligible_submit.canonical"]["body"]["result_id"],
+                        f"The installed Requirement Lint submission did not return a current receipt for {edition}")
     return {"routes": len(authority), "editions": len(report["editions"]),
             "review_admission_authority": REQUIREMENT_LINT_ADMISSION_AUTHORITY}
 
@@ -835,7 +852,10 @@ def verify_spec_cycle_review(root, routes, matrix, entries, *, verify_artifacts)
         expected["tagged"][name] = ({**fields, "cycle_state": "not_started", "remaining_actions": []}
                                     if name in review_only else {**fields, "subject_status": "approved"})
     if verify_artifacts:
-        for edition, artifact in captures.items():
+        replay = source.get("qualified_replay", source)
+        require(replay["editions"].keys() == captures.keys(), "The installed projection is missing an edition")
+        for edition, evidence in replay["editions"].items():
+            artifact = evidence["http"]
             raw = read_json(verify_file(root, artifact))
             for name, projected in expected[edition].items():
                 before, cycle, after = (raw[f"{name}.{step}"] for step in ("before", "cycle", "after"))

@@ -255,6 +255,17 @@ installed wheel so it initialized the Community tables and triggers.
 The proof checks the 1,489 installed members and the recorded import
 origins. [Installed declaration replay](inventory/r5-current-declaration-review-reconciliation.json).
 
+The exact tagged and Lite installations replayed all four Requirement
+Lint REST routes. The tagged packages refused Review and accepted
+Approved. Lite accepted Review and Approved. Each alias returned the
+same preflight and replayed the same receipt. The installed Board test
+also verified ten gate decisions and validation-cycle projections in
+each edition across two restarts. The previous Spec edition's receipt
+remained readable, and a submission using its old fence returned 409.
+The disposable databases passed SQLite integrity checks.
+[REST admission](inventory/r5-requirement-lint-rest-admission.json) ·
+[Board and edition replay](inventory/r5-requirement-lint-edition-restart.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

@@ -1,0 +1,14 @@
+{
+  "edition": "lite",
+  "original_stores_used": false,
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+      },
+      "package_members": 1485
+    }
+  ],
+  "sqlite_integrity": "ok"
+}

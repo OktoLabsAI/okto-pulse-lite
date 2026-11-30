@@ -64,5 +64,43 @@
         "sha256": "8dc5af98e87a799727c3ff19b2238880a0705c713441c3e5f9b50fc2a147421d"
       }
     }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "scripts/replay_lite_requirement_lint.py",
+        "sha256": "ababb1c7b461f670cb8b1d1147b65faa7bcf2e6d0ed7ec641eaf3ce13b553357"
+      }
+    ],
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/admission/tagged/observed.json",
+          "sha256": "b17a6bf7c1aa56fa2103d2f359bb466bf11768261adff3ab29668512405ad247"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/admission/tagged/http.json",
+          "sha256": "bef273ba003600489198d26128a779c47c3d92acfb042a44632a0f2aeb04053c"
+        },
+        "server_log": {
+          "path": "inventory/evidence/requirement-lint/admission/tagged/serve-1.log",
+          "sha256": "c962eb0afa7241ed3f4adf209cf7a5ae176157b46bf8a1f5dea41e7e2b62e717"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/admission/lite/observed.json",
+          "sha256": "27d2275c165e58dc9d9089226299aa80f0a8b44db2dd3d42155d0ee5b7f35bf8"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/admission/lite/http.json",
+          "sha256": "2c41fefa1b46d335e069d21918962c815f80a0866abe260f45a1b322b7e5dba3"
+        },
+        "server_log": {
+          "path": "inventory/evidence/requirement-lint/admission/lite/serve-1.log",
+          "sha256": "7a2be8d773ff4b0369948b38c23c8b9f9343046516520b974a2debd88683b496"
+        }
+      }
+    }
   }
 }

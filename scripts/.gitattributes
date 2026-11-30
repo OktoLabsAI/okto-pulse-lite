@@ -1,2 +1,3 @@
 /replay_lite_current_test_blobs.py text eol=lf
 /verify_lite_spec_delivery_policy.py text eol=lf
+/replay_lite_requirement_lint.py text eol=lf
