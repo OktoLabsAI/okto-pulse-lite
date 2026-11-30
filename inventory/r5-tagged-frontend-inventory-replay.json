@@ -8,7 +8,7 @@
       "modules": 772,
       "ui_surfaces": 3762,
       "test_declarations": 2614,
-      "baseline_capture_bindings": 147
+      "baseline_capture_bindings": 149
     },
     "counts": {
       "ui_components.csv": 3762,
@@ -20,7 +20,7 @@
   },
   "positive_log": {
     "path": "inventory/evidence/tagged-frontend-inventory/frontend-inventory-python313.json",
-    "sha256": "49c9dfca07cfdc3394f4f027e652f693e0b7eac3ce51768276fbfba783af5a22"
+    "sha256": "84fc615811c359db4211f079d5bdf297901ad443543433cbb8527bcd8c687975"
   },
   "negative_log": {
     "path": "inventory/evidence/tagged-frontend-inventory/inventory-negative-replay.json",
@@ -50,7 +50,7 @@
     "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
   },
   "artifact_hashes": {
-    "ui_components.csv": "dfec2ec3d9e40670c7ef7020813553e66585fe800c3c5a74561be4e926ad00e0",
+    "ui_components.csv": "a5016fbda204ebb175d050133bb85f91492d179cdbdc40c45554e0c7b9941188",
     "frontend_tests.csv": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c",
     "frontend_api_calls.csv": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2",
     "frontend-api-reference-candidates.json": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628",
@@ -58,7 +58,7 @@
   },
   "python312_log": {
     "path": "inventory/evidence/tagged-frontend-inventory/frontend-inventory-python312.json",
-    "sha256": "49c9dfca07cfdc3394f4f027e652f693e0b7eac3ce51768276fbfba783af5a22"
+    "sha256": "84fc615811c359db4211f079d5bdf297901ad443543433cbb8527bcd8c687975"
   },
   "workflow_shell_replay": {
     "path": "inventory/evidence/tagged-frontend-inventory/workflow-shell-replay.json",

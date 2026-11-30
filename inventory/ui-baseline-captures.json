@@ -177,6 +177,10 @@
     "policy_dialogs": {
       "report": "inventory/r5-policy-dialogs-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "unmounted_overlays": {
+      "report": "inventory/r5-unmounted-overlay-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -1005,6 +1009,18 @@
       "path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
       "path_pointer": "/editions/tagged/screenshots/desktop/waiver-review/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/waiver-review/sha256"
+    },
+    "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20": {
+      "source": "unmounted_overlays",
+      "path": "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png",
+      "path_pointer": "/editions/baseline/screenshots/desktop/share-board/path",
+      "sha256_pointer": "/editions/baseline/screenshots/desktop/share-board/sha256"
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394": {
+      "source": "unmounted_overlays",
+      "path": "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
+      "path_pointer": "/editions/baseline/screenshots/desktop/waiver-request-export/path",
+      "sha256_pointer": "/editions/baseline/screenshots/desktop/waiver-request-export/sha256"
     }
   },
   "additional_captures": {
@@ -5016,6 +5032,24 @@
         "path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png",
         "path_pointer": "/editions/tagged/screenshots/mobile/waiver-review/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/waiver-review/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20": [
+      {
+        "view": "Mobile component fixture",
+        "source": "unmounted_overlays",
+        "path": "output/playwright/r5-unmounted-overlays/baseline/mobile-share-board.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile/share-board/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/share-board/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394": [
+      {
+        "view": "Mobile component fixture",
+        "source": "unmounted_overlays",
+        "path": "output/playwright/r5-unmounted-overlays/baseline/mobile-waiver-request-export.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile/waiver-request-export/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile/waiver-request-export/sha256"
       }
     ]
   }

@@ -1429,6 +1429,18 @@
       "output/playwright/r5-policy-dialogs/lite/mobile-guideline-retirement.png",
       "output/playwright/r5-policy-dialogs/lite/mobile-waiver-request.png",
       "output/playwright/r5-policy-dialogs/lite/mobile-waiver-review.png"
+    ],
+    "output/playwright/r5-unmounted-overlays/baseline": [
+      "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png",
+      "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
+      "output/playwright/r5-unmounted-overlays/baseline/mobile-share-board.png",
+      "output/playwright/r5-unmounted-overlays/baseline/mobile-waiver-request-export.png"
+    ],
+    "output/playwright/r5-unmounted-overlays/lite": [
+      "output/playwright/r5-unmounted-overlays/lite/desktop-share-board.png",
+      "output/playwright/r5-unmounted-overlays/lite/desktop-waiver-request-export.png",
+      "output/playwright/r5-unmounted-overlays/lite/mobile-share-board.png",
+      "output/playwright/r5-unmounted-overlays/lite/mobile-waiver-request-export.png"
     ]
   },
   "screenshots": {
@@ -6704,6 +6716,46 @@
     },
     "output/playwright/r5-policy-dialogs/lite/mobile-waiver-review.png": {
       "sha256": "428c3c23f8a5d9fc35438630b401b3d73d122136b7e018961b6c1c2a4712f2e9",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png": {
+      "sha256": "317f9e65bd4685436cafa82a3fa292944ef45060b949a81a1aeb4621ecaa0a4c",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png": {
+      "sha256": "e3b366dc79798be78c3c639cbdeb2b72b4db83a9495689f419975db5cebe4eea",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-unmounted-overlays/baseline/mobile-share-board.png": {
+      "sha256": "bd17a73816830b2437f8843f4fabfe51e8b08d3cff8945972caf3cb2aeaa644f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-unmounted-overlays/baseline/mobile-waiver-request-export.png": {
+      "sha256": "707030871b3fbddc1ede1bad48211bffaea7b3f8ca86a9352d6091b6c02f31f0",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-unmounted-overlays/lite/desktop-share-board.png": {
+      "sha256": "317f9e65bd4685436cafa82a3fa292944ef45060b949a81a1aeb4621ecaa0a4c",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-unmounted-overlays/lite/desktop-waiver-request-export.png": {
+      "sha256": "e3b366dc79798be78c3c639cbdeb2b72b4db83a9495689f419975db5cebe4eea",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-unmounted-overlays/lite/mobile-share-board.png": {
+      "sha256": "bd17a73816830b2437f8843f4fabfe51e8b08d3cff8945972caf3cb2aeaa644f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-unmounted-overlays/lite/mobile-waiver-request-export.png": {
+      "sha256": "707030871b3fbddc1ede1bad48211bffaea7b3f8ca86a9352d6091b6c02f31f0",
       "width": 390,
       "height": 844
     }

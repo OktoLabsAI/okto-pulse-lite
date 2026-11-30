@@ -2483,6 +2483,61 @@ def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, rep
     return report["counts"]
 
 
+def ui_navigation_capture_map(root: Path, ui: dict, captures: dict, screenshots: dict, navigation: dict) -> dict:
+    sources = {
+        key: json.loads((root / captures["sources"][key]["report"]).read_bytes())
+        for key in ("installed_comparison", "installed_kg_routes")
+    }
+    overview = sources["installed_comparison"]
+    kg = sources["installed_kg_routes"]["pairs"]
+    routes = {
+        "/": ("installed_comparison", overview["pairs"]["light"], "stories.png"),
+        "/analytics": ("installed_comparison", overview["pairs"]["light"], "analytics.png"),
+        "/kg-health": ("installed_kg_routes", kg, "kg-health"),
+        "/cognitive-action-center": ("installed_kg_routes", kg, "cognitive-action-center"),
+    }
+    same_ids("Captured route definitions", routes, (route["path"] for route in navigation["routes"]))
+    pairs = []
+    for point_type, points in (("route", navigation["routes"]), ("board tab", navigation["stages"])):
+        for point in points:
+            component = point["component"]
+            path, exported = component["path"], component["exported_as"]
+            identity = point["path"] if point_type == "route" else point["id"]
+            if identity == "/":
+                pinned = navigation["baseline"]
+                if not git("show", f"{pinned}:{path}").rstrip().endswith(b"export default App;"):
+                    raise ValueError("The root route no longer exports the captured App declaration")
+                candidates = [row for row in ui.values() if row["path"] == path
+                              and row["symbol"] == "App" and row["id"] in captures["entries"]]
+            else:
+                candidates = [row for row in ui.values() if row["path"] == path and row["exported_as"] == exported]
+            if len(candidates) != 1:
+                raise ValueError(f"No exact renderer for {point_type} {identity}")
+            declaration = candidates[0]["id"]
+            source, selected, image = routes[identity] if point_type == "route" else (
+                "installed_comparison", overview["populated_native_views"]["pairs"]["light"], f"{identity}-list.png",
+            )
+            bindings = [captures["entries"][declaration], *captures["additional_captures"].get(declaration, ())]
+            observed = {}
+            for viewport in ("desktop", "mobile"):
+                pair = selected[f"{viewport}-{image}"]
+                if not any(binding["source"] == source and binding["path"] == pair["baseline"]["path"]
+                           for binding in bindings):
+                    raise ValueError(f"Missing {viewport} renderer capture for {point_type} {identity}")
+                size = pair.get("size", pair.get("viewport"))
+                comparisons = {edition: pair[edition] for edition in ("baseline", "lite")}
+                for entry in comparisons.values():
+                    require_fields(entry["path"], screenshots["screenshots"][entry["path"]], {
+                        "sha256": entry["sha256"], "width": size[0], "height": size[1],
+                    })
+                observed[viewport] = {
+                    "size": size, "changed_pixels": pair.get("pixels_changed", pair.get("changed_pixels")), **comparisons,
+                }
+            pairs.append({"type": point_type, "identity": identity, "declaration": declaration,
+                          "report": captures["sources"][source]["report"], "pairs": observed})
+    return {"baseline_commit": navigation["baseline"], "navigation_captures": pairs}
+
+
 def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     path = SPEC_VALIDATION_KEYBOARD_EVIDENCE.as_posix()
     report = json.loads((root / path).read_bytes())
@@ -4226,6 +4281,11 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
     ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
+    ui_navigation_captures = ui_navigation_capture_map(
+        root, ui, ui_catalog, ui_screenshot_index, document("r5-ui-navigation-inventory.json"),
+    )
+    if document("r5-ui-navigation-capture-map.json") != ui_navigation_captures:
+        raise ValueError("The tagged navigation capture map differs from the canonical evidence")
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
         root, ui_screenshot_index["screenshots"], {"core": pinned, "community": pinned_community},
         verify_artifacts=verify_replay_artifacts,
@@ -4580,6 +4640,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "sdlc_rest_transition_bindings": rest_transition_replay,
             **ui_captures,
             "tagged_ui_overlays": ui_overlays,
+            "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
             "architecture_boundaries": architecture_boundaries,
             "card_impact_selection": card_impact_selection,
             "rendered_baseline": rendered_baseline,

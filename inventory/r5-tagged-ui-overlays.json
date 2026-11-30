@@ -10,7 +10,7 @@
     "additional_named_renderers": 18,
     "inline_menu_branches": 1,
     "renderer_declarations": 43,
-    "renderers_without_capture": 2,
+    "renderers_without_capture": 0,
     "renderers_without_resolved_jsx_calls": 2,
     "component_uses": 63
   },
@@ -854,8 +854,8 @@
         ]
       },
       "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
+      "additional_capture_count": 1,
       "name": "PolicyWaiverRequestDialog",
       "component_uses": []
     },
@@ -1053,8 +1053,8 @@
       "jsx_tag": "div",
       "label": null,
       "declaration": "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png",
+      "additional_capture_count": 1,
       "name": "ShareBoardModal",
       "component_uses": []
     },

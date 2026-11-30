@@ -7,7 +7,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
-| A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The overlay inventory identifies 43 renderer declarations and 63 JSX call sites. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Review the two overlay declarations without direct capture bindings or resolved JSX calls, remaining editor states, and outstanding domain and gate checks. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
+| A02 · Partial | The integrated audit reconciled 33,587 identities and 3,762 tagged frontend declarations. All 43 inventoried overlay renderers have captures. The four application routes and five Board tabs have paired desktop and mobile captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Bind remaining editor states, including the Technical Requirements editor, and reconcile outstanding domain and gate evidence. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
@@ -10041,3 +10041,24 @@ pass and after restart. SQLite integrity checks and all 53 focused
 frontend tests passed. Four captured dialogs cover five renderer
 declarations because the waiver review uses a shared frame.
 [Installed browser and restart evidence](inventory/r5-policy-dialogs-verification.json).
+
+### Standalone overlay exports and primary navigation
+
+The source fixture rendered Share Board and the exported semantic
+waiver request directly from the pinned Community and Lite sources.
+The standalone adapter kept its Share Board slot empty, and the
+waiver export still had no JSX caller in the tagged application.
+The browser used synthetic permission and share reads. Escape closed
+Share Board, and the waiver form gated its submit on justification
+and evidence. Both forms closed with the fixture data intact.
+
+All four desktop and mobile PNG pairs matched byte for byte.
+Eight focused frontend tests passed. The overlay census now has
+direct capture bindings for all 43 identified renderers.
+
+The navigation map resolves four routes and five Board tabs to their
+tagged declarations and 18 archived desktop and mobile comparisons.
+It records the pinned default export alias for the root route and the
+actual screenshot paths for both editions for every entry.
+[Component fixture evidence](inventory/r5-unmounted-overlay-verification.json) ·
+[Navigation capture map](inventory/r5-ui-navigation-capture-map.json).

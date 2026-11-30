@@ -1388,3 +1388,16 @@ change to custom metric authoring in the surrounding revision editor.
 [Tagged captures](output/playwright/r5-policy-dialogs/baseline) ·
 [Lite captures](output/playwright/r5-policy-dialogs/lite) ·
 [Installed comparison](inventory/r5-policy-dialogs-verification.json).
+
+### Standalone overlay exports and primary navigation
+
+Share Board and the exported semantic waiver request were captured
+through a source fixture with the real components and synthetic API
+reads. The desktop and mobile PNGs matched between Community and Lite.
+The standalone host's Share Board slot remains empty.
+
+The navigation capture map links the four application routes and the
+five Board tabs to existing paired screenshots at both widths.
+[Tagged component captures](output/playwright/r5-unmounted-overlays/baseline) ·
+[Lite component captures](output/playwright/r5-unmounted-overlays/lite) ·
+[Navigation capture map](inventory/r5-ui-navigation-capture-map.json).
