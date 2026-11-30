@@ -8,21 +8,23 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
-| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. A fresh installed run passed the same 12 writer-adapter tests in each edition and verified five delegated Core cases. | Obtain successful replays for the four inherited REST failures and complete the outstanding functional paths. [REST operations](#remaining-a03-positive-rest-paths) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
+| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. A fresh installed run passed the same 12 writer-adapter tests in each edition and verified five delegated Core cases. | Obtain successful replays for the four inherited REST failures and qualify the cognitive inventory read with a materialized graph. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. Installed replays confirmed selected policy effects after restart. | Verify the effect of the remaining editable gates after restart. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
 | A62 · Partial | Paired installed tests reproduced both inherited UI behaviors. | Decide how to handle focus when opening or cancelling investigation receipt revocation and the URL when closing the Cognitive Action Center from KG Health. Complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the five partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
 The integrated audit with replay artifact verification passed at
-`6ea57c78`. It validated all 33,587 matrix and inventory identities and
+`1555bd47`. It validated all 33,587 matrix and inventory identities and
 their links to 435 evidence paths. The audit checked Task impact reports
 and native delivery selection, the architecture boundary editor, the
 installed Lineage keyboard captures, the guidance and clipboard replays,
 and the cited REST, MCP and storage evidence. It also reproduced the
 archived pinned-file audit from Git, checked both installed writer
 results against the pinned test sources and wheel archives, and reconciled
-the four Spec editor saves with their readbacks after restart.
+the four Spec editor saves with their readbacks after restart. The replay
+checked the complete directed endpoint matrix and the paired materialized
+graph observations, including the HTTP 503 cognitive inventory responses.
 The acceptance status above also reflects functional cases that still
 need separate evidence.
 [Integrated inventory audit](inventory/r5-integrated-inventory-verification.json).
