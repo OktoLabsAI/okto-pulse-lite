@@ -46,26 +46,26 @@
   },
   "board_activations": {
     "first": {
-      "c5c4b41e-e425-586e-8a1e-e10ea9983b6a": [
+      "f3dc0e0e-6afa-5deb-ba3d-b79c3dd566fb": [
         200
       ],
-      "c8e6843f-d598-4592-ab7d-bdcb07f79d97": [
+      "f5954ecc-4ae0-48de-944a-801415ed0c0f": [
         200
       ]
     },
     "restart": {
-      "c5c4b41e-e425-586e-8a1e-e10ea9983b6a": [
+      "f3dc0e0e-6afa-5deb-ba3d-b79c3dd566fb": [
         200
       ],
-      "c8e6843f-d598-4592-ab7d-bdcb07f79d97": [
+      "f5954ecc-4ae0-48de-944a-801415ed0c0f": [
         200
       ]
     },
     "restored": {
-      "c5c4b41e-e425-586e-8a1e-e10ea9983b6a": [
+      "f3dc0e0e-6afa-5deb-ba3d-b79c3dd566fb": [
         200
       ],
-      "c8e6843f-d598-4592-ab7d-bdcb07f79d97": [
+      "f5954ecc-4ae0-48de-944a-801415ed0c0f": [
         200
       ]
     }
@@ -100,35 +100,35 @@
       "sha256": "58157c593a2ebe0ec350b12464005f3504e5ed51ebc3bc5d1b791bff722ab06d"
     },
     "storage": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage.json",
-      "sha256": "2ddb3c79c182d04d19f1603440a944072f9db72247bf702b6913d566d9d7bbb7"
+      "path": "inventory/evidence/lineage-release-qualification-replay/storage.json",
+      "sha256": "b21fe9a5ba13668119a0a7fbe2e5ec724a594a9b6c034fec2dde7cacad9a9f76"
     },
     "smoke": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke.json",
-      "sha256": "a1f9208fead4287cfcb1555ebad6ba10d0a5d97dcef9fc214f40ae767154f4b3"
+      "path": "inventory/evidence/lineage-release-qualification-replay/smoke.json",
+      "sha256": "61825620b014763e0759097929d8fee23325b5e8e43c35662580a41f2374b14a"
     },
     "smoke_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke.log",
+      "path": "inventory/evidence/lineage-release-qualification-replay/smoke.log",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "first_server_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/serve-1.log",
-      "sha256": "30a5c65eb07b2ef14d7b6753e9bf7df4757942331a70690b60f66d8452b0614f"
+      "path": "inventory/evidence/lineage-release-qualification-replay/serve-1.log",
+      "sha256": "7db3e7955e9fcbc526ce0380e4594da8af2002a94b0b436ab881b9509327bf18"
     },
     "restart_server_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/serve-2.log",
-      "sha256": "288ebcfbc146100f1416936c9158c5da192b6b90323fa9666daf57c50ef617a3"
+      "path": "inventory/evidence/lineage-release-qualification-replay/serve-2.log",
+      "sha256": "f72743b00ccc41e7d611fbb84c0c78eecba801a67afa2056400c3eadb2efab31"
     },
     "restored_server_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/serve-3.log",
-      "sha256": "77b18e586506e86f047b9808e200b51c63f43fc387026841a84c2662d77dc8cf"
+      "path": "inventory/evidence/lineage-release-qualification-replay/serve-3.log",
+      "sha256": "3c320cf5331d0a77a274b3a375aa247569b6c2fff4a2ed5f3d21df69661f34d5"
     },
     "backup_manifest": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/backups/complete/manifest.json",
-      "sha256": "bb7e3d0782b6aa401e9f4a5635595b2769215e9a5cbf4909061d6eaef37aa62a"
+      "path": "inventory/evidence/lineage-release-qualification-replay/backup-manifest.json",
+      "sha256": "478d6903feef362102e3fd187373cb2e6329440eb948886b443c5b9e8c84518e"
     },
     "restored_upload": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/recovered-home/uploads/local-smoke-fixture.bin",
+      "path": "inventory/evidence/lineage-release-qualification-replay/local-smoke-fixture.bin",
       "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
     },
     "live_runner": {
@@ -140,20 +140,20 @@
       "sha256": "f705e6a44a177df91b03a856d8cd8d8eb248898bc41e8d2da8248d519442c5c4"
     },
     "storage_fixture_runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/copy-storage-fixture.py",
+      "path": "inventory/evidence/lineage-release-qualification-replay/copy-storage-fixture.py",
       "sha256": "3dba8accf31ab8752ad803e9e36c71452ba96d6c411b9512598a870d543bf319"
     },
     "baseline_fixture": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage-fixtures/baseline.json",
-      "sha256": "c6247ca2e237c62ca547497ecf3a68f023f3570807852beb2636315af395a682"
+      "path": "inventory/evidence/lineage-release-qualification-replay/baseline-fixture.json",
+      "sha256": "1a29644c024beb9d77d9e3fd32035bbaa14b09ed1a2ae44b1ebfbed7a7d292d9"
     },
     "installed_fixture": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage-fixtures/installed.json",
-      "sha256": "313aefcc3f519236d155ddd0feafcd78e9f20079b47ab8caf057a91d0a7c068f"
+      "path": "inventory/evidence/lineage-release-qualification-replay/installed-fixture.json",
+      "sha256": "1270178d086ae1c817d054dc0a9f39362531688369e68293006b76d9be94eb2a"
     },
     "restored_fixture": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage-fixtures/restored.json",
-      "sha256": "415f3522f3af4949c5e7a37c6f0cf2c0446110399a8478bf01e9ab588c9aba63"
+      "path": "inventory/evidence/lineage-release-qualification-replay/restored-fixture.json",
+      "sha256": "11ec6ce2df5b593a7a1a942ea6af407c9927eab801c8b81cbd0c8330ecea0f51"
     },
     "live_exit": {
       "path": "inventory/evidence/lineage-release-qualification-replay/live.exit",
@@ -172,11 +172,11 @@
       "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     },
     "smoke_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke.exit",
+      "path": "inventory/evidence/lineage-release-qualification-replay/smoke.exit",
       "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     },
     "storage_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage.exit",
+      "path": "inventory/evidence/lineage-release-qualification-replay/storage.exit",
       "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     }
   },
@@ -192,6 +192,90 @@
     "receipt_runner": {
       "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/observe-target.py",
       "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
+    }
+  },
+  "historical_storage_and_smoke_artifacts": {
+    "storage": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage.json",
+      "sha256": "2ddb3c79c182d04d19f1603440a944072f9db72247bf702b6913d566d9d7bbb7"
+    },
+    "storage_exit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "smoke": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke.json",
+      "sha256": "a1f9208fead4287cfcb1555ebad6ba10d0a5d97dcef9fc214f40ae767154f4b3"
+    },
+    "smoke_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "smoke_exit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "backup_manifest": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/backups/complete/manifest.json",
+      "sha256": "bb7e3d0782b6aa401e9f4a5635595b2769215e9a5cbf4909061d6eaef37aa62a"
+    },
+    "restored_upload": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/recovered-home/uploads/local-smoke-fixture.bin",
+      "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+    },
+    "storage_fixture_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/copy-storage-fixture.py",
+      "sha256": "3dba8accf31ab8752ad803e9e36c71452ba96d6c411b9512598a870d543bf319"
+    },
+    "baseline_fixture": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage-fixtures/baseline.json",
+      "sha256": "c6247ca2e237c62ca547497ecf3a68f023f3570807852beb2636315af395a682"
+    },
+    "installed_fixture": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage-fixtures/installed.json",
+      "sha256": "313aefcc3f519236d155ddd0feafcd78e9f20079b47ab8caf057a91d0a7c068f"
+    },
+    "restored_fixture": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/storage-fixtures/restored.json",
+      "sha256": "415f3522f3af4949c5e7a37c6f0cf2c0446110399a8478bf01e9ab588c9aba63"
+    },
+    "first_server_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/serve-1.log",
+      "sha256": "30a5c65eb07b2ef14d7b6753e9bf7df4757942331a70690b60f66d8452b0614f"
+    },
+    "restart_server_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/serve-2.log",
+      "sha256": "288ebcfbc146100f1416936c9158c5da192b6b90323fa9666daf57c50ef617a3"
+    },
+    "restored_server_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-45e054c1/smoke-home/serve-3.log",
+      "sha256": "77b18e586506e86f047b9808e200b51c63f43fc387026841a84c2662d77dc8cf"
+    }
+  },
+  "historical_board_activations": {
+    "first": {
+      "c5c4b41e-e425-586e-8a1e-e10ea9983b6a": [
+        200
+      ],
+      "c8e6843f-d598-4592-ab7d-bdcb07f79d97": [
+        200
+      ]
+    },
+    "restart": {
+      "c5c4b41e-e425-586e-8a1e-e10ea9983b6a": [
+        200
+      ],
+      "c8e6843f-d598-4592-ab7d-bdcb07f79d97": [
+        200
+      ]
+    },
+    "restored": {
+      "c5c4b41e-e425-586e-8a1e-e10ea9983b6a": [
+        200
+      ],
+      "c8e6843f-d598-4592-ab7d-bdcb07f79d97": [
+        200
+      ]
     }
   }
 }

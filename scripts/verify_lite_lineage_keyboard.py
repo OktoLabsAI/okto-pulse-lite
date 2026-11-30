@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 
 from lite_baseline_inventory import BASELINES, git
 from verify_lite_agent_guidance import compare_backend, verify_served_frontend
+from verify_lite_frontend_test_qualification import passing_cases, records, verify_terminal_log
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit, read_json
 
@@ -18,9 +19,32 @@ NODE_FILES = {
     "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx",
 }
 HOOK = "frontend/src/hooks/useDialogFocusTrap.ts"
-FILES = {HOOK, "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"}
+HOOK_TEST = "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"
+FILES = {HOOK, HOOK_TEST}
 VIEWPORTS = [(1440, 900), (430, 932)]
 EDITIONS = {"tagged", "previous", "corrected"}
+
+
+def verify_lineage_full_frontend(root, report, release):
+    full = report["full_frontend"]
+    replay = full["replay"]
+    commit = replay["source_commit"]
+    require(not git("diff", "--name-only", report["product_commit"], commit, "--", "frontend",
+                    "tests/fixtures/guideline_revision_editor_contract.json").strip()
+            and replay["frontend_tree"] == git("rev-parse", f"{commit}:frontend").decode().strip(),
+            "The Lineage frontend replay used different source or fixture bytes")
+    files, cases = passing_cases(verify_file(root, replay["junit"]))
+    previous_files, previous_cases = passing_cases(verify_file(root, release["artifacts"]["frontend_junit"]))
+    require(files == previous_files and len(files) == full["files"] == 309
+            and cases.total() == full["passed"] == 3186 and not previous_cases - cases
+            and records(cases - previous_cases) == [{
+                "file": HOOK_TEST,
+                "title": "useDialogFocusTrap > includes a native disclosure in Tab wrapping and skips its collapsed content",
+                "occurrences": 1,
+            }], "The Lineage frontend replay lost prior coverage or added an unrelated case")
+    verify_terminal_log(verify_file(root, replay["log"]), len(files), cases.total())
+    require(verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+            "The complete Lineage frontend replay did not pass")
 
 
 def verify_lineage_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
@@ -77,7 +101,10 @@ def verify_lineage_keyboard(root: Path, matrix: dict, entries: dict, *, verify_a
                 and len(rechecked) == report["reconciliation_passed"]
                 and all(outcomes == ["passed"] for outcomes in rechecked.values()),
                 "The focus-candidate order correction did not pass the affected frontend tests")
-        if full := report.get("full_frontend"):
+        full = report.get("full_frontend", {})
+        if "replay" in full:
+            verify_lineage_full_frontend(root, report, release)
+        elif full:
             junit = verify_file(root, full["junit"])
             tests = ElementTree.parse(junit)
             records = tests.findall(".//testcase")

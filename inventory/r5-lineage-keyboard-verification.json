@@ -365,6 +365,22 @@
     "retest_log": {
       "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/frontend-timeout-retests.log",
       "sha256": "76db46ca69bbeac8d4c4a2c57ecf63edf3b2676cc0daa2e344eba6122a2adec5"
+    },
+    "replay": {
+      "source_commit": "28acb9a9a1b70ee67f398b8c1b77a903de1e2dc0",
+      "frontend_tree": "884679c2fb9f95347b7d2f040c1bd42f7c959799",
+      "junit": {
+        "path": "inventory/evidence/lineage-release-qualification-replay/frontend.xml",
+        "sha256": "10116cdc51169e68a8dad637489656cc4dc1f3dd71e37632e0aa4f5c5b3f1202"
+      },
+      "log": {
+        "path": "inventory/evidence/lineage-release-qualification-replay/frontend.log",
+        "sha256": "b0d507b522f529ad766529486df5b3d91bc61cb074ca23f0eecb2cdd5e029e6d"
+      },
+      "terminal": {
+        "path": "inventory/evidence/lineage-release-qualification-replay/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
     }
   }
 }

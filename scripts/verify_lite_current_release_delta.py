@@ -17,7 +17,9 @@ from verify_lite_frontend_test_qualification import (
     verify_frontend_collection_replay, verify_terminal_log,
 )
 from verify_lite_standard_followups import require, verify_file
-from verify_lite_lineage_keyboard import FILES as LINEAGE_FILES, NODE_REPORT, REPORT as LINEAGE_REPORT
+from verify_lite_lineage_keyboard import (
+    FILES as LINEAGE_FILES, NODE_REPORT, REPORT as LINEAGE_REPORT, verify_lineage_full_frontend,
+)
 from verify_lite_standard_qualification import observe_junit
 from verify_lite_target_receipt_rest import MODULES as RECEIPT_MODULES, TEST as RECEIPT_TEST
 
@@ -1050,6 +1052,8 @@ def verify_lineage_release(root, matrix, *, verify_artifacts):
             and lineage["full_frontend"]["files"] == metrics["frontend_files"],
             "The Lineage release changed the audited scope")
     if verify_artifacts:
+        if "replay" in lineage["full_frontend"]:
+            verify_lineage_full_frontend(root, lineage, previous)
         paths = {name: verify_file(root, proof) for name, proof in report["artifacts"].items()}
         for stage in ("live", "registry", "rest", "targets", "smoke", "storage"):
             require(paths[f"{stage}_exit"].read_text(encoding="utf-8-sig").strip() == "0", f"Release check failed: {stage}")

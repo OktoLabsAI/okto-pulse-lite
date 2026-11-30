@@ -8476,7 +8476,12 @@ The installed command passed initialization, restart and full restore
 without Node on the runtime PATH. Both Board graphs opened on each start.
 The restored upload matched its backup manifest. Upgrading disposable
 SQLite copies through versions 408 to 411 preserved all 1,043 baseline
-schema objects and left each source copy intact. A92 remains pending.
+schema objects and left each source copy intact.
+
+The fresh full frontend run passed 3,186 cases across 309 files. It
+retained every previously qualified case and passed the new focus
+regression for native disclosures. The stored restore logs redact
+temporary test credentials. A92 remains pending.
 [Release qualification](inventory/r5-lineage-wheel-release-qualification.json).
 
 ### Code Investigation attestor policy after restart
