@@ -8335,6 +8335,15 @@ OpenAPI matched the preceding release candidate. This covers clipboard
 access for these two guides. A62 remains partial across the rest of the UI.
 [Installed clipboard evidence](inventory/r5-guide-clipboard-verification.json).
 
+The focused reruns rebuilt both historical guidance wheels with their
+original SHA-256 digests. They verified 45 and 46 frontend tests and four
+installed browser cases per wheel. Each installation used a disposable
+store and served 79 assets. The clipboard rerun also reproduced the
+missing fallback in the predecessor and verified keyboard selection,
+successful retry and focus restoration in the corrected package.
+[Installed guidance evidence](inventory/r5-installed-agent-guidance.json) ·
+[Clipboard rerun evidence](inventory/r5-guide-clipboard-verification.json).
+
 ### Same-wheel release qualification
 
 The installed wheel from `036fbe8e` served all 79 frontend assets. The

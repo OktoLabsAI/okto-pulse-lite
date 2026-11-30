@@ -24,6 +24,78 @@
       "sha256": "b770f6d3b3ff629ca06a96c49e5aa9fd1b45e4f37e70e3c48556ed7a0c56423f"
     },
     "build_log": {
+      "path": "inventory/evidence/guidance-focused-replay/build.log",
+      "sha256": "747ed7b4b3573fc3adb46c2a8ae3755e73dd15ded80cee192ddb8f3368b7e93a"
+    },
+    "browser_log": {
+      "path": "inventory/evidence/guidance-focused-replay/browser-proof.log",
+      "sha256": "3c5af73c934abd3fb44ff1ecbc5a7012c86db9fe5fd8697f83b2ca2f873ffecf"
+    },
+    "server_runner": {
+      "path": "inventory/evidence/guidance-focused-replay/serve-retry.py",
+      "sha256": "760504f6d586c51e9c11b646a90e188e6b14606ee3ad1c0064f33b25f3ae62d4"
+    },
+    "browser_runner": {
+      "path": "inventory/evidence/guidance-focused-replay/browser.js",
+      "sha256": "ed9059e82e91c0b03ac7abbc1c0bcff164670efe99537a4d6cc0fca64debaf9e"
+    },
+    "fixture": {
+      "path": "inventory/evidence/guidance-focused-replay/ready.json",
+      "sha256": "6b52dd9e0263eeaf08f4faf062ccaf6ee0fc4107f48dd964da9f1145a61d3396"
+    },
+    "browser": {
+      "path": "inventory/evidence/guidance-focused-replay/browser-result.json",
+      "sha256": "9d6884353052b2d0b9447f82071c9acfba48b53def5d8661bb37a8ea81cb369f"
+    },
+    "openapi": {
+      "path": "inventory/evidence/lineage-node-rest-openapi/openapi.json",
+      "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+    },
+    "served_assets": {
+      "path": "inventory/evidence/guidance-focused-replay/served-assets.json",
+      "sha256": "7f50b8cd9c753706c7aa3910223f7f227ac90a00b2f196f0173fabf278617f28"
+    },
+    "browser_launcher": {
+      "path": "inventory/evidence/guidance-focused-replay/browser-launch.ps1",
+      "sha256": "9f5022686f8e3aa5ec43bf1bc90ebcb8e69cef16b9eaa9be73f0320d945039b8"
+    },
+    "frontend_exit": {
+      "path": "inventory/evidence/guidance-focused-replay/guide-tests.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "wheel_build_log": {
+      "path": "inventory/evidence/guidance-focused-replay/wheel-build.log",
+      "sha256": "daf7d41220f0a5275c7ead4f9e9d6cd1d2ea446deb4475cbbb9255a7f498cbd9"
+    },
+    "build_exit": {
+      "path": "inventory/evidence/guidance-focused-replay/build.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "browser_exit": {
+      "path": "inventory/evidence/guidance-focused-replay/browser.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "wheel_build_exit": {
+      "path": "inventory/evidence/guidance-focused-replay/wheel-build.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "frontend_normalization": {
+      "path": "inventory/evidence/guidance-focused-replay/frontend-normalization.log",
+      "sha256": "d7c68f88d0cb1a154b55fa7cb88ecea6040d9fc6626b8a8ac070b6da9d97f873"
+    }
+  },
+  "historical_focused_tests": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/guide-tests.xml",
+      "sha256": "01327e0d2a9b224d009e7b64d95d2e57c4b63e341a0f71edfe2bcd9dad23ab02"
+    },
+    "frontend_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/guide-tests.log",
+      "sha256": "ce72308fc1e39738a6d38007acbcc1706e27d4c787c9b2dd4d3e4a23719354b0"
+    }
+  },
+  "historical_browser_captures": {
+    "build_log": {
       "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/build.log",
       "sha256": "f6b84036ae5949edd5bcebc9c853fbd051b1d0fde3f7571b355933e924fcd341"
     },
@@ -47,10 +119,6 @@
       "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/browser-result.json",
       "sha256": "9bd70cc63ebee2628fa4f1c0dd5dd920fc6485915a9acff41ce9fa73b446850b"
     },
-    "openapi": {
-      "path": "inventory/evidence/lineage-node-rest-openapi/openapi.json",
-      "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
-    },
     "served_assets": {
       "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/served-assets.json",
       "sha256": "7f50b8cd9c753706c7aa3910223f7f227ac90a00b2f196f0173fabf278617f28"
@@ -58,20 +126,7 @@
     "browser_launcher": {
       "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/run-browser.py",
       "sha256": "458bac02422db27ecc2fd755d6940f8c4672ee0e1767a47e7239507c69e7d784"
-    },
-    "frontend_exit": {
-      "path": "inventory/evidence/guidance-focused-replay/guide-tests.exit",
-      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     }
   },
-  "historical_focused_tests": {
-    "junit": {
-      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/guide-tests.xml",
-      "sha256": "01327e0d2a9b224d009e7b64d95d2e57c4b63e341a0f71edfe2bcd9dad23ab02"
-    },
-    "frontend_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/lite-agent-guide-2f70d2fc/guide-tests.log",
-      "sha256": "ce72308fc1e39738a6d38007acbcc1706e27d4c787c9b2dd4d3e4a23719354b0"
-    }
-  }
+  "replay_wheel_sha256": "321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a"
 }

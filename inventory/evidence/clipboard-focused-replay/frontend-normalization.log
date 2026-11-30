@@ -1,0 +1,10 @@
+Normalized the generated HTML line endings and final newline (2177 to 2154 bytes).
+Frontend contract: 79 assets, release 0.4.3, pulse-edition-api/4
+Synced 80 packaged frontend files (tree sha256: 542adfc689d2e21d2f69e694f70941630301ba90771e1a06361f39d859e9bed5).
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+AssertionError: pulse_lite/frontend_dist/pulse-frontend-contract.json
+Normalized the generated HTML line endings and final newline (2154 to 2153 bytes).
+Frontend contract: 79 assets, release 0.4.3, pulse-edition-api/4
+Synced 80 packaged frontend files (tree sha256: 50ac132d2dcc71f0717a34697c9f8eb3d39b7c2d77beb3e61f8b0562d4ae4693).
+Matched exact pinned source across the archive (996 Windows line-ending conversions).
