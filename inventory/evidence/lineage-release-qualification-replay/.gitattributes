@@ -1,0 +1,2 @@
+* -text whitespace=cr-at-eol
+live.py whitespace=-blank-at-eof,cr-at-eol
