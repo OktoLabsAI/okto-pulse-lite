@@ -164,7 +164,7 @@ def planning_summary(replay):
     return witnesses
 
 
-def verify_bug_threshold_lite_install(root, commit, proof):
+def verify_policy_lite_install(root, commit, proof):
     source = tree_files(commit)
     prefixes = {
         "src/core/": "core/", "src/pulse_lite/": "pulse_lite/",
@@ -179,7 +179,7 @@ def verify_bug_threshold_lite_install(root, commit, proof):
         paths = [item.filename for item in wheel.infolist() if not item.is_dir()]
         payload = sorted(path for path in paths if ".dist-info/" not in path)
         require(payload == sorted(members) and len(paths) == len(set(paths)),
-                "Bug threshold Lite wheel membership differs from the pinned source tree")
+                "Board policy Lite wheel membership differs from the pinned source tree")
         aggregate = sha256()
         for path in payload:
             actual = wheel.read(path)
@@ -189,14 +189,22 @@ def verify_bug_threshold_lite_install(root, commit, proof):
                 pinned = pinned.replace(b"\r\n", b"\n")
             else:
                 actual_lf = actual
-            require(actual_lf == pinned, f"Bug threshold Lite package differs from pinned source at {path}")
+            require(actual_lf == pinned, f"Board policy Lite package differs from pinned source at {path}")
             aggregate.update(f"{path}\0{sha256(actual).hexdigest()}\n".encode())
     installed = read_json(verify_file(root, proof["installed"]))
     require(installed == {
         "name": "okto-pulse-lite", "version": "0.4.3", "wheel_sha256": proof["wheel"]["sha256"],
         "source_member_count": len(payload), "payload_sha256": aggregate.hexdigest(),
         "installed_member_count": len(paths) - 1,
-    }, "Bug threshold Lite installed contents disagree with the package and source evidence")
+    }, "Board policy Lite installed contents disagree with the package and source evidence")
+
+
+def verify_policy_packages(root, recorded, fresh):
+    verify_policy_lite_install(root, recorded["lite_source_commit"], fresh["lite"])
+    tagged_wheels = recorded["tagged_wheels"]
+    require(fresh["tagged_wheel_paths"].keys() == tagged_wheels.keys(), "The policy replay needs both tagged packages")
+    for label, wheel in tagged_wheels.items():
+        verify_file(root, {**wheel, "path": fresh["tagged_wheel_paths"][label]})
 
 
 def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
@@ -276,11 +284,7 @@ def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
     if verify_artifacts:
         fresh = report.get("qualified_replay")
         if fresh:
-            verify_bug_threshold_lite_install(root, report["lite_source_commit"], fresh["lite"])
-            require(fresh["tagged_wheel_paths"].keys() == report["tagged_wheels"].keys(),
-                    "The fresh Bug threshold replay needs both tagged packages")
-            for label, wheel in report["tagged_wheels"].items():
-                verify_file(root, {**wheel, "path": fresh["tagged_wheel_paths"][label]})
+            verify_policy_packages(root, report, fresh)
             require(fresh["runs"].keys() == captures.keys(), "Incomplete fresh Bug threshold replay")
             for label, run in fresh["runs"].items():
                 verify_file(root, run["log"])
@@ -2102,12 +2106,26 @@ def verify_refinement_cognitive_policy(root, gates, entries, *, verify_artifacts
                            "snapshots": int(allowed), "pending_ledger_preserved": True},
                 f"Unexpected Refinement gate decision for {name}")
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["lite_wheel"], *replay["tagged_wheels"].values()):
+        fresh = replay.get("qualified_replay")
+        captures = replay["editions"]
+        if fresh:
+            verify_policy_packages(root, replay, fresh)
+            verify_file(root, fresh["runner"])
+            captures = fresh["editions"]
+            for edition, capture in captures.items():
+                verify_file(root, capture["log"])
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Refinement policy replay failed for {edition}")
+        else:
+            for wheel in (replay["lite_wheel"], *replay["tagged_wheels"].values()):
+                verify_file(root, wheel)
+        for proof in replay["runners"]:
             verify_file(root, proof)
-        require(replay["editions"].keys() == {"tagged", "lite"}, "Missing installed Refinement comparison")
-        for kind, capture in replay["editions"].items():
+        require(captures.keys() == {"tagged", "lite"}, "Missing installed Refinement comparison")
+        for kind, capture in captures.items():
             actual = read_json(verify_file(root, capture["result"]))
-            packages = replay["tagged_wheels"].values() if kind == "tagged" else [replay["lite_wheel"]]
+            lite_wheel = fresh["lite"]["wheel"] if fresh else replay["lite_wheel"]
+            packages = replay["tagged_wheels"].values() if kind == "tagged" else [lite_wheel]
             require({**outcomes, "packages": actual["packages"], "original_stores_used": False} == actual
                     and [row["proof"] for row in actual["packages"]] == list(packages)
                     and all(row["package_members"] > 0 for row in actual["packages"]),

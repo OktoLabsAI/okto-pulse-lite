@@ -8091,6 +8091,8 @@ Refinement and created no snapshot. Pending ledger bytes matched throughout,
 including after the successful closeout. This qualifies the Board setting
 and the retained Refinement gate for A16. Wider gate verification remains
 open.
+The fresh tagged and Lite installations repeated all five decisions each.
+The REST readbacks and pending ledger checks reproduced the original results.
 [Installed Refinement policy evidence](inventory/r5-refinement-cognitive-policy-restart.json).
 
 ### Materialized cognitive inventory diagnostic

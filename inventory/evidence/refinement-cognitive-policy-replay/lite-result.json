@@ -1,0 +1,63 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+      },
+      "package_members": 1485
+    }
+  ],
+  "original_stores_used": false,
+  "before": {
+    "edited": {
+      "preview_blocked": true,
+      "reason": "cognitive_consolidation_pending",
+      "move_http": 400,
+      "status": "approved",
+      "snapshots": 0,
+      "pending_ledger_preserved": true
+    },
+    "control": {
+      "preview_blocked": true,
+      "reason": "cognitive_consolidation_pending",
+      "move_http": 400,
+      "status": "approved",
+      "snapshots": 0,
+      "pending_ledger_preserved": true
+    }
+  },
+  "after_restart": {
+    "edited": {
+      "preview_blocked": false,
+      "reason": null,
+      "move_http": 200,
+      "status": "done",
+      "snapshots": 1,
+      "pending_ledger_preserved": true
+    },
+    "control": {
+      "preview_blocked": true,
+      "reason": "cognitive_consolidation_pending",
+      "move_http": 400,
+      "status": "approved",
+      "snapshots": 0,
+      "pending_ledger_preserved": true
+    }
+  },
+  "restored": {
+    "preview_blocked": true,
+    "reason": "cognitive_consolidation_pending",
+    "move_http": 400,
+    "status": "approved",
+    "snapshots": 0,
+    "pending_ledger_preserved": true
+  },
+  "settings": {
+    "initial": false,
+    "edited_after_restart": true,
+    "control_after_restart": false,
+    "restored": false,
+    "unrelated_preserved": true
+  }
+}
