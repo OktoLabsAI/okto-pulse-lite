@@ -1,5 +1,5 @@
 {
-  "tested_commit": "dc2ff79c977de2a7cee086e761644d9fda7eb05c",
+  "tested_commit": "dad093b79408ba31085f876995f28ef425a5a630",
   "command": [
     "python",
     "-B",
@@ -8,7 +8,7 @@
     "--output",
     "inventory-strict.json"
   ],
-  "verifier_git_blob": "fb7b17198d48a186ec1e5d1e35196b789f4cac1a",
+  "verifier_git_blob": "ecdfd0d64e8b598bd03d557e261b021c31166d26",
   "change_matrix_git_blob": "55186c4e0bf2040429573a4b3eed332bcf07adc3",
   "matrix_sha256": "034e91b1c13f0c7165d68bd04c110f9dfb552cec888ea34142b6f476069cdda9",
   "matrix_identities": 33587,
@@ -17,15 +17,15 @@
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "artifacts": {
     "result": {
-      "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.json",
-      "sha256": "8023165930acd7e67dc9fb9d7969ca2b94424c14ebebaf7f54a729c4178244be"
+      "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.json",
+      "sha256": "f79df714f233773b8dd6c8a4315e1092e1a8c9dbc69071bd46a0f488a1740f3e"
     },
     "terminal": {
-      "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.exit",
+      "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.exit",
       "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     },
     "log": {
-      "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.log",
+      "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.log",
       "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
     }
   },
@@ -51,6 +51,46 @@
   "tagged_ui_capture_bindings": 132,
   "ui_report_screenshots": 999,
   "previous_replay": {
+    "tested_commit": "dc2ff79c977de2a7cee086e761644d9fda7eb05c",
+    "verifier_git_blob": "fb7b17198d48a186ec1e5d1e35196b789f4cac1a",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.json",
+        "sha256": "8023165930acd7e67dc9fb9d7969ca2b94424c14ebebaf7f54a729c4178244be"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 435,
+    "tagged_ui_capture_bindings": 132,
+    "ui_report_screenshots": 999
+  },
+  "verified_installed_writer_pair": {
+    "per_edition": {
+      "tagged": 12,
+      "lite": 12
+    },
+    "delegated_core_cases": 5,
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df"
+  },
+  "verified_pinned_file_replay": {
+    "pinned_files": 5338,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review": 0,
+    "modified_files_missing_without_review": 0,
+    "analytics_files_checked": 45,
+    "analytics_files_requiring_review": 0,
+    "verified_file_reviews": 182,
+    "stale_file_reviews": 0,
+    "tested_commit": "7554d3825591cdfc32938da79555d8d43ad78979"
+  },
+  "architecture_boundaries_replay": {
     "tested_commit": "c7a85760d74fe19d858794675d7488c9e61d9699",
     "verifier_git_blob": "8bdd0989ea3dcf81babe9fb7bb4f8012f824710f",
     "artifacts": {
