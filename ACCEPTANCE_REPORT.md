@@ -291,6 +291,14 @@ records have their own response fingerprints, and the historical
 fingerprints remain recorded.
 [Installed Knowledge and Q&A replay](inventory/r5-stage-rest-knowledge-qa-replay.json).
 
+The installed Stage mutation replay matched 71 responses across the two
+editions and repeated 17 reads after restart. After turning off the
+legacy same-author setting, the tagged packages refused all three
+same-author answers and Lite retained them under R02. Nine focused source
+tests passed with the historical Lite wheel. The archive retains the
+original evidence references and records the new synthetic fixtures.
+[Installed Stage mutation replay](inventory/r5-stage-qa-mutation-history-replay.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

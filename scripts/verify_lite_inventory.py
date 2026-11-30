@@ -1055,6 +1055,8 @@ def verify_stage_qa_mutation(root: Path, routes: dict, entries: dict, *, verify_
     same_ids("Stage Q&A observed editions", editions, report["artifact_inputs"])
     same_ids("Stage Q&A policy editions", editions, report["r02_observed"])
     stages = ("ideations", "refinements", "specs")
+    fresh = report.get("qualified_replay")
+    observed = {}
     for edition in editions:
         tagged = edition == "tagged"
         expected = {
@@ -1066,15 +1068,20 @@ def verify_stage_qa_mutation(root: Path, routes: dict, entries: dict, *, verify_
             stage: expected for stage in stages
         })
         if verify_artifacts:
-            artifacts = report["artifact_inputs"][edition]
+            artifacts = (fresh["observations"] if fresh else report["artifact_inputs"])[edition]
             raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
             generated_ids = json.loads(verify_file(root, artifacts["ids"]).read_bytes())
-            initial = json.loads(verify_file(root, artifacts["initial_title_observation"]).read_bytes())
-            if initial["ideations.title.patch"] != raw["ideations.title.patch"]:
-                raise ValueError("Stage Q&A title change does not match the saved edit")
-            if stage_rest_cases({key: value for key, value in raw.items() if not key.endswith(".policy_answer")},
-                                generated_ids) != cases:
-                raise ValueError(f"Stage Q&A response fingerprints differ in {edition}")
+            fingerprints = stage_rest_cases({key: value for key, value in raw.items() if not key.endswith(".policy_answer")},
+                                            generated_ids)
+            if fresh:
+                observe_fresh_stage_qa(root, report, edition, artifacts, raw, fingerprints, cases)
+                observed[edition] = fingerprints
+            else:
+                initial = json.loads(verify_file(root, artifacts["initial_title_observation"]).read_bytes())
+                if initial["ideations.title.patch"] != raw["ideations.title.patch"]:
+                    raise ValueError("Stage Q&A title change does not match the saved edit")
+                if fingerprints != cases:
+                    raise ValueError(f"Stage Q&A response fingerprints differ in {edition}")
             if any(raw[name] != raw[name.removesuffix(".restart")] for name in restarts):
                 raise ValueError(f"Stage Q&A response changed after restart in {edition}")
             flag = raw["disable_self_answering"]["body"]["settings"]["allow_agent_self_answering"]
@@ -1089,8 +1096,16 @@ def verify_stage_qa_mutation(root: Path, routes: dict, entries: dict, *, verify_
                 }, expected)
     tests = report["source_tests"]
     if verify_artifacts:
-        for item in (report["runner"], report["launcher"], report["lite_wheel"], *report["tagged_wheels"].values(),
-                     tests["log"]):
+        if fresh:
+            if observed["tagged"] != observed["lite"]:
+                raise ValueError("Fresh Stage Q&A fingerprints differ across editions")
+            verify_file(root, fresh["runner"])
+            verify_fresh_stage_qa_tests(root, report, fresh["tests"])
+            tests = {**fresh["tests"], "passed": tests["passed"]}
+        else:
+            verify_file(root, report["runner"])
+            verify_file(root, report["launcher"])
+        for item in (report["lite_wheel"], *report["tagged_wheels"].values(), tests["log"]):
             verify_file(root, item)
         results = observe_junit(verify_file(root, tests["junit"]))
         if (len(results) != tests["passed"] or any(outcome != ["passed"] for outcome in results.values())
@@ -1098,6 +1113,52 @@ def verify_stage_qa_mutation(root: Path, routes: dict, entries: dict, *, verify_
             raise ValueError("Stage Q&A source regression outcomes do not match the result")
     return {"operations": len(ids), "matched_cases": len(cases), "authorized_r02_cases": len(stages),
             "restart_reads_per_edition": len(restarts), "source_passes": tests["passed"]}
+
+
+def observe_fresh_stage_qa(root, report, edition, artifacts, raw, fingerprints, cases):
+    expected = {name: (case["operation"], case["status"]) for name, case in cases.items()}
+    actual = {name: (case["operation"], case["status"]) for name, case in fingerprints.items()}
+    same_ids(f"Stage Q&A case outcomes in {edition}", expected.items(), actual.items())
+    for name in cases:
+        route = raw[name]["route"].removeprefix("/api/v1")
+        pattern = re.sub(r"\\\{[a-z_]+\\\}", r"[0-9a-f-]{36}", re.escape(route))
+        if not re.fullmatch(pattern, raw[name]["request_path"]):
+            raise ValueError(f"Stage Q&A sent a different request in {edition}: {name}")
+    wheels = report["tagged_wheels"].values() if edition == "tagged" else (report["lite_wheel"],)
+    installed = []
+    for proof in wheels:
+        with ZipFile(verify_file(root, proof)) as wheel:
+            installed.append({"wheel_sha256": proof["sha256"], "package_members": sum(
+                not member.is_dir() and not member.filename.endswith(".dist-info/RECORD") for member in wheel.infolist()
+            )})
+    require_fields(f"Installed Stage Q&A runtime for {edition}",
+                   json.loads(verify_file(root, artifacts["runtime"]).read_bytes()), {
+                       "edition": edition, "installed": installed, "original_stores_used": False,
+                       "sqlite_integrity": "ok",
+                   })
+    for stage in ("ideations", "refinements"):
+        patch = raw[f"{stage}.title.patch"]["body"]
+        events = raw[f"{stage}.title.history"]["body"]
+        if not any(change == {"field": "title", "old": f"{stage.removesuffix('s').title()} main", "new": patch["title"]}
+                   for event in events for change in event.get("changes") or []):
+            raise ValueError(f"Stage Q&A title change is missing from history in {edition}: {stage}")
+
+
+def verify_fresh_stage_qa_tests(root, report, tests):
+    selection = json.loads(verify_file(root, tests["selection"]).read_bytes())
+    commit = report["lite_source_commit"]
+    require_fields("Stage Q&A source test revision", selection, {"source_commit": commit})
+    harness = (root / "inventory/evidence/gate-matrix/core-installed-conftest.py").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(harness).hexdigest() != selection["installed_harness_sha256_lf"]:
+        raise ValueError("Stage Q&A installed test harness changed")
+    same_ids("Stage Q&A source test files", selection["inputs"], (node.partition("::")[0] for node in selection["selectors"]))
+    for path, item in selection["inputs"].items():
+        blob = git("rev-parse", f"{commit}:{path}").decode().strip()
+        source = git("cat-file", "blob", blob).replace(b"\r\n", b"\n")
+        require_fields(f"Stage Q&A test source {path}", item, {"git_blob": blob, "sha256_lf": sha256(source).hexdigest()})
+    results = observe_junit(verify_file(root, tests["junit"]))
+    same_ids("Stage Q&A executed tests", (junit_identity(node) for node in selection["selectors"]),
+             ((module, name.partition("[")[0]) for module, name in results))
 
 
 def verify_story_page_order(raw: dict, *, expect_ties: bool) -> None:

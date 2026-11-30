@@ -529,5 +529,59 @@
       "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/qualified.log",
       "sha256": "131e92b78458a220dca74c3858cd78f888444bed030e135e6660a5fc842f8b2b"
     }
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "inventory/evidence/stage-qa-mutation/replay_stage_qa.py",
+      "sha256": "be89abfc8262728726662801fb6a72f3c1796494be88db31547e19ef2f4ee1d4"
+    },
+    "observations": {
+      "tagged": {
+        "raw": {
+          "path": "inventory/evidence/stage-qa-mutation/tagged-http.json",
+          "sha256": "315fe9712eb926e473a7a570a075ec984ff5b934d6fb8732782f7541349b002e"
+        },
+        "ids": {
+          "path": "inventory/evidence/stage-qa-mutation/tagged-ids.json",
+          "sha256": "00032aebfe200bf7f376cf6f90dc8c9a7bf2b2972dc18cb50612ef85f643e3d7"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-qa-mutation/tagged-observed.json",
+          "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "inventory/evidence/stage-qa-mutation/lite-http.json",
+          "sha256": "0b37ba40696389c1a6bcb3ed1347e09c25b3b6bcfe82d45519fea849f513a730"
+        },
+        "ids": {
+          "path": "inventory/evidence/stage-qa-mutation/lite-ids.json",
+          "sha256": "b60147fdcfa64e66ff897035c5943596aa276f71ed43c3ef0ce15600ca79ac20"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-qa-mutation/lite-observed.json",
+          "sha256": "c2f7c520323af6aa1089174f623584514be089eb038972955ada7e2526914a30"
+        }
+      }
+    },
+    "tests": {
+      "selection": {
+        "path": "inventory/evidence/stage-qa-mutation/source-selection.json",
+        "sha256": "afa2eb31ea1f3c31d6461b1f1e1fa8586b8229828d3051ba8b2ca718f8c8398d"
+      },
+      "junit": {
+        "path": "inventory/evidence/stage-qa-mutation/source-junit.xml",
+        "sha256": "881dbce0ebb30d23a940fca585f7e00e9a8ece811d72f5bc5e0d945cbf9f0043"
+      },
+      "terminal": {
+        "path": "inventory/evidence/stage-qa-mutation/source-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/stage-qa-mutation/source-pytest.log",
+        "sha256": "0b4f37b2cc711c3f8448f88abd08d5e3f8c10874f2260bd99c4b85d0e073e5af"
+      }
+    }
   }
 }
