@@ -8390,6 +8390,8 @@ the Spec and its history. The successful move added one status
 entry. The disposable fixtures used Advisory for the independent
 delivery evidence gate. This qualifies the missing-link Spec closeout
 path for A16.
+The fresh installations repeated all five decisions per edition. The
+archive includes each REST response and the matching installed package.
 [Spec missing-link replay](inventory/r5-spec-missing-link-policy-restart.json).
 
 ### Card missing-reference gate after restart
@@ -8405,6 +8407,8 @@ Both modes preserved the linked ID and reported the missing target from
 the relational source. Four refusals per edition preserved Card state
 and move history. Fixture setup used disposable stores. This covers the
 Card completion path for A16.
+The fresh installations repeated all five decisions per edition and
+confirmed that the successful move retained the execution report.
 [Card missing-link replay](inventory/r5-card-missing-link-policy-restart.json).
 
 ### Lineage source paths by keyboard

@@ -1954,10 +1954,15 @@ def verify_missing_link_policy(root, gates, entries, report_path, *, verify_arti
                            "authority": "relational_source", "findings": 1, "source_ref_preserved": True},
                 f"Unexpected missing-link completion decision in {case}")
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["lite_wheel"], *replay["tagged_wheels"].values()):
+        verify_paired_package_archives(root, replay)
+        for proof in (*replay["runners"], *replay.get("local_runners", ())):
             verify_file(root, proof)
         require(set(replay["editions"]) == {"tagged", "lite"}, "A pinned or Lite capture is missing")
         for edition, capture in replay["editions"].items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed missing-link process failed in {edition}")
+                verify_file(root, capture["log"])
             actual = read_json(verify_file(root, capture["result"]))
             packages = replay["tagged_wheels"].values() if edition == "tagged" else [replay["lite_wheel"]]
             require(actual == {**outcomes, "packages": actual["packages"], "original_stores_used": False}

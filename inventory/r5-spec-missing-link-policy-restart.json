@@ -103,34 +103,61 @@
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/missing-link-spec-527d6f55/replay.py",
+      "path": "inventory/evidence/spec-missing-link-policy-replay/historical/replay.py",
       "sha256": "d94eb45799338dc6786967f51fdc54c55b07d5a0f31df98824f9d36628bca71f"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     }
   ],
   "editions": {
     "tagged": {
       "result": {
-        "path": "D:/tmp/r5qa-5ff971bc/missing-link-spec-527d6f55/baseline-missing-link/result.json",
-        "sha256": "e2b7b6ff283be5195213f0982cdbb00407a3d15ed37ec9523cd4c7ed6f3f5b2c"
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged-result.json",
+        "sha256": "9d131a65cc2d8859b9cd3e03c2ef8913f2a35bad6848b45d51d3386d22e683b8"
       },
       "http": {
-        "path": "D:/tmp/r5qa-5ff971bc/missing-link-spec-527d6f55/baseline-missing-link/http.json",
-        "sha256": "f35253a7606f70c840078d349b9525db0cf4667fd758b1492b74aa15550ebdb6"
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged-http.json",
+        "sha256": "96e7413645774607fa41b178ea34564da48ebd34441d772b61b1971aa04ccbd7"
+      },
+      "log": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged.stdout",
+        "sha256": "7f06eb619de5f7a261f441d7fd415577f7559842949b01a62a3d4f4b0dfaf27b"
+      },
+      "terminal": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     },
     "lite": {
       "result": {
-        "path": "D:/tmp/r5qa-5ff971bc/missing-link-spec-527d6f55/lite-missing-link/result.json",
-        "sha256": "4b1315c70e1fc2a95be1a2e25291960b1a241f9e90110683e37289fccb6171be"
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite-result.json",
+        "sha256": "afc63492bcb2dfb4179755c727fd60e400a450ed92d9639a3e227c8ce3f074e8"
       },
       "http": {
-        "path": "D:/tmp/r5qa-5ff971bc/missing-link-spec-527d6f55/lite-missing-link/http.json",
-        "sha256": "556dcf7a0bdc393a6bd19d94f7697109927edb933a8e09073a12ddef739bbb13"
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite-http.json",
+        "sha256": "4459a510ef16a1a1756f5d52184eb3a5d00c286f706a341ce5e988b0011e108e"
+      },
+      "log": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite.stdout",
+        "sha256": "7f06eb619de5f7a261f441d7fd415577f7559842949b01a62a3d4f4b0dfaf27b"
+      },
+      "terminal": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       }
     }
-  }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/spec-missing-link-policy-replay/local/replay.py",
+      "sha256": "276febdc16315be8ef199508f068c9e09733570c7760b20928faa3e989124d3d"
+    }
+  ]
 }
