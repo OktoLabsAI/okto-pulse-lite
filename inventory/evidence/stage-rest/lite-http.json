@@ -1,0 +1,1991 @@
+{
+  "fixture.board": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+      "name": "Stage Knowledge and Q&A fixture",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T03:30:53",
+      "updated_at": "2026-11-30T03:30:53",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "fixture.ideation.main": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+      "board_id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+      "title": "Ideation main",
+      "description": "Synthetic Stage fixture.",
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:12",
+      "updated_at": "2026-11-30T03:31:12",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.ideation.peer": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+      "board_id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+      "title": "Ideation peer",
+      "description": "Synthetic Stage fixture.",
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:12",
+      "updated_at": "2026-11-30T03:31:12",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.spec.main": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+        "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+      "board_id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+      "title": "Requirement Lint fixture.spec.main",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "id": "fr_note",
+          "text": "Persist a note.",
+          "status": "active"
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [
+        {
+          "id": "ac_note",
+          "text": "The note can be retrieved.",
+          "status": "active"
+        }
+      ],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:12",
+      "updated_at": "2026-11-30T03:31:12",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "a56aee2a536694e1ed8a2b91694ae1f19a21ef22e635662f423c63115251b957",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "3d4f9b3f50d6e6c344cfcf70279fd5f6433a77b4557fc7fc355234d7a043f2e7",
+      "scenario_snapshot": "d673d63c37a21488c543c03db2ccfde8d9ee5c2c8652d6b54adfc5e1b0949638"
+    }
+  },
+  "fixture.spec.peer": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+        "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "ee863134-3578-45b7-8556-05779d0dca8d",
+      "board_id": "441ea188-e2d9-47d3-ab66-30a1c637d92c",
+      "title": "Requirement Lint fixture.spec.peer",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "id": "fr_note",
+          "text": "Persist a note.",
+          "status": "active"
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [
+        {
+          "id": "ac_note",
+          "text": "The note can be retrieved.",
+          "status": "active"
+        }
+      ],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:12",
+      "updated_at": "2026-11-30T03:31:12",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "ee1b5c09a7f4c80a576454c2f4e296cb9b4106f8ffbb47e3b19b0342572afe30",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "8a06c92ddbbd2d8e7ffc01174cd185e8239a3d0277c359bb9fb1f78b77a83705",
+      "scenario_snapshot": "97df56012efdcfb7e7d1338f89d2e831f29232c74d3af2a071a599f09e248717"
+    }
+  },
+  "ideations.main.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge"
+  },
+  "ideations.main.qa.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/qa"
+  },
+  "ideations.peer.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/knowledge"
+  },
+  "ideations.peer.qa.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/qa"
+  },
+  "ideations.main.knowledge.create": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+      "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+      "title": "ideation main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for ideation main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+      "immediate_parent_kb_id": null,
+      "content_hash": "eab7c5328d1d59360017ff301b604f3fe0493da0421fb6e7cd4a89c16a0dee8c",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge"
+  },
+  "ideations.main.qa.create": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "4c0a3315-e768-4637-8f1d-6d32c6b6618f",
+      "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+      "question": "What should the ideation main remember?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:31:13",
+      "answered_at": null
+    },
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/qa"
+  },
+  "ideations.main.knowledge.list": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+        "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+        "title": "ideation main knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+        "immediate_parent_kb_id": null,
+        "content_hash": "eab7c5328d1d59360017ff301b604f3fe0493da0421fb6e7cd4a89c16a0dee8c",
+        "created_at": "2026-11-30T03:31:13",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge"
+  },
+  "ideations.main.knowledge.detail": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+      "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+      "title": "ideation main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for ideation main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+      "immediate_parent_kb_id": null,
+      "content_hash": "eab7c5328d1d59360017ff301b604f3fe0493da0421fb6e7cd4a89c16a0dee8c",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge/0cac5706-b04b-420a-853a-65bda3e6db96"
+  },
+  "ideations.main.qa.list": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "4c0a3315-e768-4637-8f1d-6d32c6b6618f",
+        "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+        "question": "What should the ideation main remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:13",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/qa"
+  },
+  "ideations.peer.knowledge.create": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+      "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+      "title": "ideation peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for ideation peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+      "immediate_parent_kb_id": null,
+      "content_hash": "765d86a74621bba3ab4c400cf4520a3a3ea6fa0066529065133b0a3f78dbb719",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/knowledge"
+  },
+  "ideations.peer.qa.create": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "3b14039d-4678-45d6-8d2c-93336447aadd",
+      "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+      "question": "What should the ideation peer remember?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:31:13",
+      "answered_at": null
+    },
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/qa"
+  },
+  "ideations.peer.knowledge.list": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+        "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+        "title": "ideation peer knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+        "immediate_parent_kb_id": null,
+        "content_hash": "765d86a74621bba3ab4c400cf4520a3a3ea6fa0066529065133b0a3f78dbb719",
+        "created_at": "2026-11-30T03:31:13",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/knowledge"
+  },
+  "ideations.peer.knowledge.detail": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+      "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+      "title": "ideation peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for ideation peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+      "immediate_parent_kb_id": null,
+      "content_hash": "765d86a74621bba3ab4c400cf4520a3a3ea6fa0066529065133b0a3f78dbb719",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/knowledge/ebbdb971-a38f-4765-b16d-f54ff7782ddf"
+  },
+  "ideations.peer.qa.list": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "3b14039d-4678-45d6-8d2c-93336447aadd",
+        "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+        "question": "What should the ideation peer remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:13",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/qa"
+  },
+  "ideations.knowledge.missing_parent": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 404,
+    "body": {
+      "detail": "Ideation not found"
+    },
+    "request_path": "/ideations/00000000-0000-4000-8000-000000000099/knowledge"
+  },
+  "ideations.qa.missing_parent": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 404,
+    "body": {
+      "detail": "Ideation not found"
+    },
+    "request_path": "/ideations/00000000-0000-4000-8000-000000000099/qa"
+  },
+  "ideations.knowledge.wrong_parent": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge/ebbdb971-a38f-4765-b16d-f54ff7782ddf"
+  },
+  "ideations.knowledge.missing_parent_detail": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/ideations/00000000-0000-4000-8000-000000000099/knowledge/0cac5706-b04b-420a-853a-65bda3e6db96"
+  },
+  "refinements.main.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge"
+  },
+  "refinements.main.qa.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/qa"
+  },
+  "refinements.peer.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/knowledge"
+  },
+  "refinements.peer.qa.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/qa"
+  },
+  "refinements.main.knowledge.create": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "b7a9a622-6430-4bdc-abaa-619394299758",
+      "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+      "title": "refinement main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for refinement main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "b7a9a622-6430-4bdc-abaa-619394299758",
+      "immediate_parent_kb_id": null,
+      "content_hash": "3fc541f05b73129e3debe7c61baf8634bcf177ceb501fdef76304a421d3a420a",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge"
+  },
+  "refinements.main.qa.create": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "4ea12e2b-627f-4c97-9e1e-cbcd73aea1bc",
+      "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+      "question": "What should the refinement main remember?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:31:14",
+      "answered_at": null
+    },
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/qa"
+  },
+  "refinements.main.knowledge.list": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "b7a9a622-6430-4bdc-abaa-619394299758",
+        "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+        "title": "refinement main knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "b7a9a622-6430-4bdc-abaa-619394299758",
+        "immediate_parent_kb_id": null,
+        "content_hash": "3fc541f05b73129e3debe7c61baf8634bcf177ceb501fdef76304a421d3a420a",
+        "created_at": "2026-11-30T03:31:13",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge"
+  },
+  "refinements.main.knowledge.detail": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "b7a9a622-6430-4bdc-abaa-619394299758",
+      "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+      "title": "refinement main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for refinement main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "b7a9a622-6430-4bdc-abaa-619394299758",
+      "immediate_parent_kb_id": null,
+      "content_hash": "3fc541f05b73129e3debe7c61baf8634bcf177ceb501fdef76304a421d3a420a",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge/b7a9a622-6430-4bdc-abaa-619394299758"
+  },
+  "refinements.main.qa.list": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "4ea12e2b-627f-4c97-9e1e-cbcd73aea1bc",
+        "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+        "question": "What should the refinement main remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:14",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/qa"
+  },
+  "refinements.peer.knowledge.create": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+      "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+      "title": "refinement peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for refinement peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+      "immediate_parent_kb_id": null,
+      "content_hash": "df753546eb0b64e279fcc3ce7e80248e7d160b182f701cc1dbbb7d9b73b2231b",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:14",
+      "updated_at": "2026-11-30T03:31:14",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/knowledge"
+  },
+  "refinements.peer.qa.create": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "149e47ea-da1e-4adc-b7ac-8c89cc7bb355",
+      "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+      "question": "What should the refinement peer remember?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:31:14",
+      "answered_at": null
+    },
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/qa"
+  },
+  "refinements.peer.knowledge.list": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+        "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+        "title": "refinement peer knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+        "immediate_parent_kb_id": null,
+        "content_hash": "df753546eb0b64e279fcc3ce7e80248e7d160b182f701cc1dbbb7d9b73b2231b",
+        "created_at": "2026-11-30T03:31:14",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/knowledge"
+  },
+  "refinements.peer.knowledge.detail": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+      "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+      "title": "refinement peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for refinement peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+      "immediate_parent_kb_id": null,
+      "content_hash": "df753546eb0b64e279fcc3ce7e80248e7d160b182f701cc1dbbb7d9b73b2231b",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:14",
+      "updated_at": "2026-11-30T03:31:14",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/knowledge/c3988c41-4995-4c9a-b627-ba9771d2c034"
+  },
+  "refinements.peer.qa.list": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "149e47ea-da1e-4adc-b7ac-8c89cc7bb355",
+        "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+        "question": "What should the refinement peer remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:14",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/qa"
+  },
+  "refinements.knowledge.missing_parent": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 404,
+    "body": {
+      "detail": "Refinement not found"
+    },
+    "request_path": "/refinements/00000000-0000-4000-8000-000000000099/knowledge"
+  },
+  "refinements.qa.missing_parent": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 404,
+    "body": {
+      "detail": "Refinement not found"
+    },
+    "request_path": "/refinements/00000000-0000-4000-8000-000000000099/qa"
+  },
+  "refinements.knowledge.wrong_parent": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge/c3988c41-4995-4c9a-b627-ba9771d2c034"
+  },
+  "refinements.knowledge.missing_parent_detail": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Refinement not found"
+    },
+    "request_path": "/refinements/00000000-0000-4000-8000-000000000099/knowledge/b7a9a622-6430-4bdc-abaa-619394299758"
+  },
+  "specs.main.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge"
+  },
+  "specs.main.qa.empty": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/qa"
+  },
+  "specs.peer.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/knowledge"
+  },
+  "specs.peer.qa.empty": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/qa"
+  },
+  "specs.main.knowledge.create": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+      "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+      "title": "spec main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for spec main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+      "immediate_parent_kb_id": null,
+      "content_hash": "7a39b12e49f7dab002ec7eb389d77ab89366995ac171bccc4a4f72dc4e4a084b",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:14.786809Z",
+      "updated_at": "2026-11-30T03:31:14",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge"
+  },
+  "specs.main.qa.create": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "7d4f5465-0716-4540-8bd2-d38a5a0b9be3",
+      "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+      "question": "What should the spec main remember?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:31:14",
+      "answered_at": null
+    },
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/qa"
+  },
+  "specs.main.knowledge.list": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+        "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "title": "spec main knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+        "immediate_parent_kb_id": null,
+        "content_hash": "7a39b12e49f7dab002ec7eb389d77ab89366995ac171bccc4a4f72dc4e4a084b",
+        "created_at": "2026-11-30T03:31:14.786809",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge"
+  },
+  "specs.main.knowledge.detail": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+      "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+      "title": "spec main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for spec main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+      "immediate_parent_kb_id": null,
+      "content_hash": "7a39b12e49f7dab002ec7eb389d77ab89366995ac171bccc4a4f72dc4e4a084b",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:14.786809",
+      "updated_at": "2026-11-30T03:31:14",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge/cc7f1631-db71-49b2-906e-a61f8a140cf3"
+  },
+  "specs.main.qa.list": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "7d4f5465-0716-4540-8bd2-d38a5a0b9be3",
+        "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "question": "What should the spec main remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:14",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/qa"
+  },
+  "specs.peer.knowledge.create": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+      "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+      "title": "spec peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for spec peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+      "immediate_parent_kb_id": null,
+      "content_hash": "6d1c7bab3052b7462d474dfba52cab08bf3626ffc5de66b2662a34991b79e289",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:15.039786Z",
+      "updated_at": "2026-11-30T03:31:15",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/knowledge"
+  },
+  "specs.peer.qa.create": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 201,
+    "body": {
+      "id": "2dfc6217-773d-4822-9efe-26c7164f4509",
+      "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+      "question": "What should the spec peer remember?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:31:15",
+      "answered_at": null
+    },
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/qa"
+  },
+  "specs.peer.knowledge.list": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+        "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "title": "spec peer knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+        "immediate_parent_kb_id": null,
+        "content_hash": "6d1c7bab3052b7462d474dfba52cab08bf3626ffc5de66b2662a34991b79e289",
+        "created_at": "2026-11-30T03:31:15.039786",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/knowledge"
+  },
+  "specs.peer.knowledge.detail": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+      "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+      "title": "spec peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for spec peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+      "immediate_parent_kb_id": null,
+      "content_hash": "6d1c7bab3052b7462d474dfba52cab08bf3626ffc5de66b2662a34991b79e289",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:15.039786",
+      "updated_at": "2026-11-30T03:31:15",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/knowledge/05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae"
+  },
+  "specs.peer.qa.list": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "2dfc6217-773d-4822-9efe-26c7164f4509",
+        "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "question": "What should the spec peer remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:15",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/qa"
+  },
+  "specs.knowledge.missing_parent": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 404,
+    "body": {
+      "detail": "Spec not found"
+    },
+    "request_path": "/specs/00000000-0000-4000-8000-000000000099/knowledge"
+  },
+  "specs.qa.missing_parent": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 404,
+    "body": {
+      "detail": "Spec not found"
+    },
+    "request_path": "/specs/00000000-0000-4000-8000-000000000099/qa"
+  },
+  "specs.knowledge.wrong_parent": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge/05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae"
+  },
+  "specs.knowledge.missing_parent_detail": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/specs/00000000-0000-4000-8000-000000000099/knowledge/cc7f1631-db71-49b2-906e-a61f8a140cf3"
+  },
+  "ideations.main.knowledge.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+        "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+        "title": "ideation main knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+        "immediate_parent_kb_id": null,
+        "content_hash": "eab7c5328d1d59360017ff301b604f3fe0493da0421fb6e7cd4a89c16a0dee8c",
+        "created_at": "2026-11-30T03:31:13",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge"
+  },
+  "ideations.main.knowledge.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+      "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+      "title": "ideation main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for ideation main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "0cac5706-b04b-420a-853a-65bda3e6db96",
+      "immediate_parent_kb_id": null,
+      "content_hash": "eab7c5328d1d59360017ff301b604f3fe0493da0421fb6e7cd4a89c16a0dee8c",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/knowledge/0cac5706-b04b-420a-853a-65bda3e6db96"
+  },
+  "ideations.main.qa.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "4c0a3315-e768-4637-8f1d-6d32c6b6618f",
+        "ideation_id": "884cedb8-1c14-4080-ba51-b2edcbb9b03d",
+        "question": "What should the ideation main remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:13",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/884cedb8-1c14-4080-ba51-b2edcbb9b03d/qa"
+  },
+  "ideations.peer.knowledge.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+        "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+        "title": "ideation peer knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+        "immediate_parent_kb_id": null,
+        "content_hash": "765d86a74621bba3ab4c400cf4520a3a3ea6fa0066529065133b0a3f78dbb719",
+        "created_at": "2026-11-30T03:31:13",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/knowledge"
+  },
+  "ideations.peer.knowledge.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+      "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+      "title": "ideation peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for ideation peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "ebbdb971-a38f-4765-b16d-f54ff7782ddf",
+      "immediate_parent_kb_id": null,
+      "content_hash": "765d86a74621bba3ab4c400cf4520a3a3ea6fa0066529065133b0a3f78dbb719",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/knowledge/ebbdb971-a38f-4765-b16d-f54ff7782ddf"
+  },
+  "ideations.peer.qa.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "3b14039d-4678-45d6-8d2c-93336447aadd",
+        "ideation_id": "4b8cf4e9-32a4-472d-b176-19e31a7f7239",
+        "question": "What should the ideation peer remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:13",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/4b8cf4e9-32a4-472d-b176-19e31a7f7239/qa"
+  },
+  "refinements.main.knowledge.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "b7a9a622-6430-4bdc-abaa-619394299758",
+        "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+        "title": "refinement main knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "b7a9a622-6430-4bdc-abaa-619394299758",
+        "immediate_parent_kb_id": null,
+        "content_hash": "3fc541f05b73129e3debe7c61baf8634bcf177ceb501fdef76304a421d3a420a",
+        "created_at": "2026-11-30T03:31:13",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge"
+  },
+  "refinements.main.knowledge.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "b7a9a622-6430-4bdc-abaa-619394299758",
+      "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+      "title": "refinement main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for refinement main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "b7a9a622-6430-4bdc-abaa-619394299758",
+      "immediate_parent_kb_id": null,
+      "content_hash": "3fc541f05b73129e3debe7c61baf8634bcf177ceb501fdef76304a421d3a420a",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:13",
+      "updated_at": "2026-11-30T03:31:13",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/knowledge/b7a9a622-6430-4bdc-abaa-619394299758"
+  },
+  "refinements.main.qa.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "4ea12e2b-627f-4c97-9e1e-cbcd73aea1bc",
+        "refinement_id": "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5",
+        "question": "What should the refinement main remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:14",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/e0a2a679-83ef-43eb-9ab4-56b38c71fdc5/qa"
+  },
+  "refinements.peer.knowledge.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+        "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+        "title": "refinement peer knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+        "immediate_parent_kb_id": null,
+        "content_hash": "df753546eb0b64e279fcc3ce7e80248e7d160b182f701cc1dbbb7d9b73b2231b",
+        "created_at": "2026-11-30T03:31:14",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/knowledge"
+  },
+  "refinements.peer.knowledge.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+      "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+      "title": "refinement peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for refinement peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "c3988c41-4995-4c9a-b627-ba9771d2c034",
+      "immediate_parent_kb_id": null,
+      "content_hash": "df753546eb0b64e279fcc3ce7e80248e7d160b182f701cc1dbbb7d9b73b2231b",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:14",
+      "updated_at": "2026-11-30T03:31:14",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/knowledge/c3988c41-4995-4c9a-b627-ba9771d2c034"
+  },
+  "refinements.peer.qa.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "149e47ea-da1e-4adc-b7ac-8c89cc7bb355",
+        "refinement_id": "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6",
+        "question": "What should the refinement peer remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:14",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/3cca85af-dcec-41ff-9a85-4b06a7a1d5f6/qa"
+  },
+  "specs.main.knowledge.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+        "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "title": "spec main knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+        "immediate_parent_kb_id": null,
+        "content_hash": "7a39b12e49f7dab002ec7eb389d77ab89366995ac171bccc4a4f72dc4e4a084b",
+        "created_at": "2026-11-30T03:31:14.786809",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge"
+  },
+  "specs.main.knowledge.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+      "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+      "title": "spec main knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for spec main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "cc7f1631-db71-49b2-906e-a61f8a140cf3",
+      "immediate_parent_kb_id": null,
+      "content_hash": "7a39b12e49f7dab002ec7eb389d77ab89366995ac171bccc4a4f72dc4e4a084b",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:14.786809",
+      "updated_at": "2026-11-30T03:31:14",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/knowledge/cc7f1631-db71-49b2-906e-a61f8a140cf3"
+  },
+  "specs.main.qa.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "7d4f5465-0716-4540-8bd2-d38a5a0b9be3",
+        "spec_id": "6efe7538-5903-4f49-8e23-5fc1a0f5c005",
+        "question": "What should the spec main remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:14",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/6efe7538-5903-4f49-8e23-5fc1a0f5c005/qa"
+  },
+  "specs.peer.knowledge.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [
+      {
+        "governance_metadata": null,
+        "id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+        "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "title": "spec peer knowledge",
+        "description": "Knowledge from the disposable Stage fixture.",
+        "mime_type": "text/plain",
+        "source_type": null,
+        "source_id": null,
+        "source_title": null,
+        "source_version": 1,
+        "source_kb_id": null,
+        "root_source_kb_id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+        "immediate_parent_kb_id": null,
+        "content_hash": "6d1c7bab3052b7462d474dfba52cab08bf3626ffc5de66b2662a34991b79e289",
+        "created_at": "2026-11-30T03:31:15.039786",
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        }
+      }
+    ],
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/knowledge"
+  },
+  "specs.peer.knowledge.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+      "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+      "title": "spec peer knowledge",
+      "description": "Knowledge from the disposable Stage fixture.",
+      "content": "Document for spec peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 1,
+      "source_kb_id": null,
+      "root_source_kb_id": "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae",
+      "immediate_parent_kb_id": null,
+      "content_hash": "6d1c7bab3052b7462d474dfba52cab08bf3626ffc5de66b2662a34991b79e289",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:31:15.039786",
+      "updated_at": "2026-11-30T03:31:15",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/knowledge/05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae"
+  },
+  "specs.peer.qa.list.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "2dfc6217-773d-4822-9efe-26c7164f4509",
+        "spec_id": "ee863134-3578-45b7-8556-05779d0dca8d",
+        "question": "What should the spec peer remember?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:31:15",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/ee863134-3578-45b7-8556-05779d0dca8d/qa"
+  }
+}

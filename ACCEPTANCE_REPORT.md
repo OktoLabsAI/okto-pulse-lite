@@ -281,6 +281,16 @@ proof selects the same 20 Analytics and Scope Progress suites and all
 guard also rejected all five changes before their reviews were recorded.
 [Installed Analytics file review](inventory/r5-analytics-file-review.json).
 
+The installed Knowledge and Q&A replay matched all 72 responses across
+the tagged packages and the reconstructed historical Lite wheel. It
+covered 15 operations across Ideations, Refinements and Specs. Both
+disposable stores passed SQLite integrity checks and returned the same
+18 populated reads after restart. The strict check verifies the literal
+request paths and the content hashes from each edition. The new synthetic
+records have their own response fingerprints, and the historical
+fingerprints remain recorded.
+[Installed Knowledge and Q&A replay](inventory/r5-stage-rest-knowledge-qa-replay.json).
+
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
 refused completion through REST and MCP after restart. Advisory allowed

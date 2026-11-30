@@ -873,6 +873,52 @@ def stage_rest_cases(raw: dict, generated_ids: dict) -> dict:
     return cases
 
 
+def verify_fresh_stage_rest(root: Path, report: dict, cases: dict) -> None:
+    fresh = report["qualified_replay"]
+    verify_file(root, fresh["runner"])
+    lite_wheel = {"path": fresh["lite_wheel"], "sha256": report["wheel_sha256"]}
+    cohorts = {"tagged": list(report["tagged_wheels"].values()), "lite": [lite_wheel]}
+    same_ids("Installed Stage REST editions", cohorts, fresh["observations"])
+    expected = {name: (case["operation"], case["status"]) for name, case in cases.items()}
+    observed = {}
+    for edition, wheels in cohorts.items():
+        artifacts = fresh["observations"][edition]
+        raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+        generated_ids = json.loads(verify_file(root, artifacts["generated_identifiers"]).read_bytes())
+        installed = []
+        for proof in wheels:
+            with ZipFile(verify_file(root, proof)) as wheel:
+                members = sum(not member.is_dir() and not member.filename.endswith(".dist-info/RECORD")
+                              for member in wheel.infolist())
+                installed.append({"wheel_sha256": proof["sha256"], "package_members": members})
+        require_fields(f"Installed Stage REST runtime for {edition}",
+                       json.loads(verify_file(root, artifacts["runtime"]).read_bytes()), {
+                           "edition": edition, "installed": installed, "original_stores_used": False,
+                           "sqlite_integrity": "ok",
+                       })
+        fingerprints = stage_rest_cases(raw, generated_ids)
+        observed[edition] = fingerprints
+        if {name: (case["operation"], case["status"]) for name, case in fingerprints.items()} != expected:
+            raise ValueError(f"Installed Stage REST coverage changed in {edition}")
+        requests = normalize_generated_rest_values(raw, generated_ids)
+        for name, case in requests.items():
+            stage, role, *_ = name.split(".")
+            parent_type = stage.removesuffix("s")
+            parent_role = "peer" if role == "peer" else "main"
+            parent = "missing_parent" if ".missing_parent" in name else f"{parent_type}_{parent_role}"
+            knowledge_role = "peer" if ".wrong_parent" in name else parent_role
+            request = (case["route"].removeprefix("/api/v1")
+                       .replace(f"{{{parent_type}_id}}", f"<{parent}>")
+                       .replace("{knowledge_id}", f"<{parent_type}_{knowledge_role}_knowledge>"))
+            if case["request_path"] != request:
+                raise ValueError(f"Stage REST sent a different request in {edition}: {name}")
+            if name.endswith(".restart") and raw[name] != raw[name.removesuffix(".restart")]:
+                raise ValueError(f"Stage REST response changed after restarting {edition}: {name}")
+    if observed["tagged"] != observed["lite"]:
+        differences = [name for name in cases if observed["tagged"][name] != observed["lite"][name]]
+        raise ValueError(f"Installed Stage REST responses differ across editions: {differences}")
+
+
 def verify_stage_rest_replay(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
     report = json.loads((root / STAGE_REST_EVIDENCE).read_bytes())
     keyboard = json.loads((root / DESIGN_SYSTEM_KEYBOARD_EVIDENCE).read_bytes())
@@ -910,7 +956,9 @@ def verify_stage_rest_replay(root: Path, routes: dict, entries: dict, *, verify_
         raise ValueError("Stage REST replay must reopen all populated reads")
     same_ids("Stage REST editions", ("tagged", "lite"), report["observations"])
     same_ids("Stage REST baseline wheels", BASELINES, report["tagged_wheels"])
-    if verify_artifacts:
+    if verify_artifacts and "qualified_replay" in report:
+        verify_fresh_stage_rest(root, report, cases)
+    elif verify_artifacts:
         verify_file(root, report["observation_runner"])
         for proof in report["tagged_wheels"].values():
             verify_file(root, proof)

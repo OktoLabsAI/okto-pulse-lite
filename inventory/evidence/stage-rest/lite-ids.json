@@ -1,0 +1,22 @@
+{
+  "441ea188-e2d9-47d3-ab66-30a1c637d92c": "board_id",
+  "00000000-0000-4000-8000-000000000099": "missing_parent",
+  "884cedb8-1c14-4080-ba51-b2edcbb9b03d": "ideation_main",
+  "4b8cf4e9-32a4-472d-b176-19e31a7f7239": "ideation_peer",
+  "0cac5706-b04b-420a-853a-65bda3e6db96": "ideation_main_knowledge",
+  "4c0a3315-e768-4637-8f1d-6d32c6b6618f": "ideation_main_question",
+  "ebbdb971-a38f-4765-b16d-f54ff7782ddf": "ideation_peer_knowledge",
+  "3b14039d-4678-45d6-8d2c-93336447aadd": "ideation_peer_question",
+  "e0a2a679-83ef-43eb-9ab4-56b38c71fdc5": "refinement_main",
+  "3cca85af-dcec-41ff-9a85-4b06a7a1d5f6": "refinement_peer",
+  "b7a9a622-6430-4bdc-abaa-619394299758": "refinement_main_knowledge",
+  "4ea12e2b-627f-4c97-9e1e-cbcd73aea1bc": "refinement_main_question",
+  "c3988c41-4995-4c9a-b627-ba9771d2c034": "refinement_peer_knowledge",
+  "149e47ea-da1e-4adc-b7ac-8c89cc7bb355": "refinement_peer_question",
+  "6efe7538-5903-4f49-8e23-5fc1a0f5c005": "spec_main",
+  "ee863134-3578-45b7-8556-05779d0dca8d": "spec_peer",
+  "cc7f1631-db71-49b2-906e-a61f8a140cf3": "spec_main_knowledge",
+  "7d4f5465-0716-4540-8bd2-d38a5a0b9be3": "spec_main_question",
+  "05c4fb8f-4b96-4c54-8a8a-72ea0d4690ae": "spec_peer_knowledge",
+  "2dfc6217-773d-4822-9efe-26c7164f4509": "spec_peer_question"
+}

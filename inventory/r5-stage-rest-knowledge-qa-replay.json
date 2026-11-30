@@ -412,5 +412,42 @@
       "status": 200,
       "body_sha256": "1852c157a44547622d440dc3a61e2434b2cbb08ae36c891bb0e332b82ae0baa3"
     }
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "scripts/replay_lite_stage_rest.py",
+      "sha256": "5d441bb92d35ec401c1d8ba013cfe9e17ae4487c1126cf49c876143e83991160"
+    },
+    "lite_wheel": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "observations": {
+      "tagged": {
+        "raw": {
+          "path": "inventory/evidence/stage-rest/tagged-http.json",
+          "sha256": "d26061907e2e9d57289c2225b14f376af1a994698060e12a248b0dcb1dd8fc10"
+        },
+        "generated_identifiers": {
+          "path": "inventory/evidence/stage-rest/tagged-ids.json",
+          "sha256": "817100c7dfb8d7f76f68f5590c186dcb0d02361f4d0cdd84eab715a403f51c05"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-rest/tagged-observed.json",
+          "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "inventory/evidence/stage-rest/lite-http.json",
+          "sha256": "933b74b39b007494436aaf50a37c0b95117ff54a69fd6017d7b269661e34a44a"
+        },
+        "generated_identifiers": {
+          "path": "inventory/evidence/stage-rest/lite-ids.json",
+          "sha256": "ad675efda752fb27464c6e5897cbd7713098a0cf05b2700330f36d1c15af5fde"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-rest/lite-observed.json",
+          "sha256": "713daf991e70f32a96a017997a74f910a87deb218de944cf72fbf5cbf96fbf1c"
+        }
+      }
+    }
   }
 }

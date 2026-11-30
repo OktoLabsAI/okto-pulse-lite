@@ -1,0 +1,11 @@
+{
+  "edition": "lite",
+  "installed": [
+    {
+      "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+      "package_members": 1489
+    }
+  ],
+  "original_stores_used": false,
+  "sqlite_integrity": "ok"
+}
