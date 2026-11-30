@@ -2990,6 +2990,9 @@ A third Board under the strict policy accepted a committed receipt.
 Restoring the permissive policy and restarting again admitted the
 original Task. Each Task wrote one transition to In Progress, and all
 receipt rows remained unchanged.
+The fresh installations repeated the same REST decisions and verified
+the recorded receipt rows across two restarts per edition. On Lite,
+the public MCP preview matched the native refusal.
 [Installed workspace policy replay](inventory/r5-card-observed-state-restart.json).
 
 The Board overlap policy was checked with two Cards targeting the same

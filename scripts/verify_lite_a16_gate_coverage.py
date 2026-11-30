@@ -1079,10 +1079,11 @@ def verify_card_observed_state_policy(root, gates, entries, *, verify_artifacts)
             require([wire[f"{phase}.move"]["status"] for phase in
                      ("edited.reopened", "control.reopened", "committed.reopened", "edited.recovered")] == [409, 200, 200, 200],
                     f"Observed-workspace moves changed for {edition}")
-            for artifact in (record["runner_log"], *record["process_logs"]):
-                verify_file(root, artifact)
+            verify_file(root, record["runner_log"])
+            verify_two_restarts(root, record["process_logs"], edition)
     if verify_artifacts:
-        for runner in report["runners"]:
+        verify_paired_package_archives(root, report)
+        for runner in (*report["runners"], *report.get("local_runners", ())):
             verify_file(root, runner)
     return {"editions": len(report["editions"]), "restarts_per_edition": 2, "starts_per_edition": 3}
 

@@ -22,52 +22,52 @@
   "original_stores_used": false,
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/replay.py",
+      "path": "inventory/evidence/card-observed-state-policy-replay/historical/replay.py",
       "sha256": "a17fb01d31c88603fac810a9854579888816a7f226afc11d289300c9adb6377c"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/replay.py",
+      "path": "inventory/evidence/card-target-receipt-policy-replay/historical/replay.py",
       "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/replay-composed.py",
+      "path": "inventory/evidence/code-attestor-policy-replay/historical/replay-composed.py",
       "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     }
   ],
   "editions": {
     "baseline": {
       "runner_exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "runner_log": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline.log",
-        "sha256": "5c1328fcb163fe2ef8c26e1cf8d7254ee2058c9146b90d733e701337c804b23c"
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline.stdout",
+        "sha256": "30d17d2cae736b8eb3d8b1208e55de73b9fede6dd6edfff6d4f911e1534abf19"
       },
       "observations": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/result.json",
-        "sha256": "8f090eed9e942dd3987681ce3217203bc2b9377b7e19147d7cc5aaff9e99decb"
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline-result.json",
+        "sha256": "5db94b375fd6e76a49f9f9c62abb33d5e75eca2e947fbeb2534f90a1bb0e77f3"
       },
       "wire": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/http.json",
-        "sha256": "48841ba1f1434ca7ba894586c88753a30696482be104109c9a7f20f17eb77d37"
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline-http.json",
+        "sha256": "1dff9c5aaecb1324f42a25cb7db0787b392705953212d65424a81cc69999c342"
       },
       "process_logs": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/serve-1.log",
-          "sha256": "6beed4ac84b66a6856ad29d5df634cb4eee70c15e9b7154ad5e13c72dc4289a9"
+          "path": "inventory/evidence/card-observed-state-policy-replay/baseline-process-1.stdout",
+          "sha256": "b3e1d4cab8dd87c09fe10ce641d9293da097a18df88265897c4f23f7bed898dc"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/serve-2.log",
-          "sha256": "5e4b3d1437f3a57f66e85a4181cb2610b9f1e8500214c933a35599e9327cced5"
+          "path": "inventory/evidence/card-observed-state-policy-replay/baseline-process-2.stdout",
+          "sha256": "a222b1f7f2d555ba2f97586e8e845b6a30232768b35a2f76fb3063935fc43cbd"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/serve-3.log",
-          "sha256": "3e3267c42e11da292cf0570d645d81cc850743508f20922d814f37972cf1b39c"
+          "path": "inventory/evidence/card-observed-state-policy-replay/baseline-process-3.stdout",
+          "sha256": "fd07724296bd934995eb0b1425c72e9f224ba68b95258d55d5d886b23014b194"
         }
       ],
       "outcomes": {
@@ -141,33 +141,33 @@
     },
     "lite": {
       "runner_exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "runner_log": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite.log",
-        "sha256": "698e3846630295f6d4bbddb32badc9106e726041f394cb87afb82d20c67bc459"
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite.stdout",
+        "sha256": "7c2d40af3be279142d163bcb37fcf1a56e82c7e02313c918421d3664f34c1b9f"
       },
       "observations": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/result.json",
-        "sha256": "03d3398e81ef47c9a3d30f32c17274aa3129a7c81c4cf77e4075dab9d5bb6c19"
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite-result.json",
+        "sha256": "78829f7e6ce280277c62454d07b621fc1aedfb1b8c52de4e588709fab56ad3ec"
       },
       "wire": {
-        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/http.json",
-        "sha256": "e09e5f8dc6ef87dc0bbb577cc10f61215c295b7706d0e0201856b3a45fe760db"
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite-http.json",
+        "sha256": "b18d96ef10dfefb9451e877b691e97f45b5a0a0118dc5b3fd314ce574ed0f423"
       },
       "process_logs": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/serve-1.log",
-          "sha256": "c32a5a3e7abb41f0a369391bfc09f26b3bd15136fa8aea40b2a0c913c7c97e40"
+          "path": "inventory/evidence/card-observed-state-policy-replay/lite-process-1.stdout",
+          "sha256": "b2e077ab759219d1f291ea03f0e35ebb1453ed574feefa982b920755cee1aed3"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/serve-2.log",
-          "sha256": "ccc557bbede13fbf0045aea7b40f234a645e7aaa4c14304c79a6e4442658755f"
+          "path": "inventory/evidence/card-observed-state-policy-replay/lite-process-2.stdout",
+          "sha256": "b4d4fbed3add70a624314c55d05ae444d14f3a9203cde5a4c75f10c1e5558bd8"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/serve-3.log",
-          "sha256": "51c74b72d8e166edae04ce256a08a63a4da907424f747cd268872fad13917a40"
+          "path": "inventory/evidence/card-observed-state-policy-replay/lite-process-3.stdout",
+          "sha256": "00411ae7a379ad80284b8f7edc77d6bcca8ab163237b76044fbc2ac78b8f54fd"
         }
       ],
       "outcomes": {
@@ -246,5 +246,24 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
     "api_routes:community:PATCH:/api/v1/boards/{board_id}",
     "api_routes:community:POST:/api/v1/cards/{card_id}/move"
+  ],
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/local/replay.py",
+      "sha256": "ca8256b5bddf9b2cb28cf437ce4b20fea5b5ef710ced6603c0910a41f8625315"
+    },
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/local/helper/receipt-replay.py",
+      "sha256": "139e84581242bf0046405adfd3859665f825fa9ca240237373c08b0e5fe2e6c1"
+    },
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/local/helper/replay-composed.py",
+      "sha256": "49e0702cc20e0575285aa8d9e5703c3069ae436f6945963a9221bee4e729be0e"
+    }
   ]
 }
