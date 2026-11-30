@@ -459,5 +459,6 @@
     }
   },
   "source_declaration": "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9",
-  "runner": "scripts/replay_lite_discovery_node.js"
+  "runner": "scripts/replay_lite_discovery_node.js",
+  "scoped_declaration": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35"
 }

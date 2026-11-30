@@ -943,6 +943,12 @@
       "source": "spec_planning_editors",
       "path_pointer": "/editions/tagged/screenshots/desktop/qualification/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/qualification/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35": {
+      "source": "paired_installed_node_detail",
+      "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+      "path_pointer": "/pairs/desktop-node-detail-modal/baseline/path",
+      "sha256_pointer": "/pairs/desktop-node-detail-modal/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -4859,6 +4865,29 @@
         "source": "spec_planning_editors",
         "path_pointer": "/editions/tagged/screenshots/mobile/qualification/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/qualification/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35": [
+      {
+        "view": "mobile-node-detail-modal",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
+        "path_pointer": "/pairs/mobile-node-detail-modal/baseline/path",
+        "sha256_pointer": "/pairs/mobile-node-detail-modal/baseline/sha256"
+      },
+      {
+        "view": "desktop-node-detail-source",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
+        "path_pointer": "/pairs/desktop-node-detail-source/baseline/path",
+        "sha256_pointer": "/pairs/desktop-node-detail-source/baseline/sha256"
+      },
+      {
+        "view": "mobile-node-detail-source",
+        "source": "paired_installed_node_detail",
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png",
+        "path_pointer": "/pairs/mobile-node-detail-source/baseline/path",
+        "sha256_pointer": "/pairs/mobile-node-detail-source/baseline/sha256"
       }
     ]
   }

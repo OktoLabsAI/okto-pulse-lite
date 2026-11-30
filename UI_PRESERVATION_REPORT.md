@@ -1352,3 +1352,17 @@ visible above each editor and moved its form lower in the viewport.
 [Tagged captures](output/playwright/r5-spec-planning-editors/baseline) ·
 [Lite captures](output/playwright/r5-spec-planning-editors/lite) ·
 [Installed comparison](inventory/r5-spec-planning-editors-verification.json).
+
+### Tagged overlay declarations and calls
+
+The overlay census replays the tagged JSX and resolves component imports,
+including re-exports. It lists exact rendered elements and lexical
+call sites alongside known declaration-level captures. Shared dialogs
+can have several callers with different actions or labels.
+
+The Global Discovery desktop and mobile captures now also identify
+`ScopedNodeDetail`, which renders the accessible Node detail dialog
+within `NodeDetailModal`. The existing paired browser evidence covers
+unresolved and resolved source views.
+[Tagged overlay inventory](inventory/r5-tagged-ui-overlays.json) ·
+[Installed node detail replay](inventory/r5-installed-node-detail-modal.json).

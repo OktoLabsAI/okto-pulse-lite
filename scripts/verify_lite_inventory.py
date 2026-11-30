@@ -2420,6 +2420,69 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
     }
 
 
+def verify_ui_overlay_inventory(root: Path, ui: dict, capture_catalog: dict, report: dict, navigation: dict,
+                                *, verify_artifacts: bool) -> dict:
+    require_fields("Tagged overlay inventory", report, {
+        "baseline_commit": capture_catalog["baseline_commit"], "typescript": navigation["typescript"],
+    })
+    overlays = report["overlays"]
+    named = report["named_renderers"]
+    guarded = report["inline_menus"]
+    renderers = [*overlays, *named]
+    all_sites = [*renderers, *guarded]
+    if len({site["id"] for site in all_sites}) != len(all_sites):
+        raise ValueError("A tagged JSX site was recorded as more than one overlay")
+
+    def verify_source(site):
+        row = ui[site["declaration"]]
+        require_fields(row["id"], site, {"path": row["path"], "git_blob": row["git_blob"]})
+        if not int(row["line"]) <= site["line"] or site["column"] <= 0:
+            raise ValueError(f"Invalid JSX source location for {row['id']}")
+
+    for site in all_sites:
+        verify_source(site)
+        identity = site["declaration"]
+        require_fields(identity, site, {
+            "id": f"{site['path']}:{site['line']}:{site['column']}",
+            "primary_capture": capture_catalog["entries"].get(identity, {}).get("path"),
+            "additional_capture_count": len(capture_catalog["additional_captures"].get(identity, ())),
+        })
+        for caller in site.get("component_uses", ()):
+            verify_source(caller)
+
+    expected = {
+        "explicit_overlays": len(overlays),
+        "explicit_dialogs": sum(bool({"dialog", "alertdialog"} & set(site["roles"])) for site in overlays),
+        "explicit_menus": sum("menu" in site["roles"] for site in overlays),
+        "additional_named_renderers": len(named),
+        "inline_menu_branches": len(guarded),
+        "renderer_declarations": len({site["declaration"] for site in all_sites}),
+        "renderers_without_capture": len({site["declaration"] for site in all_sites if not site["primary_capture"]}),
+        "renderers_without_resolved_jsx_calls": len({site["declaration"] for site in renderers if not site["component_uses"]}),
+        "component_uses": sum(len(site["component_uses"]) for site in renderers),
+    }
+    require_fields("Tagged overlay counts", report["counts"], expected)
+    if verify_artifacts:
+        evidence = json.loads((root / "inventory/evidence/tagged-ui-overlays/observed.json").read_bytes())
+        omission = evidence["omission_control"]
+        require_fields("Overlay omission control", omission, {
+            "removed": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35",
+        })
+        if omission["removed"] not in {site["declaration"] for site in overlays} or (
+            verify_file(root, omission["exit"]).read_text().strip() != "1"
+            or "Error: Pinned UI overlay inventory differs from replay"
+            not in verify_file(root, omission["log"]).read_text(encoding="utf-8")
+        ):
+            raise ValueError("The source replay did not reject a missing tagged overlay")
+        tests = evidence["component_tests"]
+        log = verify_file(root, tests["log"]).read_text(encoding="utf-8")
+        if (verify_file(root, tests["exit"]).read_text().strip() != "0"
+                or f"{tests['passed']} passed ({tests['passed']})" not in log
+                or any(not (root / path).is_file() for path in tests["suite_paths"])):
+            raise ValueError("Focused overlay component tests did not pass")
+    return report["counts"]
+
+
 def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     path = SPEC_VALIDATION_KEYBOARD_EVIDENCE.as_posix()
     report = json.loads((root / path).read_bytes())
@@ -4157,6 +4220,10 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
     ui_catalog = document("ui-baseline-captures.json")
     ui_captures = verify_ui_captures(root, ui, ui_catalog)
+    ui_overlays = verify_ui_overlay_inventory(
+        root, ui, ui_catalog, document("r5-tagged-ui-overlays.json"), document("r5-ui-navigation-inventory.json"),
+        verify_artifacts=verify_replay_artifacts,
+    )
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
     ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
     stage_creation_visual_pair = verify_stage_creation_visual_pair(
@@ -4512,6 +4579,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "sdlc_transition_counts": sdlc_census["transition_counts"],
             "sdlc_rest_transition_bindings": rest_transition_replay,
             **ui_captures,
+            "tagged_ui_overlays": ui_overlays,
             "architecture_boundaries": architecture_boundaries,
             "card_impact_selection": card_impact_selection,
             "rendered_baseline": rendered_baseline,

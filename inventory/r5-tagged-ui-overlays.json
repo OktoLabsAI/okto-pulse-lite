@@ -1,0 +1,1340 @@
+{
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "typescript": "5.6.3",
+  "scope": "Native dialog elements, explicit JSX dialog, alertdialog and menu roles, additional JSX renderers named for overlays, and direct JSX menu branches with a matching state guard. Component call sites and declaration captures are source references. Branch behavior and names computed dynamically require runtime review.",
+  "counts": {
+    "jsx_modules": 243,
+    "explicit_overlays": 25,
+    "explicit_dialogs": 25,
+    "explicit_menus": 0,
+    "additional_named_renderers": 18,
+    "inline_menu_branches": 1,
+    "renderer_declarations": 43,
+    "renderers_without_capture": 10,
+    "renderers_without_resolved_jsx_calls": 2,
+    "component_uses": 63
+  },
+  "overlays": [
+    {
+      "id": "frontend/src/components/guided-help/GuidedHelpPopover.tsx:87:5",
+      "path": "frontend/src/components/guided-help/GuidedHelpPopover.tsx",
+      "git_blob": "c6c04e37399c8336e1539186fe24507fe7fdabae",
+      "line": 87,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#GuidedHelpPopover:GuidedHelpPopover:32",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/guided-help/GuidedHelpProvider.tsx",
+          "git_blob": "142a2e17334ce94d2b3a44c029ca1a0e652ad55c",
+          "line": 377,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#GuidedHelpProvider:GuidedHelpProvider:83",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/help/HelpPanel.tsx:1870:7",
+      "path": "frontend/src/components/help/HelpPanel.tsx",
+      "git_blob": "ed907ad643468517680c8659579988169407c2fc",
+      "line": 1870,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "help-panel-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818",
+      "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-help.png",
+      "additional_capture_count": 23,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "git_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+          "line": 736,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx:319:7",
+      "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+      "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "line": 319,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#DialogFrame::283",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+          "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+          "line": 509,
+          "column": 5,
+          "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394",
+          "label": {
+            "attribute": "title",
+            "values": [
+              "Request semantic metric waiver"
+            ]
+          }
+        },
+        {
+          "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+          "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+          "line": 866,
+          "column": 5,
+          "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx:537:7",
+      "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "git_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "line": 537,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "policy-retirement-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#RetirementDialog::468",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "alertdialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+          "git_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+          "line": 1498,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx:1025:7",
+      "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "git_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "line": 1025,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "guideline-revision-editor-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651",
+      "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
+          "git_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
+          "line": 1304,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:896:7",
+      "path": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
+      "git_blob": "9aa2373ef1bfd7d790046673f1bd1e496b929690",
+      "line": 896,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "guideline-impact-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+      "primary_capture": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
+      "additional_capture_count": 3,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
+          "git_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
+          "line": 1315,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/guidelines/GuidelinesPanel.tsx:717:7",
+      "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
+      "git_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
+      "line": 717,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "guidelines-panel-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85",
+      "primary_capture": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-guidelines.png",
+      "additional_capture_count": 13,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "git_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+          "line": 722,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/knowledge/NodePreviewPanel.tsx:36:5",
+      "path": "frontend/src/components/knowledge/NodePreviewPanel.tsx",
+      "git_blob": "f76569c383bf1403cd0116773a4014603359c07d",
+      "line": 36,
+      "column": 5,
+      "jsx_tag": "aside",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28",
+      "primary_capture": "output/playwright/r5-sigma-interactions/tag/sigma-node-preview.png",
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/knowledge/GraphCanvas.tsx",
+          "git_blob": "0e544f3b71692916387441b98d301a8922431c57",
+          "line": 834,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvas:GraphCanvas:153",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/code-traceability/ReceiptDetailModal.tsx:109:7",
+      "path": "frontend/src/components/code-traceability/ReceiptDetailModal.tsx",
+      "git_blob": "fd2883850699ddfe98e5a1cb70aac1369064cce3",
+      "line": 109,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "receipt-detail-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41",
+      "primary_capture": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/code-traceability/CodeEvidencePanel.tsx",
+          "git_blob": "4fd03472f8703a6b919940a8fe91c699b80bd68b",
+          "line": 741,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx",
+          "git_blob": "ea5a4e2f7d5a9a98beecad475af4e4849342bb74",
+          "line": 523,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx#EvidenceMatrixPanel:EvidenceMatrixPanel:203",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx",
+          "git_blob": "11d648360cd7f322d56bf3d013abd83af87bed72",
+          "line": 1078,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#ImplementationTargetsPanel:ImplementationTargetsPanel:800",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx:89:7",
+      "path": "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx",
+      "git_blob": "cedc2ac46f2afc114f833d022a1647a7519e128d",
+      "line": 89,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "submission-guide-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#SubmissionGuideDialog:SubmissionGuideDialog:73",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/code-traceability/CodeEvidencePanel.tsx",
+          "git_blob": "4fd03472f8703a6b919940a8fe91c699b80bd68b",
+          "line": 749,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/code-traceability/CodeEvidencePanel.tsx#CodeEvidencePanel:CodeEvidencePanel:461",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx",
+          "git_blob": "11d648360cd7f322d56bf3d013abd83af87bed72",
+          "line": 1086,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx#ImplementationTargetsPanel:ImplementationTargetsPanel:800",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/knowledge/NodeDetailModal.tsx:69:5",
+      "path": "frontend/src/components/knowledge/NodeDetailModal.tsx",
+      "git_blob": "f413d9f46d8d5ade10a6f23d0c67fad61c579e62",
+      "line": 69,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-label",
+        "values": [
+          "Node detail"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35",
+      "primary_capture": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+      "additional_capture_count": 3,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/knowledge/NodeDetailModal.tsx",
+          "git_blob": "f413d9f46d8d5ade10a6f23d0c67fad61c579e62",
+          "line": 32,
+          "column": 10,
+          "declaration": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/layout/Header.tsx:586:19",
+      "path": "frontend/src/components/layout/Header.tsx",
+      "git_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+      "line": 586,
+      "column": 19,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "board-settings-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+      "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png",
+      "additional_capture_count": 59,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/App.tsx",
+          "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+          "line": 529,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/App.tsx#App::154",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/traceability/LineageGraphModal.tsx:1180:7",
+      "path": "frontend/src/components/traceability/LineageGraphModal.tsx",
+      "git_blob": "26e0a7682811093039f9ac135e80863736c28bac",
+      "line": 1180,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "lineage-graph-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902",
+      "primary_capture": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
+      "additional_capture_count": 4,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/App.tsx",
+          "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+          "line": 689,
+          "column": 24,
+          "declaration": "ui_components:community:frontend/src/App.tsx#App::154",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/export/EntityExportDialog.tsx:286:7",
+      "path": "frontend/src/components/export/EntityExportDialog.tsx",
+      "git_blob": "074030b50391000b13ab1cc374e7dc3092f70362",
+      "line": 286,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118",
+      "primary_capture": "output/playwright/r5-entity-export/baseline/settings-story-1440.png",
+      "additional_capture_count": 3,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/export/EntityExportButton.tsx",
+          "git_blob": "fe1e085c9c0d3f731ec6ceec1461134a08ed45e7",
+          "line": 43,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/export/EntityExportButton.tsx#EntityExportButton:EntityExportButton:18",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/shared/CancellationReasonDialog.tsx:48:7",
+      "path": "frontend/src/components/shared/CancellationReasonDialog.tsx",
+      "git_blob": "b0f58702008d2e673b6be7e36069f94ade255275",
+      "line": 48,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-label",
+        "values": [
+          "Cancellation reason required"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26",
+      "primary_capture": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/ideations/IdeationModal.tsx",
+          "git_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
+          "line": 1820,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/refinements/RefinementModal.tsx",
+          "git_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
+          "line": 1856,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/specs/SpecModal.tsx",
+          "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+          "line": 3312,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/kanban/CardModal.tsx",
+          "git_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+          "line": 2831,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+          "git_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
+          "line": 949,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/shared/ContextSelector.tsx:92:7",
+      "path": "frontend/src/components/shared/ContextSelector.tsx",
+      "git_blob": "95bab482cbc2381ac02ebb3097e9b8b4c0a945c9",
+      "line": 92,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "context-selector-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/ideations/IdeationModal.tsx",
+          "git_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
+          "line": 1805,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/refinements/RefinementModal.tsx",
+          "git_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
+          "line": 1837,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:902:9",
+      "path": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+      "git_blob": "d15e1d19b2652331b2619b03e907b589275a3bfc",
+      "line": 902,
+      "column": 9,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-label",
+        "values": [
+          "Connection details",
+          "Entity details"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432",
+      "primary_capture": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-1440.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/architecture/ArchitectureTab.tsx",
+          "git_blob": "a2e2d692c4aa25a6a750187a5363fb859451c986",
+          "line": 1896,
+          "column": 15,
+          "declaration": "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx:1027:7",
+      "path": "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx",
+      "git_blob": "134471a4c00fdbf64153fbcc96441b205d3ef646",
+      "line": 1027,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-label",
+        "values": [
+          "Request semantic metric waiver"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#WaiverRequestDialog::960",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx",
+          "git_blob": "134471a4c00fdbf64153fbcc96441b205d3ef646",
+          "line": 2606,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx:1182:7",
+      "path": "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx",
+      "git_blob": "134471a4c00fdbf64153fbcc96441b205d3ef646",
+      "line": 1182,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-label",
+        "values": [
+          "Skip guideline binding",
+          "Revoke guideline skip"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#SkipDialog::1093",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx",
+          "git_blob": "134471a4c00fdbf64153fbcc96441b205d3ef646",
+          "line": 2617,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#PolicyCompliancePanel:PolicyCompliancePanel:1239",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/specs/SpecDependenciesTab.tsx:386:7",
+      "path": "frontend/src/components/specs/SpecDependenciesTab.tsx",
+      "git_blob": "ebdd84259f99335c78eb694d8c6e8a98b76be434",
+      "line": 386,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "add-spec-dependency-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#AddDependencyDialog::302",
+      "primary_capture": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/specs/SpecDependenciesTab.tsx",
+          "git_blob": "ebdd84259f99335c78eb694d8c6e8a98b76be434",
+          "line": 1157,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/specs/SpecDependenciesTab.tsx:579:7",
+      "path": "frontend/src/components/specs/SpecDependenciesTab.tsx",
+      "git_blob": "ebdd84259f99335c78eb694d8c6e8a98b76be434",
+      "line": 579,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "remove-spec-dependency-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#RemoveDependencyDialog::540",
+      "primary_capture": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "alertdialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/specs/SpecDependenciesTab.tsx",
+          "git_blob": "ebdd84259f99335c78eb694d8c6e8a98b76be434",
+          "line": 1172,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesWorkspace::812",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/specs/SpecModal.tsx:2227:7",
+      "path": "frontend/src/components/specs/SpecModal.tsx",
+      "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+      "line": 2227,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+      "primary_capture": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
+      "additional_capture_count": 8,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/specs/SpecModal.tsx",
+          "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+          "line": 3225,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/kanban/CardModal.tsx",
+          "git_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+          "line": 2815,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/specs/SpecsPanel.tsx",
+          "git_blob": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+          "line": 558,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/modals/ModalStackRenderer.tsx",
+          "git_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+          "line": 144,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/kanban/CreateCardModal.tsx:345:7",
+      "path": "frontend/src/components/kanban/CreateCardModal.tsx",
+      "git_blob": "5d872e438c41b352ccaba2068c51c8f021e38b40",
+      "line": 345,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "create-card-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44",
+      "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+          "git_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
+          "line": 941,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/onboarding/TermsAcceptanceModal.tsx:44:5",
+      "path": "frontend/src/components/onboarding/TermsAcceptanceModal.tsx",
+      "git_blob": "0a097991d7a4ba8fb4b6cc57ff8996377bee029a",
+      "line": 44,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": {
+        "attribute": "aria-labelledby",
+        "values": [
+          "terms-modal-title"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "primary_capture": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
+      "additional_capture_count": 3,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/App.tsx",
+          "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+          "line": 506,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/App.tsx#App::154",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/onboarding/OnboardingModal.tsx:155:5",
+      "path": "frontend/src/components/onboarding/OnboardingModal.tsx",
+      "git_blob": "01c9ed705c3e7cee8afd49b8bc741505052a68b1",
+      "line": 155,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75",
+      "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
+      "additional_capture_count": 1,
+      "roles": [
+        "dialog"
+      ],
+      "component_uses": [
+        {
+          "path": "frontend/src/App.tsx",
+          "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+          "line": 509,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/App.tsx#App::154",
+          "label": null
+        }
+      ]
+    }
+  ],
+  "named_renderers": [
+    {
+      "id": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx:509:5",
+      "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+      "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "line": 509,
+      "column": 5,
+      "jsx_tag": "DialogFrame",
+      "label": {
+        "attribute": "title",
+        "values": [
+          "Request semantic metric waiver"
+        ]
+      },
+      "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "name": "PolicyWaiverRequestDialog",
+      "component_uses": []
+    },
+    {
+      "id": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx:866:5",
+      "path": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+      "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "line": 866,
+      "column": 5,
+      "jsx_tag": "DialogFrame",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "name": "PolicyWaiverActionDialog",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx",
+          "git_blob": "2f83910bb522b508cfdeab7249391967b29b400b",
+          "line": 965,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx#PolicyWaiverPanel:PolicyWaiverPanel:547",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/permissions/PresetEditorModal.tsx:129:5",
+      "path": "frontend/src/components/permissions/PresetEditorModal.tsx",
+      "git_blob": "e8a9af3fc1da4f094dcdb8e379de3e25b33d15d5",
+      "line": 129,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31",
+      "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
+      "additional_capture_count": 1,
+      "name": "PresetEditorModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/permissions/PresetListModal.tsx",
+          "git_blob": "71c60a879f26b9252f591ec4fdf02a279a9dffb6",
+          "line": 223,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/permissions/PresetListModal.tsx:122:7",
+      "path": "frontend/src/components/permissions/PresetListModal.tsx",
+      "git_blob": "71c60a879f26b9252f591ec4fdf02a279a9dffb6",
+      "line": 122,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34",
+      "primary_capture": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png",
+      "additional_capture_count": 1,
+      "name": "PresetListModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "git_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+          "line": 750,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/knowledge/KGHelpModal.tsx:36:5",
+      "path": "frontend/src/components/knowledge/KGHelpModal.tsx",
+      "git_blob": "9563df47d55538b3d5c694316168ea4c0c46922d",
+      "line": 36,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25",
+      "primary_capture": "output/playwright/r5-root-frontend/tag/graph-help.png",
+      "additional_capture_count": 0,
+      "name": "KGHelpModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/knowledge/EmptyState.tsx",
+          "git_blob": "47b63544b7aebe077e437a5656fe22e7b5daf055",
+          "line": 22,
+          "column": 20,
+          "declaration": "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#EmptyState:EmptyState:10",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/knowledge/KnowledgeGraphPage.tsx",
+          "git_blob": "793d4078aeeb960d1efcbbabadb59657b5ab7590",
+          "line": 720,
+          "column": 20,
+          "declaration": "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/knowledge/NodeDetailModal.tsx:32:10",
+      "path": "frontend/src/components/knowledge/NodeDetailModal.tsx",
+      "git_blob": "f413d9f46d8d5ade10a6f23d0c67fad61c579e62",
+      "line": 32,
+      "column": 10,
+      "jsx_tag": "ScopedNodeDetail",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31",
+      "primary_capture": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+      "additional_capture_count": 3,
+      "name": "NodeDetailModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/knowledge/KnowledgeGraphPage.tsx",
+          "git_blob": "793d4078aeeb960d1efcbbabadb59657b5ab7590",
+          "line": 713,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/specs/KGValidationTab.tsx",
+          "git_blob": "b85208e23a41b989dc57b915bf79d8d1460e1c89",
+          "line": 270,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/KGValidationTab.tsx#KGValidationTab:KGValidationTab:32",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/modals/ModalStackRenderer.tsx",
+          "git_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+          "line": 183,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/layout/CreateBoardModal.tsx:64:5",
+      "path": "frontend/src/components/layout/CreateBoardModal.tsx",
+      "git_blob": "91719a8f623c56f9774fcc53b17ca8e781ed4ff1",
+      "line": 64,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20",
+      "primary_capture": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png",
+      "additional_capture_count": 1,
+      "name": "CreateBoardModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/App.tsx",
+          "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+          "line": 625,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/App.tsx#App::154",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/layout/AgentsModal.tsx:286:5",
+      "path": "frontend/src/components/layout/AgentsModal.tsx",
+      "git_blob": "c6a62c74b129cbfd1fc9f13c1b8f8acae2a0c09a",
+      "line": 286,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91",
+      "primary_capture": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-agents-key-setup.png",
+      "additional_capture_count": 23,
+      "name": "AgentsModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/App.tsx",
+          "git_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+          "line": 631,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/App.tsx#App::154",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/layout/ShareBoardModal.tsx:99:5",
+      "path": "frontend/src/components/layout/ShareBoardModal.tsx",
+      "git_blob": "0332de4151904e24999cdf110c13f67165bea05e",
+      "line": 99,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20",
+      "primary_capture": null,
+      "additional_capture_count": 0,
+      "name": "ShareBoardModal",
+      "component_uses": []
+    },
+    {
+      "id": "frontend/src/components/ideations/CreateIdeationModal.tsx:53:5",
+      "path": "frontend/src/components/ideations/CreateIdeationModal.tsx",
+      "git_blob": "2ab3b667f3f2472dabac9d6bba50714b840de66b",
+      "line": 53,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModal:CreateIdeationModal:18",
+      "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png",
+      "additional_capture_count": 1,
+      "name": "CreateIdeationModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/ideations/IdeationsPanel.tsx",
+          "git_blob": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+          "line": 421,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/architecture/ExcalidrawImportDialog.tsx:138:7",
+      "path": "frontend/src/components/architecture/ExcalidrawImportDialog.tsx",
+      "git_blob": "4f5f918b337ddabc3f094b437e7b8609794271a9",
+      "line": 138,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35",
+      "primary_capture": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png",
+      "additional_capture_count": 1,
+      "name": "ExcalidrawImportDialog",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/architecture/ArchitectureTab.tsx",
+          "git_blob": "a2e2d692c4aa25a6a750187a5363fb859451c986",
+          "line": 2289,
+          "column": 7,
+          "declaration": "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/ideations/IdeationModal.tsx:1256:7",
+      "path": "frontend/src/components/ideations/IdeationModal.tsx",
+      "git_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
+      "line": 1256,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
+      "primary_capture": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png",
+      "additional_capture_count": 5,
+      "name": "IdeationModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/ideations/IdeationsPanel.tsx",
+          "git_blob": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+          "line": 429,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/specs/SpecModal.tsx",
+          "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+          "line": 3209,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/modals/ModalStackRenderer.tsx",
+          "git_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+          "line": 159,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/specs/SubmitSpecValidationModal.tsx:371:5",
+      "path": "frontend/src/components/specs/SubmitSpecValidationModal.tsx",
+      "git_blob": "86f00805e74baf3259be89140a16240a66b8241b",
+      "line": 371,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133",
+      "primary_capture": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
+      "additional_capture_count": 1,
+      "name": "SubmitSpecValidationModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/specs/SpecModal.tsx",
+          "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+          "line": 3290,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/refinements/RefinementModal.tsx:1326:7",
+      "path": "frontend/src/components/refinements/RefinementModal.tsx",
+      "git_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
+      "line": 1326,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
+      "primary_capture": "output/playwright/r5-refinement-detail/baseline/desktop-details.png",
+      "additional_capture_count": 11,
+      "name": "RefinementModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/specs/SpecModal.tsx",
+          "git_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+          "line": 3217,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/refinements/RefinementsPanel.tsx",
+          "git_blob": "726faab6c41f4646b246b7881cda3b5b945b905d",
+          "line": 424,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/modals/ModalStackRenderer.tsx",
+          "git_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+          "line": 171,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/kanban/CardModal.tsx:1459:17",
+      "path": "frontend/src/components/kanban/CardModal.tsx",
+      "git_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+      "line": 1459,
+      "column": 17,
+      "jsx_tag": "FileText",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339",
+      "primary_capture": "output/playwright/r5-kanban-preservation/baseline/test-scenario.png",
+      "additional_capture_count": 16,
+      "name": "CardModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+          "git_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
+          "line": 937,
+          "column": 26,
+          "declaration": "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/modals/ModalStackRenderer.tsx",
+          "git_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+          "line": 123,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/refinements/CreateRefinementModal.tsx:162:5",
+      "path": "frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "git_blob": "cded1986bd5a75666bb22ca8c1e0d144a164bd34",
+      "line": 162,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModal:CreateRefinementModal:88",
+      "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png",
+      "additional_capture_count": 1,
+      "name": "CreateRefinementModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/refinements/RefinementsPanel.tsx",
+          "git_blob": "726faab6c41f4646b246b7881cda3b5b945b905d",
+          "line": 416,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/specs/CreateSpecModal.tsx:144:5",
+      "path": "frontend/src/components/specs/CreateSpecModal.tsx",
+      "git_blob": "9ca2709099785a3645e99fefe8b9fe7e1fe52b35",
+      "line": 144,
+      "column": 5,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModal:CreateSpecModal:87",
+      "primary_capture": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png",
+      "additional_capture_count": 1,
+      "name": "CreateSpecModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/specs/SpecsPanel.tsx",
+          "git_blob": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+          "line": 550,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111",
+          "label": null
+        }
+      ]
+    },
+    {
+      "id": "frontend/src/components/stories/StoryModal.tsx:419:7",
+      "path": "frontend/src/components/stories/StoryModal.tsx",
+      "git_blob": "1fa61250f9ca731790a1ff34eeb913be034b1868",
+      "line": 419,
+      "column": 7,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModal:StoryModal:92",
+      "primary_capture": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png",
+      "additional_capture_count": 9,
+      "name": "StoryModal",
+      "component_uses": [
+        {
+          "path": "frontend/src/components/stories/StoriesPanel.tsx",
+          "git_blob": "150b982b7f96bd3120757453049320897e95dc16",
+          "line": 689,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/stories/StoriesPanel.tsx",
+          "git_blob": "150b982b7f96bd3120757453049320897e95dc16",
+          "line": 702,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75",
+          "label": null
+        },
+        {
+          "path": "frontend/src/components/modals/ModalStackRenderer.tsx",
+          "git_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+          "line": 131,
+          "column": 9,
+          "declaration": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39",
+          "label": null
+        }
+      ]
+    }
+  ],
+  "inline_menus": [
+    {
+      "id": "frontend/src/components/layout/Header.tsx:402:19",
+      "path": "frontend/src/components/layout/Header.tsx",
+      "git_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+      "line": 402,
+      "column": 19,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58",
+      "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png",
+      "additional_capture_count": 59,
+      "guard": "showMenu"
+    }
+  ]
+}

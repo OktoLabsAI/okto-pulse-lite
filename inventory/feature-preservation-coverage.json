@@ -179667,7 +179667,9 @@
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-detail-keyboard-verification.json"
+        "inventory/r5-kg-detail-keyboard-verification.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-installed-node-detail-modal.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#<module>::1": {

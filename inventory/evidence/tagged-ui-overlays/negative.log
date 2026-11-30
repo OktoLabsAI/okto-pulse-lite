@@ -1,0 +1,11 @@
+file:///D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/scripts/verify_lite_ui_overlays.mjs:224
+  if (JSON.stringify(recorded) !== JSON.stringify(current)) throw new Error('Pinned UI overlay inventory differs from replay');
+                                                                  ^
+
+Error: Pinned UI overlay inventory differs from replay
+    at file:///D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/scripts/verify_lite_ui_overlays.mjs:224:67
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.15.0

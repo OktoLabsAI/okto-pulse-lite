@@ -1,0 +1,30 @@
+{
+  "omission_control": {
+    "removed": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35",
+    "log": {
+      "path": "inventory/evidence/tagged-ui-overlays/negative.log",
+      "sha256": "6e2eb8aae3566f5850986c6f4aeb83d1d98f128992547084f105f4cc429737d0"
+    },
+    "exit": {
+      "path": "inventory/evidence/tagged-ui-overlays/negative.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    }
+  },
+  "component_tests": {
+    "suite_paths": [
+      "frontend/src/components/policy-compliance/__tests__/PolicyWaiverDialogs.test.tsx",
+      "frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx",
+      "frontend/src/components/layout/ShareBoardModal.permissions.test.tsx",
+      "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
+    ],
+    "passed": 14,
+    "log": {
+      "path": "inventory/evidence/tagged-ui-overlays/focused.log",
+      "sha256": "5eded002e4286974028d93f6c88ec10714494b500cbab8c942a6f5b866894d35"
+    },
+    "exit": {
+      "path": "inventory/evidence/tagged-ui-overlays/focused.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

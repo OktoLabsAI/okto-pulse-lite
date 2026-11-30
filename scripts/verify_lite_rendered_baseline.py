@@ -766,14 +766,18 @@ def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, veri
         discovery = git("show", f"{commit}:{COMPONENTS}knowledge/GlobalSearchView.tsx")
         renderer = git("show", f"{commit}:{COMPONENTS}modals/ModalStackRenderer.tsx")
         detail = git("show", f"{commit}:{COMPONENTS}knowledge/NodeDetailPanel.tsx")
+        modal_source = git("show", f"{commit}:{COMPONENTS}knowledge/NodeDetailModal.tsx")
         require(b"pushModal({ type: 'kg_node', id: result.id, boardId: result.board_id })" in discovery
-                and b"<NodeDetailModal" in renderer and b"<NodeSourceLink node={node} boardId={boardId} />" in detail,
+                and b"<NodeDetailModal" in renderer and b"<NodeSourceLink node={node} boardId={boardId} />" in detail
+                and b"<ScopedNodeDetail" in modal_source and b'aria-label="Node detail"' in modal_source,
                 f"Search no longer reaches the witnessed node modal and source link at {commit}")
     modal = declaration_id(ui, ("knowledge/NodeDetailModal.tsx", "NodeDetailModal"))
+    scoped = declaration_id(ui, ("knowledge/NodeDetailModal.tsx", "ScopedNodeDetail"))
     source = declaration_id(ui, ("knowledge/NodeSourceLink.tsx", "NodeSourceLink"))
-    require(report["declaration"] == modal and report["source_declaration"] == source
+    require(report["declaration"] == modal and report["scoped_declaration"] == scoped
+            and report["source_declaration"] == source
             and {identity for identity, row in entries.items() if NODE_DETAIL_CAPTURES in row["evidence"]}
-            == {modal, source}, "The node captures have missing or unrelated declaration links")
+            == {modal, scoped, source}, "The node captures have missing or unrelated declaration links")
     sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
     states = {"node-detail-modal", "node-detail-source"}
     require(report["pairs"].keys() == {f"{size}-{state}" for size in sizes for state in states},
@@ -820,7 +824,7 @@ def verify_node_detail_captures(root, ui, catalog, screenshots, entries, *, veri
                         and 0 < height <= pair["viewport"][1]
                         and screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
                         f"The {edition} node image differs: {label}")
-                for identity in (modal, source) if resolved else (modal,):
+                for identity in (modal, scoped, source) if resolved else (modal, scoped):
                     bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
                     require(any(item.get("source") == "paired_installed_node_detail"
                                 and item.get("path_pointer") == f"/pairs/{label}/baseline/path" for item in bindings),
