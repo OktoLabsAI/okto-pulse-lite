@@ -65,6 +65,7 @@ from verify_lite_ui_rest_entrypoints import (
     verify_ui_rest_entrypoints,
 )
 from lite_grafx_schema_inventory import schema_rows as grafx_schema_rows, verify_grafx_schema_inventory
+from lite_sqlite_constraint_inventory import verify_sqlite_constraints
 from lite_sqlite_schema_inventory import (
     PREFIX as SQLITE_SCHEMA_PREFIX, read_storage_artifact, schema_descriptors, verify_sqlite_schema_inventory,
 )
@@ -5025,6 +5026,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     entries = coverage["surfaces"]
     sqlite_schema_objects = verify_sqlite_schema_inventory(root, sqlite_objects, matrix, entries,
                                                            verify_artifacts=verify_replay_artifacts)
+    sqlite_constraints = verify_sqlite_constraints(root, relational_catalog, sqlite_objects)
     grafx_schema_objects = verify_grafx_schema_inventory(root, grafx_objects, matrix, entries,
                                                          verify_artifacts=verify_replay_artifacts)
     ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community, verify_artifacts=verify_replay_artifacts)
@@ -5267,6 +5269,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "analytics_file_review": analytics_file_review,
             "storage_migration_chain": storage_migration_chain,
             "sqlite_schema_objects": sqlite_schema_objects,
+            "sqlite_constraints": sqlite_constraints,
             "grafx_schema_objects": grafx_schema_objects,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "rest_stage_qa_mutation_history": stage_qa_mutation,

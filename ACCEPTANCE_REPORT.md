@@ -9998,6 +9998,20 @@ actions. Nine additional foreign keys belong to the four authorized Lite
 tables. SQLite integrity checks passed on both fresh in-memory schemas.
 [Runner, package identity and observations](inventory/r5-relational-navigation-verification.json).
 
+The physical constraint inventory reads eight archived disposable stores,
+covering both edition snapshots at format 408, upgrades through 411,
+fresh initialization, backup and restore. Every capture retains the 168
+tagged tables, including their primary-key order, 346 CHECK expressions
+and 612 indexes. The index records preserve key order, collation,
+uniqueness, partial status and the SQL hash for explicit indexes.
+Each tagged table links to its ORM declaration.
+
+The four authorized Lite tables add five CHECK expressions and nine
+indexes. Format 411 and the initialization, backup and restore captures
+have the same constraint inventory. The integrated verifier checks the
+archive and database digests and re-reads the SQLite definitions.
+[SQLite constraint inventory](inventory/r5-sqlite-constraint-inventory.json).
+
 ### Spec planning editors
 
 Community 0.4.3 and Lite both saved a root project file, linked an
