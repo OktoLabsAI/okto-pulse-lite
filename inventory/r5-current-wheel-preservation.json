@@ -46,7 +46,7 @@
     "baseline_files_compared": 5338,
     "unreviewed_keep_files": 0,
     "pinned_file_audit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/pinned-source-delta.json",
+      "path": "inventory/evidence/wheel-preservation-replay/pinned-source-delta.json",
       "sha256": "eaf8f20160dd7ed5319c45bc9ff9532396db71c64c7bfd12377feafe2cb1cb92"
     },
     "behavioral_scope": "Evidence links also include source and contract comparisons. Functional coverage across all entries remains under A03."
@@ -61,20 +61,20 @@
     "bundle_entries_served": 79,
     "diagram_modules_compared": 27,
     "pinned_comparison": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/ui-paths.json",
+      "path": "inventory/evidence/wheel-preservation-replay/ui-paths.json",
       "sha256": "2e9176e55005a8f0d7a36dc6f36c144d096c41efcea798d899916046e1a5402f"
     },
     "declaration_reference_commit": "f453828dde62e870ece068d08f922b5308e17071",
     "current_declarations": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/ui-declarations.json",
+      "path": "inventory/evidence/wheel-preservation-replay/ui-declarations.json",
       "sha256": "876e41842aeff366ec26d12bb14d32c1d5c9bcf043c50a18f9fa376d0b83c37c"
     },
     "current_diagrams": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/diagram-source.json",
+      "path": "inventory/evidence/wheel-preservation-replay/diagram-source.json",
       "sha256": "0638055e3c309e068f718e73410b6696dfa9e24c8d0acdce9873ddc9c830aa82"
     },
     "live_bundle_assets": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/installed.json",
+      "path": "inventory/evidence/wheel-preservation-replay/live-bundle-assets.json",
       "sha256": "514aeec160465319ea2a671853ad31384a75f0cc57f51c693b60cf6ed0454852"
     },
     "keyboard_replay": {
@@ -144,7 +144,7 @@
     },
     "served_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
     "registrations": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/rest.json",
+      "path": "inventory/evidence/wheel-preservation-replay/rest.json",
       "sha256": "42835ce7181b2e288e987a66faa738c5da8b5489eb6c987e134c546d70999b67"
     },
     "served_openapi": {
@@ -187,7 +187,7 @@
     "public_resources_read_through_both_paths": 8,
     "unassigned_board_refused": true,
     "installed_crosswalk": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/mcp.json",
+      "path": "inventory/evidence/wheel-preservation-replay/mcp.json",
       "sha256": "729c02e3e6302c397fc426b6d28bbc7dd6f3f5246456fea47f442ce4bf486a52"
     },
     "authenticated_transport": {
@@ -247,11 +247,11 @@
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "ui": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/ui.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/ui.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "registry": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/registry.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/registry.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "live": {
@@ -271,7 +271,7 @@
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "pinned-source-delta": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/pinned-source-delta.exit",
+      "path": "inventory/evidence/wheel-preservation-replay/pinned-source-delta.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     }
   },
@@ -281,12 +281,12 @@
       "sha256": "d59aef368e380494d06ed772cf4f77fdcb124e719e45aea2a97903b2325fc5a7"
     },
     "ui": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/ui.log",
+      "path": "inventory/evidence/wheel-preservation-replay/ui.log",
       "sha256": "b1f238b9cdf6bc7a009094c63da24f384a5cc8b217350c0d14a04b202ab8b840"
     },
     "registry": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/registry.log",
-      "sha256": "ed28b64c6e174f403f499c985e5ab47bd4ba36835d9188e51421b24cb5d49a77"
+      "path": "inventory/evidence/wheel-preservation-replay/registry.log",
+      "sha256": "3270479e228d2f3227769ebba179befaf77811503bc10e70efddc6b7fe6c1e5c"
     },
     "live": {
       "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/live.log",
@@ -305,7 +305,7 @@
       "sha256": "7e1a64bc39c3224b7bf2622b8fcf5407468547f849b51fc62524670350b09e26"
     },
     "pinned-source-delta": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/pinned-source-delta.log",
+      "path": "inventory/evidence/wheel-preservation-replay/pinned-source-delta.log",
       "sha256": "66498171288948f605c5d2ea3bd169def8e4f0c755199172d9289d86b1c926a9"
     }
   },

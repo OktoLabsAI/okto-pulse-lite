@@ -1,0 +1,1015 @@
+{
+  "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
+  "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
+  "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+  "baseline_route_registrations": 425,
+  "installed_route_registrations": 464,
+  "framework_registrations": {
+    "GET:/docs": "swagger_ui_html",
+    "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
+    "GET:/openapi.json": "openapi",
+    "GET:/redoc": "redoc_html",
+    "HEAD:/docs": "swagger_ui_html",
+    "HEAD:/docs/oauth2-redirect": "swagger_ui_redirect",
+    "HEAD:/openapi.json": "openapi",
+    "HEAD:/redoc": "redoc_html"
+  },
+  "baseline_route_registrations_including_framework": 433,
+  "installed_route_registrations_including_framework": 472,
+  "preserved_registrations_outside_openapi": [
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+  ],
+  "baseline_operations": 424,
+  "installed_operations": 463,
+  "removed_operations": [],
+  "added_operations": {
+    "DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}": "M02/M14/R08/K12/K15/K17",
+    "GET:/api/v1/boards/{board_id}/activity": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/analytics/metrics": "M02/M10/M14/R08/K17",
+    "GET:/api/v1/boards/{board_id}/architecture/schema": "M02/R08/K09/K17/A1-10",
+    "GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/me/mentions": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/me/mentions/summary": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/scope-progress": "M05/A1-05",
+    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": "M05/A1-05/M09/A16",
+    "GET:/api/v1/kg/boards/{board_id}/audit/takedown": "M02/M11/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/bug-learnings": "M02/M11/R08/K17",
+    "GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": "M02/M11/R08/K17/A1-04",
+    "GET:/api/v1/kg/boards/{board_id}/decisions/history": "M02/M11/R08/K17/A1-04",
+    "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": "M02/M11/R08/K17/A1-04",
+    "GET:/api/v1/kg/boards/{board_id}/export/jsonld": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/related-context": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/health/profile": "M02/M11/R08/K17",
+    "GET:/api/v1/me/agent-profile": "M02/M14/R04/R08/K17",
+    "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": "M02/M11/M14/R08/K15/K17",
+    "PATCH:/api/v1/me/agent-profile": "M02/M14/R04/R08/K17",
+    "POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": "M02/M07/R08/K17",
+    "POST:/api/v1/boards/{board_id}/me/mentions/seen": "M02/M14/R08/K15/K17",
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa": "M02/R08/K09/K17/A1-09",
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups": "M02/R08/K09/K17/A1-09",
+    "POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": "M02/R08/K09/K17/A1-09",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/grounding": "M02/M11/R08/K17",
+    "POST:/api/v1/kg/boards/{board_id}/query/cypher": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/query/natural": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/query/reflective": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/query/global": "M02/M11/M14/R08/K15/K17"
+  },
+  "changed_operations": {
+    "GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "A1-10"
+    },
+    "GET:/api/v1/boards/{board_id}/guidelines/export": {
+      "pointers": [
+        "/responses/200/content/application~1json/schema/$ref"
+      ],
+      "disposition": "KEEP",
+      "authority": "DEFAULT KEEP",
+      "identical_resolved_contract_sha256": "97237e0062fb75214231e32e962601347fd9182c0b27357d8961209b38c6c09d"
+    },
+    "GET:/api/v1/cards/{card_id}/regression-scenario-candidates": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/M07/R08/K17"
+    },
+    "GET:/api/v1/default-board-config/versions": {
+      "pointers": [
+        "/description",
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M01/M02/R08/K17"
+    },
+    "GET:/api/v1/ideations/{ideation_id}/quality-assessments": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/ideations/{ideation_id}/quality-findings": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/kg/boards/{board_id}/contradictions": {
+      "pointers": [
+        "/description",
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M01/M02/M11/R08/K17"
+    },
+    "GET:/api/v1/kg/boards/{board_id}/similar": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/M11/R08/K17"
+    },
+    "GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}": {
+      "pointers": [
+        "/description",
+        "/parameters",
+        "/responses/400"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/M11/R08/K17/A1-04"
+    },
+    "GET:/api/v1/me/permissions": {
+      "pointers": [
+        "/description"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M14/R04"
+    },
+    "GET:/api/v1/refinements/{refinement_id}/quality-assessments": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/refinements/{refinement_id}/quality-findings": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/refinements/{refinement_id}/research-decisions": {
+      "pointers": [
+        "/description",
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17/A1-04"
+    },
+    "GET:/api/v1/specs/{spec_id}/quality-assessments": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/specs/{spec_id}/quality-findings": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "POST:/api/v1/boards/{board_id}/guidelines/import": {
+      "pointers": [
+        "/requestBody/content/application~1json/schema/$ref"
+      ],
+      "disposition": "MODIFY",
+      "authority": "A1-13"
+    },
+    "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/M11/M14/R08/K17"
+    },
+    "POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}": {
+      "pointers": [
+        "/description",
+        "/parameters",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/items",
+        "/responses/200/content/application~1json/schema/type"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/A1-10"
+    }
+  },
+  "baseline_schema_count": 729,
+  "installed_schema_count": 819,
+  "added_schemas": [
+    "AbortConsolidationResponse",
+    "AbortSessionBody",
+    "AddEdgeBody",
+    "AddEdgeCandidateResponse",
+    "AddNodeBody",
+    "AddNodeCandidateResponse",
+    "Adequacy",
+    "AgentMentionsResponse",
+    "AgentProfileFields",
+    "AgentSelfProfileResponse",
+    "AgentSelfProfileUpdate",
+    "AgentSelfProfileUpdateResponse",
+    "AlternativeResult",
+    "AlternativesResponse",
+    "AmendmentCoverageConfirmation",
+    "AmendmentCoverageConfirmationRequest",
+    "AmendmentCoverageConfirmationResponse",
+    "AnnotationRequest",
+    "AnnotationResponse",
+    "ArchitectureAuthoringSchemaResponse",
+    "ArchitectureCopyFollowUp",
+    "ArchitectureCopyFull",
+    "ArchitectureCopyProjection",
+    "ArchitectureCopySummary",
+    "BeginConsolidationResponse",
+    "BeginSessionBody",
+    "BoardActivityPage",
+    "BoardActivityRow",
+    "BoardScopeProgressResponse",
+    "BoardSpecProgressView",
+    "CardDependencyReadResponse",
+    "CardDependencySummary",
+    "CardStatus",
+    "CognitiveItemStatus",
+    "CognitivePendingPageResponse",
+    "CognitivePendingUpdateBody",
+    "CognitivePendingUpdateResponse",
+    "CognitiveReadinessResponse",
+    "CommitConsolidationResponse",
+    "CommitSessionBody",
+    "ConstraintExplanation",
+    "ConstraintExplanationResponse",
+    "ContextHop",
+    "CopyAnsweredSpecQaResponse",
+    "CopySpecMockupsRequest",
+    "CopySpecMockupsResponse",
+    "CoverageBasis",
+    "CriticAction",
+    "CypherQueryBody",
+    "DecisionHistoryResponse",
+    "EntityGroundingRequest",
+    "EntityGroundingResponse",
+    "GetSimilarNodesResponse",
+    "GlobalQueryBody",
+    "GlobalQueryResponse",
+    "GlobalResult",
+    "GraphExportPage",
+    "GuidelineExportAggregateV3",
+    "GuidelineExportRevisionV3",
+    "GuidelineExportV3Request",
+    "GuidelineImportAggregateV3",
+    "GuidelineImportRevisionV3",
+    "GuidelineImportV3Request",
+    "KGEdgeType",
+    "KGNodeResult",
+    "KGNodeType",
+    "LearningResult",
+    "LearningsResponse",
+    "MarkMentionsSeenRequest",
+    "MarkMentionsSeenResponse",
+    "NaturalQueryBody",
+    "NodeCandidate",
+    "ProposeReconciliationResponse",
+    "PublicEdgeCandidate",
+    "QualityKeysetPage_QualityAssessmentListItemResponse_",
+    "QualityKeysetPage_QualityFindingResponse_",
+    "ReconciliationHint",
+    "ReconciliationOperation",
+    "ReflectiveQueryBody",
+    "ReflectiveQueryBudget",
+    "ReflectiveQueryIteration",
+    "ReflectiveQueryProvider",
+    "ReflectiveQueryResponse",
+    "ReflectiveQueryRetrieval",
+    "RelatedContextResponse",
+    "ResearchDecisionListResponse",
+    "ScopeProgressGateScope",
+    "ScopeProgressGateView",
+    "ScopeProgressItemView",
+    "ScopeProgressMetric",
+    "ScopeProgressRequirements",
+    "ScopeProgressResponse",
+    "SessionStatus",
+    "SimilarNode",
+    "TakedownTimelineResponse",
+    "UnseenMentionsSummary",
+    "UpdatedCognitivePendingItem"
+  ],
+  "removed_schema_names": {
+    "GuidelineExportAggregateV3-Input": "A1-12/A1-13",
+    "GuidelineExportAggregateV3-Output": "A1-12/A1-13",
+    "GuidelineExportRevisionV3-Input": "A1-12/A1-13",
+    "GuidelineExportRevisionV3-Output": "A1-12/A1-13",
+    "GuidelineExportV3Request-Input": "A1-12/A1-13",
+    "GuidelineExportV3Request-Output": "A1-12/A1-13",
+    "GuidelineMetricRequest": "A1-12"
+  },
+  "changed_schemas": {
+    "BoardSettings": {
+      "authority": "M03/M08/R02",
+      "fields": [
+        {
+          "pointer": "/properties/allow_agent_self_answering/default",
+          "before": false,
+          "after": true
+        },
+        {
+          "pointer": "/properties/reviewer_separation_mode/default",
+          "before": "enforce",
+          "after": "warn"
+        }
+      ]
+    },
+    "BugCognitiveClosureEvaluateRequest": {
+      "authority": "M02/M11/M14/R08/K17",
+      "fields": [
+        {
+          "pointer": "/properties/evidence/additionalProperties",
+          "before": true
+        },
+        {
+          "pointer": "/properties/evidence/anyOf",
+          "after": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "pointer": "/properties/evidence/type",
+          "before": "object"
+        }
+      ]
+    },
+    "CardMove": {
+      "authority": "M07/M08/R05",
+      "fields": [
+        {
+          "pointer": "/properties/completeness/description",
+          "before": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+          "after": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/completeness_justification/description",
+          "before": "Justificativa para o score de completeness (obrigatorio em validation/done).",
+          "after": "Justificativa para a pontuacao de completude do relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/conclusion/description",
+          "before": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+          "after": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        }
+      ]
+    },
+    "CoverageObligationDTO": {
+      "authority": "M10/K17",
+      "fields": [
+        {
+          "pointer": "/properties/decision_proof_refs",
+          "after": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Proof Refs"
+          }
+        },
+        {
+          "pointer": "/properties/decision_status",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Status"
+          }
+        }
+      ]
+    },
+    "DeliveryReportMove": {
+      "authority": "M07/M08/R05",
+      "fields": [
+        {
+          "pointer": "/properties/completeness/description",
+          "before": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+          "after": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/completeness_justification/description",
+          "before": "Justificativa para o score de completeness (obrigatorio em validation/done).",
+          "after": "Justificativa para a pontuacao de completude do relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/conclusion/description",
+          "before": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+          "after": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        }
+      ]
+    },
+    "DeriveIdeationSpecRequest": {
+      "authority": "M02/R08/K09/K17/A1-10",
+      "fields": [
+        {
+          "pointer": "/properties/architecture_design_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Design Ids"
+          }
+        },
+        {
+          "pointer": "/properties/architecture_propagation_mode",
+          "after": {
+            "type": "string",
+            "title": "Architecture Propagation Mode",
+            "default": "copy"
+          }
+        },
+        {
+          "pointer": "/properties/mockup_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Ids"
+          }
+        }
+      ]
+    },
+    "DeriveSpecKnowledgeRequest": {
+      "authority": "M02/R08/K09/K17/A1-10",
+      "fields": [
+        {
+          "pointer": "/description",
+          "before": "Governed refinement derivation; unknown historical fields are rejected.",
+          "after": "Governed derivation with optional native architecture and mockup selection."
+        },
+        {
+          "pointer": "/properties/architecture_design_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Design Ids"
+          }
+        },
+        {
+          "pointer": "/properties/architecture_propagation_mode",
+          "after": {
+            "type": "string",
+            "title": "Architecture Propagation Mode",
+            "default": "copy"
+          }
+        },
+        {
+          "pointer": "/properties/mockup_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Ids"
+          }
+        }
+      ]
+    },
+    "GuidelineRevisionPatchRequest": {
+      "authority": "A1-12",
+      "fields": [
+        {
+          "pointer": "/properties/metrics",
+          "before": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/GuidelineMetricRequest"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          }
+        }
+      ]
+    },
+    "LineagePathStep": {
+      "authority": "M07",
+      "fields": [
+        {
+          "pointer": "/properties/relation/enum",
+          "before": [
+            "precedes",
+            "derived_from",
+            "belongs_to",
+            "originates_bug",
+            "feeds_ideation",
+            "amendment_of",
+            "affects",
+            "regression_test"
+          ],
+          "after": [
+            "precedes",
+            "derived_from",
+            "belongs_to",
+            "originates_bug",
+            "feeds_ideation",
+            "amendment_of",
+            "affects",
+            "regression_test",
+            "corrects"
+          ]
+        }
+      ]
+    },
+    "PreviewGuidelineImpactRequest": {
+      "authority": "A1-12",
+      "fields": [
+        {
+          "pointer": "/properties/proposed_metric_threshold_overrides",
+          "before": {
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_.:-]*$": {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              }
+            },
+            "propertyNames": {
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "type": "object",
+            "title": "Proposed Metric Threshold Overrides"
+          }
+        }
+      ]
+    },
+    "RequirementLintAssessmentInput": {
+      "authority": "M02/K17",
+      "fields": [
+        {
+          "pointer": "/properties/evaluated_rule_count",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluated Rule Count"
+          }
+        }
+      ]
+    },
+    "ResearchDecisionWriteRequest": {
+      "authority": "M02/R08/K17/A1-04",
+      "fields": [
+        {
+          "pointer": "/properties/expected_refinement_version",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Refinement Version"
+          }
+        }
+      ]
+    },
+    "RetireGuidelineRequest": {
+      "authority": "M02/R08/A1-12",
+      "fields": [
+        {
+          "pointer": "/properties/retirement_id/anyOf",
+          "after": [
+            {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "pointer": "/properties/retirement_id/maxLength",
+          "before": 36
+        },
+        {
+          "pointer": "/properties/retirement_id/minLength",
+          "before": 1
+        },
+        {
+          "pointer": "/properties/retirement_id/type",
+          "before": "string"
+        },
+        {
+          "pointer": "/required",
+          "before": [
+            "retirement_id",
+            "reason",
+            "idempotency_key"
+          ],
+          "after": [
+            "reason",
+            "idempotency_key"
+          ]
+        }
+      ]
+    },
+    "ScenarioEvidenceExecutionRequest": {
+      "authority": "M02/R08/K15/K17",
+      "fields": [
+        {
+          "pointer": "/description",
+          "before": "Select a manifest or a locally registered runner, never execution code.",
+          "after": "Select a manifest, an inline replay, or a locally registered runner."
+        },
+        {
+          "pointer": "/properties/replay",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replay",
+            "description": "A JSON string containing a bounded local GET replay or a registered runner selector."
+          }
+        }
+      ]
+    },
+    "SpecDependencyListItemResponse": {
+      "authority": "M02/M03/M08/R08/K15/K17",
+      "fields": [
+        {
+          "pointer": "/properties/source_edition_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Title On Remove"
+          }
+        }
+      ]
+    },
+    "SpecDependencyRecordResponse": {
+      "authority": "M02/M03/M08/R08/K15/K17",
+      "fields": [
+        {
+          "pointer": "/properties/source_edition_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Title On Remove"
+          }
+        }
+      ]
+    },
+    "SpecValidationConclusionResponse": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "fields": [
+        {
+          "pointer": "/properties/spec_status/enum",
+          "before": [
+            "approved",
+            "validated"
+          ],
+          "after": [
+            "review",
+            "approved",
+            "validated"
+          ]
+        }
+      ]
+    }
+  },
+  "verified_code_traceability_input_bindings": {
+    "okto_pulse_acknowledge_implementation_overlap": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements",
+      "input_fields": 8
+    },
+    "okto_pulse_clear_code_traceability_not_applicable": {
+      "method": "DELETE",
+      "path": "/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}",
+      "input_fields": 2
+    },
+    "okto_pulse_create_implementation_target": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets",
+      "input_fields": 16
+    },
+    "okto_pulse_get_code_evidence": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+      "input_fields": 3
+    },
+    "okto_pulse_get_code_investigation_receipt": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+      "input_fields": 2
+    },
+    "okto_pulse_get_implementation_overlaps": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps",
+      "input_fields": 3
+    },
+    "okto_pulse_link_code_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links",
+      "input_fields": 8
+    },
+    "okto_pulse_list_code_evidence": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/code-evidence",
+      "input_fields": 8
+    },
+    "okto_pulse_list_implementation_targets": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/implementation-targets",
+      "input_fields": 7
+    },
+    "okto_pulse_mark_code_traceability_not_applicable": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-traceability-waivers",
+      "input_fields": 6
+    },
+    "okto_pulse_set_code_evidence_disposition": {
+      "method": "PUT",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition",
+      "input_fields": 6
+    },
+    "okto_pulse_start_code_investigation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-investigations",
+      "input_fields": 6
+    },
+    "okto_pulse_submit_code_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-evidence",
+      "input_fields": 26
+    },
+    "okto_pulse_submit_implementation_target_resolution": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+      "input_fields": 20
+    },
+    "okto_pulse_supersede_code_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+      "input_fields": 28
+    },
+    "okto_pulse_unlink_code_evidence": {
+      "method": "DELETE",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}",
+      "input_fields": 4
+    },
+    "okto_pulse_update_implementation_target": {
+      "method": "PATCH",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}",
+      "input_fields": 18
+    }
+  },
+  "security_schemes_identical": true,
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+  "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
+}
