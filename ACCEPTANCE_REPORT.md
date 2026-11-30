@@ -10,7 +10,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
-| A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. Installed replays confirmed selected policy effects after restart. | Verify the effect of the remaining editable gates after restart. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
+| A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. Paired installed replays now isolate all eight numeric Spec and Task validation limits after restart. | Verify the effect of the remaining editable gates after restart. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
 | A62 · Partial | Paired installed tests reproduced both inherited UI behaviors. | Decide how to handle focus when opening or cancelling investigation receipt revocation and the URL when closing the Cognitive Action Center from KG Health. Complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the five partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -2567,6 +2567,15 @@ history entries retained their own thresholds and decision reasons. The
 Approved case also passed on both pinned tags. The Lite selection passed 69
 source cases and two isolated wheel cases. Both launches recorded a
 separate 422 response for the fresh Board's unconfigured checklist binding.
+
+Fresh v0.4.3 and Lite runs also changed each of the five bounds individually.
+Each strict Board reported exactly one violation after restart. The
+inclusive control accepted the same scores. Restoring equality and
+restarting again moved all five previously rejected Specs per edition
+to Validated without changing their validation edition or previous scores.
+The prior records changed only in the fields that identify the current
+assessment. The Specs followed the native Review or Approved lifecycle,
+including decomposition and Requirement Lint on disposable stores.
 [Spec Validation threshold evidence](inventory/r5-spec-validation-thresholds-verification.json).
 
 Board Config saved the three Task Validation thresholds from Chromium on

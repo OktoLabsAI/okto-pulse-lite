@@ -576,6 +576,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     numeric_thresholds = verify_independent_task_thresholds(root, gates, entries)
+    spec_thresholds = verify_independent_spec_thresholds(root, gates, entries)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     impact_evidence = verify_impact_evidence_restart(root, gates, entries)
     checklist_receipt = verify_paired_checklist_receipt(
@@ -600,6 +601,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
             "independent_task_validation_thresholds": numeric_thresholds,
+            "independent_spec_validation_thresholds": spec_thresholds,
             "scenario_board_policies": scenario_policies,
             "impact_evidence_restart": impact_evidence,
             "bug_regression_threshold": bug_threshold,
@@ -1444,6 +1446,90 @@ def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
             expected.update(status="in_progress", blocker="scope_progress_incomplete", pending=["card_without_scenarios"])
         require(completed == expected, f"Unexpected native Task completion under {origin}")
     return summary
+
+
+def verify_one_spec_threshold_result(capture, spec, board, scores, bounds, violation, *, head):
+    response = capture["response"]
+    validation = capture["history"][-1]
+    expected_status = spec["status"] if violation else "validated"
+    require(len(capture["history"]) == head and validation["head_revision"] == head
+            and validation["validation_id"] == response["validation_id"]
+            and validation["spec_id"] == spec["id"] and validation["board_id"] == board
+            and validation["validation_edition"] == response["validation_edition"] == spec["edition"]
+            and validation["is_current"] is True and response["is_current"] is True
+            and {field: validation[field] for field in scores} == scores
+            and validation["resolved_thresholds"] == bounds
+            and validation["threshold_violations"] == ([violation] if violation else [])
+            and validation["outcome"] == response["outcome"] == ("failed" if violation else "success")
+            and response["planning_result"] == ("blocked" if violation else "ready")
+            and response["spec_status"] == expected_status
+            and response["planning_blockers"] == (["spec_validation_failed"] if violation else []),
+            "The native Spec result did not apply only the saved numeric limit")
+
+
+def verify_independent_spec_thresholds(root, gates, entries):
+    evidence = "inventory/r5-spec-validation-thresholds-verification.json"
+    equal = {"min_spec_confidence": 88, "min_spec_clarity": 83, "min_spec_assertiveness": 84,
+             "min_spec_decidability": 82, "max_spec_ambiguity": 21}
+    stricter = {"min_spec_confidence": (89, "confidence 88 < min 89"),
+                "min_spec_clarity": (84, "clarity 83 < min 84"),
+                "min_spec_assertiveness": (85, "assertiveness 84 < min 85"),
+                "min_spec_decidability": (83, "decidability 82 < min 83"),
+                "max_spec_ambiguity": (20, "ambiguity 21 > max 20")}
+    scores = {"confidence": 88, "clarity": 83, "assertiveness": 84, "decidability": 82, "ambiguity": 21}
+    scope = {GATE_PREFIX + "spec_validation", *(SETTING_PREFIX + field for field in equal)}
+    require(all(evidence in gates[key]["test_evidence"].split("; ") and evidence in entries[key]["evidence"]
+                for key in scope), "Independent Spec limits are missing the Board and gate inventory links")
+    replay = read_json(root / evidence)["independent_numeric_limits_replay"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"] and replay["editions"].keys() == {"tagged", "lite"},
+            "Unexpected Spec threshold installation")
+    verify_file(root, replay["runner"])
+    labels = {*stricter, "control"}
+    for edition, trial in replay["editions"].items():
+        installation = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, trial["terminal"]).read_text().strip() == "0"
+                and verify_file(root, trial["installed"]).read_bytes() == verify_file(root, installation).read_bytes(),
+                f"The {edition} numeric Spec replay did not finish on its qualified wheel")
+        record = json.loads(gzip.decompress(verify_file(root, trial["observed"]).read_bytes()))
+        boards, specs = (record["fixtures"][name] for name in ("boards", "specs"))
+        require(record["edition"] == edition and record["original_stores_used"] is False
+                and record["sqlite_integrity"] == "ok" and record["scores"] == scores
+                and boards.keys() == specs.keys() == labels
+                and len(set(boards.values())) == len({spec["id"] for spec in specs.values()}) == len(labels)
+                and record["initial"].keys() == labels and record["after_restoration"].keys() == stricter.keys()
+                and record["before_restart"] == record["after_first_restart"]
+                and record["restored_policy"] == record["after_second_restart"],
+                f"The {edition} numeric Spec replay used unexpected fixtures or restart settings")
+        for label in labels:
+            spec = specs[label]
+            tagged = edition == "tagged"
+            require(spec["draft"] == "draft" and spec["review"] == "review" and spec["decomposition"] is True
+                    and spec["approval"] == ("approved" if tagged else None)
+                    and spec["status"] == ("approved" if tagged else "review") and spec["lint_id"],
+                    f"The {edition} {label} Spec skipped native lifecycle admission")
+            before = record["after_first_restart"][label]
+            bounds = {**equal, label: stricter[label][0]} if label in stricter else equal
+            require({key: before[key] for key in equal} == bounds
+                    and before["require_spec_validation"] is True
+                    and record["after_second_restart"][label] == {**before, **equal},
+                    f"The {edition} {label} policy changed more than its numeric threshold")
+            initial = record["initial"][label]
+            violation = stricter[label][1] if label in stricter else None
+            verify_one_spec_threshold_result(initial, spec, boards[label], scores, bounds, violation, head=1)
+            require(record["history_after_restart"][label] == initial["history"],
+                    f"The {edition} {label} assessment changed after policy restore and restart")
+            if label in stricter:
+                final = record["after_restoration"][label]
+                verify_one_spec_threshold_result(final, spec, boards[label], scores, equal, None, head=2)
+                previous, current = final["history"]
+                initial_record, = initial["history"]
+                expected_previous = {**initial_record, "active": False, "is_current": False,
+                                     "lifecycle_state": "previous"}
+                require(previous == expected_previous and previous["validation_id"] != current["validation_id"],
+                        f"The {edition} {label} validation rewrote the original rejection")
+    return {"isolated_limits": len(stricter), "failed_assessments_per_edition": len(stricter),
+            "validated_specs_per_edition": len(labels), "restarts_per_edition": 2}
 
 
 def verify_numeric_task_result(result, card, board, scores, bounds, violation):
