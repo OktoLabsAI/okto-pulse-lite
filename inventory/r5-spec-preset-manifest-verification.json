@@ -110,7 +110,7 @@
   },
   "openapi_operations": 463,
   "pinned_file_check": {
-    "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/pinned-files.json",
+    "path": "inventory/evidence/preset-manifest/pinned-files.json",
     "sha256": "e310739c2ec8a7611c9a587abfccc077d5a3e9d5239771d962dab4c857fb2837"
   },
   "refresh_pinned_declarations": {

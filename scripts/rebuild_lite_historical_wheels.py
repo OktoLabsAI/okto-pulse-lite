@@ -27,8 +27,9 @@ REPORTS = {
     "stage": ("r5-stage-rest-knowledge-qa-replay.json", "wheel_source_commit", ("wheel_sha256",)),
     "kg-health": ("r5-kg-health-parity-probe-verification.json", "candidate_commit", ("wheel", "wheel_sha256")),
     "story-intake": ("r5-story-intake-rest-replay.json", "lite_source_commit", ("lite_wheel", "sha256")),
+    "preset-manifest": ("r5-spec-preset-manifest-verification.json", "candidate_commit", ("wheels", "after", "sha256")),
 }
-BACKEND_CHANGE_ROLES = {"analytics", "stage", "kg-health", "story-intake"}
+BACKEND_CHANGE_ROLES = {"analytics", "stage", "kg-health", "story-intake", "preset-manifest"}
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")
 
