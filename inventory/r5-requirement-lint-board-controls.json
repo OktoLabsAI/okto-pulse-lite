@@ -19,58 +19,81 @@
   "original_stores_used": false,
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/replay.py",
+      "path": "inventory/evidence/requirement-lint-controls-replay/historical/replay.py",
       "sha256": "98fe4661ee1aab38190175bc78fed241e7f13eb562b63b94f7ec4252f9692efe"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/replay.py",
+      "path": "inventory/evidence/requirement-lint-controls-replay/historical/lint-restart-replay.py",
       "sha256": "95fc1348176ba67850c028da161422aa27a3d545a99d2e17dbe8bed5d544c37a"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     }
   ],
   "editions": {
     "tagged": {
       "observed": {
-        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/observed.json",
-        "sha256": "ed436ce6bed1aa1984c90c74dbb8f49cf5778d050a281465a1d243f1e1201002"
+        "path": "inventory/evidence/requirement-lint-controls-replay/tagged-observed.json",
+        "sha256": "f3fbf2c27a21ffe1ab864492d54b71b0ba8e446d56f11df13e6f5b478dec90da"
       },
       "http": {
-        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/http.json",
-        "sha256": "1724609a4bc1058f5d91838267f2c0c303e4b205269433fc927a6eb6d1c2f7f7"
+        "path": "inventory/evidence/requirement-lint-controls-replay/tagged-http.json",
+        "sha256": "a630d9f78f2e40882a5557e86799a7446f8d3cc6490b4a182df2aaa94901158d"
+      },
+      "terminal": {
+        "path": "inventory/evidence/requirement-lint-controls-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "server_logs": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/serve-1.log",
-          "sha256": "b0d69ede1a468556d13518d2231c8623a97d1057dd5b12034c568b68eb01fa70"
+          "path": "inventory/evidence/requirement-lint-controls-replay/tagged-process-1.stdout",
+          "sha256": "657c4b156791fb5d61564eab55bdd1a8617105669cb71129083ea59a2a22b38d"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/serve-2.log",
-          "sha256": "a12acb07cde0ee027a51c0df945c8b5cf9101ccf1aeae65264560d5629d1b15d"
+          "path": "inventory/evidence/requirement-lint-controls-replay/tagged-process-2.stdout",
+          "sha256": "7781b6e40d55ffab7f522510bcd9dd2f53f8f8421473fa3732de6ebb69091b5d"
         }
       ]
     },
     "lite": {
       "observed": {
-        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/observed.json",
-        "sha256": "2ace8bd6c5561ab8b5577b54a0bcc773f342d8c8c2221a965ab816fb59381c16"
+        "path": "inventory/evidence/requirement-lint-controls-replay/lite-observed.json",
+        "sha256": "ba166cf8a4ececd867270cc6a8c05fde79bf137f6d59c4663505183a428256b9"
       },
       "http": {
-        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/http.json",
-        "sha256": "5e4e02dff584454ea92b0d8f7f7bbe0f54a88e6644768424e97e54802872a47e"
+        "path": "inventory/evidence/requirement-lint-controls-replay/lite-http.json",
+        "sha256": "53e007260f44ea64b891243ed4c9cd3dfaa43e904ac192c0bdb26ac6d08a09cc"
+      },
+      "terminal": {
+        "path": "inventory/evidence/requirement-lint-controls-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
       "server_logs": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/serve-1.log",
-          "sha256": "c9411cb0c57b75e9d6e31187b5ebb88eb4ae21b47ec29719523e768d6b5f7c01"
+          "path": "inventory/evidence/requirement-lint-controls-replay/lite-process-1.stdout",
+          "sha256": "09e622a9bf6b29bfed5ef117a5a26253d3eec185b338c0b6f9cc132e3c2982db"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/serve-2.log",
-          "sha256": "1043a605173153105660b6fb4ee40d77fc689396ab4020bdb5f8d754f07bc009"
+          "path": "inventory/evidence/requirement-lint-controls-replay/lite-process-2.stdout",
+          "sha256": "4bae63d95e07efc333e9561f2376c50bf5373a3e023733f7fc18c78ddbf283ff"
         }
       ]
     }
-  }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/requirement-lint-controls-replay/local/replay.py",
+      "sha256": "7ee22e699818a51c3963e277c45badd373b8da557a7210f291a2c3f77097092f"
+    },
+    {
+      "path": "inventory/evidence/requirement-lint-controls-replay/local/helper/replay.py",
+      "sha256": "4455f51edf3d33b29c76930287dc4a64e55dd26148217d8fb8f5cf639159ffb0"
+    }
+  ]
 }

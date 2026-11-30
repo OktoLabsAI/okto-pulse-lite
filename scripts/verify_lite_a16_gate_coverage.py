@@ -207,6 +207,15 @@ def verify_policy_packages(root, recorded, fresh):
         verify_file(root, {**wheel, "path": fresh["tagged_wheel_paths"][label]})
 
 
+def verify_paired_package_archives(root, report):
+    packages = {**report["tagged_wheels"], "lite": report["lite_wheel"]}
+    paths = report.get("archive_paths")
+    if paths is not None:
+        require(paths.keys() == packages.keys(), "The replay needs all three installed packages")
+    for label, package in packages.items():
+        verify_file(root, {**package, "path": package["path"] if paths is None else paths[label]})
+
+
 def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
     contract = contracts["gate_contract:bug_regression"]
     require(set(contract["typed_board_paths"]) == {BUG_TEST_THRESHOLD, BUG_TEST_REQUIRED}
@@ -829,9 +838,13 @@ def verify_requirement_lint_controls(root, gates, entries, *, verify_artifacts):
             and report["original_stores_used"] is False and report["editions"].keys() == {"tagged", "lite"},
             "Requirement Lint controls used unexpected installed packages or stores")
     if verify_artifacts:
-        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+        verify_paired_package_archives(root, report)
+        for proof in (*report["runners"], *report.get("local_runners", ())):
             verify_file(root, proof)
         for edition, evidence in report["editions"].items():
+            if "terminal" in evidence:
+                require(verify_file(root, evidence["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Requirement Lint control process failed in {edition}")
             installed = read_json(verify_file(root, evidence["observed"]))
             expected = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
             require(installed["original_stores_used"] is False
@@ -970,9 +983,13 @@ def verify_spec_completion_coverage(root, gates, entries, *, verify_artifacts):
                          for case, reason in reasons.items()}, "Spec coverage or pending-Task outcomes differ")
     require(report["editions"].keys() == {"tagged", "lite"}, "Missing installed Spec coverage edition")
     if verify_artifacts:
-        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+        verify_paired_package_archives(root, report)
+        for proof in (*report["runners"], *report.get("local_runners", ())):
             verify_file(root, proof)
         for edition, capture in report["editions"].items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Spec completion coverage process failed in {edition}")
             runtime = read_json(verify_file(root, capture["observed"]))
             packages = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
             require(runtime["decisions"] == outcomes and runtime["original_stores_used"] is False
@@ -2032,14 +2049,7 @@ def verify_spec_cognitive_policy(root, gates, entries, *, verify_artifacts):
                 f"Unexpected Spec cognitive gate decision for {name}")
 
     if verify_artifacts:
-        packages = {**replay["tagged_wheels"], "lite": replay["lite_wheel"]}
-        if archive_paths := replay.get("archive_paths"):
-            require(archive_paths.keys() == packages.keys(), "The Spec replay needs all three installed packages")
-            for label, package in packages.items():
-                verify_file(root, {**package, "path": archive_paths[label]})
-        else:
-            for package in packages.values():
-                verify_file(root, package)
+        verify_paired_package_archives(root, replay)
         for proof in replay["runners"]:
             verify_file(root, proof)
         if reruns := replay.get("process_evidence"):

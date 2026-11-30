@@ -9121,8 +9121,10 @@ returning `coverage_incomplete`. Restoring the Board setting reactivated
 that refusal after the next restart and preserved the previously completed
 Spec. Each refusal preserved the Spec and its status history.
 
-The replay used disposable fixtures and the native subject seal. This adds
-evidence for A02, A16 and A92.
+The replay used disposable fixtures and the native subject seal. A new
+run of the pinned packages repeated all six decisions in each edition.
+The REST captures and clean shutdowns from all three starts are archived.
+This adds evidence for A02, A16 and A92.
 [Installed Spec coverage replay](inventory/r5-spec-completion-coverage-restart.json).
 
 ### Current source for prior Python declaration reviews
@@ -9250,6 +9252,8 @@ mentions in the service source outside the settings schema. The tagged
 and current ambiguity resolver construct the Refinement gate switch and
 limit keys from the subject type. The installed ambiguity replay verifies
 both controls independently.
+The fresh Board controls replay verified 31 HTTP responses in each edition
+and archived the exact outcomes and both process shutdowns.
 [Board controls replay](inventory/r5-requirement-lint-board-controls.json).
 
 ### Receipt policies on cited Refinement evidence
