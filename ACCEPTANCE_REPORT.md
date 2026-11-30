@@ -151,8 +151,9 @@ row. Escape preserved the search term. The disposable databases passed
 integrity checks and retained their recorded Boards and domain counts.
 [Global Discovery evidence](inventory/r5-installed-node-detail-modal.json).
 
-Strict inventory verification completed the rendered UI checks and
-reached the missing Core execution log for the governance gate review.
+The governance gate review reran the nine regression suites on the
+qualified source revision using disposable stores. All 153 cases
+passed, including all seven cases in the graph runtime suite.
 [Governance gate review](inventory/r5-governance-gate-candidate-review.json).
 
 The qualified Lite wheel passed all 213 bound gate cases across 74

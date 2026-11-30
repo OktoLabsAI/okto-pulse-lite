@@ -1,0 +1,7 @@
+{
+  "review": "governance",
+  "group": "graph",
+  "selectors": [
+    "upstream/core/tests/test_af17_graph_runtime_store.py"
+  ]
+}

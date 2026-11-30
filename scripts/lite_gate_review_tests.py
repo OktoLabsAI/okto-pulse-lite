@@ -4,7 +4,7 @@ from collections import Counter
 
 from lite_baseline_inventory import git
 from verify_lite_standard_followups import verify_file
-from verify_lite_standard_qualification import observe_junit
+from verify_lite_standard_qualification import observe_junit, read_json
 
 
 def passing_tests_by_suite(path, expected_suites):
@@ -33,7 +33,24 @@ def verify_gate_review_tests(root, report, expected_suites, product_paths, *, ve
         raise ValueError("The reviewed gate modules, suite files or dependencies differ from the tested revision")
     if verify_artifacts:
         verify_file(root, report["distribution_metadata"])
+        if replay := report.get("test_replay"):
+            installation = read_json(verify_file(root, replay["installation"]))
+            release = read_json(root / "inventory/r5-stage-creation-visual-pair.json")
+            wheel = installation["wheel"]
+            if (replay["runner"] != "scripts/replay_lite_gate_reviews.py"
+                    or installation["source_commit"] != release["lite_source_commit"]
+                    or installation["original_stores_used"] is not False
+                    or {key: wheel[key] for key in ("path", "sha256")} != release["lite_wheel"]
+                    or wheel["members"] <= 0
+                    or git("diff", "--name-only", installation["source_commit"], "--", *paths).strip()):
+                raise ValueError("Gate review replay differs from the qualified source or distribution")
+            verify_file(root, release["lite_wheel"])
         for edition, evidence in suites.items():
+            if replay:
+                selection = read_json(verify_file(root, evidence["selection"]))
+                selectors = sorted(owner.replace(".", "/") + ".py" for owner in expected_suites[edition])
+                if selection != {"review": replay["review"], "group": edition, "selectors": selectors}:
+                    raise ValueError(f"Gate review selected different files: {edition}")
             verify_file(root, evidence["log"])
             terminal = verify_file(root, evidence["terminal"]).read_text(encoding="utf-8-sig")
             counts = passing_tests_by_suite(verify_file(root, evidence["junit"]), expected_suites[edition])

@@ -1,0 +1,11 @@
+{
+  "review": "governance",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_af20_import_boundary_governance.py",
+    "upstream/core/tests/test_boundary_audit_12.py",
+    "upstream/core/tests/test_fcc07b_readiness_aggregator.py",
+    "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
+    "upstream/core/tests/test_r15a_boundary_evidence.py"
+  ]
+}

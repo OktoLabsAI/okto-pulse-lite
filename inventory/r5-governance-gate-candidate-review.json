@@ -1542,7 +1542,7 @@
     }
   },
   "distribution_metadata": {
-    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
     "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
   },
   "tests": {
@@ -1554,17 +1554,21 @@
         "upstream.core.tests.test_r05a_adapter_readiness_inventory": 11,
         "upstream.core.tests.test_r15a_boundary_evidence": 6
       },
-      "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/core.xml",
-        "sha256": "77e8a191eb1da386cca5ec20c0b458acab8d8fb049e909bede230b8a18e894fc"
-      },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/core.log",
-        "sha256": "40290d5defd819fffff392b5fe39f29e6ff9a71c5f0ff38f785ec67bbc069ca2"
+        "path": "inventory/evidence/gate-reviews/governance/core-pytest.log",
+        "sha256": "143e442f15a2837eeb8246d9635f0cfe7bf94df99d4f3746230e17e721705f20"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/governance/core-junit.xml",
+        "sha256": "5855d3a54f94a203a974b62c144b113c7e9559d5f2da3ea0642e3ab8ba763019"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/core.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/gate-reviews/governance/core-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/governance/core-selection.json",
+        "sha256": "78ff688efef63df20f7b2f589b3cfc6a3e7812be08674c4e5348ffbcae7e6ce7"
       }
     },
     "community": {
@@ -1573,35 +1577,51 @@
         "tests.test_c3_adapter_contract": 9,
         "tests.test_r05b_community_adapters": 13
       },
-      "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/community.xml",
-        "sha256": "3b9d031821e41e5fae56f0582e185973434515172422995d648fc9b149f6d7ea"
-      },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/community.log",
-        "sha256": "f941a8dd76f25f537fc58fe8fb679b0f885c5d98ba7b51bc878252e725f35856"
+        "path": "inventory/evidence/gate-reviews/governance/community-pytest.log",
+        "sha256": "ca0fe2ca81b92dda31afad0b23ec60744f1abe0d3b7701f3fc90d8ca007141b1"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/governance/community-junit.xml",
+        "sha256": "91b5d8c6ddaef7265cb27397c6facc4fe081db848b824ac033e6092f04ff2fdd"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/community.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/gate-reviews/governance/community-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/governance/community-selection.json",
+        "sha256": "fa4a1f29b0e4f352db54e81bf014286307813abf023800270f989f35d0707f27"
       }
     },
     "graph": {
       "counts": {
-        "upstream.core.tests.test_af17_graph_runtime_store": 2
-      },
-      "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/graph.xml",
-        "sha256": "ca2ee6b4b5694101da0c7947d3cbe874af03e7762d48a8a875a12d75167ac8f4"
+        "upstream.core.tests.test_af17_graph_runtime_store": 7
       },
       "log": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/graph.log",
-        "sha256": "217957a9bf8bad6e659f633ac913a3ea3e1c95f261c2cb7f8c27846e38d4e6ab"
+        "path": "inventory/evidence/gate-reviews/governance/graph-pytest.log",
+        "sha256": "5afcf585b7b26188740106979b3d0b36006fc410cd0891105100934f6848322d"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/governance/graph-junit.xml",
+        "sha256": "6f063a2b6e3e856433b90c50312609cbccac1ebd1099cb1dfc9b7d32d009861f"
       },
       "terminal": {
-        "path": "D:/tmp/r5qa-5ff971bc/governance-boundaries-05c807ed/graph.exit",
-        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        "path": "inventory/evidence/gate-reviews/governance/graph-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/governance/graph-selection.json",
+        "sha256": "7c319f2d2a5b51a7ea6e8551a24dab93223bc4fbfef9518e9f0e95d206d6094c"
       }
+    }
+  },
+  "test_replay": {
+    "review": "governance",
+    "runner": "scripts/replay_lite_gate_reviews.py",
+    "installation": {
+      "path": "inventory/evidence/gate-reviews/installation.json",
+      "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
     }
   }
 }

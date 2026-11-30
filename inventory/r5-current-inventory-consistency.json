@@ -550,7 +550,7 @@
           "unchanged_declaration": 122
         },
         "with_port_declaration": 33,
-        "passing_tests": 148
+        "passing_tests": 153
       },
       "validation_gate_review": {
         "previously_without_direct_binding_or_review": 553,
