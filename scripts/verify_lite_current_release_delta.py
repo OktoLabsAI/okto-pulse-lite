@@ -420,6 +420,30 @@ def qualified_source_delta(previous, current, matrix):
     return result
 
 
+def verify_qualified_restoration(root, report, replay):
+    paths = {name: verify_file(root, proof) for name, proof in replay.items()}
+    smoke = read(paths["smoke"])
+    runtime = smoke["runtime"]
+    require(paths["smoke_exit"].read_text(encoding="utf-8-sig").strip() == "0"
+            and smoke["provenance"]["wheel_sha256"] == report["wheel"]["sha256"]
+            and all(smoke[key] for key in SMOKE_CHECKS)
+            and all(runtime[key] for key in SMOKE_RUNTIME)
+            and runtime["tools"] == report["metrics"]["mcp_public_tools"]
+            and runtime["resources"] == report["metrics"]["mcp_public_guides"],
+            "The fresh qualification package did not pass initialization, restart and restore")
+    manifest = read(paths["backup_manifest"])
+    require(len(manifest["sha256"]) == smoke["backup_source_files"] == 1789
+            and manifest["sha256"]["uploads/local-smoke-fixture.bin"] == replay["restored_upload"]["sha256"],
+            "The restored upload or full backup manifest differs")
+    require(len(set(runtime["boards"])) == 2, "The restored runtime did not have two distinct Boards")
+    for phase in ("first", "restart", "restore"):
+        log = paths[f"{phase}_server_log"].read_text(encoding="utf-8-sig", errors="replace")
+        opened = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" 200', log)
+        graphs = re.findall(r'GET /api/v1/kg/boards/([^/]+)/graph HTTP/1\.1" 200', log)
+        require(sorted(opened) == sorted(graphs) == runtime["boards"] and "Finished server process" in log,
+                f"The {phase} run must open and read both Board graphs before cleanly stopping")
+
+
 def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
     report = read(root / QUALIFICATION)
     prior = read(root / REPORT)
@@ -449,8 +473,15 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
     }, "The release report must retain the initial graph activation failure and its successful repeat")
     if verify_artifacts:
         proofs = report["artifacts"]
-        captures = {key: verify_file(root, proof) for key, proof in proofs.items()}
-        for stage in ("frontend", "live", "storage", "targets", "source", "registry", "rest", "restored_probe"):
+        restoration = report.get("restoration_replay")
+        historical_restore = {
+            "smoke_log", "smoke_exit", "backup_manifest", "restored_probe", "restored_probe_exit", "restored_runner",
+            "first_server_log", "restart_server_log", "restore_server_log",
+        }
+        captures = {key: verify_file(root, proof) for key, proof in proofs.items()
+                    if not (restoration and key in historical_restore)}
+        stages = ("frontend", "live", "storage", "targets", "source", "registry", "rest")
+        for stage in stages + (() if restoration else ("restored_probe",)):
             require(captures[f"{stage}_exit"].read_text(encoding="utf-8-sig").strip() == "0",
                     f"Current release check failed: {stage}")
         old, new = (verify_file(root, report[key]) for key in ("previous_wheel", "wheel"))
@@ -502,7 +533,7 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
         verify_terminal_log(captures["frontend_log"], len(frontend_files), frontend_cases.total())
         targets = read(captures["targets_observed"])
         receipt = read(root / "inventory/r5-target-receipt-rest-admission.json")
-        old_targets = read(verify_file(root, receipt["captures"]["test_routes"]))
+        old_targets = read(verify_file(root, receipt.get("qualified_replay", receipt)["captures"]["test_routes"]))
         verdicts = observe_junit(captures["targets_junit"])
         require(Counter(outcome for results in verdicts.values() for outcome in results)
                 == {"passed": metrics["native_auth_tests"]} and targets["exit"] == 0
@@ -520,25 +551,28 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
                 and storage["databases"]["baseline"] == old_storage["databases"]["baseline"]
                 and storage["databases"]["installed"]["schema_sha256"] == storage["databases"]["restored"]["schema_sha256"],
                 "SQLite copy upgrades differ from the previous audit")
-        restored = read(captures["restored_probe"])
-        failure = captures["smoke_log"].read_text(encoding="utf-8-sig")
-        require(captures["smoke_exit"].read_text(encoding="utf-8-sig").strip() == "1"
-                and "assert serve(3, recovered_home) == first" in failure
-                and "HTTP Error 503: Service Unavailable" in failure,
-                "Unexpected failure in the initial restored runtime check")
-        activation = restored["activation"]
-        require(sorted(activation) == restored["board_ids"] and len(activation) == 2
-                and all(rows == [{"status": 200, "body": {"board_id": board, "state": "ready"}, "retry_after": None}]
-                        for board, rows in activation.items())
-                and restored["backup_sha256"] == proofs["backup_manifest"]["sha256"]
-                and restored["backup_manifest_preserved"] and restored["upload_preserved"],
-                "The restored board graphs or backup did not pass the follow-up probe")
-        for name, statuses in (("first", [200, 200]), ("restart", [200, 200]), ("restore", [503])):
-            log = captures[f"{name}_server_log"].read_text(encoding="utf-8-sig", errors="replace")
-            observed = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" (\d+)', log)
-            require([int(code) for _, code in observed] == statuses
-                    and {board for board, _ in observed} <= activation.keys(),
-                    f"Unexpected Board ID or activation results in the {name} runtime")
+        if restoration:
+            verify_qualified_restoration(root, report, restoration)
+        else:
+            restored = read(captures["restored_probe"])
+            failure = captures["smoke_log"].read_text(encoding="utf-8-sig")
+            require(captures["smoke_exit"].read_text(encoding="utf-8-sig").strip() == "1"
+                    and "assert serve(3, recovered_home) == first" in failure
+                    and "HTTP Error 503: Service Unavailable" in failure,
+                    "Unexpected failure in the initial restored runtime check")
+            activation = restored["activation"]
+            require(sorted(activation) == restored["board_ids"] and len(activation) == 2
+                    and all(rows == [{"status": 200, "body": {"board_id": board, "state": "ready"}, "retry_after": None}]
+                            for board, rows in activation.items())
+                    and restored["backup_sha256"] == proofs["backup_manifest"]["sha256"]
+                    and restored["backup_manifest_preserved"] and restored["upload_preserved"],
+                    "The restored board graphs or backup did not pass the follow-up probe")
+            for name, statuses in (("first", [200, 200]), ("restart", [200, 200]), ("restore", [503])):
+                log = captures[f"{name}_server_log"].read_text(encoding="utf-8-sig", errors="replace")
+                observed = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" (\d+)', log)
+                require([int(code) for _, code in observed] == statuses
+                        and {board for board, _ in observed} <= activation.keys(),
+                        f"Unexpected Board ID or activation results in the {name} runtime")
         source, ui, diagrams = (read(captures[name]) for name in ("source", "ui_declarations", "diagram_modules"))
         require(source["candidate_commit"] == report["input_commit"] and source["pinned_git_files"] == metrics["baseline_files"]
                 and not any(source[key] for key in ("stale_file_review_ids", "keep_files_requiring_review",

@@ -8353,12 +8353,13 @@ the previously qualified target receipt dispatch. The MCP listener
 advertised 19 public tools and all eight guides. Each guide returned the
 same content through the resource URI and its authorized tool fallback.
 
-The same package reopened both test Boards after restart. The first
-activation of a Board graph after restoring the backup returned HTTP
-503. Both Board graphs opened on the next start of the restored copy.
-The upload and backup manifest were preserved. SQLite retained all 1,043
-tagged schema objects through the explicit copy upgrades from version
-408 to 411. The upgrade and restoration used disposable stores.
+The historical restore returned HTTP 503 on its first Board activation
+and opened both graphs on the next start. A fresh installed run of the
+same wheel restored and verified all 1,789 backup files and opened both
+graphs on its first restored start. The archived startup logs redact
+temporary test credentials. In a separate copy upgrade from version 408
+to 411, SQLite preserved all 1,043 tagged schema objects. The installed
+and restored schemas matched. All runs used disposable stores.
 
 These checks qualify the current package across the four surfaces.
 A03 still requires the four positive REST replays above. A04 and A92

@@ -128,8 +128,8 @@
       "sha256": "7fb9f3d5cfe18fa1bf05df6a132dffb971ccbeaab23b1cdf3dfa8d69b8db5614"
     },
     "storage": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/storage.json",
-      "sha256": "973b18d7ab4ffbd4c0f0b196b1393a07a839eb6ad3d6c132242f49acf6b8e854"
+      "path": "inventory/evidence/installed-release-qualification-replay/storage.json",
+      "sha256": "3d6a008e81fc905941bc142e3e981845f03fae7fd1c322c8e0c247e9e0f96eda"
     },
     "source": {
       "path": "inventory/evidence/installed-release-qualification-replay/pinned-source.json",
@@ -160,12 +160,12 @@
       "sha256": "70c1f759b70372b78dcc51d47d7e169d43ecf13de0addcb3ef34aa13eaa974f9"
     },
     "targets_junit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/target-tests/junit.xml",
-      "sha256": "8c072b8c34cf53f1ccb8d67d2d1e2f1a40c36ba0ede0f5d89a2ef2e6e5739110"
+      "path": "inventory/evidence/installed-release-qualification-replay/target-tests.xml",
+      "sha256": "0f5ca4c8dc1a46b06d939c6ca754d8595e911d831e6ad0c929de2067b087a877"
     },
     "targets_observed": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/target-tests/observed.json",
-      "sha256": "197c870e815d3c5b411e6210539d4a8b91bf990c49760ff736a3990966baf42a"
+      "path": "inventory/evidence/installed-release-qualification-replay/target-tests-observed.json",
+      "sha256": "f9c2b1aef324ca91e96fc68cc6222fd02df6471f5c03aab7866d4dba155a7f2c"
     },
     "ui_declarations": {
       "path": "inventory/evidence/installed-release-qualification-replay/ui-declarations.json",
@@ -180,8 +180,8 @@
       "sha256": "8e4ed420568a97860f58fb80c8194476c452d15426f65cf713a7aba8342680d8"
     },
     "target_runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/observe-target.py",
-      "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
+      "path": "inventory/evidence/installed-release-qualification-replay/targets-runner-wrapper.py",
+      "sha256": "f705e6a44a177df91b03a856d8cd8d8eb248898bc41e8d2da8248d519442c5c4"
     },
     "frontend_exit": {
       "path": "inventory/evidence/installed-release-qualification-replay/frontend.exit",
@@ -196,11 +196,11 @@
       "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
     },
     "storage_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/storage.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/storage.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "targets_exit": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/target-tests.exit",
+      "path": "inventory/evidence/installed-release-qualification-replay/target-tests.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
     },
     "source_exit": {
@@ -232,6 +232,62 @@
     "frontend_exit": {
       "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/frontend.exit",
       "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "restoration_replay": {
+    "smoke": {
+      "path": "inventory/evidence/installed-release-qualification-replay/smoke.json",
+      "sha256": "0e9ed55875e35823b19d631b9c5c2f8f09d138e2bbda6b0377832c249df5485b"
+    },
+    "smoke_exit": {
+      "path": "inventory/evidence/installed-release-qualification-replay/smoke.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "backup_manifest": {
+      "path": "inventory/evidence/installed-release-qualification-replay/backup-manifest.json",
+      "sha256": "3c7d8985bc71864b618e4a5dce73a0ed34aadd638f5443ff3b5f36310b3afb81"
+    },
+    "restored_upload": {
+      "path": "inventory/evidence/installed-release-qualification-replay/local-smoke-fixture.bin",
+      "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+    },
+    "first_server_log": {
+      "path": "inventory/evidence/installed-release-qualification-replay/restore-serve-1.log",
+      "sha256": "5609eb05dc5819b2da6be7c13f8a8382ecb73742918f56ed1aad92993cb8269c"
+    },
+    "restart_server_log": {
+      "path": "inventory/evidence/installed-release-qualification-replay/restore-serve-2.log",
+      "sha256": "debd870183e6d22a6d2332908dadffae93012d312aa6976c67d0f65f7b79ebda"
+    },
+    "restore_server_log": {
+      "path": "inventory/evidence/installed-release-qualification-replay/restore-serve-3.log",
+      "sha256": "a641d71f76d4d87ced19b322be35a702bc89d5310afe3aaf2cf37f3cd22469ae"
+    }
+  },
+  "historical_storage_and_target_artifacts": {
+    "storage": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/storage.json",
+      "sha256": "973b18d7ab4ffbd4c0f0b196b1393a07a839eb6ad3d6c132242f49acf6b8e854"
+    },
+    "storage_exit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/storage.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "targets_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/target-tests/junit.xml",
+      "sha256": "8c072b8c34cf53f1ccb8d67d2d1e2f1a40c36ba0ede0f5d89a2ef2e6e5739110"
+    },
+    "targets_observed": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/target-tests/observed.json",
+      "sha256": "197c870e815d3c5b411e6210539d4a8b91bf990c49760ff736a3990966baf42a"
+    },
+    "targets_exit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/target-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "target_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-036fbe8e/observe-target.py",
+      "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
     }
   }
 }
