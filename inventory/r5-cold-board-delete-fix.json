@@ -8,7 +8,7 @@
   "baseline_evidence": "inventory/r5-agent-board-admin-rest-replay.json",
   "qualified_operation": "api_routes:community:DELETE:/api/v1/boards/{board_id}",
   "runner": {
-    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/replay.py",
+    "path": "inventory/evidence/cold-board-delete-historical-runner/replay.py",
     "sha256": "4f345b3be79223b3fc4a0c6a88e67492ed3e3c2ea6f42ab5344b459be3b5ea99"
   },
   "lite_wheel": {

@@ -69,5 +69,14 @@
     "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
     "python": "3.14.3",
     "zlib": "1.3.1.zlib-ng"
+  },
+  "cold_board_delete_rebuild": {
+    "role": "cold-board-delete",
+    "commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+    "path": "dist/historical/5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
   }
 }
