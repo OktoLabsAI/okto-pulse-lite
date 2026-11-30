@@ -2401,5 +2401,548 @@
       "sha256": "5f17be42fad17c2b2efa9c4bae1c2da10fd42a72515a107b280ee640aea91e0a"
     }
   },
-  "spec_delivery_policy": "inventory/r5-spec-delivery-policy-restart.json"
+  "spec_delivery_policy": "inventory/r5-spec-delivery-policy-restart.json",
+  "typed_field_effect_index": {
+    "scope": "Behavioral evidence for the 45 typed Board fields referenced by gate contracts. The installed Board Settings capture independently qualifies writing and reading all 58 typed paths after restart. This index also records separately stored configuration used by six gate contracts.",
+    "groups": {
+      "ambiguity": {
+        "fields": [
+          "max_ideation_ambiguity",
+          "require_ideation_ambiguity_gate",
+          "max_refinement_ambiguity",
+          "require_refinement_ambiguity_gate"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-public-ambiguity-gate-verification.json",
+            "section": [
+              "independent_controls_after_restart"
+            ]
+          }
+        ]
+      },
+      "spec_quality": {
+        "fields": [
+          "max_spec_ambiguity",
+          "min_spec_assertiveness",
+          "min_spec_clarity",
+          "min_spec_confidence",
+          "min_spec_decidability"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-spec-validation-thresholds-verification.json",
+            "section": [
+              "independent_numeric_limits_replay"
+            ]
+          }
+        ]
+      },
+      "spec_switch": {
+        "fields": [
+          "require_spec_validation"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-native-spec-validation-policy-verification.json",
+            "section": [
+              "paired_native_switch_after_restart"
+            ]
+          },
+          {
+            "report": "inventory/r5-requirement-lint-board-controls.json",
+            "section": [
+              "editions"
+            ]
+          }
+        ]
+      },
+      "task_quality": {
+        "fields": [
+          "max_drift",
+          "min_completeness",
+          "min_confidence"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-task-validation-thresholds-verification.json",
+            "section": [
+              "independent_numeric_limits_replay"
+            ]
+          }
+        ]
+      },
+      "task_switch": {
+        "fields": [
+          "require_task_validation"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-task-validation-switch-restart.json",
+            "section": [
+              "outcome"
+            ]
+          }
+        ]
+      },
+      "resource_rules": {
+        "fields": [
+          "auto_derive_spec_resource_types",
+          "auto_derive_spec_resources_enabled",
+          "require_spec_resource_task_coverage"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-resource-coverage-board-verification.json",
+            "section": [
+              "paired_native_resource_policies"
+            ]
+          }
+        ]
+      },
+      "bug_regression_cutoff": {
+        "fields": [
+          "bug_test_gate_min_severity"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-a16-gate-policy-coverage.json",
+            "section": [
+              "bug_regression_threshold",
+              "qualified_replay"
+            ]
+          }
+        ]
+      },
+      "bug_regression_switch": {
+        "fields": [
+          "require_test_task_for_bug"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-bug-regression-severity-verification.json",
+            "section": [
+              "rest_preview_and_mutation_cases"
+            ]
+          },
+          {
+            "report": "inventory/r5-bug-regression-settings-ui-verification.json",
+            "section": [
+              "installed_replay"
+            ]
+          }
+        ]
+      },
+      "bug_learning": {
+        "fields": [
+          "bug_learning_closeout"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-bug-learning-board-restart-verification.json",
+            "section": [
+              "native_rest",
+              "restart"
+            ]
+          }
+        ]
+      },
+      "attestor": {
+        "fields": [
+          "code_traceability.accepted_attestor_policy"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-code-attestor-policy-restart.json",
+            "section": [
+              "native_replays"
+            ]
+          }
+        ]
+      },
+      "attestation": {
+        "fields": [
+          "code_traceability.evidence_attestation"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-board-traceability-mode-verification.json",
+            "section": [
+              "paired_refinement_attestation_after_restart"
+            ]
+          }
+        ]
+      },
+      "traceability_mode": {
+        "fields": [
+          "code_traceability.mode"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-refinement-receipt-mode-restart.json",
+            "section": [
+              "observed"
+            ]
+          },
+          {
+            "report": "inventory/r5-card-execution-policy-restart.json",
+            "section": [
+              "native_decisions"
+            ]
+          }
+        ]
+      },
+      "traceability_trust": {
+        "fields": [
+          "code_traceability.minimum_trust"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-card-target-receipt-policy-restart.json",
+            "section": [
+              "native_decisions",
+              "trust"
+            ]
+          },
+          {
+            "report": "inventory/r5-card-execution-policy-restart.json",
+            "section": [
+              "native_decisions"
+            ]
+          }
+        ]
+      },
+      "traceability_workspace": {
+        "fields": [
+          "code_traceability.observed_state_policy"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-card-observed-state-restart.json",
+            "section": [
+              "editions"
+            ]
+          }
+        ]
+      },
+      "traceability_overlap": {
+        "fields": [
+          "code_traceability.overlap_policy"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-card-overlap-policy-restart.json",
+            "section": [
+              "outcome"
+            ]
+          }
+        ]
+      },
+      "traceability_freshness": {
+        "fields": [
+          "code_traceability.preflight_freshness_seconds"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-board-traceability-mode-verification.json",
+            "section": [
+              "paired_receipt_expiry"
+            ]
+          },
+          {
+            "report": "inventory/r5-card-target-receipt-policy-restart.json",
+            "section": [
+              "native_decisions",
+              "freshness"
+            ]
+          }
+        ]
+      },
+      "traceability_content": {
+        "fields": [
+          "code_traceability.receipt_content"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-receipt-content-paired-restart.json",
+            "section": [
+              "qualified_replay"
+            ]
+          }
+        ]
+      },
+      "traceability_target": {
+        "fields": [
+          "code_traceability.target_resolution"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-card-target-receipt-policy-restart.json",
+            "section": [
+              "native_decisions",
+              "resolution"
+            ]
+          }
+        ]
+      },
+      "spec_delivery": {
+        "fields": [
+          "delivery_evidence_gate"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-spec-delivery-policy-restart.json",
+            "section": [
+              "capture"
+            ]
+          }
+        ]
+      },
+      "mockup_design_system": {
+        "fields": [
+          "design_system_gate_mode"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-design-system-gate-restart-parity.json",
+            "section": [
+              "observations",
+              "restart"
+            ]
+          }
+        ]
+      },
+      "impact": {
+        "fields": [
+          "impact_evidence_mode"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-impact-evidence-paired-restart.json",
+            "section": [
+              "editions"
+            ]
+          }
+        ]
+      },
+      "missing_references": {
+        "fields": [
+          "missing_link_gate"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-spec-missing-link-policy-restart.json",
+            "section": [
+              "outcomes"
+            ]
+          },
+          {
+            "report": "inventory/r5-card-missing-link-policy-restart.json",
+            "section": [
+              "outcomes"
+            ]
+          }
+        ]
+      },
+      "critical_context": {
+        "fields": [
+          "require_full_context_for_critical_actions"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-critical-context-policy-restart.json",
+            "section": [
+              "qualified_replay",
+              "observations"
+            ]
+          }
+        ]
+      },
+      "scenarios": {
+        "fields": [
+          "max_scenarios_per_card",
+          "skip_test_evidence_global"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-scenario-board-policies-restart.json",
+            "section": [
+              "outcomes",
+              "after_edit_restart"
+            ]
+          }
+        ]
+      },
+      "traceability_coverage": {
+        "fields": [
+          "skip_code_evidence_coverage_global"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-code-evidence-skip-restart-verification.json",
+            "section": [
+              "qualified_replay"
+            ]
+          },
+          {
+            "report": "inventory/r5-spec-disposition-policy-restart.json",
+            "section": [
+              "observed"
+            ]
+          }
+        ]
+      },
+      "cognitive_closeout": {
+        "fields": [
+          "skip_cognitive_consolidation"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-spec-cognitive-policy-restart.json",
+            "section": [
+              "outcomes"
+            ]
+          },
+          {
+            "report": "inventory/r5-refinement-cognitive-policy-restart.json",
+            "section": [
+              "outcomes"
+            ]
+          },
+          {
+            "report": "inventory/r5-card-cognitive-readiness-restart.json",
+            "section": [
+              "decisions"
+            ]
+          }
+        ]
+      },
+      "test_coverage": {
+        "fields": [
+          "skip_test_coverage_global"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-spec-completion-coverage-restart.json",
+            "section": [
+              "outcomes"
+            ]
+          },
+          {
+            "report": "inventory/r5-a16-gate-policy-coverage.json",
+            "section": [
+              "changed_planning_components",
+              "test_card_coverage"
+            ]
+          }
+        ]
+      },
+      "structural_coverage": {
+        "fields": [
+          "skip_rules_coverage_global",
+          "skip_trs_coverage_global",
+          "skip_contract_coverage_global",
+          "skip_ir_coverage_global",
+          "skip_or_coverage_global",
+          "skip_task_requirement_link_gate_global"
+        ],
+        "proofs": [
+          {
+            "report": "inventory/r5-board-gate-effect-verification.json",
+            "section": [
+              "paired_structural_admission_after_restart"
+            ]
+          }
+        ]
+      }
+    },
+    "other_configuration": {
+      "spec_checklist": {
+        "proofs": [
+          {
+            "report": "inventory/r5-checklist-gate-board-settings-verification.json",
+            "section": [
+              "paired_receipt_replay"
+            ]
+          }
+        ]
+      },
+      "spec_dependencies": {
+        "proofs": [
+          {
+            "report": "inventory/r5-installed-spec-dependency-gate-verification.json",
+            "section": [
+              "replay",
+              "after_second_restart"
+            ]
+          },
+          {
+            "report": "inventory/r5-installed-spec-dependency-gate-verification.json",
+            "section": [
+              "replay",
+              "final_states"
+            ]
+          }
+        ]
+      },
+      "spec_planning_decision_verification": {
+        "proofs": [
+          {
+            "report": "inventory/r5-current-decision-planning-policy-verification.json",
+            "section": [
+              "decision_qualification"
+            ]
+          }
+        ]
+      },
+      "spec_planning_policy_compliance": {
+        "proofs": [
+          {
+            "report": "inventory/r5-native-spec-validation-policy-verification.json",
+            "section": [
+              "cases"
+            ]
+          },
+          {
+            "report": "inventory/r5-guideline-review-admission-verification.json",
+            "section": [
+              "current",
+              "observations",
+              "spec",
+              "after_restart"
+            ]
+          }
+        ]
+      },
+      "guideline_semantic_transition": {
+        "proofs": [
+          {
+            "report": "inventory/r5-guideline-binding-policy-verification.json",
+            "section": [
+              "live",
+              "after_restart"
+            ]
+          },
+          {
+            "report": "inventory/r5-guideline-binding-policy-verification.json",
+            "section": [
+              "live",
+              "edited_closeout"
+            ]
+          }
+        ]
+      },
+      "spec_architecture_classification": {
+        "proofs": [
+          {
+            "report": "inventory/r5-architecture-first-start-gate-verification.json",
+            "section": [
+              "passing_variants"
+            ]
+          }
+        ],
+        "pending": "The installed in-process regression exercises the saved classification and native first start. A restarted-process replay has yet to show that the persisted classification is used to admit the same Spec."
+      }
+    }
+  }
 }

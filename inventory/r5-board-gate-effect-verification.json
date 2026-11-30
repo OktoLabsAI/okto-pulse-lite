@@ -207,5 +207,43 @@
       "sha256": "22ab3f98a40d5e3665071b80b5772b5f706307b213680138af6179557192804c",
       "artifact": "D:/tmp/r5-gate-matrix-c363/spec-validation-panel.xml"
     }
+  },
+  "paired_structural_admission_after_restart": {
+    "scope": "Installed Community v0.4.3 and Lite compare six independent structural coverage settings. After restart the native validation mutation agrees with the preview on each refusal. Restoring the bypasses and restarting admits the same Specs and preserves the linked Tasks.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-coverage-writes-restart/coverage-writes.py",
+      "sha256": "0c5396dd55d443bb2ab35b0bdb41db95668db5084dae8717af57407666a77cfb"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-coverage-writes-restart/tagged/observed.json.gz",
+          "sha256": "87ad5c553a9e38673833caed0fd1945ae92ad73a258718b794fc068d12255e55"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-coverage-writes-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-coverage-writes-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-coverage-writes-restart/lite/observed.json.gz",
+          "sha256": "2cd8c082f948e68cbb6604d02e14b46164a7db98859db8e7d67d3f31ce70fb02"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-coverage-writes-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-coverage-writes-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

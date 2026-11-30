@@ -582,6 +582,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     numeric_thresholds = verify_independent_task_thresholds(root, gates, entries)
     spec_thresholds = verify_independent_spec_thresholds(root, gates, entries)
     spec_resources = verify_installed_spec_resource_policy(root, gates, entries)
+    structural_admission = verify_structural_spec_admission(root, gates, entries)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     impact_evidence = verify_impact_evidence_restart(root, gates, entries)
     checklist_receipt = verify_paired_checklist_receipt(
@@ -591,6 +592,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     require(report["spec_delivery_policy"] == SPEC_DELIVERY_RESTART, "Missing the installed Spec delivery replay")
     spec_delivery = verify_spec_delivery_restart(root, gates, verify_artifacts=verify_artifacts)
     gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
+    effect_index = verify_typed_field_effect_index(root, report, gate_fields)
     without_literal_reference = sorted(
         field for field in gate_fields
         if all("/models/schemas.py:" in reference for reference in
@@ -598,6 +600,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     )
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "typed_gate_fields": len(gate_fields),
+            "gate_effect_index": effect_index,
             "gate_fields_without_literal_service_mentions": without_literal_reference,
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
@@ -609,6 +612,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "independent_task_validation_thresholds": numeric_thresholds,
             "independent_spec_validation_thresholds": spec_thresholds,
             "installed_spec_resource_policies": spec_resources,
+            "structural_spec_admission": structural_admission,
             "scenario_board_policies": scenario_policies,
             "impact_evidence_restart": impact_evidence,
             "bug_regression_threshold": bug_threshold,
@@ -1455,6 +1459,115 @@ def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
             expected.update(status="in_progress", blocker="scope_progress_incomplete", pending=["card_without_scenarios"])
         require(completed == expected, f"Unexpected native Task completion under {origin}")
     return summary
+
+
+def verify_typed_field_effect_index(root, report, gate_fields):
+    index = report["typed_field_effect_index"]
+    by_field = [field for group in index["groups"].values() for field in group["fields"]]
+    require(set(by_field) == gate_fields and len(by_field) == len(gate_fields)
+            and all(group["fields"] for group in index["groups"].values())
+            and index["other_configuration"].keys() == NON_TYPED_CONFIGURATION.keys(),
+            "The A16 effect index omitted or duplicated a supported field or stored configuration")
+    partitions = list(index["groups"].values()) + list(index["other_configuration"].values())
+    documents = {}
+    for partition in partitions:
+        require(partition["proofs"], "An A16 gate setting has no behavioral evidence reference")
+        for proof in partition["proofs"]:
+            name = proof["report"]
+            path = (root / name).resolve()
+            require(path.parent == root.resolve() / "inventory" and path.suffix == ".json" and proof["section"],
+                    f"Invalid A16 effect evidence path: {name}")
+            if name not in documents:
+                documents[name] = read_json(path)
+            record = documents[name]
+            for key in proof["section"]:
+                require(isinstance(record, dict) and key in record, f"Missing A16 evidence section {key} in {name}")
+                record = record[key]
+            require(record, f"Empty A16 behavioral evidence section in {name}")
+    pending = sorted(key for key, scope in index["other_configuration"].items() if scope.get("pending"))
+    require(bool(pending) == (report["a16_status"] == "PARTIAL"),
+            "A16 status does not match the unresolved stored configuration evidence")
+    return {"typed_fields_indexed": len(by_field), "stored_configurations_indexed": len(index["other_configuration"]),
+            "remaining_stored_configurations": pending}
+
+
+def verify_structural_spec_admission(root, gates, entries):
+    evidence = "inventory/r5-board-gate-effect-verification.json"
+    policies = {
+        "business_coverage": "skip_rules_coverage_global",
+        "technical_coverage": "skip_trs_coverage_global",
+        "contract_coverage": "skip_contract_coverage_global",
+        "integration_coverage": "skip_ir_coverage_global",
+        "observability_coverage": "skip_or_coverage_global",
+        "task_requirement_links": "skip_task_requirement_link_gate_global",
+    }
+    linked = {*(SETTING_PREFIX + field for field in policies.values()),
+              *(GATE_PREFIX + "spec_planning_" + gate for gate in policies)}
+    require(all(evidence in gates[key]["test_evidence"].split("; ") and evidence in entries[key]["evidence"]
+                for key in linked), "Native Spec structural admission is missing the Board and gate links")
+    replay = read_json(root / evidence)["paired_structural_admission_after_restart"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"] and replay["editions"].keys() == {"tagged", "lite"},
+            "Unexpected Spec structural coverage installation")
+    verify_file(root, replay["runner"])
+    labels = {*policies, "control"}
+    scores = {"confidence": 95, "clarity": 95, "assertiveness": 95, "decidability": 95, "ambiguity": 5}
+    for edition, proof in replay["editions"].items():
+        install = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, proof["terminal"]).read_text().strip() == "0"
+                and verify_file(root, proof["installed"]).read_bytes() == verify_file(root, install).read_bytes(),
+                f"The {edition} Spec coverage replay did not finish on its qualified wheel")
+        result = json.loads(gzip.decompress(verify_file(root, proof["observed"]).read_bytes()))
+        specs, boards = (result["fixtures"][key] for key in ("specs", "boards"))
+        settings = result["settings"]
+        require(result["edition"] == edition and result["original_stores_used"] is False and result["sqlite_integrity"] == "ok"
+                and result["scores"] == scores
+                and specs.keys() == boards.keys() == result["initial"].keys() == labels
+                and len(set(boards.values())) == len(labels)
+                and all(len({case[key] for case in specs.values()}) == len(labels) for key in ("id", "card"))
+                and result["restored"].keys() == policies.keys()
+                and settings["strict"] == settings["after_first_restart"] and settings["baseline"] == settings["after_second_restart"],
+                f"The {edition} coverage fixtures or restart settings do not match")
+        tagged = edition == "tagged"
+        for label, initial in result["initial"].items():
+            spec = specs[label]
+            original, strict = (settings[key][label] for key in ("baseline", "strict"))
+            require(all(original[field] is True for field in policies.values()) and original["require_spec_validation"] is True
+                    and strict == ({**original, policies[label]: False} if label in policies else original)
+                    and spec["draft"] == "draft" and spec["review"] == "review" and spec["lint_id"] and spec["decomposition"] is True
+                    and spec["approval"] == ("approved" if tagged else None)
+                    and spec["status"] == ("approved" if tagged else "review") == initial["before"]["status"]
+                    and initial["before"]["id"] == spec["id"],
+                    f"The {edition} {label} fixture changed more than its coverage control")
+            accepted = result["restored"][label] if label in policies else initial
+            if label in policies:
+                component = initial["preview"][label]
+                detail = initial["reply"]["detail"]
+                require(initial["status"] == 409 and initial["task_unchanged"] is True and initial["ledger"] == []
+                        and initial["before"] == initial["after"] == accepted["before"]
+                        and initial["preview"].keys() == policies.keys()
+                        and {key for key, item in initial["preview"].items() if item["state"] == "blocked"} == {label}
+                        and component["reason_codes"] == [label + "_required"]
+                        and detail["code"] == "spec_validation_gate_not_ready" and detail["message"] == component["message"],
+                        f"The {edition} {label} preview and native refusal differ")
+            for key, component in accepted["preview"].items():
+                expected = ("ready", "blocking", "passed", []) if tagged and key == "task_requirement_links" else (
+                    "ready", "off", "off", [] if tagged else ["disabled_by_board_policy"],
+                )
+                require(tuple(component[key] for key in ("state", "mode", "native_result", "reason_codes")) == expected,
+                        f"The {edition} {label} restored coverage preview has an unexpected effect")
+            item, = accepted["ledger"]
+            response = accepted["reply"]
+            require(accepted["preview"].keys() == policies.keys() and accepted["status"] == 201 and accepted["task_unchanged"] is True
+                    and accepted["after"]["status"] == response["spec_status"] == "validated"
+                    and accepted["after"]["id"] == item["spec_id"] == spec["id"] and item["board_id"] == boards[label]
+                    and accepted["after"]["edition"] == item["validation_edition"] == spec["edition"]
+                    and item["head_revision"] == 1 and item["validation_id"] == response["validation_id"]
+                    and item["outcome"] == response["outcome"] == "success" and response["planning_blockers"] == []
+                    and item["threshold_violations"] == [] and {key: item[key] for key in scores} == scores,
+                    f"The {edition} {label} configured coverage did not admit the native Spec assessment")
+    return {"isolated_fields": len(policies), "refusals_per_edition": len(policies),
+            "validations_per_edition": len(labels), "restarts_per_edition": 2}
 
 
 def verify_installed_resource_policy_result(capture, specimen, board, scores, *, blocked, tagged):

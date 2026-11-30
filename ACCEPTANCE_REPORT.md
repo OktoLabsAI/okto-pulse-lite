@@ -10,7 +10,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | A02 · Partial | The integrated audit reconciled 33,587 identities. The tagged frontend replay reproduced 3,762 declarations. The installed graph resolver matched all 2,448 directed input combinations. | Finish rendered modal and editor bindings and functional evidence for domain relationships and gates. [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
-| A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. Paired installed replays now isolate all eight numeric Spec and Task validation limits after restart. | Verify the effect of the remaining editable gates after restart. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
+| A16 · Partial | The gate verifier reconciled 63 contracts and 58 persisted Board Settings paths. The effect index links all 45 typed gate controls to their behavioral evidence and records six separately stored gate configurations. | Verify native Spec start in a restarted process after saving the required architecture classifications. [Gate coverage](inventory/r5-a16-gate-policy-coverage.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation and Guideline impact preview, and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the five partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -5183,6 +5183,15 @@ including after restart. All 58 saved Board Settings paths were read back.
 The current candidate passed 87 Core cases, 23 validation transport cases
 and 20 Spec Validation panel cases. A16 remains partial while the audit
 covers the remaining gates and their operator-facing explanations.
+
+The current Lite and v0.4.3 Community installations each tested six
+independent structural settings after restart. Business, technical,
+contract, integration, observability and Task requirement-link coverage
+each refused the validation with the same message shown by the native
+preview. Refusals preserved the Specs and Tasks and wrote no assessments.
+The control validated immediately. Restoring each bypass and restarting
+admitted the same six Specs. Lite reports the disabled Task-link check as
+Off. The tag reports it as Passed, and both admit the same write.
 [Board policy effects](inventory/r5-board-gate-effect-verification.json).
 
 ### Gate explanations and Task link remediation
