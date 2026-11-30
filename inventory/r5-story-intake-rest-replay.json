@@ -468,5 +468,154 @@
       "status": 200,
       "body_sha256": "97d5f921400dbeee8ceaa00a2facf9a24b2ba79e73795825abbbb4737b4f708f"
     }
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "scripts/replay_lite_story_intake.py",
+      "sha256": "15bd2fa83a853a263a9353af761bf3369b32a039298b6aa8b0213986ab78106c"
+    },
+    "restart_runner": {
+      "path": "scripts/finish_lite_story_intake.py",
+      "sha256": "2484f0ccd0714641d6a3b905fea7f962cd44790e3b77ade8db30e0c1930ff264"
+    },
+    "observations": {
+      "tagged": {
+        "chronological": {
+          "raw": {
+            "path": "inventory/evidence/story-intake/tagged-chronological-http.json",
+            "sha256": "72e62abc46fb0a8cec895c93c60ed600c9e7a710f2a8f5f2aba899495e9c9464"
+          },
+          "ids": {
+            "path": "inventory/evidence/story-intake/tagged-chronological-ids.json",
+            "sha256": "b041a3627ae50505f161dcff81fb51bcfc145d780439820e412680ecd8f96620"
+          },
+          "runtime": {
+            "path": "inventory/evidence/story-intake/tagged-chronological-observed.json",
+            "sha256": "63d77a5bf36f23c152ebf71e2c0b6ac96b10c150d5bcddd6bb0f207027503862"
+          },
+          "shutdown_logs": {
+            "initial": {
+              "path": "inventory/evidence/story-intake/tagged-chronological-shutdown-initial.log",
+              "sha256": "f7b5e529e2c5dca242bec19ecd7d90a0f63b1b5ed48d02e389fb3b51c52bde49"
+            },
+            "restart": {
+              "path": "inventory/evidence/story-intake/tagged-chronological-shutdown-restart.log",
+              "sha256": "8e47739549f520c6c4998cf63f7f8454c17cad58d844802d2c3e6e1383618477"
+            }
+          }
+        },
+        "ties": {
+          "raw": {
+            "path": "inventory/evidence/story-intake/tagged-ties-http.json",
+            "sha256": "add9c78dac2135045293e012f39d6c35c86513042de54970adf0c079c1e2d203"
+          },
+          "ids": {
+            "path": "inventory/evidence/story-intake/tagged-ties-ids.json",
+            "sha256": "548701310b002cd3f06e904f760f49b41c62e9c516feea1f2e84d24c20c329a7"
+          },
+          "runtime": {
+            "path": "inventory/evidence/story-intake/tagged-ties-observed.json",
+            "sha256": "f3d16bbfdfc5d36b1c734c3e75c93ff3669294715e685ca7b02a6f29d93d2625"
+          },
+          "shutdown_logs": {
+            "initial": {
+              "path": "inventory/evidence/story-intake/tagged-ties-shutdown-initial.log",
+              "sha256": "55605eba903d44a585f7918f7466ba5e2d2206b54aeb986753f450d937cba89c"
+            },
+            "restart": {
+              "path": "inventory/evidence/story-intake/tagged-ties-shutdown-restart.log",
+              "sha256": "69f483e9f06a78d589ffdca2903ea8bb37a1a5f477f91677c372b1ee33cd80f0"
+            }
+          }
+        }
+      },
+      "lite": {
+        "chronological": {
+          "raw": {
+            "path": "inventory/evidence/story-intake/lite-chronological-http.json",
+            "sha256": "58816f25f2fe8965bcd33edfa5d79a9358467a050e07326a13c65e7e20f21d90"
+          },
+          "ids": {
+            "path": "inventory/evidence/story-intake/lite-chronological-ids.json",
+            "sha256": "2a9a69f69c10334b49d4aa0540af364634c12d5eb430d1a2076a7005474564a3"
+          },
+          "runtime": {
+            "path": "inventory/evidence/story-intake/lite-chronological-observed.json",
+            "sha256": "82d0eade720a266f172a19b077edd7dec3bdbeb8fe1174f6ea1f84cac0141e4f"
+          },
+          "shutdown_logs": {
+            "initial": {
+              "path": "inventory/evidence/story-intake/lite-chronological-shutdown-initial.log",
+              "sha256": "280a1d25aaa76c332e51909aae27e53de6aaa844e1e3f82e8c9ac03a8fae1302"
+            },
+            "restart": {
+              "path": "inventory/evidence/story-intake/lite-chronological-shutdown-restart.log",
+              "sha256": "27c0e8acee837b10337424350f6c2877bab756920dcfea338acef6e99d906918"
+            }
+          }
+        },
+        "ties": {
+          "raw": {
+            "path": "inventory/evidence/story-intake/lite-ties-http.json",
+            "sha256": "8ebcb8d5f6a1fd4e399b7f05761b96d31ecef3c0ee5abfde2d90293fde772e4c"
+          },
+          "ids": {
+            "path": "inventory/evidence/story-intake/lite-ties-ids.json",
+            "sha256": "a1cd46c6d5a6008cee3584fbc8a9af4d3df468b366bd0ff61ce980c22aa2ea4c"
+          },
+          "runtime": {
+            "path": "inventory/evidence/story-intake/lite-ties-observed.json",
+            "sha256": "df3f5e8502597ae8b3f2edf33f3d31d574dc6a70e0b4f376afc93a210edbe9f4"
+          },
+          "shutdown_logs": {
+            "initial": {
+              "path": "inventory/evidence/story-intake/lite-ties-shutdown-initial.log",
+              "sha256": "6f3847f656d4b1bc2d15f23cdf65613a1d4f0b1deebb6614ecdcc20ca7de4859"
+            },
+            "restart": {
+              "path": "inventory/evidence/story-intake/lite-ties-shutdown-restart.log",
+              "sha256": "4e17e86070e7ec47d5389660cc73fc9f82f35e9b9a3b10821daeacb437c2bfbe"
+            }
+          }
+        }
+      }
+    },
+    "tests": {
+      "passed": 140,
+      "selection": {
+        "path": "inventory/evidence/story-intake/source-selection.json",
+        "sha256": "8cf51b7fd9f1938d28b706d9b2dde491e954e4b6941beae939a9df5390a05772"
+      },
+      "runs": {
+        "core": {
+          "junit": {
+            "path": "inventory/evidence/story-intake/core-source-junit.xml",
+            "sha256": "769866e5d0ec4e0b97b82816692011586a77b1096abd85ce43ffd36ab30e0053"
+          },
+          "terminal": {
+            "path": "inventory/evidence/story-intake/core-source-exit.txt",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "log": {
+            "path": "inventory/evidence/story-intake/core-source-pytest.log",
+            "sha256": "a42b0cb6ff4b377c7d4600c7ea52e158daf53ce8bd8fedafeb8f93f2b81fb5bc"
+          }
+        },
+        "community": {
+          "junit": {
+            "path": "inventory/evidence/story-intake/community-source-junit.xml",
+            "sha256": "c4b3604146b753fe921a700d1057f9e72f0c52150e63fd477635b91deb2b9236"
+          },
+          "terminal": {
+            "path": "inventory/evidence/story-intake/community-source-exit.txt",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "log": {
+            "path": "inventory/evidence/story-intake/community-source-pytest.log",
+            "sha256": "550b679501c0d15a7bffe31c62518c23f61245e85e9d133348c85b623a9866e7"
+          }
+        }
+      }
+    }
   }
 }

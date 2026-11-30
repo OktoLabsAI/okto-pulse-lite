@@ -1,0 +1,257 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\lite-ties-v2\home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Pulse Lite...
+  App:  http://127.0.0.1:50829  (API + Frontend)
+  MCP:  http://127.0.0.1:50830/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [46316]
+INFO:     Waiting for application startup.
+INFO:     Started server process [46316]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:50830 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+
+============================================================
+  Okto Pulse Community � First Boot Setup
+============================================================
+  Board created: My Board (4ad745cd-4699-4550-9af2-73a2999f47df)
+  Agent created: Local Agent
+  API Key: [redacted]
+  MCP URL: http://localhost:50830/mcp?api_key=[redacted]
+============================================================
+
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:50829 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"74dd761fe61241f4b15c9a74892fbd8a","elapsed_ms":592.581,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f016c2289d3b795c3e7d945bfc721dc76e9be71fcb75fbea7038c54b67d0e759","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"74dd761fe61241f4b15c9a74892fbd8a","claimed_count":0,"elapsed_ms":10.091,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f016c2289d3b795c3e7d945bfc721dc76e9be71fcb75fbea7038c54b67d0e759","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"74dd761fe61241f4b15c9a74892fbd8a","elapsed_ms":13.61,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"f016c2289d3b795c3e7d945bfc721dc76e9be71fcb75fbea7038c54b67d0e759","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:50829/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:50829
+INFO:     MCP Server initialized successfully - http://127.0.0.1:50830/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"74dd761fe61241f4b15c9a74892fbd8a","elapsed_ms":26.61,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f016c2289d3b795c3e7d945bfc721dc76e9be71fcb75fbea7038c54b67d0e759","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"74dd761fe61241f4b15c9a74892fbd8a","elapsed_ms":666.95,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f016c2289d3b795c3e7d945bfc721dc76e9be71fcb75fbea7038c54b67d0e759","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:59517 - "GET /health HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"27d1535fae6343ea88523e1fcfee24a9","elapsed_ms":54.448,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"bda68d90ca6a8b5398a4910eadbc899bfbe8a33b1815da062e23ef72d6cf3db9","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"27d1535fae6343ea88523e1fcfee24a9","claimed_count":0,"elapsed_ms":26.767,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"bda68d90ca6a8b5398a4910eadbc899bfbe8a33b1815da062e23ef72d6cf3db9","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     127.0.0.1:59519 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"27d1535fae6343ea88523e1fcfee24a9","elapsed_ms":33.158,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"bda68d90ca6a8b5398a4910eadbc899bfbe8a33b1815da062e23ef72d6cf3db9","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"27d1535fae6343ea88523e1fcfee24a9","elapsed_ms":26017.208,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"bda68d90ca6a8b5398a4910eadbc899bfbe8a33b1815da062e23ef72d6cf3db9","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"27d1535fae6343ea88523e1fcfee24a9","elapsed_ms":26157.145,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"bda68d90ca6a8b5398a4910eadbc899bfbe8a33b1815da062e23ef72d6cf3db9","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+worker iteration failed family=community.readiness_projection
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\adapters\worker_runners.py", line 228, in run_forever
+    completed = await self.process_once()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\adapters\worker_runners.py", line 221, in process_once
+    return int(await operation())
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\adapters\readiness_projection_worker.py", line 319, in process_once
+    claim = await self.store.claim(owner=self.owner)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\runtime\Lib\site-packages\pulse_lite\adapters\sqlalchemy_persisted_readiness.py", line 290, in claim
+    await connection.exec_driver_sql("BEGIN IMMEDIATE")
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 508, in exec_driver_sql
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\base.py", line 1779, in exec_driver_sql
+    ret = self._execute_context(
+        dialect,
+    ...<5 lines>...
+        distilled_parameters,
+    )
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 182, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 342, in _handle_exception
+    raise error
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 164, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: BEGIN IMMEDIATE]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+INFO:     127.0.0.1:59628 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64435 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64439 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64441 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64443 - "POST /api/v1/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/topics HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64446 - "PATCH /api/v1/topics/948151dc-2842-46f0-b329-a4b0fd920f07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64450 - "DELETE /api/v1/topics/61ee9091-3d60-467d-8882-71bee3dbfa50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64451 - "GET /api/v1/boards/00000000-0000-4000-8000-000000000079/topics HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64452 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64453 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64455 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64457 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64459 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64460 - "POST /api/v1/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64461 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64462 - "GET /api/v1/boards/00000000-0000-4000-8000-000000000079/stories HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64463 - "GET /api/v1/stories/00000000-0000-4000-8000-000000000079 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64465 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64467 - "DELETE /api/v1/topics/948151dc-2842-46f0-b329-a4b0fd920f07 HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:64468 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64469 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?offset=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64470 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?topic_id=cb461134-d66b-4418-87c5-51f989344430 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64471 - "GET /api/v1/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64472 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?search=Forward HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64473 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?limit=0 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64474 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/ideations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64476 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/ideations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64477 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/ideations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64478 - "POST /api/v1/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/ideations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64479 - "PATCH /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64481 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/move HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64482 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64483 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories/convert-to-ideation HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64485 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64487 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64489 - "POST /api/v1/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64490 - "POST /api/v1/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64491 - "POST /api/v1/stories/32827469-65da-4e57-9664-7ce6f028dbb1/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64492 - "POST /api/v1/stories/32827469-65da-4e57-9664-7ce6f028dbb1/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64493 - "POST /api/v1/stories/96e77200-01cf-496b-b737-f687a06d4066/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64494 - "POST /api/v1/stories/96e77200-01cf-496b-b737-f687a06d4066/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64495 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64496 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64497 - "POST /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64498 - "POST /api/v1/ideations/5e1d95fa-6598-49f7-a6ca-dd77af8ee908/stories HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64500 - "GET /api/v1/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64501 - "POST /api/v1/ideations/5e1d95fa-6598-49f7-a6ca-dd77af8ee908/stories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64502 - "GET /api/v1/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64503 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories/convert-to-ideation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64505 - "POST /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories/convert-to-ideation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64506 - "GET /api/v1/stories/96e77200-01cf-496b-b737-f687a06d4066 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64507 - "DELETE /api/v1/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64509 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64510 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?include_archived=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64511 - "POST /api/v1/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa/move HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64512 - "POST /api/v1/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa/restore HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64513 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64514 - "DELETE /api/v1/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64516 - "POST /api/v1/topics/cb461134-d66b-4418-87c5-51f989344430/merge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64519 - "GET /api/v1/stories/32827469-65da-4e57-9664-7ce6f028dbb1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64520 - "GET /api/v1/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64521 - "GET /api/v1/stories/ae727f85-f773-492d-a339-f604d1e069eb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64522 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?linked=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64523 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?include_archived=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64524 - "GET /api/v1/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64527 - "GET /api/v1/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) � starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     outbox.operation {"batch_id":"59f6216ec3a44e81ad2fade9030b0ca8","elapsed_ms":92.489,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f369f39307e96b8b86d1c3a848d5ffc81885f4ef3cbbec47cd7ee7f1c3db0b6f","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"59f6216ec3a44e81ad2fade9030b0ca8","claimed_count":0,"elapsed_ms":8.796,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f369f39307e96b8b86d1c3a848d5ffc81885f4ef3cbbec47cd7ee7f1c3db0b6f","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [46316]
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"59f6216ec3a44e81ad2fade9030b0ca8","elapsed_ms":90.122,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"f369f39307e96b8b86d1c3a848d5ffc81885f4ef3cbbec47cd7ee7f1c3db0b6f","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"59f6216ec3a44e81ad2fade9030b0ca8","elapsed_ms":30.992,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f369f39307e96b8b86d1c3a848d5ffc81885f4ef3cbbec47cd7ee7f1c3db0b6f","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"59f6216ec3a44e81ad2fade9030b0ca8","elapsed_ms":270.397,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f369f39307e96b8b86d1c3a848d5ffc81885f4ef3cbbec47cd7ee7f1c3db0b6f","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     outbox.operation {"batch_id":"ee66db7c26a24706b1269cdc195f45a5","elapsed_ms":30.61,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cd5152e9a3889b7df31439bf768bb5ad8a55bf7ce094ab62bd2bf237ea36938f","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"ee66db7c26a24706b1269cdc195f45a5","claimed_count":0,"elapsed_ms":6.017,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cd5152e9a3889b7df31439bf768bb5ad8a55bf7ce094ab62bd2bf237ea36938f","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"ee66db7c26a24706b1269cdc195f45a5","elapsed_ms":14.758,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"cd5152e9a3889b7df31439bf768bb5ad8a55bf7ce094ab62bd2bf237ea36938f","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"ee66db7c26a24706b1269cdc195f45a5","elapsed_ms":29.455,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cd5152e9a3889b7df31439bf768bb5ad8a55bf7ce094ab62bd2bf237ea36938f","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"ee66db7c26a24706b1269cdc195f45a5","elapsed_ms":107.134,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cd5152e9a3889b7df31439bf768bb5ad8a55bf7ce094ab62bd2bf237ea36938f","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+worker native drain incomplete family=community.event_dispatcher pending_tasks=1 pending_operations=0 timeout_s=10.0
+WARNING:  community.worker.stop_failed family=event_dispatcher err=worker_native_drain_incomplete: family=community.event_dispatcher phase=final_iteration_drain pending_tasks=1 pending_operations=0 timeout_seconds=10
+CRITICAL: community.shutdown.native_drain_incomplete families=event_dispatcher graph_close_skipped=true db_close_skipped=true
+INFO:     Application shutdown complete.
+INFO:     Finished server process [46316]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 3, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 173}
+community.shutdown.settled_after_failed_deadline families=event_dispatcher errors=0
+Shutdown deadline failed; retained work subsequently settled.

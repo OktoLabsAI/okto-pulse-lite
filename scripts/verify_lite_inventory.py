@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 import csv
 from datetime import datetime
 from hashlib import file_digest, sha256
+from itertools import groupby
 import json
 from pathlib import Path
 import re
@@ -1179,6 +1180,112 @@ def verify_story_page_order(raw: dict, *, expect_ties: bool) -> None:
         raise ValueError("Story offset did not preserve the ordered window")
 
 
+def story_intake_fingerprints(raw: dict, generated_ids: dict) -> dict:
+    observations = dict(raw)
+    for name, case in raw.items():
+        body = case["body"]
+        if (case["method"], case["route"], case["status"]) != ("GET", "/api/v1/boards/{board_id}/stories", 200):
+            continue
+        # The native UUID order is checked separately. Take corresponding fixture roles
+        # for equivalent records updated together by Topic merge.
+        items = [item for _, rows in groupby(body["items"], key=lambda item: item["updated_at"])
+                 for item in sorted(rows, key=lambda item: generated_ids[item["id"]])]
+        observations[name] = {**case, "body": {**body, "items": items}}
+    return stage_rest_cases(observations, generated_ids)
+
+
+def verify_fresh_story_intake(root, report, cases, restarts):
+    replay = report["qualified_replay"]
+    verify_file(root, replay["runner"])
+    verify_file(root, replay["restart_runner"])
+    wheels = {"tagged": list(report["tagged_wheels"].values()), "lite": [report["lite_wheel"]]}
+    same_ids("Story Intake replay editions", wheels, replay["observations"])
+    expected = {name: (case["operation"], case["status"]) for name, case in cases.items()}
+    fingerprints = {}
+    for edition, packages in wheels.items():
+        installed = []
+        for proof in packages:
+            with ZipFile(verify_file(root, proof)) as wheel:
+                members = sum(not member.is_dir() and not member.filename.endswith(".dist-info/RECORD")
+                              for member in wheel.infolist())
+                installed.append({"wheel_sha256": proof["sha256"], "package_members": members})
+        both_modes = replay["observations"][edition]
+        same_ids(f"Story Intake fixture modes for {edition}", ("chronological", "ties"), both_modes)
+        for mode, artifacts in both_modes.items():
+            raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+            ids = json.loads(verify_file(root, artifacts["ids"]).read_bytes())
+            runtime = json.loads(verify_file(root, artifacts["runtime"]).read_bytes())
+            require_fields(f"Story Intake installed runtime for {edition} {mode}", runtime, {
+                "edition": edition, "ties": mode == "ties", "installed": installed,
+                "original_stores_used": False, "sqlite_integrity": "ok",
+            })
+            verify_story_shutdown_logs(root, artifacts["shutdown_logs"], runtime["shutdowns"])
+            verify_story_page_order(raw, expect_ties=mode == "ties")
+            observed = story_intake_fingerprints(raw, ids)
+            if {name: (case["operation"], case["status"]) for name, case in observed.items()} != expected:
+                raise ValueError(f"Story Intake case coverage changed in {edition} {mode}")
+            if any(raw[name] != raw[name.removesuffix(".restart")] for name in restarts):
+                raise ValueError(f"Story Intake response changed after restart in {edition} {mode}")
+            for name in cases:
+                row = raw[name]
+                route = row["route"].removeprefix("/api/v1")
+                pattern = re.sub(r"\\\{[a-z_]+\\\}", r"[0-9a-f-]{36}", re.escape(route))
+                if not re.fullmatch(pattern, row["request_path"].partition("?")[0]):
+                    raise ValueError(f"Story Intake sent a different request in {edition} {mode}: {name}")
+            if mode == "chronological":
+                fingerprints[edition] = observed
+    if fingerprints["tagged"] != fingerprints["lite"]:
+        differing = [name for name in cases if fingerprints["tagged"][name] != fingerprints["lite"][name]]
+        raise ValueError(f"Installed Story Intake responses differ across editions: {differing}")
+    verify_fresh_story_intake_tests(root, report, replay["tests"])
+
+
+def verify_story_shutdown_logs(root, logs, recorded):
+    same_ids("Story Intake recorded shutdown phases", ("initial", "restart"), logs)
+    same_ids("Story Intake runtime shutdown phases", logs, recorded)
+    for phase, proof in logs.items():
+        output = verify_file(root, proof).read_text(encoding="utf-8")
+        if recorded[phase] == "settled_after_deadline":
+            markers = ("community.shutdown.settled_after_failed_deadline families=event_dispatcher errors=0",
+                       "Shutdown deadline failed; retained work subsequently settled.")
+        elif recorded[phase] == "clean":
+            markers = ("Application shutdown complete.", "kg.shutdown.graphs_closed")
+            if "stop_failed" in output:
+                raise ValueError(f"Story Intake misclassified the {phase} shutdown")
+        else:
+            raise ValueError(f"Story Intake unknown outcome for the {phase} shutdown")
+        if any(marker not in output for marker in markers):
+            raise ValueError(f"Story Intake incomplete shutdown evidence for {phase}")
+
+
+def verify_fresh_story_intake_tests(root, report, tests):
+    selection = json.loads(verify_file(root, tests["selection"]).read_bytes())
+    commit = report["lite_source_commit"]
+    require_fields("Story Intake source test revision", selection, {"source_commit": commit})
+    harness = (root / "inventory/evidence/gate-matrix/core-installed-conftest.py").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(harness).hexdigest() != selection["installed_harness_sha256_lf"]:
+        raise ValueError("Story Intake installed test harness changed")
+    suites = selection["suites"]
+    same_ids("Story Intake test suites", ("core", "community"), tests["runs"])
+    same_ids("Story Intake source suite files", selection["inputs"], (path for paths in suites.values() for path in paths))
+    for path, item in selection["inputs"].items():
+        blob = git("rev-parse", f"{commit}:{path}").decode().strip()
+        source = git("cat-file", "blob", blob).replace(b"\r\n", b"\n")
+        require_fields(f"Story Intake test source {path}", item, {"git_blob": blob, "sha256_lf": sha256(source).hexdigest()})
+    pass_count = 0
+    for suite, artifacts in tests["runs"].items():
+        verify_file(root, artifacts["log"])
+        results = observe_junit(verify_file(root, artifacts["junit"]))
+        same_ids(f"Story Intake executed test suites for {suite}", (junit_identity(path)[0] for path in suites[suite]),
+                 (module for module, _ in results))
+        if (any(outcome != ["passed"] for outcome in results.values())
+                or verify_file(root, artifacts["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+            raise ValueError(f"Story Intake source regression outcomes differ for {suite}")
+        pass_count += len(results)
+    if pass_count != tests["passed"]:
+        raise ValueError("Story Intake source result count differs from the qualified replay")
+
+
 def verify_story_intake_replay(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
     evidence = STORY_INTAKE_EVIDENCE.as_posix()
     report = json.loads((root / evidence).read_bytes())
@@ -1218,7 +1325,9 @@ def verify_story_intake_replay(root: Path, routes: dict, entries: dict, *, verif
     same_ids("Story intake editions", ("tagged", "lite"), report["observations"])
     same_ids("Story ordering tie editions", report["observations"], report["tie_observations"])
     tests = report["source_tests"]
-    if verify_artifacts:
+    if verify_artifacts and "qualified_replay" in report:
+        verify_fresh_story_intake(root, report, cases, restarts)
+    elif verify_artifacts:
         for item in (report["runner"], report["tie_runner"], report["launcher"], report["runtime_helper"], report["lite_wheel"],
                      *report["tagged_wheels"].values()):
             verify_file(root, item)

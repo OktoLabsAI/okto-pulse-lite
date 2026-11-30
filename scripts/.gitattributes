@@ -2,3 +2,5 @@
 /verify_lite_spec_delivery_policy.py text eol=lf
 /replay_lite_requirement_lint.py text eol=lf
 /replay_lite_stage_rest.py text eol=lf
+/replay_lite_story_intake.py text eol=lf
+/finish_lite_story_intake.py text eol=lf

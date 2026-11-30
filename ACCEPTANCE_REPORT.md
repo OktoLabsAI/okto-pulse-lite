@@ -300,10 +300,21 @@ original evidence references and records the new synthetic fixtures.
 [Installed Stage mutation replay](inventory/r5-stage-qa-mutation-history-replay.json).
 
 A diagnostic run examined 81 verification sections and found 50 that
-still refer to missing files. The strict run passed the two Stage
-sections above and stopped at the Story intake replay script. The Story
-intake wheel now reproduces its original SHA-256 digest.
-[Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json).
+referred to missing files. The Story Intake replay now covers all 70
+cases across 15 operations on both historical installations. Each
+fixture repeated nine unchanged reads after restart and passed SQLite
+integrity checks. Both editions preserved native offset and UUID ordering
+with tied timestamps. The replay records the historical dispatcher's
+shutdown deadline misses and its subsequent settlement. The 55 Core
+tests and 85 Community tests passed against the historical Lite wheel.
+[Installed Story Intake replay](inventory/r5-story-intake-rest-replay.json).
+
+The Spec preset correction wheel and the pinned file audit reproduce
+their original SHA-256 digests. Comparing both original wheels verified
+that the permission declaration and wheel record account for the entire
+1,490-member package delta.
+[Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json) ·
+[Spec preset manifest evidence](inventory/r5-spec-preset-manifest-verification.json).
 
 The installed wheel replayed Spec completion on two disposable Boards
 with the same unfinished criterion and scenario. The Blocking policy
