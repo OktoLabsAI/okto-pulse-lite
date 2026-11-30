@@ -312,7 +312,9 @@ tests and 85 Community tests passed against the historical Lite wheel.
 The Spec preset correction wheel and the pinned file audit reproduce
 their original SHA-256 digests. Comparing both original wheels verified
 that the permission declaration and wheel record account for the entire
-1,490-member package delta.
+1,490-member package delta. The installed regression reproduced both
+manifest mismatches on the earlier wheel and passed all three cases on
+the corrected wheel.
 [Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json) ·
 [Spec preset manifest evidence](inventory/r5-spec-preset-manifest-verification.json).
 

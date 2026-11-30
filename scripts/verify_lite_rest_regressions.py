@@ -197,6 +197,34 @@ def spec_preset_wire_observations(raw, identifiers, normalize):
     return normalize(cases, identifiers)
 
 
+def verify_spec_preset_control(root, report):
+    control = report["qualified_manifest_regression"]
+    observed = json.loads(verify_file(root, control["observed"]).read_bytes())
+    commit = report["candidate_commit"]
+    path = "tests/test_lite_preset_introduction_grants.py"
+    blob = git("rev-parse", f"{commit}:{path}").decode().strip()
+    source = git("cat-file", "blob", blob).replace(b"\r\n", b"\n")
+    expected = {"source_commit": commit, "source_path": path, "git_blob": blob,
+                "source_sha256_lf": sha256(source).hexdigest()}
+    if any(observed.get(field) != value for field, value in expected.items()):
+        raise ValueError("Spec preset control did not use the pinned regression test")
+    for edition in ("before", "after"):
+        proof = control[edition]
+        verify_file(root, proof["log"])
+        results = observe_junit(verify_file(root, proof["junit"]))
+        suffixes = ("reopen", "start", "review-validation")
+        outcomes = {f"test_spec_transition_manifest_matches_published_catalog[{suffix}]": [
+            "failure" if edition == "before" and suffix != "review-validation" else "passed"
+        ] for suffix in suffixes}
+        expected_outcome = {"wheel_sha256": report["wheels"][edition]["sha256"],
+                            "exit": 1 if edition == "before" else 0,
+                            "passed": 1 if edition == "before" else 3,
+                            "failed": 2 if edition == "before" else 0}
+        if (len(results) != 3 or {name: result for (_, name), result in results.items()} != outcomes
+                or observed["outcomes"][edition] != expected_outcome):
+            raise ValueError(f"Unexpected installed regression outcomes on the {edition} Spec preset wheel")
+
+
 def verify_spec_preset_manifest(root, entries, normalize, *, verify_artifacts):
     evidence = PRESET_MANIFEST_EVIDENCE.as_posix()
     report = json.loads((root / evidence).read_bytes())
@@ -228,6 +256,9 @@ def verify_spec_preset_manifest(root, entries, normalize, *, verify_artifacts):
             or report["installed_wheel_provenance"]["wheel_sha256"] != report["wheels"]["after"]["sha256"]):
         raise ValueError("Spec preset package member delta is outside its approved scope")
     if verify_artifacts:
+        control = report.get("qualified_manifest_regression")
+        if control:
+            verify_spec_preset_control(root, report)
         files = json.loads(verify_file(root, report["pinned_file_check"]).read_bytes())
         if files["candidate_commit"] != report["candidate_commit"] or any(files[key] for key in (
             "keep_files_requiring_review", "m01_files_requiring_review_beyond_namespace_rewrite", "stale_file_review_ids",
@@ -243,7 +274,8 @@ def verify_spec_preset_manifest(root, entries, normalize, *, verify_artifacts):
         verify_file(root, report["installed_test_runner"])
         for name, (passed, failed) in suite_expectations.items():
             suite = report["tests"][name]
-            observations = observe_junit(verify_file(root, suite["junit"]))
+            junit = control["before"]["junit"] if name == "before" and control else suite["junit"]
+            observations = observe_junit(verify_file(root, junit))
             if Counter(outcome for result in observations.values() for outcome in result) != {
                 key: count for key, count in (("passed", passed), ("failure", failed)) if count
             } or suite["passed"] != passed or suite["failed"] != failed:

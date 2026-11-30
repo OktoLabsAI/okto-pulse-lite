@@ -126,5 +126,31 @@
     ],
     "previously_contract_only": "api_routes:community:GET:/api/v1/me/permissions",
     "remaining_contract_only_total": 123
+  },
+  "qualified_manifest_regression": {
+    "observed": {
+      "path": "inventory/evidence/preset-manifest/regression-observed.json",
+      "sha256": "ab3717ffb8522b05829374d12bf541daf9bbf558ed8c9b22fc4951d42c621e8f"
+    },
+    "before": {
+      "junit": {
+        "path": "inventory/evidence/preset-manifest/before-junit.xml",
+        "sha256": "8d2bb2b7a23fb77d457ca6eb95c67f37d71d777c243780a49b66c69f5e499bcf"
+      },
+      "log": {
+        "path": "inventory/evidence/preset-manifest/before-pytest.log",
+        "sha256": "42520e148ab9e214443be5ff16a82e06a19764fa235e83dcbf11408ee403c177"
+      }
+    },
+    "after": {
+      "junit": {
+        "path": "inventory/evidence/preset-manifest/after-junit.xml",
+        "sha256": "635b22d0e390f259404fb7699868a5490169704e3e67e5713be17c4d21ab4de5"
+      },
+      "log": {
+        "path": "inventory/evidence/preset-manifest/after-pytest.log",
+        "sha256": "f1cf7bcf57b496e86f147de6b4e70d38e478965400088b614715a1a1f947478a"
+      }
+    }
   }
 }
