@@ -1615,7 +1615,17 @@ def verify_critical_context_policy_restart(root: Path, gates: dict, *, verify_ar
             raise ValueError(f"Missing installed critical context replay on {key}")
     if verify_artifacts:
         verify_file(root, report["runner"])
-        raw = json.loads(verify_file(root, report["observations"]).read_bytes())
+        fresh = report.get("qualified_replay")
+        artifact = fresh["observations"] if fresh else report["observations"]
+        if fresh:
+            verify_file(root, fresh["source_test_runner"])
+            require_fields("Critical context installed package pin", fresh["wheel"], {"sha256": report["wheel_sha256"]})
+            runtime = json.loads(verify_file(root, fresh["installation"]).read_bytes())
+            if runtime != installed_members(root, (fresh["wheel"],)) or runtime[0]["package_members"] != (
+                keyboard["candidate_installed"]["installed_member_count"]
+            ):
+                raise ValueError("The critical context replay did not verify the installed wheel")
+        raw = json.loads(verify_file(root, artifact).read_bytes())
         require_fields("Critical context before restart", raw["edited_before_restart"], {
             "settings": {"edited": False, "control": True}, "rest_status": "review",
         })
@@ -1649,10 +1659,27 @@ def verify_critical_context_policy_restart(root: Path, gates: dict, *, verify_ar
         for board, reasons in exact.items():
             if Counter(row["reason"] for row in audit[board]) != reasons:
                 raise ValueError(f"Unexpected critical context audit counts on {board} Board")
-        for proof in report["source_tests"].values():
-            outcomes = observe_junit(verify_file(root, proof["junit"]))
+        expected = {
+            "core": {"upstream/core/tests/test_board_governance_critical_context_guard.py",
+                     "upstream/core/tests/test_board_governance_critical_context_wiring.py"},
+            "lite": {"tests/test_delivery_readiness_critical_context.py",
+                     "tests/test_lite_lifecycle_transition_transport.py"},
+        }
+        if fresh:
+            same_ids("Critical context source suites", report["source_tests"], fresh["source_tests"])
+        for suite, proof in report["source_tests"].items():
+            replay = fresh["source_tests"][suite] if fresh else proof
+            if fresh:
+                same_ids(suite, expected[suite], (item["path"] for item in replay["selection"]))
+                for item in replay["selection"]:
+                    require_fields(suite, item, {"commit": report["wheel_source_commit"]})
+                    verify_replay_source(root, item)
+            outcomes = observe_junit(verify_file(root, replay["junit"]))
             if len(outcomes) != proof["passed"] or any(result != ["passed"] for result in outcomes.values()):
                 raise ValueError("Critical context source regressions did not all pass")
+            if fresh:
+                same_ids(f"{suite} critical context JUnit modules", {Path(file).stem for file in expected[suite]},
+                         {module.rsplit(".", 1)[-1] for module, _ in outcomes})
     return {"gate_bindings": len(report["gate_bindings"]), "source_tests": sum(
         proof["passed"] for proof in report["source_tests"].values()
     )}

@@ -7392,9 +7392,11 @@ control Board. Restoring the setting restored the denial. Once the reader
 recovered, the same request advanced and the audit included the native
 context fingerprint.
 
-The fixture used two temporary Boards and a synthetic reader failure.
-All 19 targeted Python tests passed. This qualifies the full-context
-gate for A16. The wider gate audit remains open.
+The fresh replay used two temporary Boards and a synthetic reader
+failure on the exact installed wheel. It reproduced the audited
+denials and the same-request recovery. All 19 targeted Python tests
+passed again. This qualifies the full-context gate for A16. The wider
+gate audit remains open.
 [Installed policy and audit replay](inventory/r5-critical-context-policy-restart.json).
 
 ### Digest parity when graph metrics time out
