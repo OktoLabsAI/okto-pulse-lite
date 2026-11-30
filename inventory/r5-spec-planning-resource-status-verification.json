@@ -256,5 +256,6 @@
       ],
       "html_only_line_endings": true
     }
-  }
+  },
+  "paired_native_resource_policies": "inventory/r5-resource-coverage-board-verification.json"
 }

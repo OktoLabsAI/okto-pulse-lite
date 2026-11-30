@@ -2681,6 +2681,15 @@ frontend tests passed, including 16 REST and MCP resource-promotion cases.
 Board activation returned HTTP 200 on both launches. The test Boards used
 the unconfigured checklist state, which returned its usual HTTP 422.
 Aggregate A16 remains partial across the other policies.
+
+Current Lite and v0.4.3 Community repeated native validation using four
+disposable Boards each. After restarting, enabling resource derivation
+for Architecture or selecting Architecture refused validation with the
+native missing architecture error. Requiring resource allocation separately
+refused the same uncovered mockup. The control Spec validated. The three
+refusals preserved the original Specs and wrote no assessments. Restoring
+each setting and restarting admitted those same Specs with their mockups
+intact. Lite also returned the Board policy reason when a check was Off.
 [Board resource coverage verification](inventory/r5-resource-coverage-board-verification.json).
 
 The installed Board Config saved each of its seven coverage overrides

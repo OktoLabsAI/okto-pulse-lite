@@ -577,6 +577,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     numeric_thresholds = verify_independent_task_thresholds(root, gates, entries)
     spec_thresholds = verify_independent_spec_thresholds(root, gates, entries)
+    spec_resources = verify_installed_spec_resource_policy(root, gates, entries)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     impact_evidence = verify_impact_evidence_restart(root, gates, entries)
     checklist_receipt = verify_paired_checklist_receipt(
@@ -602,6 +603,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "task_validation_switch": validation_switch,
             "independent_task_validation_thresholds": numeric_thresholds,
             "independent_spec_validation_thresholds": spec_thresholds,
+            "installed_spec_resource_policies": spec_resources,
             "scenario_board_policies": scenario_policies,
             "impact_evidence_restart": impact_evidence,
             "bug_regression_threshold": bug_threshold,
@@ -1446,6 +1448,110 @@ def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
             expected.update(status="in_progress", blocker="scope_progress_incomplete", pending=["card_without_scenarios"])
         require(completed == expected, f"Unexpected native Task completion under {origin}")
     return summary
+
+
+def verify_installed_resource_policy_result(capture, specimen, board, scores, *, blocked, tagged):
+    affected, reason = blocked or (None, None)
+    off = {"architecture": "architecture_not_required_by_board_policy",
+           "resource_coverage": "resource_task_coverage_disabled_by_board_policy"}
+    require(capture["components"].keys() == off.keys(), "Incomplete Spec resource planning result")
+    for key, component in capture["components"].items():
+        observed = tuple(component[field] for field in ("state", "mode", "native_result", "reason_codes"))
+        expected = ("blocked", "blocking", "failed", [reason]) if key == affected else (
+            "ready", "off", "off", [] if tagged else [off[key]],
+        )
+        require(observed == expected, f"Unexpected Spec resource readiness for {key}")
+    coverage = capture["coverage"]
+    mockup = specimen["mockup_id"]
+    allocation_blocked = affected == "resource_coverage"
+    require(coverage["enabled"] is allocation_blocked and coverage["allowed"] is not allocation_blocked
+            and [(row["resource_type"], row["id"]) for row in coverage["required_resources"]] == [("mockup", mockup)]
+            and [(row["resource_id"], row["reason"]) for row in coverage["uncovered_resources"]]
+            == ([(mockup, "uncovered")] if allocation_blocked else []),
+            "The saved allocation setting changed the mockup obligation")
+    before, after, response = (capture[key] for key in ("before", "after", "post"))
+    require(before["status"] == specimen["status"] and before["edition"] == specimen["edition"]
+            and [mockup] == [row["id"] for row in before["screen_mockups"]], "Unexpected native Spec fixture")
+    if blocked:
+        detail = response["detail"]
+        require(capture["http"] == 409 and detail["error"] == reason
+                and detail["details"]["board_id"] == board and detail["details"]["spec_id"] == specimen["id"]
+                and before == after and capture["history"] == [],
+                "The native Spec resource denial changed a record or returned the wrong gate")
+        return
+    assessment, = capture["history"]
+    require(capture["http"] == 201 and (response["outcome"], response["planning_result"]) == ("success", "ready")
+            and response["spec_status"] == after["status"] == "validated"
+            and assessment["validation_id"] == response["validation_id"]
+            and assessment["spec_id"] == specimen["id"] and assessment["board_id"] == board
+            and assessment["head_revision"] == 1 and assessment["validation_edition"] == before["edition"] == after["edition"]
+            and not assessment["threshold_violations"] and {key: assessment[key] for key in scores} == scores
+            and before["screen_mockups"] == after["screen_mockups"], "The restored Spec resource policy did not admit the same fixture")
+
+
+def verify_installed_spec_resource_policy(root, gates, entries):
+    evidence = "inventory/r5-resource-coverage-board-verification.json"
+    architecture = "inventory/r5-spec-planning-resource-status-verification.json"
+    fields = ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types", "require_spec_resource_task_coverage")
+    settings = {SETTING_PREFIX + name for name in fields}
+    linked = {key: evidence for key in settings | {GATE_PREFIX + "resource_gate", GATE_PREFIX + "spec_planning_resource_coverage"}}
+    linked[GATE_PREFIX + "spec_planning_architecture"] = architecture
+    require(all(path in gates[key]["test_evidence"].split("; ") and path in entries[key]["evidence"]
+                for key, path in linked.items()), "The installed Spec resource policy lacks its inventory links")
+    replay = read_json(root / evidence)["paired_native_resource_policies"]
+    require(read_json(root / architecture)["paired_native_resource_policies"] == evidence,
+            "The Architecture planning inventory does not link the paired restart evidence")
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"] and replay["editions"].keys() == {"tagged", "lite"},
+            "Unexpected Spec resource policy installation")
+    verify_file(root, replay["runner"])
+    enabled, types, allocation = fields
+    base = {enabled: True, types: ["mockup"], allocation: False}
+    changed = {
+        "automation": (enabled, True, {**base, enabled: False, types: ["architecture"]},
+                       ("architecture", "resource_gate_spec_missing_architecture")),
+        "type": (types, ["architecture"], base, ("architecture", "resource_gate_spec_missing_architecture")),
+        "allocation": (allocation, True, base, ("resource_coverage", "resource_gate_spec_task_coverage")),
+    }
+    labels = {*changed, "control"}
+    scores = {"confidence": 95, "clarity": 95, "assertiveness": 95, "decidability": 95, "ambiguity": 5}
+    for edition, proof in replay["editions"].items():
+        archived_install = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, proof["terminal"]).read_text().strip() == "0"
+                and verify_file(root, proof["installed"]).read_bytes() == verify_file(root, archived_install).read_bytes(),
+                f"The {edition} resource replay did not finish on the qualified wheel")
+        record = json.loads(gzip.decompress(verify_file(root, proof["observed"]).read_bytes()))
+        boards, specs = (record["fixtures"][name] for name in ("boards", "specs"))
+        tagged = edition == "tagged"
+        require(record["edition"] == edition and record["original_stores_used"] is False and record["sqlite_integrity"] == "ok"
+                and record["scores"] == scores and boards.keys() == specs.keys() == record["initial"].keys() == labels
+                and len(set(boards.values())) == len({spec["id"] for spec in specs.values()}) == len(labels)
+                and record["after_restoration"].keys() == changed.keys()
+                and record["saved"] == record["after_first_restart"] and record["restored"] == record["after_second_restart"]
+                and record["control_restored"] == record["initial"]["control"]["history"],
+                f"The {edition} resource fixtures or restarted controls changed")
+        for label, spec in specs.items():
+            require(spec["draft"] == "draft" and spec["review"] == "review" and spec["decomposition"] is True
+                    and spec["approval"] == ("approved" if tagged else None)
+                    and spec["status"] == ("approved" if tagged else "review") and spec["lint_id"],
+                    f"The {edition} {label} resource fixture bypassed native lifecycle admission")
+            strict = record["saved"][label]
+            original = record["restored"][label]
+            change = changed.get(label)
+            expected = change[2] if change else base
+            require({field: original[field] for field in fields} == expected
+                    and original["require_spec_validation"] is True
+                    and strict == ({**original, change[0]: change[1]} if change else original),
+                    f"The {edition} {label} control changed more than one resource policy")
+            initial = record["initial"][label]
+            verify_installed_resource_policy_result(initial, spec, boards[label], scores,
+                                                    blocked=change[3] if change else None, tagged=tagged)
+            if change:
+                restored = record["after_restoration"][label]
+                require(restored["before"] == initial["after"], "Restoring the resource policy changed the denied fixture")
+                verify_installed_resource_policy_result(restored, spec, boards[label], scores, blocked=None, tagged=tagged)
+    return {"isolated_board_settings": len(changed), "denied_writes_per_edition": len(changed),
+            "validated_specs_per_edition": len(labels), "restarts_per_edition": 2}
 
 
 def verify_one_spec_threshold_result(capture, spec, board, scores, bounds, violation, *, head):
