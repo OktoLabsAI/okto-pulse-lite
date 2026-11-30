@@ -1,0 +1,3 @@
+* text eol=lf
+historical/** -text -diff
+enum-witness.json -text -diff

@@ -1,0 +1,23 @@
+{
+  "critical": {
+    "value": "critical",
+    "stringified": "BugSeverity.CRITICAL",
+    "value_applies": true,
+    "stringified_applies": false,
+    "native_enum_applies": true
+  },
+  "major": {
+    "value": "major",
+    "stringified": "BugSeverity.MAJOR",
+    "value_applies": true,
+    "stringified_applies": false,
+    "native_enum_applies": true
+  },
+  "minor": {
+    "value": "minor",
+    "stringified": "BugSeverity.MINOR",
+    "value_applies": true,
+    "stringified_applies": true,
+    "native_enum_applies": true
+  }
+}

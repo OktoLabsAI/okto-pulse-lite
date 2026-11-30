@@ -8152,6 +8152,10 @@ installed Core check reproduced the enum fallback.
 The Lite move already preserves the string-valued severity. The replay
 used disposable stores. A16 remains partial across other configurable
 gate decisions.
+The fresh replay reproduced all seven Lite and eight tagged decisions.
+Both tagged wheels matched the original checksums. The Lite wheel carries
+a different archive checksum and matches all 1,485 payload members of
+the pinned source commit and the installed bytes.
 [Board policy coverage and paired Bug observations](inventory/r5-a16-gate-policy-coverage.json).
 
 ### Installed Lite-only REST destinations

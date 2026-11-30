@@ -2305,23 +2305,89 @@
       }
     },
     "tagged_enum_witness": {
-      "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/enum-witness.json",
+      "path": "inventory/evidence/bug-regression-threshold-replay/enum-witness.json",
       "sha256": "b3b2aeedb28fa43a0cc5b5708e9e3b0fa2f25720c883fee4bbb4f4a056d837dd"
     },
     "runners": [
       {
-        "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/replay.py",
+        "path": "inventory/evidence/bug-regression-threshold-replay/historical/replay.py",
         "sha256": "fbd5e4fc0355b0c6abe8a8b273b5ac8920ddf6589a80ecc6b130b1ea390b3bd6"
       },
       {
-        "path": "D:/tmp/r5qa-5ff971bc/bug-threshold-9a3e2097/enum-witness.py",
+        "path": "inventory/evidence/bug-regression-threshold-replay/historical/enum-witness.py",
         "sha256": "f1ad2ffed414026abaf00097bbfc3493289c6a305cef18dc29c4343bbe372caf"
       },
       {
-        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
         "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
       }
-    ]
+    ],
+    "qualified_replay": {
+      "lite": {
+        "wheel": {
+          "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+        },
+        "installed": {
+          "path": "inventory/evidence/bug-regression-threshold-replay/lite-installed.json",
+          "sha256": "e6eda1b092e2cd18440f9dff9bb46148b64808f25e19383dfac899c95fdc6fcf"
+        }
+      },
+      "tagged_wheel_paths": {
+        "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl"
+      },
+      "runner": {
+        "path": "inventory/evidence/bug-regression-threshold-replay/replay.py",
+        "sha256": "d22e23e31d3448a1580582253714b1fdd8ef72becef05136cec8ee4361eff563"
+      },
+      "runs": {
+        "tagged": {
+          "before": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/tagged-before.json",
+            "sha256": "041199a00045b265120a4159ef7f9b1413664ea2549c2709cb2987ecb1c9fc5b"
+          },
+          "restart": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/tagged-restart.json",
+            "sha256": "1c8da577c09dcf1f4e3607da3f6355377f97d229e1d54ee75f75b6663719b5f5"
+          },
+          "provenance": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/tagged-provenance.json",
+            "sha256": "0175623bd5328d21ec20be5f6dce792c3fdfd9a397f1c020090b597939c45856"
+          },
+          "log": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/tagged.stdout",
+            "sha256": "00cc68955f69e628dd60baa591e9f83f02ede341e896d33118af110e3e344dfa"
+          },
+          "terminal": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/tagged.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "lite": {
+          "before": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/lite-before.json",
+            "sha256": "0ac6e8dd101bfa7911063722d779ba0288c6f4b083821b020508d5d80d077b19"
+          },
+          "restart": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/lite-restart.json",
+            "sha256": "448e9c7ad871e1bc6b00a4f6863b5b7e09d9379b04431b4394ba71c00a63cb44"
+          },
+          "provenance": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/lite-provenance.json",
+            "sha256": "a6bca88d0237a7b94d31a39cd26755559b450753f530896e92dcd37f9e695205"
+          },
+          "log": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/lite.stdout",
+            "sha256": "fa6c36bf6cd777414ce38ff45badd2d79fa63bf803c3481af5503b42502d48c1"
+          },
+          "terminal": {
+            "path": "inventory/evidence/bug-regression-threshold-replay/lite.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      }
+    }
   },
   "current_installed_runtime": {
     "wheel": {

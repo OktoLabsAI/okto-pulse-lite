@@ -2,13 +2,14 @@
 
 import ast
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
-from lite_baseline_inventory import BASELINES, git
+from lite_baseline_inventory import BASELINES, git, tree_files
 from lite_baseline_matrix import (
     QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_CONTROLS, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
     REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
@@ -28,6 +29,7 @@ from lite_sdlc_transition_census import (
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
 from verify_lite_current_release_delta import PROGRESS_PAGINATION
+from verify_lite_file_delta import read_blobs
 
 
 REPORT = "inventory/r5-a16-gate-policy-coverage.json"
@@ -162,6 +164,41 @@ def planning_summary(replay):
     return witnesses
 
 
+def verify_bug_threshold_lite_install(root, commit, proof):
+    source = tree_files(commit)
+    prefixes = {
+        "src/core/": "core/", "src/pulse_lite/": "pulse_lite/",
+        "contracts/migration/": "pulse_lite/resources/mcp-contracts/",
+    }
+    members = {
+        target + path.removeprefix(prefix): record[1]
+        for prefix, target in prefixes.items() for path, record in source.items() if path.startswith(prefix)
+    }
+    blobs = read_blobs(set(members.values()))
+    with ZipFile(verify_file(root, proof["wheel"])) as wheel:
+        paths = [item.filename for item in wheel.infolist() if not item.is_dir()]
+        payload = sorted(path for path in paths if ".dist-info/" not in path)
+        require(payload == sorted(members) and len(paths) == len(set(paths)),
+                "Bug threshold Lite wheel membership differs from the pinned source tree")
+        aggregate = sha256()
+        for path in payload:
+            actual = wheel.read(path)
+            pinned = blobs[members[path]]
+            if not path.startswith("pulse_lite/frontend_dist/") and path != "core/services/mermaid_parser.js":
+                actual_lf = actual.replace(b"\r\n", b"\n")
+                pinned = pinned.replace(b"\r\n", b"\n")
+            else:
+                actual_lf = actual
+            require(actual_lf == pinned, f"Bug threshold Lite package differs from pinned source at {path}")
+            aggregate.update(f"{path}\0{sha256(actual).hexdigest()}\n".encode())
+    installed = read_json(verify_file(root, proof["installed"]))
+    require(installed == {
+        "name": "okto-pulse-lite", "version": "0.4.3", "wheel_sha256": proof["wheel"]["sha256"],
+        "source_member_count": len(payload), "payload_sha256": aggregate.hexdigest(),
+        "installed_member_count": len(paths) - 1,
+    }, "Bug threshold Lite installed contents disagree with the package and source evidence")
+
+
 def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
     contract = contracts["gate_contract:bug_regression"]
     require(set(contract["typed_board_paths"]) == {BUG_TEST_THRESHOLD, BUG_TEST_REQUIRED}
@@ -237,7 +274,23 @@ def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
             and lite_mutation.count('severity=getattr(card, "severity", None) or "minor"') >= 2,
             "The tagged divergence must trace to enum stringification in the mutation")
     if verify_artifacts:
-        for item in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+        fresh = report.get("qualified_replay")
+        if fresh:
+            verify_bug_threshold_lite_install(root, report["lite_source_commit"], fresh["lite"])
+            require(fresh["tagged_wheel_paths"].keys() == report["tagged_wheels"].keys(),
+                    "The fresh Bug threshold replay needs both tagged packages")
+            for label, wheel in report["tagged_wheels"].items():
+                verify_file(root, {**wheel, "path": fresh["tagged_wheel_paths"][label]})
+            require(fresh["runs"].keys() == captures.keys(), "Incomplete fresh Bug threshold replay")
+            for label, run in fresh["runs"].items():
+                verify_file(root, run["log"])
+                require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"The Bug threshold replay failed for {label}")
+            verify_file(root, fresh["runner"])
+        else:
+            for wheel in (report["lite_wheel"], *report["tagged_wheels"].values()):
+                verify_file(root, wheel)
+        for item in report["runners"]:
             verify_file(root, item)
         enum_witness = json.loads(verify_file(root, report["tagged_enum_witness"]).read_bytes())
         require(enum_witness == {
@@ -246,7 +299,10 @@ def verify_bug_threshold(root, report, contracts, *, verify_artifacts):
             for severity in ("minor", "major", "critical")
         }, "Tagged enum-witness does not explain the native preview and move divergence")
         for edition, proof in captures.items():
-            artifacts = {"lite": report["lite_wheel"]} if edition == "lite" else report["tagged_wheels"]
+            lite_wheel = fresh["lite"]["wheel"] if fresh else report["lite_wheel"]
+            artifacts = {"lite": lite_wheel} if edition == "lite" else report["tagged_wheels"]
+            if fresh:
+                proof = fresh["runs"][edition]
             observed = {key: json.loads(verify_file(root, proof[key]).read_bytes())
                         for key in ("before", "restart", "provenance")}
             provenance = observed["provenance"]
