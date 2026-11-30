@@ -50,6 +50,8 @@ SUITES = {
 }
 WORKER_SUITE = "tests.test_readiness_projection_worker"
 NATIVE_SCENARIO_SUITE = "upstream.core.tests.test_readiness_native_scenarios.PersistedReadinessNativeScenarios"
+NATIVE_SCENARIO_FILE = "upstream/core/tests/test_readiness_native_scenarios.py"
+BROWSER_RUNNER_CONFIG = "frontend/playwright.readiness.config.ts"
 PROBE_CASES = {
     "native_blocker": {"status": "blocked", "codes": ["cards_incomplete"], "store_reads": 0,
                        "progress_checks": 0, "traceability_reads": 0},
@@ -183,6 +185,54 @@ def verify_native_scenarios(root, evidence):
         verify_file(root, run["log"])
 
 
+def verify_refreshed_native_scenarios(root, replay):
+    release = json.loads((root / "inventory/r5-stage-creation-visual-pair.json").read_bytes())
+    commit = release["lite_source_commit"]
+    initial = json.loads(verify_file(root, replay["initial"]).read_bytes())
+    if initial["source_commit"] != commit or initial["original_stores_used"] is not False:
+        raise ValueError("Native readiness replay used an unexpected source or database")
+    for runner in ("core_runner", "frontend_runner"):
+        verify_file(root, initial[runner])
+    source = ast.parse(git("show", f"{commit}:{NATIVE_SCENARIO_FILE}"))
+    scenario_class, = (node for node in source.body if isinstance(node, ast.ClassDef)
+                       and node.name == NATIVE_SCENARIO_SUITE.rsplit(".", 1)[-1])
+    expected = {node.name for node in scenario_class.body if isinstance(node, ast.FunctionDef)
+                and node.name.startswith("test_sc")}
+    if len(expected) != 27:
+        raise ValueError("The qualified source changed the native readiness scenario count")
+
+    def observed(groups):
+        results = {}
+        for run in groups.values():
+            proofs = {name: verify_file(root, proof) for name, proof in run["artifacts"].items()}
+            plan = json.loads(proofs["selection.json"].read_bytes())
+            status = json.loads(proofs["exit.json"].read_bytes())["exit_code"]
+            cases = observe_junit(proofs["junit.xml"])
+            if any(owner != NATIVE_SCENARIO_SUITE or state not in (["passed"], ["failure"])
+                   for (owner, _), state in cases.items()):
+                raise ValueError("Native readiness evidence contains unrelated or incomplete tests")
+            outcomes = {name: state[0] for (_, name), state in cases.items()}
+            selectors = {f"{NATIVE_SCENARIO_FILE}::{scenario_class.name}::{name}" for name in outcomes}
+            if (plan["source_commit"] != commit or set(plan["selectors"]) != selectors
+                    or len(plan["selectors"]) != len(selectors) or results.keys() & outcomes.keys()
+                    or status != int("failure" in outcomes.values())):
+                raise ValueError("Native readiness selection or exit differs from the raw results")
+            results.update(outcomes)
+        return results
+
+    first = observed(initial["groups"])
+    retries = observed(replay["retries"])
+    failures = {name for name, outcome in first.items() if outcome == "failure"}
+    if first.keys() != expected or first != initial["outcomes"] or retries != dict.fromkeys(failures, "passed"):
+        raise ValueError("Native readiness replay did not pass all 27 source scenario selectors")
+    for proof in replay["retry_runners"]:
+        verify_file(root, proof)
+    config = git("show", f"{commit}:{BROWSER_RUNNER_CONFIG}").replace(b"\r\n", b"\n")
+    expected_config = config.replace(b"  workers: 1,\n", b"  workers: 1,\n  timeout: 90_000,\n", 1)
+    if verify_file(root, replay["browser_config"]).read_bytes() != expected_config:
+        raise ValueError("Readiness browser retry changed inputs beyond the runner timeout")
+
+
 def verify_projection_gate_inventory(root, candidates, bindings, matrix, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     review = projection_gate_review(root, candidates, bindings, matrix, entries, report["source_commit"])
@@ -199,6 +249,9 @@ def verify_projection_gate_inventory(root, candidates, bindings, matrix, entries
                       "src/core/services/delivery_readiness_lifecycle.py", "cases", PROBE_CASES,
                       verify_artifacts=verify_artifacts)
     if verify_artifacts:
-        verify_native_scenarios(root, report["native_scenarios"])
+        if replay := report.get("native_scenarios_replay"):
+            verify_refreshed_native_scenarios(root, replay)
+        else:
+            verify_native_scenarios(root, report["native_scenarios"])
     return {**review["counts"], "passing_tests": passed, "reused_worker_tests": worker["passed"],
             "scope_cases_per_environment": len(PROBE_CASES)}

@@ -710,5 +710,91 @@
       "path": "inventory/evidence/gate-reviews/installation.json",
       "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
     }
+  },
+  "native_scenarios_replay": {
+    "initial": {
+      "path": "inventory/evidence/gate-reviews/projection/native-scenarios/replay.json",
+      "sha256": "4fe8590b24986748d937495802eb2904363fd337abb3f31a35b10db741c9632b"
+    },
+    "retries": {
+      "database-retry": {
+        "artifacts": {
+          "selection.json": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database-retry/selection.json",
+            "sha256": "94c5f8b72a67a62f761a438cc77fa91bd11ced9be14073da1b255f64a18f389c"
+          },
+          "exit.json": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database-retry/exit.json",
+            "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+          },
+          "junit.xml": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database-retry/junit.xml",
+            "sha256": "e81119e2e83ca476eaa68d204ad071d4f31cc450a7e22b97e97b4a9654e5d159"
+          },
+          "pytest.log": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database-retry/pytest.log",
+            "sha256": "dc352d60d8910ce21542d192a9cf47b83cfd9fdf8a3380f43dc369cf8e500685"
+          }
+        }
+      },
+      "diagnostics-retry": {
+        "artifacts": {
+          "selection.json": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/diagnostics-retry/selection.json",
+            "sha256": "a803a2bee1bb282a467564a66d09a235a219bc96351358aeffaaeb19a27236f8"
+          },
+          "exit.json": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/diagnostics-retry/exit.json",
+            "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+          },
+          "junit.xml": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/diagnostics-retry/junit.xml",
+            "sha256": "647ac89bcc7b11ccc796e7ec7bbcac6ce6b6a6f5254dbed655f94e0b2f76adbe"
+          },
+          "pytest.log": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/diagnostics-retry/pytest.log",
+            "sha256": "7176be81046d52081463b60f77acc10caefd79faacd9e62adf434fc3f5afcd8e"
+          }
+        }
+      },
+      "frontend-retry": {
+        "artifacts": {
+          "selection.json": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-retry/selection.json",
+            "sha256": "d36fb2a23cbc1ae7603a215342ae3ef121091f62e9df7f291bc07bc5496dd0b7"
+          },
+          "exit.json": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-retry/exit.json",
+            "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+          },
+          "junit.xml": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-retry/junit.xml",
+            "sha256": "f4894b58f3bbd7c18e230131b1ddc745601cbd720df4065cf013656ca55861e2"
+          },
+          "pytest.log": {
+            "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-retry/pytest.log",
+            "sha256": "db86e954233e9b6771a896e9116202da73fa637c69d2a7d7b51b1d50d7cfe673"
+          }
+        }
+      }
+    },
+    "retry_runners": [
+      {
+        "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database-retry-runner.py",
+        "sha256": "618f31c6d6ebea89fd60e8f672ec595719787a926d3b8cfb4018e5ed4ec7d6f9"
+      },
+      {
+        "path": "inventory/evidence/gate-reviews/projection/native-scenarios/diagnostics-retry-runner.py",
+        "sha256": "6db9169d041708cbc8feaa5e260ee9624d888ccb2930ca4d6f552f4bcbc09dae"
+      },
+      {
+        "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-retry-runner.py",
+        "sha256": "7c504aa3dad48adf029a0ec4840a23197f4b504f9b14ee2e21d9784ab74ec258"
+      }
+    ],
+    "browser_config": {
+      "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-config.ts",
+      "sha256": "38e93df75d86f84b639b6794cfadb212ac470634e3b6697fc9615702bca61e96"
+    }
   }
 }
