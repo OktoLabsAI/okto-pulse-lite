@@ -1,0 +1,30 @@
+{
+  "core_build": {
+    "command": "uv build --offline --wheel",
+    "backend": "hatchling 1.33.0",
+    "git_commit": "59c9b180c1f27906d0d5a47af56af1bbf8eef6e5"
+  },
+  "case": "tests/local_readiness_previous_binary.py::test_previous_community_binary_refuses_upgraded_copy",
+  "original_stores_used": false,
+  "artifacts": {
+    "junit": {
+      "path": "inventory/evidence/gate-reviews/projection/predecessor-admission/junit.xml",
+      "sha256": "d2b3033c9172a2dad6f210bcd281ce0f4ef90114ec8e7347902f66003a81ebbc"
+    },
+    "log": {
+      "path": "inventory/evidence/gate-reviews/projection/predecessor-admission/pytest.log",
+      "sha256": "16b5cd5ce3f11c7f098dbd56ab34a7420587674d5dd0b953f38ad671ce1acf47"
+    },
+    "terminal": {
+      "path": "inventory/evidence/gate-reviews/projection/predecessor-admission/terminal.json",
+      "sha256": "6e823ba96903b34bbb28b50e82db6e0f65e478860f0bcf2bd928fc4123487b26"
+    }
+  },
+  "result": {
+    "core_git_commit": "59c9b180c1f27906d0d5a47af56af1bbf8eef6e5",
+    "community_wheel_sha256": "4141bf77c93ce0a2ebc266540eac158d00918f1504c2bc8a07e30eb9649b971b",
+    "core_rebuilt_wheel_sha256": "726ae6a2d045fecf7927e530dfdc2cea3459b53c6f8d5afbc268c75b00e4f988",
+    "core_source_members": 930,
+    "exit_code": 0
+  }
+}
