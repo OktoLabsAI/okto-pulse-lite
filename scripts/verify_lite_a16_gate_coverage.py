@@ -1185,7 +1185,7 @@ def verify_independent_ambiguity(root, gates, entries, *, verify_artifacts):
     require(capture["wheel"]["wheel_sha256"] == report["wheel"]["sha256"]
             and capture["wheel"]["installed_member_count"] == report["installed_members_verified"],
             "Ambiguity replay wheel attribution changed")
-    verify_file(root, report["wheel"])
+    verify_single_package_archive(root, report)
     for artifact in (report["runner"], report["log"], *report["server_logs"]):
         verify_file(root, artifact)
     require(len(report["server_logs"]) == 3
@@ -1243,7 +1243,8 @@ def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
     require(capture["wheel"]["wheel_sha256"] == replay["wheel"]["sha256"]
             and capture["wheel"]["installed_member_count"] == replay["installed_members_verified"],
             "Unexpected installed wheel for the Task Validation template replay")
-    for artifact in (replay["wheel"], replay["runner"], replay["log"], *replay["server_logs"]):
+    verify_single_package_archive(root, replay)
+    for artifact in (replay["runner"], replay["log"], *replay["server_logs"]):
         verify_file(root, artifact)
     require(len(replay["server_logs"]) == 2
             and verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",

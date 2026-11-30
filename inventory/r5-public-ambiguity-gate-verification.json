@@ -390,34 +390,35 @@
       "restarts": 2
     },
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/runner.py",
+      "path": "scripts/verify_lite_ambiguity_policy.py",
       "sha256": "af7c978c3f4f6db8cecc62e9fe8a552867d603588820ff1ee20dcf4d275ba4c5"
     },
     "capture": {
-      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/observed.json",
-      "sha256": "f0d9981da9e30ea41171fe9cc09b4e05d5528650112a918abfe4759c5790c492"
+      "path": "inventory/evidence/independent-ambiguity-replay/observed.json",
+      "sha256": "1b71af18d6b8203f35713dbd0de97ca3d2d7eec042f714dd4e2ea2aed16f0ac9"
     },
     "log": {
-      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/verify.log",
-      "sha256": "eceb2fa1ae9d5ad342d6da3f1a49f7bd4fcd741066bbe8de785da61d9e85a50e"
+      "path": "inventory/evidence/independent-ambiguity-replay/runner.stdout",
+      "sha256": "4e45f54bd5cd780f9d333469669adc79611de93d9861ca8fb7e52ef23177e499"
     },
     "terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/verify.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/independent-ambiguity-replay/runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     },
     "server_logs": [
       {
-        "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/run/serve-1.log",
-        "sha256": "f5c4c3e847a06951a5787dfbbf55fbc1ca95984016da6a430b8f28eeda6bd5b2"
+        "path": "inventory/evidence/independent-ambiguity-replay/serve-1.stdout",
+        "sha256": "26dfe77d6b7f9a8c7f3755f39a5a8363402bc9dac2be35551bc5e226c302ae28"
       },
       {
-        "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/run/serve-2.log",
-        "sha256": "1f87eb0c0fbcdc112ea7088ad113673847be20c9d7ed4f04d19dff3c731b65ea"
+        "path": "inventory/evidence/independent-ambiguity-replay/serve-2.stdout",
+        "sha256": "02f827f038e9dcfd8850905a4dda05a996d920dd7de1a3786e42be7d185ed0da"
       },
       {
-        "path": "D:/tmp/r5qa-5ff971bc/independent-ambiguity-48ab02aa/run/serve-3.log",
-        "sha256": "111957b88d37c05ba24fa642cbefeb4f210ae3b90a4bbdb4402d684ebfd53e83"
+        "path": "inventory/evidence/independent-ambiguity-replay/serve-3.stdout",
+        "sha256": "210a84b338769d7cb3d0545360bd6720db96d23a6bd504bc381a6c0bfc5a2a5c"
       }
-    ]
+    ],
+    "archive_path": "dist/historical/7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be/okto_pulse_lite-0.4.3-py3-none-any.whl"
   }
 }

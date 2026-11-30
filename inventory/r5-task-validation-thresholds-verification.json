@@ -268,30 +268,31 @@
       "restarts": 1
     },
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/runner.py",
+      "path": "scripts/verify_lite_task_validation_default_templates.py",
       "sha256": "7246195e09553ab1eab2d5261d34c432ddb3703cc85ecd0f3138df9ee5978326"
     },
     "capture": {
-      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/observed.json",
-      "sha256": "9a2848da0f700a9d3ab5ede88e2f17ff0288990a76aff740c792a37089538555"
+      "path": "inventory/evidence/task-validation-templates-replay/observed.json",
+      "sha256": "52ccf4ee22d12c5ecd95d61f55d513bf1c2e7f766ab842bd21edf7ac0df2ab98"
     },
     "log": {
-      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/verify.log",
-      "sha256": "f24e177dfb9fa8289568fe663e9c0132c9a760d280e4086053408affc69bb0d3"
+      "path": "inventory/evidence/task-validation-templates-replay/runner.stdout",
+      "sha256": "60cb223f178c182954696ceb5dfb76656d52369f58e0a53c00b9337769275a1a"
     },
     "terminal": {
-      "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/verify.exit",
-      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      "path": "inventory/evidence/task-validation-templates-replay/runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
     },
     "server_logs": [
       {
-        "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/run/serve-1.log",
-        "sha256": "da9168af173f12184682f642ae98d410e79561ae8b7b6f08c6b9f710c9b31649"
+        "path": "inventory/evidence/task-validation-templates-replay/serve-1.stdout",
+        "sha256": "99bc5e8e1e7abe79be175fc68af17d4b2750755b2e3a94597dc6a47af095cb23"
       },
       {
-        "path": "D:/tmp/r5qa-5ff971bc/template-task-validation-48a633a7/run/serve-2.log",
-        "sha256": "08e507f8adf2b8e931d78d6cd89d898d4ea65bf7b121d8f3f683e5f8a2ae2109"
+        "path": "inventory/evidence/task-validation-templates-replay/serve-2.stdout",
+        "sha256": "9f4eca0bf82f542ba33aedcf3b61a3f543fa6a1f2d460903c328e001f7e418fb"
       }
-    ]
+    ],
+    "archive_path": "dist/historical/7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be/okto_pulse_lite-0.4.3-py3-none-any.whl"
   }
 }
