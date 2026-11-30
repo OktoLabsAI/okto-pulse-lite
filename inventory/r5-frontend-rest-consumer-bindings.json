@@ -1,10 +1,10 @@
 {
   "scope": "Typed Dashboard API consumers and auxiliary browser and authenticated REST transports from non-test frontend source. Direct and delegated calls are matched to the installed OpenAPI method and path template. The UI index assigns each site to its enclosing inventoried declaration, falling back to the module record. Runtime reachability is outside this source comparison.",
   "typescript": "5.6.3",
-  "release_evidence": "inventory/r5-lineage-node-keyboard-verification.json",
-  "wheel_sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
+  "release_evidence": "inventory/r5-current-generated-frontend-review.json",
+  "wheel_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
   "baseline_openapi_git_blob": "5d76e8c4a06c468388c3ce70bc4ccf2303bccf3f",
-  "installed_openapi_sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05",
+  "installed_openapi_sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab",
   "editions": {
     "tagged": {
       "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
@@ -9931,7 +9931,7 @@
       }
     },
     "lite": {
-      "source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+      "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
       "modules_inspected": 421,
       "openapi_operations": 463,
       "registered_operations": [
@@ -13559,7 +13559,7 @@
           ],
           "unresolved_transport": [],
           "calls": [
-            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:94:9"
+            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:95:9"
           ],
           "references": [],
           "delegates_to": [],
@@ -14551,7 +14551,7 @@
           ],
           "unresolved_transport": [],
           "calls": [
-            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:93:9"
+            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:94:9"
           ],
           "references": [],
           "delegates_to": [],
@@ -18449,8 +18449,8 @@
             "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
           ],
           "sites": [
-            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:93:9",
-            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:94:9"
+            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:94:9",
+            "frontend/src/components/code-traceability/ScopeProgressPanel.tsx:95:9"
           ]
         },
         "ui_components:lite:frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx#TaskDeliveryDiagnosis:TaskDeliveryDiagnosis:9": {

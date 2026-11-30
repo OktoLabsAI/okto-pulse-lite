@@ -73,5 +73,27 @@
   "fixture_terminal": {
     "path": "inventory/evidence/current-generated-frontend/server.json",
     "sha256": "4367091196f302de640e2e51a607b77ae817f843256458743cfe1d0d6c91eada"
+  },
+  "openapi_capture": {
+    "document": {
+      "path": "inventory/evidence/current-release-delta-replay/served-openapi.json",
+      "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
+    },
+    "runner": {
+      "path": "inventory/evidence/current-generated-frontend/openapi/capture.py",
+      "sha256": "174130a2ccfdf96ebbf182f2aa3d52b8b2822872c2cb9c96d5bceea81fc3aba5"
+    },
+    "installed": {
+      "path": "inventory/evidence/current-generated-frontend/openapi/installed.json",
+      "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+    },
+    "receipt": {
+      "path": "inventory/evidence/current-generated-frontend/openapi/receipt.json",
+      "sha256": "097d64128b5d99f2f4a17a825191d5e447b7f9935afbfc43da38417aae2c5f4e"
+    },
+    "terminal": {
+      "path": "inventory/evidence/current-generated-frontend/openapi/runner.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
   }
 }

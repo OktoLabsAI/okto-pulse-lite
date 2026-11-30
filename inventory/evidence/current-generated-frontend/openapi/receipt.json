@@ -1,0 +1,7 @@
+{
+  "original_stores_used": false,
+  "method": "GET",
+  "path": "/openapi.json",
+  "status": 200,
+  "openapi_sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
+}

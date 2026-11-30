@@ -8758,7 +8758,13 @@ Guidelines client uses the authorized A1-13 import envelope type and
 retains its transport calls.
 
 The CI check regenerates both sets of bindings from the pinned sources.
-A02 remains partial across the wider inventory.
+The regeneration now uses OpenAPI served by the current installed Lite wheel.
+All 463 registered Lite operations and 324 operations with frontend consumers
+match the previous inventory. The source locations were refreshed for
+`ScopeProgressPanel`. The audit also matched eight recorded browser saves
+to the inventoried Spec modal and scenario method editor calls, covering
+both editions at desktop and mobile widths. A02 remains partial for the
+other rendered views, domain relationships and gates.
 [Frontend REST consumer bindings](inventory/r5-frontend-rest-consumer-bindings.json).
 
 ### Current Knowledge Graph source checks

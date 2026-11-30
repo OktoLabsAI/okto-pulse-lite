@@ -636,17 +636,53 @@ def frontend_ui_dependencies(data, repository):
     return by_declaration, len(owned_sites)
 
 
+def verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release_commit, matrix):
+    editor_report = read(root / "inventory/r5-spec-verification-editors.json")
+    replay = editor_report["installed_save_and_restart"]
+    require(editor_report["baseline"]["community"] == BASELINES["community"][1]
+            and replay["lite_source_commit"] == release_commit
+            and replay["editions"].keys() == {"baseline", "lite"},
+            "Spec editor requests do not cover the compared installed editions")
+    spec_components = "frontend/src/components/specs/"
+    saved_actions = (
+        ("SpecModal.tsx#SpecModal:SpecModal", "POST", "/api/v1/specs/{spec_id}/structured-entities/{entity_type}"),
+        ("ScenarioVerificationMethodEditor.tsx#MethodEditor:", "PATCH",
+         "/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method"),
+    )
+    counts = {}
+    for edition, source in (("baseline", tagged_ui), ("lite", lite_ui)):
+        run = replay["editions"][edition]
+        records = read(verify_file(root, run["browser_records"]))
+        require(records.keys() == {"desktop", "mobile"}, f"Missing paired Spec editor viewports for {edition}")
+        counts[edition] = 0
+        for device, record in records.items():
+            for (declaration, method, route), request in zip(saved_actions, record["writes"], strict=True):
+                operation = f"{method}:{route}"
+                pattern = "/".join("[^/]+" if segment.startswith("{") else re.escape(segment)
+                                   for segment in route.split("/"))
+                require(operation in source[spec_components + declaration]
+                        and f"api_routes:community:{operation}" in matrix
+                        and (request["method"], request["status"]) == (method, 200)
+                        and re.fullmatch(pattern, request["path"]) is not None,
+                        f"The {edition} {device} Spec editor request has no matching classified REST binding")
+                counts[edition] += 1
+    return counts
+
+
 def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
     catalog = read(root / FRONTEND_REST_CONSUMERS)
-    release = read(root / NODE_REPORT)
+    release_path = "inventory/r5-current-generated-frontend-review.json"
+    release = read(root / release_path)
+    capture = release["openapi_capture"]
     wire = read(root / "inventory/r5-current-rest-wire-contracts.json")
     editions = catalog["editions"]
-    require(set(editions) == {"tagged", "lite"} and catalog["release_evidence"] == NODE_REPORT
+    require(set(editions) == {"tagged", "lite"} and catalog["release_evidence"] == release_path
             and catalog["wheel_sha256"] == release["wheel"]["sha256"]
-            and catalog["installed_openapi_sha256"] == release["openapi"]["sha256"]
+            and catalog["installed_openapi_sha256"] == capture["document"]["sha256"]
             and catalog["baseline_openapi_git_blob"] == wire["baseline_snapshot_git_blob"]
             and editions["tagged"]["source_commit"] == wire["baseline_commit"]
-            and editions["lite"]["source_commit"] == release["product_commit"],
+            and editions["lite"]["source_commit"] == release["source_commit"]
+            and not git("diff", "--name-only", release["source_commit"], "HEAD", "--", *SOURCE_SCOPE),
             "Frontend REST consumers use an unexpected source or wire contract")
     baseline_path = root / "inventory/baseline-openapi.json"
     baseline_bytes = baseline_path.read_bytes()
@@ -654,10 +690,22 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
     require(catalog["baseline_openapi_git_blob"] == baseline_blob,
             "The frontend consumer baseline OpenAPI changed")
     supported = {"get", "post", "patch", "put", "delete", "head", "options", "trace"}
-    schemas = {"tagged": json.loads(baseline_bytes)}
+    schemas = {"tagged": json.loads(baseline_bytes), "lite": read(verify_file(root, capture["document"]))}
+    installed = read(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    package = installed["editions"]["lite"]["artifacts"]["installed.json"]
+    observed_package = read(verify_file(root, capture["installed"]))
+    require(installed["source_commit"] == release["source_commit"]
+            and observed_package == read(verify_file(root, package))
+            and [item["sha256"] for item in observed_package["packages"]] == [release["wheel"]["sha256"]]
+            and read(verify_file(root, capture["receipt"])) == {
+                "original_stores_used": False, "method": "GET", "path": "/openapi.json", "status": 200,
+                "openapi_sha256": capture["document"]["sha256"],
+            }
+            and verify_file(root, capture["terminal"]).read_text().strip() == "0",
+            "OpenAPI was not served by the qualified installed Lite wheel")
+    verify_file(root, capture["runner"])
     if verify_artifacts:
         verify_file(root, release["wheel"])
-        schemas["lite"] = read(verify_file(root, release["openapi"]))
     for edition, data in editions.items():
         methods = data["methods"]
         by_name = {item["name"]: item for item in methods}
@@ -666,10 +714,9 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
                 and operations == sorted(set(operations)) and len(operations) == data["openapi_operations"],
                 f"Duplicate frontend method or operation in {edition}")
         registered = set(operations)
-        if edition in schemas:
-            observed = {f"{method.upper()}:{path}" for path, values in schemas[edition]["paths"].items()
-                        for method in values if method in supported}
-            require(registered == observed, f"The Dashboard API uses a different {edition} OpenAPI registry")
+        observed = {f"{method.upper()}:{path}" for path, values in schemas[edition]["paths"].items()
+                    for method in values if method in supported}
+        require(registered == observed, f"The Dashboard API uses a different {edition} OpenAPI registry")
         consumed = {}
         for member in methods:
             pending = [member["name"]]
@@ -753,6 +800,7 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
 
     tagged_ui, tagged_sites = frontend_ui_dependencies(editions["tagged"], "community")
     lite_ui, lite_sites = frontend_ui_dependencies(editions["lite"], "lite")
+    rendered_saves = verify_rendered_spec_rest_bindings(root, tagged_ui, lite_ui, release["source_commit"], matrix)
     ui_delta = {}
     for key in tagged_ui.keys() | lite_ui.keys():
         previous, current = tagged_ui.get(key, set()), lite_ui.get(key, set())
@@ -791,7 +839,8 @@ def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
             "frontend_routes_tagged": len(tagged | auxiliary_routes), "frontend_routes_lite": len(lite | auxiliary_routes),
             "ui_declarations_tagged": len(tagged_ui), "ui_declarations_lite": len(lite_ui),
             "ui_rest_sites_tagged": tagged_sites, "ui_rest_sites_lite": lite_sites,
-            "ui_declarations_with_changed_rest_operations": len(ui_delta)}
+            "ui_declarations_with_changed_rest_operations": len(ui_delta),
+            "rendered_spec_save_requests": rendered_saves}
 
 
 def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):

@@ -20,10 +20,9 @@ function git(args, input) {
 }
 
 const pinned = git(['rev-parse', 'refs/tags/upstream/community/v0.4.3^{commit}']).toString().trim();
-const releasePath = 'inventory/r5-lineage-node-keyboard-verification.json';
+const releasePath = 'inventory/r5-current-generated-frontend-review.json';
 const catalogPath = 'inventory/r5-frontend-rest-consumer-bindings.json';
 const release = JSON.parse(readFileSync(join(root, releasePath)));
-const recorded = output ? null : JSON.parse(readFileSync(join(root, catalogPath)));
 
 function sourcesAt(commit) {
   const entries = git(['ls-tree', '-rz', commit, '--', 'frontend/src']).toString().split('\0').filter(Boolean);
@@ -511,23 +510,21 @@ if (wireEvidence.baseline_commit !== pinned || wireEvidence.baseline_snapshot_gi
   throw new Error('Baseline OpenAPI digest differs from the tagged wire evidence');
 }
 const baseline = JSON.parse(baselineBytes);
-let installedOperations = recorded?.editions.lite.registered_operations;
-if (output) {
-  const serviced = readFileSync(release.openapi.path);
-  if (createHash('sha256').update(serviced).digest('hex') !== release.openapi.sha256) {
-    throw new Error('Installed OpenAPI digest differs from the Lineage release');
-  }
-  installedOperations = operations(JSON.parse(serviced));
+const { document: openapi } = release.openapi_capture;
+const serviced = readFileSync(join(root, openapi.path));
+if (createHash('sha256').update(serviced).digest('hex') !== openapi.sha256) {
+  throw new Error('Installed OpenAPI digest differs from the current Lite release');
 }
+const installedOperations = operations(JSON.parse(serviced));
 const tagged = scan(pinned, operations(baseline), 'community');
-const lite = scan(release.product_commit, installedOperations, 'lite');
+const lite = scan(release.source_commit, installedOperations, 'lite');
 const result = {
   scope: 'Typed Dashboard API consumers and auxiliary browser and authenticated REST transports from non-test frontend source. Direct and delegated calls are matched to the installed OpenAPI method and path template. The UI index assigns each site to its enclosing inventoried declaration, falling back to the module record. Runtime reachability is outside this source comparison.',
   typescript: ts.version,
   release_evidence: releasePath,
   wheel_sha256: release.wheel.sha256,
   baseline_openapi_git_blob: baselineBlob,
-  installed_openapi_sha256: release.openapi.sha256,
+  installed_openapi_sha256: openapi.sha256,
   editions: { tagged, lite },
 };
 const json = JSON.stringify(result, null, 2) + '\n';
