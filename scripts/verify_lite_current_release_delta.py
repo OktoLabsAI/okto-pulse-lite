@@ -146,15 +146,29 @@ def verify_progress_pagination(root, previous, matrix, *, verify_artifacts):
             require(old_names == new_names and len(old_names) == report["identical_non_frontend_members"]
                     and all(old.read(name) == new.read(name) for name in old_names),
                     "The pagination wheel modified a non-frontend member")
+            if replay := report.get("replay"):
+                served = read(verify_file(root, replay["served_assets"]))
+                require(served["wheel"] == report["wheel"] and served["original_stores_used"] is False
+                        and all(entry["status"] == 200 for entry in served["served_files"].values()),
+                        "The pagination wheel was not served from a disposable store")
+                verify_served_assets(new, served["served_files"], 79)
         files, cases = passing_cases(verify_file(root, report["junit"]))
         require(len(files) == report["test_files"] and cases.total() == report["passed"]
                 and cases[PROGRESS_TEST, "keeps focus in the panel when navigating between progress pages"] == 1,
                 "Missing passing progress pagination regression")
         keyboard = json.loads(read(verify_file(root, report["browser"]))["result"])
+        ready = read(verify_file(root, report["installed"]))
         require(keyboard == {"forward": "focused heading, then Refresh progress",
                              "backward": "focused heading, then Refresh progress", "page_sizes": [25, 1, 25]}
-                and read(verify_file(root, report["installed"]))["wheel"] == report["wheel"],
+                and ready["wheel"] == report["wheel"] and ready["page_sizes"] == [25, 1],
                 "The installed pagination keyboard replay did not pass")
+        verify_file(root, report["browser_runner"])
+        if replay:
+            verify_terminal_log(verify_file(root, replay["frontend_log"]), len(files), cases.total())
+            for phase in ("frontend", "browser", "served_assets"):
+                require(verify_file(root, replay[f"{phase}_exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"The pagination {phase} replay did not pass")
+            verify_file(root, replay["server_runner"])
     return report
 
 

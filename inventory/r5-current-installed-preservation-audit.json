@@ -26,36 +26,40 @@
   },
   "artifacts": {
     "live": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live.json",
+      "path": "inventory/evidence/current-installed-preservation-replay/live.json",
       "sha256": "61dd15cf82071a29bb390a25e422b3512c018ff14a1492dca01ce48c081ed21e"
     },
     "live_mcp": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live-mcp.json",
+      "path": "inventory/evidence/current-installed-preservation-replay/live-mcp.json",
       "sha256": "a9981e86ea72369f30c655b8afa3a720f3a01430b1de31c6f38c5af480931e0d"
     },
     "openapi": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/served-openapi.json",
+      "path": "inventory/evidence/current-release-delta-replay/served-openapi.json",
       "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
     },
     "rest_complete": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/rest-complete.json",
+      "path": "inventory/evidence/lineage-release-qualification-replay/rest-complete.json",
       "sha256": "cd89bf79e8bb32a85dc7d7be21bd66fc8d2ecd8421cb1195f8295852f4989ea5"
     },
     "rest_registry": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/rest-registrations.json",
+      "path": "inventory/evidence/current-installed-preservation-replay/rest-registrations.json",
       "sha256": "20ac658a05b86c9bedb78acdab56878ed90308814b8246e50d98a62ce99a8fd5"
     },
     "mcp_registry": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/mcp-crosswalk.json",
+      "path": "inventory/evidence/current-installed-preservation-replay/mcp-crosswalk.json",
       "sha256": "bb2ada90ef3ece1994198362c4f7b3f1960cb75f4d7ad323022e7e4969322555"
     },
     "server_log": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live-home/serve-1.log",
-      "sha256": "2e1b4635006ca58633d3f691e2c87cb6d77c441bcf95febd26a0f6948151dd73"
+      "path": "inventory/evidence/current-installed-preservation-replay/serve-1.log",
+      "sha256": "863c300c7cb0e9048b128cd76aae00f258c7a9f346667318a4748945dd7ce392"
     },
     "runner": {
-      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live.py",
+      "path": "inventory/evidence/current-installed-preservation-replay/live.py",
       "sha256": "e20bcdb6806965e7de8f3bb4c97049afaa3256e7eec24c144209495041249b25"
     }
+  },
+  "historical_server_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live-home/serve-1.log",
+    "sha256": "2e1b4635006ca58633d3f691e2c87cb6d77c441bcf95febd26a0f6948151dd73"
   }
 }

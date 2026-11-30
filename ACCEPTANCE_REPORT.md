@@ -9112,9 +9112,10 @@ through both authenticated paths, with an unassigned Board refused.
 
 The same wheel passed the disposable SQLite copy migration with every
 one of the 1,043 tagged format 408 objects preserved and 15 objects added.
-Its full backup and restore checked the manifest for 1,789 files. The new
-verifier rejected a removed REST operation and a changed advertised MCP
-schema in separate negative tests. A92 remains pending for the wider
+Its full backup and restore checked the manifest for 1,789 files. The
+live and registry captures reproduced their recorded checksums. In
+separate negative tests, the verifier rejected a removed REST operation
+and a changed advertised MCP schema. A92 remains pending for the wider
 behavioral preservation review. The four inherited REST failures remain
 recorded separately for A03 and A04.
 [Current installed preservation audit](inventory/r5-current-installed-preservation-audit.json).
@@ -9214,7 +9215,8 @@ next or first page. The heading stays available while the page loads.
 In the browser, Enter moved through 25, 1 and 25 Specs on the installed
 wheel. After each transition, Tab reached Refresh progress.
 
-All 333 Code Traceability tests passed. The installed wheel served all
+The fresh Vitest and Playwright runs reproduced these observations. All
+333 Code Traceability tests passed. The installed wheel served all
 79 frontend assets from its manifest and retained 1,409 identical
 non-frontend members from the previous wheel, including package metadata.
 The browser used a disposable Board with 26 Specs.
