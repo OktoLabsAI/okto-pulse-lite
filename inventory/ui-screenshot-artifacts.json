@@ -1441,6 +1441,34 @@
       "output/playwright/r5-unmounted-overlays/lite/desktop-waiver-request-export.png",
       "output/playwright/r5-unmounted-overlays/lite/mobile-share-board.png",
       "output/playwright/r5-unmounted-overlays/lite/mobile-waiver-request-export.png"
+    ],
+    "output/playwright/r5-spec-requirement-editors/baseline": [
+      "output/playwright/r5-spec-requirement-editors/baseline/desktop-functional.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/desktop-integration.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/desktop-observability.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-edit.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-linked.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/mobile-functional.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/mobile-integration.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/mobile-observability.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-edit.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-linked.png",
+      "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical.png"
+    ],
+    "output/playwright/r5-spec-requirement-editors/lite": [
+      "output/playwright/r5-spec-requirement-editors/lite/desktop-functional.png",
+      "output/playwright/r5-spec-requirement-editors/lite/desktop-integration.png",
+      "output/playwright/r5-spec-requirement-editors/lite/desktop-observability.png",
+      "output/playwright/r5-spec-requirement-editors/lite/desktop-technical-edit.png",
+      "output/playwright/r5-spec-requirement-editors/lite/desktop-technical-linked.png",
+      "output/playwright/r5-spec-requirement-editors/lite/desktop-technical.png",
+      "output/playwright/r5-spec-requirement-editors/lite/mobile-functional.png",
+      "output/playwright/r5-spec-requirement-editors/lite/mobile-integration.png",
+      "output/playwright/r5-spec-requirement-editors/lite/mobile-observability.png",
+      "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-edit.png",
+      "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-linked.png",
+      "output/playwright/r5-spec-requirement-editors/lite/mobile-technical.png"
     ]
   },
   "screenshots": {
@@ -6756,6 +6784,126 @@
     },
     "output/playwright/r5-unmounted-overlays/lite/mobile-waiver-request-export.png": {
       "sha256": "707030871b3fbddc1ede1bad48211bffaea7b3f8ca86a9352d6091b6c02f31f0",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/desktop-functional.png": {
+      "sha256": "337ebb89b7b540d50627d63e09fd801bb67d5ebafa6d1352f6a03c6308adef43",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/desktop-integration.png": {
+      "sha256": "08696682854e177b97f96e4e2aa74ddf3a699c774c74d46c9db2849ab817dd6a",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/desktop-observability.png": {
+      "sha256": "8d6a845454e9f76fcc09a528cf29e145b8d29cfa073df5a6664f55b9b0a14ef0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical.png": {
+      "sha256": "ba0eeae2b21bd8110bef94148b4601a526a3013f30944bba53b70d228e7b4ef0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-edit.png": {
+      "sha256": "25487ab2101ead712d0a1de0b2ebdd34e9b48f840d7f5609e12f4d38c030e0e9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-linked.png": {
+      "sha256": "3cd0f0375f949861272cc44fa208c4f64c16f7307e4318d903016a7b7666496f",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/mobile-functional.png": {
+      "sha256": "4e4ae9c6fdd6a152e833c6fb84bd569ed5ed16c03f603b2dcec048f3ad0c0993",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/mobile-integration.png": {
+      "sha256": "9d14a25e6190922c378a7d37d14266eb67cca08794eea63163c15fc632e5c7e0",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/mobile-observability.png": {
+      "sha256": "50d3399e6b75e02bb59b75ca1e759ffdb8f4f6794c783e2424d801ef7cc99b7f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical.png": {
+      "sha256": "dd9aba75f37606bba6a0b81662112084aebd3f248fc3cb7cc80c1e196de9e3b8",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-edit.png": {
+      "sha256": "1213d9d55b357208df44de195da43a1f100c90ce9f4ee0c357b2f5c1e1f57570",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-linked.png": {
+      "sha256": "775f400e630221d4e8201e8a9470a41245c6a6484055d6b38b1102c0e3589abe",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/desktop-functional.png": {
+      "sha256": "bd3c647335df8561b8a672789a436c5b53dd003697276636f7a37e5216b47341",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/desktop-integration.png": {
+      "sha256": "9c45fe4f9e367d2a970f4a968534ad93531c4e386f8d9b6cca4f06f0df0770c0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/desktop-observability.png": {
+      "sha256": "b9a48821852ff54f25af72406d8a9b7ef7d82adb03ed33d23b9b7a03437ab8d1",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/desktop-technical.png": {
+      "sha256": "dc301f3a7c27297e0c8e1567d2f58e04a4f3129559755dd085c31a5a4e98e315",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/desktop-technical-edit.png": {
+      "sha256": "f7ac8ad1ced3f7807f372770eb88650175e1f37b144fd4d6e97ae4f21273626c",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/desktop-technical-linked.png": {
+      "sha256": "ccdb269d680ec04e402d38d105189d501aedfff0ab050adeb4796b3527c84d60",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/mobile-functional.png": {
+      "sha256": "4fa1643e778de2a6f439abc8631c35484c81aa068844e96a76183528aebf9d49",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/mobile-integration.png": {
+      "sha256": "c272ed4db59ad6d1d5107b10824daa976e9f4bbede3724087a6af0cd3e4698b5",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/mobile-observability.png": {
+      "sha256": "523a8545a304ab635a8fe52a949ef6f95a68fcdeeaaa088aa853d6b166b2fffe",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/mobile-technical.png": {
+      "sha256": "39e9c6cb8526dd759567b154779520fba68e946a387b3cb9c01d89dfac840cbe",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-edit.png": {
+      "sha256": "63d626b05ef80368ca5c35b493a79dc52dad2e3328aa3fb10968a9469d1e7f2f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-linked.png": {
+      "sha256": "631eb61cb26d51c6ee062906a18a0467adc5ed34b043a6a60069ca9d0865e81f",
       "width": 390,
       "height": 844
     }

@@ -1,0 +1,333 @@
+{
+  "edition": "lite",
+  "cases": {
+    "desktop": {
+      "title": "Requirement editors desktop",
+      "spec": "fb466972-d038-44d8-a154-e5cd9f67374f",
+      "task": "dcb2f136-b623-5692-b686-159784c5755f",
+      "task_title": "Implement note retrieval desktop",
+      "initial": {
+        "functional_requirements": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "technical_requirements": [],
+        "version": 1,
+        "status": "draft",
+        "edition": 1
+      }
+    },
+    "mobile": {
+      "title": "Requirement editors mobile",
+      "spec": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+      "task": "f1be9811-63d5-5c9d-b743-ef993ffe7dea",
+      "task_title": "Implement note retrieval mobile",
+      "initial": {
+        "functional_requirements": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "technical_requirements": [],
+        "version": 1,
+        "status": "draft",
+        "edition": 1
+      }
+    }
+  },
+  "saved": {
+    "desktop": {
+      "functional_requirements": [
+        {
+          "title": "Retrieve a saved note",
+          "text": "Show the exact note after reopening.",
+          "status": "active",
+          "id": "fr_639faa71"
+        }
+      ],
+      "integration_requirements": [
+        {
+          "id": "ir_1796067304481",
+          "title": "Read the notes endpoint",
+          "integration_type": "api",
+          "description": "Return the stored note through the local service.",
+          "provider": "Notes service",
+          "consumer": "Notes viewer",
+          "contract_ref": null,
+          "endpoint": "/fixture/notes/{id}",
+          "method": "GET",
+          "data_contract": {
+            "request": {
+              "id": "note-id"
+            },
+            "response": {
+              "text": "stored text"
+            }
+          },
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_api_contracts": null,
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "observability_requirements": [
+        {
+          "id": "or_1796067305562",
+          "title": "Record note retrieval count",
+          "signal_type": "metric",
+          "description": "Count successful note reads in the local service.",
+          "target": "Notes service",
+          "metric_name": "note_reads_total",
+          "threshold": "Count every successful read",
+          "severity": null,
+          "owner": null,
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_integration_requirements": [
+            "ir_1796067304481"
+          ],
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "technical_requirements": [
+        {
+          "id": "tr_1796067306460_qcjq",
+          "text": "Keep the existing UTF-8 text encoding.",
+          "linked_task_ids": [
+            "dcb2f136-b623-5692-b686-159784c5755f"
+          ],
+          "status": "active"
+        }
+      ],
+      "version": 7,
+      "status": "draft",
+      "edition": 1
+    },
+    "mobile": {
+      "functional_requirements": [
+        {
+          "title": "Retrieve a saved note",
+          "text": "Show the exact note after reopening.",
+          "status": "active",
+          "id": "fr_639faa71"
+        }
+      ],
+      "integration_requirements": [
+        {
+          "id": "ir_1796067351337",
+          "title": "Read the notes endpoint",
+          "integration_type": "api",
+          "description": "Return the stored note through the local service.",
+          "provider": "Notes service",
+          "consumer": "Notes viewer",
+          "contract_ref": null,
+          "endpoint": "/fixture/notes/{id}",
+          "method": "GET",
+          "data_contract": {
+            "request": {
+              "id": "note-id"
+            },
+            "response": {
+              "text": "stored text"
+            }
+          },
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_api_contracts": null,
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "observability_requirements": [
+        {
+          "id": "or_1796067352208",
+          "title": "Record note retrieval count",
+          "signal_type": "metric",
+          "description": "Count successful note reads in the local service.",
+          "target": "Notes service",
+          "metric_name": "note_reads_total",
+          "threshold": "Count every successful read",
+          "severity": null,
+          "owner": null,
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_integration_requirements": [
+            "ir_1796067351337"
+          ],
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "technical_requirements": [
+        {
+          "id": "tr_1796067352874_tqca",
+          "text": "Keep the existing UTF-8 text encoding.",
+          "linked_task_ids": [
+            "f1be9811-63d5-5c9d-b743-ef993ffe7dea"
+          ],
+          "status": "active"
+        }
+      ],
+      "version": 7,
+      "status": "draft",
+      "edition": 1
+    }
+  },
+  "reopened": {
+    "desktop": {
+      "functional_requirements": [
+        {
+          "title": "Retrieve a saved note",
+          "text": "Show the exact note after reopening.",
+          "status": "active",
+          "id": "fr_639faa71"
+        }
+      ],
+      "integration_requirements": [
+        {
+          "id": "ir_1796067304481",
+          "title": "Read the notes endpoint",
+          "integration_type": "api",
+          "description": "Return the stored note through the local service.",
+          "provider": "Notes service",
+          "consumer": "Notes viewer",
+          "contract_ref": null,
+          "endpoint": "/fixture/notes/{id}",
+          "method": "GET",
+          "data_contract": {
+            "request": {
+              "id": "note-id"
+            },
+            "response": {
+              "text": "stored text"
+            }
+          },
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_api_contracts": null,
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "observability_requirements": [
+        {
+          "id": "or_1796067305562",
+          "title": "Record note retrieval count",
+          "signal_type": "metric",
+          "description": "Count successful note reads in the local service.",
+          "target": "Notes service",
+          "metric_name": "note_reads_total",
+          "threshold": "Count every successful read",
+          "severity": null,
+          "owner": null,
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_integration_requirements": [
+            "ir_1796067304481"
+          ],
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "technical_requirements": [
+        {
+          "id": "tr_1796067306460_qcjq",
+          "text": "Keep the existing UTF-8 text encoding.",
+          "linked_task_ids": [
+            "dcb2f136-b623-5692-b686-159784c5755f"
+          ],
+          "status": "active"
+        }
+      ],
+      "version": 7,
+      "status": "draft",
+      "edition": 1
+    },
+    "mobile": {
+      "functional_requirements": [
+        {
+          "title": "Retrieve a saved note",
+          "text": "Show the exact note after reopening.",
+          "status": "active",
+          "id": "fr_639faa71"
+        }
+      ],
+      "integration_requirements": [
+        {
+          "id": "ir_1796067351337",
+          "title": "Read the notes endpoint",
+          "integration_type": "api",
+          "description": "Return the stored note through the local service.",
+          "provider": "Notes service",
+          "consumer": "Notes viewer",
+          "contract_ref": null,
+          "endpoint": "/fixture/notes/{id}",
+          "method": "GET",
+          "data_contract": {
+            "request": {
+              "id": "note-id"
+            },
+            "response": {
+              "text": "stored text"
+            }
+          },
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_api_contracts": null,
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "observability_requirements": [
+        {
+          "id": "or_1796067352208",
+          "title": "Record note retrieval count",
+          "signal_type": "metric",
+          "description": "Count successful note reads in the local service.",
+          "target": "Notes service",
+          "metric_name": "note_reads_total",
+          "threshold": "Count every successful read",
+          "severity": null,
+          "owner": null,
+          "linked_requirements": [
+            "fr_639faa71"
+          ],
+          "linked_integration_requirements": [
+            "ir_1796067351337"
+          ],
+          "linked_task_ids": null,
+          "status": "active",
+          "notes": null
+        }
+      ],
+      "technical_requirements": [
+        {
+          "id": "tr_1796067352874_tqca",
+          "text": "Keep the existing UTF-8 text encoding.",
+          "linked_task_ids": [
+            "f1be9811-63d5-5c9d-b743-ef993ffe7dea"
+          ],
+          "status": "active"
+        }
+      ],
+      "version": 7,
+      "status": "draft",
+      "edition": 1
+    }
+  },
+  "integrity": "ok",
+  "original_stores_used": false
+}

@@ -181,6 +181,10 @@
     "unmounted_overlays": {
       "report": "inventory/r5-unmounted-overlay-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "spec_requirement_editors": {
+      "report": "inventory/r5-spec-requirement-editors-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -1021,6 +1025,30 @@
       "path": "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
       "path_pointer": "/editions/baseline/screenshots/desktop/waiver-request-export/path",
       "sha256_pointer": "/editions/baseline/screenshots/desktop/waiver-request-export/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/TextRequirementsTab.tsx#TextRequirementsTab:TextRequirementsTab:22": {
+      "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-functional.png",
+      "source": "spec_requirement_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/functional/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/functional/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabEditor::88": {
+      "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-integration.png",
+      "source": "spec_requirement_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/integration/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/integration/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabEditor::78": {
+      "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-observability.png",
+      "source": "spec_requirement_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/observability/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/observability/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/TechnicalRequirementsTab.tsx#TechnicalRequirementsTabEditor::33": {
+      "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical.png",
+      "source": "spec_requirement_editors",
+      "path_pointer": "/editions/tagged/screenshots/desktop/technical/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/technical/sha256"
     }
   },
   "additional_captures": {
@@ -5050,6 +5078,70 @@
         "path": "output/playwright/r5-unmounted-overlays/baseline/mobile-waiver-request-export.png",
         "path_pointer": "/editions/baseline/screenshots/mobile/waiver-request-export/path",
         "sha256_pointer": "/editions/baseline/screenshots/mobile/waiver-request-export/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/TextRequirementsTab.tsx#TextRequirementsTab:TextRequirementsTab:22": [
+      {
+        "view": "Mobile Functional Requirement editor",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-functional.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/functional/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/functional/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabEditor::88": [
+      {
+        "view": "Mobile Integration Requirement editor",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-integration.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/integration/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/integration/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabEditor::78": [
+      {
+        "view": "Mobile Observability Requirement editor",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-observability.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/observability/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/observability/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/specs/TechnicalRequirementsTab.tsx#TechnicalRequirementsTabEditor::33": [
+      {
+        "view": "Mobile Technical Requirement editor",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/technical/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/technical/sha256"
+      },
+      {
+        "view": "Desktop Technical Requirement edit",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-edit.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/desktop/technical-edit/path",
+        "sha256_pointer": "/editions/tagged/screenshots/desktop/technical-edit/sha256"
+      },
+      {
+        "view": "Desktop Technical Requirement Task coverage",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-linked.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/desktop/technical-linked/path",
+        "sha256_pointer": "/editions/tagged/screenshots/desktop/technical-linked/sha256"
+      },
+      {
+        "view": "Mobile Technical Requirement edit",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-edit.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/technical-edit/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/technical-edit/sha256"
+      },
+      {
+        "view": "Mobile Technical Requirement Task coverage",
+        "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-linked.png",
+        "source": "spec_requirement_editors",
+        "path_pointer": "/editions/tagged/screenshots/mobile/technical-linked/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/technical-linked/sha256"
       }
     ]
   }

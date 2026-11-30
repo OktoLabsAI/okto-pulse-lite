@@ -1401,3 +1401,13 @@ five Board tabs to existing paired screenshots at both widths.
 [Tagged component captures](output/playwright/r5-unmounted-overlays/baseline) ·
 [Lite component captures](output/playwright/r5-unmounted-overlays/lite) ·
 [Navigation capture map](inventory/r5-ui-navigation-capture-map.json).
+
+### Spec requirement authoring
+
+Paired desktop and mobile captures show the four populated requirement
+creation forms, the inline technical requirement edit and the saved
+technical Task link with coverage at 1/1. The acceptance replay tracks
+each native write and checks the saved records again after restart.
+[Tagged captures](output/playwright/r5-spec-requirement-editors/baseline) ·
+[Lite captures](output/playwright/r5-spec-requirement-editors/lite) ·
+[Installed comparison](inventory/r5-spec-requirement-editors-verification.json).
