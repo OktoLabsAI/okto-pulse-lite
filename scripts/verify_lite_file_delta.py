@@ -25,6 +25,7 @@ SOURCE_PROOF_FIELDS = (
     "id", "candidate_path", "authority", "observed", "baseline_blob", "candidate_blob",
     "baseline_mode", "candidate_mode",
 )
+FILE_DELTA_FIELDS = (*SOURCE_PROOF_FIELDS, "disposition", "matching_file_review")
 SOURCE_SURFACES = {"files", "architecture", "domain", "gate_candidates", "resource_candidates", "ui_components"}
 
 
@@ -94,7 +95,12 @@ def committed_csv(commit: str, path: str) -> list[dict]:
     return list(csv.DictReader(StringIO(git("show", f"{commit}:{path}").decode())))
 
 
-def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
+def verify(
+    candidate: str,
+    *,
+    source_proofs: list[dict] | None = None,
+    file_deltas: list[dict] | None = None,
+) -> dict:
     commit = git("rev-parse", "--verify", "--end-of-options", f"{candidate}^{{commit}}").decode().strip()
     original = {edition: tree_files(baseline) for edition, (_, baseline, _) in BASELINES.items()}
     current = tree_files(commit)
@@ -179,6 +185,11 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
         if new is None and disposition == "MODIFY" and unreviewed:
             missing_modify.append(record)
         if change not in {"identical", "recorded_namespace_rewrite"}:
+            if file_deltas is not None:
+                file_deltas.append({
+                    **record, **modes, "disposition": disposition,
+                    "matching_file_review": "false" if unreviewed else "true",
+                })
             if disposition == "KEEP":
                 remaining.append(record)
             elif row["authority"] == "M01" and unreviewed:
@@ -222,12 +233,16 @@ def main() -> None:
     parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--source-proofs-output", type=Path, help="Write the verified file source results as CSV.")
+    parser.add_argument("--file-deltas-output", type=Path, help="List file deltas beyond recorded namespace rewrites.")
     parser.add_argument(
         "--check", action="store_true", help="Fail on unreviewed preservation changes and stale file reviews.",
     )
     args = parser.parse_args()
     source_proofs = [] if args.check or args.source_proofs_output else None
-    result = verify(args.candidate, source_proofs=source_proofs)
+    file_deltas = [] if args.file_deltas_output else None
+    result = verify(args.candidate, source_proofs=source_proofs, file_deltas=file_deltas)
+    if file_deltas is not None:
+        write_csv(args.file_deltas_output, " ".join(FILE_DELTA_FIELDS), sorted(file_deltas, key=lambda row: row["id"]))
     if source_proofs is not None:
         source_proofs.sort(key=lambda row: row["id"])
         if args.source_proofs_output:

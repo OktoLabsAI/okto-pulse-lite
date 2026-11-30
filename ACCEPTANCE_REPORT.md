@@ -9,7 +9,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | --- | --- | --- |
 | A02 · Partial | The integrated audit reconciled 33,587 identities and 3,762 tagged frontend declarations. All 43 inventoried overlay renderers have captures. The four application routes and five Board tabs have paired desktop and mobile captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Bind the remaining applicable UI states and reconcile outstanding domain and gate evidence. [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart. | Obtain successful replays for the four inherited REST failures and resolve the remaining functional gaps, including initial cognitive inventory availability. [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
-| A04 · Partial | The strict comparison checked 5,338 pinned files and 182 reviews. It found zero unreviewed KEEP or M01 deltas and zero undocumented missing files. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
+| A04 · Partial | The strict comparison checked 5,338 pinned files at `9ef65d8a`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview and the mobile Spec prerequisite selector. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the four partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -10077,3 +10077,17 @@ returned the same records, versions and links for their respective
 fixtures. SQLite integrity checks and all 163 focused frontend tests
 passed. The four editor declarations now have direct capture bindings.
 [Installed browser and restart evidence](inventory/r5-spec-requirement-editors-verification.json).
+
+### Current pinned file differences
+
+The file audit replays the two tagged Git trees against the R5 checkout.
+Its CSV identifies each of the 820 differences beyond the recorded
+namespace rewrites by matrix ID, path, authority, Git mode and blob.
+All 30 missing source paths are superseded files from the embedded
+frontend build. Each matches an existing replacement review. The
+other 638 entries without a matching file review remain visible in the
+CSV alongside the 182 matched reviews. The file review column tracks
+the dedicated file-review ledger. Behavioral evidence remains in the
+surface-specific reports.
+[File audit](inventory/r5-product-file-authority.json) ·
+[File differences](inventory/evidence/current-pinned-file-delta/deltas.csv).

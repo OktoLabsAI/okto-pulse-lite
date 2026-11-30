@@ -1,11 +1,12 @@
 """Check that product files outside the tagged destinations have explicit authority."""
 
 from collections import Counter
+import csv
 import json
 from pathlib import Path
 
 from lite_baseline_inventory import BASELINES, git, tree_files
-from verify_lite_file_delta import FRONTEND_DIST, audit_summary, destination, verify as audit_pinned_files
+from verify_lite_file_delta import FILE_DELTA_FIELDS, FRONTEND_DIST, audit_summary, destination, verify as audit_pinned_files
 from verify_lite_standard_followups import require, verify_file
 
 
@@ -82,7 +83,10 @@ def verify_product_file_authority(root, matrix, entries, *, verify_artifacts):
         raise ValueError("Product file authority evidence does not cover the exact added paths")
     counts = actual["counts"]
     commit = replay["tested_commit"]
-    require(replay["command"] == ["python", "-B", "scripts/verify_lite_file_delta.py", "--check"]
+    command = ["python", "-B", "scripts/verify_lite_file_delta.py", "--check"]
+    if "deltas" in replay["artifacts"]:
+        command.extend(("--file-deltas-output", replay["artifacts"]["deltas"]["path"]))
+    require(replay["command"] == command
             and git("rev-parse", f"{commit}:CHANGE_MATRIX.csv").decode().strip() == replay["change_matrix_git_blob"],
             "Archived pinned file audit is missing its strict command or matrix revision")
     if verify_artifacts:
@@ -93,6 +97,17 @@ def verify_product_file_authority(root, matrix, entries, *, verify_artifacts):
                 and all(value == 0 for key, value in summary.items() if "review" in key and key != "verified_file_reviews")
                 and all(replay[key] == summary[key] for key in ("pinned_files", "verified_file_reviews", "analytics_files_checked")),
                 "Archived pinned file audit did not pass with the recorded counts")
-        require(recorded == audit_pinned_files(commit), "Archived pinned file audit differs from its Git replay")
+        deltas = [] if "deltas" in files else None
+        require(recorded == audit_pinned_files(commit, file_deltas=deltas),
+                "Archived pinned file audit differs from its Git replay")
+        if deltas is not None:
+            with files["deltas"].open(encoding="utf-8", newline="") as stream:
+                reader = csv.DictReader(stream)
+                require(reader.fieldnames == list(FILE_DELTA_FIELDS), "Invalid pinned file delta columns")
+                archived = list(reader)
+            expected = [{field: row[field] or "" for field in FILE_DELTA_FIELDS}
+                        for row in sorted(deltas, key=lambda row: row["id"])]
+            require(archived == expected, "Archived pinned file deltas differ from their Git replay")
+            counts["file_deltas_beyond_namespace_rewrites"] = len(deltas)
         counts["verified_pinned_file_replay"] = {**summary, "tested_commit": commit}
     return counts
