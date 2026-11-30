@@ -8722,6 +8722,16 @@ resolution. Each Task recorded exactly one move, and SQLite integrity
 passed on the disposable store.
 [Installed Task receipt policy replay](inventory/r5-card-target-receipt-policy-restart.json).
 
+The current installed editions also issued new receipts for exactly
+60 and 1,800 seconds from the saved Board settings. After restoring
+1,800 seconds and restarting, the short receipt expired at its original
+deadline. Replaying the original submission returned the same expired
+receipt. Code Evidence submission refused it without writing evidence.
+The uninterrupted control and a new receipt for the same Spec and source
+each admitted one evidence record. Both disposable ledgers passed
+SQLite integrity checks.
+[Installed receipt expiry evidence](inventory/r5-board-traceability-mode-verification.json).
+
 ### Task execution receipt at completion after restart
 
 The installed tagged and Lite editions retained the saved blocking policy

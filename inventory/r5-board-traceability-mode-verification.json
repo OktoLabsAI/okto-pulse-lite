@@ -1676,5 +1676,43 @@
         }
       ]
     }
+  },
+  "paired_receipt_expiry": {
+    "scope": "The installed editions issue receipts at 60 and 1800 seconds after saving the Board field and restarting. A receipt that expires naturally stays expired after restoring the original setting and restarting. An exact replay keeps the same receipt. Native admission refuses new evidence using that expired receipt and accepts the control and the new receipt for the same source.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/receipt-expiry-restart/receipt-expiry.py",
+      "sha256": "a233269f9a2629ec67bafaf6c799ad2e988db709e1c69ad35bed4f40e75e35ca"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/observed.json.gz",
+          "sha256": "674192e70c52d785d42a12b453c3c799c15c053f4af8e1887b592b33928a9ca8"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/observed.json.gz",
+          "sha256": "439528b3396c8d3d993096b5ac6d17b7703c72435cc3884af44f37686301ffeb"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

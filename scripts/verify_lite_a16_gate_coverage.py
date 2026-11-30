@@ -2,6 +2,7 @@
 
 import ast
 from collections import Counter
+from datetime import datetime
 import gzip
 from hashlib import sha256
 import json
@@ -565,6 +566,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     )
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    receipt_expiry = verify_receipt_expiry_after_restart(root, gates, entries)
     observed_state = verify_card_observed_state_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_receipts = verify_refinement_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_modes = verify_refinement_receipt_modes(root, gates, entries, verify_artifacts=verify_artifacts)
@@ -617,6 +619,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
             "card_target_receipt_policy": card_receipts,
+            "receipt_expiry_after_restart": receipt_expiry,
             "card_observed_state_policy": observed_state,
             "refinement_receipt_policy": refinement_receipts,
             "refinement_receipt_modes": refinement_modes,
@@ -1995,6 +1998,83 @@ def verify_native_card_target_replay(root, replay, outcomes):
                 and http[f"{phase}.before"] == http[f"{phase}.after"],
                 f"The {phase} refusal changed the Card or its native blocker")
     return {"native_spec_starts": 2, "policy_restarts": 2, "denied_card_starts": 2, "allowed_card_starts": 2}
+
+
+def verify_receipt_expiry_after_restart(root, gates, entries):
+    report_path = "inventory/r5-board-traceability-mode-verification.json"
+    field = "preflight_freshness_seconds"
+    setting = SETTING_PREFIX + "code_traceability." + field
+    schema = json.loads(gates[setting]["baseline_contract"])
+    short, long = schema["minimum"], schema["default"]
+    require((short, long) == (60, 1800) and report_path in entries[setting]["evidence"]
+            and report_path in gates[setting]["test_evidence"].split("; "),
+            "Receipt lifetime evidence must use the pinned Board field and limits")
+    replay = read_json(root / report_path)["paired_receipt_expiry"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    require(replay["source_commit"] == writer["source_commit"] and replay["editions"].keys() == {"tagged", "lite"},
+            "Unexpected receipt lifetime installation")
+    verify_file(root, replay["runner"])
+    for edition, proof in replay["editions"].items():
+        installed = writer["editions"][edition]["artifacts"]["installed.json"]
+        require(verify_file(root, proof["terminal"]).read_text().strip() == "0"
+                and verify_file(root, proof["installed"]).read_bytes() == verify_file(root, installed).read_bytes(),
+                f"The {edition} native receipt lifetime replay did not finish on the qualified wheel")
+        result = json.loads(gzip.decompress(verify_file(root, proof["observed"]).read_bytes()))
+        labels = {"edited", "control"}
+        settings = result["settings"]
+        initial = settings["initial"]
+        edited = initial["edited"]
+        required = {**initial, "edited": {**edited, "code_traceability": {**edited["code_traceability"], field: short}}}
+        require(settings["saved"] == settings["after_first_restart"] == required
+                and initial == settings["restored"] == settings["after_second_restart"]
+                and all(board["code_traceability"][field] == long for board in initial.values()),
+                f"The {edition} receipt window changed other settings or failed to persist")
+        boards, specs = (result["fixtures"][name] for name in ("boards", "specs"))
+        originals = result["original_receipts"]
+        replacement = result["replacement"]
+        require(result["edition"] == edition and result["original_stores_used"] is False
+                and result["sqlite_integrity"] == "ok" and boards.keys() == specs.keys() == originals.keys() == labels
+                and len(set(boards.values())) == len(set(specs.values())) == len(labels)
+                and len({record["id"] for record in (*originals.values(), replacement)}) == 3,
+                f"The {edition} receipt lifetime fixtures are inconsistent")
+        for label, record in originals.items():
+            duration = (datetime.fromisoformat(record["expires_at"]) - datetime.fromisoformat(record["received_at"])).total_seconds()
+            require(duration == (short if label == "edited" else long)
+                    and record["board_id"] == boards[label] and record["subject_id"] == specs[label]
+                    and record["generation"] == 1 and record["acceptance_status"] == "accepted",
+                    f"The {edition} {label} receipt did not retain the native expiry and subject")
+        predecessor = originals["edited"]
+        checked = datetime.fromisoformat(result["expiry_checked_at"])
+        require(datetime.fromisoformat(predecessor["expires_at"]) <= checked
+                < datetime.fromisoformat(originals["control"]["expires_at"])
+                and result["after_setting_restored"] == {"edited": "current", "control": "current"}
+                and result["states_after_expiry"] == {"edited": "expired", "control": "current"}
+                and result["exact_replay"] == {"replayed": True, "receipt": predecessor, "currentness": "expired"},
+                f"The {edition} elapsed window or exact replay did not preserve the expired receipt")
+        denied = result["short_evidence_denial"]
+        require(denied == {"code": "code_investigation_receipt_expired", "wire": "error" if edition == "tagged" else 409,
+                           "before": [], "after": []},
+                f"The {edition} restored lifetime allowed expired evidence or changed the ledger")
+        received = datetime.fromisoformat(replacement["received_at"])
+        expires = datetime.fromisoformat(replacement["expires_at"])
+        require(checked <= received and (expires - received).total_seconds() == long
+                and replacement["generation"] == 2 and replacement["request_id"] != predecessor["request_id"]
+                and replacement["acceptance_status"] == "accepted"
+                and all(replacement[key] == predecessor[key] for key in ("board_id", "subject_id", "source_ref")),
+                f"The {edition} replacement changed the source or inherited the expired lifetime")
+        decisions = result["final_admissions"]
+        for label, item in decisions.items():
+            receipt = replacement if label == "edited" else originals["control"]
+            require(item["receipt"] == receipt["id"] and item["wire"] == ("success" if edition == "tagged" else 201)
+                    and result["final_ledger"][label] == [item["evidence"]],
+                    f"The {edition} {label} did not admit exactly one submission with a current receipt")
+        require(decisions.keys() == result["final_ledger"].keys() == labels
+                and result["sqlite_counts"] == {
+                    label: {"code_investigation_requests": count, "code_investigation_receipts": count, "code_evidence": 1}
+                    for label, count in (("edited", 2), ("control", 1))
+                }, f"The {edition} durable ledger contains an unexpected receipt or evidence write")
+    return {"editions": len(replay["editions"]), "persisted_lifetimes_seconds": [short, long],
+            "expired_writes_refused_per_edition": 1, "current_writes_admitted_per_edition": 2}
 
 
 def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts):
