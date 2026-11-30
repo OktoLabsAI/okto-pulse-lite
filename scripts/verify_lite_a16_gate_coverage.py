@@ -1673,6 +1673,67 @@ def verify_card_execution_receipt_policy(root, gates, entries, *, verify_artifac
             "mcp_previews_matched": 6, "execution_records_per_edited_board": 1}
 
 
+def verify_native_card_target_replay(root, replay, outcomes):
+    current = read_json(root / "inventory/r5-current-generated-frontend-review.json")
+    require(replay["source_commit"] == current["source_commit"], "Unexpected native Card target revision")
+    files = {name: verify_file(root, proof) for name, proof in replay["artifacts"].items()}
+    require(files["terminal"].read_text().strip() == "0", "The native Card target replay did not finish")
+    result = read_json(files["result"])
+    http_bytes = gzip.decompress(files["http"].read_bytes())
+    require(sha256(http_bytes).hexdigest() == replay["http_body_sha256"], "The native Card HTTP transcript changed")
+    http = json.loads(http_bytes)
+    install = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    installed = read_json(verify_file(root, install["editions"]["lite"]["artifacts"]["installed.json"]))
+    package, = installed["packages"]
+    require(install["source_commit"] == replay["source_commit"] and package["sha256"] == current["wheel"]["sha256"]
+            and result["original_stores_used"] is False and result["sqlite_integrity"] == "ok"
+            and result["packages"] == [{"proof": current["wheel"], "package_members": package["members"]}]
+            and 60 <= result["edited_receipt_age_seconds"] < 1800,
+            "The native Card target replay used a different package, store or time window")
+    for label, fixture in result["fixtures"].items():
+        spec = http[f"{label}.spec"]["body"]
+        review = http[f"{label}.review"]
+        evaluation = http[f"{label}.evaluation"]
+        started = http[f"{label}.spec_start"]
+        resolution = http[f"{label}.resolved"]["body"]["resolution"]
+        require(spec["status"] == "draft" and review["status"] == started["status"] == 200
+                and review["body"]["status"] == "review" and started["body"]["status"] == "in_progress"
+                and spec["id"] == review["body"]["id"] == started["body"]["id"]
+                and spec["edition"] == review["body"]["edition"] == started["body"]["edition"]
+                and evaluation["status"] == 201 and evaluation["body"]["success"]
+                and http[f"{label}.card"]["body"]["card"]["spec_id"] == spec["id"]
+                and resolution["id"] == fixture["resolution"]
+                and resolution["investigation_receipt_id"] == fixture["receipt"],
+                f"The {label} subject was not admitted through the native Spec and receipt operations")
+    require(set(result["fixtures"]) == {"edited", "control"}
+            and result["fixtures"]["edited"]["board"] != result["fixtures"]["control"]["board"],
+            "The native Card target replay omitted the unchanged Board")
+    settings = "code_traceability"
+    before, short, short_restart, strict, strict_restart, restored = (
+        http[f"edited.{phase}.read"]["body"]["settings"][settings] for phase in (
+            "initial", "short", "restarted", "trust", "strict_restarted", "restored",
+        )
+    )
+    require(before["mode"] == "blocking" and before["target_resolution"] == "required_current_receipt"
+            and before["preflight_freshness_seconds"] == 1800 and before["minimum_trust"] == "single_attestation"
+            and short_restart == short == {**before, "preflight_freshness_seconds": 60}
+            and strict_restart == strict == {**before, "minimum_trust": "corroborated"} and restored == before
+            and all(http[f"control.{phase}.read"]["body"]["settings"][settings] == before
+                    for phase in ("initial", "restarted", "strict_restarted")),
+            "A saved Card target policy changed across restart or affected the control Board")
+    observed = {phase: result[phase] for phase in outcomes}
+    for blocked in (observed["freshness"]["edited"], observed["trust"]):
+        require(blocked.pop("mcp_preview_matches", False), "Public MCP disagrees with the native Card target gate")
+    require(observed == outcomes, "Current native Card target policies did not reproduce the paired outcomes")
+    for phase, decision in (("edited.expired", outcomes["freshness"]["edited"]),
+                            ("edited.corroborated", outcomes["trust"])):
+        require(http[f"{phase}.move"]["status"] == 409
+                and http[f"{phase}.move"]["body"]["detail"]["code"] == decision["reason"]
+                and http[f"{phase}.before"] == http[f"{phase}.after"],
+                f"The {phase} refusal changed the Card or its native blocker")
+    return {"native_spec_starts": 2, "policy_restarts": 2, "denied_card_starts": 2, "allowed_card_starts": 2}
+
+
 def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts):
     policy = "code_traceability"
     freshness, trust, resolution = "preflight_freshness_seconds", "minimum_trust", "target_resolution"
@@ -1761,8 +1822,9 @@ def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts)
                 else:
                     require(edge["blocked_reason"] is None and write["body"]["status"] == "in_progress",
                             f"The eligible Card did not advance in {edition} {name}")
+    native = verify_native_card_target_replay(root, replay["current_native_spec_start_replay"], outcomes)
     return {"paired_previews_per_edition": 6, "denied_starts_per_edition": 2, "allowed_starts_per_edition": 2,
-            "mcp_preview_matches": 2, "invalid_board_edit_status": 422}
+            "mcp_preview_matches": 2, "invalid_board_edit_status": 422, "native_spec_and_policy_restarts": native}
 
 
 def verify_refinement_receipt_policy(root, gates, entries, *, verify_artifacts):

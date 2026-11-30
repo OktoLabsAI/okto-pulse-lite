@@ -155,5 +155,32 @@
       "path": "inventory/evidence/card-target-receipt-policy-replay/local/helper/replay-composed.py",
       "sha256": "87960869b76327c1ab16555513a29c453227a890c0f8002ae8f72813bfbd7c8b"
     }
-  ]
+  ],
+  "current_native_spec_start_replay": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "http_body_sha256": "477e52cd75b238af81c22c6577c8dc88c58e97807393cee52cae5df6a57806a4",
+    "scope": "Installed Lite. Both Specs reached In Progress through native REST, with receipt and target resolution submission through authenticated REST. Freshness and trust were saved before separate restarts.",
+    "artifacts": {
+      "runner": {
+        "path": "inventory/evidence/card-target-native-spec-restart/replay.py",
+        "sha256": "46ad2361c54c578e4393f4ab80f0d6924a89c63cb27ebcde22ffb15f424f10ae"
+      },
+      "helper": {
+        "path": "inventory/evidence/card-target-native-spec-restart/helper/replay-composed.py",
+        "sha256": "f136b5a99b39ce0e7a7ff0d0a15454a15aab30cba82bb324acdfc0ce5bc3a1cf"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-target-native-spec-restart/runner.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "result": {
+        "path": "inventory/evidence/card-target-native-spec-restart/result.json",
+        "sha256": "261317d739ce6e2e47f88fe35518aa644cfafb8d090d309c67510a12618b90ea"
+      },
+      "http": {
+        "path": "inventory/evidence/card-target-native-spec-restart/http.json.gz",
+        "sha256": "6410862cbed83765ccfcfb9048d6242bb6b1a12534d1a9b404cca1e06ca7dbf6"
+      }
+    }
+  }
 }

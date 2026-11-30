@@ -8638,6 +8638,17 @@ The replay used disposable stores, and A16 remains partial.
 The fresh paired installations reproduced the saved settings, both
 refusals and both successful starts in each edition. The Lite capture
 also records the two matching MCP previews.
+In a current Lite replay, both Specs reached In Progress through the
+native REST lifecycle before the Tasks exercised the target gate.
+Authenticated REST created the investigation receipts and registered
+the target resolutions. SQLite was opened read-only for verification.
+After saving a 60-second limit and restarting, the edited Board refused
+the Task start as expired, while the control Board let its Task start.
+After a second restart, the saved corroborated-trust requirement refused
+the same receipt. REST and MCP agreed on both blockers. Restoring the
+original policy allowed the edited Task to start with the same
+resolution. Each Task recorded exactly one move, and SQLite integrity
+passed on the disposable store.
 [Installed Task receipt policy replay](inventory/r5-card-target-receipt-policy-restart.json).
 
 ### Task execution receipt at completion after restart
