@@ -338,9 +338,15 @@ source tests passed. The six historical scripts retain their original
 SHA-256 digests in Git.
 [Card and Spec replay](inventory/r5-card-spec-native-rest-replay.json).
 
-The Agent and Board administration suite reproduced 65 installed test
-passes and the source checkout origin test. The seven original runner
-digests are verified in Git. The paired HTTP observations remain open.
+Both historical editions reproduced the 50 Agent and Board administration
+response fingerprints. The Lite replay verified credential issuance and
+rotation with redacted payloads. The cold Board deletion replay matched
+the historical regression and preserved the surviving grant and share.
+The recovery used two fixture copies. It moved the retry time forward on
+one copy to verify deferral and used the original due time on the other
+copy to verify completion after explicit initialization and restart.
+All 65 installed tests and the source checkout origin test passed. The
+seven original runner digests are verified in Git.
 [Agent and Board administration replay](inventory/r5-agent-board-admin-rest-replay.json).
 
 The installed wheel replayed Spec completion on two disposable Boards

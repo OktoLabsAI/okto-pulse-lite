@@ -1,0 +1,5 @@
+{
+  "credential.initial": 200,
+  "credential.old_refused": 401,
+  "credential.new_accepted": 200
+}

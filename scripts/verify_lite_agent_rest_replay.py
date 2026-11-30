@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, installed_members, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
@@ -125,6 +125,39 @@ def verify_qualified_admin_tests(root, report):
             raise ValueError("The Agent administration source origin witness changed")
 
 
+def verify_admin_replay_runtimes(root, report, fresh):
+    for proof in fresh["runners"].values():
+        verify_file(root, proof)
+    wheels = {"tagged": list(report["tagged_wheels"].values()), "lite": [report["lite_wheel"]]}
+    if fresh["runtime"].keys() != wheels.keys() or fresh["observations"].keys() != wheels.keys():
+        raise ValueError("The Agent administration replay needs both installed editions")
+    for edition, proof in fresh["runtime"].items():
+        metadata = json.loads(verify_file(root, proof).read_bytes())
+        if metadata != {"edition": edition, "installed": installed_members(root, wheels[edition]),
+                        "original_stores_used": False, "sqlite_integrity": "ok"}:
+            raise ValueError(f"Unexpected Agent administration runtime for {edition}")
+
+
+def verify_qualified_recovery(root, mode, artifacts, roles):
+    metadata = json.loads(verify_file(root, artifacts["schedule"]).read_bytes())
+    original, now, due = (datetime.fromisoformat(metadata[field]) for field in ("original", "observed_now", "tested_due"))
+    expected = due > now if mode == "before_due" else original == due and due <= now
+    if metadata["fixture_copy"] is not True or not expected:
+        raise ValueError(f"The Board Graph recovery schedule differs from the controlled fixture: {mode}")
+    readbacks = json.loads(verify_file(root, artifacts["readbacks"]).read_bytes())
+    if set(readbacks) != {"surviving grant", "surviving share"}:
+        raise ValueError(f"Unexpected retained readbacks after the Board Graph recovery: {mode}")
+    work = roles["work-board"]
+    for name, path, role in (("surviving grant", f"/agents/board/{work}", "primary-agent"),
+                             ("surviving share", f"/boards/{work}/shares", "primary-share")):
+        observed = readbacks[name]
+        item, = observed["body"]
+        if (observed["method"], observed["route"], observed["status"], item["id"]) != ("GET", path, 200, roles[role]):
+            raise ValueError(f"Unexpected {name} after the Board Graph recovery: {mode}")
+        if name == "surviving share" and item["permission"] != "editor":
+            raise ValueError(f"Board Graph recovery changed the surviving share: {mode}")
+
+
 def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_artifacts):
     report = json.loads((root / EVIDENCE).read_bytes())
     preceding = json.loads((root / "inventory/r5-card-spec-native-rest-replay.json").read_bytes())
@@ -166,7 +199,13 @@ def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_
         for artifact in (report["lite_wheel"], *report["tagged_wheels"].values(), *report["runners"]):
             verify_file(root, artifact)
         verify_qualified_admin_tests(root, report)
-        for edition, artifacts in report["observations"].items():
+        fresh = report.get("qualified_replay")
+        if fresh:
+            verify_admin_replay_runtimes(root, report, fresh)
+            lite_ids = json.loads(verify_file(root, fresh["observations"]["lite"]["ids"]).read_bytes())
+            recovery_roles = {label: key for key, label in lite_ids.items()}
+        observations = fresh["observations"] if fresh else report["observations"]
+        for edition, artifacts in observations.items():
             raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
             ids = json.loads(verify_file(root, artifacts["ids"]).read_bytes())
             raw_text = json.dumps(raw)
@@ -182,7 +221,10 @@ def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_
             if auth != expected or any(raw[name]["status"] != status for name, status in expected.items()):
                 raise ValueError(f"Agent key lifecycle outcomes differ in {edition}")
         for name, observation in recovery.items():
-            if json.loads(verify_file(root, observation["capture"]).read_bytes()) != observation["result"]:
+            artifacts = fresh["explicit_init_recovery"][name] if fresh else observation
+            if fresh:
+                verify_qualified_recovery(root, name, artifacts, recovery_roles)
+            if json.loads(verify_file(root, artifacts["capture"]).read_bytes()) != observation["result"]:
                 raise ValueError(f"Recorded Board Graph recovery differs: {name}")
     return {"paired_cases": len(cases), "newly_qualified_operations": len(linked),
             "remaining_contract_only_operations": report["coverage"]["remaining_contract_only_total"],

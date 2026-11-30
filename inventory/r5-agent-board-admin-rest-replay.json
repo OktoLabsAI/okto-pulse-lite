@@ -498,5 +498,99 @@
         }
       }
     }
+  },
+  "qualified_replay": {
+    "observations": {
+      "tagged": {
+        "raw": {
+          "path": "inventory/evidence/agent-admin-replay/tagged-raw.json",
+          "sha256": "eb546b78c58963d15f398052bcfe85bed9ba9c11d8dc4d9de34b2bce35322bcb"
+        },
+        "ids": {
+          "path": "inventory/evidence/agent-admin-replay/tagged-ids.json",
+          "sha256": "519adde9cf3e8ab8c378f53369c9a0d9968dac85f6fc15157548480e5c2a3c4f"
+        },
+        "cold_delete": {
+          "path": "inventory/evidence/agent-admin-replay/tagged-cold_delete.json",
+          "sha256": "79d5daed87cf284440b0cfabe5d7737a97814de130a7a520def2026f22367471"
+        },
+        "auth": {
+          "path": "inventory/evidence/agent-admin-replay/tagged-auth.json",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "inventory/evidence/agent-admin-replay/lite-raw.json",
+          "sha256": "044fa6ed310da745507828b96378960fbc327f7ef963c4dc70d499cc519a1c49"
+        },
+        "ids": {
+          "path": "inventory/evidence/agent-admin-replay/lite-ids.json",
+          "sha256": "b8a6361696b421e2f313cca0b08d478e9a7160ad4d52adcf84ad7e3fafcbbcec"
+        },
+        "cold_delete": {
+          "path": "inventory/evidence/agent-admin-replay/lite-cold_delete.json",
+          "sha256": "1ece43f152d250af9016d88ae78bcd4a395d034a455ee5af7fe08c306d9eae91"
+        },
+        "auth": {
+          "path": "inventory/evidence/agent-admin-replay/lite-auth.json",
+          "sha256": "8cc778580611460f592ea9c1226b975a2e0e3c67914967b23e1308c66e93ad9f"
+        }
+      }
+    },
+    "runtime": {
+      "tagged": {
+        "path": "inventory/evidence/agent-admin-replay/tagged-observed.json",
+        "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+      },
+      "lite": {
+        "path": "inventory/evidence/agent-admin-replay/lite-observed.json",
+        "sha256": "8c1644b2bc02d111876a2591596f46238f04265b12123758dcf15ac065cc3cf1"
+      }
+    },
+    "explicit_init_recovery": {
+      "before_due": {
+        "capture": {
+          "path": "inventory/evidence/agent-admin-replay/before_due-recovery.json",
+          "sha256": "a3309f217409b53f881d59f32418f146817519ee7ea74bce84241538c7a06ff6"
+        },
+        "schedule": {
+          "path": "inventory/evidence/agent-admin-replay/before_due-schedule.json",
+          "sha256": "568cf0a1dd4704a0a6677eb287c30b5086ab5326284e40f6b08f0cfe199f2eb4"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/agent-admin-replay/before_due-http.json",
+          "sha256": "85dbdb3fd15a51d075444dcd5e9172db86c495628d1bccf2a31647caf3fd1e2e"
+        }
+      },
+      "after_due": {
+        "capture": {
+          "path": "inventory/evidence/agent-admin-replay/after_due-recovery.json",
+          "sha256": "e97a5b26898ec8dc3848b9e027a2c155369e8e6c507d30082820bee2a04bf2ab"
+        },
+        "schedule": {
+          "path": "inventory/evidence/agent-admin-replay/after_due-schedule.json",
+          "sha256": "6f239fb136741fad7e3aeeebe2aca84ccc54a80622db747d0b114adf77f44f5a"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/agent-admin-replay/after_due-http.json",
+          "sha256": "85dbdb3fd15a51d075444dcd5e9172db86c495628d1bccf2a31647caf3fd1e2e"
+        }
+      }
+    },
+    "runners": {
+      "initial": {
+        "path": "inventory/evidence/agent-admin-replay/run-agent-replay.py",
+        "sha256": "c2bb224ea5992af0d2b83c3b23279abf54e31d4a8b22af3e0a2bf56c9664791d"
+      },
+      "lite_restart": {
+        "path": "inventory/evidence/agent-admin-replay/capture-restart.py",
+        "sha256": "e97f597dbb4c2ca363282ff8b2684b8f98689dd5871fb921e39c414bbae830ea"
+      },
+      "recovery": {
+        "path": "inventory/evidence/agent-admin-replay/run-agent-recovery.py",
+        "sha256": "45eaef0836c2a7c93326e650304bbb3689d170e4eae424f7cb97d220f70ddd77"
+      }
+    }
   }
 }

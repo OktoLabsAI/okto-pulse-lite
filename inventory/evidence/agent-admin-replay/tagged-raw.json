@@ -1,0 +1,6045 @@
+{
+  "board.create.work": {
+    "method": "POST",
+    "route": "/api/v1/boards",
+    "status": 201,
+    "body": {
+      "id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "name": "R5 complete work",
+      "description": "Temporary native governance fixture",
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": false,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "enforce",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T04:53:13",
+      "updated_at": "2026-11-30T04:53:13",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "board.create.control": {
+    "method": "POST",
+    "route": "/api/v1/boards",
+    "status": 201,
+    "body": {
+      "id": "4d930768-ca0e-4587-b267-c57dc5d50a8c",
+      "name": "R5 complete control",
+      "description": "Temporary native governance fixture",
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": false,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "enforce",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T04:53:33",
+      "updated_at": "2026-11-30T04:53:33",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "presets.fixture": {
+    "method": "GET",
+    "route": null,
+    "status": 200,
+    "body": [
+      {
+        "id": "2283ad38-9841-4ca8-8a31-aa3fc8b584bf",
+        "owner_id": null,
+        "name": "Executor",
+        "description": "Implement normal cards through not_started→in_progress→validation and accept Rejected rework via rejected→in_progress. Cannot submit gates or assign Rejected directly.",
+        "is_builtin": true,
+        "base_preset_id": null,
+        "flags": {
+          "board": {
+            "read": true,
+            "activity_read": true,
+            "analytics_read": false,
+            "mentions_read": true,
+            "mentions_mark_seen": true,
+            "admin": {
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "share": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "revoke": false,
+              "leave": false
+            }
+          },
+          "agent": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "api_key": {
+              "rotate": false
+            },
+            "board_access": {
+              "read": false,
+              "grant": false,
+              "edit": false,
+              "revoke": false
+            }
+          },
+          "permission_preset": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "clone": false,
+            "import": false,
+            "export": false
+          },
+          "default_board_config": {
+            "read": true,
+            "diff_read": true,
+            "candidates_read": true,
+            "export": true,
+            "create": false,
+            "activate": false,
+            "deactivate": false,
+            "import": false,
+            "set_design_system": false,
+            "guidelines": {
+              "edit": false
+            }
+          },
+          "design_system": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "import": false,
+            "export": true,
+            "board_link": {
+              "read": true,
+              "create": false,
+              "delete": false
+            }
+          },
+          "metrics": {
+            "local": {
+              "summary": {
+                "read": true
+              },
+              "events": {
+                "create": false
+              },
+              "export": false,
+              "purge": false
+            },
+            "publish_health": {
+              "read": true
+            },
+            "settings": {
+              "edit": false
+            }
+          },
+          "readiness": {
+            "requeue": false
+          },
+          "amendment": {
+            "revision": {
+              "read": true,
+              "create": true,
+              "associate": true,
+              "transition": true
+            },
+            "coverage": {
+              "confirm": false
+            }
+          },
+          "profile": {
+            "update": true
+          },
+          "guidelines": {
+            "read": true,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "link": false,
+            "unlink": false,
+            "revisions": {
+              "read": true,
+              "create": false,
+              "retire": false
+            },
+            "metrics": {
+              "author": false
+            },
+            "impact": {
+              "preview": false
+            },
+            "adoption": {
+              "manage": false
+            },
+            "assessments": {
+              "read": true,
+              "record": true
+            },
+            "waiver": {
+              "read": true,
+              "request": true,
+              "review": false,
+              "revoke": false,
+              "revalidate": false
+            }
+          },
+          "story": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_triage": false,
+              "draft_to_ready": false,
+              "triage_to_draft": false,
+              "triage_to_ready": false,
+              "ready_to_triage": false
+            },
+            "interact_in": {
+              "draft": false,
+              "triage": false,
+              "ready": false,
+              "converted": false,
+              "archived": false
+            },
+            "links": {
+              "ideation": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "conversion": {
+              "to_ideation": false
+            },
+            "history_read": true
+          },
+          "topic": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "archive": false,
+              "restore": false,
+              "merge": false,
+              "delete": false
+            }
+          },
+          "ideation": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "evaluate": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_evaluating": false,
+              "approved_to_cancelled": false,
+              "evaluating_to_approved": false,
+              "evaluating_to_done": false,
+              "evaluating_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": false,
+              "evaluating": false,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": false,
+              "ask": false,
+              "ask_choice": false,
+              "answer": false,
+              "delete": false
+            },
+            "mockups": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": false,
+              "assess": false
+            },
+            "knowledge": {
+              "read": false,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": false,
+            "history_read": false
+          },
+          "refinement": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_done": false,
+              "approved_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": false,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": false,
+              "ask": false,
+              "ask_choice": false,
+              "answer": false,
+              "delete": false
+            },
+            "mockups": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": false,
+              "assess": false
+            },
+            "research_decisions": {
+              "read": false,
+              "append": false
+            },
+            "knowledge": {
+              "read": false,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": false,
+            "history_read": false
+          },
+          "spec": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "edit_coverage_flags": false,
+              "assign": false,
+              "label": false,
+              "link_card": false,
+              "manage_dependencies": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_validated": false,
+              "approved_to_draft": false,
+              "approved_to_cancelled": false,
+              "validated_to_approved": false,
+              "validated_to_in_progress": false,
+              "validated_to_draft": false,
+              "validated_to_cancelled": false,
+              "in_progress_to_validated": false,
+              "in_progress_to_draft": false,
+              "in_progress_to_done": false,
+              "in_progress_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": false,
+              "validated": true,
+              "in_progress": true,
+              "done": true,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": false,
+              "delete": false
+            },
+            "tests": {
+              "read": true,
+              "create": false,
+              "execute": false,
+              "edit": false,
+              "delete": false,
+              "update_status": false
+            },
+            "rules": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "contracts": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "integration_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": true
+            },
+            "observability_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": true
+            },
+            "structured_entity": {
+              "functional_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "business_rule": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "technical_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "decision": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "acceptance_criterion": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "api_contract": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "integration_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "observability_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "project_structure_node": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false,
+                "link_test": false,
+                "unlink_test": false,
+                "link_evidence": false,
+                "unlink_evidence": false
+              }
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "checklist": {
+              "read": true,
+              "execute": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "evaluations": {
+              "read": true,
+              "submit": false,
+              "delete": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "cards_derive": false,
+            "history_read": true
+          },
+          "test_scenario": {
+            "move": {
+              "draft_to_ready": false,
+              "draft_to_automated": false,
+              "draft_to_passed": false,
+              "draft_to_failed": false,
+              "ready_to_draft": false,
+              "ready_to_automated": false,
+              "ready_to_passed": false,
+              "ready_to_failed": false,
+              "automated_to_ready": false,
+              "automated_to_passed": false,
+              "failed_to_ready": false,
+              "failed_to_passed": false,
+              "passed_to_ready": false
+            },
+            "interact_in": {
+              "draft": false,
+              "ready": false,
+              "automated": false,
+              "passed": false,
+              "failed": false
+            }
+          },
+          "card": {
+            "entity": {
+              "read": true,
+              "context_read": true,
+              "create": true,
+              "create_test": false,
+              "edit_fields": true,
+              "edit_bug_fields": true,
+              "assign": true,
+              "label": true,
+              "link_spec": false,
+              "link_tests": false,
+              "manage_dependencies": false,
+              "delete": false
+            },
+            "copy_from_spec": {
+              "mockups": false,
+              "knowledge": false,
+              "qa": false,
+              "architecture": false
+            },
+            "link_to": {
+              "scenario": false,
+              "tr": false,
+              "rule": false,
+              "contract": false,
+              "ir": true,
+              "or": true
+            },
+            "move": {
+              "not_started_to_in_progress": true,
+              "not_started_to_cancelled": true,
+              "in_progress_to_not_started": false,
+              "in_progress_to_validation": true,
+              "in_progress_to_done": false,
+              "in_progress_to_on_hold": true,
+              "in_progress_to_cancelled": true,
+              "validation_to_in_progress": false,
+              "validation_to_done": false,
+              "validation_to_on_hold": false,
+              "validation_to_cancelled": true,
+              "on_hold_to_in_progress": true,
+              "on_hold_to_cancelled": true,
+              "done_to_in_progress": false,
+              "rejected_to_in_progress": true,
+              "cancelled_to_not_started": false,
+              "not_started_to_started": true,
+              "started_to_not_started": false,
+              "started_to_in_progress": true,
+              "started_to_validation": false,
+              "started_to_on_hold": false,
+              "started_to_cancelled": true,
+              "in_progress_to_started": false,
+              "on_hold_to_started": false
+            },
+            "interact_in": {
+              "not_started": true,
+              "started": true,
+              "in_progress": true,
+              "validation": true,
+              "rejected": true,
+              "on_hold": true,
+              "done": false,
+              "cancelled": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "answer": true,
+              "delete": false
+            },
+            "comments": {
+              "read": true,
+              "create": true,
+              "create_choice": true,
+              "respond_choice": true,
+              "get_responses": true,
+              "edit": false,
+              "delete": false
+            },
+            "attachments": {
+              "read": true,
+              "upload": true,
+              "delete": true
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "tests": {
+              "read": true,
+              "link": false,
+              "update_status": false
+            },
+            "conclusion": {
+              "read": true,
+              "write": true
+            },
+            "activity_read": true
+          },
+          "code_traceability": {
+            "investigation": {
+              "start": true,
+              "read": true,
+              "receipt_submit": true,
+              "revoke": false
+            },
+            "evidence": {
+              "read": true,
+              "submit": true,
+              "supersede": true,
+              "revoke": false
+            },
+            "spec_link": {
+              "create": false,
+              "delete": false,
+              "set_disposition": false,
+              "rebase": false
+            },
+            "target": {
+              "read": true,
+              "suggest": true,
+              "create": true,
+              "edit": true,
+              "resolution_submit": true,
+              "execution_submit": true
+            },
+            "overlap": {
+              "read": true,
+              "acknowledge": false
+            },
+            "waiver": {
+              "create": false,
+              "clear": false
+            }
+          },
+          "kg": {
+            "query": {
+              "decision_history": true,
+              "related_context": true,
+              "supersedence_chain": true,
+              "contradictions": true,
+              "similar_decisions": true,
+              "constraint_explain": true,
+              "alternatives": true,
+              "learning_from_bugs": true,
+              "global": true
+            },
+            "power": {
+              "cypher": false,
+              "natural": true,
+              "schema_info": true
+            },
+            "session": {
+              "begin": false,
+              "add_node": false,
+              "add_edge": false,
+              "get_similar": false,
+              "propose": false,
+              "commit": false,
+              "abort": false
+            },
+            "operations": {
+              "health": {
+                "read": false
+              },
+              "cognitive": {
+                "read": false,
+                "skip": false,
+                "clear": false
+              },
+              "audit": {
+                "read": false
+              },
+              "board": {
+                "erase": false
+              }
+            },
+            "admin": {
+              "wipe_board": false,
+              "settings_write": false,
+              "settings_read": true,
+              "historical_consolidation": false
+            }
+          }
+        },
+        "owner_review_required": false,
+        "review_reason": null,
+        "created_at": "2026-11-30T04:51:59",
+        "updated_at": "2026-11-30T04:51:59"
+      },
+      {
+        "id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "owner_id": null,
+        "name": "Full Control",
+        "description": "All permissions active — unrestricted access.",
+        "is_builtin": true,
+        "base_preset_id": null,
+        "flags": {
+          "board": {
+            "read": true,
+            "activity_read": true,
+            "analytics_read": true,
+            "mentions_read": true,
+            "mentions_mark_seen": true,
+            "admin": {
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "share": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "revoke": true,
+              "leave": true
+            }
+          },
+          "agent": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "api_key": {
+              "rotate": true
+            },
+            "board_access": {
+              "read": true,
+              "grant": true,
+              "edit": true,
+              "revoke": true
+            }
+          },
+          "permission_preset": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "clone": true,
+            "import": true,
+            "export": true
+          },
+          "default_board_config": {
+            "read": true,
+            "diff_read": true,
+            "candidates_read": true,
+            "export": true,
+            "create": true,
+            "activate": true,
+            "deactivate": true,
+            "import": true,
+            "set_design_system": true,
+            "guidelines": {
+              "edit": true
+            }
+          },
+          "design_system": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "import": true,
+            "export": true,
+            "board_link": {
+              "read": true,
+              "create": true,
+              "delete": true
+            }
+          },
+          "metrics": {
+            "local": {
+              "summary": {
+                "read": true
+              },
+              "events": {
+                "create": true
+              },
+              "export": true,
+              "purge": true
+            },
+            "publish_health": {
+              "read": true
+            },
+            "settings": {
+              "edit": true
+            }
+          },
+          "readiness": {
+            "requeue": true
+          },
+          "amendment": {
+            "revision": {
+              "read": true,
+              "create": true,
+              "associate": true,
+              "transition": true
+            },
+            "coverage": {
+              "confirm": true
+            }
+          },
+          "profile": {
+            "update": true
+          },
+          "guidelines": {
+            "read": true,
+            "create": true,
+            "edit": true,
+            "delete": true,
+            "link": true,
+            "unlink": true,
+            "revisions": {
+              "read": true,
+              "create": true,
+              "retire": true
+            },
+            "metrics": {
+              "author": true
+            },
+            "impact": {
+              "preview": true
+            },
+            "adoption": {
+              "manage": true
+            },
+            "assessments": {
+              "read": true,
+              "record": true
+            },
+            "waiver": {
+              "read": true,
+              "request": true,
+              "review": true,
+              "revoke": true,
+              "revalidate": true
+            }
+          },
+          "story": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "assign": true,
+              "label": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_triage": true,
+              "draft_to_ready": true,
+              "triage_to_draft": true,
+              "triage_to_ready": true,
+              "ready_to_triage": true
+            },
+            "interact_in": {
+              "draft": true,
+              "triage": true,
+              "ready": true,
+              "converted": true,
+              "archived": true
+            },
+            "links": {
+              "ideation": true
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "conversion": {
+              "to_ideation": true
+            },
+            "history_read": true
+          },
+          "topic": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "archive": true,
+              "restore": true,
+              "merge": true,
+              "delete": true
+            }
+          },
+          "ideation": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "assign": true,
+              "label": true,
+              "evaluate": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_review": true,
+              "draft_to_cancelled": true,
+              "review_to_draft": true,
+              "review_to_approved": true,
+              "review_to_cancelled": true,
+              "approved_to_review": true,
+              "approved_to_evaluating": true,
+              "approved_to_cancelled": true,
+              "evaluating_to_approved": true,
+              "evaluating_to_done": true,
+              "evaluating_to_cancelled": true,
+              "done_to_draft": true,
+              "cancelled_to_draft": true
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "evaluating": true,
+              "done": true,
+              "cancelled": true
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": true
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "quality": {
+              "read": true,
+              "assess": true
+            },
+            "knowledge": {
+              "read": true,
+              "create": true,
+              "delete": true
+            },
+            "specs_derive": true,
+            "versions_read": true,
+            "history_read": true
+          },
+          "refinement": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "assign": true,
+              "label": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_review": true,
+              "draft_to_cancelled": true,
+              "review_to_draft": true,
+              "review_to_approved": true,
+              "review_to_cancelled": true,
+              "approved_to_review": true,
+              "approved_to_done": true,
+              "approved_to_cancelled": true,
+              "done_to_draft": true,
+              "cancelled_to_draft": true
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "done": true,
+              "cancelled": true
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": true
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "quality": {
+              "read": true,
+              "assess": true
+            },
+            "research_decisions": {
+              "read": true,
+              "append": true
+            },
+            "knowledge": {
+              "read": true,
+              "create": true,
+              "delete": true
+            },
+            "specs_derive": true,
+            "versions_read": true,
+            "history_read": true
+          },
+          "spec": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "edit_coverage_flags": true,
+              "assign": true,
+              "label": true,
+              "link_card": true,
+              "manage_dependencies": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_review": true,
+              "draft_to_cancelled": true,
+              "review_to_draft": true,
+              "review_to_approved": true,
+              "review_to_cancelled": true,
+              "approved_to_review": true,
+              "approved_to_validated": true,
+              "approved_to_draft": true,
+              "approved_to_cancelled": true,
+              "validated_to_approved": true,
+              "validated_to_in_progress": true,
+              "validated_to_draft": true,
+              "validated_to_cancelled": true,
+              "in_progress_to_validated": true,
+              "in_progress_to_draft": true,
+              "in_progress_to_done": true,
+              "in_progress_to_cancelled": true,
+              "done_to_draft": true,
+              "cancelled_to_draft": true
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "validated": true,
+              "in_progress": true,
+              "done": true,
+              "cancelled": true
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": true
+            },
+            "tests": {
+              "read": true,
+              "create": true,
+              "execute": true,
+              "edit": true,
+              "delete": true,
+              "update_status": true
+            },
+            "rules": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "contracts": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "integration_requirements": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "link_task": true
+            },
+            "observability_requirements": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "link_task": true
+            },
+            "structured_entity": {
+              "functional_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "business_rule": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "technical_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "decision": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "acceptance_criterion": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "api_contract": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "integration_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "observability_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "project_structure_node": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true,
+                "link_test": true,
+                "unlink_test": true,
+                "link_evidence": true,
+                "unlink_evidence": true
+              }
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "quality": {
+              "read": true,
+              "assess": true
+            },
+            "checklist": {
+              "read": true,
+              "execute": true
+            },
+            "knowledge": {
+              "read": true,
+              "create": true,
+              "delete": true
+            },
+            "evaluations": {
+              "read": true,
+              "submit": true,
+              "delete": true
+            },
+            "validation": {
+              "submit": true,
+              "read": true,
+              "delete": true
+            },
+            "cards_derive": true,
+            "history_read": true
+          },
+          "test_scenario": {
+            "move": {
+              "draft_to_ready": true,
+              "draft_to_automated": true,
+              "draft_to_passed": true,
+              "draft_to_failed": true,
+              "ready_to_draft": true,
+              "ready_to_automated": true,
+              "ready_to_passed": true,
+              "ready_to_failed": true,
+              "automated_to_ready": true,
+              "automated_to_passed": true,
+              "failed_to_ready": true,
+              "failed_to_passed": true,
+              "passed_to_ready": true
+            },
+            "interact_in": {
+              "draft": true,
+              "ready": true,
+              "automated": true,
+              "passed": true,
+              "failed": true
+            }
+          },
+          "card": {
+            "entity": {
+              "read": true,
+              "context_read": true,
+              "create": true,
+              "create_test": true,
+              "edit_fields": true,
+              "edit_bug_fields": true,
+              "assign": true,
+              "label": true,
+              "link_spec": true,
+              "link_tests": true,
+              "manage_dependencies": true,
+              "delete": true
+            },
+            "copy_from_spec": {
+              "mockups": true,
+              "knowledge": true,
+              "qa": true,
+              "architecture": true
+            },
+            "link_to": {
+              "scenario": true,
+              "tr": true,
+              "rule": true,
+              "contract": true,
+              "ir": true,
+              "or": true
+            },
+            "move": {
+              "not_started_to_in_progress": true,
+              "not_started_to_cancelled": true,
+              "in_progress_to_not_started": true,
+              "in_progress_to_validation": true,
+              "in_progress_to_done": true,
+              "in_progress_to_on_hold": true,
+              "in_progress_to_cancelled": true,
+              "validation_to_in_progress": true,
+              "validation_to_done": true,
+              "validation_to_on_hold": true,
+              "validation_to_cancelled": true,
+              "on_hold_to_in_progress": true,
+              "on_hold_to_cancelled": true,
+              "done_to_in_progress": true,
+              "rejected_to_in_progress": true,
+              "cancelled_to_not_started": true,
+              "not_started_to_started": true,
+              "started_to_not_started": true,
+              "started_to_in_progress": true,
+              "started_to_validation": true,
+              "started_to_on_hold": true,
+              "started_to_cancelled": true,
+              "in_progress_to_started": true,
+              "on_hold_to_started": true
+            },
+            "interact_in": {
+              "not_started": true,
+              "started": true,
+              "in_progress": true,
+              "validation": true,
+              "rejected": true,
+              "on_hold": true,
+              "done": true,
+              "cancelled": true
+            },
+            "validation": {
+              "submit": true,
+              "read": true,
+              "delete": true
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "answer": true,
+              "delete": true
+            },
+            "comments": {
+              "read": true,
+              "create": true,
+              "create_choice": true,
+              "respond_choice": true,
+              "get_responses": true,
+              "edit": true,
+              "delete": true
+            },
+            "attachments": {
+              "read": true,
+              "upload": true,
+              "delete": true
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "tests": {
+              "read": true,
+              "link": true,
+              "update_status": true
+            },
+            "conclusion": {
+              "read": true,
+              "write": true
+            },
+            "activity_read": true
+          },
+          "code_traceability": {
+            "investigation": {
+              "start": true,
+              "read": true,
+              "receipt_submit": true,
+              "revoke": true
+            },
+            "evidence": {
+              "read": true,
+              "submit": true,
+              "supersede": true,
+              "revoke": true
+            },
+            "spec_link": {
+              "create": true,
+              "delete": true,
+              "set_disposition": true,
+              "rebase": true
+            },
+            "target": {
+              "read": true,
+              "suggest": true,
+              "create": true,
+              "edit": true,
+              "resolution_submit": true,
+              "execution_submit": true
+            },
+            "overlap": {
+              "read": true,
+              "acknowledge": true
+            },
+            "waiver": {
+              "create": true,
+              "clear": true
+            }
+          },
+          "kg": {
+            "query": {
+              "decision_history": true,
+              "related_context": true,
+              "supersedence_chain": true,
+              "contradictions": true,
+              "similar_decisions": true,
+              "constraint_explain": true,
+              "alternatives": true,
+              "learning_from_bugs": true,
+              "global": true
+            },
+            "power": {
+              "cypher": true,
+              "natural": true,
+              "schema_info": true
+            },
+            "session": {
+              "begin": true,
+              "add_node": true,
+              "add_edge": true,
+              "get_similar": true,
+              "propose": true,
+              "commit": true,
+              "abort": true
+            },
+            "operations": {
+              "health": {
+                "read": true
+              },
+              "cognitive": {
+                "read": true,
+                "skip": true,
+                "clear": true
+              },
+              "audit": {
+                "read": true
+              },
+              "board": {
+                "erase": true
+              }
+            },
+            "admin": {
+              "wipe_board": true,
+              "settings_write": true,
+              "settings_read": true,
+              "historical_consolidation": true
+            }
+          }
+        },
+        "owner_review_required": false,
+        "review_reason": null,
+        "created_at": "2026-11-30T04:51:59",
+        "updated_at": "2026-11-30T04:51:59"
+      },
+      {
+        "id": "8dd32581-e7e4-4a17-9941-63540fb12b69",
+        "owner_id": null,
+        "name": "QA",
+        "description": "Owns test scenarios and test card lifecycle. No gate submissions.",
+        "is_builtin": true,
+        "base_preset_id": null,
+        "flags": {
+          "board": {
+            "read": true,
+            "activity_read": true,
+            "analytics_read": false,
+            "mentions_read": true,
+            "mentions_mark_seen": true,
+            "admin": {
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "share": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "revoke": false,
+              "leave": false
+            }
+          },
+          "agent": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "api_key": {
+              "rotate": false
+            },
+            "board_access": {
+              "read": false,
+              "grant": false,
+              "edit": false,
+              "revoke": false
+            }
+          },
+          "permission_preset": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "clone": false,
+            "import": false,
+            "export": false
+          },
+          "default_board_config": {
+            "read": true,
+            "diff_read": true,
+            "candidates_read": true,
+            "export": true,
+            "create": false,
+            "activate": false,
+            "deactivate": false,
+            "import": false,
+            "set_design_system": false,
+            "guidelines": {
+              "edit": false
+            }
+          },
+          "design_system": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "import": false,
+            "export": true,
+            "board_link": {
+              "read": true,
+              "create": false,
+              "delete": false
+            }
+          },
+          "metrics": {
+            "local": {
+              "summary": {
+                "read": true
+              },
+              "events": {
+                "create": false
+              },
+              "export": false,
+              "purge": false
+            },
+            "publish_health": {
+              "read": true
+            },
+            "settings": {
+              "edit": false
+            }
+          },
+          "readiness": {
+            "requeue": false
+          },
+          "amendment": {
+            "revision": {
+              "read": true,
+              "create": false,
+              "associate": false,
+              "transition": false
+            },
+            "coverage": {
+              "confirm": false
+            }
+          },
+          "profile": {
+            "update": true
+          },
+          "guidelines": {
+            "read": true,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "link": false,
+            "unlink": false,
+            "revisions": {
+              "read": true,
+              "create": false,
+              "retire": false
+            },
+            "metrics": {
+              "author": false
+            },
+            "impact": {
+              "preview": false
+            },
+            "adoption": {
+              "manage": false
+            },
+            "assessments": {
+              "read": true,
+              "record": true
+            },
+            "waiver": {
+              "read": true,
+              "request": true,
+              "review": false,
+              "revoke": false,
+              "revalidate": false
+            }
+          },
+          "story": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_triage": false,
+              "draft_to_ready": false,
+              "triage_to_draft": false,
+              "triage_to_ready": false,
+              "ready_to_triage": false
+            },
+            "interact_in": {
+              "draft": false,
+              "triage": false,
+              "ready": false,
+              "converted": false,
+              "archived": false
+            },
+            "links": {
+              "ideation": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "conversion": {
+              "to_ideation": false
+            },
+            "history_read": true
+          },
+          "topic": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "archive": false,
+              "restore": false,
+              "merge": false,
+              "delete": false
+            }
+          },
+          "ideation": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "evaluate": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_evaluating": false,
+              "approved_to_cancelled": false,
+              "evaluating_to_approved": false,
+              "evaluating_to_done": false,
+              "evaluating_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": false,
+              "evaluating": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": true,
+            "history_read": true
+          },
+          "refinement": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_done": false,
+              "approved_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": true,
+              "approved": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "research_decisions": {
+              "read": true,
+              "append": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": true,
+            "history_read": true
+          },
+          "spec": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "edit_coverage_flags": false,
+              "assign": false,
+              "label": false,
+              "link_card": false,
+              "manage_dependencies": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_validated": false,
+              "approved_to_draft": false,
+              "approved_to_cancelled": false,
+              "validated_to_approved": false,
+              "validated_to_in_progress": false,
+              "validated_to_draft": false,
+              "validated_to_cancelled": false,
+              "in_progress_to_validated": false,
+              "in_progress_to_draft": false,
+              "in_progress_to_done": false,
+              "in_progress_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": true,
+              "validated": true,
+              "in_progress": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": false
+            },
+            "tests": {
+              "read": true,
+              "create": true,
+              "execute": true,
+              "edit": true,
+              "delete": true,
+              "update_status": true
+            },
+            "rules": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "contracts": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "integration_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": false
+            },
+            "observability_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": false
+            },
+            "structured_entity": {
+              "functional_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "business_rule": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "technical_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "decision": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "acceptance_criterion": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "api_contract": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "integration_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "observability_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "project_structure_node": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false,
+                "link_test": false,
+                "unlink_test": false,
+                "link_evidence": false,
+                "unlink_evidence": false
+              }
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "checklist": {
+              "read": true,
+              "execute": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "evaluations": {
+              "read": true,
+              "submit": false,
+              "delete": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "cards_derive": false,
+            "history_read": true
+          },
+          "test_scenario": {
+            "move": {
+              "draft_to_ready": true,
+              "draft_to_automated": true,
+              "draft_to_passed": true,
+              "draft_to_failed": true,
+              "ready_to_draft": true,
+              "ready_to_automated": true,
+              "ready_to_passed": true,
+              "ready_to_failed": true,
+              "automated_to_ready": true,
+              "automated_to_passed": true,
+              "failed_to_ready": true,
+              "failed_to_passed": true,
+              "passed_to_ready": true
+            },
+            "interact_in": {
+              "draft": true,
+              "ready": true,
+              "automated": true,
+              "passed": true,
+              "failed": true
+            }
+          },
+          "card": {
+            "entity": {
+              "read": true,
+              "context_read": true,
+              "create": true,
+              "create_test": true,
+              "edit_fields": true,
+              "edit_bug_fields": false,
+              "assign": false,
+              "label": false,
+              "link_spec": false,
+              "link_tests": false,
+              "manage_dependencies": false,
+              "delete": false
+            },
+            "copy_from_spec": {
+              "mockups": false,
+              "knowledge": false,
+              "qa": false,
+              "architecture": false
+            },
+            "link_to": {
+              "scenario": true,
+              "tr": false,
+              "rule": false,
+              "contract": false,
+              "ir": false,
+              "or": false
+            },
+            "move": {
+              "not_started_to_in_progress": true,
+              "not_started_to_cancelled": true,
+              "in_progress_to_not_started": false,
+              "in_progress_to_validation": false,
+              "in_progress_to_done": true,
+              "in_progress_to_on_hold": true,
+              "in_progress_to_cancelled": true,
+              "validation_to_in_progress": false,
+              "validation_to_done": false,
+              "validation_to_on_hold": false,
+              "validation_to_cancelled": true,
+              "on_hold_to_in_progress": true,
+              "on_hold_to_cancelled": true,
+              "done_to_in_progress": false,
+              "rejected_to_in_progress": false,
+              "cancelled_to_not_started": false,
+              "not_started_to_started": true,
+              "started_to_not_started": false,
+              "started_to_in_progress": true,
+              "started_to_validation": false,
+              "started_to_on_hold": false,
+              "started_to_cancelled": true,
+              "in_progress_to_started": false,
+              "on_hold_to_started": false
+            },
+            "interact_in": {
+              "not_started": true,
+              "started": true,
+              "in_progress": true,
+              "validation": false,
+              "rejected": false,
+              "on_hold": true,
+              "done": true,
+              "cancelled": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "answer": true,
+              "delete": false
+            },
+            "comments": {
+              "read": true,
+              "create": true,
+              "create_choice": false,
+              "respond_choice": false,
+              "get_responses": false,
+              "edit": false,
+              "delete": false
+            },
+            "attachments": {
+              "read": true,
+              "upload": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "tests": {
+              "read": true,
+              "link": true,
+              "update_status": true
+            },
+            "conclusion": {
+              "read": true,
+              "write": true
+            },
+            "activity_read": true
+          },
+          "code_traceability": {
+            "investigation": {
+              "start": false,
+              "read": true,
+              "receipt_submit": false,
+              "revoke": false
+            },
+            "evidence": {
+              "read": true,
+              "submit": false,
+              "supersede": false,
+              "revoke": false
+            },
+            "spec_link": {
+              "create": false,
+              "delete": false,
+              "set_disposition": false,
+              "rebase": false
+            },
+            "target": {
+              "read": true,
+              "suggest": false,
+              "create": false,
+              "edit": false,
+              "resolution_submit": false,
+              "execution_submit": false
+            },
+            "overlap": {
+              "read": true,
+              "acknowledge": false
+            },
+            "waiver": {
+              "create": false,
+              "clear": false
+            }
+          },
+          "kg": {
+            "query": {
+              "decision_history": true,
+              "related_context": true,
+              "supersedence_chain": true,
+              "contradictions": true,
+              "similar_decisions": true,
+              "constraint_explain": true,
+              "alternatives": true,
+              "learning_from_bugs": true,
+              "global": true
+            },
+            "power": {
+              "cypher": false,
+              "natural": true,
+              "schema_info": true
+            },
+            "session": {
+              "begin": true,
+              "add_node": true,
+              "add_edge": true,
+              "get_similar": true,
+              "propose": true,
+              "commit": false,
+              "abort": false
+            },
+            "operations": {
+              "health": {
+                "read": false
+              },
+              "cognitive": {
+                "read": false,
+                "skip": false,
+                "clear": false
+              },
+              "audit": {
+                "read": false
+              },
+              "board": {
+                "erase": false
+              }
+            },
+            "admin": {
+              "wipe_board": false,
+              "settings_write": false,
+              "settings_read": true,
+              "historical_consolidation": false
+            }
+          }
+        },
+        "owner_review_required": false,
+        "review_reason": null,
+        "created_at": "2026-11-30T04:51:59",
+        "updated_at": "2026-11-30T04:51:59"
+      },
+      {
+        "id": "c6d21bac-5cfd-44d1-b150-16acef720c11",
+        "owner_id": null,
+        "name": "Reporter",
+        "description": "Observer — reads everything, opens bug cards, asks questions and votes on choices. Cannot submit gate assessments, edit content or consolidate the KG. Suitable for product owners, stakeholders and onboarding.",
+        "is_builtin": true,
+        "base_preset_id": null,
+        "flags": {
+          "board": {
+            "read": true,
+            "activity_read": true,
+            "analytics_read": true,
+            "mentions_read": true,
+            "mentions_mark_seen": true,
+            "admin": {
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "share": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "revoke": false,
+              "leave": false
+            }
+          },
+          "agent": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "api_key": {
+              "rotate": false
+            },
+            "board_access": {
+              "read": false,
+              "grant": false,
+              "edit": false,
+              "revoke": false
+            }
+          },
+          "permission_preset": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "clone": false,
+            "import": false,
+            "export": false
+          },
+          "default_board_config": {
+            "read": true,
+            "diff_read": true,
+            "candidates_read": true,
+            "export": true,
+            "create": false,
+            "activate": false,
+            "deactivate": false,
+            "import": false,
+            "set_design_system": false,
+            "guidelines": {
+              "edit": false
+            }
+          },
+          "design_system": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "import": false,
+            "export": true,
+            "board_link": {
+              "read": true,
+              "create": false,
+              "delete": false
+            }
+          },
+          "metrics": {
+            "local": {
+              "summary": {
+                "read": true
+              },
+              "events": {
+                "create": false
+              },
+              "export": false,
+              "purge": false
+            },
+            "publish_health": {
+              "read": true
+            },
+            "settings": {
+              "edit": false
+            }
+          },
+          "readiness": {
+            "requeue": false
+          },
+          "amendment": {
+            "revision": {
+              "read": true,
+              "create": false,
+              "associate": false,
+              "transition": false
+            },
+            "coverage": {
+              "confirm": false
+            }
+          },
+          "profile": {
+            "update": true
+          },
+          "guidelines": {
+            "read": true,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "link": false,
+            "unlink": false,
+            "revisions": {
+              "read": true,
+              "create": false,
+              "retire": false
+            },
+            "metrics": {
+              "author": false
+            },
+            "impact": {
+              "preview": false
+            },
+            "adoption": {
+              "manage": false
+            },
+            "assessments": {
+              "read": true,
+              "record": false
+            },
+            "waiver": {
+              "read": true,
+              "request": false,
+              "review": false,
+              "revoke": false,
+              "revalidate": false
+            }
+          },
+          "story": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_triage": false,
+              "draft_to_ready": false,
+              "triage_to_draft": false,
+              "triage_to_ready": false,
+              "ready_to_triage": false
+            },
+            "interact_in": {
+              "draft": false,
+              "triage": false,
+              "ready": false,
+              "converted": false,
+              "archived": false
+            },
+            "links": {
+              "ideation": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "conversion": {
+              "to_ideation": false
+            },
+            "history_read": true
+          },
+          "topic": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "archive": false,
+              "restore": false,
+              "merge": false,
+              "delete": false
+            }
+          },
+          "ideation": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "evaluate": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_evaluating": false,
+              "approved_to_cancelled": false,
+              "evaluating_to_approved": false,
+              "evaluating_to_done": false,
+              "evaluating_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": true,
+              "review": false,
+              "approved": false,
+              "evaluating": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": false,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": true,
+            "history_read": true
+          },
+          "refinement": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_done": false,
+              "approved_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": false,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "research_decisions": {
+              "read": true,
+              "append": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": true,
+            "history_read": true
+          },
+          "spec": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "edit_coverage_flags": false,
+              "assign": false,
+              "label": false,
+              "link_card": false,
+              "manage_dependencies": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_validated": false,
+              "approved_to_draft": false,
+              "approved_to_cancelled": false,
+              "validated_to_approved": false,
+              "validated_to_in_progress": false,
+              "validated_to_draft": false,
+              "validated_to_cancelled": false,
+              "in_progress_to_validated": false,
+              "in_progress_to_draft": false,
+              "in_progress_to_done": false,
+              "in_progress_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "validated": true,
+              "in_progress": true,
+              "done": true,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": false,
+              "delete": false
+            },
+            "tests": {
+              "read": true,
+              "create": false,
+              "execute": false,
+              "edit": false,
+              "delete": false,
+              "update_status": false
+            },
+            "rules": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "contracts": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "integration_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": false
+            },
+            "observability_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": false
+            },
+            "structured_entity": {
+              "functional_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "business_rule": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "technical_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "decision": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "acceptance_criterion": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "api_contract": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "integration_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "observability_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "project_structure_node": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false,
+                "link_test": false,
+                "unlink_test": false,
+                "link_evidence": false,
+                "unlink_evidence": false
+              }
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "checklist": {
+              "read": true,
+              "execute": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "evaluations": {
+              "read": true,
+              "submit": false,
+              "delete": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "cards_derive": false,
+            "history_read": true
+          },
+          "test_scenario": {
+            "move": {
+              "draft_to_ready": false,
+              "draft_to_automated": false,
+              "draft_to_passed": false,
+              "draft_to_failed": false,
+              "ready_to_draft": false,
+              "ready_to_automated": false,
+              "ready_to_passed": false,
+              "ready_to_failed": false,
+              "automated_to_ready": false,
+              "automated_to_passed": false,
+              "failed_to_ready": false,
+              "failed_to_passed": false,
+              "passed_to_ready": false
+            },
+            "interact_in": {
+              "draft": false,
+              "ready": false,
+              "automated": false,
+              "passed": false,
+              "failed": false
+            }
+          },
+          "card": {
+            "entity": {
+              "read": true,
+              "context_read": true,
+              "create": true,
+              "create_test": false,
+              "edit_fields": false,
+              "edit_bug_fields": false,
+              "assign": false,
+              "label": false,
+              "link_spec": false,
+              "link_tests": false,
+              "manage_dependencies": false,
+              "delete": false
+            },
+            "copy_from_spec": {
+              "mockups": false,
+              "knowledge": false,
+              "qa": false,
+              "architecture": false
+            },
+            "link_to": {
+              "scenario": false,
+              "tr": false,
+              "rule": false,
+              "contract": false,
+              "ir": false,
+              "or": false
+            },
+            "move": {
+              "not_started_to_in_progress": false,
+              "not_started_to_cancelled": false,
+              "in_progress_to_not_started": false,
+              "in_progress_to_validation": false,
+              "in_progress_to_done": false,
+              "in_progress_to_on_hold": false,
+              "in_progress_to_cancelled": false,
+              "validation_to_in_progress": false,
+              "validation_to_done": false,
+              "validation_to_on_hold": false,
+              "validation_to_cancelled": false,
+              "on_hold_to_in_progress": false,
+              "on_hold_to_cancelled": false,
+              "done_to_in_progress": false,
+              "rejected_to_in_progress": false,
+              "cancelled_to_not_started": false,
+              "not_started_to_started": false,
+              "started_to_not_started": false,
+              "started_to_in_progress": false,
+              "started_to_validation": false,
+              "started_to_on_hold": false,
+              "started_to_cancelled": false,
+              "in_progress_to_started": false,
+              "on_hold_to_started": false
+            },
+            "interact_in": {
+              "not_started": true,
+              "started": false,
+              "in_progress": false,
+              "validation": false,
+              "rejected": false,
+              "on_hold": false,
+              "done": false,
+              "cancelled": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "answer": false,
+              "delete": false
+            },
+            "comments": {
+              "read": true,
+              "create": true,
+              "create_choice": false,
+              "respond_choice": true,
+              "get_responses": true,
+              "edit": false,
+              "delete": false
+            },
+            "attachments": {
+              "read": true,
+              "upload": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "tests": {
+              "read": true,
+              "link": false,
+              "update_status": false
+            },
+            "conclusion": {
+              "read": false,
+              "write": false
+            },
+            "activity_read": true
+          },
+          "code_traceability": {
+            "investigation": {
+              "start": false,
+              "read": true,
+              "receipt_submit": false,
+              "revoke": false
+            },
+            "evidence": {
+              "read": true,
+              "submit": false,
+              "supersede": false,
+              "revoke": false
+            },
+            "spec_link": {
+              "create": false,
+              "delete": false,
+              "set_disposition": false,
+              "rebase": false
+            },
+            "target": {
+              "read": true,
+              "suggest": false,
+              "create": false,
+              "edit": false,
+              "resolution_submit": false,
+              "execution_submit": false
+            },
+            "overlap": {
+              "read": true,
+              "acknowledge": false
+            },
+            "waiver": {
+              "create": false,
+              "clear": false
+            }
+          },
+          "kg": {
+            "query": {
+              "decision_history": true,
+              "related_context": true,
+              "supersedence_chain": true,
+              "contradictions": true,
+              "similar_decisions": true,
+              "constraint_explain": true,
+              "alternatives": true,
+              "learning_from_bugs": true,
+              "global": true
+            },
+            "power": {
+              "cypher": false,
+              "natural": true,
+              "schema_info": true
+            },
+            "session": {
+              "begin": false,
+              "add_node": false,
+              "add_edge": false,
+              "get_similar": false,
+              "propose": false,
+              "commit": false,
+              "abort": false
+            },
+            "operations": {
+              "health": {
+                "read": false
+              },
+              "cognitive": {
+                "read": false,
+                "skip": false,
+                "clear": false
+              },
+              "audit": {
+                "read": false
+              },
+              "board": {
+                "erase": false
+              }
+            },
+            "admin": {
+              "wipe_board": false,
+              "settings_write": false,
+              "settings_read": true,
+              "historical_consolidation": false
+            }
+          }
+        },
+        "owner_review_required": false,
+        "review_reason": null,
+        "created_at": "2026-11-30T04:51:59",
+        "updated_at": "2026-11-30T04:51:59"
+      },
+      {
+        "id": "31e8b2ba-3e22-4ddd-b0a9-33331614b1a5",
+        "owner_id": null,
+        "name": "Spec",
+        "description": "Defines the spec (ideation→refinement→spec content, card breakdown). No gate submissions, no card execution.",
+        "is_builtin": true,
+        "base_preset_id": null,
+        "flags": {
+          "board": {
+            "read": true,
+            "activity_read": true,
+            "analytics_read": true,
+            "mentions_read": true,
+            "mentions_mark_seen": true,
+            "admin": {
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "share": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "revoke": false,
+              "leave": false
+            }
+          },
+          "agent": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "api_key": {
+              "rotate": false
+            },
+            "board_access": {
+              "read": false,
+              "grant": false,
+              "edit": false,
+              "revoke": false
+            }
+          },
+          "permission_preset": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "clone": false,
+            "import": false,
+            "export": false
+          },
+          "default_board_config": {
+            "read": true,
+            "diff_read": true,
+            "candidates_read": true,
+            "export": true,
+            "create": true,
+            "activate": true,
+            "deactivate": true,
+            "import": true,
+            "set_design_system": true,
+            "guidelines": {
+              "edit": true
+            }
+          },
+          "design_system": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "import": true,
+            "export": true,
+            "board_link": {
+              "read": true,
+              "create": true,
+              "delete": true
+            }
+          },
+          "metrics": {
+            "local": {
+              "summary": {
+                "read": true
+              },
+              "events": {
+                "create": false
+              },
+              "export": false,
+              "purge": false
+            },
+            "publish_health": {
+              "read": true
+            },
+            "settings": {
+              "edit": false
+            }
+          },
+          "readiness": {
+            "requeue": false
+          },
+          "amendment": {
+            "revision": {
+              "read": true,
+              "create": false,
+              "associate": false,
+              "transition": false
+            },
+            "coverage": {
+              "confirm": false
+            }
+          },
+          "profile": {
+            "update": true
+          },
+          "guidelines": {
+            "read": true,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "link": false,
+            "unlink": false,
+            "revisions": {
+              "read": true,
+              "create": true,
+              "retire": false
+            },
+            "metrics": {
+              "author": true
+            },
+            "impact": {
+              "preview": true
+            },
+            "adoption": {
+              "manage": true
+            },
+            "assessments": {
+              "read": true,
+              "record": true
+            },
+            "waiver": {
+              "read": true,
+              "request": true,
+              "review": false,
+              "revoke": false,
+              "revalidate": false
+            }
+          },
+          "story": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "assign": true,
+              "label": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_triage": true,
+              "draft_to_ready": true,
+              "triage_to_draft": true,
+              "triage_to_ready": true,
+              "ready_to_triage": true
+            },
+            "interact_in": {
+              "draft": true,
+              "triage": true,
+              "ready": true,
+              "converted": true,
+              "archived": true
+            },
+            "links": {
+              "ideation": true
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "conversion": {
+              "to_ideation": true
+            },
+            "history_read": true
+          },
+          "topic": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "archive": true,
+              "restore": true,
+              "merge": true,
+              "delete": true
+            }
+          },
+          "ideation": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "assign": true,
+              "label": true,
+              "evaluate": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_review": true,
+              "draft_to_cancelled": true,
+              "review_to_draft": true,
+              "review_to_approved": true,
+              "review_to_cancelled": true,
+              "approved_to_review": true,
+              "approved_to_evaluating": true,
+              "approved_to_cancelled": true,
+              "evaluating_to_approved": true,
+              "evaluating_to_done": true,
+              "evaluating_to_cancelled": true,
+              "done_to_draft": true,
+              "cancelled_to_draft": true
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "evaluating": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "quality": {
+              "read": true,
+              "assess": true
+            },
+            "knowledge": {
+              "read": true,
+              "create": true,
+              "delete": true
+            },
+            "specs_derive": true,
+            "versions_read": true,
+            "history_read": true
+          },
+          "refinement": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "assign": true,
+              "label": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_review": true,
+              "draft_to_cancelled": true,
+              "review_to_draft": true,
+              "review_to_approved": true,
+              "review_to_cancelled": true,
+              "approved_to_review": true,
+              "approved_to_done": true,
+              "approved_to_cancelled": true,
+              "done_to_draft": true,
+              "cancelled_to_draft": true
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "quality": {
+              "read": true,
+              "assess": true
+            },
+            "research_decisions": {
+              "read": true,
+              "append": true
+            },
+            "knowledge": {
+              "read": true,
+              "create": true,
+              "delete": true
+            },
+            "specs_derive": true,
+            "versions_read": true,
+            "history_read": true
+          },
+          "spec": {
+            "entity": {
+              "read": true,
+              "create": true,
+              "edit_fields": true,
+              "edit_coverage_flags": true,
+              "assign": true,
+              "label": true,
+              "link_card": true,
+              "manage_dependencies": true,
+              "archive": true,
+              "restore": true,
+              "delete": true
+            },
+            "move": {
+              "draft_to_review": true,
+              "draft_to_cancelled": true,
+              "review_to_draft": true,
+              "review_to_approved": true,
+              "review_to_cancelled": true,
+              "approved_to_review": true,
+              "approved_to_validated": false,
+              "approved_to_draft": false,
+              "approved_to_cancelled": true,
+              "validated_to_approved": false,
+              "validated_to_in_progress": false,
+              "validated_to_draft": false,
+              "validated_to_cancelled": true,
+              "in_progress_to_validated": false,
+              "in_progress_to_draft": false,
+              "in_progress_to_done": false,
+              "in_progress_to_cancelled": true,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": true,
+              "review": true,
+              "approved": true,
+              "validated": true,
+              "in_progress": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": true,
+              "answer": true,
+              "delete": false
+            },
+            "tests": {
+              "read": true,
+              "create": true,
+              "execute": true,
+              "edit": true,
+              "delete": true,
+              "update_status": true
+            },
+            "rules": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "contracts": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true
+            },
+            "integration_requirements": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "link_task": true
+            },
+            "observability_requirements": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "link_task": true
+            },
+            "structured_entity": {
+              "functional_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "business_rule": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "technical_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "decision": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "acceptance_criterion": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "api_contract": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "integration_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "observability_requirement": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "supersede": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true
+              },
+              "project_structure_node": {
+                "create": true,
+                "update": true,
+                "revoke": true,
+                "restore": true,
+                "reorder": true,
+                "link_task": true,
+                "unlink_task": true,
+                "link_test": true,
+                "unlink_test": true,
+                "link_evidence": true,
+                "unlink_evidence": true
+              }
+            },
+            "mockups": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "annotate": true
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "checklist": {
+              "read": true,
+              "execute": true
+            },
+            "knowledge": {
+              "read": true,
+              "create": true,
+              "delete": true
+            },
+            "evaluations": {
+              "read": true,
+              "submit": false,
+              "delete": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "cards_derive": true,
+            "history_read": true
+          },
+          "test_scenario": {
+            "move": {
+              "draft_to_ready": true,
+              "draft_to_automated": true,
+              "draft_to_passed": true,
+              "draft_to_failed": true,
+              "ready_to_draft": true,
+              "ready_to_automated": true,
+              "ready_to_passed": true,
+              "ready_to_failed": true,
+              "automated_to_ready": true,
+              "automated_to_passed": true,
+              "failed_to_ready": true,
+              "failed_to_passed": true,
+              "passed_to_ready": true
+            },
+            "interact_in": {
+              "draft": true,
+              "ready": true,
+              "automated": true,
+              "passed": true,
+              "failed": true
+            }
+          },
+          "card": {
+            "entity": {
+              "read": true,
+              "context_read": true,
+              "create": true,
+              "create_test": true,
+              "edit_fields": true,
+              "edit_bug_fields": false,
+              "assign": true,
+              "label": true,
+              "link_spec": true,
+              "link_tests": true,
+              "manage_dependencies": true,
+              "delete": false
+            },
+            "copy_from_spec": {
+              "mockups": true,
+              "knowledge": true,
+              "qa": true,
+              "architecture": true
+            },
+            "link_to": {
+              "scenario": true,
+              "tr": true,
+              "rule": true,
+              "contract": true,
+              "ir": true,
+              "or": true
+            },
+            "move": {
+              "not_started_to_in_progress": false,
+              "not_started_to_cancelled": false,
+              "in_progress_to_not_started": false,
+              "in_progress_to_validation": false,
+              "in_progress_to_done": false,
+              "in_progress_to_on_hold": false,
+              "in_progress_to_cancelled": false,
+              "validation_to_in_progress": false,
+              "validation_to_done": false,
+              "validation_to_on_hold": false,
+              "validation_to_cancelled": false,
+              "on_hold_to_in_progress": false,
+              "on_hold_to_cancelled": false,
+              "done_to_in_progress": false,
+              "rejected_to_in_progress": false,
+              "cancelled_to_not_started": false,
+              "not_started_to_started": false,
+              "started_to_not_started": false,
+              "started_to_in_progress": false,
+              "started_to_validation": false,
+              "started_to_on_hold": false,
+              "started_to_cancelled": false,
+              "in_progress_to_started": false,
+              "on_hold_to_started": false
+            },
+            "interact_in": {
+              "not_started": true,
+              "started": false,
+              "in_progress": false,
+              "validation": false,
+              "rejected": false,
+              "on_hold": false,
+              "done": false,
+              "cancelled": false
+            },
+            "validation": {
+              "submit": false,
+              "read": true,
+              "delete": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "answer": false,
+              "delete": false
+            },
+            "comments": {
+              "read": true,
+              "create": true,
+              "create_choice": false,
+              "respond_choice": false,
+              "get_responses": false,
+              "edit": false,
+              "delete": false
+            },
+            "attachments": {
+              "read": true,
+              "upload": false,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": true,
+              "edit": true,
+              "delete": true,
+              "import": true,
+              "render": true
+            },
+            "tests": {
+              "read": true,
+              "link": false,
+              "update_status": false
+            },
+            "conclusion": {
+              "read": false,
+              "write": false
+            },
+            "activity_read": true
+          },
+          "code_traceability": {
+            "investigation": {
+              "start": false,
+              "read": true,
+              "receipt_submit": false,
+              "revoke": true
+            },
+            "evidence": {
+              "read": true,
+              "submit": false,
+              "supersede": false,
+              "revoke": true
+            },
+            "spec_link": {
+              "create": true,
+              "delete": true,
+              "set_disposition": true,
+              "rebase": true
+            },
+            "target": {
+              "read": true,
+              "suggest": false,
+              "create": true,
+              "edit": true,
+              "resolution_submit": false,
+              "execution_submit": false
+            },
+            "overlap": {
+              "read": true,
+              "acknowledge": true
+            },
+            "waiver": {
+              "create": true,
+              "clear": true
+            }
+          },
+          "kg": {
+            "query": {
+              "decision_history": true,
+              "related_context": true,
+              "supersedence_chain": true,
+              "contradictions": true,
+              "similar_decisions": true,
+              "constraint_explain": true,
+              "alternatives": true,
+              "learning_from_bugs": true,
+              "global": true
+            },
+            "power": {
+              "cypher": true,
+              "natural": true,
+              "schema_info": true
+            },
+            "session": {
+              "begin": true,
+              "add_node": true,
+              "add_edge": true,
+              "get_similar": true,
+              "propose": true,
+              "commit": true,
+              "abort": true
+            },
+            "operations": {
+              "health": {
+                "read": false
+              },
+              "cognitive": {
+                "read": false,
+                "skip": false,
+                "clear": false
+              },
+              "audit": {
+                "read": false
+              },
+              "board": {
+                "erase": false
+              }
+            },
+            "admin": {
+              "wipe_board": false,
+              "settings_write": true,
+              "settings_read": true,
+              "historical_consolidation": true
+            }
+          }
+        },
+        "owner_review_required": false,
+        "review_reason": null,
+        "created_at": "2026-11-30T04:51:59",
+        "updated_at": "2026-11-30T04:51:59"
+      },
+      {
+        "id": "f6c5403c-78dd-48f6-8a23-0d6aaa54ec2d",
+        "owner_id": null,
+        "name": "Validator",
+        "description": "Exclusive gate-holder. Submits spec/task validations and evaluations; Task Validation routes cards internally to Done or Rejected. Never moves Rejected cards manually.",
+        "is_builtin": true,
+        "base_preset_id": null,
+        "flags": {
+          "board": {
+            "read": true,
+            "activity_read": true,
+            "analytics_read": false,
+            "mentions_read": true,
+            "mentions_mark_seen": true,
+            "admin": {
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "share": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "revoke": false,
+              "leave": false
+            }
+          },
+          "agent": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "api_key": {
+              "rotate": false
+            },
+            "board_access": {
+              "read": false,
+              "grant": false,
+              "edit": false,
+              "revoke": false
+            }
+          },
+          "permission_preset": {
+            "entity": {
+              "read": false,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "clone": false,
+            "import": false,
+            "export": false
+          },
+          "default_board_config": {
+            "read": true,
+            "diff_read": true,
+            "candidates_read": true,
+            "export": true,
+            "create": false,
+            "activate": false,
+            "deactivate": false,
+            "import": false,
+            "set_design_system": false,
+            "guidelines": {
+              "edit": false
+            }
+          },
+          "design_system": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "import": false,
+            "export": true,
+            "board_link": {
+              "read": true,
+              "create": false,
+              "delete": false
+            }
+          },
+          "metrics": {
+            "local": {
+              "summary": {
+                "read": true
+              },
+              "events": {
+                "create": false
+              },
+              "export": false,
+              "purge": false
+            },
+            "publish_health": {
+              "read": true
+            },
+            "settings": {
+              "edit": false
+            }
+          },
+          "readiness": {
+            "requeue": false
+          },
+          "amendment": {
+            "revision": {
+              "read": true,
+              "create": false,
+              "associate": false,
+              "transition": false
+            },
+            "coverage": {
+              "confirm": true
+            }
+          },
+          "profile": {
+            "update": true
+          },
+          "guidelines": {
+            "read": true,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "link": false,
+            "unlink": false,
+            "revisions": {
+              "read": true,
+              "create": false,
+              "retire": false
+            },
+            "metrics": {
+              "author": false
+            },
+            "impact": {
+              "preview": true
+            },
+            "adoption": {
+              "manage": false
+            },
+            "assessments": {
+              "read": true,
+              "record": true
+            },
+            "waiver": {
+              "read": true,
+              "request": false,
+              "review": true,
+              "revoke": false,
+              "revalidate": true
+            }
+          },
+          "story": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_triage": false,
+              "draft_to_ready": false,
+              "triage_to_draft": false,
+              "triage_to_ready": false,
+              "ready_to_triage": false
+            },
+            "interact_in": {
+              "draft": false,
+              "triage": false,
+              "ready": false,
+              "converted": false,
+              "archived": false
+            },
+            "links": {
+              "ideation": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "conversion": {
+              "to_ideation": false
+            },
+            "history_read": true
+          },
+          "topic": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "archive": false,
+              "restore": false,
+              "merge": false,
+              "delete": false
+            }
+          },
+          "ideation": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "evaluate": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_evaluating": false,
+              "approved_to_cancelled": false,
+              "evaluating_to_approved": false,
+              "evaluating_to_done": false,
+              "evaluating_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": false,
+              "evaluating": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": true,
+            "history_read": true
+          },
+          "refinement": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "assign": false,
+              "label": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_done": false,
+              "approved_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": true,
+              "approved": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": true,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": false
+            },
+            "research_decisions": {
+              "read": true,
+              "append": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "specs_derive": false,
+            "versions_read": true,
+            "history_read": true
+          },
+          "spec": {
+            "entity": {
+              "read": true,
+              "create": false,
+              "edit_fields": false,
+              "edit_coverage_flags": false,
+              "assign": false,
+              "label": false,
+              "link_card": false,
+              "manage_dependencies": false,
+              "archive": false,
+              "restore": false,
+              "delete": false
+            },
+            "move": {
+              "draft_to_review": false,
+              "draft_to_cancelled": false,
+              "review_to_draft": false,
+              "review_to_approved": false,
+              "review_to_cancelled": false,
+              "approved_to_review": false,
+              "approved_to_validated": true,
+              "approved_to_draft": true,
+              "approved_to_cancelled": false,
+              "validated_to_approved": false,
+              "validated_to_in_progress": true,
+              "validated_to_draft": true,
+              "validated_to_cancelled": false,
+              "in_progress_to_validated": false,
+              "in_progress_to_draft": false,
+              "in_progress_to_done": true,
+              "in_progress_to_cancelled": false,
+              "done_to_draft": false,
+              "cancelled_to_draft": false
+            },
+            "interact_in": {
+              "draft": false,
+              "review": false,
+              "approved": true,
+              "validated": true,
+              "in_progress": true,
+              "done": false,
+              "cancelled": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "ask_choice": false,
+              "answer": true,
+              "delete": false
+            },
+            "tests": {
+              "read": true,
+              "create": false,
+              "execute": false,
+              "edit": false,
+              "delete": false,
+              "update_status": false
+            },
+            "rules": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "contracts": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false
+            },
+            "integration_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": false
+            },
+            "observability_requirements": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "link_task": false
+            },
+            "structured_entity": {
+              "functional_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "business_rule": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "technical_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "decision": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "acceptance_criterion": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "api_contract": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "integration_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "observability_requirement": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "supersede": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false
+              },
+              "project_structure_node": {
+                "create": false,
+                "update": false,
+                "revoke": false,
+                "restore": false,
+                "reorder": false,
+                "link_task": false,
+                "unlink_task": false,
+                "link_test": false,
+                "unlink_test": false,
+                "link_evidence": false,
+                "unlink_evidence": false
+              }
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "quality": {
+              "read": true,
+              "assess": true
+            },
+            "checklist": {
+              "read": true,
+              "execute": false
+            },
+            "knowledge": {
+              "read": true,
+              "create": false,
+              "delete": false
+            },
+            "evaluations": {
+              "read": true,
+              "submit": true,
+              "delete": false
+            },
+            "validation": {
+              "submit": true,
+              "read": true,
+              "delete": false
+            },
+            "cards_derive": false,
+            "history_read": true
+          },
+          "test_scenario": {
+            "move": {
+              "draft_to_ready": false,
+              "draft_to_automated": false,
+              "draft_to_passed": false,
+              "draft_to_failed": false,
+              "ready_to_draft": false,
+              "ready_to_automated": false,
+              "ready_to_passed": false,
+              "ready_to_failed": false,
+              "automated_to_ready": false,
+              "automated_to_passed": false,
+              "failed_to_ready": false,
+              "failed_to_passed": false,
+              "passed_to_ready": false
+            },
+            "interact_in": {
+              "draft": false,
+              "ready": false,
+              "automated": false,
+              "passed": false,
+              "failed": false
+            }
+          },
+          "card": {
+            "entity": {
+              "read": true,
+              "context_read": true,
+              "create": false,
+              "create_test": false,
+              "edit_fields": false,
+              "edit_bug_fields": false,
+              "assign": false,
+              "label": false,
+              "link_spec": false,
+              "link_tests": false,
+              "manage_dependencies": false,
+              "delete": false
+            },
+            "copy_from_spec": {
+              "mockups": false,
+              "knowledge": false,
+              "qa": false,
+              "architecture": false
+            },
+            "link_to": {
+              "scenario": false,
+              "tr": false,
+              "rule": false,
+              "contract": false,
+              "ir": false,
+              "or": false
+            },
+            "move": {
+              "not_started_to_in_progress": false,
+              "not_started_to_cancelled": false,
+              "in_progress_to_not_started": false,
+              "in_progress_to_validation": false,
+              "in_progress_to_done": false,
+              "in_progress_to_on_hold": false,
+              "in_progress_to_cancelled": false,
+              "validation_to_in_progress": true,
+              "validation_to_done": true,
+              "validation_to_on_hold": false,
+              "validation_to_cancelled": false,
+              "on_hold_to_in_progress": false,
+              "on_hold_to_cancelled": false,
+              "done_to_in_progress": false,
+              "rejected_to_in_progress": false,
+              "cancelled_to_not_started": false,
+              "not_started_to_started": false,
+              "started_to_not_started": false,
+              "started_to_in_progress": false,
+              "started_to_validation": false,
+              "started_to_on_hold": false,
+              "started_to_cancelled": false,
+              "in_progress_to_started": false,
+              "on_hold_to_started": false
+            },
+            "interact_in": {
+              "not_started": false,
+              "started": false,
+              "in_progress": false,
+              "validation": true,
+              "rejected": false,
+              "on_hold": false,
+              "done": false,
+              "cancelled": false
+            },
+            "validation": {
+              "submit": true,
+              "read": true,
+              "delete": false
+            },
+            "qa": {
+              "read": true,
+              "ask": true,
+              "answer": true,
+              "delete": false
+            },
+            "comments": {
+              "read": true,
+              "create": true,
+              "create_choice": false,
+              "respond_choice": false,
+              "get_responses": false,
+              "edit": false,
+              "delete": false
+            },
+            "attachments": {
+              "read": true,
+              "upload": false,
+              "delete": false
+            },
+            "mockups": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "annotate": false
+            },
+            "architecture": {
+              "read": true,
+              "create": false,
+              "edit": false,
+              "delete": false,
+              "import": false,
+              "render": false
+            },
+            "tests": {
+              "read": true,
+              "link": false,
+              "update_status": false
+            },
+            "conclusion": {
+              "read": true,
+              "write": false
+            },
+            "activity_read": true
+          },
+          "code_traceability": {
+            "investigation": {
+              "start": false,
+              "read": true,
+              "receipt_submit": false,
+              "revoke": false
+            },
+            "evidence": {
+              "read": true,
+              "submit": false,
+              "supersede": false,
+              "revoke": false
+            },
+            "spec_link": {
+              "create": false,
+              "delete": false,
+              "set_disposition": false,
+              "rebase": false
+            },
+            "target": {
+              "read": true,
+              "suggest": false,
+              "create": false,
+              "edit": false,
+              "resolution_submit": false,
+              "execution_submit": false
+            },
+            "overlap": {
+              "read": true,
+              "acknowledge": false
+            },
+            "waiver": {
+              "create": false,
+              "clear": false
+            }
+          },
+          "kg": {
+            "query": {
+              "decision_history": true,
+              "related_context": true,
+              "supersedence_chain": true,
+              "contradictions": true,
+              "similar_decisions": true,
+              "constraint_explain": true,
+              "alternatives": true,
+              "learning_from_bugs": true,
+              "global": true
+            },
+            "power": {
+              "cypher": true,
+              "natural": true,
+              "schema_info": true
+            },
+            "session": {
+              "begin": true,
+              "add_node": true,
+              "add_edge": true,
+              "get_similar": true,
+              "propose": true,
+              "commit": true,
+              "abort": true
+            },
+            "operations": {
+              "health": {
+                "read": false
+              },
+              "cognitive": {
+                "read": false,
+                "skip": false,
+                "clear": false
+              },
+              "audit": {
+                "read": false
+              },
+              "board": {
+                "erase": false
+              }
+            },
+            "admin": {
+              "wipe_board": false,
+              "settings_write": false,
+              "settings_read": true,
+              "historical_consolidation": false
+            }
+          }
+        },
+        "owner_review_required": false,
+        "review_reason": null,
+        "created_at": "2026-11-30T04:51:59",
+        "updated_at": "2026-11-30T04:51:59"
+      }
+    ]
+  },
+  "agent.list.work.initial": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": []
+  },
+  "agent.list.board_missing": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "agent.create.primary": {
+    "method": "POST",
+    "route": "/api/v1/agents",
+    "status": 201,
+    "body": {
+      "agent": {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary",
+        "description": "Disposable operator fixture",
+        "objective": null,
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      },
+      "reveal_once_secret": "<issued credential>",
+      "message": null
+    }
+  },
+  "agent.create.disposable": {
+    "method": "POST",
+    "route": "/api/v1/agents",
+    "status": 201,
+    "body": {
+      "agent": {
+        "id": "809472d0-fd67-4ba8-976b-63ed4199f9e5",
+        "name": "Agent disposable",
+        "description": "Disposable operator fixture",
+        "objective": null,
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      },
+      "reveal_once_secret": "<issued credential>",
+      "message": null
+    }
+  },
+  "agent.list.catalog": {
+    "method": "GET",
+    "route": "/api/v1/agents",
+    "status": 200,
+    "body": [
+      {
+        "id": "611191a7-dcc4-4ab1-8e53-238972cfc056",
+        "name": "Local Agent",
+        "description": "Default agent for local MCP integration",
+        "objective": "Assist the local user with board operations",
+        "is_active": true,
+        "preset_id": null,
+        "permission_flags": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:52:01",
+        "last_used_at": null
+      },
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary",
+        "description": "Disposable operator fixture",
+        "objective": null,
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      },
+      {
+        "id": "809472d0-fd67-4ba8-976b-63ed4199f9e5",
+        "name": "Agent disposable",
+        "description": "Disposable operator fixture",
+        "objective": null,
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.get.created": {
+    "method": "GET",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 200,
+    "body": {
+      "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "name": "Agent primary",
+      "description": "Disposable operator fixture",
+      "objective": null,
+      "is_active": true,
+      "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+      "permission_flags": {
+        "board": {
+          "analytics_read": false
+        }
+      },
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:53:52",
+      "last_used_at": null
+    }
+  },
+  "agent.get.missing": {
+    "method": "GET",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 404,
+    "body": {
+      "detail": "Agent not found"
+    }
+  },
+  "agent.update.nonboolean": {
+    "method": "PATCH",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "permission_flags"
+          ],
+          "msg": "Value error, permission flag 'board.read' must be boolean",
+          "input": {
+            "board": {
+              "read": "true"
+            }
+          },
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  },
+  "agent.update.profile": {
+    "method": "PATCH",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 200,
+    "body": {
+      "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "name": "Agent primary edited",
+      "description": "Updated locally",
+      "objective": "Validate isolated changes",
+      "is_active": true,
+      "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+      "permission_flags": {
+        "board": {
+          "analytics_read": false
+        }
+      },
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:53:52",
+      "last_used_at": null
+    }
+  },
+  "agent.update.missing": {
+    "method": "PATCH",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 404,
+    "body": {
+      "detail": "Agent not found"
+    }
+  },
+  "grant.primary_work": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 201,
+    "body": {
+      "id": "70448907-3334-4430-aa86-ffba15949966",
+      "agent_id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "granted_by": "local-user",
+      "granted_at": "2026-11-30T04:53:52",
+      "permission_overrides": null
+    }
+  },
+  "grant.primary_control": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 201,
+    "body": {
+      "id": "0a9506d2-5e04-4c3f-92bb-e0600c5800b3",
+      "agent_id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "board_id": "4d930768-ca0e-4587-b267-c57dc5d50a8c",
+      "granted_by": "local-user",
+      "granted_at": "2026-11-30T04:53:52",
+      "permission_overrides": null
+    }
+  },
+  "grant.disposable_work": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 201,
+    "body": {
+      "id": "1a14390d-5f1e-4a40-9f03-077a438f1aaf",
+      "agent_id": "809472d0-fd67-4ba8-976b-63ed4199f9e5",
+      "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "granted_by": "local-user",
+      "granted_at": "2026-11-30T04:53:52",
+      "permission_overrides": null
+    }
+  },
+  "grant.duplicate": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 409,
+    "body": {
+      "detail": "Access already granted"
+    }
+  },
+  "grant.missing_board": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "grant.missing_agent": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 404,
+    "body": {
+      "detail": "Agent not found"
+    }
+  },
+  "grant.patch": {
+    "method": "PATCH",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 200,
+    "body": {
+      "id": "70448907-3334-4430-aa86-ffba15949966",
+      "agent_id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "granted_by": "local-user",
+      "granted_at": "2026-11-30T04:53:52",
+      "permission_overrides": {
+        "board": {
+          "analytics_read": false
+        }
+      }
+    }
+  },
+  "grant.patch.invalid": {
+    "method": "PATCH",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "permission_overrides"
+          ],
+          "msg": "Value error, permission flag 'board.read' must be boolean",
+          "input": {
+            "board": {
+              "read": "false"
+            }
+          },
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  },
+  "agent.list.work.overridden": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": [
+      {
+        "id": "809472d0-fd67-4ba8-976b-63ed4199f9e5",
+        "name": "Agent disposable",
+        "description": "Disposable operator fixture",
+        "objective": null,
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "permission_overrides": null,
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      },
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "permission_overrides": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.list.control.unmodified": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": [
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "permission_overrides": null,
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.rotate": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/regenerate-key",
+    "status": 200,
+    "body": {
+      "agent": {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      },
+      "reveal_once_secret": "<issued credential>",
+      "message": "API key regenerated"
+    }
+  },
+  "agent.rotate.missing": {
+    "method": "POST",
+    "route": "/api/v1/agents/{agent_id}/regenerate-key",
+    "status": 404,
+    "body": {
+      "detail": "Agent not found"
+    }
+  },
+  "agent.delete.disposable": {
+    "method": "DELETE",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 204,
+    "body": null
+  },
+  "agent.delete.already_missing": {
+    "method": "DELETE",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 404,
+    "body": {
+      "detail": "Agent not found"
+    }
+  },
+  "agent.list.work.after_delete": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": [
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "permission_overrides": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.list.catalog.final": {
+    "method": "GET",
+    "route": "/api/v1/agents",
+    "status": 200,
+    "body": [
+      {
+        "id": "611191a7-dcc4-4ab1-8e53-238972cfc056",
+        "name": "Local Agent",
+        "description": "Default agent for local MCP integration",
+        "objective": "Assist the local user with board operations",
+        "is_active": true,
+        "preset_id": null,
+        "permission_flags": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:52:01",
+        "last_used_at": null
+      },
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "grant.revoke.control": {
+    "method": "DELETE",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 204,
+    "body": null
+  },
+  "grant.revoke.already_missing": {
+    "method": "DELETE",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 404,
+    "body": {
+      "detail": "Access not found"
+    }
+  },
+  "grant.patch.revoked": {
+    "method": "PATCH",
+    "route": "/api/v1/agents/{agent_id}/boards/{board_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board access not found"
+    }
+  },
+  "agent.list.control.final": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": []
+  },
+  "agent.list.work.final": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": [
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "permission_overrides": {
+          "board": {
+            "analytics_read": false
+          }
+        },
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.get.final": {
+    "method": "GET",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 200,
+    "body": {
+      "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "name": "Agent primary edited",
+      "description": "Updated locally",
+      "objective": "Validate isolated changes",
+      "is_active": true,
+      "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+      "permission_flags": {
+        "board": {
+          "analytics_read": false
+        }
+      },
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:53:52",
+      "last_used_at": null
+    }
+  },
+  "shares.list.empty": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/shares",
+    "status": 200,
+    "body": []
+  },
+  "shares.create": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/shares",
+    "status": 201,
+    "body": {
+      "id": "75188b07-60f5-4943-a503-eb0916813b88",
+      "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "user_id": "fixture-reviewer",
+      "realm_id": "local",
+      "permission": "viewer",
+      "shared_by": "local-user",
+      "created_at": "2026-11-30T04:53:53"
+    }
+  },
+  "shares.create.peer": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/shares",
+    "status": 201,
+    "body": {
+      "id": "57b501cc-ac14-481e-8b5f-23d4148735be",
+      "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "user_id": "fixture-reader",
+      "realm_id": "local",
+      "permission": "viewer",
+      "shared_by": "local-user",
+      "created_at": "2026-11-30T04:53:53"
+    }
+  },
+  "shares.update": {
+    "method": "PATCH",
+    "route": "/api/v1/boards/{board_id}/shares/{share_id}",
+    "status": 200,
+    "body": {
+      "id": "75188b07-60f5-4943-a503-eb0916813b88",
+      "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+      "user_id": "fixture-reviewer",
+      "realm_id": "local",
+      "permission": "editor",
+      "shared_by": "local-user",
+      "created_at": "2026-11-30T04:53:53"
+    }
+  },
+  "shares.update.foreign": {
+    "method": "PATCH",
+    "route": "/api/v1/boards/{board_id}/shares/{share_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board or share not found"
+    }
+  },
+  "shares.revoke.foreign": {
+    "method": "DELETE",
+    "route": "/api/v1/boards/{board_id}/shares/{share_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board or share not found"
+    }
+  },
+  "shares.update.invalid": {
+    "method": "PATCH",
+    "route": "/api/v1/boards/{board_id}/shares/{share_id}",
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "string_pattern_mismatch",
+          "loc": [
+            "body",
+            "permission"
+          ],
+          "msg": "String should match pattern '^(viewer|editor|admin)$'",
+          "input": "unknown",
+          "ctx": {
+            "pattern": "^(viewer|editor|admin)$"
+          }
+        }
+      ]
+    }
+  },
+  "shares.revoke.peer": {
+    "method": "DELETE",
+    "route": "/api/v1/boards/{board_id}/shares/{share_id}",
+    "status": 204,
+    "body": null
+  },
+  "shares.revoke.missing": {
+    "method": "DELETE",
+    "route": "/api/v1/boards/{board_id}/shares/{share_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board or share not found"
+    }
+  },
+  "shares.list.final": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/shares",
+    "status": 200,
+    "body": [
+      {
+        "id": "75188b07-60f5-4943-a503-eb0916813b88",
+        "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+        "user_id": "fixture-reviewer",
+        "realm_id": "local",
+        "permission": "editor",
+        "shared_by": "local-user",
+        "created_at": "2026-11-30T04:53:53"
+      }
+    ]
+  },
+  "shares.list.control": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/shares",
+    "status": 200,
+    "body": []
+  },
+  "board.delete.control": {
+    "method": "DELETE",
+    "route": "/api/v1/boards/{board_id}",
+    "status": 204,
+    "body": null
+  },
+  "board.delete.missing": {
+    "method": "DELETE",
+    "route": "/api/v1/boards/{board_id}",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "board.list.final": {
+    "method": "GET",
+    "route": "/api/v1/boards",
+    "status": 200,
+    "body": [
+      {
+        "id": "2c11c50f-8024-4862-9374-492121a6eab7",
+        "name": "R5 complete work",
+        "description": "Temporary native governance fixture",
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "enforce",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "created_at": "2026-11-30T04:53:13",
+        "updated_at": "2026-11-30T04:53:13"
+      },
+      {
+        "id": "d933c20b-9d40-48b0-800c-bab4305ef065",
+        "name": "My Board",
+        "description": "Default board for the community edition",
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": true,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "off",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "created_at": "2026-11-30T04:52:01",
+        "updated_at": "2026-11-30T04:52:01"
+      }
+    ]
+  },
+  "agent.list.catalog.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/agents",
+    "status": 200,
+    "body": [
+      {
+        "id": "611191a7-dcc4-4ab1-8e53-238972cfc056",
+        "name": "Local Agent",
+        "description": "Default agent for local MCP integration",
+        "objective": "Assist the local user with board operations",
+        "is_active": true,
+        "preset_id": null,
+        "permission_flags": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:52:01",
+        "last_used_at": null
+      },
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          },
+          "card": {
+            "move": {
+              "in_progress_to_not_started": true
+            }
+          }
+        },
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.list.work.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/agents/board/{board_id}",
+    "status": 200,
+    "body": [
+      {
+        "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+        "name": "Agent primary edited",
+        "description": "Updated locally",
+        "objective": "Validate isolated changes",
+        "is_active": true,
+        "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+        "permission_flags": {
+          "board": {
+            "analytics_read": false
+          },
+          "card": {
+            "move": {
+              "in_progress_to_not_started": true
+            }
+          }
+        },
+        "permission_overrides": {
+          "board": {
+            "analytics_read": false
+          },
+          "card": {
+            "move": {
+              "in_progress_to_not_started": false
+            }
+          }
+        },
+        "created_at": "2026-11-30T04:53:52",
+        "last_used_at": null
+      }
+    ]
+  },
+  "agent.get.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/agents/{agent_id}",
+    "status": 200,
+    "body": {
+      "id": "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac",
+      "name": "Agent primary edited",
+      "description": "Updated locally",
+      "objective": "Validate isolated changes",
+      "is_active": true,
+      "preset_id": "42494467-152d-439a-8a94-5601a52a89cb",
+      "permission_flags": {
+        "board": {
+          "analytics_read": false
+        },
+        "card": {
+          "move": {
+            "in_progress_to_not_started": true
+          }
+        }
+      },
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:53:52",
+      "last_used_at": null
+    }
+  },
+  "shares.list.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/shares",
+    "status": 200,
+    "body": [
+      {
+        "id": "75188b07-60f5-4943-a503-eb0916813b88",
+        "board_id": "2c11c50f-8024-4862-9374-492121a6eab7",
+        "user_id": "fixture-reviewer",
+        "realm_id": "local",
+        "permission": "editor",
+        "shared_by": "local-user",
+        "created_at": "2026-11-30T04:53:53"
+      }
+    ]
+  },
+  "board.list.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards",
+    "status": 200,
+    "body": [
+      {
+        "id": "2c11c50f-8024-4862-9374-492121a6eab7",
+        "name": "R5 complete work",
+        "description": "Temporary native governance fixture",
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "enforce",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "created_at": "2026-11-30T04:53:13",
+        "updated_at": "2026-11-30T04:53:13"
+      },
+      {
+        "id": "d933c20b-9d40-48b0-800c-bab4305ef065",
+        "name": "My Board",
+        "description": "Default board for the community edition",
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": true,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "off",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "created_at": "2026-11-30T04:52:01",
+        "updated_at": "2026-11-30T04:52:01"
+      }
+    ]
+  }
+}
