@@ -241,5 +241,93 @@
         "sha256": "ac7aff59318d6d5477ced598fd93a87a2dc39af228bf37c57691e35a54a50cad"
       }
     ]
+  },
+  "paired_receipt_replay": {
+    "scope": "Installed editions on new disposable stores. Native Board binding edits, frozen Spec edition gates, and a passing Checklist receipt.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "installations": {
+      "tagged": {
+        "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "lite": {
+        "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      }
+    },
+    "runners": {
+      "baseline": {
+        "path": "inventory/evidence/paired-checklist-receipt/paired-checklist-approved.py",
+        "sha256": "c27e6a2bf63a87bba0c2c88c1f3f8d5cc06051149f1edb2c96f1925ad17cc2a4"
+      },
+      "lite": {
+        "path": "inventory/evidence/paired-checklist-receipt/paired-checklist.py",
+        "sha256": "b42e2b294081b3a738107b888c019163d90dd1e68cbcb0421a2ea8497780735f"
+      }
+    },
+    "entry_status_by_edition": {
+      "baseline": "approved",
+      "lite": "review"
+    },
+    "editions": {
+      "baseline": {
+        "before": {
+          "path": "inventory/evidence/paired-checklist-receipt/baseline-before.json",
+          "sha256": "5dd1ee911c866d2177b9986925eacd46fbab46ac38596652615324638bfefbe4"
+        },
+        "after": {
+          "path": "inventory/evidence/paired-checklist-receipt/baseline-after.json",
+          "sha256": "208ba3a8e7a37b8ff3db25d2f5693430ee4f9a2de82c208d0eeea1152ebb9a78"
+        },
+        "terminal": {
+          "path": "inventory/evidence/paired-checklist-receipt/baseline.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      },
+      "lite": {
+        "before": {
+          "path": "inventory/evidence/paired-checklist-receipt/lite-before.json",
+          "sha256": "b329f07a076ad0f7b078d00d2988d9a05f8f4ff1c0e6848e0e172bc8e2adfc68"
+        },
+        "after": {
+          "path": "inventory/evidence/paired-checklist-receipt/lite-after.json",
+          "sha256": "42e46b901cee7fa155e790b2d01a7b3345a28538883da743a5dab9d97bdbf8eb"
+        },
+        "terminal": {
+          "path": "inventory/evidence/paired-checklist-receipt/lite.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "paired_outcome": {
+      "modes": {
+        "blocking": {
+          "allowed_without_receipt": false,
+          "reason": "checklist_receipt_required"
+        },
+        "advisory": {
+          "allowed_without_receipt": true,
+          "reason": "checklist_advisory"
+        },
+        "off": {
+          "allowed_without_receipt": true,
+          "reason": "checklist_off"
+        }
+      },
+      "receipt_items": [
+        "chk_scope_boundaries",
+        "chk_fr_value",
+        "chk_fr_ac_testable",
+        "chk_ac_measurable",
+        "chk_edge_failures",
+        "chk_dependencies_assumptions",
+        "chk_no_placeholders",
+        "chk_fr_tr_separation",
+        "chk_ids_traceability",
+        "chk_decisions_rationale"
+      ],
+      "reason_with_receipt": "checklist_satisfied",
+      "persisted_snapshots": 4
+    }
   }
 }

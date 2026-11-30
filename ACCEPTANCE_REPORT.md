@@ -6265,6 +6265,17 @@ original bindings, and a fresh Spec used the persisted Off mode. A read-only
 query of the disposable SQLite store matched all four edition snapshots and
 the edited and control Board histories. A16 remains partial for the other
 gate families.
+
+The paired installed replay exercised the native admission state in each
+edition. Community freezes the Checklist binding at Approved and Lite
+freezes it at Review under M03, M04, M08, R01 and A1-06. Both rejected
+an attempt to start the frozen Blocking Checklist against the Board's
+current Off binding with HTTP 409. A ten-item passing receipt satisfied
+the Blocking gate in each edition. After restart, the receipt remained
+current, the three admitted Specs retained their respective bindings,
+and a fresh Spec inherited Off. Read-only SQLite checks found four
+binding snapshots, one execution, one receipt and ten item results in
+each disposable store.
 [Installed Checklist mode and persistence evidence](inventory/r5-checklist-gate-board-settings-verification.json).
 
 ### Task Validation inheritance on the installed wheel

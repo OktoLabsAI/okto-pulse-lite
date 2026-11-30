@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 from lite_baseline_inventory import BASELINES, git, tree_files
 from lite_baseline_matrix import (
+    CHECKLIST_BOARD_EVIDENCE,
     QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_CONTROLS, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
     REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
     SPEC_VALIDATION_CYCLE_ROUTE,
@@ -383,6 +384,79 @@ def verify_board_settings_frontend(root, frontend):
     verify_file(root, frontend["log"])
 
 
+def checklist_receipt_summary(before, after):
+    frozen = before["frozen"]
+    modes = {"blocking": (False, "checklist_receipt_required"),
+             "advisory": (True, "checklist_advisory"), "off": (True, "checklist_off")}
+    require(before["original_stores_used"] is False and frozen.keys() == modes.keys()
+            and before["board"] != before["control"], "The Checklist replay used an unexpected Board or store")
+    for revision, (mode, (allowed, reason)) in enumerate(modes.items(), start=2):
+        state = frozen[mode]
+        gate = state["gate"]
+        require(state["binding"]["mode"] == mode and state["binding"]["expected_revision"] == revision
+                and state["subject"]["board_id"] == before["board"]
+                and (gate["mode"], gate["allowed"], gate["reason"]) == (mode, allowed, reason)
+                and state["current_receipt"] is None and state["currentness"] is None,
+                f"The frozen {mode} Checklist gate differs from its saved policy")
+    for label in ("initial", "untouched"):
+        binding = before[label]
+        require((binding["mode"], binding["expected_revision"]) == ("advisory", 1),
+                f"Unexpected {label} Checklist default")
+    require(before["persisted"] == frozen["off"]["binding"]
+            and before["stale"]["code"] == before["wrong_binding"]["code"] == "checklist_binding_conflict",
+            "The archived Checklist replay accepted a stale policy or mutable Board binding")
+    receipt = before["receipt"]
+    blocking = frozen["blocking"]
+    readback = before["readback"]
+    gate = readback["gate"]
+    spec_id = blocking["subject"]["spec_id"]
+    item_ids = before["template_item_ids"]
+    require(len(item_ids) == len(set(item_ids)) == len(receipt["results"]) == 10
+            and {item["item_id"]: (item["outcome"], item["anchor"]) for item in receipt["results"]} ==
+                {key: ("pass", f"spec://{spec_id}/{key}") for key in item_ids}
+            and (gate["mode"], gate["allowed"], gate["reason"]) == ("blocking", True, "checklist_satisfied")
+            and readback["binding"] == blocking["binding"] and readback["subject"] == blocking["subject"]
+            and readback["current_receipt"] == receipt and readback["currentness"] == {"current": True, "stale_reasons": []}
+            and receipt["binding_id"] == blocking["binding"]["digest"] and receipt["spec_id"] == spec_id
+            and receipt["head_revision"] == 1 and receipt["outcome"] == "pass" and receipt["blocking_satisfied"] is True
+            and before["submission"]["result_id"] == receipt["id"] and before["submission"]["status"] == "passed",
+            "The native Checklist receipt did not satisfy its frozen Blocking gate")
+    fresh = after["fresh"]
+    require(after["restored"] == {**frozen, "blocking": readback} and after["receipt"] == receipt
+            and fresh["binding"] == before["persisted"] and fresh["gate"] == frozen["off"]["gate"]
+            and fresh["current_receipt"] is None and after["sqlite_integrity"] == "ok"
+            and after["counts"] == {"checklist_validation_binding_snapshots": 4, "checklist_executions": 1,
+                                     "checklist_receipts": 1, "checklist_item_results": 10},
+            "Checklist bindings, receipt or item counts changed after restart")
+    return {"modes": {mode: {"allowed_without_receipt": allowed, "reason": reason}
+                      for mode, (allowed, reason) in modes.items()},
+            "receipt_items": item_ids, "reason_with_receipt": gate["reason"],
+            "persisted_snapshots": after["counts"]["checklist_validation_binding_snapshots"]}
+
+
+def verify_paired_checklist_receipt(root, replay):
+    installs = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    admission = {"baseline": "approved", "lite": "review"}
+    require(replay["source_commit"] == installs["source_commit"]
+            and replay["editions"].keys() == replay["runners"].keys() == admission.keys()
+            and replay["entry_status_by_edition"] == admission
+            and replay["installations"] == {role: edition["artifacts"]["installed.json"]
+                                             for role, edition in installs["editions"].items()},
+            "The Checklist receipt replay used unexpected installed editions")
+    for proof in (*replay["runners"].values(), *replay["installations"].values()):
+        verify_file(root, proof)
+    for role, files in replay["editions"].items():
+        require(verify_file(root, files["terminal"]).read_text().strip() == "0",
+                f"The {role} Checklist receipt replay did not finish")
+        before, after = (read_json(verify_file(root, files[label])) for label in ("before", "after"))
+        require(all(state["subject"]["status"] == admission[role]
+                    for state in (*before["frozen"].values(), after["fresh"])),
+                f"The {role} Checklist receipt skipped the native admission stage")
+        require(checklist_receipt_summary(before, after) == replay["paired_outcome"],
+                f"The {role} Checklist receipt observations changed")
+    return replay["paired_outcome"]
+
+
 def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     report = json.loads((root / REPORT).read_bytes())
     fields, contracts = gate_coverage(gates)
@@ -439,6 +513,9 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     impact_evidence = verify_impact_evidence_restart(root, gates, entries)
+    checklist_receipt = verify_paired_checklist_receipt(
+        root, read_json(root / CHECKLIST_BOARD_EVIDENCE)["paired_receipt_replay"],
+    )
     require(report["spec_delivery_policy"] == SPEC_DELIVERY_RESTART, "Missing the installed Spec delivery replay")
     spec_delivery = verify_spec_delivery_restart(root, gates, verify_artifacts=verify_artifacts)
     gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
@@ -452,6 +529,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "gate_fields_without_literal_service_mentions": without_literal_reference,
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
+            "spec_checklist_receipt_restart": checklist_receipt,
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
             "scenario_board_policies": scenario_policies,
