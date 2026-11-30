@@ -8479,6 +8479,9 @@ the Task to start with the persisted resolution even after the receipt
 expired. Both editions recorded one transition per Board. In Lite,
 `pulse_next` agreed with the REST preview on both blocked starts.
 The replay used disposable stores, and A16 remains partial.
+The fresh paired installations reproduced the saved settings, both
+refusals and both successful starts in each edition. The Lite capture
+also records the two matching MCP previews.
 [Installed Task receipt policy replay](inventory/r5-card-target-receipt-policy-restart.json).
 
 ### Task execution receipt at completion after restart

@@ -1,0 +1,67 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+      },
+      "package_members": 1485
+    }
+  ],
+  "original_stores_used": false,
+  "initial": {
+    "edited": {
+      "reason": null,
+      "move_http": null,
+      "status": "not_started",
+      "history": 0
+    },
+    "control": {
+      "reason": null,
+      "move_http": null,
+      "status": "not_started",
+      "history": 0
+    }
+  },
+  "edited_receipt_age_seconds": 61.000291,
+  "freshness": {
+    "edited": {
+      "reason": "code_investigation_receipt_expired",
+      "move_http": 409,
+      "status": "not_started",
+      "history": 0,
+      "mcp_preview_matches": true
+    },
+    "control": {
+      "reason": null,
+      "move_http": 200,
+      "status": "in_progress",
+      "history": 1
+    }
+  },
+  "trust": {
+    "reason": "code_investigation_trust_insufficient",
+    "move_http": 409,
+    "status": "not_started",
+    "history": 0,
+    "mcp_preview_matches": true
+  },
+  "resolution": {
+    "reason": null,
+    "move_http": 200,
+    "status": "in_progress",
+    "history": 1
+  },
+  "state": {
+    "edited": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    },
+    "control": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    }
+  }
+}

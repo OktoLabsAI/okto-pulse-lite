@@ -1,0 +1,72 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "package_members": 948
+    },
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      },
+      "package_members": 432
+    }
+  ],
+  "original_stores_used": false,
+  "initial": {
+    "edited": {
+      "reason": null,
+      "move_http": null,
+      "status": "not_started",
+      "history": 0
+    },
+    "control": {
+      "reason": null,
+      "move_http": null,
+      "status": "not_started",
+      "history": 0
+    }
+  },
+  "edited_receipt_age_seconds": 61.000215,
+  "freshness": {
+    "edited": {
+      "reason": "code_investigation_receipt_expired",
+      "move_http": 409,
+      "status": "not_started",
+      "history": 0
+    },
+    "control": {
+      "reason": null,
+      "move_http": 200,
+      "status": "in_progress",
+      "history": 1
+    }
+  },
+  "trust": {
+    "reason": "code_investigation_trust_insufficient",
+    "move_http": 409,
+    "status": "not_started",
+    "history": 0
+  },
+  "resolution": {
+    "reason": null,
+    "move_http": 200,
+    "status": "in_progress",
+    "history": 1
+  },
+  "state": {
+    "edited": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    },
+    "control": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    }
+  }
+}

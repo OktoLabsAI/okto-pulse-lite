@@ -91,38 +91,69 @@
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/replay.py",
+      "path": "inventory/evidence/card-target-receipt-policy-replay/historical/replay.py",
       "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/replay-composed.py",
+      "path": "inventory/evidence/code-attestor-policy-replay/historical/replay-composed.py",
       "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     }
   ],
   "editions": {
     "tagged": {
       "result": {
-        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/baseline-final/result.json",
-        "sha256": "bf16f452d05b73a1042589385aa45a9b3129a04c34707364125d88dc18119774"
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged-result.json",
+        "sha256": "975deb4fcfb0e466992b59a5d4c1803f40a63fe15d7218d36b7a1c9c3e8f4f4f"
       },
       "http": {
-        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/baseline-final/http.json",
-        "sha256": "f5877252bfea11c16bc1dbe5657a02d233ace2cbd1f076ec96336f672bbbb660"
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged-http.json",
+        "sha256": "7f09cccd4ffbb8bc8d3a7b0111f7f1d8092da2d4710ce86ecb4cdbfe48967ae7"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged.stdout",
+        "sha256": "bdb6b1c2056a21d50ab5ec819bab0bfef925f8f0351f4a373886f60e7bb00181"
       }
     },
     "lite": {
       "result": {
-        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/lite-final/result.json",
-        "sha256": "bcaeebc20feda9a6400302a5ca7a15917b4569367bd3cf88af43b2951d3640e2"
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite-result.json",
+        "sha256": "1054d0e9a314f7b04eed47ea0a138f1ae469a53aea566db54e91641cc55d98ac"
       },
       "http": {
-        "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/lite-final/http.json",
-        "sha256": "1e9af42836137d208077bce3702f4f080147301759f2bfa78f75b2fd3b9d17c5"
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite-http.json",
+        "sha256": "4bfcd9484d20e5734a3a8971c8e598cb00442b4d65cbb5d88d9178c38d6f37fe"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite.stdout",
+        "sha256": "181620ce889648fcec802cd660b84cc71f2313b3c0314735d6e993341f3a8f1c"
       }
     }
-  }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/local/replay.py",
+      "sha256": "357ac8b06f4caa4cd36c720d3d55e6a63630eba225db3a5465905988c7f7a11c"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/local/helper/replay-composed.py",
+      "sha256": "87960869b76327c1ab16555513a29c453227a890c0f8002ae8f72813bfbd7c8b"
+    }
+  ]
 }

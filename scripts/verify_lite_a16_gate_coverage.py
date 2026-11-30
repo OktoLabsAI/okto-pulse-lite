@@ -1525,9 +1525,14 @@ def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts)
                 "state": {name: {"moves": 1, "resolutions": 1, "receipts": 1} for name in ("edited", "control")}}
     require(replay["native_decisions"] == outcomes, "Missing the stored freshness, trust or resolution decisions")
     if verify_artifacts:
-        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+        verify_paired_package_archives(root, replay, lite_key="wheel")
+        for proof in (*replay["runners"], *replay.get("local_runners", ())):
             verify_file(root, proof)
         for edition, capture in replay["editions"].items():
+            if "terminal" in capture:
+                require(verify_file(root, capture["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"Installed Card receipt policy process failed in {edition}")
+                verify_file(root, capture["log"])
             result = read_json(verify_file(root, capture["result"]))
             packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
             require([item["proof"] for item in result["packages"]] == packages
