@@ -1545,6 +1545,22 @@
       "output/playwright/r5-tagged-graph-help-pair/lite/desktop-overview.png",
       "output/playwright/r5-tagged-graph-help-pair/lite/mobile-connection-types.png",
       "output/playwright/r5-tagged-graph-help-pair/lite/mobile-overview.png"
+    ],
+    "output/playwright/r5-receipt-keyboard-verified/lite": [
+      "output/playwright/r5-receipt-keyboard-verified/lite/revocation-1440.png",
+      "output/playwright/r5-receipt-keyboard-verified/lite/revocation-390.png"
+    ],
+    "output/playwright/r5-receipt-keyboard-verified/tagged": [
+      "output/playwright/r5-receipt-keyboard-verified/tagged/revocation-1440.png",
+      "output/playwright/r5-receipt-keyboard-verified/tagged/revocation-390.png"
+    ],
+    "output/playwright/r5-node-preview-viewport-pair/baseline": [
+      "output/playwright/r5-node-preview-viewport-pair/baseline/desktop-preview.png",
+      "output/playwright/r5-node-preview-viewport-pair/baseline/mobile-preview.png"
+    ],
+    "output/playwright/r5-node-preview-viewport-pair/lite": [
+      "output/playwright/r5-node-preview-viewport-pair/lite/desktop-preview.png",
+      "output/playwright/r5-node-preview-viewport-pair/lite/mobile-preview.png"
     ]
   },
   "screenshots": {
@@ -7322,6 +7338,46 @@
       "width": 390,
       "height": 844,
       "sha256": "11312a2897308a3e53fcb3e50530b3b5d02c97ff0369f8e9c8d0e026ebb75275"
+    },
+    "output/playwright/r5-receipt-keyboard-verified/lite/revocation-1440.png": {
+      "sha256": "e4b54eda4009aca5e104b4615b3e77b2daac3b7d4a87bfba701f4627bda8d4a5",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-receipt-keyboard-verified/lite/revocation-390.png": {
+      "sha256": "53e9b438e28c4a1015481d4031fd4e4609f6c592b514c77879abbcde01f370a2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-receipt-keyboard-verified/tagged/revocation-1440.png": {
+      "sha256": "6ea72e985d330ef2768c44d75743989eaa5a8999d6472cc2686a662148b747fe",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-receipt-keyboard-verified/tagged/revocation-390.png": {
+      "sha256": "c3eed523f152124444ddf778f4e080b04d58ba67ddf7655e86551e2432d71222",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-node-preview-viewport-pair/baseline/desktop-preview.png": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "ff2011aaa5d5b1b32369464f195f5be8d6e8f2e756f609c6a4f13c2d4c888f98"
+    },
+    "output/playwright/r5-node-preview-viewport-pair/baseline/mobile-preview.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "4e49689acddbf068f5a9feeda175a606b177a0816962fc8a8e0c5d1f9ea5e17c"
+    },
+    "output/playwright/r5-node-preview-viewport-pair/lite/desktop-preview.png": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "91360e9fbc2b79f2e5e32300e2bd11f5a737c541f3bf661501c4079eda2e6cd1"
+    },
+    "output/playwright/r5-node-preview-viewport-pair/lite/mobile-preview.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "443e35a1c526795ec341f737cd9aec622100186bc0911ad4b82a98fa779154ec"
     }
   }
 }

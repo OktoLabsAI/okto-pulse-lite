@@ -2395,14 +2395,17 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         baseline_folder = any(
             folder == "baseline" or folder.endswith("-baseline") for folder in relative.parts[2:-1]
         )
+        path_pointer = entry.get("path_pointer", "")
         tagged_capture = (
             relative.parent.name == "tag"
             and (
-                entry.get("path_pointer", "").startswith((
+                path_pointer.startswith((
                     "/screenshots/tag/", "/paired_browser/tag/screenshots/", "/paired_results/tag/screenshots/",
                 ))
                 or entry["sha256_pointer"] == "/captures/" + capture.replace("~", "~0").replace("/", "~1")
             )
+            or relative.parent.name == "tagged"
+            and path_pointer.startswith("/qualified_replay/editions/tagged/screenshots/")
         )
         if (not path.is_relative_to(root) or relative.parts[:2] != ("output", "playwright")
                 or not (baseline_folder or tagged_capture) or path.suffix != ".png"):

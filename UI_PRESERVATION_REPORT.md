@@ -1118,7 +1118,21 @@ exact receipt launcher on Escape. In both editions, opening and cancelling
 the revocation form moves focus to the document body. The comparison
 covered desktop and mobile on disposable stores. This inherited issue
 remains open under A62.
+[Tagged receipt at 1440 and 390 px](output/playwright/r5-receipt-keyboard-verified/tagged) ·
+[Lite receipt at 1440 and 390 px](output/playwright/r5-receipt-keyboard-verified/lite) ·
 [Browser evidence](inventory/r5-receipt-revocation-keyboard-verification.json).
+
+### Knowledge Graph node preview
+
+At 1440 × 900 and 390 × 844, clicking a synthetic Bug in Sigma opened the
+same preview text, confidence and relevance in both installed editions.
+Enter on Close cleared the selection. At 390 px, the preview title widened
+from 71 px to 294 px in Lite, and the pointer reached Zoom out. The tagged
+minimap covered that target. These observations exercise the responsive
+layout change around the retained preview renderer.
+[Tagged captures](output/playwright/r5-node-preview-viewport-pair/baseline) ·
+[Lite captures](output/playwright/r5-node-preview-viewport-pair/lite) ·
+[Browser evidence](inventory/r5-node-preview-viewport-pair.json).
 
 ### Board, Analytics and Knowledge Graph history
 

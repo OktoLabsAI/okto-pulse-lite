@@ -238,7 +238,7 @@
       "label": null,
       "declaration": "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28",
       "primary_capture": "output/playwright/r5-sigma-interactions/tag/sigma-node-preview.png",
-      "additional_capture_count": 0,
+      "additional_capture_count": 2,
       "roles": [
         "dialog"
       ],
@@ -268,7 +268,7 @@
       },
       "declaration": "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41",
       "primary_capture": "output/playwright/r5-code-evidence/baseline/investigation-receipt.png",
-      "additional_capture_count": 0,
+      "additional_capture_count": 2,
       "roles": [
         "dialog"
       ],
