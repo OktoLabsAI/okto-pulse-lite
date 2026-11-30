@@ -25,8 +25,8 @@
   "editions": {
     "tagged": {
       "browser_log": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/baseline/cancel-before.log",
-        "sha256": "31cdedfdb2c6841cfaaf7c4b1f58d10f9eb83ec61d50d193328a7278f773696f"
+        "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-cancel.stdout",
+        "sha256": "aeae3af4d538234ce506d9699cc6c2879c72ef4592dfa971b42ef3c0ecfcc6cd"
       },
       "observed": {
         "results": [
@@ -69,8 +69,8 @@
       },
       "screenshots": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-390-open.png",
-          "sha256": "12302ae42e318fb05f9b4be3ff5d576f76aeb217bc803aa544eb4d6fa4c3ec7b",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-390-open.png",
+          "sha256": "d98545409380ce861b639df13049f8f4fc1e11b5edbfb452bdacdefe18a27118",
           "viewport": [
             390,
             844
@@ -78,8 +78,8 @@
           "state": "open"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-390-dismissed.png",
-          "sha256": "7de9fb4887770024a4033b86eae34bb32ea8332e9bf6443f2c4426a384b96761",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-390-dismissed.png",
+          "sha256": "913ea5c418eb0967ed341f71f805943faf0043cb293f4974c5cefe2e6c71ca3a",
           "viewport": [
             390,
             844
@@ -87,8 +87,8 @@
           "state": "dismissed"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-1440-open.png",
-          "sha256": "7f6d118fa8479f819347dfb10cf0da5f6c9ad792a24596bad4849f698706c5eb",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-1440-open.png",
+          "sha256": "1559d00ac0a7a1d109bc4e57d152fd28ac097b12196f3eaa450dd506136d0269",
           "viewport": [
             1440,
             900
@@ -96,8 +96,8 @@
           "state": "open"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-1440-dismissed.png",
-          "sha256": "859ae0918cd3a84a1774193ca216b994e1386c2683dda375ca456e9aa2ad9b4c",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-1440-dismissed.png",
+          "sha256": "7d6a68b95766d9e021d2781c6e76ded4fd4a885d5860e907f8aef0af7c7c1cf7",
           "viewport": [
             1440,
             900
@@ -108,8 +108,8 @@
     },
     "previous_lite": {
       "browser_log": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/lite/cancel-before.log",
-        "sha256": "195f5fdaaafe5f82122263759ab11bf60b7384dcf15036df6f5c6bc877ae1c77"
+        "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-cancel.stdout",
+        "sha256": "5f51a3fe6cffa98bc3e7677246c5ff7e65b0978654c862b7ff8a6d2c2584c741"
       },
       "observed": {
         "results": [
@@ -152,8 +152,8 @@
       },
       "screenshots": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-390-open.png",
-          "sha256": "4edd0ad472a8f8b7fccba7497abbee39b8562c24d52528f00ba469b5e4498833",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-390-open.png",
+          "sha256": "4d41ec605116c90a1664a40a32a68308046254306cfe2c68153565ecfd8497b2",
           "viewport": [
             390,
             844
@@ -161,8 +161,8 @@
           "state": "open"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-390-dismissed.png",
-          "sha256": "338e7662460fcaa44739898cec4adceb091f4a990bb055a8ed86e9adeef2f870",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-390-dismissed.png",
+          "sha256": "904b115d02881be77ca5c10d459914c99c86d75d7043cc779445e91f8cf17eff",
           "viewport": [
             390,
             844
@@ -170,8 +170,8 @@
           "state": "dismissed"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-1440-open.png",
-          "sha256": "9903a56033fb44afac36f5c86df8cae8141ed30ec6feb25115a3fe044a74662b",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-1440-open.png",
+          "sha256": "87b6a65c130ef5f77e0209290897ba438b697f1212f6d1b36e160865c520237d",
           "viewport": [
             1440,
             900
@@ -179,8 +179,8 @@
           "state": "open"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-1440-dismissed.png",
-          "sha256": "19148f7f2e6037ecd2f7642c2b2e86793c5639a7d1825a8038972da65341c0d3",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-1440-dismissed.png",
+          "sha256": "c82996b17d5fabe2ff0d559ddd1e2e197af47cdee937c86b1d711cd550f25a89",
           "viewport": [
             1440,
             900
@@ -191,8 +191,8 @@
     },
     "corrected_lite": {
       "browser_log": {
-        "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/cancel-after.log",
-        "sha256": "bfc943ddd02ca410acb97876f64a9650d237d9b6e4b12c6cbfdca2f9cf4a4ef2"
+        "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-cancel.stdout",
+        "sha256": "ca65000e017c76c6e72620dd0e2225254ea8ebed155976f8193e023ba6bce856"
       },
       "observed": {
         "results": [
@@ -235,8 +235,8 @@
       },
       "screenshots": [
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-390-open.png",
-          "sha256": "83b67e1c29c9656270cd6eec2653e2b13c1fe2a7ea5a4b00e731817b582c56d5",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-390-open.png",
+          "sha256": "e98aaf6489b4374e1e355d61c4ce284d0158dbcb3b5fa5d7462e936d2a66412c",
           "viewport": [
             390,
             844
@@ -244,8 +244,8 @@
           "state": "open"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-390-dismissed.png",
-          "sha256": "0b860355e4cf60fcfe6125d14d4f3ffced50582d4a9baae39a3ad6e6be5b7bc8",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-390-dismissed.png",
+          "sha256": "27184ea807e62dc856b179f5c9bac1e688f6355cbd0e17a25642050a5a83e3e0",
           "viewport": [
             390,
             844
@@ -253,8 +253,8 @@
           "state": "dismissed"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-1440-open.png",
-          "sha256": "ef5a03b5ff21ca7b2b71318a9a1f91b800e334a794933df33f67d9af09037a96",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-1440-open.png",
+          "sha256": "64b26450340aa1a76747b1a307f59928158375d9f90b38c96f2311556eeb7622",
           "viewport": [
             1440,
             900
@@ -262,8 +262,8 @@
           "state": "open"
         },
         {
-          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-1440-dismissed.png",
-          "sha256": "d00a78c2047181181da49930812dbd72d680edfb30827b38e4afa4a9ec062180",
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-1440-dismissed.png",
+          "sha256": "ef9a6a64bd50b7833c9f562d48bcd9c31a4d4fde1b897841bb551b4363c6a636",
           "viewport": [
             1440,
             900
@@ -275,43 +275,43 @@
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/hold.py",
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/historical/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/hold-final.py",
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/historical/hold-final.py",
       "sha256": "bb6d6c658f212529ecbedfd6268424383f990987d5bd09262269d90345214f9a"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/seed.py",
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/historical/seed.py",
       "sha256": "75760ddfdde7f4b59ab13e24ff238e78ae859dd4490505e3bcb110f4ced25fdf"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/cancellation.js",
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/historical/cancellation.js",
       "sha256": "7d8b26941b368af197e7ec1619bfac64516311b845286e7b25f3b13418883110"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/readback.py",
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/historical/readback.py",
       "sha256": "d6c25a7da695258a67c4ba59b9ddd805a91bc84a3ad6e487dad85aee283d7c1f"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/measure.py",
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/historical/measure.py",
       "sha256": "836e7df5430cacbe46450fe949a01118494444e00b4f37bbc254c44ee1767f78"
     }
   ],
   "focused_frontend_tests": 140,
   "junit": {
-    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/frontend.xml",
-    "sha256": "a9a51db5bcc27dcbddc0286cdcdd2a3f8c7eb774b16bcce0793f33f492058f59"
+    "path": "inventory/evidence/spec-cancellation-keyboard-replay/frontend.xml",
+    "sha256": "32ee2f300f945f9d19c517f0b8a5209589bb3fae8ad9dc27c214e8179d1d3184"
   },
   "readback": {
     "before": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/spec-before.json",
-      "sha256": "85efea4a55c5e1b1eeef89a65a3fc3a6c1d3cef2676c00fed2be57c01319b771"
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/spec-before.json",
+      "sha256": "5043a6bcbfe0ed8da4d6eaef6e541ae5783db30be05cf9de9a6d61886adf607b"
     },
     "after": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/spec-after.json",
-      "sha256": "85efea4a55c5e1b1eeef89a65a3fc3a6c1d3cef2676c00fed2be57c01319b771"
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/spec-after.json",
+      "sha256": "5043a6bcbfe0ed8da4d6eaef6e541ae5783db30be05cf9de9a6d61886adf607b"
     }
   },
   "package": {
@@ -321,8 +321,8 @@
     },
     "assets_verified": 79,
     "asset_observations": {
-      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/installed.json",
-      "sha256": "514aeec160465319ea2a671853ad31384a75f0cc57f51c693b60cf6ed0454852"
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/installed.json",
+      "sha256": "344cb0e67d4dc621fb1576bd53977960a3ef754c4d96c2904888dd62618ec203"
     },
     "same_openapi_operations": 463,
     "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
@@ -335,6 +335,84 @@
       "hatchling": [
         "1.33.0",
         "1.29.0"
+      ]
+    }
+  },
+  "installed_replay": {
+    "wheel_paths": {
+      "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+      "previous_lite": "dist/historical/5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "corrected_lite": "dist/historical/7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "runners": [
+      {
+        "path": "inventory/evidence/spec-cancellation-keyboard-replay/hold-final.py",
+        "sha256": "c8a15f32fe6ce5754ab716e52cbbd1ecaf60b180f8957df36429cb86d1a00b7f"
+      },
+      {
+        "path": "inventory/evidence/spec-cancellation-keyboard-replay/measure.py",
+        "sha256": "7c05718b903c51ed74ea3e29b23316d849a33f501d5da79788121c448fd5af40"
+      }
+    ],
+    "terminals": {
+      "tagged": [
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-cancel.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-host.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/baseline-install.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ],
+      "previous_lite": [
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-cancel.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-host.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/lite-install.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ],
+      "corrected_lite": [
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-cancel.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-host.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-install.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-read-after.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ],
+      "frontend": [
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/frontend.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ],
+      "package": [
+        {
+          "path": "inventory/evidence/spec-cancellation-keyboard-replay/measure.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
       ]
     }
   }

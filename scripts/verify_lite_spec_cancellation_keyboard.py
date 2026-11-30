@@ -64,6 +64,20 @@ def verify_spec_cancellation_keyboard(root, matrix, entries, *, verify_artifacts
                 "The referenced Spec source contains changes beyond the modal handoff")
         for runner in report["runners"]:
             verify_file(root, runner)
+        if installed := report.get("installed_replay"):
+            wheels = {**report["tagged_wheels"], "previous_lite": report["previous_lite_wheel"],
+                      "corrected_lite": package["wheel"]}
+            require(installed["wheel_paths"].keys() == wheels.keys(), "Incomplete cancellation package lineage")
+            for label, wheel in wheels.items():
+                verify_file(root, {**wheel, "path": installed["wheel_paths"][label]})
+            for runner in installed["runners"]:
+                verify_file(root, runner)
+            expected_runs = {"tagged": 3, "previous_lite": 3, "corrected_lite": 4, "frontend": 1, "package": 1}
+            require({label: len(proofs) for label, proofs in installed["terminals"].items()} == expected_runs,
+                    "Missing cancellation replay process outcomes")
+            for label, proofs in installed["terminals"].items():
+                require(all(verify_file(root, proof).read_text(encoding="utf-8-sig").strip() == "0" for proof in proofs),
+                        f"Cancellation replay process failed for {label}")
         for edition, bundle in report["editions"].items():
             require(inspect_browser(verify_file(root, bundle["browser_log"]), edition) == bundle["observed"],
                     f"Cancellation observations changed for {edition}")
@@ -89,7 +103,8 @@ def verify_spec_cancellation_keyboard(root, matrix, entries, *, verify_artifacts
                 and any(case.get("name", "").endswith(REGRESSION) for case in observed),
                 "Cancellation regression or focused frontend results are missing")
         measure = json.loads(verify_file(root, package["asset_observations"]).read_bytes())
-        verify_file(root, package["wheel"])
+        if not installed:
+            verify_file(root, package["wheel"])
         require(len(measure["assets"]) == package["assets_verified"]
                 and measure["openapi_operations"] == package["same_openapi_operations"]
                 and measure["openapi_sha256"] == package["openapi_sha256"]
