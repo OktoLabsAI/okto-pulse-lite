@@ -3,5 +3,3 @@
 # Preserve their exact bytes even in Windows checkouts with core.autocrlf=true.
 /src/pulse_lite/frontend_dist/** -text
 /src/core/services/mermaid_parser.js -text
-/scripts/replay_lite_current_test_blobs.py text eol=lf
-/scripts/verify_lite_spec_delivery_policy.py text eol=lf
