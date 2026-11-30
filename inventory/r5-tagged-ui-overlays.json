@@ -10,7 +10,7 @@
     "additional_named_renderers": 18,
     "inline_menu_branches": 1,
     "renderer_declarations": 43,
-    "renderers_without_capture": 7,
+    "renderers_without_capture": 2,
     "renderers_without_resolved_jsx_calls": 2,
     "component_uses": 63
   },
@@ -79,8 +79,8 @@
       "jsx_tag": "div",
       "label": null,
       "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#DialogFrame::283",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+      "additional_capture_count": 1,
       "roles": [
         "dialog"
       ],
@@ -122,8 +122,8 @@
         ]
       },
       "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#RetirementDialog::468",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png",
+      "additional_capture_count": 1,
       "roles": [
         "alertdialog"
       ],
@@ -597,8 +597,8 @@
         ]
       },
       "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#WaiverRequestDialog::960",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png",
+      "additional_capture_count": 1,
       "roles": [
         "dialog"
       ],
@@ -628,8 +628,8 @@
         ]
       },
       "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#SkipDialog::1093",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png",
+      "additional_capture_count": 1,
       "roles": [
         "dialog"
       ],
@@ -868,8 +868,8 @@
       "jsx_tag": "DialogFrame",
       "label": null,
       "declaration": "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636",
-      "primary_capture": null,
-      "additional_capture_count": 0,
+      "primary_capture": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+      "additional_capture_count": 1,
       "name": "PolicyWaiverActionDialog",
       "component_uses": [
         {

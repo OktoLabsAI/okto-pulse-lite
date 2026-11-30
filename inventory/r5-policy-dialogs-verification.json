@@ -1,0 +1,518 @@
+{
+  "scope": "Read-only browser validation of installed Guideline retirement, semantic waiver review and request, and a guideline binding skip.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "tagged": {
+      "observations": {
+        "edition": "tagged",
+        "results": {
+          "desktop": {
+            "viewport": [
+              1440,
+              960
+            ],
+            "retirement": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                512,
+                389
+              ],
+              "catalogTitleWidth": 179
+            },
+            "review": {
+              "cancelled": true,
+              "controlsPermitReason": false,
+              "size": [
+                768,
+                752
+              ]
+            },
+            "request": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                512,
+                363
+              ]
+            },
+            "skip": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                512,
+                295
+              ]
+            }
+          },
+          "mobile": {
+            "viewport": [
+              390,
+              844
+            ],
+            "retirement": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                358,
+                389
+              ],
+              "catalogTitleWidth": 0
+            },
+            "review": {
+              "cancelled": true,
+              "controlsPermitReason": false,
+              "size": [
+                358,
+                760
+              ]
+            },
+            "request": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                358,
+                379
+              ]
+            },
+            "skip": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                358,
+                311
+              ]
+            }
+          }
+        },
+        "errors": [],
+        "writes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/bb269d88-df33-4425-a45b-f99e9f9313db/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/65233f7f-3ca7-4b4e-860a-074f36960a15/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/48ba1872-c345-405a-8b1e-1eeff4ac0104/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/48ba1872-c345-405a-8b1e-1eeff4ac0104/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/bb269d88-df33-4425-a45b-f99e9f9313db/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/65233f7f-3ca7-4b4e-860a-074f36960a15/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/48ba1872-c345-405a-8b1e-1eeff4ac0104/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/31659552-b767-4690-94e2-e0704f524f41/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/48ba1872-c345-405a-8b1e-1eeff4ac0104/runtime/activate"
+          }
+        ]
+      },
+      "screenshots": {
+        "desktop": {
+          "guideline-retirement": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png",
+            "sha256": "b0d75640cbaaf02fdca680b62e9ab80b88f47f7957b6aeb38e0aa2b9348329a2",
+            "width": 1440,
+            "height": 960
+          },
+          "waiver-request": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png",
+            "sha256": "1cdd623e289c67fa2ba6f1aac49e4e07fd840e7a735f4e9ea71d5f2cb13c79b3",
+            "width": 1440,
+            "height": 960
+          },
+          "binding-skip": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png",
+            "sha256": "47a3799b1d9124bcdf7f593b004a09c15a7b1da49069657c119352cb4551b8e5",
+            "width": 1440,
+            "height": 960
+          },
+          "waiver-review": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+            "sha256": "333475c8859bb098f4579c8f268f26529d708d61d973c7ca1fb947b57b1dd513",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "guideline-retirement": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/mobile-guideline-retirement.png",
+            "sha256": "c89e7a1eb3c209084a10ae761c512b70065f33db3b12baa68c4c70cee0eebd65",
+            "width": 390,
+            "height": 844
+          },
+          "waiver-request": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-request.png",
+            "sha256": "e7bef1b3cffcebda14573ae852f3510607948963fce4e29fa3aa2c1c2a7d9d0a",
+            "width": 390,
+            "height": 844
+          },
+          "binding-skip": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/mobile-binding-skip.png",
+            "sha256": "756577c63e82c510e907612e392a0a6643658f128c5b30c7f8ee93caf42b5673",
+            "width": 390,
+            "height": 844
+          },
+          "waiver-review": {
+            "path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png",
+            "sha256": "feed4180bdc4d751b9a735d366f6cc56d18a9a7c3a0bac391b331d11e431e78a",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/policy-dialogs/tagged/browser.js",
+          "sha256": "c18d3990af94b4f42e55ba4b4322762b512c8170479c8f68222fdac0c26d8422"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/policy-dialogs/tagged/browser.log",
+          "sha256": "65a9f0ea33b3f5e7acc99350b2aa85c9bb3d829b33fb37b85de84128652c7b8c"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/policy-dialogs/tagged/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/policy-dialogs/tagged/observed.json",
+          "sha256": "c9367d16c3a421488e535ad35df4422433bd2523f12f16a9fa12cdd4b67cb85a"
+        }
+      },
+      "installed": {
+        "path": "inventory/evidence/policy-dialogs/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/policy-dialogs/tagged/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "observations": {
+        "edition": "lite",
+        "results": {
+          "desktop": {
+            "viewport": [
+              1440,
+              960
+            ],
+            "retirement": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                512,
+                389
+              ],
+              "catalogTitleWidth": 179
+            },
+            "review": {
+              "cancelled": true,
+              "controlsPermitReason": false,
+              "size": [
+                768,
+                752
+              ]
+            },
+            "request": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                512,
+                363
+              ]
+            },
+            "skip": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                512,
+                295
+              ]
+            }
+          },
+          "mobile": {
+            "viewport": [
+              390,
+              844
+            ],
+            "retirement": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                358,
+                389
+              ],
+              "catalogTitleWidth": 0
+            },
+            "review": {
+              "cancelled": true,
+              "controlsPermitReason": false,
+              "size": [
+                358,
+                760
+              ]
+            },
+            "request": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                358,
+                379
+              ]
+            },
+            "skip": {
+              "cancelled": true,
+              "controlsPermitReason": true,
+              "size": [
+                358,
+                311
+              ]
+            }
+          }
+        },
+        "errors": [],
+        "writes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/99c0909b-72a8-4ca6-bc4d-e33b02e615c7/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/dba19408-e59c-4af7-9df4-b0507969d1b9/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/99c0909b-72a8-4ca6-bc4d-e33b02e615c7/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/dba19408-e59c-4af7-9df4-b0507969d1b9/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/ba33e2ac-635f-40a1-a15f-4931c77c8cd6/runtime/activate"
+          }
+        ]
+      },
+      "screenshots": {
+        "desktop": {
+          "guideline-retirement": {
+            "path": "output/playwright/r5-policy-dialogs/lite/desktop-guideline-retirement.png",
+            "sha256": "a27560d9ea7b10acfcf93a69fdc55215664a83420b1dc54fe39b960c3f7b4862",
+            "width": 1440,
+            "height": 960
+          },
+          "waiver-request": {
+            "path": "output/playwright/r5-policy-dialogs/lite/desktop-waiver-request.png",
+            "sha256": "77dd6b257c8516b88f0c9dd2c851fca5fbe3b4661b4968875d03391efec3da09",
+            "width": 1440,
+            "height": 960
+          },
+          "binding-skip": {
+            "path": "output/playwright/r5-policy-dialogs/lite/desktop-binding-skip.png",
+            "sha256": "264baaa2eb9b080866f5077a9a95b4a4abcd04b7794cfb0f31e33ff303fef6e5",
+            "width": 1440,
+            "height": 960
+          },
+          "waiver-review": {
+            "path": "output/playwright/r5-policy-dialogs/lite/desktop-waiver-review.png",
+            "sha256": "21bcbecbb203bd5002447f8d9ed8666e10b1b28730e6a8797a95d4507d2fa2ee",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "guideline-retirement": {
+            "path": "output/playwright/r5-policy-dialogs/lite/mobile-guideline-retirement.png",
+            "sha256": "76b745a2fbc21808bd25c2f365ac387b53ab8d3544304917c0107fc5c71c9352",
+            "width": 390,
+            "height": 844
+          },
+          "waiver-request": {
+            "path": "output/playwright/r5-policy-dialogs/lite/mobile-waiver-request.png",
+            "sha256": "7f7da0767e271feb341c47d3ceb3b68e6d7eeb574eac0d64a26ecb2c76a4b77c",
+            "width": 390,
+            "height": 844
+          },
+          "binding-skip": {
+            "path": "output/playwright/r5-policy-dialogs/lite/mobile-binding-skip.png",
+            "sha256": "bb30c8b62f332e2a0e462850a4a5fdfd4975e3bd3bef95caa8bbbe81765f94ee",
+            "width": 390,
+            "height": 844
+          },
+          "waiver-review": {
+            "path": "output/playwright/r5-policy-dialogs/lite/mobile-waiver-review.png",
+            "sha256": "428c3c23f8a5d9fc35438630b401b3d73d122136b7e018961b6c1c2a4712f2e9",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/policy-dialogs/lite/browser.js",
+          "sha256": "dc210bd86fa77ef2e9d27409ccb738fdd736782e1411a6d2d2da201b0a555211"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/policy-dialogs/lite/browser.log",
+          "sha256": "7856cef6556de071374fbb3e23741e57968825d14a2926a36bf01fd89c85383c"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/policy-dialogs/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/policy-dialogs/lite/observed.json",
+          "sha256": "5cbfc873907b2847e55a666ed20c252f88717b121ca5884bfd263aeeb86e1282"
+        }
+      },
+      "installed": {
+        "path": "inventory/evidence/policy-dialogs/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/policy-dialogs/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/policy-dialogs/fixture.py",
+      "sha256": "724144163a74cc8bc67d956925b20d9128d0ef1e75015ca2a4e71384e8ef9b7c"
+    },
+    {
+      "path": "inventory/evidence/policy-dialogs/seed.py",
+      "sha256": "9bbcd6f02b258ef3398b7d18fc5d16bd09fd09662bde4144f6ff31fb6a939211"
+    }
+  ],
+  "focused_tests": {
+    "suites": 3,
+    "passed": 53,
+    "log": {
+      "path": "inventory/evidence/policy-dialogs/focused.log",
+      "sha256": "29dd5d8a96523dfcf646c6b4c31ff74a8de5e5af41d956e00473b83cc6071c6e"
+    },
+    "exit": {
+      "path": "inventory/evidence/policy-dialogs/focused.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "identical_pngs": {
+    "desktop": {
+      "guideline-retirement": false,
+      "waiver-request": false,
+      "binding-skip": false,
+      "waiver-review": false
+    },
+    "mobile": {
+      "guideline-retirement": false,
+      "waiver-request": false,
+      "binding-skip": false,
+      "waiver-review": false
+    }
+  }
+}

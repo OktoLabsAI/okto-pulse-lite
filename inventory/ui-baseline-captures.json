@@ -173,6 +173,10 @@
     "help_context_guide": {
       "report": "inventory/r5-help-context-guide-verification.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "policy_dialogs": {
+      "report": "inventory/r5-policy-dialogs-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -971,6 +975,36 @@
       "path": "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png",
       "path_pointer": "/editions/tagged/screenshots/desktop/submission-guide/path",
       "sha256_pointer": "/editions/tagged/screenshots/desktop/submission-guide/sha256"
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#RetirementDialog::468": {
+      "source": "policy_dialogs",
+      "path": "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/guideline-retirement/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/guideline-retirement/sha256"
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#WaiverRequestDialog::960": {
+      "source": "policy_dialogs",
+      "path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/waiver-request/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/waiver-request/sha256"
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#SkipDialog::1093": {
+      "source": "policy_dialogs",
+      "path": "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/binding-skip/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/binding-skip/sha256"
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#DialogFrame::283": {
+      "source": "policy_dialogs",
+      "path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/waiver-review/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/waiver-review/sha256"
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636": {
+      "source": "policy_dialogs",
+      "path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+      "path_pointer": "/editions/tagged/screenshots/desktop/waiver-review/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/waiver-review/sha256"
     }
   },
   "additional_captures": {
@@ -4937,6 +4971,51 @@
         "path": "output/playwright/r5-help-context-guide/baseline/mobile-submission-guide.png",
         "path_pointer": "/editions/tagged/screenshots/mobile/submission-guide/path",
         "sha256_pointer": "/editions/tagged/screenshots/mobile/submission-guide/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#RetirementDialog::468": [
+      {
+        "view": "Mobile Guideline retirement",
+        "source": "policy_dialogs",
+        "path": "output/playwright/r5-policy-dialogs/baseline/mobile-guideline-retirement.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/guideline-retirement/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/guideline-retirement/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#WaiverRequestDialog::960": [
+      {
+        "view": "Mobile Semantic waiver request",
+        "source": "policy_dialogs",
+        "path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-request.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/waiver-request/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/waiver-request/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#SkipDialog::1093": [
+      {
+        "view": "Mobile Guideline binding skip",
+        "source": "policy_dialogs",
+        "path": "output/playwright/r5-policy-dialogs/baseline/mobile-binding-skip.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/binding-skip/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/binding-skip/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#DialogFrame::283": [
+      {
+        "view": "Mobile Waiver review dialog frame",
+        "source": "policy_dialogs",
+        "path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/waiver-review/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/waiver-review/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636": [
+      {
+        "view": "Mobile Semantic waiver review",
+        "source": "policy_dialogs",
+        "path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png",
+        "path_pointer": "/editions/tagged/screenshots/mobile/waiver-review/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/waiver-review/sha256"
       }
     ]
   }

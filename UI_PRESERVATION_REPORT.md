@@ -1377,3 +1377,14 @@ guide shows each edition's supported workflow.
 [Tagged captures](output/playwright/r5-help-context-guide/baseline) ·
 [Lite captures](output/playwright/r5-help-context-guide/lite) ·
 [Installed comparison](inventory/r5-help-context-guide-verification.json).
+
+### Guideline retirement and policy exceptions
+
+Paired desktop and mobile captures show the reason fields for
+retirement, semantic waiver request, waiver approval and a binding
+skip. The approval form is bound to both its action component and its
+shared frame. The desktop retirement captures also show the authorized
+change to custom metric authoring in the surrounding revision editor.
+[Tagged captures](output/playwright/r5-policy-dialogs/baseline) ·
+[Lite captures](output/playwright/r5-policy-dialogs/lite) ·
+[Installed comparison](inventory/r5-policy-dialogs-verification.json).

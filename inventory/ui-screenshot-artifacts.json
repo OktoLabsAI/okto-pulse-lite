@@ -1409,6 +1409,26 @@
       "output/playwright/r5-help-context-guide/lite/mobile-context-selector.png",
       "output/playwright/r5-help-context-guide/lite/mobile-guided-help.png",
       "output/playwright/r5-help-context-guide/lite/mobile-submission-guide.png"
+    ],
+    "output/playwright/r5-policy-dialogs/baseline": [
+      "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png",
+      "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png",
+      "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png",
+      "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+      "output/playwright/r5-policy-dialogs/baseline/mobile-binding-skip.png",
+      "output/playwright/r5-policy-dialogs/baseline/mobile-guideline-retirement.png",
+      "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-request.png",
+      "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png"
+    ],
+    "output/playwright/r5-policy-dialogs/lite": [
+      "output/playwright/r5-policy-dialogs/lite/desktop-binding-skip.png",
+      "output/playwright/r5-policy-dialogs/lite/desktop-guideline-retirement.png",
+      "output/playwright/r5-policy-dialogs/lite/desktop-waiver-request.png",
+      "output/playwright/r5-policy-dialogs/lite/desktop-waiver-review.png",
+      "output/playwright/r5-policy-dialogs/lite/mobile-binding-skip.png",
+      "output/playwright/r5-policy-dialogs/lite/mobile-guideline-retirement.png",
+      "output/playwright/r5-policy-dialogs/lite/mobile-waiver-request.png",
+      "output/playwright/r5-policy-dialogs/lite/mobile-waiver-review.png"
     ]
   },
   "screenshots": {
@@ -6604,6 +6624,86 @@
     },
     "output/playwright/r5-help-context-guide/lite/mobile-submission-guide.png": {
       "sha256": "e4b42942bdd55ba4003f122ed7b186853326abc8cf066ada83a2e27c852f991a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png": {
+      "sha256": "b0d75640cbaaf02fdca680b62e9ab80b88f47f7957b6aeb38e0aa2b9348329a2",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png": {
+      "sha256": "1cdd623e289c67fa2ba6f1aac49e4e07fd840e7a735f4e9ea71d5f2cb13c79b3",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png": {
+      "sha256": "47a3799b1d9124bcdf7f593b004a09c15a7b1da49069657c119352cb4551b8e5",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png": {
+      "sha256": "333475c8859bb098f4579c8f268f26529d708d61d973c7ca1fb947b57b1dd513",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/baseline/mobile-guideline-retirement.png": {
+      "sha256": "c89e7a1eb3c209084a10ae761c512b70065f33db3b12baa68c4c70cee0eebd65",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-request.png": {
+      "sha256": "e7bef1b3cffcebda14573ae852f3510607948963fce4e29fa3aa2c1c2a7d9d0a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/baseline/mobile-binding-skip.png": {
+      "sha256": "756577c63e82c510e907612e392a0a6643658f128c5b30c7f8ee93caf42b5673",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png": {
+      "sha256": "feed4180bdc4d751b9a735d366f6cc56d18a9a7c3a0bac391b331d11e431e78a",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/lite/desktop-guideline-retirement.png": {
+      "sha256": "a27560d9ea7b10acfcf93a69fdc55215664a83420b1dc54fe39b960c3f7b4862",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/lite/desktop-waiver-request.png": {
+      "sha256": "77dd6b257c8516b88f0c9dd2c851fca5fbe3b4661b4968875d03391efec3da09",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/lite/desktop-binding-skip.png": {
+      "sha256": "264baaa2eb9b080866f5077a9a95b4a4abcd04b7794cfb0f31e33ff303fef6e5",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/lite/desktop-waiver-review.png": {
+      "sha256": "21bcbecbb203bd5002447f8d9ed8666e10b1b28730e6a8797a95d4507d2fa2ee",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-policy-dialogs/lite/mobile-guideline-retirement.png": {
+      "sha256": "76b745a2fbc21808bd25c2f365ac387b53ab8d3544304917c0107fc5c71c9352",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/lite/mobile-waiver-request.png": {
+      "sha256": "7f7da0767e271feb341c47d3ceb3b68e6d7eeb574eac0d64a26ecb2c76a4b77c",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/lite/mobile-binding-skip.png": {
+      "sha256": "bb30c8b62f332e2a0e462850a4a5fdfd4975e3bd3bef95caa8bbbe81765f94ee",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-policy-dialogs/lite/mobile-waiver-review.png": {
+      "sha256": "428c3c23f8a5d9fc35438630b401b3d73d122136b7e018961b6c1c2a4712f2e9",
       "width": 390,
       "height": 844
     }
