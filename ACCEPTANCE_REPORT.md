@@ -9635,3 +9635,25 @@ observation files byte for byte across six server processes. The archived
 server logs redact generated fixture credentials. A16 remains partial
 across the wider gate set.
 [Paired restart and history evidence](inventory/r5-receipt-content-paired-restart.json).
+
+### Architecture boundary editing and warning acknowledgement
+
+The tagged Community and current Lite wheels both preserved punctuation
+and row order when editing architecture boundaries at 1,440 and 390
+pixels. All four cases showed inline validation for a blank row and kept
+the focused input inside the viewport. The editor and its two passing
+source tests match the tagged Git blobs.
+
+Each case blocked a browser save until the operator acknowledged the
+coverage warning. The acknowledged save created one revision and
+survived restart. An unacknowledged REST update after restart returned
+HTTP 409 and preserved that revision. Read-only checks of the four
+disposable fixtures found separate acknowledgements for creation and
+browser save. The current finding remained active.
+
+Both tagged images are linked to the inventoried editor. The cropped
+editor is 266 pixels wide in both tagged captures and 666 and 256 pixels
+wide in the Lite desktop and mobile captures. The surrounding workspace
+uses different responsive column widths in the embedded Spec view.
+The comparisons cover this editor, its save flow, and the warning rule.
+[Installed editor and restart evidence](inventory/r5-architecture-boundaries-browser-verification.json).

@@ -32427,7 +32427,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-architecture-boundaries-browser-verification.json"
       ]
     },
     "files:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
@@ -32460,7 +32461,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-architecture-boundaries-browser-verification.json"
       ]
     },
     "files:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
@@ -173253,7 +173255,8 @@
     "ui_components:community:frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx#ArchitectureBoundariesEditor:ArchitectureBoundariesEditor:8": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-architecture-boundaries-browser-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx#Props::1": {

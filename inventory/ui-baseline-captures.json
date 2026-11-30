@@ -153,6 +153,10 @@
     "tagged_lineage_mockup_archives": {
       "report": "inventory/r5-retained-lineage-mockup-capture-bindings.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "architecture_boundaries": {
+      "report": "inventory/r5-architecture-boundaries-browser-verification.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -879,6 +883,12 @@
       "path": "output/playwright/r5-architecture-legacy-pair/tag/details-1440.png",
       "sha256_pointer": "/screenshots/tag/details-1440/sha256",
       "path_pointer": "/screenshots/tag/details-1440/path"
+    },
+    "ui_components:community:frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx#ArchitectureBoundariesEditor:ArchitectureBoundariesEditor:8": {
+      "path": "output/playwright/r5-architecture-boundaries/baseline/desktop-boundaries.png",
+      "source": "architecture_boundaries",
+      "path_pointer": "/editions/tagged/screenshots/desktop/path",
+      "sha256_pointer": "/editions/tagged/screenshots/desktop/sha256"
     }
   },
   "additional_captures": {
@@ -4695,6 +4705,15 @@
         "path": "output/playwright/r5-native-lineage-baseline/origin-430.png",
         "sha256_pointer": "/groups/lineage/pairs/origin-430.png/baseline/sha256",
         "path_pointer": "/groups/lineage/pairs/origin-430.png/baseline/path"
+      }
+    ],
+    "ui_components:community:frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx#ArchitectureBoundariesEditor:ArchitectureBoundariesEditor:8": [
+      {
+        "view": "Mobile boundary editor focused on the second row",
+        "path": "output/playwright/r5-architecture-boundaries/baseline/mobile-boundaries.png",
+        "source": "architecture_boundaries",
+        "path_pointer": "/editions/tagged/screenshots/mobile/path",
+        "sha256_pointer": "/editions/tagged/screenshots/mobile/sha256"
       }
     ]
   }

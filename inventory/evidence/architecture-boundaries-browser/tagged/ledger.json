@@ -1,0 +1,48 @@
+{
+  "database_mode": "read-only disposable copy",
+  "integrity": "ok",
+  "cases": {
+    "desktop": {
+      "acknowledgements": [
+        [
+          1,
+          "user",
+          "Checked fixture coverage warnings."
+        ],
+        [
+          2,
+          "user",
+          "Reviewed in Architecture tab before save."
+        ]
+      ],
+      "current_findings": [
+        [
+          2,
+          "entity_without_diagram",
+          "active"
+        ]
+      ]
+    },
+    "mobile": {
+      "acknowledgements": [
+        [
+          1,
+          "user",
+          "Checked fixture coverage warnings."
+        ],
+        [
+          2,
+          "user",
+          "Reviewed in Architecture tab before save."
+        ]
+      ],
+      "current_findings": [
+        [
+          2,
+          "entity_without_diagram",
+          "active"
+        ]
+      ]
+    }
+  }
+}
