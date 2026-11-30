@@ -3,15 +3,15 @@
   "checked_out_commit": "fee857093c01d346f183fd79c901a4c26aa5a42f",
   "exports": {
     "core": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-config-fee85709/core-runtime.txt",
+      "path": "inventory/evidence/release-config-replay/core-runtime.txt",
       "sha256": "3022a577c5024827287982b918442a0f6550813417b5edcd13eda37f44b049d5"
     },
     "community": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-config-fee85709/community-runtime.txt",
+      "path": "inventory/evidence/release-config-replay/community-runtime.txt",
       "sha256": "db48ab9693b24701d1affe3e83147ed1428a0888711bd3d1eccd9a559ba502f3"
     },
     "lite": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-config-fee85709/lite-runtime.txt",
+      "path": "inventory/evidence/release-config-replay/lite-runtime.txt",
       "sha256": "141657524d8263b4f9b52e38fc7ed27565c9e6eda9a2992a3133f33fa70b84f2"
     }
   },
@@ -45,11 +45,11 @@
       }
     },
     "before_result": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-config-fee85709/container-gate-before.json",
+      "path": "inventory/evidence/release-config-replay/container-gate-before.json",
       "sha256": "1f1e1bcbd15cd4cc904d8f013dc001f02597d7714751740acebd6f27bdab2953"
     },
     "after_result": {
-      "path": "D:/tmp/r5qa-5ff971bc/release-config-fee85709/container-gate-after.json",
+      "path": "inventory/evidence/release-config-replay/container-gate-after.json",
       "sha256": "7ea737a5abb0d3262c02e107815d5615a5972f2d7da43428fc8a467c583b0507"
     }
   }
