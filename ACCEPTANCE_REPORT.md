@@ -7656,7 +7656,9 @@ workflow and remained stable after restart. The explicit fixture policy change
 advanced the tagged Board revision once because its R02 default differed.
 
 All 12 restart responses matched their captures in the same edition. All
-186 selected installed tests passed. The inventory has 34 native operations
+186 selected installed tests passed. A new run on the same wheel passed
+all 186 tests again. The repository holds the JUnit results, test selection
+and the eight original runner hashes. The inventory has 34 native operations
 with only contract evidence. A03, A04, A16 and A92 remain open.
 [Paired stage validation and report export replay](inventory/r5-stage-validation-rest-replay.json).
 

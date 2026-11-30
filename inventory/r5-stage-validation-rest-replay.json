@@ -495,5 +495,23 @@
       "status": 200,
       "response_sha256": "42c67d089ca87c7403d2abf975ca08eed29a56d4da3c44cbe46bd6c537960570"
     }
+  },
+  "qualified_test_replay": {
+    "runner": {
+      "path": "inventory/evidence/stage-validation-installed-replay/observe.py",
+      "sha256": "0bff538af41f12d401a45b8417595cf93dae437757705f7b35fce7e43406b955"
+    },
+    "selection": {
+      "path": "inventory/evidence/stage-validation-installed-replay/selection.json",
+      "sha256": "7cc4bc9a69bb9042a07d40eda0eb0590f6fa4ab550f07db2360bc88dec231226"
+    },
+    "observed": {
+      "path": "inventory/evidence/stage-validation-installed-replay/observed.json",
+      "sha256": "4cdca2aec0c3ee2b70008ed7fd8bbc7746e0ec1ceddb5cfea76a0a8c960dd7c1"
+    },
+    "junit": {
+      "path": "inventory/evidence/stage-validation-installed-replay/junit.xml",
+      "sha256": "f8502103e0c3c05f00cb8e2b6ad36643907651f07b1ae2c1d79ce9f305a6e487"
+    }
   }
 }

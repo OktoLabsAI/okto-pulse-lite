@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at, verify_replayed_test_plan
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
@@ -198,6 +198,23 @@ def verify_stage_validation_replay(root, routes, entries, matrix, *, verify_arti
     if verify_artifacts:
         for proof in report["runners"]:
             verify_file(root, proof)
+        suite = report["installed_tests"]
+        junit = suite["junit"]
+        fresh = report.get("qualified_test_replay")
+        if fresh:
+            verify_file(root, fresh["runner"])
+            plan = verify_replayed_test_plan(
+                root, fresh["selection"], report["lite_source_commit"], report["lite_wheel"],
+                selector_key="suites", relative_to_tests=True,
+            )
+            observed = json.loads(verify_file(root, fresh["observed"]).read_bytes())
+            if (plan != {"installed-tests": suite["suite"]} or observed["exit"] != 0
+                    or observed["suite"] != suite["suite"]):
+                raise ValueError("Installed stage validation used an unexpected test selection")
+            junit = fresh["junit"]
+        tests = observe_junit(verify_file(root, junit))
+        if Counter(outcome for result in tests.values() for outcome in result) != {"passed": 186}:
+            raise ValueError("Installed stage validation tests differ from their captured result")
         for edition, proofs in report["observations"].items():
             data = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
             raw = assembled_cases(data)
@@ -206,9 +223,6 @@ def verify_stage_validation_replay(root, routes, entries, matrix, *, verify_arti
                 raise ValueError(f"Stage validation or export wire results differ in {edition}")
             if resource_transition_outcome(raw, lite=edition == "lite") != report["authorized_resource_conflict"][edition]:
                 raise ValueError(f"Resource Gate witness differs from the recorded delta in {edition}")
-        tests = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
-        if Counter(outcome for result in tests.values() for outcome in result) != {"passed": 186}:
-            raise ValueError("Installed stage validation tests differ from their captured result")
     return {
         "paired_cases": len(cases), "newly_qualified_operations": len(operations),
         "remaining_contract_only_operations": sum(
