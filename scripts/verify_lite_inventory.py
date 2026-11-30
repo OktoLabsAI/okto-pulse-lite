@@ -29,7 +29,7 @@ from audit_lite_declarations import (
     reconcile_declaration_reviews,
     source_declarations,
 )
-from lite_gate_source_inventory import verify_gate_source_inventory
+from lite_gate_source_inventory import planning_native_rules, verify_gate_source_inventory
 from index_retained_pytest_results import (
     OUTCOMES,
     RECHECK_RESULTS_FILE,
@@ -522,15 +522,21 @@ def verify_planning_gate_inventory(gates: dict[str, dict], installed: dict, pinn
         "shared_projection_components": len(components) - 1,
         "assigned_agent_policy_compliance": ["unavailable", None, None, ["read_access_required"]],
     })
+    native_rules = planning_native_rules(lambda path: git("show", f"{pinned_core}:{path}"))
+    same_ids("Pinned planning predicate records", bindings.keys() - PLANNING_GATE_ALIASES.keys(), native_rules)
     for key, identity in bindings.items():
         gate = gates[identity]
         setting = identity.removeprefix("gate_contract:") if key in PLANNING_GATE_ALIASES else key
         require_fields(identity, gate, {"setting": setting})
         if not json.loads(gate["service_reference_candidates"]) or not gate["test_evidence"]:
             raise ValueError(f"Missing planning gate evidence for {identity}")
+        contract = json.loads(gate["baseline_contract"])
+        if key in native_rules:
+            if contract.get("native_rule") != native_rules[key] or contract.get("scope") != "Spec in Board scope":
+                raise ValueError(f"Native planning predicate evidence differs for {identity}")
         if gate["schema"].startswith(f"core:{PLANNING_REGISTRY_PATH}:"):
             require_fields(identity, gate, {"schema": f"core:{PLANNING_REGISTRY_PATH}:{components[key]}"})
-            for field, default in json.loads(gate["baseline_contract"])["board_settings"].items():
+            for field, default in contract["board_settings"].items():
                 board_setting = gates.get(f"board_setting:{field}")
                 if board_setting is None or json.loads(board_setting["baseline_contract"]).get("default") != default:
                     raise ValueError(f"Missing or changed Board setting {field} for {identity}")

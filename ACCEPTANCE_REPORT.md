@@ -10209,4 +10209,18 @@ the same values. All 19 focused StoriesPanel tests passed. The CI build
 step now runs both tagged JSX inventory verifications after the build.
 [Topic menu replay](inventory/r5-story-topic-menu-browser.json).
 
+### Native Spec planning conditions
+
+The 14 dedicated Spec planning rows now record their Board scope, native
+callbacks, direct branch guards and dependencies. The inventory rebuilds
+those records from the pinned Core sources and checks all 17 registered
+components, including the three linked gate contracts. A changed
+acceptance-coverage guard was rejected.
+
+The final installed wheel passed 42 Core and 68 Community cases. The
+archived JUnit output maps each case to one of the 14 dedicated gates.
+The test runner checked module origins and used disposable data.
+[Gate Matrix](GATE_MATRIX.csv) ·
+[Installed replay](inventory/r5-final-planning-gate-predicates.json).
+
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).

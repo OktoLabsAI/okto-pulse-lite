@@ -35,6 +35,9 @@ TEST_EXECUTION = "inventory/r5-gate-test-execution.json"
 SCHEMAS = "src/okto_pulse/core/models/schemas.py"
 GATE_REPLAY_INPUTS = ("src", "frontend", "tests", "upstream/core/tests", "contracts", "pyproject.toml", "uv.lock")
 PLANNING_GATE_PREFIX = "gate_contract:spec_planning_"
+PLANNING_READINESS_PATH = "src/okto_pulse/core/services/spec_planning_readiness.py"
+PLANNING_SERVICE_PATH = "src/okto_pulse/core/services/main.py"
+PLANNING_RESOURCE_PATH = "src/okto_pulse/core/services/resource_gate.py"
 PLANNING_COVERAGE_TEST = (
     "test_baseline:core:tests/test_spec_validation_composition.py"
     "#test_native_coverage_readiness_matches_promotion_and_rollback"
@@ -83,6 +86,97 @@ def planning_test_references(tests):
         row = tests[identity]
         references[gate] = [f"{row['repository']}:{row['path']}:{row['line']}"]
     return references
+
+
+def planning_native_rules(read):
+    """Inventory the native callbacks and direct guards in the pinned planning gates."""
+    sources = {}
+    for path in (PLANNING_READINESS_PATH, PLANNING_SERVICE_PATH, PLANNING_RESOURCE_PATH):
+        text = read(path).decode("utf-8-sig")
+        sources[path] = text, ast.parse(text)
+    text, readiness = sources[PLANNING_READINESS_PATH]
+    registry, = (item.value for item in readiness.body if isinstance(item, ast.Assign)
+                 and any(isinstance(target, ast.Name) and target.id == "PLANNING_COVERAGE_CHECKS"
+                         for target in item.targets))
+    dispatcher, = (item for item in readiness.body
+                   if isinstance(item, ast.AsyncFunctionDef) and item.name == "require_planning_coverage")
+    loop, = (item for item in dispatcher.body if isinstance(item, ast.For))
+    qualification, = (item for item in loop.body if isinstance(item, ast.If))
+    invocation, = (item for item in loop.body if isinstance(item, ast.Expr))
+    projection, = (item for item in readiness.body
+                   if isinstance(item, ast.AsyncFunctionDef) and item.name == "read_spec_planning_readiness")
+    coverage_projection, = (item for item in projection.body if isinstance(item, ast.For)
+                            and isinstance(item.iter, ast.Name) and item.iter.id == "PLANNING_COVERAGE_CHECKS")
+    read_default, read_adjustment, read_call = coverage_projection.body
+    read_options = {item.arg: ast.get_source_segment(text, item.value)
+                    for item in read_call.value.value.keywords if item.arg in {"enabled", "applicable"}}
+    observers = {
+        call.args[0].value: call
+        for call in ast.walk(projection)
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "observe"
+        and call.args and isinstance(call.args[0], ast.Constant)
+    }
+
+    def method(path, owner, name):
+        definition, = (item for item in sources[path][1].body if isinstance(item, ast.ClassDef) and item.name == owner)
+        result, = (item for item in definition.body if isinstance(item, FUNCTIONS) and item.name == name)
+        return result
+
+    def implementation(path, owner, name):
+        node = method(path, owner, name)
+        source = sources[path][0]
+        body = ast.get_source_segment(source, node)
+        guards = [
+            {"line": branch.lineno, "when": ast.get_source_segment(source, branch.test),
+             "result": type(statement).__name__.lower()}
+            for branch in sorted((item for item in ast.walk(node) if isinstance(item, ast.If)), key=lambda item: item.lineno)
+            for statement in branch.body if isinstance(statement, (ast.Raise, ast.Return))
+        ]
+        return {"symbol": f"{owner}.{name}", "source": f"core:{path}:{node.lineno}",
+                "sha256": sha256(body.encode()).hexdigest(), "direct_guard_exits": guards}
+
+    rules = {}
+    for entry in registry.elts:
+        key, callback, entity_skip, content_field = ast.literal_eval(entry)
+        rules[key] = {
+            "coverage_registry": f"core:{PLANNING_READINESS_PATH}:{entry.lineno}",
+            "registry_arguments": {"callback": callback, "entity_skip": entity_skip, "content_field": content_field},
+            "writer_dispatch": {
+                "location": f"core:{PLANNING_READINESS_PATH}:{invocation.lineno}",
+                "skip_when": ast.get_source_segment(text, qualification.test),
+                "call": ast.get_source_segment(text, invocation),
+            },
+            "read_projection": {
+                "location": f"core:{PLANNING_READINESS_PATH}:{read_call.lineno}",
+                "enabled_default": ast.get_source_segment(text, read_default.value),
+                "enabled_adjustment": ast.get_source_segment(text, read_adjustment),
+                "conditions": read_options,
+            },
+            "dependencies": [implementation(PLANNING_SERVICE_PATH, "CardService", callback)],
+        }
+    rules["task_requirement_links"]["dependencies"].append(
+        implementation(PLANNING_SERVICE_PATH, "CardService", "_board_skips_task_requirement_link_gate")
+    )
+    additional = {
+        "requirement_lint": (PLANNING_SERVICE_PATH, "SpecService", ("require_planning_lint", "_enforce_spec_requirement_lint_gate")),
+        "policy_compliance": (PLANNING_SERVICE_PATH, "GuidelineService", ("preview_policy_transition",)),
+        "architecture": (PLANNING_RESOURCE_PATH, "ResourceGateService",
+                         ("is_spec_architecture_required_for_validation", "validate_or_raise_spec_architecture_validation_resource")),
+        "resource_coverage": (PLANNING_RESOURCE_PATH, "ResourceGateService",
+                              ("is_spec_resource_task_coverage_required", "validate_or_raise_spec_resource_task_coverage")),
+    }
+    for key, (path, owner, methods) in additional.items():
+        call = observers[key]
+        rules[key] = {
+            "read_projection": {
+                "location": f"core:{PLANNING_READINESS_PATH}:{call.lineno}",
+                "callback": ast.get_source_segment(text, call.args[2]),
+                "conditions": {item.arg: ast.get_source_segment(text, item.value)
+                               for item in call.keywords if item.arg in {"enabled", "applicable"}},
+            },
+            "dependencies": [implementation(path, owner, name) for name in methods],
+        }
+    return rules
 
 
 def setting_source(row, schemas, declarations, blob, lexical_names):

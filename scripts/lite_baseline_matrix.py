@@ -14,7 +14,7 @@ from lite_baseline_rest_handlers import (
     REPORT as REST_HANDLER_BINDINGS, frontend_consumers_by_operation, handler_inventory_fields,
 )
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
-from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_test_references
+from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_native_rules, planning_test_references
 from lite_grafx_schema_inventory import OBJECTS as GRAFX_SCHEMA_OBJECTS, PREFIX as GRAFX_SCHEMA_PREFIX
 from lite_grafx_schema_inventory import REPORT as GRAFX_SCHEMA_REPORT, grafx_matrix_rows
 from lite_sqlite_schema_inventory import OBJECTS as SQLITE_SCHEMA_OBJECTS, PREFIX as SQLITE_SCHEMA_PREFIX
@@ -5082,6 +5082,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     methods = {node.name: node for node in card_service.body if isinstance(node, ast.AsyncFunctionDef)}
     settings_by_field = {setting["setting"]: setting for setting in board_settings}
     test_refs = planning_test_references({row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")})
+    native_rules = planning_native_rules(lambda path: (core_snapshot / path).read_bytes())
     purposes = {
         "acceptance_coverage": "Require scenario coverage for acceptance criteria.",
         "test_card_coverage": "Require an active linked Test Card for each scenario.",
@@ -5118,6 +5119,8 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
                 "entity": "Spec",
                 "stage": "technical validation" if key == "acceptance_coverage" else "planning and execution admission",
                 "purpose": purposes[key],
+                "scope": "Spec in Board scope",
+                "native_rule": native_rules[key],
                 "content_field": field,
                 "board_override": board_override,
                 "board_override_default": json.loads(setting["baseline_contract"]).get("default") if setting else None,
@@ -5213,6 +5216,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
             "schema": f"core:{PLANNING_REGISTRY_PATH}:{registry[key]}",
             "baseline_contract": json.dumps({
                 "entity": "Spec", "stage": "planning admission", "purpose": purpose, "board_settings": field_defaults,
+                "scope": "Spec in Board scope", "native_rule": native_rules[key],
                 "preview": "Spec planning readiness", "lite_action": "pulse_transition validate or start",
             }, ensure_ascii=False, sort_keys=True),
             "ui_references": json.dumps(ui_refs),
