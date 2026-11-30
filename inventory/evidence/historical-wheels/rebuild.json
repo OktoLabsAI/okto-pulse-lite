@@ -33,5 +33,14 @@
     "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
     "python": "3.14.3",
     "zlib": "1.3.1.zlib-ng"
+  },
+  "stage_rebuild": {
+    "role": "stage",
+    "commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+    "path": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
   }
 }

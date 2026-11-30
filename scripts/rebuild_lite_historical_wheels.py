@@ -24,6 +24,7 @@ REPORTS = {
     "threshold": ("r5-task-threshold-labels-verification.json", "source_commit"),
     "lineage": ("r5-lineage-node-keyboard-verification.json", "product_commit"),
     "analytics": ("r5-analytics-transport-replay.json", "lite_wheel_build_commit"),
+    "stage": ("r5-stage-rest-knowledge-qa-replay.json", "wheel_source_commit"),
 }
 PACKAGE_PATHS = ("src/core", "src/pulse_lite", "contracts/migration", "README.md", "LICENSE",
                  "CLA.md", "TRADEMARKS.md", "pyproject.toml")
@@ -84,10 +85,10 @@ def pack(archive, bundle, replacements=None):
     return result.getvalue()
 
 
-def analytics_replacements(archive, commit, reference_commit, paths):
+def backend_replacements(archive, commit, reference_commit, paths):
     old, reference = tree_files(commit), tree_files(reference_commit)
     if any(not path.startswith(("src/core/", "src/pulse_lite/")) or path not in reference for path in paths):
-        raise ValueError("Analytics changed the archive layout or added a historical package member")
+        raise ValueError("The backend diff changes the archive layout or adds a historical package member")
     blobs = read_blobs({tree[path][1] for tree in (old, reference) for path in paths if path in tree})
     replacements = {}
     for path in paths:
@@ -99,7 +100,7 @@ def analytics_replacements(archive, commit, reference_commit, paths):
         elif b"\r\n" not in reference_bytes and archived == reference_bytes.replace(b"\n", b"\r\n"):
             convert_crlf = True
         else:
-            raise ValueError(f"The reference archive differs from the reviewed Analytics inputs: {path}")
+            raise ValueError(f"The reference archive differs from the committed backend input: {path}")
         if path not in old:
             replacements[member] = None
             continue
@@ -129,12 +130,17 @@ def main():
             changed = list(filter(None, git(
                 "diff", "--name-only", "-z", commit, current, "--", *PACKAGE_PATHS, f":(exclude){FRONTEND_DIST}/**",
             ).decode().split("\0")))
-            if changed and role != "analytics":
+            if changed and role not in {"analytics", "stage"}:
                 raise ValueError(f"The {role} wheel also changed files outside the frontend")
-            replacements = analytics_replacements(archive, commit, current, changed) if role == "analytics" else {}
+            replacements = backend_replacements(archive, commit, current, changed) if changed else {}
             data = pack(archive, frontend_members(commit), replacements)
             digest = sha256(data).hexdigest()
-            expected = report["lite_wheel"]["wheel_sha256"] if role == "analytics" else report["wheel"]["sha256"]
+            if role == "stage":
+                expected = report["wheel_sha256"]
+            elif role == "analytics":
+                expected = report["lite_wheel"]["wheel_sha256"]
+            else:
+                expected = report["wheel"]["sha256"]
             if digest != expected:
                 raise ValueError(f"Unable to reproduce the {role} wheel: {digest}")
             path = ROOT / "dist" / "historical" / digest / reference.name
