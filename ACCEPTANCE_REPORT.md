@@ -25,6 +25,9 @@ results against the pinned test sources and wheel archives, and reconciled
 the four Spec editor saves with their readbacks after restart. The replay
 checked the complete directed endpoint matrix and the paired materialized
 graph observations, including the HTTP 503 cognitive inventory responses.
+The local replay of the default CI inventory command passed at `9ac050ab`
+with the same 33,587 identities and verified all 60 projection cases in
+each installed edition from the archived JUnit transcripts.
 The acceptance status above also reflects functional cases that still
 need separate evidence.
 [Integrated inventory audit](inventory/r5-integrated-inventory-verification.json).

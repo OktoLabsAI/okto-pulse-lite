@@ -190,5 +190,35 @@
   "graph_verifier_git_blobs": {
     "scripts/lite_grafx_schema_inventory.py": "3e2c963b566d21ec179b8efaa27076ae2d120b55",
     "scripts/verify_lite_cognitive_rest.py": "21574cde035083875d294666556c08eaa1c745b7"
+  },
+  "local_default_ci_projection_replay": {
+    "tested_commit": "9ac050ab9bdc78e043f23fd54a59b8707ef18e9d",
+    "command": [
+      "python",
+      "-B",
+      "scripts/verify_lite_inventory.py"
+    ],
+    "python": "3.13.1",
+    "scope": "Local replay of the default CI inventory entry point.",
+    "matrix_identities": 33587,
+    "distinct_evidence_paths": 435,
+    "installed_projection_suite": {
+      "modules": 5,
+      "passed_in_both": 60
+    },
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/graph-projection-default.json",
+        "sha256": "6f40843853492afbc19f12fb7092a5139197689667187820b0c77890e3ada3da"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/graph-projection-default.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/graph-projection-default.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    }
   }
 }
