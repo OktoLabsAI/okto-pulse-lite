@@ -8,8 +8,8 @@
     "explicit_dialogs": 25,
     "explicit_menus": 0,
     "additional_named_renderers": 18,
-    "inline_menu_branches": 1,
-    "renderer_declarations": 43,
+    "inline_menu_branches": 2,
+    "renderer_declarations": 44,
     "renderers_without_capture": 0,
     "renderers_without_resolved_jsx_calls": 2,
     "component_uses": 63
@@ -1335,6 +1335,19 @@
       "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png",
       "additional_capture_count": 59,
       "guard": "showMenu"
+    },
+    {
+      "id": "frontend/src/components/stories/StoriesPanel.tsx:525:19",
+      "path": "frontend/src/components/stories/StoriesPanel.tsx",
+      "git_blob": "150b982b7f96bd3120757453049320897e95dc16",
+      "line": 525,
+      "column": 19,
+      "jsx_tag": "div",
+      "label": null,
+      "declaration": "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75",
+      "primary_capture": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
+      "additional_capture_count": 31,
+      "guard": "topicMenuOpen === topic.id"
     }
   ]
 }

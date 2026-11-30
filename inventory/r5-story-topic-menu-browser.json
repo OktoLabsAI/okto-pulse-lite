@@ -1,0 +1,276 @@
+{
+  "scope": "Open the Topic actions menu in the installed Stories stage, switch Topics, use the native Edit, Merge, and Archive launchers, and dismiss each without a domain write.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "viewports": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "original_stores_used": false,
+  "editions": {
+    "baseline": {
+      "browser": {
+        "edition": "baseline",
+        "results": {
+          "desktop": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "actions": [
+              "Edit details",
+              "Merge into...",
+              "Archive / delete"
+            ],
+            "closesOnEscape": false,
+            "editScoped": true,
+            "targetSwitched": true,
+            "mergeRequiresConfirmation": true,
+            "archiveOpensEditor": true,
+            "triggerToggles": true,
+            "domainWrites": []
+          },
+          "mobile": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "actions": [
+              "Edit details",
+              "Merge into...",
+              "Archive / delete"
+            ],
+            "closesOnEscape": false,
+            "editScoped": true,
+            "targetSwitched": true,
+            "mergeRequiresConfirmation": true,
+            "archiveOpensEditor": true,
+            "triggerToggles": true,
+            "domainWrites": []
+          }
+        }
+      },
+      "screenshots": {
+        "desktop-topic-menu.png": {
+          "path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-menu.png",
+          "sha256": "21ce5e110d965159b2aa07ac3947bf977812843cec8da837fd331350fee28ad7",
+          "width": 1440,
+          "height": 900
+        },
+        "desktop-topic-edit.png": {
+          "path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-edit.png",
+          "sha256": "32d830e5240c184a8ab915b7c66beaa04148cbd1b94694ba3d70879ca9f23220",
+          "width": 1440,
+          "height": 900
+        },
+        "desktop-topic-merge.png": {
+          "path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-merge.png",
+          "sha256": "a5bb29a6f75c2e9f38ddee308d776fab21a598c07355c9eb92506507f3cf2198",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile-topic-menu.png": {
+          "path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-menu.png",
+          "sha256": "c6f8e1ef4f8fc31cc8c68c5543905c78c428b66a9e4a9c79b6ecc59b360bc3aa",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-topic-edit.png": {
+          "path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-edit.png",
+          "sha256": "a0954dd7dd3e1d5f7cd5a2a145c3b427bb053621fce85ad9b0145ad9150a3794",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-topic-merge.png": {
+          "path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-merge.png",
+          "sha256": "bf9d0acffe80f3c94854b1b3bd0641ca1bf2fd1c0391c4f1ad4c70ded597c413",
+          "width": 390,
+          "height": 844
+        }
+      },
+      "artifacts": {
+        "ready.json": {
+          "path": "inventory/evidence/story-topic-menu/baseline/ready.json",
+          "sha256": "34364f167ba11e6f780007d4b1bb4c735b636da4c69bb21672e4c3161ea80c16"
+        },
+        "browser.js": {
+          "path": "inventory/evidence/story-topic-menu/baseline/browser.js",
+          "sha256": "bf94ae30f0338c235f69f67a8e66bfdeb74354eb3448f410baa2319f163a284d"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/story-topic-menu/baseline/browser.log",
+          "sha256": "2dd878df06694eabd278d64a65e615f35d55c5e1454389ff681c49a5c8a623c1"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/story-topic-menu/baseline/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/story-topic-menu/baseline/observed.json",
+          "sha256": "066711449037b6575df7c3b1a660102d53a6c16f5804c04c32908596122f93e8"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/story-topic-menu/baseline/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "browser": {
+        "edition": "lite",
+        "results": {
+          "desktop": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "actions": [
+              "Edit details",
+              "Merge into...",
+              "Archive / delete"
+            ],
+            "closesOnEscape": false,
+            "editScoped": true,
+            "targetSwitched": true,
+            "mergeRequiresConfirmation": true,
+            "archiveOpensEditor": true,
+            "triggerToggles": true,
+            "domainWrites": []
+          },
+          "mobile": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "actions": [
+              "Edit details",
+              "Merge into...",
+              "Archive / delete"
+            ],
+            "closesOnEscape": false,
+            "editScoped": true,
+            "targetSwitched": true,
+            "mergeRequiresConfirmation": true,
+            "archiveOpensEditor": true,
+            "triggerToggles": true,
+            "domainWrites": []
+          }
+        }
+      },
+      "screenshots": {
+        "desktop-topic-menu.png": {
+          "path": "output/playwright/r5-story-topic-menu/lite/desktop-topic-menu.png",
+          "sha256": "21ce5e110d965159b2aa07ac3947bf977812843cec8da837fd331350fee28ad7",
+          "width": 1440,
+          "height": 900
+        },
+        "desktop-topic-edit.png": {
+          "path": "output/playwright/r5-story-topic-menu/lite/desktop-topic-edit.png",
+          "sha256": "32d830e5240c184a8ab915b7c66beaa04148cbd1b94694ba3d70879ca9f23220",
+          "width": 1440,
+          "height": 900
+        },
+        "desktop-topic-merge.png": {
+          "path": "output/playwright/r5-story-topic-menu/lite/desktop-topic-merge.png",
+          "sha256": "a5bb29a6f75c2e9f38ddee308d776fab21a598c07355c9eb92506507f3cf2198",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile-topic-menu.png": {
+          "path": "output/playwright/r5-story-topic-menu/lite/mobile-topic-menu.png",
+          "sha256": "c6f8e1ef4f8fc31cc8c68c5543905c78c428b66a9e4a9c79b6ecc59b360bc3aa",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-topic-edit.png": {
+          "path": "output/playwright/r5-story-topic-menu/lite/mobile-topic-edit.png",
+          "sha256": "a0954dd7dd3e1d5f7cd5a2a145c3b427bb053621fce85ad9b0145ad9150a3794",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-topic-merge.png": {
+          "path": "output/playwright/r5-story-topic-menu/lite/mobile-topic-merge.png",
+          "sha256": "bf9d0acffe80f3c94854b1b3bd0641ca1bf2fd1c0391c4f1ad4c70ded597c413",
+          "width": 390,
+          "height": 844
+        }
+      },
+      "artifacts": {
+        "ready.json": {
+          "path": "inventory/evidence/story-topic-menu/lite/ready.json",
+          "sha256": "54b901a721c2d28d4ab4f9dc811afe7835c6831f64c105c575e64050f85f5e2b"
+        },
+        "browser.js": {
+          "path": "inventory/evidence/story-topic-menu/lite/browser.js",
+          "sha256": "44a6ff15ed7d0b826738960bd3508b61b2ee7f31d4612d98cb5114d01f9de987"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/story-topic-menu/lite/browser.log",
+          "sha256": "9eeb9aa920c0f3202db2c3f8ad2b45fe15f5ae295979771bdebb3fa6c1150873"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/story-topic-menu/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/story-topic-menu/lite/observed.json",
+          "sha256": "a3f136bd3b310a773fee584e05913447b646f04377129135acb5e17c06ab920c"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/story-topic-menu/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "pixel_comparison": {
+    "metric": "Full-frame RGB, including background.",
+    "pairs": {
+      "desktop-topic-menu.png": {
+        "changed_pixels": 0,
+        "total_pixels": 1296000
+      },
+      "desktop-topic-edit.png": {
+        "changed_pixels": 0,
+        "total_pixels": 1296000
+      },
+      "desktop-topic-merge.png": {
+        "changed_pixels": 0,
+        "total_pixels": 1296000
+      },
+      "mobile-topic-menu.png": {
+        "changed_pixels": 0,
+        "total_pixels": 329160
+      },
+      "mobile-topic-edit.png": {
+        "changed_pixels": 0,
+        "total_pixels": 329160
+      },
+      "mobile-topic-merge.png": {
+        "changed_pixels": 0,
+        "total_pixels": 329160
+      }
+    }
+  },
+  "focused_tests": {
+    "passed": 19,
+    "log": {
+      "path": "inventory/evidence/story-topic-menu/vitest.log",
+      "sha256": "4bf0ef9d308f6fc595945911d54074dac6551fb21e3b5b4167d8bf52cdb2ace2"
+    },
+    "exit": {
+      "path": "inventory/evidence/story-topic-menu/vitest.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/story-topic-menu/fixture.py",
+    "sha256": "c0f116e243b212c1cf711928b60d4277ed452e12f8aa21adee6aa8481bc3eeb6"
+  }
+}

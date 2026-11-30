@@ -1381,9 +1381,23 @@ visible above each editor and moved its form lower in the viewport.
 ### Tagged overlay declarations and calls
 
 The viewport map checks matching named scenarios in both editions for
-41 declarations. It links the two tagged Preset renderers to the R04
+42 declarations. It links the two tagged Preset renderers to the R04
 launcher change and to the runtime counts from the Header at both widths.
 [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json).
+
+### Stories Topic actions
+
+Both installed editions opened the Topic action menu with Enter and
+selected the matching editor when switching Topics. Merge required
+confirmation, and Archive / delete opened the editor's impact summary.
+Escape left the menu open in both editions. Enter on the launcher closed
+it. At 390 px the Topics panel partially clipped Archive / delete before
+activation. The browser exercised that action with Enter in both editions.
+Six desktop and mobile capture pairs matched pixel for pixel. The disposable
+Topics and their counts stayed the same after restart.
+[Tagged captures](output/playwright/r5-story-topic-menu/baseline) ·
+[Lite captures](output/playwright/r5-story-topic-menu/lite) ·
+[Browser evidence](inventory/r5-story-topic-menu-browser.json).
 
 The overlay census replays the tagged JSX and resolves component imports,
 including re-exports. It lists exact rendered elements and lexical

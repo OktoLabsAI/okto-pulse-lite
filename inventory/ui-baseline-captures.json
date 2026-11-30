@@ -205,6 +205,10 @@
     "installed_export_viewport_pair": {
       "report": "inventory/r5-entity-export-viewport-pair.json",
       "commit_pointer": "/baseline_commit"
+    },
+    "installed_story_topic_menu": {
+      "report": "inventory/r5-story-topic-menu-browser.json",
+      "commit_pointer": "/baseline_commit"
     }
   },
   "entries": {
@@ -2887,6 +2891,48 @@
         "source": "board_stage_states",
         "path_pointer": "/editions/baseline/screenshots/mobile/stories/empty/path",
         "sha256_pointer": "/editions/baseline/screenshots/mobile/stories/empty/sha256"
+      },
+      {
+        "view": "Installed desktop-topic-menu",
+        "source": "installed_story_topic_menu",
+        "path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-menu.png",
+        "path_pointer": "/editions/baseline/screenshots/desktop-topic-menu.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop-topic-menu.png/sha256"
+      },
+      {
+        "view": "Installed desktop-topic-edit",
+        "source": "installed_story_topic_menu",
+        "path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-edit.png",
+        "path_pointer": "/editions/baseline/screenshots/desktop-topic-edit.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop-topic-edit.png/sha256"
+      },
+      {
+        "view": "Installed desktop-topic-merge",
+        "source": "installed_story_topic_menu",
+        "path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-merge.png",
+        "path_pointer": "/editions/baseline/screenshots/desktop-topic-merge.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/desktop-topic-merge.png/sha256"
+      },
+      {
+        "view": "Installed mobile-topic-menu",
+        "source": "installed_story_topic_menu",
+        "path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-menu.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile-topic-menu.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile-topic-menu.png/sha256"
+      },
+      {
+        "view": "Installed mobile-topic-edit",
+        "source": "installed_story_topic_menu",
+        "path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-edit.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile-topic-edit.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile-topic-edit.png/sha256"
+      },
+      {
+        "view": "Installed mobile-topic-merge",
+        "source": "installed_story_topic_menu",
+        "path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-merge.png",
+        "path_pointer": "/editions/baseline/screenshots/mobile-topic-merge.png/path",
+        "sha256_pointer": "/editions/baseline/screenshots/mobile-topic-merge.png/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": [

@@ -2746,6 +2746,59 @@ def verify_overlay_viewport_captures(root: Path, overlays: dict, captures: dict,
     return {"retained_with_desktop_and_mobile_pairs": len(retained), "permission_preset_renderers": len(presets)}
 
 
+def verify_story_topic_menu(root: Path, overlays: dict, report: dict, *, verify_artifacts: bool) -> dict:
+    path = "frontend/src/components/stories/StoriesPanel.tsx"
+    menu, = (site for site in overlays["inline_menus"] if site["path"] == path)
+    require_fields("Tagged Topic menu", menu, {"guard": "topicMenuOpen === topic.id"})
+    viewports = {"desktop": [1440, 900], "mobile": [390, 844]}
+    require_fields("Topic menu replay", report, {
+        "baseline_commit": overlays["baseline_commit"], "original_stores_used": False, "viewports": viewports,
+    })
+    same_ids("Topic menu editions", ("baseline", "lite"), report["editions"])
+    expected_frames = {f"{device}-{state}.png": size for device, size in viewports.items()
+                       for state in ("topic-menu", "topic-edit", "topic-merge")}
+    for edition, evidence in report["editions"].items():
+        browser = evidence["browser"]
+        require_fields("Topic menu browser", browser, {"edition": edition})
+        same_ids("Topic menu viewports", viewports, browser["results"])
+        same_ids("Topic menu screenshots", expected_frames, evidence["screenshots"])
+        for device, size in viewports.items():
+            case = browser["results"][device]
+            require_fields(f"Topic menu {edition} {device}", case, {
+                "viewport": dict(zip(("width", "height"), size, strict=True)),
+                "actions": ["Edit details", "Merge into...", "Archive / delete"], "closesOnEscape": False,
+                "editScoped": True, "targetSwitched": True, "mergeRequiresConfirmation": True,
+                "archiveOpensEditor": True, "triggerToggles": True, "domainWrites": [],
+            })
+        if verify_artifacts:
+            artifacts = evidence["artifacts"]
+            log = verify_file(root, artifacts["browser.log"]).read_text(encoding="utf-8-sig")
+            observed = json.loads(verify_file(root, artifacts["observed.json"]).read_bytes())
+            observed_browser = json.loads(log.split("### Result", 1)[1].split("### Ran Playwright code", 1)[0])
+            if (observed_browser != browser or observed["edition"] != edition
+                    or observed["original_stores_used"] or observed["sqlite_integrity"] != "ok"
+                    or observed["before"] != observed["after"] or observed["before"] != observed["restart"]
+                    or set(observed["before"]) != {"Source topic for audit", "Target topic for audit"}):
+                raise ValueError(f"Topic menu replay diverged from the archived results for {edition}")
+            for proof in (artifacts["ready.json"], artifacts["browser.js"], *evidence["screenshots"].values()):
+                verify_file(root, proof)
+            for terminal in (artifacts["browser.exit"], evidence["server_exit"]):
+                if verify_file(root, terminal).read_text(encoding="utf-8-sig").strip() != "0":
+                    raise ValueError(f"Topic menu replay did not complete for {edition}")
+    pixels = report["pixel_comparison"]["pairs"]
+    same_ids("Topic menu pixel comparisons", expected_frames, pixels)
+    for frame, (width, height) in expected_frames.items():
+        require_fields(frame, pixels[frame], {"total_pixels": width * height, "changed_pixels": 0})
+    tests = report["focused_tests"]
+    require_fields("Topic menu tests", tests, {"passed": 19})
+    if verify_artifacts:
+        verify_file(root, report["fixture_runner"])
+        if (verify_file(root, tests["exit"]).read_text(encoding="utf-8-sig").strip() != "0"
+                or "19 passed (19)" not in verify_file(root, tests["log"]).read_text(encoding="utf-8-sig")):
+            raise ValueError("Topic menu tests did not pass")
+    return {"viewport_pairs": len(expected_frames), "pixel_identical_pairs": len(pixels), "focused_tests": tests["passed"]}
+
+
 def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     path = SPEC_VALIDATION_KEYBOARD_EVIDENCE.as_posix()
     report = json.loads((root / path).read_bytes())
@@ -4508,6 +4561,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, overlay_catalog, ui_catalog, ui_screenshot_index["screenshots"], matrix,
         document("r5-overlay-viewport-capture-map.json"),
     )
+    story_topic_menu = verify_story_topic_menu(
+        root, overlay_catalog, document("r5-story-topic-menu-browser.json"), verify_artifacts=verify_replay_artifacts,
+    )
     domain_enums = verify_domain_enums(snapshots["domain"], matrix)
     sqlite_objects = schema_descriptors(root / INVENTORY)
     grafx_objects = grafx_schema_rows(root / INVENTORY)
@@ -4860,6 +4916,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **ui_captures,
             "tagged_ui_overlays": ui_overlays,
             "tagged_overlay_viewports": overlay_viewports,
+            "story_topic_menu": story_topic_menu,
             "tagged_ui_renderers": ui_renderers,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
             "architecture_boundaries": architecture_boundaries,

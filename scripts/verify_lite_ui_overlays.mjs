@@ -110,10 +110,16 @@ function directRole(node, props) {
 function menuGuard(node) {
   let parent = ts.isJsxOpeningElement(node) ? node.parent.parent : node.parent;
   while (ts.isParenthesizedExpression(parent)) parent = parent.parent;
-  if (ts.isBinaryExpression(parent)
-      && parent.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken
-      && ts.isIdentifier(parent.left) && menuGuardName.test(parent.left.text)) {
-    return parent.left.text;
+  if (!ts.isBinaryExpression(parent) || parent.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken) {
+    return null;
+  }
+  let condition = parent.left;
+  while (ts.isParenthesizedExpression(condition)) condition = condition.expression;
+  const isMenuState = expression => ts.isIdentifier(expression) && menuGuardName.test(expression.text);
+  if (isMenuState(condition)) return condition.text;
+  if (ts.isBinaryExpression(condition) && condition.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken
+      && (isMenuState(condition.left) || isMenuState(condition.right))) {
+    return condition.getText();
   }
   return null;
 }

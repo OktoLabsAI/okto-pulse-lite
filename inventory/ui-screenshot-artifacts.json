@@ -1581,6 +1581,22 @@
       "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-390.png",
       "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-390.png",
       "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-390.png"
+    ],
+    "output/playwright/r5-story-topic-menu/baseline": [
+      "output/playwright/r5-story-topic-menu/baseline/desktop-topic-menu.png",
+      "output/playwright/r5-story-topic-menu/baseline/desktop-topic-edit.png",
+      "output/playwright/r5-story-topic-menu/baseline/desktop-topic-merge.png",
+      "output/playwright/r5-story-topic-menu/baseline/mobile-topic-menu.png",
+      "output/playwright/r5-story-topic-menu/baseline/mobile-topic-edit.png",
+      "output/playwright/r5-story-topic-menu/baseline/mobile-topic-merge.png"
+    ],
+    "output/playwright/r5-story-topic-menu/lite": [
+      "output/playwright/r5-story-topic-menu/lite/desktop-topic-menu.png",
+      "output/playwright/r5-story-topic-menu/lite/desktop-topic-edit.png",
+      "output/playwright/r5-story-topic-menu/lite/desktop-topic-merge.png",
+      "output/playwright/r5-story-topic-menu/lite/mobile-topic-menu.png",
+      "output/playwright/r5-story-topic-menu/lite/mobile-topic-edit.png",
+      "output/playwright/r5-story-topic-menu/lite/mobile-topic-merge.png"
     ]
   },
   "screenshots": {
@@ -7478,6 +7494,66 @@
       "width": 390,
       "height": 844,
       "sha256": "6efb542f4c2f480df37d33bee45440fd311ab69c13785a3cf10f8cbaa250c787"
+    },
+    "output/playwright/r5-story-topic-menu/baseline/desktop-topic-menu.png": {
+      "sha256": "21ce5e110d965159b2aa07ac3947bf977812843cec8da837fd331350fee28ad7",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-story-topic-menu/baseline/desktop-topic-edit.png": {
+      "sha256": "32d830e5240c184a8ab915b7c66beaa04148cbd1b94694ba3d70879ca9f23220",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-story-topic-menu/baseline/desktop-topic-merge.png": {
+      "sha256": "a5bb29a6f75c2e9f38ddee308d776fab21a598c07355c9eb92506507f3cf2198",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-story-topic-menu/baseline/mobile-topic-menu.png": {
+      "sha256": "c6f8e1ef4f8fc31cc8c68c5543905c78c428b66a9e4a9c79b6ecc59b360bc3aa",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-story-topic-menu/baseline/mobile-topic-edit.png": {
+      "sha256": "a0954dd7dd3e1d5f7cd5a2a145c3b427bb053621fce85ad9b0145ad9150a3794",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-story-topic-menu/baseline/mobile-topic-merge.png": {
+      "sha256": "bf9d0acffe80f3c94854b1b3bd0641ca1bf2fd1c0391c4f1ad4c70ded597c413",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-story-topic-menu/lite/desktop-topic-menu.png": {
+      "sha256": "21ce5e110d965159b2aa07ac3947bf977812843cec8da837fd331350fee28ad7",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-story-topic-menu/lite/desktop-topic-edit.png": {
+      "sha256": "32d830e5240c184a8ab915b7c66beaa04148cbd1b94694ba3d70879ca9f23220",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-story-topic-menu/lite/desktop-topic-merge.png": {
+      "sha256": "a5bb29a6f75c2e9f38ddee308d776fab21a598c07355c9eb92506507f3cf2198",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-story-topic-menu/lite/mobile-topic-menu.png": {
+      "sha256": "c6f8e1ef4f8fc31cc8c68c5543905c78c428b66a9e4a9c79b6ecc59b360bc3aa",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-story-topic-menu/lite/mobile-topic-edit.png": {
+      "sha256": "a0954dd7dd3e1d5f7cd5a2a145c3b427bb053621fce85ad9b0145ad9150a3794",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-story-topic-menu/lite/mobile-topic-merge.png": {
+      "sha256": "bf9d0acffe80f3c94854b1b3bd0641ca1bf2fd1c0391c4f1ad4c70ded597c413",
+      "width": 390,
+      "height": 844
     }
   }
 }

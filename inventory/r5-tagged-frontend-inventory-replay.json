@@ -44,7 +44,7 @@
     }
   },
   "source_hashes": {
-    ".github/workflows/ci.yml": "7d7640e91a3b97fad6ef1d95ed2d2468f3c926ca6247f4a37e1266a110afaf1d",
+    ".github/workflows/ci.yml": "e965730883a671a5ce9b1e5ca900e9ea8143920055554bc59464fbb52063a417",
     "scripts/lite_baseline_ui.mjs": "6090e14ec8ce4e071893d1008b71696058703fb19cece8b9e158342ec804bbc5",
     "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
     "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
@@ -62,6 +62,6 @@
   },
   "workflow_shell_replay": {
     "path": "inventory/evidence/tagged-frontend-inventory/workflow-shell-replay.json",
-    "sha256": "0f6a549a97d5e0ef50029ebd997f192020cabaead468f2fbfa31e57c0aae9e0e"
+    "sha256": "5f3ef98479e37d442ac2d94db2a81440a11c72c3186e9c03e5ef24c62ec59bb1"
   }
 }
