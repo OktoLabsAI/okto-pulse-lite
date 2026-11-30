@@ -503,27 +503,27 @@
   },
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/replay.py",
       "sha256": "ae66e2de1e7012aec625de69c23e43f889636a8ed20fb12e041c8654d846cf09"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/third-runner.py",
+      "path": "inventory/evidence/card-spec-historical-runners/third-runner.py",
       "sha256": "8788a092b2f8766f2ef49ffc51c376fb05343386a92968cc54f0eb3581ae40a4"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/fourth-runner.py",
+      "path": "inventory/evidence/card-spec-historical-runners/fourth-runner.py",
       "sha256": "f18ba327433f7602fb50196ad2992099c1bfeeaa29214083c6199171993f538e"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
       "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
     }
   ],
