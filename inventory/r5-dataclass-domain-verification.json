@@ -172,5 +172,88 @@
       "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/installed.py",
       "sha256": "02d0bad81324a407d5b7adafd6804e494daeb8ad824cc9f616b8977d3f7b08ed"
     }
+  },
+  "qualified_replay": {
+    "regressions": {
+      "core": {
+        "terminal": {
+          "path": "inventory/evidence/dataclass-domain-replay/core.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/dataclass-domain-replay/core.stdout",
+          "sha256": "6c346a41d65a020a2589dd2a2bcef1888b41429aa1a17a9569d0ade3e0c10f04"
+        },
+        "junit": {
+          "path": "inventory/evidence/dataclass-domain-replay/core.xml",
+          "sha256": "251f553414d873ecde8b58694008755aa733a6b05cabea7ec4df3a88aef34303"
+        },
+        "source_files": {
+          "upstream/core/tests/test_architecture_propagation_eligibility.py": "ea0c04a8256f54784571ed89ff011637db02d54cb571f0fbd4544f798fcaace0",
+          "upstream/core/tests/test_board_governance_settings.py": "927e3123ef4a9ea22d1482a08ae3849cb5e728de2d354bde9f3a257f2b1e4b2a",
+          "upstream/core/tests/test_cognitive_policy_preservation.py": "4258c2b9c0f4b5bf9e5bef56957831c10e9cdff8bc1bda5d301db6aeda89b710",
+          "upstream/core/tests/test_skb_b08_guideline_impact.py": "349caf5828c839a6fe6a3e5edf3a64aa7281472173cf975f2a9223972aa03258",
+          "upstream/core/tests/test_quality_assessment_lifecycle.py": "2109f4cacc416c833fd9003bb58f15c306ca637883b2aff3a776293f0e97e44c",
+          "upstream/core/tests/test_quality_assessment_service.py": "cb1ba183659e32c6637e228afe0100c39fd158bd452473532c5132932c96172f",
+          "upstream/core/tests/test_validation_cycle_contract.py": "eb92589a6508b2ba03d18d31fa6ac8a2abd42fd011aae7db4a286e7ce87aa1c6"
+        }
+      },
+      "community": {
+        "terminal": {
+          "path": "inventory/evidence/dataclass-domain-replay/community.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/dataclass-domain-replay/community.stdout",
+          "sha256": "7d55a47daae106a970204e7f660ebdc1a100276367563c0eccb3fac8d878f387"
+        },
+        "junit": {
+          "path": "inventory/evidence/dataclass-domain-replay/community.xml",
+          "sha256": "5cba7ca95165b4bc6f4b0adcfebc16c0b4095a86a81a810d2b9e4ec9de38076d"
+        },
+        "source_files": {
+          "tests/test_bug_cognitive_context_adapter.py": "8e97327302a556bae7460c6d6582311fc767a8e1cf6950e8ad10209284e5f809",
+          "tests/test_skb_b08_guideline_impact_persistence.py": "44bb647aad864ffcce7689cf5ed47e384b463c7a901d33211d8397ed81344ff5",
+          "tests/test_skm_spec_dependency_rest.py": "60984a16af230da3c72f01a22f2edc06d363ac6d12b45204d9231644ca8d7a80",
+          "tests/test_skb3_semantic_policy_governance_rest.py": "27ec50d3d33a4e5e657de25ca9d197fd2c84c58ed20bcae76965b55d1fe1a1ac",
+          "tests/test_validation_cycle_routes_authorization.py": "a7dcdbf25cd3d99ca194edb919ec0f1aa044e07345bdb52940037fb61ba9e872",
+          "tests/test_sqlalchemy_validation_cycle.py": "3ca27abe3125c20b2c8adb25554118af69385c01859e66bc4631ddbbb48ee327",
+          "tests/test_spec_planning_lint_parity.py": "b0fd18f1a94c992e5e0f03ba595fcecb03f66b776c6ecc90c07e75ae06167810",
+          "tests/test_spec_admission_missing_checklist.py": "90c80ec90a0a7b26969a5a47f38466becf751c279510c0e54a22600339abd12e"
+        }
+      }
+    },
+    "census": {
+      "terminal": {
+        "path": "inventory/evidence/dataclass-domain-replay/census-negative.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/dataclass-domain-replay/census-negative.stdout",
+        "sha256": "4e728e63f1a892332412aad12293fb8b8928996937aae43d18541121892529be"
+      },
+      "runner": {
+        "path": "inventory/evidence/dataclass-domain-replay/census.py",
+        "sha256": "7cde59fc974837f5cc0e7c7e762c127ea10f0263e225d0486a8dd36854c40f6c"
+      }
+    },
+    "installed": {
+      "terminal": {
+        "path": "inventory/evidence/dataclass-domain-replay/installed.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/dataclass-domain-replay/installed.stdout",
+        "sha256": "ab56563c3ebafe051908c50ca6e8a6754714dd1e0a97502f42f4e5b95add8ddf"
+      },
+      "script": {
+        "path": "inventory/evidence/dataclass-domain-replay/historical/installed.py",
+        "sha256": "02d0bad81324a407d5b7adafd6804e494daeb8ad824cc9f616b8977d3f7b08ed"
+      },
+      "report": {
+        "path": "inventory/evidence/dataclass-domain-replay/exact/installed.json",
+        "sha256": "56446d18cb760a24f0b1b2de424d7b2629c4f28f16a64bdcad82856f36c104c1"
+      }
+    }
   }
 }

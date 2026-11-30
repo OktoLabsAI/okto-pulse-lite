@@ -7208,14 +7208,16 @@ evidence.
 
 The two tags declare 1,726 module-level dataclasses. The domain
 inventory adds 1,039 entries and identifies 687 existing entries as
-dataclasses. Whole-file comparisons cover 1,358 unchanged declarations.
-Another 357 match after package relocation, and the remaining 11 match
-approved changes in the matrix. The inventory now covers 32,096 entries.
+dataclasses. The current whole-file comparison covers 1,355 unchanged
+declarations. Another 360 match after package relocation, and the
+remaining 11 match approved changes in the matrix.
 
 The installed wheel retained the original Board governance import, the
 three fields of its settings record and the defaults used by existing
-native command callers. The focused suites passed 172 Core and 205
-Community cases. This completes the dataclass comparison within A02.
+native command callers. The archived rerun passed 172 Core and 205
+Community cases at the recorded source commit. Its negative census
+checks rejected missing and unapproved declarations. This completes the
+dataclass comparison within A02.
 The remaining domain, gate and rendered UI inventory checks stay open.
 [Dataclass source, runtime and regression evidence](inventory/r5-dataclass-domain-verification.json).
 
@@ -7380,8 +7382,9 @@ required keys, status values and the named tuple fields.
 
 The source replays verified 50 distinct passing cases. A mixed run
 recorded 17 missing-authentication errors in the Core suite. All 20
-Core cases passed in a separate process, and both runs are retained
-in the report. A02 remains partial for the remaining inventory scope.
+Core cases passed in a separate process. Both outcomes were reproduced
+and archived, along with the original runtime probe and test selections.
+A02 remains partial for the remaining inventory scope.
 [Typing inventory, installed signatures and test results](inventory/r5-typing-domain-verification.json).
 
 ### Stage Knowledge and Q&A over REST

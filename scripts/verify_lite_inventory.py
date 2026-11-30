@@ -3559,6 +3559,20 @@ def verify_domain_dataclasses(root: Path, domain: dict, files: dict, matrix: dic
     return {"class_declarations": len(expected), **counts}, dict(sorted(changes.items()))
 
 
+def verify_domain_replay_sources(commit, selectors, source_files):
+    expected = {selector.split("::", 1)[0] for selector in selectors}
+    same_ids("Domain regression source files", expected, source_files)
+    for path, digest in source_files.items():
+        if sha256(git("show", f"{commit}:{path}")).hexdigest() != digest:
+            raise ValueError(f"Domain regression test does not match its recorded source: {path}")
+
+
+def verify_domain_replay_terminal(root, run, label, exit_code=0):
+    if verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() != str(exit_code):
+        raise ValueError(f"Domain replay terminal differs for {label}")
+    verify_file(root, run["log"])
+
+
 def verify_dataclass_replay(root: Path, snapshots: dict, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     counts, changes = verify_domain_dataclasses(root, snapshots["domain"], snapshots["files"], matrix)
     report = json.loads((root / DATACLASS_DOMAIN_EVIDENCE).read_bytes())
@@ -3579,16 +3593,36 @@ def verify_dataclass_replay(root: Path, snapshots: dict, matrix: dict, entries: 
         "native_command_defaults": {"target_spec_id": None, "expected_board_id": None, "preserve_metric_overrides": False},
     })
     if verify_artifacts:
-        verify_file(root, report["census_negative_checks"])
+        fresh = report.get("qualified_replay")
+        if fresh:
+            same_ids("Dataclass regression replay suites", tests, fresh["regressions"])
+            verify_domain_replay_terminal(root, fresh["census"], "dataclass census")
+            census = verify_file(root, fresh["census"]["log"]).read_text(encoding="utf-8")
+            if "Import aliases resolved. Missing and unapproved declarations were rejected." not in census:
+                raise ValueError("Dataclass census replay did not record the negative checks")
+            verify_file(root, fresh["census"]["runner"])
+            installed_run = fresh["installed"]
+            verify_domain_replay_terminal(root, installed_run, "installed dataclass probe")
+            for name in ("script", "report"):
+                if installed_run[name]["sha256"] != installed[name]["sha256"]:
+                    raise ValueError(f"Installed dataclass {name} differs from the earlier artifact")
+        else:
+            verify_file(root, report["census_negative_checks"])
+            installed_run = installed
         for edition, result in tests.items():
-            observed = observe_junit(verify_file(root, result["junit"]))
+            replay = fresh["regressions"][edition] if fresh else result
+            observed = observe_junit(verify_file(root, replay["junit"]))
             if Counter(outcome for values in observed.values() for outcome in values) != {"passed": result["passed"]}:
                 raise ValueError(f"Dataclass regression observations differ for {edition}")
-            verify_file(root, result["log"])
+            if fresh:
+                verify_domain_replay_sources(report["regression_source_commit"], result["files"], replay["source_files"])
+                verify_domain_replay_terminal(root, replay, f"dataclass {edition}")
+            else:
+                verify_file(root, result["log"])
         wheel = installed["wheel"]
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
-        verify_file(root, installed["script"])
-        observed = json.loads(verify_file(root, installed["report"]).read_bytes())
+        verify_file(root, installed_run["script"])
+        observed = json.loads(verify_file(root, installed_run["report"]).read_bytes())
         if observed != installed["observed"]:
             raise ValueError("Installed dataclass observations differ from the replay")
     return {**counts, "regression_cases": sum(result["passed"] for result in tests.values())}
@@ -3668,28 +3702,50 @@ def verify_typing_replay(root: Path, domain: dict, matrix: dict, entries: dict, 
     require_fields("Installed scope isolation", candidate, {"native_existing_only": True})
     suites = report["source_regressions"]
     if verify_artifacts:
-        for name in ("census_terminal", "source_audit_terminal"):
-            if verify_file(root, report[name]).read_text(encoding="utf-8-sig").strip() != "0":
-                raise ValueError(f"Typing inventory preparation failed: {name}")
-        for label, run in report["runtime"].items():
-            if json.loads(verify_file(root, run["result"]).read_bytes()) != run["observed"]:
+        fresh = report.get("qualified_replay")
+        replay = fresh if fresh else report
+        if fresh:
+            same_ids("Typing runtime replay editions", report["runtime"], fresh["runtime"])
+            same_ids("Typing source replay suites", suites, fresh["source_regressions"])
+            for name in ("census", "source_audit"):
+                verify_domain_replay_terminal(root, fresh[name], f"typing {name}")
+            for name in ("runtime_runner", "source_runner"):
+                if fresh[name]["sha256"] != report[name]["sha256"]:
+                    raise ValueError(f"Archived typing runner differs: {name}")
+        else:
+            for name in ("census_terminal", "source_audit_terminal"):
+                if verify_file(root, report[name]).read_text(encoding="utf-8-sig").strip() != "0":
+                    raise ValueError(f"Typing inventory preparation failed: {name}")
+        for label, run in replay["runtime"].items():
+            observed = json.loads(verify_file(root, run["result"]).read_bytes())
+            expected = report["runtime"][label]["observed"]
+            if fresh:
+                origins = observed["origins"]
+                same_ids(f"Typing module origins for {label}", expected["origins"], origins)
+                marker = "/src/" if label == "baseline" else "/site-packages/"
+                for name, path in origins.items():
+                    reference = expected["origins"][name]
+                    if marker not in path or path.rsplit(marker, 1)[1] != reference.rsplit(marker, 1)[1]:
+                        raise ValueError(f"Runtime typing module origin differs for {name}")
+                observed["origins"] = expected["origins"]
+            if observed != expected:
                 raise ValueError(f"Runtime typing observation differs for {label}")
-            verify_file(root, run["log"])
-            if verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
-                raise ValueError(f"Runtime typing probe failed for {label}")
-        verify_file(root, report["runtime_runner"])
+            verify_domain_replay_terminal(root, run, f"typing {label}")
+        verify_file(root, replay["runtime_runner"])
         verify_file(root, {"path": report["wheel_path"], "sha256": candidate["wheel"]["wheel_sha256"]})
         cases = {}
-        for label, group in suites.items():
+        for label, group in replay["source_regressions"].items():
             observations = observe_junit(verify_file(root, group["junit"]))
             outcomes = Counter(value for values in observations.values() for value in values)
-            if outcomes != group["outcomes"]:
+            if outcomes != suites[label]["outcomes"]:
                 raise ValueError(f"Typing regression case totals differ for {label}")
-            exit_code = "1" if outcomes["failure"] else "0"
-            if verify_file(root, group["terminal"]).read_text(encoding="utf-8-sig").strip() != exit_code:
-                raise ValueError(f"Typing regression terminal differs for {label}")
-            verify_file(root, group["log"])
-            verify_file(root, group["selection"])
+            verify_domain_replay_terminal(root, group, f"typing {label}", int(bool(outcomes["failure"])))
+            selection = verify_file(root, group["selection"])
+            if fresh:
+                if group["selection"]["sha256"] != suites[label]["selection"]["sha256"]:
+                    raise ValueError(f"Archived typing test selection differs for {label}")
+                selectors = selection.read_text(encoding="utf-8-sig").splitlines()
+                verify_domain_replay_sources(report["source_commit"], selectors, group["source_files"])
             cases[label] = observations
         mixed, core = cases["knowledge"], cases["knowledge-core"]
         failed = {identity for identity, outcome in mixed.items() if outcome == ["failure"]}
@@ -3698,7 +3754,7 @@ def verify_typing_replay(root: Path, domain: dict, matrix: dict, entries: dict, 
         passed = {identity for observations in cases.values() for identity, outcome in observations.items() if outcome == ["passed"]}
         if len(passed) != report["unique_source_passes"]:
             raise ValueError("The number of distinct passing typing regressions differs")
-        verify_file(root, report["source_runner"])
+        verify_file(root, replay["source_runner"])
     return {**counts, "source_regression_cases": report["unique_source_passes"]}
 
 

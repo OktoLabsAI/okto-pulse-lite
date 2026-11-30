@@ -1,0 +1,18 @@
+{
+  "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+  "legacy_board_import_retained": true,
+  "board_fields": [
+    "allow_agent_self_answering",
+    "require_full_context_for_critical_actions",
+    "settings"
+  ],
+  "board_policy": {
+    "repeat_authorship": true,
+    "require_full_context": false
+  },
+  "native_command_defaults": {
+    "target_spec_id": null,
+    "expected_board_id": null,
+    "preserve_metric_overrides": false
+  }
+}

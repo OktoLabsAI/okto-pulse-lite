@@ -1,0 +1,2 @@
+tests/test_spec_b_knowledge_propagation_e2e.py
+upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py
