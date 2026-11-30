@@ -7562,9 +7562,11 @@ The installed bootstrap, seed and routing selection passed 45 tests.
 The installed smoke passed backup and restore and confirmed the public
 catalog of 19 MCP tools and eight resources.
 
-Both editions logged one stale outbox execution update when the disposable
-Board was deleted immediately after creation. The deletion and restart
-checks passed in both editions. The fix qualifies Board deletion under
+The repeat used the original wheel digests and reproduced both historical
+deletion captures byte for byte. The original run logged one stale outbox
+execution update in each edition. The repeat logged one in the tagged
+edition and zero in Lite. The deletion and restart checks passed in both
+editions. The fix qualifies Board deletion under
 KEEP and brings the count of native REST operations with only contract
 evidence to 86. A03, A04 and A92 remain open.
 [Installed and tagged Board deletion replay](inventory/r5-cold-board-delete-fix.json).

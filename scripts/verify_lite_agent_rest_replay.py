@@ -274,10 +274,32 @@ def verify_cold_board_delete_fix(root, entries, matrix, *, verify_artifacts):
             source = wheel.read("pulse_lite/main.py").replace(b"\r\n", b"\n")
             if source != git("show", f"{report['lite_source_commit']}:src/pulse_lite/main.py"):
                 raise ValueError("The installed wheel does not contain the committed startup fix")
-        junit = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
-        if Counter(outcome for result in junit.values() for outcome in result) != {"passed": report["installed_tests"]["passed"]}:
+        tests = report["installed_tests"]
+        junit_proof, smoke_proof = tests["junit"], report["installed_smoke"]
+        fresh = report.get("qualified_replay")
+        if fresh:
+            verify_file(root, fresh["runner"])
+            installed = fresh["installed_tests"]
+            verify_file(root, installed["runner"])
+            plan = verify_replayed_test_plan(
+                root, installed["selection"], report["lite_source_commit"], report["lite_wheel"], selector_key="suites"
+            )
+            observed = json.loads(verify_file(root, installed["observed"]).read_bytes())
+            if (plan != {"init-tests": tests["suite"]} or observed["exit"] != 0
+                    or observed["suite"] != [Path(path).name for path in tests["suite"]]):
+                raise ValueError("The fresh Board deletion replay used an unexpected test selection")
+            warning_logs = fresh["outbox"]["phase_one_logs"]
+            counts = {
+                edition: verify_file(root, warning_logs[edition]).read_bytes().count(stale_execution["message"].encode())
+                for edition in ("tagged", "lite")
+            }
+            if fresh["outbox"]["occurrences"] != counts:
+                raise ValueError("Fresh outbox warning counts differ from the runtime logs")
+            junit_proof, smoke_proof = installed["junit"], fresh["installed_smoke"]
+        junit = observe_junit(verify_file(root, junit_proof))
+        if Counter(outcome for result in junit.values() for outcome in result) != {"passed": tests["passed"]}:
             raise ValueError("The installed startup and graph test results differ from the capture")
-        smoke = json.loads(verify_file(root, report["installed_smoke"]).read_bytes())
+        smoke = json.loads(verify_file(root, smoke_proof).read_bytes())
         if (smoke["provenance"]["wheel_sha256"] != report["lite_wheel"]["sha256"]
                 or not all(smoke[key] for key in ("cold_board_deletion_verified", "restart", "init", "full_backup_restored"))
                 or (smoke["runtime"]["tools"], smoke["runtime"]["resources"]) != (19, 8)):

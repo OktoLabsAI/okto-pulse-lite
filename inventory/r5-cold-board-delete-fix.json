@@ -18,7 +18,7 @@
   "observations": {
     "tagged": {
       "capture": {
-        "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/baseline/capture.json",
+        "path": "inventory/evidence/cold-board-delete-replay/tagged-capture.json",
         "sha256": "0ce3f0b78f04e0f94174ddbfd3ea099e5f7f6b29b58576b1f3cff305f66ae02c"
       },
       "result": {
@@ -60,7 +60,7 @@
     },
     "lite": {
       "capture": {
-        "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/candidate/capture.json",
+        "path": "inventory/evidence/cold-board-delete-replay/lite-capture.json",
         "sha256": "1dda6d1acb57a0019059f41d9c853207c2ed373396a7af88da6dcc5201052740"
       },
       "result": {
@@ -116,7 +116,7 @@
   "shared_outbox_observation": {
     "message": "sqlalchemy.orm.exc.StaleDataError: UPDATE statement on table 'domain_event_handler_executions' expected to update 1 row(s); 0 were matched.",
     "capture": {
-      "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/shared-outbox-counts.json",
+      "path": "inventory/evidence/cold-board-delete-replay/shared-outbox-counts.json",
       "sha256": "517ca77a34d8cb0438070bf46d9915b1120705d03e6b81185660dc7dae1e908d"
     },
     "occurrences": {
@@ -127,5 +127,49 @@
   "installed_smoke": {
     "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/smoke-result.json",
     "sha256": "f93b5b162e5276ef1fe5a74a9a8d61746b694bad480223c484759fd541da598e"
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "inventory/evidence/cold-board-delete-replay/replay.py",
+      "sha256": "17120562e1ed102673bd2851dcb2bfb5f3ee0bf110d6bed49eb92a55119119f2"
+    },
+    "installed_tests": {
+      "runner": {
+        "path": "inventory/evidence/cold-board-delete-replay/observe.py",
+        "sha256": "b43a30e39e3afe4a105c23d2a086ea5d769bde8c77b2efcbc45017a8ca5bf72f"
+      },
+      "selection": {
+        "path": "inventory/evidence/cold-board-delete-replay/startup-selection.json",
+        "sha256": "eb0320afabd466379e76eab8325e2ad9574ce08f29775ed40cb10c9b29964a1e"
+      },
+      "observed": {
+        "path": "inventory/evidence/cold-board-delete-replay/startup-observed.json",
+        "sha256": "8633110be40d9df923234bbc6e21ec2ba3b06d1d32ef55f69465ef414b0f55fd"
+      },
+      "junit": {
+        "path": "inventory/evidence/cold-board-delete-replay/startup-junit.xml",
+        "sha256": "08e5f639338bad9910c5a64884d530d16be11bb9f8fd597b8ab2e6490717a3db"
+      }
+    },
+    "outbox": {
+      "phase_one_logs": {
+        "tagged": {
+          "path": "inventory/evidence/cold-board-delete-replay/tagged-serve-1.log",
+          "sha256": "a583d255bb75af42568d2451e4ad670c523f77a8948f8cf05df8e63c8f900113"
+        },
+        "lite": {
+          "path": "inventory/evidence/cold-board-delete-replay/lite-serve-1.log",
+          "sha256": "eb034b7c95716621148fd9af87006e7df373236e324998f2ca7d74e07d8a513b"
+        }
+      },
+      "occurrences": {
+        "tagged": 1,
+        "lite": 0
+      }
+    },
+    "installed_smoke": {
+      "path": "inventory/evidence/cold-board-delete-replay/installed-smoke.json",
+      "sha256": "3074629170088b206120421e23cedec1a3e1f6d3ff9083a67516ccd235c17a64"
+    }
   }
 }
