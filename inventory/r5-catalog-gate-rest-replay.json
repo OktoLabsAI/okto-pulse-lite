@@ -25,31 +25,31 @@
   "comparison": "Full status and body agreement after verifying both authorized R02 BoardSettings defaults and normalizing generated fixture identifiers, clocks, paths and configuration port.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/catalog_replay.py",
+      "path": "inventory/evidence/catalog-gate-historical-runners/catalog_replay.py",
       "sha256": "53b3853067a7e0548213f87fd8394384cf46a9155d9cfcd247551c1f541e706c"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/resume_resource.py",
+      "path": "inventory/evidence/catalog-gate-historical-runners/resume_resource.py",
       "sha256": "abc1f644bf1b685620783c420eeba2781006aac2f7a66cd36b8866f8a2e5202e"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/gate_effects.py",
+      "path": "inventory/evidence/catalog-gate-historical-runners/gate_effects.py",
       "sha256": "cf861d216c52bbce9af5ae9c0daffb306b9adfe28ba45a188335cf4dd6c9ddf8"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/observe_telemetry.py",
+      "path": "inventory/evidence/catalog-gate-historical-runners/observe_telemetry.py",
       "sha256": "69c9bec26740fa01b63f467af65d7faa00392a5288b04e741629ce1fe16197fa"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/telemetry_fixtures.py",
+      "path": "inventory/evidence/catalog-gate-historical-runners/telemetry_fixtures.py",
       "sha256": "d193db6d1f1a7f5b9a76f36d8ae8bd28231ba4962b7b6a829afe05a2f535eeb5"
     }
   ],
