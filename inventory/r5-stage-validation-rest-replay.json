@@ -25,35 +25,35 @@
   "comparison": "Check full responses after fixture identity, observation clock and generated receipt stamp normalization. Compare the Resource Gate refusal and its unchanged status separately under M08/A1-06. Validate the explicit R02 setting change and preserve the actual workspace token deltas.",
   "runners": [
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/hold.py",
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
       "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/stage_cycles.py",
+      "path": "inventory/evidence/stage-validation-historical-runners/stage_cycles.py",
       "sha256": "5fe2571afb043d109a28a498c7fcf93afffe152f5735efea244e0b7f4cecc8f4"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/qualified.py",
+      "path": "inventory/evidence/stage-validation-historical-runners/qualified.py",
       "sha256": "f1f213c328bc8a90b41de7113fa00a53c70a59c5bedd930d2024280c9157ffbd"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/finish.py",
+      "path": "inventory/evidence/stage-validation-historical-runners/finish.py",
       "sha256": "b0bd8a45fec3f98988143f504cd68aeb38a21eea0a5fbf73dada9d2e03faa0d1"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/complete.py",
+      "path": "inventory/evidence/stage-validation-historical-runners/complete.py",
       "sha256": "7fbbfe8cba7a10e9dd79a348ad7cd9078907296d595a3edd6b5dc5e8de8f0aec"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/paired_refinement.py",
+      "path": "inventory/evidence/stage-validation-historical-runners/paired_refinement.py",
       "sha256": "14f4c46f92d95231549fa9fd8628352d315bff99dcaf3b10f238ff99c9cbf52c"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/restart_reads.py",
+      "path": "inventory/evidence/stage-validation-historical-runners/restart_reads.py",
       "sha256": "36eec02bbf2e3ee12f58f591458ab652fa1efe3b768e6a60af3a39829bb37a9e"
     },
     {
-      "path": "D:/tmp/r5qa-5ff971bc/stage-validation-aff5a26c/observe.py",
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
       "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
     }
   ],
