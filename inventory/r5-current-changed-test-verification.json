@@ -2599,5 +2599,156 @@
       "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/replay-isolated-kg.py",
       "sha256": "1faed04bd06d5f1f90ea77f0a39ef64d6468eaa5dd0578f3425b4212b6cd01c8"
     }
+  },
+  "qualified_kg_deadline_replay": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "paired_runner": {
+      "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-kg-deadline-pair.py",
+      "sha256": "8581ef3856610f192c340f2ba68ecbea5fc8f097df22bd23a30b23980f005f13"
+    },
+    "paired": {
+      "tagged": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/selection.json",
+          "sha256": "bc8b2930754765cfdc53c8d0e15fd9511e3bfc124f1b773daf0e571f94de15b7"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/junit.xml",
+          "sha256": "5d83c9ef8b69a637c76a11418c0a59edf3961da9dac5ad25bee148dca1caaa71"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/pytest.log",
+          "sha256": "11be06c6af0237943cb9a0c080c635bbe67176b31425589a36c4a53868a7b34e"
+        }
+      },
+      "qualified": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/selection.json",
+          "sha256": "96a6274ed7427c40a076f2c5cff5eba55c393f5181651c8fdfb25bc281144222"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/junit.xml",
+          "sha256": "11352139a590b5112b06cdc020dda7e0a1109c13aa6b2b208a9cc4dae311a359"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/pytest.log",
+          "sha256": "2e7eee560896d57881c28b8094c42672669c6c39f5659a90557bafcf953f2962"
+        }
+      }
+    },
+    "controlled": {
+      "historical-graph": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/selection.json",
+          "sha256": "ecc859cb41656f0be8dc2be63375ab37cc1e7435d77ba0abd5f8ebdcb17d355f"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/exit.json",
+          "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/junit.xml",
+          "sha256": "39d8b7e782f134895408a58ea50730601812b23ce61098fce0d5af05e49d7e1a"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/pytest.log",
+          "sha256": "9d68cececf7ebbb621cfb69426191b0af76d69ae708cd477f159e2875146d71c"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/observations.json",
+          "sha256": "ec89a234a7ba46a58e5ee13216387e25627a9a6cf1bca5a649b3ff1c10e4253d"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-controlled-kg-deadlines.py",
+          "sha256": "a2b4c979211f13f4555b4c62fc04d12f89a170866e4aa820ee83823550134865"
+        }
+      },
+      "qualified-graph": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/selection.json",
+          "sha256": "19dcf7ad8db0ddb8eb719308e577fbc03ae82219ad46a62d2ae5b556482f1d64"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/junit.xml",
+          "sha256": "3011a06eb8ba022916448225b01b234d80d3e2e2efa6cdb0b0ec36f9489064e7"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/pytest.log",
+          "sha256": "3b85046c1aa6edd5b786d120b3b7cd67cd270933146827c47848209d3a218f48"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/observations.json",
+          "sha256": "b6b99cda047e57b3febdcc5de7c431fc7f839a2e6a7def046200e437a5a74a74"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-controlled-kg-deadlines.py",
+          "sha256": "a2b4c979211f13f4555b4c62fc04d12f89a170866e4aa820ee83823550134865"
+        }
+      },
+      "historical-parity": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/selection.json",
+          "sha256": "dea95cbbbfbd54bb7d24b16f397c944b3df08352e1c161cabcfa8917612d962d"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/exit.json",
+          "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/junit.xml",
+          "sha256": "d37f6db41cb6084cf405e0aaef8bbcf4e33d5fbe8f9bfbf1a49796367adb2487"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/pytest.log",
+          "sha256": "5470bfc9257d482c7d9be21ba55665a7a7939ffae7329d338f4a4f6a6f5fe73e"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/observations.json",
+          "sha256": "65b5822a5ea790893c3506ac79a8319b01ffd2471e33119af197214333ae9b71"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-controlled-kg-deadlines.py",
+          "sha256": "a2b4c979211f13f4555b4c62fc04d12f89a170866e4aa820ee83823550134865"
+        }
+      },
+      "historical-parity-recovery": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/selection.json",
+          "sha256": "fea17ec27dc0616f79e74cb89d14733371aae7d5a2667ee51a32dea280f11e44"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/junit.xml",
+          "sha256": "4690636185aff9e7ecc4d3d369020aa587394b1a6701c0bed7619d0de1041056"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/pytest.log",
+          "sha256": "653ccb57dfd3f60a7ff708955b1c37e0d6a4b795d1e285fe8307d611d5715676"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/observations.json",
+          "sha256": "828c911920bcf11b55786f40a8ca89f3bedc802e924c5519b057d183b8e8bb34"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-kg-parity-recovery.py",
+          "sha256": "1b38acf741d970f0b82b3834de23249645215da0b82122d6702c9bea8fce3620"
+        }
+      }
+    }
   }
 }

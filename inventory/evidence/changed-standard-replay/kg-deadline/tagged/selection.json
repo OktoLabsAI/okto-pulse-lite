@@ -1,0 +1,20 @@
+{
+  "source_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "selectors": [
+    "tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears"
+  ],
+  "source_blobs": {
+    "tests/test_kg_r1_imp2.py": "3fbe4850eceaff96d8d8a5b286f1c9554b9fe551"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "original_stores_used": false,
+  "community_composition_blobs": {
+    "src/okto_pulse/community/adapters/routed_board_graph_composition.py": "3dfcd427409b45a08de8430309bf8123b0c02cae"
+  }
+}

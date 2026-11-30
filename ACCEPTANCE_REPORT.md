@@ -234,9 +234,17 @@ KG diagnostic and installed Delivery artifacts are checked independently.
 The installed Delivery replay passed both browser cases on the qualified
 wheel and preserved all four prior evidence records. It used the synthetic
 native Delivery fixture from the browser regression run and verified the
-fixture digest after replay. Full strict verification passed the new
-standard results and stopped at the missing historical `kg-health-recheck.xml`.
-A fresh isolated run on the historical commit passed the same selector.
+fixture digest after replay.
+
+The paired KG Health case passed on pinned Core and qualified Lite. A
+controlled graph-metrics deadline suppressed an evaluated digest mismatch
+on the historical commit. The same control on the qualified source exposed
+the mismatch and cleared it after reconciliation. A separate control
+expired the native Global Discovery route and kept digest parity
+unevaluated. With a single expiry, the historical source read the
+mismatch on a later probe and cleared it after reconciliation. The
+original `kg-health-recheck.xml` reference remains in the manifest. The
+strict check now validates the fresh paired and controlled evidence.
 [Changed test replay](inventory/r5-current-changed-test-verification.json).
 
 The installed wheel replayed Spec completion on two disposable Boards

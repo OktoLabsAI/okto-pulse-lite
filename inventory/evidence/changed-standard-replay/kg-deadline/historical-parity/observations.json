@@ -1,0 +1,92 @@
+{
+  "forced_expirations": 5,
+  "route_exceptions": [
+    {
+      "type": "GraphCapabilityUnavailable",
+      "reason": "graph_health_deadline_exceeded",
+      "probe": "digest_layer_parity",
+      "routed_graph": "global"
+    },
+    {
+      "type": "GraphCapabilityUnavailable",
+      "reason": "graph_health_deadline_exceeded",
+      "probe": "digest_layer_parity",
+      "routed_graph": "global"
+    },
+    {
+      "type": "GraphCapabilityUnavailable",
+      "reason": "graph_health_deadline_exceeded",
+      "probe": "digest_layer_parity",
+      "routed_graph": "global"
+    },
+    {
+      "type": "GraphCapabilityUnavailable",
+      "reason": "graph_health_deadline_exceeded",
+      "probe": "digest_layer_parity",
+      "routed_graph": "global"
+    },
+    {
+      "type": "GraphCapabilityUnavailable",
+      "reason": "graph_health_deadline_exceeded",
+      "probe": "digest_layer_parity",
+      "routed_graph": "global"
+    }
+  ],
+  "health_responses": [
+    {
+      "graph": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded:board_telemetry"
+      },
+      "parity": {
+        "status": "unavailable",
+        "reason": "global_discovery_read_failed"
+      },
+      "mismatch_counts": []
+    },
+    {
+      "graph": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "parity": {
+        "status": "unavailable",
+        "reason": "global_discovery_read_failed"
+      },
+      "mismatch_counts": []
+    },
+    {
+      "graph": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "parity": {
+        "status": "unavailable",
+        "reason": "global_discovery_read_failed"
+      },
+      "mismatch_counts": []
+    },
+    {
+      "graph": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "parity": {
+        "status": "unavailable",
+        "reason": "global_discovery_read_failed"
+      },
+      "mismatch_counts": []
+    },
+    {
+      "graph": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "parity": {
+        "status": "unavailable",
+        "reason": "global_discovery_read_failed"
+      },
+      "mismatch_counts": []
+    }
+  ]
+}

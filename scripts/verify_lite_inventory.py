@@ -98,6 +98,7 @@ from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_
 from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
 from verify_lite_bug_learning_board_policy import verify_bug_learning_board_policy
 from verify_lite_changed_standard_replay import verify_changed_standard_replay, verify_installed_delivery_replay
+from verify_lite_kg_deadline_replay import verify_kg_deadline_replay
 from verify_lite_kg_health_replay import verify_kg_health_replay
 from verify_lite_design_system_gate_restart import verify_design_system_gate_restart
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
@@ -2312,7 +2313,11 @@ def verify_changed_test_replay(
     if verify_artifacts:
         if qualified:
             cases, frozen_cases = verify_changed_standard_replay(root, report, qualified)
-        for identity, case in open_variants.items():
+        historical_diagnostics = open_variants
+        if "qualified_kg_deadline_replay" in report:
+            verify_kg_deadline_replay(root, report, resolved_standard_node)
+            historical_diagnostics = {}
+        for identity, case in historical_diagnostics.items():
             replay = case["isolated_recheck"]
             if observe_junit(verify_file(root, replay["junit"])) != {identity: ["failure"]}:
                 raise ValueError(f"The isolated recheck disagrees with the recorded failure: {case['node']}")

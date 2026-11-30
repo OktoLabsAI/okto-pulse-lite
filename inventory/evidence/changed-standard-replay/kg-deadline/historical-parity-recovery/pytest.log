@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-kg-health-772a7c81\before-source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears [TEST] [2026-11-30T02:40:58.505921] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T02:40:58.511607] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears remaining=0
+[TEST] [2026-11-30T02:41:00.702985] [INFO] [test] TEST_METADATA class=N/A function=test_health_surfaces_mismatch_with_fields_then_clears params={}
+[TEST] [2026-11-30T02:41:00.703195] [INFO] [test] TEST_START id=upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears
+[TEST] [2026-11-30T02:41:00.703567] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+KG_PROBE_EXCEPTION {'type': 'GraphCapabilityUnavailable', 'reason': 'graph_health_deadline_exceeded', 'probe': 'digest_layer_parity', 'routed_graph': 'global'}
+KG_HEALTH_RESPONSE {'graph': {'status': 'unavailable', 'reason': 'probe_budget_exceeded:board_telemetry'}, 'parity': {'status': 'unavailable', 'reason': 'global_discovery_read_failed'}, 'mismatch_counts': []}
+KG_HEALTH_RESPONSE {'graph': {'status': 'available', 'reason': 'ok'}, 'parity': {'status': 'available', 'reason': 'ok'}, 'mismatch_counts': [1]}
+KG_HEALTH_RESPONSE {'graph': {'status': 'available', 'reason': 'ok'}, 'parity': {'status': 'available', 'reason': 'ok'}, 'mismatch_counts': []}
+PASSED[TEST] [2026-11-30T02:41:25.342935] [INFO] [test] TEST_END id=upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears status=PASSED elapsed=24.640s
+
+
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-changed-kg-deadline-07cca020\historical-parity-recovery\junit.xml -
+============================= 1 passed in 34.90s ==============================
