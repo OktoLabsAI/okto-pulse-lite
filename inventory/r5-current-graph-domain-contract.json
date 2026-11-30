@@ -1188,5 +1188,161 @@
         }
       }
     }
+  },
+  "installed_physical_relationship_layout": {
+    "scope": "Installed adapter layout and bootstrap manifest, checked against the archived Grafx Board catalog. Every named and unknown relationship is tried in both endpoint directions.",
+    "runner": {
+      "path": "inventory/evidence/grafx-physical-relationship-layout/resolve-physical.py",
+      "sha256": "31452c3ac210264f6a70432d00da9461682b5989ec6497523ec677f144f8143d"
+    },
+    "catalog_links": {
+      "belongs_to": [
+        "grafx_schema:community:board:rel:belongs_to__APIContract__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Alternative__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Assumption__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Bug__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Constraint__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Criterion__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Decision__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Entity__Bug",
+        "grafx_schema:community:board:rel:belongs_to__Entity__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Learning__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Requirement__Entity",
+        "grafx_schema:community:board:rel:belongs_to__TestScenario__Entity"
+      ],
+      "contradicts": [
+        "grafx_schema:community:board:rel:contradicts__Decision__Decision"
+      ],
+      "covered_by": [
+        "grafx_schema:community:board:rel:covered_by__Bug__Entity",
+        "grafx_schema:community:board:rel:covered_by__Bug__TestScenario"
+      ],
+      "depends_on": [
+        "grafx_schema:community:board:rel:depends_on__Decision__Decision"
+      ],
+      "derives_from": [
+        "grafx_schema:community:board:rel:derives_from__Constraint__Constraint",
+        "grafx_schema:community:board:rel:derives_from__Constraint__Requirement",
+        "grafx_schema:community:board:rel:derives_from__Decision__Constraint",
+        "grafx_schema:community:board:rel:derives_from__Decision__Requirement",
+        "grafx_schema:community:board:rel:derives_from__Entity__Entity",
+        "grafx_schema:community:board:rel:derives_from__Requirement__Constraint",
+        "grafx_schema:community:board:rel:derives_from__Requirement__Requirement"
+      ],
+      "implements": [
+        "grafx_schema:community:board:rel:implements__APIContract__Constraint",
+        "grafx_schema:community:board:rel:implements__APIContract__Requirement"
+      ],
+      "mentions": [
+        "grafx_schema:community:board:rel:mentions__Decision__Entity"
+      ],
+      "originates_from": [
+        "grafx_schema:community:board:rel:originates_from__Bug__Entity"
+      ],
+      "overlaps": [
+        "grafx_schema:community:board:rel:overlaps__Entity__Entity"
+      ],
+      "precedes": [
+        "grafx_schema:community:board:rel:precedes__Bug__Bug",
+        "grafx_schema:community:board:rel:precedes__Bug__Entity",
+        "grafx_schema:community:board:rel:precedes__Entity__Bug",
+        "grafx_schema:community:board:rel:precedes__Entity__Entity"
+      ],
+      "relates_to": [
+        "grafx_schema:community:board:rel:relates_to__Alternative__APIContract",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Constraint",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Criterion",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Decision",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Entity",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Requirement",
+        "grafx_schema:community:board:rel:relates_to__Alternative__TestScenario",
+        "grafx_schema:community:board:rel:relates_to__Assumption__APIContract",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Constraint",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Criterion",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Decision",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Entity",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Requirement",
+        "grafx_schema:community:board:rel:relates_to__Assumption__TestScenario",
+        "grafx_schema:community:board:rel:relates_to__Decision__Alternative",
+        "grafx_schema:community:board:rel:relates_to__Decision__Bug",
+        "grafx_schema:community:board:rel:relates_to__Decision__Entity",
+        "grafx_schema:community:board:rel:relates_to__Learning__APIContract",
+        "grafx_schema:community:board:rel:relates_to__Learning__Constraint",
+        "grafx_schema:community:board:rel:relates_to__Learning__Criterion",
+        "grafx_schema:community:board:rel:relates_to__Learning__Decision",
+        "grafx_schema:community:board:rel:relates_to__Learning__Entity",
+        "grafx_schema:community:board:rel:relates_to__Learning__Requirement",
+        "grafx_schema:community:board:rel:relates_to__Learning__TestScenario"
+      ],
+      "supersedes": [
+        "grafx_schema:community:board:rel:supersedes__APIContract__APIContract",
+        "grafx_schema:community:board:rel:supersedes__Alternative__Alternative",
+        "grafx_schema:community:board:rel:supersedes__Assumption__Assumption",
+        "grafx_schema:community:board:rel:supersedes__Bug__Bug",
+        "grafx_schema:community:board:rel:supersedes__Constraint__Constraint",
+        "grafx_schema:community:board:rel:supersedes__Criterion__Criterion",
+        "grafx_schema:community:board:rel:supersedes__Decision__Decision",
+        "grafx_schema:community:board:rel:supersedes__Entity__Entity",
+        "grafx_schema:community:board:rel:supersedes__Learning__Learning",
+        "grafx_schema:community:board:rel:supersedes__Requirement__Requirement",
+        "grafx_schema:community:board:rel:supersedes__TestScenario__TestScenario"
+      ],
+      "supports": [
+        "grafx_schema:community:board:rel:supports__Bug__APIContract",
+        "grafx_schema:community:board:rel:supports__Bug__Constraint",
+        "grafx_schema:community:board:rel:supports__Bug__Criterion",
+        "grafx_schema:community:board:rel:supports__Bug__Decision",
+        "grafx_schema:community:board:rel:supports__Bug__Requirement",
+        "grafx_schema:community:board:rel:supports__Bug__TestScenario",
+        "grafx_schema:community:board:rel:supports__Entity__APIContract",
+        "grafx_schema:community:board:rel:supports__Entity__Constraint",
+        "grafx_schema:community:board:rel:supports__Entity__Criterion",
+        "grafx_schema:community:board:rel:supports__Entity__Decision",
+        "grafx_schema:community:board:rel:supports__Entity__Entity",
+        "grafx_schema:community:board:rel:supports__Entity__Requirement",
+        "grafx_schema:community:board:rel:supports__Entity__TestScenario"
+      ],
+      "tests": [
+        "grafx_schema:community:board:rel:tests__TestScenario__Criterion"
+      ],
+      "validates": [
+        "grafx_schema:community:board:rel:validates__Learning__Bug"
+      ],
+      "violates": [
+        "grafx_schema:community:board:rel:violates__Bug__Constraint",
+        "grafx_schema:community:board:rel:violates__Bug__Criterion",
+        "grafx_schema:community:board:rel:violates__Bug__Requirement"
+      ]
+    },
+    "editions": {
+      "tagged": {
+        "observations": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/tagged.json.gz",
+          "sha256": "eb092ffd3679977d643e562d0cc147976f02839fd0dd29c33a012cb3608fd6df"
+        },
+        "terminal": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observations": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/lite.json.gz",
+          "sha256": "52b6e354cb054ead40153ddb00aba608c8a374c30847c835d2f921cc57dbbf7c"
+        },
+        "terminal": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

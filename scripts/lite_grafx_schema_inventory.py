@@ -76,6 +76,17 @@ def catalog_definitions(rows):
     return definitions
 
 
+def declared_graph_pairs(definitions):
+    definitions_by_name = {}
+    for group in definitions["declaration_groups"]:
+        pairs = definitions_by_name.setdefault(group["name"], [])
+        for pair in group.get("pairs", (group,)):
+            endpoints = [pair["from"], pair["to"]]
+            if endpoints not in pairs:
+                pairs.append(endpoints)
+    return definitions_by_name
+
+
 def verify_graph_endpoint_resolution(root, *, verify_artifacts):
     report = read_json(root / ENDPOINT_REPORT)
     replay = report["installed_endpoint_resolution"]
@@ -84,13 +95,7 @@ def verify_graph_endpoint_resolution(root, *, verify_artifacts):
             and replay["runtimes"].keys() == {"tagged", "lite"}, "The endpoint comparison uses unexpected releases")
     definitions = report["complete_definitions"]
     nodes = definitions["query"]["node_types"]
-    definitions_by_name = {}
-    for group in definitions["declaration_groups"]:
-        pairs = definitions_by_name.setdefault(group["name"], [])
-        for pair in group.get("pairs", (group,)):
-            endpoints = [pair["from"], pair["to"]]
-            if endpoints not in pairs:
-                pairs.append(endpoints)
+    definitions_by_name = declared_graph_pairs(definitions)
     counts = {
         "node_types": len(nodes), "relationship_names": len(definitions_by_name),
         "directed_endpoint_pairs": sum(map(len, definitions_by_name.values())),
@@ -132,6 +137,75 @@ def verify_graph_endpoint_resolution(root, *, verify_artifacts):
             require(runtimes[edition]["package_module_sha256"] == module_digest,
                     f"The {edition} resolver module differs from the installed wheel")
     return counts
+
+
+def verify_physical_relationship_sources(root, replay, edition, outcome, *, verify_artifacts):
+    current = read_json(root / "inventory/r5-current-generated-frontend-review.json")
+    pins = read_json(root / "inventory/r5-spec-missing-link-policy-restart.json")["tagged_wheels"]
+    writer = read_json(root / "inventory/r5-retained-writer-adapter-verification.json")["current_installed_pair"]
+    installation = writer["editions"][edition]["artifacts"]["installed.json"]
+    require(replay["installation"] == installation and writer["source_commit"] == current["source_commit"],
+            f"Unexpected installation for the {edition} physical relationship replay")
+    verify_file(root, installation)
+    commit = current["source_commit"]
+    core_commit = community_commit = commit
+    core_path, community_path = "core", "pulse_lite"
+    core_wheel = community_wheel = current["wheel"]
+    if edition == "tagged":
+        core_commit, community_commit = (BASELINES[label][1] for label in ("core", "community"))
+        core_path, community_path = "okto_pulse/core", "okto_pulse/community"
+        core_wheel, community_wheel = pins["core"], pins["community"]
+    modules = {
+        "schema": (core_commit, f"{core_path}/kg/schema_contract.py", core_wheel),
+        "layout": (community_commit, f"{community_path}/adapters/grafx_relationship_layout.py", community_wheel),
+        "manifest": (community_commit, f"{community_path}/adapters/grafx_schema_manifest.py", community_wheel),
+    }
+    require(outcome["module_sha256"].keys() == outcome["module_sha256_lf"].keys() == modules.keys(),
+            f"The {edition} relationship replay omitted a source module")
+    for label, (revision, member, wheel) in modules.items():
+        source = git("show", f"{revision}:src/{member}").replace(b"\r\n", b"\n")
+        require(sha256(source).hexdigest() == outcome["module_sha256_lf"][label],
+                f"The {edition} relationship module differs from Git: {member}")
+        if verify_artifacts:
+            with ZipFile(verify_file(root, wheel)) as archive:
+                raw = archive.read(member)
+            require(sha256(raw).hexdigest() == outcome["module_sha256"][label]
+                    and raw.replace(b"\r\n", b"\n") == source,
+                    f"The {edition} relationship module differs from the wheel: {member}")
+
+
+def verify_installed_physical_relationships(root, board_catalog, *, verify_artifacts):
+    report = read_json(root / ENDPOINT_REPORT)
+    replay = report["installed_physical_relationship_layout"]
+    definitions = report["complete_definitions"]
+    pairs = declared_graph_pairs(definitions)
+    nodes = definitions["query"]["node_types"]
+    layout = {(name, origin, target): f"{name}__{origin}__{target}"
+              for name, endpoints in pairs.items() for origin, target in endpoints}
+    resolved = sorted([*pair, table] for pair, table in layout.items())
+    physical = sorted((row["name"], row["from_table"], row["to_table"])
+                      for row in board_catalog["tables"] if row["kind"] == "rel")
+    require(len(layout) == len({row[3] for row in resolved}) == report["measurements"]["directed_endpoint_pairs"]
+            and physical == sorted((table, origin, target) for _, origin, target, table in resolved),
+            "The archived Grafx Board catalog differs from Core's ordered endpoint pairs")
+    links = {name: sorted(graph_identity("board", "rel", layout[(name, origin, target)])
+                          for origin, target in endpoints) for name, endpoints in pairs.items()}
+    require(links == replay["catalog_links"] and replay["editions"].keys() == {"tagged", "lite"},
+            "The physical relationship inventory omitted a catalog link or edition")
+    verify_file(root, replay["runner"])
+    queries = list(product([*sorted(pairs), "__unknown_r5_relationship__"], nodes, nodes))
+    for edition, run in replay["editions"].items():
+        outcome = json.loads(gzip.decompress(verify_file(root, run["observations"]).read_bytes()))
+        require(outcome["edition"] == edition and outcome["original_stores_used"] is False
+                and verify_file(root, run["terminal"]).read_text().strip() == "0" and outcome["node_types"] == nodes
+                and outcome["physical_relationships"] == resolved,
+                f"The {edition} adapter did not expose every declared physical relationship")
+        for actual, triple in zip(outcome["decisions"], queries, strict=True):
+            require(actual == [*triple, layout.get(triple)],
+                    f"The {edition} physical resolver disagrees on {triple}")
+        verify_physical_relationship_sources(root, run, edition, outcome, verify_artifacts=verify_artifacts)
+    return {"catalog_links": len(layout), "relationships": len(pairs), "calls_per_edition": len(queries),
+            "denials_per_edition": len(queries) - len(layout)}
 
 
 def verify_graph_projection_suite(root, replay):
@@ -248,4 +322,7 @@ def verify_grafx_schema_inventory(root, rows, matrix, entries, *, verify_artifac
     return {"rows": len(rows), "by_scope": objects_by_scope,
             "catalogs_checked": sum(info["catalogs_checked"] for home in homes.values() for info in home.values()),
             "installed_endpoint_resolution": verify_graph_endpoint_resolution(root, verify_artifacts=verify_artifacts),
+            "installed_physical_relationships": verify_installed_physical_relationships(
+                root, catalogs["board"], verify_artifacts=verify_artifacts,
+            ),
             "installed_projection_suite": verify_graph_projection_suite(root, read_json(root / ENDPOINT_REPORT)["installed_projection_suite"])}

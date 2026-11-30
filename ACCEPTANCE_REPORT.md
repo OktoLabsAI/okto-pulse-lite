@@ -5731,6 +5731,14 @@ filters, native FR/TR link projection, and queue reconciliation after
 rebuild and replay. The test runs completed with optional timeout marker
 and JUnit metadata warnings.
 
+The tagged and current Lite adapters mapped all 85 directed Core pairs
+to their exact physical Grafx Board tables. Both agreed with their
+bootstrap manifests and the archived catalog. Each edition exercised
+2,057 directed calls, rejecting 1,972 undeclared combinations. The
+report links every logical relationship to its physical inventory IDs.
+The adapter probe opened no stores. The separate catalog replay still
+covers the tagged, initialized, installed and restored fixtures.
+
 The current source audit replayed 1,280 pinned Python declarations and
 found zero unreviewed KEEP changes in its scope. The only stale comparison
 entry was the Git blob and line for the already classified Spec planning
