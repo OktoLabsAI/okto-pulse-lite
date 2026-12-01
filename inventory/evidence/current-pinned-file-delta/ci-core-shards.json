@@ -1,7 +1,7 @@
 {
   "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
-  "workflow_source_commit": "c117b3109b4f52523f27fc347208670c0d9b058d",
-  "workflow_git_blob": "86ab447b7efc4168a2089b7894b774f8cb396b58",
+  "workflow_source_commit": "2e088bf36d3b02ef080f2602209a8a4f51da210d",
+  "workflow_git_blob": "91382af1ad95af08a9f9f6753e46e1d36f37d568",
   "test_trees": {
     "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
@@ -16,7 +16,8 @@
     "frontend_tests_passed": 3192,
     "installed_wheel_smoke": "success",
     "combined_image_failure": "No space left on device installing the wheel inside the Docker image.",
-    "dockerfile_blob": "7e7a3e8decd5b0892fe056ef2daddc48800627d5"
+    "dockerfile_blob": "7e7a3e8decd5b0892fe056ef2daddc48800627d5",
+    "dedicated_result": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434356"
   },
   "original_core_cases": 15845,
   "assigned_core_cases": 15845,
@@ -77,6 +78,44 @@
   "community_arguments": [
     "tests"
   ],
-  "workflow_run_sha256": "da43940271aa247c5f515c9feecb529c4bfda8080a98309e34cc9a7b118c24e2",
-  "python_job_sha256": "ef597719dcf1c6360756d22ae85845d4f4f09f300e7e4e6b1bbcdc51a01941ea"
+  "workflow_run_sha256": "4625b258fc13a9834abb04d529fc5c57002441bdcc76294bce252ebb83f84290",
+  "python_job_sha256": "a3085cbe0a76798b565dba80f3058a16c2ea556e71e8ccaf841a620d71e39cb8",
+  "session_batches": {
+    "same_modules_in_order_per_shard": true,
+    "separate_session_directories": true,
+    "temporary_directories_released": true,
+    "continued_after_failed_batch": true,
+    "reported_failed_batch_status": 7,
+    "continued_after_failed_case": true,
+    "core_sessions_per_shard": [
+      10,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "community_sessions": 1,
+    "maximum_core_modules_per_session": 16,
+    "python_job_sha256": "a3085cbe0a76798b565dba80f3058a16c2ea556e71e8ccaf841a620d71e39cb8",
+    "workflow_run_sha256": "4625b258fc13a9834abb04d529fc5c57002441bdcc76294bce252ebb83f84290",
+    "previous_disk_exhaustion_jobs": [
+      "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434985",
+      "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434890"
+    ],
+    "provider_gate_control": {
+      "hosted_failure_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434862",
+      "controlled_input": "Synthetic dependency module under a disposable .venv",
+      "clean": "passed",
+      "contaminated": "RecursionError"
+    },
+    "windows_graph_replays": {
+      "kg-closeout-local": 4,
+      "kg-cognitive-source-local": 11,
+      "kg-global-local": 25,
+      "kg-global-prefix-local": 21
+    }
+  }
 }
