@@ -1,0 +1,74 @@
+{
+  "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
+  "workflow_source_commit": "724deeef8a88baae308d3e64e40302f9786b638e",
+  "workflow_git_blob": "ea37dcb3f21db3c3ddf7d2ab2114f9f7cb40b5e1",
+  "test_trees": {
+    "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
+    "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
+  },
+  "hosted_core_storage_annotation": {
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46606134135/job/142499410056",
+    "failure": "The runner exhausted its filesystem during the Core suite even with successful temporary fixture retention disabled."
+  },
+  "original_core_cases": 15845,
+  "assigned_core_cases": 15845,
+  "core_duplicate_cases": 0,
+  "original_core_node_ids_sha256": "9e7f8595e56006341acdcc63a6dd81acbfd7c0cfb1b8f985d2ea10c3aadaa24d",
+  "assigned_core_node_ids_sha256": "9e7f8595e56006341acdcc63a6dd81acbfd7c0cfb1b8f985d2ea10c3aadaa24d",
+  "core_shards": [
+    {
+      "shard": 1,
+      "cases": 1853,
+      "modules": 141,
+      "node_ids_sha256": "f50db11bd666531265d113e87ca143b8409167fe58e582facd67cab710ef0a4c"
+    },
+    {
+      "shard": 2,
+      "cases": 2095,
+      "modules": 141,
+      "node_ids_sha256": "5addc91a7670c04174e6d81cc2bee38e46119dcd24a202bc0b935664d9f98c2e"
+    },
+    {
+      "shard": 3,
+      "cases": 2087,
+      "modules": 141,
+      "node_ids_sha256": "213c1d222ebdf45b7d615acd887e2c3c1e395d21603688f78da0cb4e8160a0cb"
+    },
+    {
+      "shard": 4,
+      "cases": 1773,
+      "modules": 141,
+      "node_ids_sha256": "a2f4f471000779c12c827df397f407b4f3d917b9077f66f761f7da4bec3c5ede"
+    },
+    {
+      "shard": 5,
+      "cases": 1946,
+      "modules": 140,
+      "node_ids_sha256": "63801f93af9a2c69cdf96d5a1dd1abc93bebc80c329243f60bf59266582d6e1f"
+    },
+    {
+      "shard": 6,
+      "cases": 2049,
+      "modules": 141,
+      "node_ids_sha256": "c0349a60b0dea3c6339ee82a75ec0a6b6dad9536e51d79f07f9a2fea12f2822a"
+    },
+    {
+      "shard": 7,
+      "cases": 2143,
+      "modules": 139,
+      "node_ids_sha256": "78063bca523d08ca2b815745be9dce7ef7f0a9f5635f6247ca20d40155fccc6b"
+    },
+    {
+      "shard": 8,
+      "cases": 1899,
+      "modules": 140,
+      "node_ids_sha256": "c41870d12dde2241735390271b50636e557600c4721632ed11cd4fe67a75caaa"
+    }
+  ],
+  "isolated_rkg01_cases": 12,
+  "community_arguments": [
+    "tests"
+  ],
+  "workflow_run_sha256": "da43940271aa247c5f515c9feecb529c4bfda8080a98309e34cc9a7b118c24e2",
+  "python_job_sha256": "ef597719dcf1c6360756d22ae85845d4f4f09f300e7e4e6b1bbcdc51a01941ea"
+}
