@@ -5900,7 +5900,11 @@ class CardService:
                 f"REQUIRED ACTION: Create business rules with linked_requirements "
                 f"for each uncovered FR. "
                 f"Alternatively, enable 'skip rules coverage' on the spec or board.",
-                source_type="business_rule", source_ids=[str(row["id"]) for row in unlinked_rules if row.get("id")],
+                source_type="functional_requirement",
+                source_ids=[
+                    str(frs[index]["id"]) for index, _text in uncovered
+                    if isinstance(frs[index], dict) and frs[index].get("id")
+                ],
             )
         # Check BR â†’ Task coverage
         unlinked_rules = [
@@ -5930,14 +5934,15 @@ class CardService:
                 if len(unlinked_rules) > 3
                 else ""
             )
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(unlinked_rules)} business rule(s) "
                 f"in spec '{spec.title}' have no linked task cards or complete inherited responsibility "
                 f"({titles}{suffix}). "
                 f"REQUIRED ACTION: Resolve the qualified FR contribution and the BR criteria, "
                 f"or link task cards directly to each business rule. "
                 f"{_LINK_TASK_MCP_GUIDANCE} for a business_rule target. "
-                f"Alternatively, enable 'skip rules coverage' on the spec or board."
+                f"Alternatively, enable 'skip rules coverage' on the spec or board.",
+                source_type="business_rule", source_ids=[str(row["id"]) for row in unlinked_rules if row.get("id")],
             )
 
     async def check_trs_coverage(self, spec: "Spec", board: "Board | None") -> None:

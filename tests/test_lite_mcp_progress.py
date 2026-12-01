@@ -43,7 +43,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     register_spec_resource_propagation_store(CommunitySqlAlchemySpecResourcePropagationStore())
-    permissions = ["board.read", "card.entity.read", "spec.entity.read", "card.conclusion.write", "spec.tests.execute"]
+    permissions = ["board.read", "card.entity.read", "spec.entity.read", "card.conclusion.write", "spec.tests.execute", "spec.rules.read"]
     actor = ActorContext("operator", "mcp", actor_kind="agent", board_id="board", realm_id="local",
                          permissions=permissions)
 
@@ -103,6 +103,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                     id=identity, board_id=board_id, title=identity, status=status, archived=archived,
                     created_by="operator", acceptance_criteria=[{"id": f"{identity}-criterion", "text": "Other item"}],
                     technical_requirements=[{"id": "tr-second", "text": "Use durable storage"}] if identity == "second" else [],
+                    functional_requirements=[{"id": "fr-second", "text": "Save state"}] if identity == "second" else [],
                     test_scenarios=[{
                         "id": f"{identity}-scenario", "title": "Other scenario", "given": "An item",
                         "when": "It changes", "then": "The change is visible",
@@ -145,9 +146,11 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert planning["completion"] == {"state": "pending"}
             assert planning["metrics"]["validation"]["total"] == 1
             assert {(item["source_ref"]["type"], item["source_ref"]["id"]) for item in planning["pending"]} == {
-                ("technical_requirement", "tr-second"), ("task", "unlinked"),
+                ("technical_requirement", "tr-second"), ("task", "unlinked"), ("functional_requirement", "fr-second"),
             }
-            assert planning["next_actions"][0] == "link_task_to_requirement"
+            assert planning["next_actions"][:2] == [
+                "link_business_rule_to_requirement", "link_task_to_requirement",
+            ]
             assert "report_scenario_result" not in planning["next_actions"]
             orphan = (await guide("task", "unlinked")).structuredContent
             assert orphan["pending"][0]["kind"] == "task_requirement_link_required"
@@ -159,6 +162,17 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert cursor
             second = await guide("task", "task", cursor=cursor, limit=1)
             assert not second.isError and second.structuredContent["pending"] != snapshot["pending"]
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                spec_row = await session.get(Spec, "second")
+                spec_row.business_rules = [{
+                    "id": "br-second", "title": "Save without losing state", "linked_requirements": ["fr-second"],
+                }]
+                await uow.commit()
+            still_missing = (await guide("spec", "second")).structuredContent["pending"]
+            assert any(item["source_ref"] == {"type": "business_rule", "id": "br-second"}
+                       and item["next_action"] == "link_task_to_requirement" for item in still_missing)
+            assert all(item["source_ref"]["type"] != "functional_requirement" for item in still_missing)
             version = snapshot["revision"]
             spec_revision = snapshot["spec_revision"]
             arguments = {

@@ -305,17 +305,33 @@ async def _planning_links(
 
     pending = []
     async for gap in read_planning_link_gaps(uow.services.cards, target.entity, target.board, can_read=can_read):
+        kind = gap.source_type
+        if kind == "functional_requirement":
+            action = "link_business_rule_to_requirement"
+            reason = "Use pulse_requirement_save to add this requirement ID to the relevant business rule's linked_requirements."
+        else:
+            action = "link_task_to_requirement"
+            reason = (
+                "Link the implementation Task responsible for this item using pulse_relation_save with relation_type=link_task."
+            )
+            if kind == "business_rule":
+                reason = (
+                    "Resolve inherited responsibility for this rule or link the responsible Task using "
+                    "pulse_relation_save with relation_type=link_task."
+                )
+        if not gap.source_ids:
+            pending.append({
+                "id": f"{kind}:coverage", "kind": "planning_coverage_link_missing",
+                "source_ref": reference, "blocking": True, "reason": str(gap), "next_action": action,
+            })
         for identity in sorted(set(gap.source_ids)):
-            if gap.source_type == "task":
+            if kind == "task":
                 pending.append(_task_requirement_gap(identity))
                 continue
-            kind = gap.source_type
             pending.append({
-                "id": f"{kind}:{identity}:task_link", "kind": "planning_coverage_link_missing",
+                "id": f"{kind}:{identity}:coverage_link", "kind": "planning_coverage_link_missing",
                 "source_ref": {"type": kind, "id": identity}, "blocking": True,
-                "reason": "Link the implementation Task responsible for this item using "
-                          "pulse_relation_save with relation_type=link_task.",
-                "next_action": "link_task_to_requirement",
+                "reason": reason, "next_action": action,
             })
     return pending
 
