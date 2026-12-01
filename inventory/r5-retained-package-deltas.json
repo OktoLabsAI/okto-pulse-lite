@@ -1,0 +1,1192 @@
+{
+  "authority": "M01/K17",
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "Whole-file receipts for the remaining M01/K17 rows in the strict pinned Git replay. The retained test suite checks the current source. The Readiness benchmark and stress entrypoints use isolated installed editions.",
+  "source_review": {
+    "previous_verified_file_ids": [
+      "files:community:tests/test_code_traceability_kg_rebuild_e2e.py",
+      "files:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py",
+      "files:core:src/okto_pulse/core/application/boundary/uow_session_gate.py",
+      "files:core:src/okto_pulse/core/application/use_cases/bug_allocation_repair.py",
+      "files:core:src/okto_pulse/core/application/use_cases/code_traceability.py",
+      "files:core:src/okto_pulse/core/application/use_cases/decision_review.py",
+      "files:core:src/okto_pulse/core/application/use_cases/missing_link_context.py",
+      "files:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py",
+      "files:core:src/okto_pulse/core/testing/fake_saas_relational.py",
+      "files:core:tests/conftest.py",
+      "files:core:tests/test_c11_repository_checkout_resolution.py",
+      "files:core:tests/test_f02_uow_session_boundary.py",
+      "files:core:tests/test_kg_decisions.py",
+      "files:core:tests/test_kg_dedup_nc8.py",
+      "files:core:tests/test_kg_derived_draft_bootstrap.py",
+      "files:core:tests/test_kg_global_discovery_recovery.py",
+      "files:core:tests/test_kg_memory_pressure_proxy.py",
+      "files:core:tests/test_kg_r1_imp1.py",
+      "files:core:tests/test_kg_r2_imp3.py",
+      "files:core:tests/test_learning_closeout_characterization.py",
+      "files:core:tests/test_link_task_dispatcher.py",
+      "files:core:tests/test_mcp_traceability_report.py",
+      "files:core:tests/test_missing_link_context.py",
+      "files:core:tests/test_r01c_imp1_ownership_contracts.py",
+      "files:core:tests/test_r01c_imp2_core_orm_import_gate.py",
+      "files:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py",
+      "files:core:tests/test_r08a_mcp_auth_port.py",
+      "files:core:tests/test_r3_imp1_create_spec_effective.py",
+      "files:core:tests/test_r5_imp1_human_only_skip.py",
+      "files:core:tests/test_r5_imp3_human_skip_controls_audit.py",
+      "files:core:tests/test_r5_imp5_technical_blockers_and_metric.py",
+      "files:core:tests/test_r_p2_01_sqlite_raw_ledger.py",
+      "files:core:tests/test_r_p2_06b_scheduler_extraction.py",
+      "files:core:tests/test_s01_fake_saas_relational_adapter.py",
+      "files:core:tests/test_s03_auth_boundary.py"
+    ],
+    "new_file_reviews": {
+      "scripts/benchmark_readiness_fixture.py": {
+        "matrix_id": "files:community:scripts/benchmark_readiness_fixture.py",
+        "baseline_blob": "30d7a46f399516ed985311d20155a1266134c9b3",
+        "candidate_blob": "66e521eccb023fde40f08c879330d344af7cffee",
+        "authorized_delta": "Resolve the retained readiness benchmark imports in the consolidated package layout.",
+        "hunks_beyond_normalized_relocation": [],
+        "fresh_test_suites": []
+      },
+      "scripts/check_readiness_rollback.py": {
+        "matrix_id": "files:community:scripts/check_readiness_rollback.py",
+        "baseline_blob": "93ab5e04bf9be267f654199b03b47fa3f7695b9c",
+        "candidate_blob": "dd53e7fd93b847cc32e10ebcd4ff0e5e43d0973c",
+        "authorized_delta": "Run the original rollback assessment from the monorepo source root.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            15,
+            3,
+            15,
+            2
+          ]
+        ],
+        "fresh_test_suites": [
+          "tests/test_readiness_schema_upgrade.py"
+        ]
+      },
+      "scripts/stress_readiness_fixture.py": {
+        "matrix_id": "files:community:scripts/stress_readiness_fixture.py",
+        "baseline_blob": "9eb5e0787a7cff049387940e92c181fc91ec1f04",
+        "candidate_blob": "2a3610830b1e46e06c35cdb041fc80dc5ec71cf8",
+        "authorized_delta": "Resolve the retained readiness stress fixture imports in the consolidated package layout.",
+        "hunks_beyond_normalized_relocation": [],
+        "fresh_test_suites": [
+          "tests/test_readiness_stress_fixture_cache.py"
+        ]
+      },
+      "tests/conftest.py": {
+        "matrix_id": "files:community:tests/conftest.py",
+        "baseline_blob": "baa45f0cbce4c2304cd07b359420d006fa3845e0",
+        "candidate_blob": "98d4c2a44fe12a5692ada79a6aaf1bf12d09a3b2",
+        "authorized_delta": "Default the Community suite to the merged source root and retain explicit Core checkout configuration.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            18,
+            3,
+            18,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "tests/test_af33_capstone_community_readiness.py",
+          "tests/test_readiness_schema_upgrade.py"
+        ]
+      },
+      "tests/repo_layout.py": {
+        "matrix_id": "files:community:tests/repo_layout.py",
+        "baseline_blob": "dc4a48b3c507a1db6de2c8b40db7eafb88a07775",
+        "candidate_blob": "72ec0667fa284cabd405876667566762a8a2a77b",
+        "authorized_delta": "Allow fixture source resolution from the monorepo and retain the paired checkout fallback.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            24,
+            0,
+            24,
+            1
+          ],
+          [
+            "replace",
+            35,
+            3,
+            36,
+            2
+          ]
+        ],
+        "fresh_test_suites": [
+          "tests/test_af33_capstone_community_readiness.py",
+          "tests/test_f09_graph_adapters.py",
+          "tests/test_f12_community_inbound_adapters.py"
+        ]
+      },
+      "upstream/core/tests/test_e2e043_contracts.py": {
+        "matrix_id": "files:core:tests/test_e2e043_contracts.py",
+        "baseline_blob": "f089addd2247ce3bd2e8964787a2c7b6d7a4d03b",
+        "candidate_blob": "35595e6e30d2202ea0149eaa7f52c24a1616a5ae",
+        "authorized_delta": "Resolve the retained native MCP tool documentation from the monorepo source root.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            27,
+            1,
+            27,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_e2e043_contracts.py"
+        ],
+        "retained_test_declarations": 7,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_f01_repository_domain_ports.py": {
+        "matrix_id": "files:core:tests/test_f01_repository_domain_ports.py",
+        "baseline_blob": "72f5baa988936c8049f18190beec9f4fbc28cbc7",
+        "candidate_blob": "ac16bdaea24dbefed91e64ee9b64872e4954649d",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            8,
+            0,
+            8,
+            2
+          ],
+          [
+            "replace",
+            31,
+            1,
+            33,
+            1
+          ],
+          [
+            "replace",
+            56,
+            1,
+            58,
+            1
+          ],
+          [
+            "replace",
+            118,
+            1,
+            120,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_f01_repository_domain_ports.py"
+        ],
+        "retained_test_declarations": 5,
+        "changed_test_declarations": [
+          "test_f01_core_production_tree_has_zero_orm_ownership",
+          "test_f01_repository_contracts_import_without_sqlalchemy_runtime",
+          "test_f01_repository_ports_use_pure_domain_entities"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_f02_fake_saas_uow.py": {
+        "matrix_id": "files:core:tests/test_f02_fake_saas_uow.py",
+        "baseline_blob": "6d88fa26012376d7739fd5c192c602e872be9ef3",
+        "candidate_blob": "5977ffc65d05643ee58d48f4b958bdad759b42f3",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            7,
+            0,
+            7,
+            2
+          ],
+          [
+            "replace",
+            80,
+            4,
+            82,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_f02_fake_saas_uow.py"
+        ],
+        "retained_test_declarations": 5,
+        "changed_test_declarations": [
+          "test_f02_fake_uow_has_no_orm_or_local_first_dependency"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_f06_rebuild_processor.py": {
+        "matrix_id": "files:core:tests/test_f06_rebuild_processor.py",
+        "baseline_blob": "13c732f0238272953ddb5c72b33b94e8e694bc57",
+        "candidate_blob": "017cdc552b9d0bb5050494fc2144e84eef6f849a",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            9,
+            0,
+            9,
+            2
+          ],
+          [
+            "replace",
+            1057,
+            4,
+            1059,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_f06_rebuild_processor.py"
+        ],
+        "retained_test_declarations": 32,
+        "changed_test_declarations": [
+          "test_f06_processor_has_no_local_runtime_primitives"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_fcc01b2_amendment_revision_api_port.py": {
+        "matrix_id": "files:core:tests/test_fcc01b2_amendment_revision_api_port.py",
+        "baseline_blob": "5e9bcbb1a738cfd6862080a4bc575031139650dd",
+        "candidate_blob": "3d1f61f188c53c873facc59aa71ef5a08e9a9c28",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            8,
+            0,
+            8,
+            2
+          ],
+          [
+            "replace",
+            109,
+            4,
+            111,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_fcc01b2_amendment_revision_api_port.py"
+        ],
+        "retained_test_declarations": 2,
+        "changed_test_declarations": [
+          "test_amendment_revision_api_service_has_no_direct_relational_imports"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_ir_or_contract_not_applicable.py": {
+        "matrix_id": "files:core:tests/test_ir_or_contract_not_applicable.py",
+        "baseline_blob": "675b9fb06eb976016bee3ce1bc945c99a0ce5355",
+        "candidate_blob": "8dc7e8c650dbf512b01beffbad4ded4bb4965722",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            23,
+            0,
+            23,
+            2
+          ],
+          [
+            "replace",
+            31,
+            1,
+            33,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_ir_or_contract_not_applicable.py"
+        ],
+        "retained_test_declarations": 6,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_kg_03a_3_outcome_validator.py": {
+        "matrix_id": "files:core:tests/test_kg_03a_3_outcome_validator.py",
+        "baseline_blob": "28b99da4762c30635be5dde35e1eb99d74c013d1",
+        "candidate_blob": "a17736ce392788737d580d2a405ccc1c782dca5d",
+        "authorized_delta": "Scan the relocated Core service tree for the unique outcome update command.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            390,
+            1,
+            390,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_kg_03a_3_outcome_validator.py"
+        ],
+        "retained_test_declarations": 18,
+        "changed_test_declarations": [
+          "test_only_one_update_tool_definition_exists"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_kg_decay_tick_resilience.py": {
+        "matrix_id": "files:core:tests/test_kg_decay_tick_resilience.py",
+        "baseline_blob": "9668aede3ed38a51fe09cf1647235a5e52800955",
+        "candidate_blob": "c5076f9d7137815420374d8390d9c865592fb762",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            31,
+            0,
+            31,
+            2
+          ],
+          [
+            "replace",
+            37,
+            2,
+            39,
+            1
+          ],
+          [
+            "replace",
+            43,
+            1,
+            44,
+            1
+          ],
+          [
+            "replace",
+            46,
+            1,
+            47,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_kg_decay_tick_resilience.py"
+        ],
+        "retained_test_declarations": 11,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_kg_health.py": {
+        "matrix_id": "files:core:tests/test_kg_health.py",
+        "baseline_blob": "07b8351feddd4547af134c159750e1ba7ec1dee4",
+        "candidate_blob": "c7e38a6d8e23d36e831bcd01dd80965378b4f246",
+        "authorized_delta": "Retain the relocated assertions and verify digest parity independently of unrelated metrics timeouts.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            41,
+            1,
+            41,
+            1
+          ],
+          [
+            "replace",
+            1289,
+            1,
+            1289,
+            1
+          ],
+          [
+            "replace",
+            1291,
+            1,
+            1291,
+            1
+          ],
+          [
+            "replace",
+            1293,
+            4,
+            1293,
+            1
+          ],
+          [
+            "replace",
+            1353,
+            1,
+            1350,
+            1
+          ],
+          [
+            "replace",
+            2017,
+            3,
+            2014,
+            8
+          ],
+          [
+            "insert",
+            2118,
+            0,
+            2120,
+            12
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_kg_health.py"
+        ],
+        "retained_test_declarations": 43,
+        "changed_test_declarations": [
+          "test_agent_instructions_documents_kg_health_subsection",
+          "test_cypher_templates_order_by_relevance_score_unchanged",
+          "test_each_blocking_health_probe_respects_endpoint_budget"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_kg_query_contract_v1.py": {
+        "matrix_id": "files:core:tests/test_kg_query_contract_v1.py",
+        "baseline_blob": "7e8e6e32e3e1fc88e05a634a215a86676d60ddf1",
+        "candidate_blob": "81f803937dfca12286c9bf0a6507cf36888cc708",
+        "authorized_delta": "Resolve the relocated native Knowledge Graph tool documentation for the machine-readable contract checks.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            3,
+            1,
+            3,
+            1
+          ],
+          [
+            "replace",
+            152,
+            2,
+            152,
+            2
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_kg_query_contract_v1.py"
+        ],
+        "retained_test_declarations": 7,
+        "changed_test_declarations": [
+          "test_resource_documents_the_same_contract_and_real_reflective_loop"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_kg_spec_draft_canonical_leak.py": {
+        "matrix_id": "files:core:tests/test_kg_spec_draft_canonical_leak.py",
+        "baseline_blob": "c6e03e010ce054bade6aae6ce6c587b85eecfabb",
+        "candidate_blob": "7a95cd3bcaebeb926c583b97509f0ab379647de8",
+        "authorized_delta": "Seed stable child IDs and an empty architecture source and history for the retained KG visibility checks.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            19,
+            0,
+            19,
+            1
+          ],
+          [
+            "insert",
+            23,
+            0,
+            24,
+            2
+          ],
+          [
+            "insert",
+            27,
+            0,
+            30,
+            1
+          ],
+          [
+            "insert",
+            33,
+            0,
+            37,
+            18
+          ],
+          [
+            "replace",
+            45,
+            2,
+            67,
+            2
+          ],
+          [
+            "replace",
+            49,
+            1,
+            71,
+            1
+          ],
+          [
+            "replace",
+            52,
+            1,
+            74,
+            1
+          ],
+          [
+            "replace",
+            55,
+            1,
+            77,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_kg_spec_draft_canonical_leak.py"
+        ],
+        "retained_test_declarations": 2,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_mcp_consolidated_list_handlers.py": {
+        "matrix_id": "files:core:tests/test_mcp_consolidated_list_handlers.py",
+        "baseline_blob": "1606fa146f8e046c361d36452f3526dfa0fb7184",
+        "candidate_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            76,
+            0,
+            76,
+            2
+          ],
+          [
+            "replace",
+            691,
+            15,
+            693,
+            17
+          ],
+          [
+            "replace",
+            1214,
+            4,
+            1218,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_mcp_consolidated_list_handlers.py"
+        ],
+        "retained_test_declarations": 43,
+        "changed_test_declarations": [
+          "test_agent_instructions_do_not_reference_legacy_list_tools",
+          "test_list_by_board_spec_structure"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_mcp_gap_core_authorization.py": {
+        "matrix_id": "files:core:tests/test_mcp_gap_core_authorization.py",
+        "baseline_blob": "e22b31e801ff5dc4b7c8e4cc1748301a20ece64d",
+        "candidate_blob": "2c5bcdfb418a6f40e44b8a2e96c387e5397d2e74",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            13,
+            0,
+            13,
+            2
+          ],
+          [
+            "replace",
+            288,
+            4,
+            290,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_mcp_gap_core_authorization.py"
+        ],
+        "retained_test_declarations": 4,
+        "changed_test_declarations": [
+          "test_migrated_mcp_handlers_have_no_coarse_adapter_precheck"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_mcp_payload_budget.py": {
+        "matrix_id": "files:core:tests/test_mcp_payload_budget.py",
+        "baseline_blob": "e8ff48420e92b1de1c40937ca2245979e5b1dc3d",
+        "candidate_blob": "255bf2c1549434e03b815c22f5bfded63eb3d144",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            19,
+            0,
+            19,
+            2
+          ],
+          [
+            "replace",
+            44,
+            4,
+            46,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_mcp_payload_budget.py"
+        ],
+        "retained_test_declarations": 15,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_permission_policy_port_contract.py": {
+        "matrix_id": "files:core:tests/test_permission_policy_port_contract.py",
+        "baseline_blob": "6d657cb8b48575ed83f3a8fd7190caa789166c15",
+        "candidate_blob": "3a502101d63bde193bb6f56db236ec9ffc2526d3",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            9,
+            0,
+            9,
+            2
+          ],
+          [
+            "replace",
+            24,
+            1,
+            26,
+            1
+          ],
+          [
+            "replace",
+            114,
+            1,
+            116,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_permission_policy_port_contract.py"
+        ],
+        "retained_test_declarations": 7,
+        "changed_test_declarations": [
+          "test_retired_permission_facade_and_constants_are_absent"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_project_structure_agent_protocol.py": {
+        "matrix_id": "files:core:tests/test_project_structure_agent_protocol.py",
+        "baseline_blob": "b5b058ec81225d9d101521136f79379b143d3264",
+        "candidate_blob": "40b06e34ab2e5bf1359b7e1f23dd9c5245274a2f",
+        "authorized_delta": "Resolve the native project-structure tool and protocol files in the relocated Core.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            13,
+            1,
+            13,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_project_structure_agent_protocol.py"
+        ],
+        "retained_test_declarations": 4,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py": {
+        "matrix_id": "files:core:tests/test_r01c_imp2_relational_lifecycle_decomposition.py",
+        "baseline_blob": "3e2b51e116019cf3ddbc016c2b49553f7a60d394",
+        "candidate_blob": "d963024b0e95b4305ff2fd4c86d7f44d1af7f8c2",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            16,
+            1,
+            16,
+            1
+          ],
+          [
+            "insert",
+            19,
+            0,
+            19,
+            2
+          ],
+          [
+            "replace",
+            30,
+            2,
+            32,
+            2
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py"
+        ],
+        "retained_test_declarations": 9,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_r17_core_settings_defaults_gate.py": {
+        "matrix_id": "files:core:tests/test_r17_core_settings_defaults_gate.py",
+        "baseline_blob": "d9025b3419af2dbf7c8d86e17b28ba3ae1576d87",
+        "candidate_blob": "fed7599cb2ba27440429c525dddd9fed3258850e",
+        "authorized_delta": "Read effective Core settings declarations from the consolidated source tree.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            34,
+            1,
+            34,
+            1
+          ],
+          [
+            "delete",
+            36,
+            1,
+            36,
+            0
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_r17_core_settings_defaults_gate.py"
+        ],
+        "retained_test_declarations": 9,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_r1_tool_compaction.py": {
+        "matrix_id": "files:core:tests/test_r1_tool_compaction.py",
+        "baseline_blob": "a11c26c9cc32d6c444222a19f0e9c5bb55e0299a",
+        "candidate_blob": "e9cefaf542e8db630fee563afa7ac4c5bd06a4d4",
+        "authorized_delta": "Check the measured v0.4.3 native tool count and the exact retained versions of its lazy tool documents.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            73,
+            4,
+            73,
+            3
+          ],
+          [
+            "insert",
+            208,
+            0,
+            207,
+            1
+          ],
+          [
+            "replace",
+            209,
+            1,
+            209,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_r1_tool_compaction.py"
+        ],
+        "retained_test_declarations": 9,
+        "changed_test_declarations": [
+          "test_tool_docs_resources_registered_and_nonempty",
+          "test_tool_names_stable_after_compaction"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_r3a_schema_honesty.py": {
+        "matrix_id": "files:core:tests/test_r3a_schema_honesty.py",
+        "baseline_blob": "60c01265993b80ae133df66bd7e43cd6e95df73f",
+        "candidate_blob": "dbd2157b76a49298d0dd071dd245e64f763061fe",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            25,
+            0,
+            25,
+            2
+          ],
+          [
+            "replace",
+            28,
+            1,
+            30,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_r3a_schema_honesty.py"
+        ],
+        "retained_test_declarations": 9,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_r3b_canonical_id.py": {
+        "matrix_id": "files:core:tests/test_r3b_canonical_id.py",
+        "baseline_blob": "0a348daa63969f584f2878d7962f5b68e7932401",
+        "candidate_blob": "02791835bbadd70638725298b2bfeb54430d703a",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            7,
+            0,
+            7,
+            2
+          ],
+          [
+            "replace",
+            9,
+            1,
+            11,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_r3b_canonical_id.py"
+        ],
+        "retained_test_declarations": 2,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_r5_imp4_human_only_remediation_text.py": {
+        "matrix_id": "files:core:tests/test_r5_imp4_human_only_remediation_text.py",
+        "baseline_blob": "d76ce6177c209ae2cd1abeb7bc0d191498c1d81f",
+        "candidate_blob": "0fd2ab19323cb2ce72d5cff6c918fbbf15aeac63",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            26,
+            0,
+            26,
+            2
+          ],
+          [
+            "replace",
+            274,
+            2,
+            276,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_r5_imp4_human_only_remediation_text.py"
+        ],
+        "retained_test_declarations": 6,
+        "changed_test_declarations": [
+          "test_ideation_tool_doc_skip_section_is_human_only"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_s02_rest_uow_boundary.py": {
+        "matrix_id": "files:core:tests/test_s02_rest_uow_boundary.py",
+        "baseline_blob": "f05f2e8f7da47d77c8c34ff12cfc62503cfcddde",
+        "candidate_blob": "22c62d0dbeaf556712805f5651a9ef101231f6a7",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            8,
+            1,
+            8,
+            1
+          ],
+          [
+            "replace",
+            42,
+            4,
+            42,
+            1
+          ],
+          [
+            "replace",
+            60,
+            4,
+            57,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_s02_rest_uow_boundary.py"
+        ],
+        "retained_test_declarations": 3,
+        "changed_test_declarations": [
+          "test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory",
+          "test_s02_uow_context_bridge_is_absent"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_s04_mcp_uow_session_boundary.py": {
+        "matrix_id": "files:core:tests/test_s04_mcp_uow_session_boundary.py",
+        "baseline_blob": "ef5fbed850d017c0b445366af2e1ac80de3bfc16",
+        "candidate_blob": "524502d0e24559f611e45a646300207bb75aa012",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            10,
+            0,
+            10,
+            2
+          ],
+          [
+            "replace",
+            13,
+            4,
+            15,
+            1
+          ],
+          [
+            "replace",
+            56,
+            4,
+            55,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_s04_mcp_uow_session_boundary.py"
+        ],
+        "retained_test_declarations": 4,
+        "changed_test_declarations": [
+          "test_mcp_host_calls_are_absent_from_the_core_catalog"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_s05_cursor_codec_boundary.py": {
+        "matrix_id": "files:core:tests/test_s05_cursor_codec_boundary.py",
+        "baseline_blob": "2a0d28b7d16d594b0af0520e777e7be45943f18b",
+        "candidate_blob": "f69f7ea2950d0a93fd4bb6d1d3c84c795cadd105",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            11,
+            0,
+            11,
+            2
+          ],
+          [
+            "replace",
+            38,
+            4,
+            40,
+            1
+          ],
+          [
+            "replace",
+            62,
+            1,
+            61,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_s05_cursor_codec_boundary.py"
+        ],
+        "retained_test_declarations": 6,
+        "changed_test_declarations": [
+          "test_cursor_codec_has_no_framework_or_persistence_imports",
+          "test_kg_service_never_imports_api_adapter_for_cursor"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_scenario_type_fail_closed.py": {
+        "matrix_id": "files:core:tests/test_scenario_type_fail_closed.py",
+        "baseline_blob": "91fcc808ee2263555370b3d64e5feef157b4fc60",
+        "candidate_blob": "03368c00075d93a587ff5a7262922a0ebd478cf0",
+        "authorized_delta": "Run native scenario tests with their operation permissions and verify redaction of undeclared input fields.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "replace",
+            64,
+            1,
+            64,
+            1
+          ],
+          [
+            "replace",
+            567,
+            1,
+            567,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_scenario_type_fail_closed.py"
+        ],
+        "retained_test_declarations": 19,
+        "changed_test_declarations": [
+          "test_real_fastmcp_transport_rejects_invalid_value_and_type_alias"
+        ],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py": {
+        "matrix_id": "files:core:tests/test_skb3_semantic_guideline_assessment_domain.py",
+        "baseline_blob": "5f44129fd9a696baf1233f332d905611dcbf2fd1",
+        "candidate_blob": "3ddb51a33d58e36f6f0f327c1123d9960bff08bd",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            12,
+            0,
+            12,
+            2
+          ],
+          [
+            "replace",
+            52,
+            4,
+            54,
+            1
+          ],
+          [
+            "replace",
+            58,
+            4,
+            57,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py"
+        ],
+        "retained_test_declarations": 15,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_skb_guideline_domain_contract.py": {
+        "matrix_id": "files:core:tests/test_skb_guideline_domain_contract.py",
+        "baseline_blob": "d004c3c983f9cdac55bdcaf1ee1cf05286721636",
+        "candidate_blob": "e2346bb2922620d3f9ecc8eda90aaa4e58ca485e",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            11,
+            0,
+            11,
+            2
+          ],
+          [
+            "replace",
+            39,
+            4,
+            41,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_skb_guideline_domain_contract.py"
+        ],
+        "retained_test_declarations": 12,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_skb_guideline_policy_port_contract.py": {
+        "matrix_id": "files:core:tests/test_skb_guideline_policy_port_contract.py",
+        "baseline_blob": "7ec3e4e0dc01596c2d9621fa849df87208a27b71",
+        "candidate_blob": "688692d69d372d85d65d9a5c055b60935ca57ae1",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            10,
+            0,
+            10,
+            2
+          ],
+          [
+            "replace",
+            38,
+            4,
+            40,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_skb_guideline_policy_port_contract.py"
+        ],
+        "retained_test_declarations": 4,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      },
+      "upstream/core/tests/test_telemetry_event_contract.py": {
+        "matrix_id": "files:core:tests/test_telemetry_event_contract.py",
+        "baseline_blob": "cde280a20858785c01380b0c14cba7701b54762d",
+        "candidate_blob": "716e29056198f105bdab02de9fd22c37c7984e49",
+        "authorized_delta": "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        "hunks_beyond_normalized_relocation": [
+          [
+            "insert",
+            14,
+            0,
+            14,
+            2
+          ],
+          [
+            "replace",
+            15,
+            1,
+            17,
+            1
+          ],
+          [
+            "replace",
+            30,
+            1,
+            32,
+            1
+          ]
+        ],
+        "fresh_test_suites": [
+          "upstream/core/tests/test_telemetry_event_contract.py"
+        ],
+        "retained_test_declarations": 10,
+        "changed_test_declarations": [],
+        "added_test_declarations": []
+      }
+    }
+  },
+  "wheels": {
+    "tagged": {
+      "okto_pulse_core-0.4.3-py3-none-any.whl": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "okto_pulse-0.4.3-py3-none-any.whl": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    },
+    "lite": {
+      "okto_pulse_lite-0.4.3-py3-none-any.whl": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e"
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/retained-package-deltas/readiness.py",
+    "sha256_lf": "713cb25f283bdd0d1104527d7202c6c2d24476a02dbd64375069e62977d28b2c"
+  },
+  "observations": {
+    "path": "inventory/evidence/retained-package-deltas/observations.json.gz",
+    "sha256": "840af94cc56f5614853af20d6f4bb1029f80917e35464434e674cbe15fd9b43a"
+  },
+  "source_junit_sha256": {
+    "core": "4714e12d6971da97de54ac6f110b577412e1d5afbdcbb0df021f5009f127a13b",
+    "community": "3c9882608781ce06591c25753354a9d36fd3f628d08950a0f6e94b38f9c10502"
+  },
+  "counts": {
+    "previous_file_reviews": 35,
+    "new_file_reviews": 35,
+    "tested_files": 35,
+    "core_passes": 489,
+    "community_passes": 30,
+    "stress_reads": 12
+  },
+  "notes": [
+    "The odd-card input fails in both editions while seeding the disposable benchmark fixture. The even-card comparison exercises both read modes.",
+    "The retained schema upgrade suite also invokes the rollback command for an unchanged source and after a durable write.",
+    "The selected Core assertions exercise the historical tool catalog. The public Lite endpoint still exposes the 19-tool contract."
+  ]
+}
