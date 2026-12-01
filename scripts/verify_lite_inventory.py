@@ -3023,6 +3023,81 @@ def verify_ui_renderer_inventory(root: Path, ui: dict, captures: dict, overlays:
     return dict(counts)
 
 
+def verify_unlinked_ui_renderers(root: Path, matrix: dict, tagged: dict, report: dict) -> dict:
+    """Check source preservation, paired build evidence, and component test bindings."""
+    unlinked = {identity: entry["path"] for identity, entry in tagged["declarations"].items()
+                if not entry["application_path"]}
+    require_fields("Unlinked JSX scope", report, {
+        "declarations": unlinked, "tagged_community": tagged["baseline_commit"],
+    })
+    modules = report["modules"]
+    same_ids("Unlinked JSX modules", unlinked.values(), modules)
+    current_tree = tree_files("HEAD")
+    for identity, path in unlinked.items():
+        require_fields(identity, matrix[identity], {"disposition": "KEEP"})
+        require_fields(identity, modules[path], {
+            "shared_git_blob": tagged["declarations"][identity]["git_blob"],
+        })
+        if current_tree.get(path, (None, None))[1] != modules[path]["shared_git_blob"]:
+            raise ValueError(f"Unlinked JSX source has changed: {path}")
+
+    payload = json.loads(decompress(verify_file(root, report["observations"]).read_bytes()))
+    tests = report["tests"]
+    for proof in (tests["fixture"], tests["fixture_config"], report["local_builds"]["runner"]):
+        verify_replay_source(root, proof)
+    baseline_tree = tree_files(tagged["baseline_commit"])
+    fixture_path = tests["fixture"]["path"]
+    fixture_blob = git("hash-object", f"--path={fixture_path}", str(root / fixture_path)).decode().strip()
+    for edition, source_tree in (("community", baseline_tree), ("lite", current_tree)):
+        build = payload["builds"][edition]
+        require_fields(f"{edition} JSX build", build, {
+            "commit": report["local_build_source"][edition], "auth_mode": "local",
+        })
+        suites = payload["test_suites"][edition]
+        for path, suite in suites.items():
+            expected_blob = (fixture_blob
+                             if path == tests["fixture"]["path"] else source_tree[path][1])
+            if suite["blob"] != expected_blob or not suite["passed"]:
+                raise ValueError(f"Unlinked JSX test evidence has changed: {edition} {path}")
+        require_fields(f"{edition} JSX tests", tests[edition], {
+            "files": len(suites), "passed": sum(len(suite["passed"]) for suite in suites.values()),
+        })
+        for path, module in modules.items():
+            suite_paths = [module["paired_component_suite"]]
+            if "additional_paired_suite" in module:
+                suite_paths.append(module["additional_paired_suite"])
+            if any(suite_path not in suites for suite_path in suite_paths):
+                raise ValueError(f"Unlinked JSX module is missing a test binding: {path}")
+            assignments = build["modules"].get(path, ())
+            require_fields(f"{edition} build module {path}", module["both_local_builds"], {
+                "loaded": path in build["loaded"], "assigned": bool(assignments),
+                "rendered_length": sum(assignment["renderedLength"] for assignment in assignments),
+                "rendered_exports": sorted({name for assignment in assignments for name in assignment["renderedExports"]}),
+            })
+
+    lite_assets = payload["builds"]["lite"]["assets"]
+    for path, asset in lite_assets.items():
+        data = (root / "src/pulse_lite/frontend_dist" / path).read_bytes()
+        require_fields(f"Rebuilt Lite asset {path}", asset, {"bytes": len(data), "sha256": sha256(data).hexdigest()})
+    require_fields("Lite rebuilt assets", report["local_builds"], {
+        "lite_build_assets_matching_the_wheel": len(lite_assets),
+    })
+    assigned = {path for path, module in modules.items() if module["both_local_builds"]["assigned"]}
+    counts = {
+        "declarations": len(unlinked), "source_files": len(modules),
+        "declarations_in_assigned_modules": sum(path in assigned for path in unlinked.values()),
+        "declarations_in_modules_outside_local_builds": sum(
+            not modules[path]["both_local_builds"]["loaded"] for path in unlinked.values()
+        ),
+        "assigned_modules": len(assigned),
+        "assigned_modules_with_rendered_code": sum(
+            module["both_local_builds"]["rendered_length"] > 0 for module in modules.values()
+        ),
+    }
+    require_fields("Unlinked JSX evidence counts", report["counts"], counts)
+    return counts
+
+
 def ui_navigation_capture_map(root: Path, ui: dict, captures: dict, screenshots: dict, navigation: dict) -> dict:
     sources = {
         key: json.loads((root / captures["sources"][key]["report"]).read_bytes())
@@ -4973,6 +5048,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         verify_artifacts=verify_replay_artifacts,
     )
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
+    ui_unlinked_renderers = verify_unlinked_ui_renderers(
+        root, matrix, renderer_catalog, document("r5-unlinked-jsx-renderers.json"),
+    )
     overlay_viewports = verify_overlay_viewport_captures(
         root, overlay_catalog, ui_catalog, ui_screenshot_index["screenshots"], matrix,
         document("r5-overlay-viewport-capture-map.json"),
@@ -5344,6 +5422,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "tagged_overlay_viewports": overlay_viewports,
             "story_topic_menu": story_topic_menu,
             "tagged_ui_renderers": ui_renderers,
+            "unlinked_ui_renderers": ui_unlinked_renderers,
             "board_stage_keyboard": board_stage_keyboard,
             "tagged_ui_rest_entrypoints": ui_rest_entrypoints,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),

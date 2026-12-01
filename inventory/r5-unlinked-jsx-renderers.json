@@ -1,0 +1,369 @@
+{
+  "acceptance": [
+    "A02",
+    "A03",
+    "A04",
+    "A68"
+  ],
+  "tagged_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "qualified_lite_product": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "local_build_source": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "lite": "bb623ece6c69afac52397913bf8c56d1825707fb"
+  },
+  "scope": "All tagged JSX declarations that lack an application path in the pinned renderer inventory.",
+  "counts": {
+    "declarations": 33,
+    "source_files": 25,
+    "declarations_in_assigned_modules": 7,
+    "declarations_in_modules_outside_local_builds": 26,
+    "assigned_modules": 5,
+    "assigned_modules_with_rendered_code": 2
+  },
+  "local_builds": {
+    "runner": {
+      "path": "scripts/measure_lite_ui_bundle.mjs",
+      "sha256_lf": "8fea5314472be2d95b2f5e3fe023c859e373eb5bcb8cfd6ea0a26638d07b2975"
+    },
+    "lite_wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "lite_build_assets_matching_the_wheel": 79,
+    "community_rebuilt_assets": 78,
+    "community_rebuilt_assets_matching_packaged_bytes": 46,
+    "community_comparison_basis": "Production module observations come from rebuilding the tagged Git tree. Forty-six assets have identical packaged bytes."
+  },
+  "tests": {
+    "community": {
+      "passed": 167,
+      "files": 13,
+      "junit_sha256": "4c3ae4e2782e9928a8c8f10e2dc335e83546d6929ecb766b1c6efa17deb935e3",
+      "probe_junit_sha256": "049594a3da8bca2b5e0063c29fa4b6ed0acb314d8ffbc048ba15197af5074012"
+    },
+    "lite": {
+      "passed": 168,
+      "files": 13,
+      "junit_sha256": "f123a09e54320e64ce24ca1f2dddfea3d5b55523f5531731372798cc69faa4a2",
+      "probe_junit_sha256": "cbaf694506510dbef70f50de832272d582abb97a60cf44fb48744c4bf171f1e8"
+    },
+    "community_only_cases": {
+      "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": [
+        "QualityPanel > records a governed assessment with score, pinpoint finding and optional question"
+      ]
+    },
+    "lite_only_cases": {
+      "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": [
+        "QualityPanel > records a governed assessment in approved with score, finding and question",
+        "QualityPanel > records a governed assessment in review with score, finding and question"
+      ]
+    },
+    "fixture": {
+      "path": "inventory/evidence/unlinked-jsx-renderers/r5-unlinked-renderers.test.tsx",
+      "sha256_lf": "c0ec24a3369a934edbcab1ac5164bcdf25ebfeeaed39c658871de9102ed0907b"
+    },
+    "fixture_config": {
+      "path": "inventory/evidence/unlinked-jsx-renderers/vite.config.mjs",
+      "sha256_lf": "d062cbf795469e5c19139b2a077bca471ee0593d27d8754a6b1c134342925827"
+    },
+    "method": "The retained suites and two isolated component probes exercised the original React implementations with fixture data. The isolated probe uses a scratch Vitest root with R5_RENDERER_PROBE_FRONTEND pointing to the edition frontend."
+  },
+  "observations": {
+    "path": "inventory/evidence/unlinked-jsx-renderers/observations.json.gz",
+    "sha256": "437b6587f761d60bc8cc70a130a452b7e1460b634d489ff83869a91992a0cd32"
+  },
+  "other_evidence": [
+    "inventory/r5-tagged-ui-renderers.json",
+    "inventory/r5-unmounted-overlay-verification.json"
+  ],
+  "remaining_scope": "Installed browser reachability and capture evidence for other contextual renderers and remaining domain and gate semantics.",
+  "modules": {
+    "frontend/src/components/code-traceability/CardProgressHistory.tsx": {
+      "shared_git_blob": "2b74b55285fd964d7ef6f826819232514292b4f3",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/code-traceability/__tests__/CardProgressHistory.test.tsx"
+    },
+    "frontend/src/components/code-traceability/CardProgressPanel.tsx": {
+      "shared_git_blob": "8a1899b4f7aa64644cdbd9cc55d4be4365a0916e",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/code-traceability/__tests__/CardProgressPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/CardResumePanel.tsx": {
+      "shared_git_blob": "bce8a9535ef15e95b06fe9a752dc436e7f6fc587",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/code-traceability/__tests__/CardResumePanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx": {
+      "shared_git_blob": "c50008e81770aebf3ea7b55fa10b0863f527137a",
+      "both_local_builds": {
+        "loaded": true,
+        "assigned": true,
+        "rendered_length": 37805,
+        "rendered_exports": [
+          "DeliveryEvidenceDetails"
+        ]
+      },
+      "paired_component_suite": "frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/DeliveryNetImpactPanel.tsx": {
+      "shared_git_blob": "f987ae39deb40c870c9db7ddbe8752eddec80940",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/DeliverySummaryPanel.tsx": {
+      "shared_git_blob": "991625f8b0bf0a5716ec532e5dd83f53808f7e14",
+      "both_local_builds": {
+        "loaded": true,
+        "assigned": true,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/TestDeliveryOverview.tsx": {
+      "shared_git_blob": "0602eeb13a86b8a135791032ee43d33a6e867839",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "inventory/evidence/unlinked-jsx-renderers/r5-unlinked-renderers.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/APIContractNode.tsx": {
+      "shared_git_blob": "1df094c60932bbf50a45b0a08ae19ea11893b8c8",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/AlternativeNode.tsx": {
+      "shared_git_blob": "09ee81a7ab025be61c2830487bbec43da325d90a",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/AssumptionNode.tsx": {
+      "shared_git_blob": "9f9ee87c72ca2194c99f8641c68daeae3879b57a",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/BugNode.tsx": {
+      "shared_git_blob": "fa6b424136ed0442369899e7001dacbb787367e3",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/ConstraintNode.tsx": {
+      "shared_git_blob": "b8596b57c11eac569fed750d6e56999aa085024b",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/CriterionNode.tsx": {
+      "shared_git_blob": "990d6755f54810639857067329f0149216053cdc",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/DecisionNode.tsx": {
+      "shared_git_blob": "adf3eb2ca39d08fad6abab57ee24a52723de1b23",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/EntityNode.tsx": {
+      "shared_git_blob": "14d5051f4402a8f1a667cb95c70f6af4de60869e",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/LearningNode.tsx": {
+      "shared_git_blob": "70ceaf21f7c21a7327d526bb785ea77c27c06c93",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/NodeShell.tsx": {
+      "shared_git_blob": "9a8c3ae42dd27ee622ef0e919cd4065512e53143",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/RequirementNode.tsx": {
+      "shared_git_blob": "f724e535dd8a61bf911d3471da97c5aa1d7ea2e4",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/TestScenarioNode.tsx": {
+      "shared_git_blob": "e81753ce43af55551cae7e72b66d7b4c5e360a76",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/shapes.tsx": {
+      "shared_git_blob": "81b30cf051662f7e653a448c82809c990bca05da",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/layout/ShareBoardModal.tsx": {
+      "shared_git_blob": "0332de4151904e24999cdf110c13f67165bea05e",
+      "both_local_builds": {
+        "loaded": true,
+        "assigned": true,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/layout/ShareBoardModal.permissions.test.tsx"
+    },
+    "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx": {
+      "shared_git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "both_local_builds": {
+        "loaded": true,
+        "assigned": true,
+        "rendered_length": 23121,
+        "rendered_exports": [
+          "PolicyWaiverActionDialog"
+        ]
+      },
+      "paired_component_suite": "frontend/src/components/policy-compliance/__tests__/PolicyWaiverDialogs.test.tsx"
+    },
+    "frontend/src/components/quality/QualityGatePreview.tsx": {
+      "shared_git_blob": "f561cb9cab9fed23fc2006cfcbec424132160812",
+      "both_local_builds": {
+        "loaded": true,
+        "assigned": true,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "inventory/evidence/unlinked-jsx-renderers/r5-unlinked-renderers.test.tsx",
+      "additional_paired_suite": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+    },
+    "frontend/src/components/shared/ValidationGateOverride.tsx": {
+      "shared_git_blob": "c68d058aa60847949fe8b45f66faee4685b935a3",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/shared/ValidationGateOverride.test.tsx"
+    },
+    "frontend/src/components/specs/ArchitectureCandidatesPanel.tsx": {
+      "shared_git_blob": "1608c0457db7574bc3096bb63b4e4e8117cc463d",
+      "both_local_builds": {
+        "loaded": false,
+        "assigned": false,
+        "rendered_length": 0,
+        "rendered_exports": []
+      },
+      "paired_component_suite": "frontend/src/components/specs/__tests__/ArchitectureCandidatesPanel.test.tsx"
+    }
+  },
+  "declarations": {
+    "ui_components:community:frontend/src/components/code-traceability/CardProgressHistory.tsx#CardProgressHistory:CardProgressHistory:6": "frontend/src/components/code-traceability/CardProgressHistory.tsx",
+    "ui_components:community:frontend/src/components/code-traceability/CardProgressPanel.tsx#CardProgressPanel:CardProgressPanel:9": "frontend/src/components/code-traceability/CardProgressPanel.tsx",
+    "ui_components:community:frontend/src/components/code-traceability/CardResumePanel.tsx#CardResumePanel:CardResumePanel:8": "frontend/src/components/code-traceability/CardResumePanel.tsx",
+    "ui_components:community:frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx#DeliveryEvidencePanel:DeliveryEvidencePanel:33": "frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx",
+    "ui_components:community:frontend/src/components/code-traceability/DeliveryNetImpactPanel.tsx#DeliveryNetImpactPanel:DeliveryNetImpactPanel:23": "frontend/src/components/code-traceability/DeliveryNetImpactPanel.tsx",
+    "ui_components:community:frontend/src/components/code-traceability/DeliverySummaryPanel.tsx#DeliverySummaryPanel:DeliverySummaryPanel:19": "frontend/src/components/code-traceability/DeliverySummaryPanel.tsx",
+    "ui_components:community:frontend/src/components/code-traceability/TestDeliveryOverview.tsx#TestDeliveryOverview:TestDeliveryOverview:4": "frontend/src/components/code-traceability/TestDeliveryOverview.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/APIContractNode.tsx#APIContractNodeImpl::9": "frontend/src/components/knowledge/nodes/APIContractNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/AlternativeNode.tsx#AlternativeNodeImpl::9": "frontend/src/components/knowledge/nodes/AlternativeNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/AssumptionNode.tsx#AssumptionNodeImpl::9": "frontend/src/components/knowledge/nodes/AssumptionNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/BugNode.tsx#BugNodeImpl::9": "frontend/src/components/knowledge/nodes/BugNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/ConstraintNode.tsx#ConstraintNodeImpl::9": "frontend/src/components/knowledge/nodes/ConstraintNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/CriterionNode.tsx#CriterionNodeImpl::9": "frontend/src/components/knowledge/nodes/CriterionNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/DecisionNode.tsx#DecisionNodeImpl::9": "frontend/src/components/knowledge/nodes/DecisionNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/EntityNode.tsx#EntityNodeImpl::9": "frontend/src/components/knowledge/nodes/EntityNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/LearningNode.tsx#LearningNodeImpl::9": "frontend/src/components/knowledge/nodes/LearningNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/NodeShell.tsx#NodeShellImpl::45": "frontend/src/components/knowledge/nodes/NodeShell.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/RequirementNode.tsx#RequirementNodeImpl::9": "frontend/src/components/knowledge/nodes/RequirementNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/TestScenarioNode.tsx#TestScenarioNodeImpl::9": "frontend/src/components/knowledge/nodes/TestScenarioNode.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#CircleShape:CircleShape:85": "frontend/src/components/knowledge/nodes/shapes.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#DiamondShape:DiamondShape:159": "frontend/src/components/knowledge/nodes/shapes.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#HexagonShape:HexagonShape:106": "frontend/src/components/knowledge/nodes/shapes.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#OctagonShape:OctagonShape:131": "frontend/src/components/knowledge/nodes/shapes.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#RoundedRectShape:RoundedRectShape:48": "frontend/src/components/knowledge/nodes/shapes.tsx",
+    "ui_components:community:frontend/src/components/knowledge/nodes/shapes.tsx#SquareShape:SquareShape:66": "frontend/src/components/knowledge/nodes/shapes.tsx",
+    "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20": "frontend/src/components/layout/ShareBoardModal.tsx",
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394": "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+    "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#GateIcon::31": "frontend/src/components/quality/QualityGatePreview.tsx",
+    "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewCard:QualityGatePreviewCard:41": "frontend/src/components/quality/QualityGatePreview.tsx",
+    "ui_components:community:frontend/src/components/quality/QualityGatePreview.tsx#QualityGatePreviewPanel:QualityGatePreviewPanel:115": "frontend/src/components/quality/QualityGatePreview.tsx",
+    "ui_components:community:frontend/src/components/shared/ValidationGateOverride.tsx#ValidationGateOverride:ValidationGateOverride:29": "frontend/src/components/shared/ValidationGateOverride.tsx",
+    "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#ArchitectureCandidatesPanel:ArchitectureCandidatesPanel:67": "frontend/src/components/specs/ArchitectureCandidatesPanel.tsx",
+    "ui_components:community:frontend/src/components/specs/ArchitectureCandidatesPanel.tsx#CandidateDetails::27": "frontend/src/components/specs/ArchitectureCandidatesPanel.tsx"
+  }
+}
