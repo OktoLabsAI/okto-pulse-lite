@@ -16,7 +16,7 @@ from core.mcp import server as native_mcp
 from core.ports.quality_assessment import register_quality_assessment_preflight_reader
 from pulse_lite.adapters.mcp_auth import CommunityMcpAuthenticator
 from pulse_lite.adapters.sqlalchemy_models import (
-    Agent, AgentBoard, Ideation, IdeationQAItem, QualityAssessmentReceiptRow,
+    Agent, AgentBoard, Board, Ideation, IdeationQAItem, QualityAssessmentReceiptRow,
     QualityProposedQuestionRow, Refinement, RefinementQAItem, Spec,
 )
 from pulse_lite.adapters.sqlalchemy_quality_assessment import CommunitySqlAlchemyQualityAssessmentPreflightReader
@@ -105,6 +105,88 @@ async def test_ambiguity_assessment_replays_and_materializes_questions_once(vali
         assert materialized.id == proposal.qa_id
         assert materialized.question == proposal.question == question["question"]
         assert materialized.asked_by == actor.actor_id and materialized.answer is None
+
+
+@pytest.mark.asyncio
+async def test_lite_agent_records_current_ideation_ambiguity_and_completes(validation_transports):
+    mcp, rest, actor, sessions, _ = validation_transports
+    subject_id = "lite-ambiguity"
+    owner = actor.actor_id
+    async with sessions.begin() as db:
+        db.info["realm_scope"] = RealmScope.local()
+        board = await db.get(Board, "work")
+        board.settings = {**board.settings, "require_ideation_ambiguity_gate": True, "max_ideation_ambiguity": 1}
+        db.add(Agent(
+            id="lite-assessor", name="Local Agent", api_key="fixture",
+            api_key_hash=hashlib.sha256(b"assessment-fixture").hexdigest(), created_by=owner,
+        ))
+        db.add(Ideation(
+            id=subject_id, board_id="work", title="Confirm retry behavior", created_by=owner,
+            status=IdeationStatus.DRAFT, edition=1, version=1,
+        ))
+        await db.flush()
+        db.add(AgentBoard(agent_id="lite-assessor", board_id="work", granted_by=owner))
+    actor.actor_id = "lite-assessor"
+
+    async def next_step():
+        reply = await mcp.call_tool_mcp("pulse_next", {
+            "board_id": "work", "target_type": "ideation", "target_id": subject_id,
+        })
+        assert not reply.isError, reply.content
+        return reply.structuredContent
+
+    async def transition(action, revision, key, **fields):
+        return await mcp.call_tool_mcp("pulse_transition", {
+            "board_id": "work", "entity_ref": {"type": "ideation", "id": subject_id},
+            "action": action, "expected_revision": revision, "request_id": key, **fields,
+        })
+
+    path = f"/api/v1/ideations/{subject_id}/qa"
+    question = await rest.post(path, json={
+        "question": "When should retry run?", "question_type": "choice", "allow_free_text": True,
+        "choices": [{"id": "delay", "label": "After a delay", "recommended": True},
+                    {"id": "now", "label": "Immediately"}],
+    })
+    assert question.status_code == 201, question.text
+    answer = await rest.post(path + f"/{question.json()['id']}/answer", json={
+        "selected": ["delay"], "answer": "Use a 2 second delay.",
+    })
+    assert answer.status_code == 200, answer.text
+    draft = await next_step()
+    evaluating = await transition("evaluate", draft["transition_revision"], "start-evaluating")
+    assert not evaluating.isError, evaluating.content
+    pending = await next_step()
+    assert pending["next_actions"][0] == "transition:record_ambiguity"
+    assert "transition:done" not in pending["next_actions"]
+    early = await transition("complete", pending["transition_revision"], "early-done")
+    assert early.isError and early.structuredContent["error"]["details"]["reason"] == "ambiguity_assessment_missing"
+    assert "action=record_ambiguity" in early.structuredContent["error"]["message"]
+
+    data = {"ambiguity_assessment": {"score": 0, "summary": "The answer sets a 2 second retry delay."}}
+    recorded = await transition("record_ambiguity", pending["transition_revision"], "submitted", **data)
+    assert not recorded.isError, recorded.content
+    assert recorded.structuredContent["state"] == "evaluating"
+    receipt = recorded.structuredContent["ambiguity_assessment"]
+    assert receipt["status"] == "accepted" and receipt["subject_edition"] == 1
+    replay = await transition("record_ambiguity", pending["transition_revision"], "submitted", **data)
+    assert not replay.isError and replay.structuredContent == recorded.structuredContent
+    stale = await transition("record_ambiguity", pending["transition_revision"], "stale", **data)
+    assert stale.isError and stale.structuredContent["error"]["code"] == "CONFLICT"
+
+    reviewed = await next_step()
+    assert "transition:done" in reviewed["next_actions"]
+    ambiguity, = (g for g in reviewed["gates"] if g["id"] == "ideation.done.ambiguity")
+    assert ambiguity["result"] == "pass"
+    completed = await transition("complete", reviewed["transition_revision"], "finish")
+    assert not completed.isError, completed.content
+    assert completed.structuredContent["state"] == "done"
+    async with sessions() as db:
+        db.info["realm_scope"] = RealmScope.local()
+        assessments = (await db.scalars(select(QualityAssessmentReceiptRow).where(
+            QualityAssessmentReceiptRow.subject_id == subject_id,
+        ))).all()
+        assert [item.id for item in assessments] == [receipt["result_id"]]
+        assert assessments[0].created_by == actor.actor_id
 
 
 @pytest.mark.asyncio

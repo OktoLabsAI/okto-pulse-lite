@@ -18,6 +18,33 @@ and `complete` in `pulse_transition`. Use `revise` to return to Draft for
 material changes or `cancel` with a reason to cancel an unfinished Ideation.
 Assess Refinement ambiguity in Review or Approved.
 
+### Record ambiguity before Done
+
+In Evaluate for an Ideation, or Review or Approved for a Refinement, read the
+current artifact, its answers with `pulse_read` profile `questions`, and the
+Board threshold with `pulse_next`. Answered questions are evidence for the
+assessment. Record a separate, evidence-based score from 0 to 5 and explain it
+in the summary. Compare it to the Board threshold.
+
+Call `pulse_transition` with `action: "record_ambiguity"`,
+`expected_revision` from `pulse_next.transition_revision`, a fresh request ID,
+and `ambiguity_assessment`. This records the assessment and leaves the
+lifecycle state in Evaluate (or Review/Approved for a Refinement).
+
+```json
+{"board_id":"board","entity_ref":{"type":"ideation","id":"ideation"},"request_id":"ambiguity-1","expected_revision":123,"action":"record_ambiguity","ambiguity_assessment":{"score":0,"summary":"The existing Q&A settles retry timing, failure behavior, and the user-visible result."}}
+```
+
+Use 0 with no findings when the evidence shows no residual ambiguity. A
+positive score requires at least one pinpointed finding. The tool schema
+lists the supported category codes. Anchor the finding to a stable field,
+child ID, or Q&A ID, or use the whole artifact when it applies throughout.
+Reuse existing answers when they settle the findings. To add new clarification questions where Draft editing is
+required, use `revise`, ask structured questions, resolve them, and evaluate
+the updated edition. Refresh `pulse_next` after changes and record a new
+assessment if needed. Use `complete` only when `pulse_next` permits Done.
+A human can explicitly decide on an exception when one is necessary.
+
 Record clarification questions as structured multiple choice using
 `pulse_message_post` with `message_type: "choice"`. Use one decision per
 question, give plausible alternatives with stable IDs, and set `recommended`

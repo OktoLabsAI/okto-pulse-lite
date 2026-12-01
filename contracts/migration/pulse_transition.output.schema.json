@@ -25,6 +25,28 @@
             },
             "spec_validation": {
               "$ref": "#/$defs/SpecValidationConclusionResponse"
+            },
+            "ambiguity_assessment": {
+              "type": "object",
+              "properties": {
+                "result_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_edition": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "const": "accepted"
+                }
+              },
+              "required": [
+                "result_id",
+                "subject_edition",
+                "status"
+              ],
+              "additionalProperties": false
             }
           },
           "additionalProperties": false,

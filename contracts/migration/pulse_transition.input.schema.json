@@ -106,7 +106,6 @@
           "enum": [
             "evaluate",
             "revise",
-            "approve",
             "complete",
             "reopen",
             "cancel"
@@ -662,6 +661,113 @@
         "action",
         "evaluation_id"
       ]
+    },
+    {
+      "type": "object",
+      "description": "Record the current ambiguity assessment for an Ideation in Evaluate or Refinement in Review or Approved. Refresh expected_revision with pulse_next after any Q&A change.",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "ideation",
+                "refinement"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "record_ambiguity"
+        },
+        "ambiguity_assessment": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Remaining ambiguity, from 0 (none) to 5. Lower is better."
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Explain the score based on the current artifact and answers to its Q&A."
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteAmbiguityFinding"
+              }
+            }
+          },
+          "required": [
+            "score",
+            "summary"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "score": {
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "score"
+                ]
+              },
+              "then": {
+                "required": [
+                  "findings"
+                ],
+                "properties": {
+                  "findings": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action",
+        "ambiguity_assessment"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {
@@ -1523,6 +1629,195 @@
         "recommendation"
       ],
       "title": "SpecValidationSubmit",
+      "type": "object"
+    },
+    "FindingAnchorType": {
+      "enum": [
+        "whole_artifact",
+        "field",
+        "structured_child",
+        "qa"
+      ],
+      "title": "FindingAnchorType",
+      "type": "string"
+    },
+    "FindingSeverity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "FindingSeverity",
+      "type": "string"
+    },
+    "QualityEvidenceRefInput": {
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "minLength": 1,
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_version": {
+          "minimum": 1,
+          "title": "Source Version",
+          "type": "integer"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id",
+        "source_version",
+        "content_hash"
+      ],
+      "title": "QualityEvidenceRefInput",
+      "type": "object"
+    },
+    "QualityFindingAnchorInput": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_type": {
+          "$ref": "#/$defs/FindingAnchorType"
+        },
+        "anchor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Ref"
+        },
+        "excerpt_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt Hash"
+        }
+      },
+      "required": [
+        "anchor_type"
+      ],
+      "title": "QualityFindingAnchorInput",
+      "type": "object"
+    },
+    "LiteAmbiguityFinding": {
+      "additionalProperties": false,
+      "description": "Caller-owned finding content; identity and blocking flags are absent.",
+      "properties": {
+        "finding_key": {
+          "minLength": 1,
+          "title": "Finding Key",
+          "type": "string"
+        },
+        "category_code": {
+          "minLength": 1,
+          "title": "Category Code",
+          "type": "string",
+          "enum": [
+            "acceptance_measurability",
+            "constraints_tradeoffs",
+            "domain_data_model",
+            "edge_failure_handling",
+            "functional_scope_behavior",
+            "integration_dependencies",
+            "interaction_ux_flow",
+            "nonfunctional_quality",
+            "terminology_consistency",
+            "traceability_coverage"
+          ]
+        },
+        "severity": {
+          "$ref": "#/$defs/FindingSeverity"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "deterministic": {
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/QualityFindingAnchorInput"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remediation"
+        },
+        "rule_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Code"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/QualityEvidenceRefInput"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_key",
+        "category_code",
+        "severity",
+        "confidence",
+        "deterministic",
+        "title",
+        "detail",
+        "anchor"
+      ],
+      "title": "QualityFindingInput",
       "type": "object"
     }
   }

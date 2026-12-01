@@ -10,6 +10,7 @@ from __future__ import annotations
 import inspect
 import hashlib
 from collections.abc import Awaitable, Callable
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from time import perf_counter
@@ -821,7 +822,7 @@ def _gate_inputs_for(
 class CommunitySqlAlchemyQualityAssessmentPreflightReader:
     """Session-factory-backed preflight/read boundary for REST and MCP."""
 
-    def __init__(self, session_factory: Callable[[], AsyncSession]) -> None:
+    def __init__(self, session_factory: Callable[[], AbstractAsyncContextManager[AsyncSession]]) -> None:
         if not callable(session_factory):
             raise TypeError("quality_assessment_session_factory_invalid")
         self._session_factory = session_factory

@@ -6,6 +6,14 @@ import re
 from pydantic import ValidationError
 
 from core.application.use_cases.authorization import PermissionRequirement, require_all
+from core.application.use_cases.quality_assessment import (
+    RecordAmbiguityAssessmentCommand, RecordAmbiguityAssessmentUseCase,
+)
+from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType, QualityAssessmentContractError
+from core.inbound.quality_assessment_error import project_quality_assessment_error
+from core.models.quality_assessment import QualityFindingInput
+from core.ports.quality_assessment import QualityAssessmentPersistenceError
+from core.services.quality_assessment import QualityAssessmentError
 from core.application.use_cases.base import ActorContext, CommandValidationError, PermissionDeniedError
 from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
 from core.application.use_cases.move_ideation import MoveIdeationCommand, MoveIdeationUseCase
@@ -25,6 +33,7 @@ from core.models.schemas import CardMove, IdeationMove, RefinementMove, SpecMove
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.ports.spec_planning_manifest import SpecPlanningManifestConflict
 from core.ports.spec_validation_receipts import SpecValidationIdempotencyConflict
+from core.services.ambiguity_assessment import AmbiguityGateError
 from core.services.critical_context_guard import FullContextGuardError
 from core.services.gate_contracts import GATE_SPEC_CHECKLIST, GateContractError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
@@ -33,7 +42,7 @@ from pulse_lite.inbound.code_evidence_remediation import (
     SPEC_EVIDENCE_DISPOSITION_REQUIRED, spec_evidence_remediation,
 )
 from pulse_lite.inbound.lite_mcp_errors import (
-    LiteToolError, full_context_denial, spec_checklist_rejection, spec_gate_remediation,
+    LiteToolError, full_context_denial, public_transition_blocker, spec_checklist_rejection, spec_gate_remediation,
 )
 from pulse_lite.inbound.lite_mcp_progress import (
     _Target, _accessible_board, _guide, _load_target_entity, _target, require_gate_replay_access, transition_revision,
@@ -107,11 +116,16 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         "request_digest": delivery_digest({**arguments, "expected_revision": expected}),
     }
     replay = await uow.lite_progress.recall(**key)
+    ambiguity_action = arguments["action"] == "record_ambiguity"
     evaluation_action = arguments["action"] in {"submit_evaluation", "delete_evaluation"}
     target = await _target(
         board_id, ref["type"], ref["id"], actor, uow, board=board,
         include_archived=evaluation_action or replay is not None,
     )
+    if ambiguity_action:
+        await require_all(actor, PermissionRequirement(
+            f"{target.native_kind}.quality.assess", entity=target.native_kind, state=target.status,
+        ), uow=uow, board_id=board_id)
     if replay is not None:
         if evaluation_action:
             await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
@@ -130,8 +144,11 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     if await transition_revision(target, uow) != expected:
         raise LiteMutationConflict("transition_revision_changed")
 
-    validation = None
-    if "spec_validation" in arguments:
+    validation = ambiguity = None
+    if ambiguity_action:
+        ambiguity = await _record_ambiguity(target, arguments, actor, uow)
+        updated = replace(target, entity=await _load_target_entity(uow, target.native_kind, target.entity.id))
+    elif "spec_validation" in arguments:
         # The native writer checks its receipt before applying the gates for a new submission.
         validation = await _submit_validation(target, arguments["spec_validation"], actor, uow)
         entity = await _load_target_entity(uow, "spec", target.entity.id)
@@ -152,10 +169,50 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     else:
         gates, revision = guide["gates"], guide["transition_revision"]
     response = {"state": updated.status, "revision": revision, "gates": gates}
+    if ambiguity is not None:
+        response["ambiguity_assessment"] = ambiguity
     if validation is not None:
         response["spec_validation"] = validation
     uow.lite_progress.remember(**key, response=response)
     return response
+
+
+async def _record_ambiguity(
+    target: _Target, arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork,
+) -> dict:
+    data = arguments["ambiguity_assessment"]
+    entity_type = AssessmentSubjectType(target.native_kind)
+    try:
+        current = await uow.services.quality_assessments.get_current(
+            board_id=target.board.id, subject_type=entity_type, subject_id=target.entity.id,
+            assessment_kind=AssessmentKind.AMBIGUITY, subject_edition=target.entity.edition,
+        )
+        result = await RecordAmbiguityAssessmentUseCase(
+            preflight_reader=uow.quality_assessment_preflight(),
+        ).execute(
+            RecordAmbiguityAssessmentCommand(
+                board_id=target.board.id, subject_type=entity_type, subject_id=target.entity.id,
+                idempotency_key=delivery_digest(["lite-ambiguity", arguments["request_id"]]),
+                expected_subject_version=target.entity.version, expected_subject_edition=target.entity.edition,
+                expected_head_revision=current[1].revision if current else 0,
+                score=data["score"], summary=data["summary"],
+                findings=tuple(QualityFindingInput.model_validate(item).to_domain() for item in data.get("findings", ())),
+            ),
+            actor=actor, uow=uow,
+        )
+        await uow.prepare_mutation_result()
+    except ValidationError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "invalid_ambiguity_assessment", "The assessment payload is invalid.") from exc
+    except (QualityAssessmentError, QualityAssessmentPersistenceError, QualityAssessmentContractError) as exc:
+        projected = project_quality_assessment_error(exc)
+        code = {
+            "forbidden": "POLICY_BLOCKED", "not_found": "NOT_FOUND",
+            "conflict": "CONFLICT", "internal": "STORE_INCOMPATIBLE",
+        }.get(projected["category"], "VALIDATION_ERROR")
+        raise LiteToolError(
+            code, projected["details"]["reason_code"], projected["message"], retryable=projected["retryable"],
+        ) from exc
+    return {"result_id": result.receipt_id, "subject_edition": result.subject_edition, "status": "accepted"}
 
 
 async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> _Target:
@@ -175,6 +232,10 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
         raise LiteMutationConflict("transition_revision_changed") from exc
     except FullContextGuardError as exc:
         raise await full_context_denial(uow, exc) from exc
+    except AmbiguityGateError as exc:
+        raise LiteToolError(
+            "POLICY_BLOCKED", exc.code, public_transition_blocker(f"{exc.code}: {exc}"),
+        ) from exc
     except ValueError as exc:
         if isinstance(exc, GateContractError) and exc.gate_type == GATE_SPEC_CHECKLIST:
             raise spec_checklist_rejection(exc, board_id=board_id) from exc

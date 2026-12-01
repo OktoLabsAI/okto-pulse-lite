@@ -32,12 +32,23 @@ _SPEC_GATE_REMEDIATION = {
 }
 
 
+AMBIGUITY_ASSESSMENT_GUIDANCE = (
+    "Review the current artifact and Q&A, then call pulse_transition with action=record_ambiguity, "
+    "ambiguity_assessment and the current pulse_next transition_revision. "
+    "Resolve open questions and reassess if the score exceeds the Board threshold."
+)
+_AMBIGUITY_ASSESSMENT_REASONS = {"ambiguity_assessment_missing", "ambiguity_assessment_stale"}
+
+
 def spec_gate_remediation(reason: str) -> str | None:
     return _SPEC_GATE_REMEDIATION.get(reason)
 
 
 def public_transition_blocker(blocked_reason: str) -> str:
-    remediation = spec_gate_remediation(blocked_reason.partition(":")[0])
+    reason = blocked_reason.partition(":")[0]
+    if reason in _AMBIGUITY_ASSESSMENT_REASONS:
+        return f"{blocked_reason} {AMBIGUITY_ASSESSMENT_GUIDANCE}"
+    remediation = spec_gate_remediation(reason)
     if remediation is None:
         return blocked_reason
     explanation = blocked_reason.removesuffix(" Submit an evaluation via okto_pulse_submit_spec_evaluation.")

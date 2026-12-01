@@ -26,7 +26,7 @@ from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError, public_transition_blocker
+from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, LiteToolError, public_transition_blocker
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
 
@@ -235,6 +235,8 @@ async def _ambiguity_gate(target: _Target, revision: int, uow: CommunityUnitOfWo
             raise
         reason_code = AmbiguityGateReason(error.code)
         reason, result = str(error), "fail"
+        if reason_code in {AmbiguityGateReason.ASSESSMENT_MISSING, AmbiguityGateReason.ASSESSMENT_STALE}:
+            reason = AMBIGUITY_ASSESSMENT_GUIDANCE
     else:
         threshold, reason_code = decision.threshold, decision.reason_code
         reason = {
@@ -340,12 +342,21 @@ async def _guide(
         if target.native_kind in {"ideation", "refinement"} and any(
             transition.to_status == "done" for transition in preview.read_model.allowed_transitions
         ):
-            gates.append(await _ambiguity_gate(target, revision, uow))
+            ambiguity = await _ambiguity_gate(target, revision, uow)
+            gates.append(ambiguity)
+            if ambiguity["configuration"]["reason_code"] in {
+                AmbiguityGateReason.ASSESSMENT_MISSING.value, AmbiguityGateReason.ASSESSMENT_STALE.value,
+            } and decide_authorization(actor, PermissionRequirement(
+                f"{target.native_kind}.quality.assess", entity=target.native_kind, state=target.status,
+            )).allowed:
+                recommended.insert(0, "transition:record_ambiguity")
 
     guide_names = {"progress", "project-resources"}
     guide_names.add("execution" if target.native_kind == "card" else
                     "specification" if target.native_kind == "spec" else "discovery")
     next_actions = [item["next_action"] for item in pending] + recommended
+    if "transition:record_ambiguity" in recommended:
+        next_actions.insert(0, "transition:record_ambiguity")
     if "transition:done" in recommended:
         # An admitted Done edge takes priority over advice about optional work or other edges.
         next_actions.insert(0, "transition:done")

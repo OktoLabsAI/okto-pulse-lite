@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable, Mapping
-from contextlib import AbstractAsyncContextManager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 import logging
 import sys
 from typing import TYPE_CHECKING, Any
@@ -404,6 +404,16 @@ class CommunityUnitOfWork:
         await self.begin_write()
         await self._application_persistence.add(self._session, audit_record)
         await self.commit()
+
+    def quality_assessment_preflight(self):
+        """Read assessment authority and replay in this mutation's snapshot."""
+        from .sqlalchemy_quality_assessment import CommunitySqlAlchemyQualityAssessmentPreflightReader
+
+        @asynccontextmanager
+        async def session_scope():
+            yield self._session
+
+        return CommunitySqlAlchemyQualityAssessmentPreflightReader(session_scope)
 
     async def begin_write(self) -> None:
         """Acquire the SQLite write lock before the first read of a mutation.

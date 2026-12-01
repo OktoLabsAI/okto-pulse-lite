@@ -17,7 +17,8 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import (
-    ArtifactArchiveChanged, CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
+    ArtifactArchiveChanged, CardMoved, IdeationMoved, QualityAssessmentRecorded, QualityClarificationChanged,
+    RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
 )
 from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, AppSetting, Board, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
@@ -95,16 +96,26 @@ class CommunityLiteProgressStore:
             await records.close()
 
     async def lifecycle_event_head(self, *, board_id: str, entity_kind: str, entity_id: str) -> str | None:
+        payload = DomainEventRow.payload_json
+        relevant = or_(
+            (DomainEventRow.event_type == _LIFECYCLE_EVENTS[entity_kind])
+            & (payload[f"{entity_kind}_id"].as_string() == entity_id),
+            (DomainEventRow.event_type == ArtifactArchiveChanged.event_type)
+            & (payload["artifact_type"].as_string() == entity_kind)
+            & (payload["artifact_id"].as_string() == entity_id),
+        )
+        if entity_kind in {"ideation", "refinement"}:
+            relevant = or_(
+                relevant,
+                DomainEventRow.event_type.in_((
+                    QualityAssessmentRecorded.event_type, QualityClarificationChanged.event_type,
+                ))
+                & (payload["subject_type"].as_string() == entity_kind)
+                & (payload["subject_id"].as_string() == entity_id),
+            )
         return await self.session.scalar(
             select(DomainEventRow.id).where(
-                DomainEventRow.board_id == board_id,
-                or_(
-                    (DomainEventRow.event_type == _LIFECYCLE_EVENTS[entity_kind])
-                    & (DomainEventRow.payload_json[f"{entity_kind}_id"].as_string() == entity_id),
-                    (DomainEventRow.event_type == ArtifactArchiveChanged.event_type)
-                    & (DomainEventRow.payload_json["artifact_type"].as_string() == entity_kind)
-                    & (DomainEventRow.payload_json["artifact_id"].as_string() == entity_id),
-                ),
+                DomainEventRow.board_id == board_id, relevant,
             ).order_by(literal_column("domain_events.rowid").desc()).limit(1)
         )
 
