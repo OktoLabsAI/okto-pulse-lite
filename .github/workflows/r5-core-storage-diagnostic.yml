@@ -1,0 +1,142 @@
+name: R5 Core storage diagnostic
+
+on:
+  push:
+    branches: [diagnostics/pulse-lite-r5-runner-disk]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python tests (${{ matrix.suite }}, shard ${{ matrix.core_shard || matrix.community_shard }}/${{ matrix.core_shard && 8 || 4 }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [upstream/core/tests]
+        core_shard: [5]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out the pinned Grafx test sources
+        uses: actions/checkout@v7
+        with:
+          repository: OktoLabsAI/okto-grafx
+          ref: 96bb4c42eb856a872981da9b75a8f98e6360b565
+          path: .ci/okto-grafx
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        if: matrix.core_shard == 1
+        with:
+          node-version: '24'
+
+      - name: Run the selected suite from the monorepo
+        env:
+          SUITE: ${{ matrix.suite }}
+          CORE_SHARD: ${{ matrix.core_shard }}
+          COMMUNITY_SHARD: ${{ matrix.community_shard }}
+          LC_ALL: C
+          OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
+        run: |
+          python -m pip install --no-cache-dir uv
+          test_root=$(mktemp -d "$RUNNER_TEMP/lite-pytest.XXXXXXXX")
+          mv -- "$OKTO_E2E_GRAFX_REPO" "$test_root/grafx"
+          export OKTO_E2E_GRAFX_REPO="$test_root/grafx"
+          UV_PROJECT_ENVIRONMENT="$test_root/venv" uv sync --no-cache --locked --extra dev
+          df -h "$test_root"
+          pytest_args=(-v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)
+          status=0
+          if [[ "$CORE_SHARD" == 1 ]]; then
+            # Match the locked frontend build before running the inherited browser scenarios.
+            export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/readiness-browsers"
+            npm exec --yes --package=npm@11.6.1 -- bash -e <<'READINESS_FRONTEND' || status=$?
+          cd frontend
+          npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+          npm exec -- playwright install --with-deps chromium
+          READINESS_FRONTEND
+          fi
+          run_tests() {
+            local session
+            session=$(mktemp -d "$test_root/session.XXXXXXXX")
+            printf 'R5_DISK_BEFORE module=%s modules=%s\n' "$1" "$#"
+            df -Pk "$test_root"
+            TMPDIR="$session" "$test_root/venv/bin/python" -m pytest "${pytest_args[@]}" "$@" || status=$?
+            printf 'R5_DISK_FIXTURES module=%s\n' "$1"
+            du -sk -- "$session"
+            rm -rf -- "$session"
+            printf 'R5_DISK_AFTER module=%s\n' "$1"
+            df -Pk "$test_root"
+          }
+          # Keep entire test modules together and give each shard its own runner disk.
+          job_shard="$CORE_SHARD"
+          shard_count=8
+          if [[ -n "$COMMUNITY_SHARD" ]]; then
+            job_shard="$COMMUNITY_SHARD"
+            shard_count=4
+          fi
+          isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"
+          if [[ "$CORE_SHARD" == 1 ]]; then
+            # This module reuses fixed Card IDs in the session database.
+            run_tests "$isolated"
+          fi
+          shopt -s globstar nullglob
+          modules=("$SUITE"/**/test_*.py "$SUITE"/**/*_test.py)
+          selected=()
+          index=0
+          for module in "${modules[@]}"; do
+            [[ "$module" == "$isolated" ]] && continue
+            if (( index % shard_count + 1 == job_shard )); then
+              selected+=("$module")
+            fi
+            index=$((index + 1))
+          done
+          test "${#selected[@]}" -gt 0
+          for module in "${selected[@]}"; do
+            case "$module" in
+              tests/test_digest_reconciliation_acceptance.py)
+                rtk_archive="$test_root/rtk.tar.gz"
+                rtk_bin="$test_root/bin"
+                mkdir -p "$rtk_bin"
+                curl --fail --silent --show-error --location --retry 3 \
+                  --output "$rtk_archive" \
+                  https://github.com/rtk-ai/rtk/releases/download/v0.48.0/rtk-x86_64-unknown-linux-musl.tar.gz
+                printf '%s  %s\n' e4e650fa1677c0de2f6839a6040d7b17f312d32f163c402b75af70e9e5af1a91 "$rtk_archive" \
+                  | sha256sum -c -
+                tar -xzf "$rtk_archive" -C "$rtk_bin" rtk
+                export PATH="$rtk_bin:$PATH"
+                ;;
+              tests/test_pulse_outbox_scenario_runner.py)
+                export OKTO_PULSE_CORE_REPO="$PWD"
+                ;;
+            esac
+          done
+          # Release session-scoped graph and database files between groups.
+          batch_size=8
+          # This integration module asserts zero Specs and Cards across its database.
+          clean_db_module="$SUITE/test_refinement_cognitive_done_integration.py"
+          for ((offset=0; offset<${#selected[@]}; offset+=batch_size)); do
+            batch=("${selected[@]:offset:batch_size}")
+            for index in "${!batch[@]}"; do
+              [[ "${batch[index]}" == "$clean_db_module" ]] || continue
+              if (( index > 0 )); then
+                run_tests "${batch[@]:0:index}"
+              fi
+              run_tests "$clean_db_module"
+              batch=("${batch[@]:index+1}")
+              break
+            done
+            if (( ${#batch[@]} > 0 )); then
+              run_tests "${batch[@]}"
+            fi
+          done
+          exit "$status"
