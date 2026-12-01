@@ -56,6 +56,16 @@ monorepo Core. The RTK setup accepted the official archive and
 rejected a modified copy.
 [Community prerequisite evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
 
+The sequential and four-job Ubuntu 26.04 Community runs each completed
+the same 8,001 selected cases with 7,951 passes, 25 failures and 25 skips.
+The same test IDs failed in both runs. The retained SIGINT test passed
+on Windows. In Linux replays of the installed tagged and Lite wheels,
+each edition handled two signals delivered by the operating system and
+restored the default handler. Direct invocation of the registered POSIX
+handler delivered no callbacks, and both editions left a preexisting
+custom handler unrestored.
+[Shutdown signal evidence](inventory/evidence/current-pinned-file-delta/ci-shutdown-signal-posix.json).
+
 Three of the hosted graph cases passed in isolated Linux runs on both
 Lite and the pinned 0.4.3 sources. Both editions reported `at_risk` with
 unavailable metrics. An additional Lite run on the Windows-mounted drive
