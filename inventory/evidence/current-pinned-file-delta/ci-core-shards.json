@@ -1,7 +1,7 @@
 {
   "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
-  "workflow_source_commit": "0c3c434c730d4d52b65747150bdfb9b97282f317",
-  "workflow_git_blob": "147b4ebd7514000fd64582b66dbd19fe37e3e604",
+  "workflow_source_commit": "4db8a6726aecadd9d00f71d347d44064c5a8d685",
+  "workflow_git_blob": "148860c723ef68050d3b898953c5840005a198c1",
   "test_trees": {
     "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
@@ -75,11 +75,8 @@
     }
   ],
   "isolated_rkg01_cases": 12,
-  "community_arguments": [
-    "tests"
-  ],
-  "workflow_run_sha256": "4f6cb5b3727bc7b634d062a17996bbc6b9725ce5a5217bc5baafdb2f0f6fe1ec",
-  "python_job_sha256": "924912ff9113c8eab235f4949e8ae39354608f8eb6299be8fdb1e119e87484d2",
+  "workflow_run_sha256": "cb465742953ce5ce6061800612773086946bfd5e614f8e943612edec249ccb27",
+  "python_job_sha256": "742ca5bdf27c31b59d5d9adc46148476adaffe0ecd7a9288bb8d73ebf84ca3f0",
   "session_batches": {
     "same_modules_in_order_per_shard": true,
     "separate_session_directories": true,
@@ -101,10 +98,9 @@
       9,
       9
     ],
-    "community_sessions": 1,
     "maximum_core_modules_per_session": 16,
-    "python_job_sha256": "924912ff9113c8eab235f4949e8ae39354608f8eb6299be8fdb1e119e87484d2",
-    "workflow_run_sha256": "4f6cb5b3727bc7b634d062a17996bbc6b9725ce5a5217bc5baafdb2f0f6fe1ec",
+    "python_job_sha256": "742ca5bdf27c31b59d5d9adc46148476adaffe0ecd7a9288bb8d73ebf84ca3f0",
+    "workflow_run_sha256": "cb465742953ce5ce6061800612773086946bfd5e614f8e943612edec249ccb27",
     "previous_disk_exhaustion_jobs": [
       "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434985",
       "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434890"
@@ -317,5 +313,41 @@
         }
       ]
     }
+  },
+  "community_shards": {
+    "original_cases": 8001,
+    "assigned_cases": 8001,
+    "original_case_ids_sha256": "8ec62a75b1f3bfa142bc34b3e00587572e9db87357019df78ff9b0012b402b47",
+    "assigned_case_ids_sha256": "8ec62a75b1f3bfa142bc34b3e00587572e9db87357019df78ff9b0012b402b47",
+    "duplicate_cases": 0,
+    "empty_sessions": 0,
+    "shards": [
+      {
+        "shard": 1,
+        "cases": 2058,
+        "sessions": 13,
+        "case_ids_sha256": "1fa2f750fdd957a8ea3041aba4d0b72953f199be6b98bc97b86ad272ba6621a5"
+      },
+      {
+        "shard": 2,
+        "cases": 2068,
+        "sessions": 13,
+        "case_ids_sha256": "4ee9e80d68863f01a989bae032e77ea82394352e26863bdbd6eca85108b8e9db"
+      },
+      {
+        "shard": 3,
+        "cases": 1978,
+        "sessions": 13,
+        "case_ids_sha256": "67575b5842b6699da68d668135f41fe19859d29854c457da45aecc8148e57b84"
+      },
+      {
+        "shard": 4,
+        "cases": 1897,
+        "sessions": 13,
+        "case_ids_sha256": "37af6527762bc2a4a6248e3a3b933425dd0e313913515af60a89925a05e7105a"
+      }
+    ],
+    "original_hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522669",
+    "scope": "Current Windows collection of the unchanged Community suite with the CI marker expression."
   }
 }

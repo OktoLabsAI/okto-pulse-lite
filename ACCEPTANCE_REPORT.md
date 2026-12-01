@@ -28,6 +28,10 @@ one missing predecessor wheel and one shared SQLite fixture failure.
 Frontend tests, the installed wheel and the Docker image passed.
 [Hosted run](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785).
 
+The current Community suite collected 8,001 selected cases. Collection
+across four jobs verified the same case identities with zero duplicates.
+[Community collection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
+
 Three of the hosted graph cases passed in isolated Linux runs on both
 Lite and the pinned 0.4.3 sources. Both editions reported `at_risk` with
 unavailable metrics. An additional Lite run on the Windows-mounted drive

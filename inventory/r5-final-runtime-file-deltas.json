@@ -21,7 +21,7 @@
   "workflow_evidence": {
     "grafx_source": {
       "path": "inventory/evidence/current-pinned-file-delta/ci-grafx-test-source.json",
-      "sha256": "8b6aa951ef0dbc822a703717b1b6422f055aff454498f464c9f53f4ac5a1cfdb"
+      "sha256": "37d247234126f365ebed5a8ef0e548c1db6a0c2ff89f513bc05cda5c90794388"
     },
     "hosted_ci": "separately tracked by the R5 draft pull request",
     "bootstrap_compatibility": {
@@ -34,7 +34,7 @@
     },
     "core_shards": {
       "path": "inventory/evidence/current-pinned-file-delta/ci-core-shards.json",
-      "sha256": "12e8ce0719c1a9d6b01fc00c254b51b6251d4a31c13ffd4ea2f5543c2aac6e84"
+      "sha256": "5f7863b0bc9a4b7859b851f3fbb3700e476357e6ecb843f0d3e92d872c50b7e7"
     }
   },
   "raw_observations": {
@@ -321,9 +321,9 @@
       "id": "files:community:.github/workflows/ci.yml",
       "authority": "M01/R07/A04/A43/A92",
       "baseline_blob": "8ee7accb032442f59a18d06270634d2d043e2c11",
-      "candidate_blob": "147b4ebd7514000fd64582b66dbd19fe37e3e604",
+      "candidate_blob": "148860c723ef68050d3b898953c5840005a198c1",
       "authorized_delta": "Audit the census and both pinned Git trees, then verify regenerated contracts, installed native manifests and the Lite wheel.",
-      "review": "The tagged qualification uses complete monorepo Python suites with the same non-E2E and non-stress boundary. The pinned Grafx source feeds both suites. The fixed-ID RKG-01 module uses a separate Core test process. The build job verifies Git and declaration inventories, the frontend, the single installed wheel, and the local image. The retained frontend scope tests use isolated checkouts of the exact tagged sources. The hosted pytest jobs release successful temporary fixtures. The hosted Core tests run across eight runners, with the same selected test cases and separate RKG-01 execution. The Docker image build runs on a separate hosted disk after the combined job exhausted its filesystem. Each Core shard releases its temporary graph data between test sessions and records failures without ending the remaining test execution. The Refinement integration tests use their own session database because their unchanged assertions count all Specs and Cards. The Readiness browser scenarios use the pinned frontend installer and Chromium in their test shard.",
+      "review": "The tagged qualification uses complete monorepo Python suites with the same non-E2E and non-stress boundary. The pinned Grafx source feeds both suites. The fixed-ID RKG-01 module uses a separate Core test process. The build job verifies Git and declaration inventories, the frontend, the single installed wheel, and the local image. The retained frontend scope tests use isolated checkouts of the exact tagged sources. The hosted pytest jobs release successful temporary fixtures. The hosted Core tests run across eight runners, with the same selected test cases and separate RKG-01 execution. The Docker image build runs on a separate hosted disk after the combined job exhausted its filesystem. Each Core shard releases its temporary graph data between test sessions and records failures without ending the remaining test execution. The Refinement integration tests use their own session database because their unchanged assertions count all Specs and Cards. The Readiness browser scenarios use the pinned frontend installer and Chromium in their test shard. The Community tests use four runner disks and retain the complete selected case set.",
       "cases": [
         "tests/test_af21_core_import_boundary.py::test_af28_core_global_discovery_ddl_import_fails_closed",
         "tests/test_af21_core_import_boundary.py::test_af28_dynamic_private_getattr_fails_closed",
