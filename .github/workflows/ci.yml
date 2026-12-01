@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, implementation/pulse-lite-r5]
   pull_request:
     branches: [main]
 
