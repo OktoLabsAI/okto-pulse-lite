@@ -321,6 +321,17 @@ def verify_release_workflow_scope(root, report):
             and proof["results"]["no-source"]["exit"] == 1
             and proof["results"]["pinned-source"]["exit"] == 0,
             "The CI prerequisite replay must exercise both test shard selections")
+    bootstrap = json.loads(verify_file(root, report["workflow_evidence"]["bootstrap_compatibility"]).read_bytes())
+    require(bootstrap["workflow_git_blob"] == receipt["candidate_blob"]
+            and bootstrap["build_git_blob"] == git("rev-parse", "HEAD:build.sh").decode().strip()
+            and bootstrap["frontend_lock_git_blob"] ==
+            git("rev-parse", "HEAD:frontend/package-lock.json").decode().strip(),
+            "The npm and Core fixture replays refer to different build inputs")
+    require(bootstrap["npm"]["replays"]["11.19.1"]["exit"] == 1
+            and bootstrap["npm"]["replays"]["exec-proof"]["exit"] == 0
+            and bootstrap["python"]["isolated_passed"] == 12
+            and bootstrap["dispatch"]["stopped_before_frontend_and_wheel_build"],
+            "The CI bootstrap review lost an installation or isolation witness")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")

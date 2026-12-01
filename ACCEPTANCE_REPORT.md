@@ -46,6 +46,14 @@ tracks the hosted rerun from a fresh checkout.
 [Final file evidence](inventory/r5-final-runtime-file-deltas.json) ·
 [CI source prerequisite replay](inventory/evidence/current-pinned-file-delta/ci-grafx-test-source.json).
 
+The next hosted run passed the full inventory audit. Its build failed
+at npm 11.19.1 and its Core suite hit a fixed Card ID collision in
+RKG-01. A Linux replay on D: installed 600 packages with npm 11.6.1
+and preserved the tagged lockfile checksum. All 12 RKG-01 cases passed
+in a fresh process. CI now runs that module separately from the
+remaining Core cases.
+[Build and fixture replays](inventory/evidence/current-pinned-file-delta/ci-npm-and-rkg01.json).
+
 The installed operations review covers nine files and 111 cases on D:.
 All eight cases for the installed recovery suite passed. The hard-kill
 case used a fresh disposable campaign with the required directory name
