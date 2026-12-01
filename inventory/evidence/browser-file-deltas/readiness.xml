@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="readiness">
+    <testcase classname="readiness-persisted.spec.ts" name="SC19: a delayed report retains g1 and swaps totals with obligation rows at g2" />
+    <testcase classname="readiness-persisted.spec.ts" name="SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation" />
+    <testcase classname="readiness-persisted.spec.ts" name="SC20: a failing Spec retains its prior generation while another Spec remains current" />
+    <testcase classname="readiness-persisted.spec.ts" name="SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology" />
+    <testcase classname="readiness-persisted.spec.ts" name="persisted panel renders percentages within one second in 100 warm openings" />
+  </testsuite>
+</testsuites>

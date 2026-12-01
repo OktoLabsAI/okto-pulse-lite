@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="browser-graph">
+    <testcase classname="graph-empty-states.spec.ts" name="filtered-empty state shows when every node is filtered out (AC-19)" />
+    <testcase classname="graph-empty-states.spec.ts" name="error state exposes Retry and re-runs the fetch (AC-20)" />
+    <testcase classname="graph-empty-states.spec.ts" name="installed mobile graph controls leave the empty state reachable in light mode" />
+    <testcase classname="graph-empty-states.spec.ts" name="installed mobile graph controls leave the empty state reachable in dark mode" />
+    <testcase classname="graph-filters.spec.ts" name="edge chip toggle hides only the targeted edge type (AC-5)" />
+    <testcase classname="graph-filters.spec.ts" name="minimum relevance filters nodes in real time (AC-6)" />
+    <testcase classname="graph-layout.spec.ts" name="KG canvas renders a non-grid, force-directed layout (AC-1)" />
+    <testcase classname="graph-layout.spec.ts" name="installed narrow Sigma canvas stays usable with controls and node details" />
+    <testcase classname="graph-pagination.spec.ts" name="changing node-limit dropdown refetches and updates node count (AC-9)" />
+    <testcase classname="graph-pagination.spec.ts" name="Load More appends a page once and hides when the cursor is exhausted (AC-17)" />
+    <testcase classname="graph-selection.spec.ts" name="click selection highlights neighbours and paneClick clears it (AC-4)" />
+    <testcase classname="graph-selection.spec.ts" name="double-click opens the detail panel" />
+    <testcase classname="graph-tooltip.spec.ts" name="hover on a node shows a delayed tooltip with title and confidence (AC-7)" />
+    <testcase classname="graph-tooltip.spec.ts" name="tooltip disappears when the mouse leaves the node" />
+    <testcase classname="graph-tooltip.spec.ts" name="single-click opens the preview panel, close button clears it (AC-8)" />
+    <testcase classname="kg-canvas-auto-update.spec.ts" name="canvas reacts to a kg.session.committed event within 2s" />
+  </testsuite>
+</testsuites>

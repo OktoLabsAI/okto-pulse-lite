@@ -34,6 +34,7 @@ DELIVERY_CURRENTNESS = "inventory/r5-delivery-currentness-file-deltas.json"
 KNOWLEDGE_OPERATIONS = "inventory/r5-knowledge-operations-file-deltas.json"
 POLICY_LIFECYCLE = "inventory/r5-policy-lifecycle-file-deltas.json"
 RETAINED_TRANSPORTS = "inventory/r5-retained-transport-file-deltas.json"
+BROWSER_FILE_SCOPE = "inventory/r5-browser-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -60,6 +61,7 @@ FILE_REPORTS = (
     KNOWLEDGE_OPERATIONS,
     POLICY_LIFECYCLE,
     RETAINED_TRANSPORTS,
+    BROWSER_FILE_SCOPE,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -194,6 +196,32 @@ def verify_frontend_runtime_witnesses(report, root, suites, case_names):
     require(used == observations.keys(), "Unlinked frontend observation evidence")
 
 
+def verify_browser_file_scope(root, report, suites, case_names, tree):
+    verify_replay_checkout(report)
+    installed = json.loads(verify_file(root, report["installed_browser"]).read_bytes())
+    require(installed["wheel_sha256"] == report["wheel_sha256"]
+            and installed["wheel_member"] == "pulse_lite/frontend_dist" + installed["served_entrypoint"]
+            and installed["entrypoint_sha256"] == installed["packaged_entrypoint_sha256"]
+            and installed["original_stores_used"] is False, "Browser ran against a different installed build")
+    for path, receipt in report["files"].items():
+        source = receipt.get("fixture_consumer", path)
+        observed = set()
+        for replay in receipt["replays"]:
+            suite = suites[replay]
+            if source in suite["files"]:
+                module = Path(source).name if suite["runner"] == "playwright" else source.removeprefix("frontend/")
+                observed.update(case_names[replay][module])
+        require(observed and observed == set(receipt["cases"]), f"Missing browser file cases: {path}")
+        if source != path:
+            template = Path(path).with_suffix(".html").as_posix()
+            require(path.startswith("frontend/tests/fixtures/") and source.startswith("frontend/tests/e2e/")
+                    and tree[template][1] == receipt["fixture_template_blob"],
+                    f"Browser fixture has an unverified entrypoint: {path}")
+            require(f'src="./{Path(path).name}"' in (root / template).read_text(encoding="utf-8")
+                    and f"/{template.removeprefix('frontend/')}" in (root / source).read_text(encoding="utf-8"),
+                    f"Browser case does not load the reviewed fixture: {path}")
+
+
 def passing_pytest_selectors(root, replay):
     modules = {path.removesuffix(".py").replace("/", "."): path for path in replay["files"]}
     observed = set()
@@ -309,7 +337,7 @@ def verify_reviewer_recheck(root, report):
     verify_passing_replays(root, recheck["replays"], tree)
 
 
-def verify_packaged_file_review(root, report, deltas, *, frontend_runtime=False):
+def verify_packaged_file_review(root, report, deltas, *, frontend_runtime=False, browser_tests=False):
     verify_release_identity(root, report)
     tree = tree_files("HEAD")
     case_names = verify_passing_replays(root, report["replays"], tree)
@@ -325,7 +353,8 @@ def verify_packaged_file_review(root, report, deltas, *, frontend_runtime=False)
                 and set(receipt["replays"]) <= suites.keys()
                 and (receipt["replays"] or (frontend_runtime and receipt["file_observations"])),
                 f"Packaged file review lacks scope or replay evidence: {path}")
-        if path.startswith(("tests/", "upstream/core/tests/", "frontend/tests/")) or "/__tests__/" in path:
+        if not browser_tests and (path.startswith(("tests/", "upstream/core/tests/", "frontend/tests/"))
+                                  or "/__tests__/" in path):
             require(any(path in suites[replay]["files"] for replay in receipt["replays"]),
                     f"The retained test source is absent from its replay: {path}")
     packaged = report["packaged_sources"]
@@ -357,6 +386,8 @@ def verify_packaged_file_review(root, report, deltas, *, frontend_runtime=False)
     verify_frontend_test_renames(files, case_names)
     if frontend_runtime:
         verify_frontend_runtime_witnesses(report, root, suites, case_names)
+    if browser_tests:
+        verify_browser_file_scope(root, report, suites, case_names, tree)
 
 
 def build_file_review_index(root: Path, matrix):
@@ -377,8 +408,9 @@ def build_file_review_index(root: Path, matrix):
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
                         CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS,
-                        KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE, RETAINED_TRANSPORTS}:
-            verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
+                        KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE, RETAINED_TRANSPORTS, BROWSER_FILE_SCOPE}:
+            verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME,
+                                        browser_tests=relative == BROWSER_FILE_SCOPE)
         if relative == CORE_BEHAVIORAL_TESTS:
             verify_core_behavioral_test_scope(root, reviewed)
         if relative == STARTUP_STORAGE:

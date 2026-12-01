@@ -24,8 +24,17 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 764 files to strict or scoped source
-reviews. The broader review remains open for 56 files.
+approved matrix. It links 778 files to strict or scoped source
+reviews. The broader review remains open for 42 files.
+The browser and frontend test review covers 14 changed files.
+Thirty Chromium cases and three credential-scan cases passed on D:.
+The installed package served the matching wheel asset on a disposable
+store, and the Sigma canvas matched the pinned light and dark images.
+The readiness cases ran against the existing browser fixture.
+The native empty-Board case passed in isolation after its first run
+timed out in the graph's busy retry state.
+[Browser and frontend test evidence](inventory/r5-browser-file-deltas.json).
+
 The retained REST and Code Traceability review covers seven packaged
 runtime files and six inherited test files. All 89 cases passed on D:.
 The replays cover Board-scoped agent authentication, durable

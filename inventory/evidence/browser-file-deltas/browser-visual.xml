@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="browser-visual">
+    <testcase classname="graph-canvas.spec.ts" name="baseline snapshot in light mode" />
+    <testcase classname="graph-canvas.spec.ts" name="baseline snapshot in dark mode" />
+  </testsuite>
+</testsuites>
