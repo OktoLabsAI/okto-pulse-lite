@@ -407,6 +407,11 @@ def verify_release_workflow_scope(root, report):
             and shard_report["isolated_rkg01_cases"] == 12
             and shard_report["community_arguments"] == ["tests"],
             "The Python workflow shards must select every previously collected Core case once")
+    batches = shard_report["session_batches"]
+    require(batches["same_modules_in_order_per_shard"] and batches["separate_session_directories"]
+            and batches["temporary_directories_released"] and batches["continued_after_failed_batch"]
+            and batches["reported_failed_batch_status"] != 0,
+            "The Python workflow must retain its test selection and report failures across isolated sessions")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")
@@ -419,9 +424,11 @@ def verify_release_workflow_scope(root, report):
         "python -B scripts/audit_lite_declarations.py --candidate HEAD --check",
         "tmp_path_retention_policy=failed",
         'isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"',
-        'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$isolated"',
-        'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$SUITE"',
-        'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "${selected[@]}"',
+        'UV_PROJECT_ENVIRONMENT="$test_root/venv" uv sync --no-cache --locked --extra dev',
+        'TMPDIR="$session" "$test_root/venv/bin/python" -m pytest "${pytest_args[@]}" "$@"',
+        'run_tests "$isolated"',
+        'run_tests "$SUITE"',
+        'run_tests "${selected[@]:offset:batch_size}"',
         'bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"',
         "npm --prefix frontend test",
         "uv pip sync --require-hashes",

@@ -50,20 +50,29 @@ jobs:
           LC_ALL: C
           OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
         run: |
-          python -m pip install uv
-          export TMPDIR="$RUNNER_TEMP/pytest"
-          mkdir -p "$TMPDIR"
-          df -h "$TMPDIR"
-          pytest_args=(-x -v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)
+          python -m pip install --no-cache-dir uv
+          test_root=$(mktemp -d "$RUNNER_TEMP/lite-pytest.XXXXXXXX")
+          mv -- "$OKTO_E2E_GRAFX_REPO" "$test_root/grafx"
+          export OKTO_E2E_GRAFX_REPO="$test_root/grafx"
+          UV_PROJECT_ENVIRONMENT="$test_root/venv" uv sync --no-cache --locked --extra dev
+          df -h "$test_root"
+          pytest_args=(-v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)
+          status=0
+          run_tests() {
+            local session
+            session=$(mktemp -d "$test_root/session.XXXXXXXX")
+            TMPDIR="$session" "$test_root/venv/bin/python" -m pytest "${pytest_args[@]}" "$@" || status=$?
+            rm -rf -- "$session"
+          }
           if [[ -z "$CORE_SHARD" ]]; then
-            uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$SUITE"
-            exit
+            run_tests "$SUITE"
+            exit "$status"
           fi
           # Keep entire test modules together and give each shard its own runner disk.
           isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"
           if [[ "$CORE_SHARD" == 1 ]]; then
             # This module reuses fixed Card IDs in the session database.
-            uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$isolated"
+            run_tests "$isolated"
           fi
           shopt -s globstar nullglob
           modules=("$SUITE"/**/test_*.py "$SUITE"/**/*_test.py)
@@ -77,7 +86,12 @@ jobs:
             index=$((index + 1))
           done
           test "${#selected[@]}" -gt 0
-          uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "${selected[@]}"
+          # Release session-scoped graph and database files between groups.
+          batch_size=16
+          for ((offset=0; offset<${#selected[@]}; offset+=batch_size)); do
+            run_tests "${selected[@]:offset:batch_size}"
+          done
+          exit "$status"
 
   build-verify:
     name: Verify the frontend and installed wheel
