@@ -171,7 +171,7 @@ def resolve_verification_plan(
             blockers.append("verification_method_unsupported")
         if scenario.get("scenario_type") not in VALID_SCENARIO_TYPES:
             blockers.append("verification_scenario_type_invalid")
-        if scenario.get("status") not in tuple(s.value for s in TestScenarioStatus):
+        if scenario.get("status", TestScenarioStatus.DRAFT.value) not in tuple(s.value for s in TestScenarioStatus):
             blockers.append("verification_scenario_state_invalid")
         if any(
             not isinstance(scenario.get(field), str) or not scenario[field].strip()

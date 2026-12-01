@@ -176,7 +176,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     "implementation_plan": {"contributions": [{"card_id": "planned-task", "scope": "whole_requirement"}]},
                 }],
                 test_scenarios=[{
-                    "id": "scenario-plan", "title": "Verify the result", "scenario_type": "integration", "status": "ready",
+                    "id": "scenario-plan", "title": "Verify the result", "scenario_type": "integration",
                     "given": "A saved value", "when": "It is opened", "then": "The result is visible",
                     "verification_method": "automated_test", "linked_criteria": ["ac-plan"], "linked_task_ids": ["planned-test"],
                 }],
