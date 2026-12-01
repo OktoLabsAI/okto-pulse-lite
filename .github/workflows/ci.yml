@@ -28,6 +28,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check out the pinned Grafx test sources
+        uses: actions/checkout@v7
+        with:
+          repository: OktoLabsAI/okto-grafx
+          ref: 96bb4c42eb856a872981da9b75a8f98e6360b565
+          path: .ci/okto-grafx
+          persist-credentials: false
+
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -35,6 +43,7 @@ jobs:
       - name: Run the selected suite from the monorepo
         env:
           SUITE: ${{ matrix.suite }}
+          OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
         run: |
           python -m pip install uv
           uv run --locked --extra dev python -m pytest -x -v --tb=short -m 'not e2e and not stress' "$SUITE"
