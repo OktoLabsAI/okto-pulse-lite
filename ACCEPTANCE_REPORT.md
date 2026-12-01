@@ -10457,3 +10457,22 @@ the pinned standalone Core wheel and a fresh Lite wheel. The verifier
 checks every recorded test selector and rejects missing variants. The
 wider A04 behavioral review remains partial.
 [Core distribution test delta evidence](inventory/r5-core-distribution-test-deltas.json).
+
+### Pinned Pytest selector replacements
+
+The audit compared declarations in all 381 changed pinned Python test
+files that contain Pytest cases. The Lite source retains 3,831 selector
+names. All 47 absent names have explicit MODIFY authority and a mapped
+counterpart. The report reconciles the 18 prior mappings and records the
+other 29. The counterparts exercise the authorized changes to same-actor
+Q&A, reviewer attribution, Mermaid authoring, Spec admission, historical
+Guideline metrics and unified packaging.
+
+There are 49 counterpart selectors. Fresh execution passed 43 Core and
+37 Community variants in the Lite checkout, including the Community
+clean-wheel test. The remaining selector uses the passing isolated Core
+install from the distribution replay, with the same candidate test blob.
+The verifier checks the exact collected variant IDs and rejects a
+missing selector classified KEEP. A03 and A04 remain partial across
+the rest of the preservation review.
+[Pytest selector replacement evidence](inventory/r5-replaced-test-selectors.json).

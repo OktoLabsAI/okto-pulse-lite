@@ -1,0 +1,445 @@
+{
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "scope": {
+    "changed_test_files": 381,
+    "retained_selector_names": 3831,
+    "previously_mapped_selectors": 18,
+    "newly_mapped_selectors": 29,
+    "replacements": {
+      "test_baseline:community:tests/test_data_home_identity.py#test_cmd_serve_default_preflight_exits_two_without_lock_or_directory": {
+        "authority": "M12",
+        "rationale": "Isolate default database identity checks from the surrounding test runner configuration.",
+        "baseline_blob": "f1fb84cea6a17f2397165fe63fbf611bd6d1a2aa",
+        "replacements": [
+          "tests/test_data_home_identity.py::test_cmd_serve_refuses_upstream_home_before_port_or_lock"
+        ]
+      },
+      "test_baseline:community:tests/test_data_home_identity.py#test_default_uninitialized_home_fails_before_creating_any_path": {
+        "authority": "M12",
+        "rationale": "Isolate default database identity checks from the surrounding test runner configuration.",
+        "baseline_blob": "f1fb84cea6a17f2397165fe63fbf611bd6d1a2aa",
+        "replacements": [
+          "tests/test_data_home_identity.py::test_default_uninitialized_home_passes_without_creating_any_path"
+        ]
+      },
+      "test_baseline:community:tests/test_data_home_identity.py#test_existing_default_serve_prints_warning_and_identity_before_urls": {
+        "authority": "M12",
+        "rationale": "Isolate default database identity checks from the surrounding test runner configuration.",
+        "baseline_blob": "f1fb84cea6a17f2397165fe63fbf611bd6d1a2aa",
+        "replacements": [
+          "tests/test_data_home_identity.py::test_fresh_default_serve_claims_home_and_prints_identity_before_urls"
+        ]
+      },
+      "test_baseline:community:tests/test_data_home_identity.py#test_main_run_default_preflight_returns_two_before_lock_or_directory": {
+        "authority": "M12",
+        "rationale": "Isolate default database identity checks from the surrounding test runner configuration.",
+        "baseline_blob": "f1fb84cea6a17f2397165fe63fbf611bd6d1a2aa",
+        "replacements": [
+          "tests/test_data_home_identity.py::test_main_run_refuses_upstream_home_before_lock_or_directory"
+        ]
+      },
+      "test_baseline:community:tests/test_distribution_compatibility.py#test_direct_application_factory_cannot_bypass_pair_check": {
+        "authority": "M01/R07",
+        "rationale": "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+        "baseline_blob": "77a0bfbf5fb9a1587516adc89ec08d90fee72352",
+        "replacements": [
+          "tests/test_distribution_compatibility.py::test_direct_application_factory_rejects_mismatched_embedded_core"
+        ]
+      },
+      "test_baseline:community:tests/test_distribution_compatibility.py#test_matching_installed_pair_is_admitted": {
+        "authority": "M01/R07",
+        "rationale": "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+        "baseline_blob": "77a0bfbf5fb9a1587516adc89ec08d90fee72352",
+        "replacements": [
+          "tests/test_distribution_compatibility.py::test_matching_installed_wheel_is_admitted"
+        ]
+      },
+      "test_baseline:community:tests/test_distribution_compatibility.py#test_mismatched_core_refuses_before_creating_runtime_state": {
+        "authority": "M01/R07",
+        "rationale": "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+        "baseline_blob": "77a0bfbf5fb9a1587516adc89ec08d90fee72352",
+        "replacements": [
+          "tests/test_distribution_compatibility.py::test_mismatched_wheel_refuses_before_creating_runtime_state"
+        ]
+      },
+      "test_baseline:community:tests/test_f14_distribution_packaging.py#test_build_script_bootstraps_build_frontend_before_wheels": {
+        "authority": "M01/R07",
+        "rationale": "Verify the merged manifest, lock, wheel, installed app and Core import restrictions.",
+        "baseline_blob": "589065f286c0fe902e1fdea297524b7c97870d14",
+        "replacements": [
+          "tests/test_f14_distribution_packaging.py::test_build_script_verifies_frontend_before_building_one_wheel"
+        ]
+      },
+      "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_declares_every_runtime_dependency_directly": {
+        "authority": "M01/R07",
+        "rationale": "Verify the merged manifest, lock, wheel, installed app and Core import restrictions.",
+        "baseline_blob": "589065f286c0fe902e1fdea297524b7c97870d14",
+        "replacements": [
+          "tests/test_f14_distribution_packaging.py::test_lite_declares_every_runtime_dependency_directly"
+        ]
+      },
+      "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_wheel_builds_the_local_app_from_declared_metadata": {
+        "authority": "M01/R07",
+        "rationale": "Verify the merged manifest, lock, wheel, installed app and Core import restrictions.",
+        "baseline_blob": "589065f286c0fe902e1fdea297524b7c97870d14",
+        "replacements": [
+          "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata"
+        ]
+      },
+      "test_baseline:community:tests/test_native_semantic_admission.py#test_native_admission_refuses_invalid_assessment_before_evidence": {
+        "authority": "M03/M08/R02",
+        "rationale": "Verify admission, assessor attribution, idempotency, and refusal before writing low-confidence evidence.",
+        "baseline_blob": "8ab2f0d4742d09aff6674bb2c179f84f0ce8c35c",
+        "replacements": [
+          "tests/test_native_semantic_admission.py::test_native_admission_checks_confidence_and_preserves_assessor"
+        ]
+      },
+      "test_baseline:community:tests/test_release_artifact_gate.py#test_ts24_release_harness_freezes_installed_inventory_and_provenance": {
+        "authority": "M01/R07",
+        "rationale": "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow.",
+        "baseline_blob": "a1d55345732b8cf58d9046d810034aa56085cfdd",
+        "replacements": [
+          "tests/test_release_artifact_gate.py::test_ts24_historical_release_probe_keeps_its_paired_contract"
+        ]
+      },
+      "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_rest_metric_code_accepts_exact_core_alphabet_across_inputs": {
+        "authority": "A1-13",
+        "rationale": "Verify preview rejects threshold maps and historical metric codes retain the native alphabet.",
+        "baseline_blob": "9151b066eb2dfc976b71e9bc91f3c3d5d94eebe9",
+        "replacements": [
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_accepts_exact_core_alphabet",
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_impact_preview_rejects_board_metric_threshold_authoring"
+        ]
+      },
+      "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_rest_metric_code_rejects_values_outside_core_alphabet": {
+        "authority": "A1-13",
+        "rationale": "Verify preview rejects threshold maps and historical metric codes retain the native alphabet.",
+        "baseline_blob": "9151b066eb2dfc976b71e9bc91f3c3d5d94eebe9",
+        "replacements": [
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet"
+        ]
+      },
+      "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_metric_and_priority_storage_boundaries_are_closed_at_rest": {
+        "authority": "A1-13",
+        "rationale": "Verify metric authoring restrictions and preservation of metric fields in impact and export responses.",
+        "baseline_blob": "01bfdd37564901d3a242866f923dacb54c26641b",
+        "replacements": [
+          "tests/test_skb_b13_policy_governance_rest.py::test_priority_storage_boundaries_are_closed_at_rest",
+          "tests/test_skb_b13_policy_governance_rest.py::test_revision_editor_shared_wire_contract"
+        ]
+      },
+      "test_baseline:community:tests/test_spec_validation_lifecycle_gate.py#TestStateGuard.test_review_status_rejects_submit": {
+        "authority": "M03/M04/M08/R01/A1-06",
+        "rationale": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+        "baseline_blob": "4a1d1306ce185e22b9aea877d81eb9d44951e3e1",
+        "replacements": [
+          "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history"
+        ]
+      },
+      "test_baseline:community:tests/test_task_review_currentness.py#test_review_rechecks_human_policy_changed_after_board_read": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify a concurrent policy update governs the persisted reviewer attribution.",
+        "baseline_blob": "e2115cbafb317bb94da138f690ede0fb5e144c41",
+        "replacements": [
+          "tests/test_task_review_currentness.py::test_review_rechecks_board_policy_changed_after_initial_read"
+        ]
+      },
+      "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_add_architecture_rejects_non_excalidraw_diagram_format": {
+        "authority": "A1-10",
+        "rationale": "Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.",
+        "baseline_blob": "8ff4f69d7856909c57ff840f5d174b9f484c4b62",
+        "replacements": [
+          "upstream/core/tests/test_architecture_mcp.py::test_mcp_add_architecture_rejects_unsupported_authoring_format"
+        ]
+      },
+      "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format": {
+        "authority": "A1-10",
+        "rationale": "Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.",
+        "baseline_blob": "8ff4f69d7856909c57ff840f5d174b9f484c4b62",
+        "replacements": [
+          "upstream/core/tests/test_architecture_mcp.py::test_mcp_validate_architecture_payload_rejects_unsupported_authoring_format"
+        ]
+      },
+      "test_baseline:core:tests/test_architecture_repository.py#test_create_rejects_non_excalidraw_diagram_format": {
+        "authority": "A1-10",
+        "rationale": "Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.",
+        "baseline_blob": "2675eb343000bf568595510b27b1abb7fe49e722",
+        "replacements": [
+          "upstream/core/tests/test_architecture_repository.py::test_create_rejects_unsupported_architecture_authoring_format"
+        ]
+      },
+      "test_baseline:core:tests/test_architecture_rest.py#test_rest_rejects_non_excalidraw_diagram_format": {
+        "authority": "A1-10",
+        "rationale": "Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.",
+        "baseline_blob": "72c069461b30ef755daff3d363de7a0b7c25bfae",
+        "replacements": [
+          "upstream/core/tests/test_architecture_rest.py::test_rest_rejects_unsupported_architecture_authoring_format"
+        ]
+      },
+      "test_baseline:core:tests/test_bug_flow_doc_reconciliation.py#test_bug03_no_rest_twin_of_confirm_coverage": {
+        "authority": "M01/M02/M07/R07/R08/K17",
+        "rationale": "Resolve native resources from the installed Core root and verify the closed REST confirmation contract.",
+        "baseline_blob": "c41aa3a7fd93bbe77f56a2150e8edca0ea1862d0",
+        "replacements": [
+          "upstream/core/tests/test_bug_flow_doc_reconciliation.py::test_bug03_lite_rest_twin_preserves_bound_confirmation_contract"
+        ]
+      },
+      "test_baseline:core:tests/test_decision_review.py#test_scope_executor_cannot_review_with_enforced_separation": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify decision attributions and conflict warnings without the retired enforcement mode.",
+        "baseline_blob": "b32586d718cf0c0f39c9c4d6b3d013fa682ef7d3",
+        "replacements": [
+          "upstream/core/tests/test_decision_review.py::test_scope_executor_can_review_with_an_attribution_warning"
+        ]
+      },
+      "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": {
+        "authority": "M01/R08",
+        "rationale": "Require the tagged Decision verification plan on legacy data with and without historical coverage overrides.",
+        "baseline_blob": "d76760e32ab0fc257a4b40594bbfa1966d0b76f0",
+        "replacements": [
+          "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan"
+        ]
+      },
+      "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_core_wheel_imports_in_clean_environment_without_edition_runtimes": {
+        "authority": "M01/R07",
+        "rationale": "Run ownership and isolated Core import checks on the Lite wheel and preserve paired-wheel rejection probes.",
+        "baseline_blob": "10cc62642589a7d4a17d7f6a22d5fc4a0329928d",
+        "replacements": [
+          "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+        ]
+      },
+      "test_baseline:core:tests/test_native_semantic_admission.py#test_native_admissibility_preserves_confidence_and_blocking_separation": {
+        "authority": "M03/M08/R02",
+        "rationale": "Verify minimum confidence with the subject editor or a different assessor.",
+        "baseline_blob": "55d38106c74c57d8b033a249bb6a041f9faa8318",
+        "replacements": [
+          "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor"
+        ]
+      },
+      "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_self_answer_403_with_reason": {
+        "authority": "M03/R02/K12",
+        "rationale": "Verify the authorized same-actor Spec answer while preserving both attribution fields.",
+        "baseline_blob": "50bc9f4f8d8880fe4fa7ec12f66aa4a4934212fb",
+        "replacements": [
+          "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution"
+        ]
+      },
+      "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_spec_validation_gate_absent_when_not_approved": {
+        "authority": "M03/M08",
+        "rationale": "Assert Spec Validation gate admission from Review and Approved and exercise checklist projection with the native read permission.",
+        "baseline_blob": "7ce0aca6ecfa60b3326bf8ae5e4a7f6311026b51",
+        "replacements": [
+          "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_applies_in_review_and_approved"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac11_all_active_handlers_reject_same_principal": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_all_active_qa_services_record_same_actor_on_one_board"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_qa_service_flag_off_same_principal_accepted": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_preserves_legacy_setting_and_records_same_actor"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_stored_allow_flag"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_ideation_qa_service_flag_on_same_principal_rejected": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_qa_service_flag_on_same_principal_rejected": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_accepts_same_actor_with_legacy_false_flag"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_refinement_qa_service_flag_on_same_principal_rejected": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_spec_qa_service_flag_on_same_principal_rejected": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_fr8_error_message_contains_remediation": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_mcp_card_qa_answer_returns_typed_self_answering_denial": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_records_same_actor_and_audit"
+        ]
+      },
+      "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_rest_card_qa_answer_returns_typed_self_answering_denial": {
+        "authority": "M03/R02/K15",
+        "rationale": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+        "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+        "replacements": [
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_records_same_actor_and_audit",
+          "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_hides_questions_on_an_inaccessible_board"
+        ]
+      },
+      "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement": {
+        "authority": "M03/M04/M08/R01/A1-06",
+        "rationale": "Verify the additional Refinement and Spec transitions use the native semantic policy.",
+        "baseline_blob": "03263dfecce124838efc8ff060ae01a7668e6603",
+        "replacements": [
+          "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py::test_registry_keeps_semantic_gates_on_live_lite_edges"
+        ]
+      },
+      "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_metric_import_requires_author_capability_before_adapter_access": {
+        "authority": "M01/A1-12/A1-13",
+        "rationale": "Verify context-only imports, transaction rollback, and read-only historical metric definitions.",
+        "baseline_blob": "59cb05f206c2ed1570359c3bd7c2baacfeb158ad",
+        "replacements": [
+          "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py::test_metric_import_is_refused_before_adapter_access"
+        ]
+      },
+      "test_baseline:core:tests/test_spec_coverage_cancelled_filter.py#test_execution_readiness_uses_only_effective_test_cards": {
+        "authority": "M07/R06/K05/A1-06",
+        "rationale": "Verify Spec linkage through active Tasks, Tests and Bugs and exclusion of archived or cancelled Cards.",
+        "baseline_blob": "bc44782d3a5116b136db6a8ce5422ed2519df83e",
+        "replacements": [
+          "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards"
+        ]
+      },
+      "test_baseline:core:tests/test_spec_dependencies_core.py#test_only_validated_to_in_progress_starts_spec_execution": {
+        "authority": "M03/M08",
+        "rationale": "Verify that the native dependency fence applies when execution starts from Review.",
+        "baseline_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+        "replacements": [
+          "upstream/core/tests/test_spec_dependencies_core.py::test_validated_and_done_specs_can_enter_execution"
+        ]
+      },
+      "test_baseline:core:tests/test_task_reviewer_separation.py#test_enforce_allows_an_independent_task_reviewer": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify advisory attribution, legacy settings, and refusal of invalid executor history.",
+        "baseline_blob": "b573fdc4af195a37af6d82392bcef1ff61d8d257",
+        "replacements": [
+          "upstream/core/tests/test_task_reviewer_separation.py::test_legacy_enforce_does_not_warn_for_an_independent_reviewer"
+        ]
+      },
+      "test_baseline:core:tests/test_task_reviewer_separation.py#test_enforce_fails_closed_before_validation_or_status_mutation": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify advisory attribution, legacy settings, and refusal of invalid executor history.",
+        "baseline_blob": "b573fdc4af195a37af6d82392bcef1ff61d8d257",
+        "replacements": [
+          "upstream/core/tests/test_task_reviewer_separation.py::test_legacy_enforce_admits_validation_and_preserves_attribution"
+        ]
+      },
+      "test_baseline:core:tests/test_task_reviewer_separation.py#test_mcp_enforce_response_projects_action_required_and_remediation": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify advisory attribution, legacy settings, and refusal of invalid executor history.",
+        "baseline_blob": "b573fdc4af195a37af6d82392bcef1ff61d8d257",
+        "replacements": [
+          "upstream/core/tests/test_task_reviewer_separation.py::test_native_mcp_projects_advisory_conflicts_on_admitted_validation"
+        ]
+      },
+      "test_baseline:core:tests/test_task_reviewer_separation.py#test_native_executor_alone_cannot_review_and_invalid_history_never_writes": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify advisory attribution, legacy settings, and refusal of invalid executor history.",
+        "baseline_blob": "b573fdc4af195a37af6d82392bcef1ff61d8d257",
+        "replacements": [
+          "upstream/core/tests/test_task_reviewer_separation.py::test_native_executor_review_refuses_invalid_history_and_preserves_attribution"
+        ]
+      },
+      "test_baseline:core:tests/test_task_reviewer_separation.py#test_new_boards_and_default_template_versions_keep_enforce_default": {
+        "authority": "M04/M08/R02",
+        "rationale": "Verify advisory attribution, legacy settings, and refusal of invalid executor history.",
+        "baseline_blob": "b573fdc4af195a37af6d82392bcef1ff61d8d257",
+        "replacements": [
+          "upstream/core/tests/test_task_reviewer_separation.py::test_new_boards_and_default_template_versions_use_advisory_default"
+        ]
+      }
+    },
+    "target_blobs": {
+      "tests/test_data_home_identity.py": "b9995dd14e687c80c2c7ea914dc393bb59876d45",
+      "tests/test_distribution_compatibility.py": "cc8d5b47f98031f9b5a54f18dd9a527e2b4a3781",
+      "tests/test_f14_distribution_packaging.py": "43b5cedf6adc5a4801cc3edcc610b60b43dc82a3",
+      "tests/test_native_semantic_admission.py": "ccfa6854432cd875204c4920f0c4f3d53e10b716",
+      "tests/test_release_artifact_gate.py": "ccb17b33acb1828f852dd7b086b9ecafbbe2c029",
+      "tests/test_skb3_semantic_policy_governance_rest.py": "18ff1b069b5b444c5dcbe50132904bde42cafdb3",
+      "tests/test_skb_b13_policy_governance_rest.py": "0ec62b517e8423049fc5e3a041aa482e0031f262",
+      "tests/test_spec_planning_lint_parity.py": "d550b4f2548e255a554b0a44a65f53060ec69c69",
+      "tests/test_task_review_currentness.py": "fdff4adfe93e65ab56944d3ae21caa73b2272ec2",
+      "upstream/core/tests/test_architecture_mcp.py": "71b60d4dddb5eedf9df02745042094e676739dad",
+      "upstream/core/tests/test_architecture_repository.py": "dfe4a3feb92070081f960ee6a8f6b0843d034a37",
+      "upstream/core/tests/test_architecture_rest.py": "45e6cf9367879039ff4bf009dceae85b5ecb3099",
+      "upstream/core/tests/test_bug_flow_doc_reconciliation.py": "784624117fb1b0704230de1db62ecfad5cab5f46",
+      "upstream/core/tests/test_decision_review.py": "8370e50e56ea66140b0b1bde54275acd9aa016bd",
+      "upstream/core/tests/test_e2e_contract_friction_repairs.py": "3ca5a20095eb21ad8bd9f401f3ec5fab45bd7da0",
+      "upstream/core/tests/test_f14_distribution_dependency_ownership.py": "4a2ee07ac9fed51bb15d131b9d205d6de4581fdf",
+      "upstream/core/tests/test_native_semantic_admission.py": "904a7c2ec9b053fc1d7920ee5791f3cdb18cb7dd",
+      "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+      "upstream/core/tests/test_r4_imp4_gate_readiness.py": "769979082d309a3dd4d0193d82e8f44fc6a7610c",
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+      "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py": "518e152aa14fe4301972e3edc48c9435a474d4c2",
+      "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py": "b2fb069833e671b15665f2c006422dd4a14738c2",
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py": "9cbe9379ab047aba6feaf4aaff93b2bf865474a6",
+      "upstream/core/tests/test_spec_dependencies_core.py": "bcdae330cb256614c2ee83c9444dc2a791dbce99",
+      "upstream/core/tests/test_task_reviewer_separation.py": "f2319bf5c668a3b825a43691174b8557e9fd07f0"
+    }
+  },
+  "runs": {
+    "core": {
+      "passed": 43,
+      "junit": {
+        "path": "inventory/evidence/replaced-test-selectors/core-junit.xml",
+        "sha256": "029ce00a0e5fe5e7310eebe7e1a81105b8b64404dbc6c396692b557d3a8f334a"
+      },
+      "selection": {
+        "path": "inventory/evidence/replaced-test-selectors/core-selection.txt",
+        "sha256_lf": "86dad5382aeb393e198d0db8326d4c74f69257d7222cdd540a0bdd57f793bead"
+      }
+    },
+    "community": {
+      "passed": 37,
+      "junit": {
+        "path": "inventory/evidence/replaced-test-selectors/community-junit.xml",
+        "sha256": "b88779de691cf6f1af1fce43b426c0801e26242663cfe611fd5a47c2965babea"
+      },
+      "selection": {
+        "path": "inventory/evidence/replaced-test-selectors/community-selection.txt",
+        "sha256_lf": "793465334078fb2850120520cee19b24d9b97df3f0d43967ed61b6e00b428d51"
+      }
+    }
+  }
+}
