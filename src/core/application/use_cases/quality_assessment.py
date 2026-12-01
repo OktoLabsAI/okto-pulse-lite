@@ -377,7 +377,7 @@ class RecordRequirementLintUseCase:
         self,
         *,
         preflight_reader: QualityAssessmentPreflightReadPort,
-        uow_factory: UnitOfWorkFactory,
+        uow_factory: UnitOfWorkFactory | None = None,
         service: QualityAssessmentService | None = None,
     ) -> None:
         self._preflight_reader = preflight_reader
@@ -389,6 +389,7 @@ class RecordRequirementLintUseCase:
         command: RecordRequirementLintCommand,
         *,
         actor: ActorContext,
+        uow: PulseUnitOfWork | None = None,
     ) -> SubmitQualityAssessmentResult:
         if actor.board_id != command.board_id:
             raise QualityAssessmentForbiddenError(
@@ -516,6 +517,13 @@ class RecordRequirementLintUseCase:
             actor_id=actor.actor_id,
             preflight=preflight,
         )
+        if uow is not None:
+            committed = await self._service.commit_prepared(
+                bundle, persistence=uow.services.quality_assessments,
+            )
+            return SubmitQualityAssessmentResult.from_commit(committed)
+        if self._uow_factory is None:
+            raise RuntimeError("requirement_lint_unit_of_work_required")
         async with self._uow_factory(
             realm_scope=realm_scope,
             actor=actor,

@@ -1,0 +1,278 @@
+"""Run the Spec validation checks as one Lite operation."""
+
+from dataclasses import replace
+
+from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
+from core.application.use_cases.checklist import (
+    StartChecklistExecutionCommand, StartChecklistExecutionUseCase,
+    SubmitChecklistExecutionCommand, SubmitChecklistExecutionUseCase, _preflight as checklist_preflight,
+)
+from core.application.use_cases.quality_assessment import RecordRequirementLintCommand, RecordRequirementLintUseCase
+from core.application.use_cases.spec_crud import SubmitSpecEvaluationCommand, SubmitSpecEvaluationUseCase
+from core.domain.checklist import ChecklistItemOutcome, ChecklistItemResult, ChecklistMode, SPECIFY_CHECKLIST_TEMPLATE_V1
+from core.domain.delivery_inventory import delivery_digest
+from core.domain.quality_assessment import UnboundFindingAnchor, UnboundQualityFindingDraft
+from core.domain.requirement_lint import (
+    REQUIREMENT_LINT_RULESET_DIGEST, REQUIREMENT_LINT_SPEC_FIELDS, RequirementLintContext, RequirementLintContractError,
+    RequirementLocale, lint_requirements, requirement_lint_children_from_spec_payload,
+)
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
+from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict
+from core.services.checklist import ChecklistError
+from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_planning import _PLAN_READ_PERMISSIONS, read_execution_planning
+from pulse_lite.inbound.lite_mcp_progress import _can_read_spec_planning, transition_revision
+
+
+def _check(key, state, reason, message, *, mode="blocking"):
+    return {
+        "key": key, "state": state, "mode": mode, "applicable": True,
+        "native_result": None, "result_ids": [], "reason_codes": [reason] if reason else [],
+        "message": message, "next_action": None,
+    }
+
+
+def _lint(spec, board):
+    rows = {
+        field: [{"status": "active", **row} if isinstance(row, dict) else row for row in getattr(spec, field) or ()]
+        for field, _ in REQUIREMENT_LINT_SPEC_FIELDS
+    }
+    locales = tuple(RequirementLocale(code.split("-", 1)[0]) for code in (board.settings or {}).get("lint_languages", ()))
+    return lint_requirements(
+        requirement_lint_children_from_spec_payload(rows),
+        context=RequirementLintContext(spec.board_id, spec.id, spec.version, delivery_digest(rows),
+                                       RequirementLocale.UNKNOWN, locales),
+    )
+
+
+async def _record_lint(spec, lint, request_id, actor, uow):
+    reader = uow.quality_assessment_preflight()
+    preflight = await reader.resolve_requirement_lint_preflight(
+        spec_id=spec.id, actor_id=actor.actor_id, realm_scope=actor.require_realm_scope(),
+    )
+    if preflight.ruleset_digest != REQUIREMENT_LINT_RULESET_DIGEST:
+        raise LiteToolError("POLICY_BLOCKED", "requirement_lint_ruleset_conflict",
+                            "The current edition uses a different Requirement Lint ruleset.")
+    command = RecordRequirementLintCommand(
+        board_id=spec.board_id, spec_id=spec.id,
+        idempotency_key=delivery_digest(["lite-spec-validate-lint", request_id]),
+        expected_subject_version=spec.version, expected_subject_edition=spec.edition,
+        expected_head_revision=preflight.submission_fence.expected_head_revision,
+        ruleset_digest=lint.ruleset_digest, score=lint.score,
+        summary="Deterministic Requirement Lint run by the unified Spec validation operation.",
+        findings=tuple(
+            UnboundQualityFindingDraft(
+                finding_key=finding.finding_key, category_code=finding.category_code, severity=finding.severity,
+                confidence=finding.confidence, deterministic=True, title=finding.title, detail=finding.detail,
+                anchor=UnboundFindingAnchor(anchor_type=finding.anchor.anchor_type, anchor_ref=finding.anchor.anchor_ref),
+                remediation=finding.remediation, rule_code=finding.rule_code,
+            ) for finding in lint.findings
+        ),
+    )
+    await RecordRequirementLintUseCase(preflight_reader=reader).execute(command, actor=actor, uow=uow)
+
+
+async def _record_checklist(spec, items, actor, uow):
+    preflight = await checklist_preflight(uow, board_id=spec.board_id, spec_id=spec.id)
+    if preflight.binding.mode is ChecklistMode.OFF:
+        raise LiteToolError("VALIDATION_ERROR", "checklist_disabled", "The Board has disabled the checklist.")
+    results = tuple(ChecklistItemResult(
+        item_id=item["item_id"], outcome=ChecklistItemOutcome(item["outcome"]),
+        anchor=item["anchor"], rationale=item.get("rationale"),
+    ) for item in items)
+    started = await StartChecklistExecutionUseCase().execute(
+        StartChecklistExecutionCommand(spec.board_id, spec.id, spec.version, spec.edition, preflight.binding.version),
+        actor=actor, uow=uow, commit_changes=False,
+    )
+    await SubmitChecklistExecutionUseCase().execute(
+        SubmitChecklistExecutionCommand(spec.board_id, spec.id, started.execution.id, spec.edition, spec.version, results),
+        actor=actor, uow=uow, commit_changes=False,
+    )
+
+
+async def validate_spec(target, arguments, actor, uow, *, submit_validation):
+    spec, board = target.entity, target.board
+    payload = arguments.get("validation")
+    editable = target.status in SPEC_VALIDATION_SOURCE_STATES and not spec.archived
+    if payload is not None and not editable:
+        raise LiteToolError("POLICY_BLOCKED", "spec_validation_not_editable",
+                            "Read the Spec report before reopening a new validation edition.")
+
+    states = await uow.lite_progress.active_card_states(board_id=board.id, spec_id=spec.id)
+    cards_visible = _can_read_spec_planning(actor, target.status, "card.entity.read") and all(
+        decide_authorization(actor, PermissionRequirement("card.entity.read", entity="card", state=state.value)).allowed
+        for state in states
+    )
+
+    def can(flag):
+        return cards_visible if flag == "card.entity.read" else _can_read_spec_planning(actor, target.status, flag)
+
+    async def readiness():
+        result = await uow.services.specs.get_planning_readiness(spec, board, can_read=can, can_act=can)
+        return {item.key: {**item.to_dict(), "next_action": None}
+                for item in result.components if item.key != "policy_compliance"}
+
+    async def manifest():
+        basis, = await uow.spec_planning_manifest.read_many(board_id=board.id, spec_ids=(spec.id,))
+        return basis
+
+    if payload is not None:
+        try:
+            expected = SpecPlanningManifest.model_validate(payload["expected_planning_manifest"])
+            if (expected.board_id, expected.spec_id) != (board.id, spec.id):
+                raise SpecPlanningManifestConflict("Planning manifest does not identify the current Spec.")
+            await uow.spec_planning_manifest.require_current(expected)
+        except SpecPlanningManifestConflict as exc:
+            raise LiteMutationConflict("spec_validation_source_changed") from exc
+
+    checks = await readiness()
+    plan = await read_execution_planning(spec, uow.services.specs, can_read=can) if cards_visible else None
+    gaps = plan[3] if plan is not None else []
+    checks["execution_plan"] = _check(
+        "execution_plan", "unavailable" if plan is None else "ready" if plan[0] else "blocked",
+        "execution_plan_read_access_required" if plan is None else None if plan[0] else "spec_execution_plan_incomplete",
+        "Read access to the execution plan is required." if plan is None
+        else f"{plan[1]} of {plan[2]} planned scenarios have an allocated Test Card.",
+    )
+
+    lint = None
+    lint_attached = None
+    if editable and checks["requirement_lint"]["mode"] == "blocking" and can("spec.quality.read"):
+        try:
+            lint = _lint(spec, board)
+        except (RequirementLintContractError, ValueError):
+            checks["requirement_lint"] = _check(
+                "requirement_lint", "unavailable", "requirement_lint_inputs_invalid",
+                "Requirement Lint could not read canonical requirements, criteria or the Board language profile.",
+            )
+        else:
+            existing_lint_ids = checks["requirement_lint"]["result_ids"]
+            checks["requirement_lint"] = _check(
+                "requirement_lint", "ready", None,
+                f"Requirement Lint checked {lint.active_child_count} requirements and criteria. Findings are advisory.",
+            )
+            checks["requirement_lint"]["result_ids"] = existing_lint_ids
+            lint_attached = {
+                "ruleset_digest": lint.ruleset_digest,
+                "evaluated_rule_count": lint.evaluated_rule_count,
+                "finding_count": len(lint.findings),
+                "findings": [
+                    {"source_id": finding.anchor.anchor_ref, "rule": finding.rule_code,
+                     "message": finding.detail, "remediation": finding.remediation}
+                    for finding in lint.findings[:100]
+                ],
+            }
+
+    quality_enabled = checks["spec_validation"]["mode"] != "off"
+    checklist = checks["curated_checklist"]
+    if payload and "checklist" in payload and checklist["state"] != "unavailable":
+        try:
+            await _record_checklist(spec, payload["checklist"], actor, uow)
+        except (ChecklistError, ValueError) as exc:
+            raise LiteToolError("VALIDATION_ERROR", getattr(exc, "code", "checklist_items_invalid"),
+                                "The Board checklist rejected these item results.") from exc
+        checks["curated_checklist"] = (await readiness())["curated_checklist"]
+
+    conclusion = None
+    assessment = payload.get("assessment") if payload else None
+    decomposition = payload.get("decomposition") if payload else None
+    blocking = [check for key, check in checks.items()
+                if key not in {"spec_validation", "decomposition"} and check["state"] != "ready"]
+    can_record_lint = lint is None or can("spec.quality.assess")
+    if editable and quality_enabled and assessment and not blocking and can_record_lint:
+        if lint is not None:
+            await _record_lint(spec, lint, arguments["request_id"], actor, uow)
+            await uow.prepare_mutation_result()
+        basis = await manifest()
+        head_revision = max((row.get("head_revision", 0) for row in spec.validations or ()
+                             if row.get("edition") == spec.edition), default=0)
+        data = {
+            **assessment,
+            "idempotency_key": delivery_digest(["lite-spec-validate", arguments["request_id"]]),
+            "expected_validation_edition": spec.edition,
+            "expected_spec_version": spec.version,
+            "expected_head_revision": head_revision,
+            "expected_planning_manifest": basis.model_dump(mode="json"),
+        }
+        if decomposition is not None:
+            data["decomposition"] = decomposition
+        conclusion = await submit_validation(target, data, actor, uow)
+        spec = await uow.services.specs.get_spec(spec.id)
+        checks.update(await readiness())
+    elif editable and not quality_enabled and decomposition and not blocking:
+        await SubmitSpecEvaluationUseCase().execute(
+            SubmitSpecEvaluationCommand(spec.id, decomposition), actor=actor, uow=uow, commit_changes=False,
+        )
+        await uow.prepare_mutation_result()
+        spec = await uow.services.specs.get_spec(spec.id)
+        checks.update(await readiness())
+
+    if not can_record_lint:
+        checks["requirement_lint"] = _check(
+            "requirement_lint", "blocked", "requirement_lint_write_access_required",
+            "The findings are available. Concluding requires permission to record them.",
+        )
+    checklist = checks["curated_checklist"]
+    needs_checklist = checklist["state"] == "blocked" and can("spec.checklist.execute")
+    needs_assessment = quality_enabled and checks["spec_validation"]["state"] == "blocked" and can("spec.validation.submit")
+    needs_decomposition = checks["decomposition"]["state"] == "blocked" and can("spec.evaluations.submit")
+    unresolved = [check for check in checks.values() if check["state"] != "ready"]
+    only_inputs = bool(unresolved) and all(check["key"] in {
+        *({"spec_validation"} if needs_assessment else ()),
+        *({"decomposition"} if needs_decomposition else ()),
+        *({"curated_checklist"} if needs_checklist else ()),
+    } for check in unresolved)
+    status = "ready" if not unresolved else "needs_input" if only_inputs else "blocked"
+    report = {
+        "status": status, "edition": spec.edition, "spec_revision": spec.version,
+        "planning_manifest": (await manifest()).model_dump(mode="json"),
+        "checks": list(checks.values()), "pending": gaps[:100], "total_pending": len(gaps),
+        "assessment_required": needs_assessment, "decomposition_required": needs_decomposition,
+        "checklist_items": [
+            {"item_id": item.item_id, "title": item.title_pt, "description": item.description_pt, "allow_na": item.allow_na}
+            for item in SPECIFY_CHECKLIST_TEMPLATE_V1.items
+        ] if needs_checklist else [],
+    }
+    if lint_attached is not None:
+        report["requirement_lint"] = lint_attached
+    updated = target if spec is target.entity else replace(target, entity=spec, spec=spec)
+    state = updated.status
+    response = {"state": state, "revision": await transition_revision(updated, uow), "gates": [], "validation_report": report}
+    if conclusion is not None:
+        response["spec_validation"] = conclusion
+    return response
+
+
+_REPORT_READS = {
+    **_COVERAGE_READ_PERMISSIONS,
+    "spec_validation": ("spec.validation.read",),
+    "decomposition": ("spec.evaluations.read",),
+    "requirement_lint": ("spec.quality.read",),
+    "curated_checklist": ("spec.checklist.read",),
+    "execution_plan": (*_PLAN_READ_PERMISSIONS, "card.entity.read"),
+    "architecture": ("spec.architecture.read",),
+}
+
+
+async def require_validation_replay_access(target, replay, actor, uow):
+    """Reauthorize the data included in the original unified validation receipt."""
+    report = replay["validation_report"]
+    board_id = target.board.id
+    operations = {
+        operation
+        for check in report["checks"]
+        if check["mode"] != "off" and not any(code.endswith("read_access_required") for code in check["reason_codes"])
+        for operation in _REPORT_READS.get(check["key"], ())
+    }
+    if "card.entity.read" in operations:
+        states = await uow.lite_progress.active_card_states(board_id=board_id, spec_id=target.entity.id)
+        await require_all(actor, *(
+            PermissionRequirement("card.entity.read", entity="card", state=state.value) for state in states
+        ), uow=uow, board_id=board_id)
+    await require_all(actor, *(
+        PermissionRequirement(flag, entity="spec", state=target.status) if flag.startswith("spec.")
+        else PermissionRequirement(flag)
+        for flag in sorted(operations)
+    ), uow=uow, board_id=board_id)

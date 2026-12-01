@@ -286,6 +286,77 @@
             "reopen",
             "cancel"
           ]
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "expected_planning_manifest"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "assessment"
+              ]
+            },
+            {
+              "required": [
+                "decomposition"
+              ]
+            },
+            {
+              "required": [
+                "checklist"
+              ]
+            }
+          ],
+          "properties": {
+            "expected_planning_manifest": {
+              "$ref": "#/$defs/SpecPlanningManifest"
+            },
+            "assessment": {
+              "$ref": "#/$defs/UnifiedSpecAssessment"
+            },
+            "decomposition": {
+              "$ref": "#/$defs/SpecEvaluationInput"
+            },
+            "checklist": {
+              "type": "array",
+              "minItems": 10,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "item_id",
+                  "outcome",
+                  "anchor"
+                ],
+                "properties": {
+                  "item_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "outcome": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "not_applicable"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "additionalProperties": false,
@@ -329,6 +400,25 @@
               "action": {
                 "const": "validate"
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "validation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "validate"
+              }
+            },
+            "not": {
+              "required": [
+                "spec_validation"
+              ]
             }
           }
         }
@@ -1874,6 +1964,105 @@
         "anchor"
       ],
       "title": "QualityFindingInput",
+      "type": "object"
+    },
+    "UnifiedSpecAssessment": {
+      "additionalProperties": false,
+      "description": "Canonical five-dimensional Spec Validation submission.",
+      "properties": {
+        "confidence": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "integer"
+        },
+        "confidence_justification": {
+          "minLength": 10,
+          "title": "Confidence Justification",
+          "type": "string"
+        },
+        "clarity": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Clarity",
+          "type": "integer"
+        },
+        "clarity_justification": {
+          "minLength": 10,
+          "title": "Clarity Justification",
+          "type": "string"
+        },
+        "assertiveness": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Assertiveness",
+          "type": "integer"
+        },
+        "assertiveness_justification": {
+          "minLength": 10,
+          "title": "Assertiveness Justification",
+          "type": "string"
+        },
+        "decidability": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Decidability",
+          "type": "integer"
+        },
+        "decidability_justification": {
+          "minLength": 10,
+          "title": "Decidability Justification",
+          "type": "string"
+        },
+        "ambiguity": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ambiguity",
+          "type": "integer"
+        },
+        "ambiguity_justification": {
+          "minLength": 10,
+          "title": "Ambiguity Justification",
+          "type": "string"
+        },
+        "recommendation": {
+          "enum": [
+            "approve",
+            "reject"
+          ],
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "pinpoints": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SpecValidationPinpoint"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pinpoints"
+        }
+      },
+      "required": [
+        "confidence",
+        "confidence_justification",
+        "clarity",
+        "clarity_justification",
+        "assertiveness",
+        "assertiveness_justification",
+        "decidability",
+        "decidability_justification",
+        "ambiguity",
+        "ambiguity_justification",
+        "recommendation"
+      ],
+      "title": "Spec assessment",
       "type": "object"
     }
   }

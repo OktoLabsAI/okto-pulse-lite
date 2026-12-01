@@ -47,6 +47,148 @@
                 "status"
               ],
               "additionalProperties": false
+            },
+            "validation_report": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "edition",
+                "spec_revision",
+                "planning_manifest",
+                "checks",
+                "pending",
+                "total_pending",
+                "assessment_required",
+                "decomposition_required",
+                "checklist_items"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "ready",
+                    "needs_input",
+                    "blocked"
+                  ]
+                },
+                "edition": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "spec_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "planning_manifest": {
+                  "$ref": "#/$defs/SpecPlanningManifest"
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/SpecPlanningComponentResponse"
+                  }
+                },
+                "pending": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/LitePending"
+                  }
+                },
+                "total_pending": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "assessment_required": {
+                  "type": "boolean"
+                },
+                "decomposition_required": {
+                  "type": "boolean"
+                },
+                "checklist_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "item_id",
+                      "title",
+                      "description",
+                      "allow_na"
+                    ],
+                    "properties": {
+                      "item_id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "allow_na": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "requirement_lint": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ruleset_digest",
+                    "evaluated_rule_count",
+                    "finding_count",
+                    "findings"
+                  ],
+                  "properties": {
+                    "ruleset_digest": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "evaluated_rule_count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "finding_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "source_id",
+                          "rule",
+                          "message",
+                          "remediation"
+                        ],
+                        "properties": {
+                          "source_id": {
+                            "type": "string"
+                          },
+                          "rule": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "remediation": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           },
           "additionalProperties": false,
@@ -697,6 +839,209 @@
       ],
       "title": "SpecValidationConclusionResponse",
       "type": "object"
+    },
+    "SpecPlanningComponentResponse": {
+      "properties": {
+        "key": {
+          "type": "string",
+          "title": "Key"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "blocked",
+            "unavailable"
+          ],
+          "title": "State"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "off",
+                "advisory",
+                "blocking"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mode"
+        },
+        "applicable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applicable"
+        },
+        "native_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Native Result"
+        },
+        "result_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Result Ids"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Reason Codes"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Message"
+        },
+        "next_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Action"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "key",
+        "state",
+        "mode",
+        "applicable",
+        "native_result",
+        "result_ids",
+        "reason_codes",
+        "message",
+        "next_action"
+      ],
+      "title": "SpecPlanningComponentResponse"
+    },
+    "SpecPlanningManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Board Id",
+          "type": "string"
+        },
+        "spec_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Spec Id",
+          "type": "string"
+        },
+        "edition": {
+          "minimum": 1,
+          "title": "Edition",
+          "type": "integer"
+        },
+        "spec_version": {
+          "minimum": 1,
+          "title": "Spec Version",
+          "type": "integer"
+        },
+        "subject_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Subject Incarnation",
+          "type": "string"
+        },
+        "subject_revision": {
+          "minimum": 1,
+          "title": "Subject Revision",
+          "type": "integer"
+        },
+        "authority_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Authority Incarnation",
+          "type": "string"
+        },
+        "authority_revision": {
+          "minimum": 1,
+          "title": "Authority Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board_id",
+        "spec_id",
+        "edition",
+        "spec_version",
+        "subject_incarnation",
+        "subject_revision",
+        "authority_incarnation",
+        "authority_revision"
+      ],
+      "title": "SpecPlanningManifest",
+      "type": "object"
+    },
+    "LitePending": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "source_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source_ref",
+        "blocking",
+        "reason",
+        "next_action"
+      ]
     }
   }
 }

@@ -32,34 +32,24 @@ requirement and criterion links to discover its relevant tests. Link each
 acceptance criterion to its requirement and its implementing Task through
 `pulse_criterion_save`. Scenario results are recorded during execution.
 
-When Spec Validation is enabled, submit the technical assessment from Draft
-with `pulse_transition` using `action: "validate"` and `spec_validation`. Get
-the planning manifest and submission fence from `pulse_next` with
-`target_type: "spec"` and `validation_cycle: {"include_planning": true}`.
-Pass `planning_manifest` as `expected_planning_manifest` and the fence's
-`expected_subject_version` as `expected_spec_version`. Copy the edition
-and head revision from the fence. Use `transition_revision` for the
-outer `expected_revision`. To inspect older
-attempts, set `include_previous: true` inside `validation_cycle` and page
-with its `offset` and `limit`. If Requirement Lint is pending,
-use `GET /api/v1/specs/{spec_id}/requirement-lint/preflight` and
-`POST /api/v1/specs/{spec_id}/requirement-lint` first. A successful assessment
-records validation for the current edition. Refresh `pulse_next` and use its
-transition revision for `start`.
+Call `pulse_transition` with `action=validate`, the Spec reference and its current
+`transition_revision` from `pulse_next` as `expected_revision`. Use a new
+`request_id`. The report runs Requirement Lint, checks coverage and the
+execution plan, and evaluates the Board's other configured gates together.
+The first call can omit `validation` to inspect checks and requested inputs.
 
-Submit assessments you can justify from the current Spec when your credential
-has the corresponding permission. If both technical validation and decomposition
-are pending, the validation submission supports an accompanying `decomposition`.
-Ask for a human decision when a policy change, exception or actual product
-decision is required. If the Board has no checklist binding, the Board
-administrator must choose the policy in Board settings.
+Provide the report's `planning_manifest` as `validation.expected_planning_manifest`
+when submitting evidence with the same action. Fill `validation.assessment`
+with the five scores, their justifications and a recommendation when requested.
+Include `validation.decomposition` and the checklist item results in
+`validation.checklist` when the report requires them. Cite actual evidence.
+The operation records its lint result when it concludes the technical assessment.
+The administrator selects the checklist policy when the Board has no binding.
 
-To read decomposition evaluations, use `pulse_read` with `target_type: "spec"`
-and `profile: "evaluations"`. Use `evaluation_id` for one record, or use
-`view`, `offset` and `limit` for history. Pass that read's `revision` as
-`expected_revision` to `pulse_transition` with `submit_evaluation` and an
-`evaluation` payload, or with `delete_evaluation` and your own `evaluation_id`.
-Both actions require a `request_id`. The Spec stays in its current state.
+A `ready` validation report means the validation checks are satisfied.
+Refresh `pulse_next` before starting execution and follow its next action.
+Historical decomposition evaluations remain readable with `pulse_read` and
+`profile: "evaluations"`.
 
 Read planning context with `pulse_read`, `target_type: "spec"` and
 `profile: "context"`. The default is `context.profile: "summary"`. Use

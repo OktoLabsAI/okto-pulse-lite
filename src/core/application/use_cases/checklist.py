@@ -10,6 +10,7 @@ from core.application.use_cases.base import (
     PermissionDeniedError,
     commit,
 )
+from core.application.use_cases.authorization import PermissionRequirement, require_all
 from core.application.use_cases.board_access import load_accessible_board
 from core.domain.checklist import (
     SPECIFY_CHECKLIST_TEMPLATE_V1,
@@ -225,6 +226,7 @@ class StartChecklistExecutionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> ChecklistExecutionStartResult:
         await _require_board(
             uow,
@@ -237,12 +239,16 @@ class StartChecklistExecutionUseCase:
             board_id=command.board_id,
             spec_id=command.spec_id,
         )
-        await _require_permissions(
-            uow.services,
-            actor.actor_id,
-            command.board_id,
-            _EXECUTE_PERMISSIONS,
-        )
+        if actor.source == "mcp":
+            await require_all(actor, *(PermissionRequirement(flag) for flag in _EXECUTE_PERMISSIONS),
+                              uow=uow, board_id=command.board_id)
+        else:
+            await _require_permissions(
+                uow.services,
+                actor.actor_id,
+                command.board_id,
+                _EXECUTE_PERMISSIONS,
+            )
         preflight = await _preflight(
             uow,
             board_id=command.board_id,
@@ -276,7 +282,7 @@ class StartChecklistExecutionUseCase:
             idempotency_key=idempotency_key,
             persistence=uow.services.checklists,
         )
-        if not result.replayed:
+        if commit_changes and not result.replayed:
             await commit(uow)
         return result
 
@@ -301,6 +307,7 @@ class SubmitChecklistExecutionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> ChecklistCommitResult:
         await _require_board(
             uow,
@@ -313,12 +320,16 @@ class SubmitChecklistExecutionUseCase:
             board_id=command.board_id,
             spec_id=command.spec_id,
         )
-        await _require_permissions(
-            uow.services,
-            actor.actor_id,
-            command.board_id,
-            _EXECUTE_PERMISSIONS,
-        )
+        if actor.source == "mcp":
+            await require_all(actor, *(PermissionRequirement(flag) for flag in _EXECUTE_PERMISSIONS),
+                              uow=uow, board_id=command.board_id)
+        else:
+            await _require_permissions(
+                uow.services,
+                actor.actor_id,
+                command.board_id,
+                _EXECUTE_PERMISSIONS,
+            )
         persistence = uow.services.checklists
         execution = await persistence.get_execution(
             board_id=command.board_id,
@@ -432,7 +443,7 @@ class SubmitChecklistExecutionUseCase:
             preflight=preflight,
             persistence=persistence,
         )
-        if not result.replayed:
+        if commit_changes and not result.replayed:
             await commit(uow)
         return result
 

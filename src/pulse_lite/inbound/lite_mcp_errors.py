@@ -16,17 +16,12 @@ if TYPE_CHECKING:
 
 
 _SPEC_VALIDATION_REMEDIATION = (
-    "Call pulse_next for the Spec with validation_cycle.include_planning=true. "
-    "Use transition_revision as expected_revision and build spec_validation from the planning_manifest "
-    "and submission_fence. Call pulse_transition with action=validate and a new request_id."
+    "Call pulse_transition with action=validate to run the unified Spec validation report. "
+    "Use pulse_next to obtain transition_revision for expected_revision and supply a request_id."
 )
 _SPEC_GATE_REMEDIATION = {
     SPEC_EVIDENCE_DISPOSITION_REQUIRED: SPEC_EVIDENCE_GUIDANCE,
-    "spec_evaluation_required": (
-        "Call pulse_read with target_type=spec and profile=evaluations. "
-        "Use its revision as expected_revision in pulse_transition with action=submit_evaluation, "
-        "an evaluation payload and a new request_id."
-    ),
+    "spec_evaluation_required": _SPEC_VALIDATION_REMEDIATION,
     "spec_validation_gate_required": _SPEC_VALIDATION_REMEDIATION,
     "spec_validation_required": _SPEC_VALIDATION_REMEDIATION,
 }

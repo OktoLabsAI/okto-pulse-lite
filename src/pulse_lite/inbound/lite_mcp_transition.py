@@ -48,6 +48,7 @@ from pulse_lite.inbound.lite_mcp_progress import (
     _Target, _accessible_board, _guide, _load_target_entity, _target, require_gate_replay_access, transition_revision,
 )
 from pulse_lite.inbound.lite_mcp_spec_evaluations import save_spec_evaluation
+from pulse_lite.inbound.lite_mcp_validation import require_validation_replay_access, validate_spec
 from pulse_lite.inbound.ideation_evaluation import IdeationEvaluationScope, record_ideation_evaluation
 
 
@@ -107,8 +108,16 @@ def _destination(target: _Target, action: str) -> str:
 
 
 async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
-    await uow.begin_write()
     board_id, ref = arguments["board_id"], arguments["entity_ref"]
+    unified_validation = ref["type"] == "spec" and arguments["action"] == "validate" and "spec_validation" not in arguments
+    if unified_validation and "validation" not in arguments:
+        await uow.begin_consistent_read()
+        target = await _target(board_id, "spec", ref["id"], actor, uow)
+        if await transition_revision(target, uow) != arguments["expected_revision"]:
+            raise LiteMutationConflict("transition_revision_changed")
+        return await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation)
+
+    await uow.begin_write()
     board = await _accessible_board(board_id, actor, uow)
     expected = int(arguments["expected_revision"])
     key = {
@@ -131,7 +140,9 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         if evaluation_action:
             await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
         else:
-            if "spec_validation" in arguments:
+            if unified_validation:
+                await require_validation_replay_access(target, replay, actor, uow)
+            if "spec_validation" in arguments or "spec_validation" in replay:
                 await require_spec_validation_receipt_read(
                     uow, actor=actor, board_id=board_id,
                     has_decomposition=bool(replay["spec_validation"]["decomposition_ids"]),
@@ -144,6 +155,11 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         return response
     if await transition_revision(target, uow) != expected:
         raise LiteMutationConflict("transition_revision_changed")
+
+    if unified_validation:
+        response = await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation)
+        uow.lite_progress.remember(**key, response=response)
+        return response
 
     validation = ambiguity = None
     if ambiguity_action:

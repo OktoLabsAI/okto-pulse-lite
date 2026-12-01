@@ -117,36 +117,30 @@ async def read_execution_planning(spec, specs, *, can_read):
     return plan.complete, allocated, len(scenarios), pending
 
 
-_QUALITY_ACTIONS = (
-    ("curated_checklist", "complete_curated_checklist",
-     "Use the Checklist section in the Spec or the board-scoped checklist-executions API."),
-    ("requirement_lint", "record_requirement_lint",
-     "Read GET /api/v1/specs/{spec_id}/requirement-lint/preflight and submit actual lint findings with POST /api/v1/specs/{spec_id}/requirement-lint."),
-    ("decomposition", "submit_spec_evaluation",
-     "Use pulse_read with profile=evaluations for the revision and pulse_transition with action=submit_evaluation for the assessment."),
-    ("spec_validation", "submit_spec_validation",
-     "Use pulse_next with validation_cycle.include_planning=true for the submission fence, then pulse_transition with action=validate and spec_validation."),
-)
+VALIDATION_ACTIONS = frozenset({
+    "complete_curated_checklist", "record_requirement_lint", "submit_spec_evaluation",
+    "submit_spec_validation", "resolve_checklist_configuration",
+})
+VALIDATE_SPEC_GUIDANCE = "Use pulse_transition with action=validate to run one report for the Spec's configured checks."
 
 
 def quality_pending(spec_id: str, readiness: dict) -> list[dict]:
-    components = {component["key"]: component for component in readiness["components"]}
-    pending = []
-    for key, expected_action, help_text in _QUALITY_ACTIONS:
-        component = components[key]
-        if component["state"] == "ready":
-            continue
-        action = component["next_action"]
-        if action is None or action == "resolve_checklist_configuration":
-            if component.get("message") and key == "curated_checklist":
-                pending.append(planning_item(
-                    "spec", spec_id, "resolve_checklist_configuration", component["message"], kind=key,
-                ))
-            continue
-        if action == expected_action:
-            pending.append(planning_item(
-                "spec", spec_id, action,
-                f"{', '.join(component['reason_codes'])}. {help_text.replace('{spec_id}', spec_id)}",
-                kind=key,
-            ))
-    return pending
+    if any(component["next_action"] in VALIDATION_ACTIONS for component in readiness["components"]):
+        return [planning_item("spec", spec_id, "validate_spec", VALIDATE_SPEC_GUIDANCE, kind="spec_validation")]
+    return []
+
+
+def project_unified_validation_actions(cycle: dict) -> None:
+    """Keep the native validation facts and publish one Lite action."""
+    def replace_action(row):
+        if row and row.get("next_action") in VALIDATION_ACTIONS:
+            row["next_action"] = "validate_spec"
+
+    planning = cycle.get("planning_readiness") or {}
+    for component in planning.get("components", ()):
+        replace_action(component)
+    replace_action(cycle.get("validation_summary"))
+    cycle["remaining_actions"] = list(dict.fromkeys(
+        "validate_spec" if action in VALIDATION_ACTIONS else action
+        for action in cycle.get("remaining_actions", ())
+    ))

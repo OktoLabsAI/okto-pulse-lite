@@ -31,7 +31,7 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteM
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, LiteToolError, public_transition_blocker
-from pulse_lite.inbound.lite_mcp_planning import quality_pending, read_execution_planning
+from pulse_lite.inbound.lite_mcp_planning import project_unified_validation_actions, quality_pending, read_execution_planning
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
 
@@ -444,7 +444,9 @@ async def _guide(
                 (
                     structural_pending and reason_code in {"spec_validation_gate_required", "spec_validation_required",
                                                            "spec_execution_plan_incomplete"}
-                    or projected_quality and reason_code in {"spec_validation_gate_required", "spec_validation_required"}
+                    or projected_quality and reason_code in {
+                        "spec_validation_gate_required", "spec_validation_required", "spec_evaluation_required",
+                    }
                 )
                 and target.native_kind == "spec"
             )
@@ -457,8 +459,9 @@ async def _guide(
                     "blocking": True, "reason": blocked_reason,
                     "next_action": {
                         "spec_status_too_early": "read_spec_progress",
-                        "spec_validation_gate_required": "submit_spec_validation",
-                        "spec_validation_required": "submit_spec_validation",
+                        "spec_validation_gate_required": "validate_spec",
+                        "spec_validation_required": "validate_spec",
+                        "spec_evaluation_required": "validate_spec",
                     }.get(reason_code, "resolve_gate"),
                 })
             elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
@@ -507,10 +510,6 @@ async def _guide(
     guide_names.add("execution" if target.native_kind == "card" else
                     "specification" if target.native_kind == "spec" else "discovery")
     next_actions = [item["next_action"] for item in pending] + recommended
-    if projected_quality and any(
-        item["kind"] in {"curated_checklist", "requirement_lint"} for item in pending
-    ):
-        next_actions = [action for action in next_actions if action != "submit_spec_validation"]
     if "transition:record_ambiguity" in recommended:
         next_actions.insert(0, "transition:record_ambiguity")
     if "transition:done" in recommended:
@@ -762,6 +761,8 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
         target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)),
         include_execution_planning=True, planning_readiness=details.get("validation_cycle", {}).get("planning_readiness"),
     )
+    if "validation_cycle" in details:
+        project_unified_validation_actions(details["validation_cycle"])
     return {**guide, **details}
 
 
