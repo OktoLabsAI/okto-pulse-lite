@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, implementation/pulse-lite-r5]
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -46,7 +46,14 @@ jobs:
           OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
         run: |
           python -m pip install uv
-          uv run --locked --extra dev python -m pytest -x -v --tb=short -m 'not e2e and not stress' "$SUITE"
+          pytest_args=(-x -v --tb=short -m 'not e2e and not stress')
+          if [[ "$SUITE" == upstream/core/tests ]]; then
+            # This module reuses fixed Card IDs in the session database.
+            isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"
+            uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$isolated"
+            pytest_args+=(--ignore="$isolated")
+          fi
+          uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$SUITE"
 
   build-verify:
     name: Verify the frontend, installed wheel and container
