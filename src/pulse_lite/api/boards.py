@@ -100,7 +100,7 @@ from core.application.use_cases.boards_crud import (
 from core.application.knowledge_propagation_projection import (
     project_card_create_response,
 )
-from core.domain.enums import CardStatus
+from core.domain.enums import CardStatus, CardType
 from core.domain.spec_dependency import SpecDependencyOperationError
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from pulse_lite.api.auth_deps import require_agent_principal, require_principal
@@ -506,7 +506,9 @@ async def create_card(
     principal: Principal = Depends(require_principal),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
-    """Create a card with the governed Knowledge selection contract."""
+    """Create a Task or Bug with the governed Knowledge selection contract."""
+    if data.card_type == CardType.TEST:
+        raise HTTPException(status_code=422, detail="Create test scenarios in the Spec.")
     actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
     command = CreateCardInBoardCommand(board_id, data)
 

@@ -274,6 +274,9 @@ class _LiteTool(Tool):
     _finish_project_create: Callable[[str, ActorContext], Awaitable[None]] | None = PrivateAttr(default=None)
 
     async def run(self, arguments: dict) -> _OutcomeToolResult:
+        if self.name == "pulse_card_save" and arguments.get("card_type") == "test" and not arguments.get("card_id"):
+            return _error("VALIDATION_ERROR", "Create the scenario in the Spec using pulse_scenario_save.",
+                          reason="test_card_creation_retired")
         invalid = best_match(self._input_validator.iter_errors(arguments))
         if invalid is not None:
             issues = _schema_issues(invalid)
@@ -420,7 +423,7 @@ def build_lite_mcp_host(
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, traceability, design system, Knowledge or guide.", _read, True, False),
         ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
-        ("pulse_next", "Check start readiness, required next actions and confirmed completion. For a planning Spec, validation_report lists every current validation repair, required input, or Board action.", next_progress, True, False),
+        ("pulse_next", "Get the next executable Task and its context, or resume or confirm work. For a planning Spec, follow validation_report.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
         ("pulse_relation_save", "Manage Spec and Card precedence, corrective Bug links, Story origins and Card traceability to Specs and their children.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
@@ -435,7 +438,7 @@ def build_lite_mcp_host(
         ), save_discovery, False, True),
         ("pulse_message_post", "Post a question, answer, choice or Card comment, or edit or delete your own Card comment.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
-        ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),
+        ("pulse_card_save", "Create or edit a Task or Bug and its prerequisites. Define tests as Spec scenarios with pulse_scenario_save.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references.", search_knowledge, True, False),
         ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),
         ("pulse_retire", "Archive, cancel or restore work through the native lifecycle.", retire_work, False, True),

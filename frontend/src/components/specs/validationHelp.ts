@@ -23,23 +23,23 @@ ${Object.values(validationVerdicts).map(([title, description]) => `| **${title}*
 
 ### Your next step
 
-- **Pending:** use **Review pending check** to open the relevant section. For example, quality can pass while task decomposition still needs attention; the overall result remains **Spec not yet validated**.
+- **Pending:** use **Check pending work**. Review the planned work and tests. For any gap, record the problem and the correction.
 - **Ready:** an authorized reviewer can use **Conclude planning validation**. Opening the screen or refreshing it never approves the Spec.
 - **Unavailable:** refresh or ask for access. A missing result, a failed read or limited access cannot confirm approval.
 - **Validated with exceptions:** open **Details** to review the effective human decisions and their scope. A dispensed requirement does not become a passing technical test.
 
 ### Details and history
 
-**Details** starts closed. Open it for Spec Validation, Task decomposition, Checklist and Requirement lint, according to your permissions. The individual systems keep their own results and history. Collapsing Details preserves drafts while you remain in the same Spec edition.
+Open **Details** for validation history. **Check pending work** shows the current findings, the automatic lint and any checklist explicitly required by the Board.
 
 The main result always concerns the **current edition**. A new edition needs its own validation; earlier approvals remain in history. If current checks need attention after an earlier conclusion, the main result shows the current situation and Details retains the recorded conclusion.
 
-Draft and Review show that validation has not yet been concluded. Disabled quality validation only produces **Validation not required** after the other required checks are satisfied. Advisory findings remain available in Details.
+Advisory findings stay visible in the validation report. Blocking findings identify what to correct before starting work.
 
 ### Examples
 
 - All required checks pass and the reviewer concludes validation: **Spec validated**.
-- Quality passes but a required decomposition review fails: **Spec not yet validated**.
+- A required behavior has no test that proves it: **Spec not yet validated**.
 - The current plan is concluded with an effective human exception: **Spec validated with exceptions**.
 - The previous edition passed but the current edition has no accepted result: **Spec not yet validated**.
 

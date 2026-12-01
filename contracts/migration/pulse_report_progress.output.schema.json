@@ -52,17 +52,28 @@
               "maxLength": 255
             },
             "phase": {
-              "enum": ["planning", "execution", "closed"]
+              "enum": [
+                "planning",
+                "execution",
+                "closed"
+              ]
             },
             "completion": {
               "type": "object",
               "properties": {
                 "state": {
-                  "enum": ["pending", "ready", "confirmed", "cancelled"]
+                  "enum": [
+                    "pending",
+                    "ready",
+                    "confirmed",
+                    "cancelled"
+                  ]
                 }
               },
               "additionalProperties": false,
-              "required": ["state"]
+              "required": [
+                "state"
+              ]
             },
             "policy": {
               "$ref": "#/$defs/BoardSettings"
@@ -163,6 +174,52 @@
             },
             "related_bug": {
               "$ref": "#/$defs/LiteEntityReference"
+            },
+            "work": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "details": {},
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "requirements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "scenarios": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Prerequisites, requirements, decisions and expected results for this Task."
             }
           },
           "additionalProperties": false,

@@ -1,11 +1,14 @@
 # Execution
 
-Use `pulse_card_save` to create or edit a Task, Test or Bug in its Spec.
+Use `pulse_card_save` to create or edit a Task or Bug. Define tests as scenarios
+in the Spec with `pulse_scenario_save`. A Task shows the scenarios for its criteria.
 On edit pass the Card `revision` from `pulse_next`. Use `patch.depends_on`
 to replace prerequisites or `precedes` to edit one edge.
 
 A corrective Bug has its own criteria. Use `corrects` to link the original
-work. Call `pulse_next` for the Card before starting. Start only when
+work. Call `pulse_next` for the Spec to get `next_work` with the Task, prerequisites,
+requirements, decisions, criteria and scenarios. Call it for the Task to refresh
+its context and confirm the transition. Start only when
 `next_actions` includes `transition:in_progress`. Resolve any blocking links
 listed under `pending`. After implementing and testing, follow the Progress
 guide to confirm the Card is Done with `pulse_next`.
@@ -23,9 +26,8 @@ List Tasks, Tests and Bugs with `pulse_list`, `entity_type: "card"` and
 `projection: "native"`. Read a Card's attachments and discussion with
 `pulse_read`, `target_type: "card"` and `profile: "detail"`.
 
-For cross-Spec regression coverage, open the Bug's Amendment tab. Select the
-bound Test Card and regression scenario after recording re-executable evidence.
-The coverage confirmation uses eligibility checks.
+Record a regression as a scenario on the Spec where it runs. Link the relevant
+acceptance criteria so the Task or Bug shows what to verify.
 
 Post via `pulse_message_post` and read with `profile: "discussion"`.
 Use `comment_edit` or `comment_delete` as `message_type` for your own Card

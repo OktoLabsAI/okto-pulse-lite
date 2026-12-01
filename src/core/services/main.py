@@ -3490,6 +3490,8 @@ class CardService:
         The application boundary supplies a deterministic target identity for
         governed creation. Knowledge is persisted only through assignments.
         """
+        if data.card_type == CardType.TEST:
+            raise ValueError("test_card_creation_retired: Create test scenarios in the Spec.")
         board_query = _board_scope_select(
             board_id=board_id,
             user_id=user_id,
@@ -3917,6 +3919,8 @@ class CardService:
         old_spec_id = card.spec_id
         old_update_data = {field: getattr(card, field, None) for field in update_data}
 
+        if card.card_type != CardType.TEST and update_data.get("card_type") == CardType.TEST:
+            raise ValueError("test_card_creation_retired: Create test scenarios in the Spec.")
         if "test_scenario_ids" in update_data:
             next_type = update_data.get("card_type", card.card_type)
             if getattr(next_type, "value", next_type) == CardType.TEST.value:
@@ -4434,7 +4438,7 @@ class CardService:
             ),
             severity=getattr(card, "severity", None) or "minor",
         )
-        if not bug_regression_gate_applies(facts):
+        if not bug_regression_gate_applies(facts) or await self._has_direct_bug_regression(card, require_passed=True):
             return None
 
         direct_test_ids = [
@@ -4454,14 +4458,9 @@ class CardService:
             amendment_rows
         )
         if not effective_test_ids:
-            if await self._has_direct_bug_regression(card, require_passed=True):
-                return None
             return CompletionGateFailure(
                 code="missing_regression_test_task",
-                summary=(
-                    "Bug completion requires a current passed direct regression scenario "
-                    "or a linked regression Test card."
-                ),
+                summary="Record a passing result for the Bug's regression scenario in its Spec.",
                 reason_codes=("missing_regression_test_task",),
             )
 
@@ -4503,10 +4502,10 @@ class CardService:
                     reason_codes=("linked_test_task_missing",),
                 )
             test_card_type = getattr(test_task, "card_type", CardType.NORMAL)
-            if getattr(test_card_type, "value", test_card_type) != CardType.TEST.value:
+            if getattr(test_card_type, "value", test_card_type) not in {CardType.NORMAL.value, CardType.TEST.value}:
                 return CompletionGateFailure(
                     code="linked_test_task_type_invalid",
-                    summary="A linked regression card is not a Test card.",
+                    summary="Link the Task that executes the regression scenario.",
                     reason_codes=("linked_test_task_type_invalid",),
                 )
             scenario_ids = [
@@ -6674,9 +6673,8 @@ class CardService:
             severity=getattr(card, "severity", None) or "minor",
         )
 
-        if bug_regression_gate_applies(bug_transition_facts) and not (
-            not card.linked_test_task_ids
-            and await self._has_direct_bug_regression(card, require_passed=data.status == CardStatus.DONE)
+        if bug_regression_gate_applies(bug_transition_facts) and not await self._has_direct_bug_regression(
+            card, require_passed=data.status == CardStatus.DONE,
         ):
             bug_gate_started = time.perf_counter()
             linked_tests = list(card.linked_test_task_ids or [])
@@ -6785,13 +6783,8 @@ class CardService:
                         f"and link a valid test task instead."
                     )
 
-                # Validate test task is of type TEST
-                if getattr(test_task, "card_type", "normal") != CardType.TEST:
-                    raise ValueError(
-                        f"Linked test task '{test_task.title}' is not a test card "
-                        f"(type: {getattr(test_task, 'card_type', 'normal')}). "
-                        f"Bug cards require linked test cards of type 'test'."
-                    )
+                if test_task.card_type not in {CardType.NORMAL, CardType.TEST}:
+                    raise ValueError("Link the Task that executes the regression scenario.")
 
                 # Validate test task has test_scenario_ids
                 if not test_task.test_scenario_ids:
@@ -10153,7 +10146,7 @@ class SpecService:
         try:
             require_test_scenario_status_mutable(getattr(spec, "status", None))
         except StatusNotMutableError:
-            if not await self._has_executable_test_card_for_scenario(spec, scenario_id):
+            if not await self._has_executable_card_for_scenario(spec, scenario_id):
                 raise
 
         board = await _application_get(self.db, "board", spec.board_id)
@@ -10314,24 +10307,25 @@ class SpecService:
                 "operational_summary_updated": operational_summary_updated} if publication else {}),
         }
 
-    async def _has_executable_test_card_for_scenario(
+    async def _has_executable_card_for_scenario(
         self, spec: ApplicationRecord, scenario_id: str
     ) -> bool:
-        """Return True when a locked/done spec scenario has a concrete test card
-        that can legitimately carry post-lock evidence.
-
-        This is intentionally narrower than "scenario exists": the status path
-        remains blocked for arbitrary scenario mutation on locked specs. The
-        exception only applies after a fresh/existing test card is linked and has
-        entered the execution/review lifecycle.
-        """
-
+        """Limit post-lock recording to scenarios of an executing or completed Task."""
+        plan = await self.read_execution_plan(spec)
+        owners = {
+            identity for scenario in plan.qualification["scenario_plans"] if scenario["scenario_id"] == scenario_id
+            for identity in (*scenario["task_ids"], *scenario["test_card_ids"])
+        }
+        if not owners:
+            return False
         rows = await _application_list(
             self.db,
             "card",
             filters=(
                 _apf("spec_id", "eq", spec.id),
-                _apf("card_type", "eq", CardType.TEST),
+                _apf("board_id", "eq", spec.board_id),
+                _apf("id", "in", owners),
+                _apf("archived", "eq", False),
                 _apf(
                     "status",
                     "in",
@@ -10344,10 +10338,7 @@ class SpecService:
                 ),
             ),
         )
-        for card in rows:
-            if scenario_id in (card.test_scenario_ids or []):
-                return True
-        return False
+        return bool(rows)
 
     async def _enforce_test_scenario_evidence_gate(
         self,
@@ -11602,10 +11593,13 @@ class SpecService:
         persistence = require_relational_application_adapter().checklists(self.db)
         try:
             if freeze_draft_binding and spec.status == SpecStatus.DRAFT:
-                await persistence.freeze_validation_binding(
-                    board_id=spec.board_id, spec_id=spec.id, spec_edition=int(spec.edition),
-                    target_type=ChecklistTargetType.SPEC, phase=ChecklistPhase.SPEC_VALIDATION,
-                )
+                try:
+                    await persistence.freeze_validation_binding(
+                        board_id=spec.board_id, spec_id=spec.id, spec_edition=int(spec.edition),
+                        target_type=ChecklistTargetType.SPEC, phase=ChecklistPhase.SPEC_VALIDATION,
+                    )
+                except ChecklistBoardBindingMissing:
+                    pass
             decision = await ChecklistService().evaluate_spec_gate(
                 board_id=spec.board_id,
                 spec_id=spec.id,
@@ -11888,9 +11882,6 @@ class SpecService:
         board = await _application_get(self.db, "board", spec.board_id)
         await require_spec_delivery(self.db, spec, board=board)
 
-    def _enforce_spec_evaluation_gate(self, spec, board) -> None:
-        self.spec_decomposition_verdict(spec, board).require_allowed()
-
     @staticmethod
     def spec_decomposition_verdict(spec, board):
         """The same native judgment is consumed by promotion, start and summaries."""
@@ -11911,7 +11902,7 @@ class SpecService:
 
     async def move_spec(
         self, spec_id: str, user_id: str, data: SpecMove, actor_name: str | None = None,
-        *, reuse_current_spec_assessment: bool = False,
+        *, reuse_current_spec_assessment: bool = False, planning_review_completed: bool = False,
     ) -> Spec | None:
         """Move a spec to a different status.
 
@@ -11997,7 +11988,9 @@ class SpecService:
             # from approvedâ†’validated is blocked so users/agents cannot bypass the
             # quality check. Reopening a validated/in_progress/done Spec to Draft
             # starts the next editable validation edition.
-            if spec.status.value in SPEC_VALIDATION_SOURCE_STATES and validation_required and not reusing_assessment:
+            if spec.status.value in SPEC_VALIDATION_SOURCE_STATES and not (
+                reusing_assessment or (planning_review_completed and data.status == SpecStatus.VALIDATED)
+            ):
                 # R4-IMP1: same block, normalized operational contract (GateContractError
                 # subclasses ValueError â€” no state-machine change, no auto-promotion).
                 from core.services.gate_contracts import (
@@ -12020,6 +12013,7 @@ class SpecService:
             await self._enforce_spec_checklist_gate(
                 spec,
                 surface="move_spec",
+                freeze_draft_binding=planning_review_completed,
             )
 
             resource_gate = ResourceGateService(self.db)
@@ -12034,8 +12028,6 @@ class SpecService:
             if not direct_start:
                 card_service = CardService(self.db)
                 await require_planning_coverage(card_service, spec, board, quality_enabled=False)
-
-            self._enforce_spec_evaluation_gate(spec, board)
 
         if data.status == SpecStatus.DONE:
             await self.validate_completion_gates(spec, board)
@@ -12092,14 +12084,8 @@ class SpecService:
             raise LifecycleTransitionConflictError("spec", spec.id)
 
         # Reload under the fence: review appends do not bump the technical
-        # content version. Reopen must retain concurrent reviews as Previous,
-        # and start must see a rejection committed after its preview.
+        # content version. Reopen retains concurrent reviews as Previous.
         spec = await self.get_spec(spec_id)
-        if starts_execution:
-            if direct_start:
-                await self._enforce_spec_checklist_gate(spec, surface="move_spec", freeze_draft_binding=True)
-            self._enforce_spec_evaluation_gate(spec, board)
-
         # Assessment writers serialize on the same subject row.  Re-evaluate
         # only the cheap mutable heads after acquiring the lifecycle fence so
         # a concurrent PASS -> FAIL replacement cannot be promoted.
@@ -12107,7 +12093,8 @@ class SpecService:
             if reusing_assessment:
                 await self._enforce_spec_requirement_lint_gate(spec)
             await self._enforce_spec_checklist_gate(spec, surface="move_spec", freeze_draft_binding=True)
-            self.spec_decomposition_verdict(spec, board).require_allowed(target="validated")
+            if not planning_review_completed:
+                self.spec_decomposition_verdict(spec, board).require_allowed(target="validated")
         if data.status == SpecStatus.DONE:
             from core.services.delivery_evidence import require_spec_delivery
             from core.services.lite_completion import completion_store

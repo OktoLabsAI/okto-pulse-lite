@@ -130,8 +130,7 @@ def spec_validation_gate_error(
 ) -> GateContractError:
     """Project the configured Spec Validation Gate and its submission path."""
     message = (
-        "Spec Validation Gate is enabled on this board. Submit the configured "
-        "validation, then start execution."
+        "Validate the Spec before starting its Tasks."
         if current_status in {"draft", "review"}
         else (
             "Spec Validation Gate is enabled on this board. Direct "

@@ -31,7 +31,7 @@ from pulse_lite.adapters.relational_effects import register_community_relational
 from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import (
-    Board, Card, CardDeliveryEvidenceRecordRow, DomainEventRow, Ideation, LiteMutationReceiptRow,
+    Board, Card, CardDependency, CardDeliveryEvidenceRecordRow, DomainEventRow, Ideation, LiteMutationReceiptRow,
     Refinement, Spec, Story, Topic,
 )
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
@@ -141,9 +141,6 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                       settings={**settings, "delivery_evidence_gate": "advisory", "require_task_validation": False}),
             ])
             await session.flush()
-            checklist = ChecklistService()
-            binding = checklist.prepare_binding(board_id="work", mode=ChecklistMode.OFF, current_binding=None)
-            await checklist.apply_binding(binding, previous_binding=None, persistence=CommunitySqlAlchemyChecklist(session))
             session.add_all([
                 Topic(id="topic", board_id="work", name="Intake", created_by="owner"),
                 Ideation(id="idea", board_id="work", title="Candidate idea", created_by="owner"),
@@ -160,10 +157,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 functional_requirements=[{
                     "id": "fr-plan", "text": "Show the result", "linked_task_ids": ["planned-task"],
                     "verification": {"mode": "explicit", "required_profiles": ["functional"]},
-                    "implementation_plan": {"contributions": [{"card_id": "planned-task", "scope": "whole_requirement"}]},
                 }],
                 acceptance_criteria=[{
-                    "id": "ac-plan", "text": "The result is visible", "linked_task_ids": ["planned-task"],
+                    "id": "ac-plan", "text": "The result is visible",
                     "verification_profile": "functional",
                     "requirement_links": [
                         {"requirement_type": "functional_requirement", "requirement_id": "fr-plan"},
@@ -175,7 +171,6 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     "when": "A value is saved", "then": "Show its current result",
                     "linked_requirements": ["fr-plan"], "linked_task_ids": ["planned-task"],
                     "verification": {"mode": "explicit", "required_profiles": ["functional"]},
-                    "implementation_plan": {"contributions": [{"card_id": "planned-task", "scope": "whole_requirement"}]},
                 }],
                 test_scenarios=[{
                     "id": "scenario-plan", "title": "Verify the result", "scenario_type": "integration",
@@ -296,243 +291,113 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                                  profile="allowed_transitions")
             start_edge = next(edge for edge in preview["result"]["allowed_transitions"]
                               if edge["to_status"] == "in_progress")
-            assert start_edge["blocked_reason"].startswith("spec_evaluation_required:")
-            native_preview = await rest.get("/boards/work/allowed-transitions", params={
-                "entity_type": "spec", "entity_id": "ready-to-start",
-            })
-            assert native_preview.status_code == 200, native_preview.text
-            native_edge = next(edge for edge in native_preview.json()["allowed_transitions"]
-                               if edge["to_status"] == "in_progress")
-            assert "okto_pulse_submit_spec_evaluation" in native_edge["blocked_reason"]
-            assert "okto_pulse_submit_spec_evaluation" not in start_edge["blocked_reason"]
-            for text in ("pulse_transition", "action=validate", "expected_revision", "request_id"):
-                assert text in start_edge["blocked_reason"]
+            assert start_edge["blocked_reason"].startswith("spec_validation_gate_required:")
             assert "validate_spec" in review_guide["next_actions"]
-            assert any(item["evaluation_reason"] == start_edge["blocked_reason"] for item in review_guide["gates"])
+            assert planned_task["work"]["criteria"] == [{"id": "ac-plan", "text": "The result is visible"}]
+            assert [item["id"] for item in planned_task["work"]["scenarios"]] == ["scenario-plan"]
 
             missing_review = await transition("spec", "ready-to-start", "start", "start-without-review", revision)
             assert missing_review.isError
-            assert missing_review.structuredContent["error"]["code"] == "POLICY_BLOCKED"
-            assert missing_review.structuredContent["error"]["details"]["reason"] == "spec_evaluation_required"
-            assert "action=validate" in missing_review.structuredContent["error"]["message"]
-            assert (await guide("spec", "ready-to-start"))["transition_revision"] == revision
+            assert missing_review.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_required"
+
             async with factory.begin() as session:
-                spec = await session.get(Spec, "ready-to-start")
-                assert spec.status == SpecStatus.DRAFT
-                assert await session.get(LiteMutationReceiptRow, (
-                    "work", "agent", "owner", "pulse_transition", "start-without-review",
-                )) is None
-            evaluations = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
-                                     profile="evaluations")
-            review = await transition("spec", "ready-to-start", "submit_evaluation", "author-evaluation",
-                                      evaluations["revision"], evaluation=decomposition_payload())
-            assert not review.isError, review.content
-            assert review.structuredContent["state"] == "draft"
-            author_evaluation = review.structuredContent["spec_evaluation"]["evaluation"]
-            assert author_evaluation["evaluator_id"] == "owner"
-            after_review = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
-                                      profile="allowed_transitions")
-            assert next(edge for edge in after_review["result"]["allowed_transitions"]
-                        if edge["to_status"] == "in_progress")["blocked_reason"] is None
-            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
+                legacy_card = await session.get(Card, "planned-test")
+                legacy_card.test_scenario_ids = []
+
+            dashboard = await rest.post("/specs/ready-to-start/validation-report", json={"request_id": "dashboard-preview"})
+            assert dashboard.status_code == 200, dashboard.text
+            combined = dashboard.json()["validation_report"]
+            assert combined == (await guide("spec", "ready-to-start"))["validation_report"]
+            assert combined["review_required"]
+            assert [(item["kind"], item["fields"]) for item in combined["remaining_work"]] == [
+                ("evidence", ["validation.findings"]),
+            ]
+            checks = {item["key"]: item for item in combined["checks"]}
+            assert checks["curated_checklist"]["mode"] == "off"
+            assert checks["execution_plan"]["state"] == "ready"
+            assert combined["requirement_lint"]["evaluated_rule_count"] > 0
+
+            human = specs_api.RESTAdapterContract.actor("owner")
+            async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
                 await uow.begin_write()
-                target = await lite_mcp_transition._target("work", "spec", "ready-to-start", agents["work"], uow)
-                validate_call = {
-                    "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
-                    "action": "validate", "expected_revision": await lite_mcp_transition.transition_revision(target, uow),
-                    "request_id": "validate-without-quality-assessment",
+                with monkeypatch.context() as sandbox:
+                    sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
+                    unconfigured = await specs_api.run_spec_validation(
+                        "ready-to-start", specs_api.SpecValidationReportRequest(
+                            request_id="conclude-without-checklist", expected_revision=combined["transition_revision"],
+                            validation={"expected_planning_manifest": combined["planning_manifest"], "findings": []},
+                        ), user_id="owner", uow=uow,
+                    )
+                assert unconfigured["state"] == "validated"
+                cycle = await uow.spec_validation_cycle(
+                    subject=await session.get(Spec, "ready-to-start"), can=lambda _: True, include_planning=True,
+                )
+                assert cycle.validation_summary.verdict == "validated"
+                await uow.rollback()
+
+            async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
+                await uow.begin_write()
+                adapter = CommunitySqlAlchemyChecklist(session)
+                binding = ChecklistService().prepare_binding(
+                    board_id="work", mode=ChecklistMode.BLOCKING, current_binding=None,
+                )
+                await ChecklistService().apply_binding(binding, previous_binding=None, persistence=adapter)
+
+                async def validate(request_id, prior=None, **fields):
+                    report = prior["validation_report"] if prior else None
+                    args = {} if report is None else {
+                        "expected_revision": prior["revision"],
+                        "validation": {"expected_planning_manifest": report["planning_manifest"], **fields},
+                    }
+                    with monkeypatch.context() as sandbox:
+                        sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
+                        return await specs_api.run_spec_validation(
+                            "ready-to-start", specs_api.SpecValidationReportRequest(request_id=request_id, **args),
+                            user_id="owner", uow=uow,
+                        )
+
+                preview = await validate("pending-checklist")
+                assert {item["item_id"] for item in preview["validation_report"]["checklist_items"]} == set(SPECIFY_CHECKLIST_ITEM_IDS)
+                finding = {
+                    "detail": "The test never checks that the result is visible.",
+                    "remediation": "Assert the visibility after opening the saved value.",
+                    "severity": "blocking", "source_ref": {"type": "scenario", "id": "scenario-plan"},
                 }
-                preview = await lite_mcp_transition.save_transition(validate_call, agents["work"], uow)
-                assert preview["validation_report"]["next_action"] == "conclude_validation"
-                validated = await lite_mcp_transition.save_transition({
-                    **validate_call, "validation": {
-                        "expected_planning_manifest": preview["validation_report"]["planning_manifest"],
-                    },
-                }, agents["work"], uow)
-                assert validated["state"] == "validated"
-                assert validated["validation_report"]["next_action"] == "read_start_readiness"
+                blocked = await validate("save-review-first", preview, findings=[finding])
+                assert blocked["state"] == "draft"
+                assert blocked["revision"] != preview["revision"]
+                fresh = await validate("read-recorded-review")
+                assert fresh["validation_report"]["review_findings"] == [finding]
+                assert not fresh["validation_report"]["review_required"]
+
+                checklist = [
+                    {"item_id": item_id, "outcome": "pass", "anchor": f"spec://ready-to-start/{item_id}"}
+                    for item_id in SPECIFY_CHECKLIST_ITEM_IDS
+                ]
+                cleared = await validate("complete-checklist", fresh, checklist=checklist)
+                assert cleared["state"] == "draft"
+                assert any(item["instruction"] == finding["remediation"]
+                           for item in cleared["validation_report"]["remaining_work"])
+                finalized = await validate("complete-review", cleared, findings=[])
+                assert finalized["state"] == "validated", finalized
+                assert finalized["validation_report"]["remaining_work"] == []
                 started = await uow.services.specs.move_spec(
                     "ready-to-start", "owner", SpecMove(status=SpecStatus.IN_PROGRESS),
                 )
                 assert started.status == SpecStatus.IN_PROGRESS
                 await uow.rollback()
+
             async with factory.begin() as session:
+                adapter = CommunitySqlAlchemyChecklist(session)
+                binding = ChecklistService().prepare_binding(board_id="work", mode=ChecklistMode.OFF, current_binding=None)
+                await ChecklistService().apply_binding(binding, previous_binding=None, persistence=adapter)
                 board = await session.get(Board, "work")
                 board.settings = {**board.settings, "require_spec_validation": True}
-            revision = (await guide("spec", "ready-to-start"))["transition_revision"]
-
-            blocked_start = await transition("spec", "ready-to-start", "start", "start-from-review", revision)
-            assert blocked_start.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_required"
-            technical_message = blocked_start.structuredContent["error"]["message"]
-            for text in ("pulse_next", "transition_revision", "action=validate"):
-                assert text in technical_message
-            technical_guide = await guide("spec", "ready-to-start")
-            assert "validate_spec" in technical_guide["next_actions"]
-            assert "record_requirement_lint" not in technical_guide["next_actions"]
-            single_report = await mcp.call_tool_mcp("pulse_transition", {
-                "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"}, "action": "validate",
-            })
-            assert not single_report.isError, single_report.content
-            combined = single_report.structuredContent["validation_report"]
-            assert combined == technical_guide["validation_report"]
-            assert combined["transition_revision"] == technical_guide["transition_revision"]
-            assert [(item["kind"], item["fields"]) for item in combined["remaining_work"]] == [
-                ("evidence", ["validation.assessment"]),
-            ]
-            checks = {item["key"]: item for item in combined["checks"]}
-            assert combined["assessment_required"]
-            assert checks["requirement_lint"]["state"] == "ready"
-            assert checks["execution_plan"]["state"] == "ready"
-            assert checks["spec_validation"]["state"] == "blocked"
-            assert checks["curated_checklist"]["mode"] == "off"
-            assert "policy_compliance" not in checks
-            assert combined["requirement_lint"]["evaluated_rule_count"] > 0
-            dashboard = await rest.post("/specs/ready-to-start/validation-report", json={"request_id": "dashboard-preview"})
-            assert dashboard.status_code == 200, dashboard.text
-            assert dashboard.json()["validation_report"] == combined
-            assert any(technical_message in item["evaluation_reason"] for item in technical_guide["gates"])
-
-            async with factory.begin() as session:
-                (await session.get(Card, "planned-test")).test_scenario_ids = []
-            incomplete_tests = await guide("spec", "ready-to-start")
-            assert {(item["source_ref"]["type"], item["source_ref"]["id"])
-                    for item in incomplete_tests["pending"]
-                    if item["next_action"] in {"link_test_card_to_scenario", "repair_test_card_scenarios"}} == {
-                ("test", "planned-test"), ("scenario", "scenario-plan"),
-            }
-            work = incomplete_tests["validation_report"]["remaining_work"]
-            assert any(item["kind"] == "evidence" for item in work)
-            assert any(item["kind"] == "repair" and item["source_ref"]["id"] == "scenario-plan"
-                       and item["fields"] == ["patch.test_scenario_ids"] for item in work)
-            assert "validate_spec" not in incomplete_tests["next_actions"]
-            assert "report_scenario_result" not in incomplete_tests["next_actions"]
-            async def legacy_payload(request_id):
-                current = await tool("pulse_next", target_type="spec", target_id="ready-to-start", validation_cycle={})
-                cycle = current["validation_cycle"]
-                fence = cycle["submission_fence"]
-                return current["transition_revision"], {
-                    **_validation_payload(), "idempotency_key": request_id,
-                    "expected_planning_manifest": cycle["planning_manifest"],
-                    "expected_spec_version": fence["expected_subject_version"],
-                    "expected_validation_edition": fence["expected_validation_edition"],
-                    "expected_head_revision": fence["expected_head_revision"],
-                    "decomposition": decomposition_payload(),
-                }
-
-            rev, old_fields = await legacy_payload("legacy-blocked")
-            old_result = await transition(
-                "spec", "ready-to-start", "validate", "legacy-blocked", rev, spec_validation=old_fields,
-            )
-            assert not old_result.isError, old_result.content
-            old_report = old_result.structuredContent["validation_report"]
-            assert old_report["status"] == "blocked"
-            assert old_report["next_action"] == "repair_execution_plan"
-            assert old_report["requirement_lint"]["evaluated_rule_count"] > 0
-            assert "spec_validation" not in old_result.structuredContent
-            async with factory.begin() as session:
-                (await session.get(Card, "planned-test")).test_scenario_ids = ["scenario-plan"]
-                data = await session.get(Spec, "ready-to-start")
-                criteria = data.acceptance_criteria
-                saved_links = criteria[0]["requirement_links"]
-                data.acceptance_criteria = [{**criteria[0], "requirement_links": saved_links[:1]}]
-            profile_gap = (await guide("spec", "ready-to-start"))["validation_report"]
-            rule_path = next(item for item in profile_gap["remaining_work"]
-                             if item["action"] == "link_requirement_verification_path" and item["source_ref"]["id"] == "br-plan")
-            assert rule_path["required_profiles"] == ["functional"]
-            assert rule_path["tool"] == "pulse_criterion_save"
-            async with factory.begin() as session:
-                data = await session.get(Spec, "ready-to-start")
-                data.acceptance_criteria = [{**data.acceptance_criteria[0], "requirement_links": saved_links}]
-            restored_tests = await guide("spec", "ready-to-start")
-            assert "link_test_card_to_scenario" not in restored_tests["next_actions"]
-            plan_gate = next(gate for gate in restored_tests["gates"] if gate["id"] == "spec.in_progress.execution_plan")
-            assert plan_gate["result"] == "pass"
-            native = await rest.post("/specs/ready-to-start/move", json={"status": "in_progress"})
-            assert native.status_code == 409
-            assert native.json()["detail"]["code"] == "spec_validation_gate_required"
-            final_preview = await transition("spec", "ready-to-start", "validate", "unified-final-preview")
-            assert not final_preview.isError, final_preview.content
-            unified_preview = final_preview.structuredContent["validation_report"]
-            assert unified_preview["status"] == "needs_input", unified_preview["checks"]
-            human = specs_api.RESTAdapterContract.actor("owner")
-            async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
-                await uow.begin_write()
-                adapter = CommunitySqlAlchemyChecklist(session)
-                spec_row = await session.get(Spec, "ready-to-start")
-                spec_row.evaluations = []
-                await session.flush()
-                previous = await adapter.get_binding(
-                    board_id="work", target_type=ChecklistTargetType.SPEC, phase=ChecklistPhase.SPEC_VALIDATION,
-                )
-                blocking = ChecklistService().prepare_binding(
-                    board_id="work", mode=ChecklistMode.BLOCKING, current_binding=previous,
-                )
-                await ChecklistService().apply_binding(blocking, previous_binding=previous, persistence=adapter)
-                preview = await specs_api.run_spec_validation(
-                    "ready-to-start", specs_api.SpecValidationReportRequest(request_id="pending-checklist"),
-                    user_id="owner", uow=uow,
-                )
-                preview_report = preview["validation_report"]
-                assert {item["item_id"] for item in preview_report["checklist_items"]} == set(SPECIFY_CHECKLIST_ITEM_IDS)
-                assessment = _validation_payload()
-                del assessment["expected_validation_edition"], assessment["expected_head_revision"]
-                with monkeypatch.context() as sandbox:
-                    sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
-                    response = await specs_api.run_spec_validation(
-                        "ready-to-start", specs_api.SpecValidationReportRequest(
-                            request_id="unified-assessment", expected_revision=preview["revision"], validation={
-                                "expected_planning_manifest": preview_report["planning_manifest"],
-                                "checklist": [
-                                    {"item_id": item_id, "outcome": "pass", "anchor": f"spec://ready-to-start/{item_id}"}
-                                    for item_id in SPECIFY_CHECKLIST_ITEM_IDS
-                                ],
-                                "assessment": assessment,
-                                "decomposition": {**decomposition_payload(), "recommendation": "request_changes"},
-                            },
-                        ),
-                        user_id="owner", uow=uow,
-                    )
-                assert response["state"] == "draft", response
-                assert response["validation_report"]["status"] == "needs_input"
-                assert response["spec_validation"]["outcome"] == "success"
-                lint_check = next(c for c in response["validation_report"]["checks"] if c["key"] == "requirement_lint")
-                assert lint_check["result_ids"]
-                checklist_check = next(c for c in response["validation_report"]["checks"] if c["key"] == "curated_checklist")
-                assert checklist_check["result_ids"]
-                assert [(item["kind"], item["fields"]) for item in response["validation_report"]["remaining_work"]] == [
-                    ("evidence", ["validation.decomposition"]),
-                ]
-                with monkeypatch.context() as sandbox:
-                    sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
-                    finalized = await specs_api.run_spec_validation(
-                        "ready-to-start", specs_api.SpecValidationReportRequest(
-                            request_id="complete-validation", expected_revision=response["revision"], validation={
-                                "expected_planning_manifest": response["validation_report"]["planning_manifest"],
-                                "decomposition": decomposition_payload(),
-                            },
-                        ), user_id="owner", uow=uow,
-                    )
-                assert finalized["state"] == "validated"
-                assert finalized["validation_report"]["remaining_work"] == []
-                assert (await uow.services.specs.get_spec("ready-to-start")).current_validation_id == response["spec_validation"]["validation_id"]
-                await uow.rollback()
-            rev, old_fields = await legacy_payload("legacy-succeeds")
-            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
-                old_call = {
-                    "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
-                    "action": "validate", "expected_revision": rev,
-                    "request_id": "legacy-succeeds", "spec_validation": old_fields,
-                }
-                old_result = await lite_mcp_transition.save_transition(old_call, agents["work"], uow)
-                assert old_result["state"] == "validated"
-                assert old_result["validation_report"]["status"] == "ready"
-                assert await lite_mcp_transition.save_transition(old_call, agents["work"], uow) == old_result
-                native_replay = await lite_mcp_transition.save_transition({
-                    **old_call, "request_id": "native-replay-on-new-request",
-                    "expected_revision": old_result["revision"],
-                }, agents["work"], uow)
-                assert native_replay["spec_validation"] == old_result["spec_validation"]
-                await uow.rollback()
+            evaluations = await tool("pulse_read", target_type="spec", target_id="ready-to-start", profile="evaluations")
+            review = await transition("spec", "ready-to-start", "submit_evaluation", "author-evaluation",
+                                      evaluations["revision"], evaluation=decomposition_payload())
+            assert not review.isError, review.content
+            author_evaluation = review.structuredContent["spec_evaluation"]["evaluation"]
             await _record_lint(factory, "work", "ready-to-start", findings=(), reviewer_id="owner")
 
             async def spec_validation_payload(request_id, **scores):
@@ -633,7 +498,18 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             planned = await transition("spec", "ready-to-start", "start", "start-from-review")
             assert not planned.isError, planned.content
             assert planned.structuredContent["state"] == "in_progress"
-            assert planned.structuredContent["revision"] == (await guide("spec", "ready-to-start"))["transition_revision"]
+            next_spec = await guide("spec", "ready-to-start")
+            assert planned.structuredContent["revision"] == next_spec["transition_revision"]
+            assert next_spec["next_work"]["target"] == {"type": "task", "id": "planned-task"}
+            assert next_spec["next_work"]["action"] == "start"
+            assert [scenario["id"] for scenario in next_spec["next_work"]["scenarios"]] == ["scenario-plan"]
+            async with factory.begin() as session:
+                session.add(CardDependency(id="verify-order", card_id="planned-task", depends_on_id="task"))
+            blocked_work = await guide("spec", "ready-to-start")
+            assert "next_work" not in blocked_work
+            assert blocked_work["work_blockers"]
+            async with factory.begin() as session:
+                await session.delete(await session.get(CardDependency, "verify-order"))
             replay = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
                                       validated.structuredContent["revision"], spec_validation=current_validation)
             assert not replay.isError and replay.structuredContent == recovered.structuredContent

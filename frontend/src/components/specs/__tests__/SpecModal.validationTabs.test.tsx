@@ -956,7 +956,7 @@ describe('SpecModal validation navigation', () => {
           subject_incarnation: 'subject', subject_revision: 2, authority_incarnation: 'board', authority_revision: 3,
         },
         checks: [], pending: [], total_pending: 0,
-        assessment_required: true, decomposition_required: false, checklist_items: [],
+        assessment_required: false, decomposition_required: false, review_required: true, checklist_items: [],
       },
     });
     apiMock.listSpecEvaluations.mockResolvedValue({ current_edition: 1, active_count: 0, previous_count: 0, evaluations: [] });
@@ -1019,7 +1019,8 @@ describe('SpecModal validation navigation', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
     fireEvent.click(screen.getByRole('button', { name: 'Details' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Validate Spec' }));
-    const input = await screen.findByLabelText('Confidence justification');
+    fireEvent.click(await screen.findByRole('button', { name: 'Add finding' }));
+    const input = await screen.findByLabelText('Problem');
     fireEvent.change(input, { target: { value: 'An authored review that must survive reauthorization.' } });
     let update!: Promise<void>;
     act(() => { update = Promise.resolve(workspaceWatch.options!.onChange({ subjects: [], authorityChanged: true, initial: false })); });
@@ -1029,8 +1030,8 @@ describe('SpecModal validation navigation', () => {
       resolve({ board_id: baseSpec.board_id, flags: { spec: { entity: { read: true } } } });
       await update;
     });
-    expect(screen.getByLabelText('Confidence justification')).toHaveValue('An authored review that must survive reauthorization.');
-    expect(screen.getByLabelText('Confidence justification')).toBeVisible();
+    expect(screen.getByLabelText('Problem')).toHaveValue('An authored review that must survive reauthorization.');
+    expect(screen.getByLabelText('Problem')).toBeVisible();
   });
 
   it('removes the workspace when reverified authority denies Spec reading', async () => {
@@ -1334,12 +1335,23 @@ describe('SpecModal validation navigation', () => {
       validation_report: {
         ...result.validation_report,
         status: 'blocked',
-        checks: [{ key: 'test_card_coverage', state: 'blocked', message: 'Link every scenario to a Test Card.' }],
+        checks: [{ key: 'acceptance_coverage', state: 'blocked', message: 'Add a scenario for the required acceptance criterion.' }],
       },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Validate Spec' }));
-    expect(await screen.findByText('Link every scenario to a Test Card.')).toBeInTheDocument();
+    expect(await screen.findByText('Add a scenario for the required acceptance criterion.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Conclude planning validation' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add finding' }));
+    fireEvent.change(screen.getByLabelText('Problem'), { target: { value: 'The scenario does not check the visible result.' } });
+    fireEvent.change(screen.getByLabelText('Correction'), { target: { value: 'Check the expected result after opening the record.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save review' }));
+    await waitFor(() => expect(apiMock.runSpecValidation).toHaveBeenCalledWith(baseSpec.id, expect.objectContaining({
+      expected_revision: result.revision,
+      validation: expect.objectContaining({
+        findings: [{ severity: 'blocking', detail: 'The scenario does not check the visible result.',
+          remediation: 'Check the expected result after opening the record.' }],
+      }),
+    })));
   });
 
   it('checks pending work from Validation and opens the exact repair area', async () => {

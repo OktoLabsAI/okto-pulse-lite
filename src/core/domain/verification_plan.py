@@ -30,6 +30,7 @@ class RequiredVerificationScenario:
     method: str | None
     test_card_ids: tuple[str, ...]
     complete: bool
+    task_ids: tuple[str, ...] = ()
 
 
 def required_verification_scenarios(qualification):
@@ -46,7 +47,7 @@ def required_verification_scenarios(qualification):
     return tuple(RequiredVerificationScenario(
         row["scenario_id"], tuple(row["criterion_ids"]), row["method"],
         tuple(row["test_card_ids"]),
-        row["method_plan_complete"] and not row["work_blockers"],
+        row["method_plan_complete"] and not row["work_blockers"], tuple(row.get("task_ids", ())),
     ) for row in rows)
 
 
@@ -63,6 +64,7 @@ def resolve_verification_plan(
     cards,
     criteria,
     admitted_methods: frozenset[str] | None,
+    criterion_tasks=None,
 ):
     """Compose a complete snapshot before paging, without reading results/proofs.
 
@@ -106,6 +108,8 @@ def resolve_verification_plan(
     criterion_rows = population(criteria, "criteria")
     card_rows = population(cards, "test_cards")
     by_scenario = defaultdict(list)
+    task_links = defaultdict(set)
+    eligible_tasks = set()
     card_links = 0
     for identity, card in sorted(card_rows.items()):
         if card.get("board_id") != board_id or card.get("spec_id") != spec_id:
@@ -120,15 +124,12 @@ def resolve_verification_plan(
             continue
         if card["archived"] or card["status"] == "cancelled":
             continue
-        if card.get("card_type") != "test":
+        if card.get("card_type") not in {"normal", "bug", "test"}:
             continue
+        if card["card_type"] in {"normal", "bug"}:
+            eligible_tasks.add(identity)
         links = card.get("test_scenario_ids")
-        if (
-            not isinstance(links, list)
-            or not links
-            or any(not _identity(v) for v in links)
-        ):
-            issue("verification_card_scenario_links_invalid", card_id=identity)
+        if not isinstance(links, list) or any(not _identity(v) for v in links):
             continue
         card_links += len(links)
         if card_links > MAX_PLAN_LINKS:
@@ -137,9 +138,11 @@ def resolve_verification_plan(
             break
         for scenario_id in sorted(set(links)):
             if scenario_id not in scenario_rows:
-                issue("verification_card_scenario_unresolved", card_id=identity)
                 continue
-            by_scenario[scenario_id].append(identity)
+            if card["card_type"] == "test":
+                by_scenario[scenario_id].append(identity)
+            else:
+                task_links[scenario_id].add(identity)
 
     supported = (
         admitted_methods & ADMITTED_VERIFICATION_METHODS
@@ -187,9 +190,7 @@ def resolve_verification_plan(
             "method_plan_complete": not blockers,
             "test_card_ids": by_scenario[identity],
             "blockers": blockers,
-            "work_blockers": []
-            if by_scenario[identity]
-            else ["verification_test_card_required"],
+            "work_blockers": [],
         }
         active_criteria = []
         for criterion_id in sorted(set(links)):
@@ -209,6 +210,9 @@ def resolve_verification_plan(
                 continue
             by_criterion[criterion_id].append(planned)
             active_criteria.append(criterion_id)
+        explicit_tasks = eligible_tasks.intersection(scenario.get("linked_task_ids") or ())
+        owners = {criterion_tasks[key] for key in active_criteria if criterion_tasks and key in criterion_tasks}
+        planned["task_ids"] = sorted(owners | task_links[identity] | explicit_tasks)
         if active_criteria:
             scenario_plans.append({**planned, "criterion_ids": active_criteria})
 
@@ -225,7 +229,7 @@ def resolve_verification_plan(
                 complete = False
                 plans = []
             path_methods = bool(plans) and all(p["method_plan_complete"] for p in plans)
-            path_work = path_methods and all(p["test_card_ids"] for p in plans)
+            path_work = path_methods
             method_ready = method_ready and path_methods
             work_ready = work_ready and path_work
             paths.append(

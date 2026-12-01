@@ -292,19 +292,13 @@
         "validation": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Submit the required evidence shown in the unified report and conclude if all configured checks pass. When the report next_action is conclude_validation, send the planning manifest without other evidence.",
+          "description": "Submit review findings and any explicitly required Board checklist in one operation. If the report already has a current review and says conclude_validation, submit the current manifest.",
           "required": [
             "expected_planning_manifest"
           ],
           "properties": {
             "expected_planning_manifest": {
               "$ref": "#/$defs/SpecPlanningManifest"
-            },
-            "assessment": {
-              "$ref": "#/$defs/UnifiedSpecAssessment"
-            },
-            "decomposition": {
-              "$ref": "#/$defs/SpecEvaluationInput"
             },
             "checklist": {
               "type": "array",
@@ -341,6 +335,62 @@
                   }
                 }
               }
+            },
+            "findings": {
+              "type": "array",
+              "maxItems": 25,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "detail",
+                  "remediation",
+                  "severity"
+                ],
+                "properties": {
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "\\S"
+                  },
+                  "remediation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000,
+                    "pattern": "\\S"
+                  },
+                  "severity": {
+                    "enum": [
+                      "blocking",
+                      "advisory"
+                    ]
+                  },
+                  "source_ref": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "\\S"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "Submit findings from the review. Use [] only after verifying that the plan covers the behavior and tests. A blocking finding needs a concrete correction."
             }
           }
         }

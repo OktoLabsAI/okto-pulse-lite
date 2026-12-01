@@ -141,8 +141,9 @@ def resolve_authored_progress_scope(
     *, board_id: str, spec_id: str, criteria: Sequence[dict], scenarios: Sequence[dict],
     card_scenarios: Mapping[str, Sequence[str]],
     implementation_card_ids: frozenset[str] | None = None,
+    inherited_criterion_owners: Mapping[str, frozenset[str]] | None = None,
 ) -> AuthoredProgressScope:
-    """Use the authored criterion links and both native directions of scenario links."""
+    """Resolve a single criterion owner and expose its planned scenarios to that Task."""
     card_ids = frozenset(card_scenarios)
     active_criteria = acceptance_criterion_obligations(list(criteria))
     criterion_rows = {row["id"]: row for row in criteria}
@@ -151,10 +152,11 @@ def resolve_authored_progress_scope(
     criterion_subjects = {}
     for obligation in active_criteria:
         identity = obligation.binding.obligation_ref.removeprefix("ac:")
-        links = criterion_rows[identity].get("linked_task_ids") or ()
-        criterion_subjects[identity] = ProgressSubject(
-            card_ids.intersection(links), obligation.binding.semantic_sha256,
-        )
+        authored = criterion_rows[identity].get("linked_task_ids") or ()
+        links = card_ids.intersection(authored)
+        if not authored and inherited_criterion_owners is not None:
+            links = inherited_criterion_owners.get(identity, frozenset())
+        criterion_subjects[identity] = ProgressSubject(links, obligation.binding.semantic_sha256)
 
     scenario_cards = {}
     for card_id, scenario_ids in card_scenarios.items():
@@ -174,6 +176,12 @@ def resolve_authored_progress_scope(
             # An unresolved authored reference cannot authorize a fresh result.
             digest = None
         links = card_ids.intersection(row.get("linked_task_ids") or ())
-        scenario_subjects[identity] = ProgressSubject(links.union(scenario_cards.get(identity, ())), digest)
+        owners = links.union(scenario_cards.get(identity, ()))
+        if inherited_criterion_owners is not None:
+            for criterion_id in row.get("linked_criteria") or ():
+                criterion = criterion_subjects.get(criterion_id)
+                if criterion and len(criterion.card_ids) == 1:
+                    owners |= criterion.card_ids
+        scenario_subjects[identity] = ProgressSubject(owners, digest)
 
     return AuthoredProgressScope(card_ids, criterion_subjects, scenario_subjects, implementation_card_ids)

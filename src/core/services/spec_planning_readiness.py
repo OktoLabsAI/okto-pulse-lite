@@ -89,7 +89,7 @@ async def read_planning_link_gaps(cards, spec, board, *, can_read):
 async def require_planning_coverage(cards, spec, board, *, quality_enabled: bool) -> None:
     """Execute the existing predicates in their native order and retain errors."""
     for key, method, _skip, _field in PLANNING_COVERAGE_CHECKS:
-        if key == "acceptance_coverage" and not quality_enabled:
+        if key == "test_card_coverage":
             continue
         await getattr(cards, method)(spec, board)
 
@@ -275,8 +275,8 @@ async def read_spec_planning_readiness(
         if key == "task_requirement_links":
             board_flag = "skip_task_requirement_link_gate_global"
         disabled_reason = None
-        if key == "acceptance_coverage" and not quality_enabled:
-            disabled_reason = quality_disabled_reason
+        if key == "test_card_coverage":
+            disabled_reason = "tests_tracked_in_spec"
         elif board_flag and settings.get(board_flag, False):
             disabled_reason = "disabled_by_board_policy"
         elif skip and getattr(spec, skip, False):

@@ -308,8 +308,9 @@ async def _spec_planning_summary(
     session: AsyncSession, subject: Spec, access: _ValidationCycleAccess,
     current: ValidationCycleResultSummary | None,
 ) -> tuple[SpecPlanningReadiness, SpecValidationSummary]:
-    from core.domain.spec_planning_readiness import build_spec_validation_summary
+    from core.domain.spec_planning_readiness import SpecPlanningComponent, build_spec_validation_summary
     from core.services.spec_planning_readiness import count_effective_planning_exceptions
+    from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
 
     services = build_application_service_catalog(session)
     spec = await services.specs.get_spec(subject.id)
@@ -317,10 +318,36 @@ async def _spec_planning_summary(
     planning = await services.specs.get_planning_readiness(
         spec, board, can_read=access.has, can_act=access.has,
     )
+    status = _value(subject.status)
+    edition = int(subject.edition)
+    current_edition = None if current is None else current.subject_edition
+    current_outcome = None if current is None else current.status
+    if access.has("spec.validation.read"):
+        review = await CommunityLiteProgressStore(session).spec_review(
+            board_id=subject.board_id, spec_id=subject.id, edition=edition,
+        )
+        if review or current_outcome is None:
+            blocking_findings = bool(review and any(entry["severity"] == "blocking" for entry in review["findings"]))
+            reviewed = bool(review and (status in {"validated", "in_progress", "done"} or
+                                        review["spec_revision"] == spec.version) and not blocking_findings)
+            if reviewed:
+                current_edition, current_outcome = edition, "success"
+            review_check = SpecPlanningComponent(
+                "spec_validation", "ready" if reviewed else "blocked", "blocking", True,
+                native_result="spec_review_recorded" if reviewed else None,
+                reason_codes=() if reviewed else ("spec_review_findings_open" if blocking_findings else "spec_review_required",),
+                next_action=None if reviewed else "validate_spec",
+            )
+            planning = SpecPlanningReadiness(tuple(
+                review_check if part.key == "spec_validation" else
+                SpecPlanningComponent("decomposition", "ready", "off", False) if part.key == "decomposition" else
+                SpecPlanningComponent("requirement_lint", "ready", "advisory", True) if part.key == "requirement_lint" else part
+                for part in planning.components
+            ))
     summary = build_spec_validation_summary(
-        planning=planning, edition=int(subject.edition), subject_status=_value(subject.status),
-        current_validation_edition=None if current is None else current.subject_edition,
-        current_validation_outcome=None if current is None else current.status,
+        planning=planning, edition=edition, subject_status=status,
+        current_validation_edition=current_edition,
+        current_validation_outcome=current_outcome,
         exception_count=count_effective_planning_exceptions(
             spec=spec, board=board, planning=planning,
         ),

@@ -202,7 +202,7 @@ async def read_execution_planning(spec, specs, *, can_read):
             "tool": tool, "fields": list(fields),
         }
         pending.append(entry)
-    allocated = sum(bool(scenario["test_card_ids"]) for scenario in scenarios)
+    allocated = sum(scenario["method_plan_complete"] for scenario in scenarios)
     return plan.complete, allocated, len(scenarios), pending
 
 
@@ -223,17 +223,19 @@ _CHECK_NAMES = {
     "planning_snapshot": "Planning revision",
     "requirement_lint": "Requirement Lint",
     "curated_checklist": "Board checklist",
+    "spec_review": "Review the Spec",
     "spec_validation": "Spec assessment",
     "decomposition": "Decomposition",
 }
 _EVIDENCE_FIELDS = {
+    "spec_review": ("validation.findings", "Check whether the plan and tests cover the promised behavior. Submit concrete findings with the item and the correction, or an empty list when the review finds no gaps."),
     "spec_validation": ("validation.assessment", "Score the five dimensions from the Spec and justify each score. Set the recommendation to reflect the evidence."),
     "decomposition": ("validation.decomposition", "Assess the quality of the Task and Test breakdown and justify your recommendation."),
     "curated_checklist": ("validation.checklist", "Answer the configured checklist items and cite evidence for each result."),
 }
 
 
-def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=()):
+def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_findings=()):
     """Use the same repair instructions and scope for the dashboard and MCP."""
     def item(*, identity, kind, check, action, title, instruction, reasons, source=None, label=None,
              tool=None, fields=(), required_profiles=()):
@@ -253,7 +255,14 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=()):
             source=gap["source_ref"], label=repair["source_label"], tool=repair["tool"],
             fields=repair["fields"], required_profiles=repair["required_profiles"],
         ))
-    detailed = set()
+    detailed = {"spec_review"} if review_findings else set()
+    for index, finding in enumerate(review_findings):
+        source = finding.get("source_ref")
+        work.append(item(
+            identity=f"spec_review:{index}", kind="repair", check="spec_review", action="resolve_finding",
+            title=finding["detail"], instruction=finding["remediation"], reasons=("spec_review_finding_open",),
+            source=source, label=_source_labels(spec).get((source["type"], source["id"])) if source else None,
+        ))
     labels = _source_labels(spec) if coverage_gaps else {}
     queued = {(item["action"], item["source_ref"]["type"], item["source_ref"]["id"]) for item in work}
     for check_key, gap in coverage_gaps:
@@ -317,13 +326,6 @@ VALIDATION_ACTIONS = frozenset({
     "complete_curated_checklist", "record_requirement_lint", "submit_spec_evaluation",
     "submit_spec_validation", "resolve_checklist_configuration",
 })
-VALIDATE_SPEC_GUIDANCE = "Use pulse_transition with action=validate to run one report for the Spec's configured checks."
-
-
-def quality_pending(spec_id: str, readiness: dict) -> list[dict]:
-    if any(component["next_action"] in VALIDATION_ACTIONS for component in readiness["components"]):
-        return [planning_item("spec", spec_id, "validate_spec", VALIDATE_SPEC_GUIDANCE, kind="spec_validation")]
-    return []
 
 
 def project_unified_validation_actions(cycle: dict) -> None:

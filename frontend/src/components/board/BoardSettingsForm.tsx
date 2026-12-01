@@ -234,19 +234,9 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
   const [minConfidenceDraft, setMinConfidenceDraft] = useState<string>(String(settings.min_confidence));
   const [minCompletenessDraft, setMinCompletenessDraft] = useState<string>(String(settings.min_completeness));
   const [maxDriftDraft, setMaxDriftDraft] = useState<string>(String(settings.max_drift));
-  const [minSpecConfidenceDraft, setMinSpecConfidenceDraft] = useState<string>(String(settings.min_spec_confidence ?? 70));
-  const [minSpecClarityDraft, setMinSpecClarityDraft] = useState<string>(String(settings.min_spec_clarity ?? 80));
-  const [minSpecAssertivenessDraft, setMinSpecAssertivenessDraft] = useState<string>(String(settings.min_spec_assertiveness ?? 80));
-  const [minSpecDecidabilityDraft, setMinSpecDecidabilityDraft] = useState<string>(String(settings.min_spec_decidability ?? 80));
-  const [maxSpecAmbiguityDraft, setMaxSpecAmbiguityDraft] = useState<string>(String(settings.max_spec_ambiguity ?? 30));
   useEffect(() => { setMinConfidenceDraft(String(settings.min_confidence)); }, [settings.min_confidence]);
   useEffect(() => { setMinCompletenessDraft(String(settings.min_completeness)); }, [settings.min_completeness]);
   useEffect(() => { setMaxDriftDraft(String(settings.max_drift)); }, [settings.max_drift]);
-  useEffect(() => { setMinSpecConfidenceDraft(String(settings.min_spec_confidence ?? 70)); }, [settings.min_spec_confidence]);
-  useEffect(() => { setMinSpecClarityDraft(String(settings.min_spec_clarity ?? 80)); }, [settings.min_spec_clarity]);
-  useEffect(() => { setMinSpecAssertivenessDraft(String(settings.min_spec_assertiveness ?? 80)); }, [settings.min_spec_assertiveness]);
-  useEffect(() => { setMinSpecDecidabilityDraft(String(settings.min_spec_decidability ?? 80)); }, [settings.min_spec_decidability]);
-  useEffect(() => { setMaxSpecAmbiguityDraft(String(settings.max_spec_ambiguity ?? 30)); }, [settings.max_spec_ambiguity]);
 
   const autoDeriveEnabled = settings.auto_derive_spec_resources_enabled ?? false;
   const autoDeriveResourceTypes = settings.auto_derive_spec_resource_types ?? [];
@@ -324,11 +314,6 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
       if (key === 'min_confidence') setMinConfidenceDraft(String(safe));
       if (key === 'min_completeness') setMinCompletenessDraft(String(safe));
       if (key === 'max_drift') setMaxDriftDraft(String(safe));
-      if (key === 'min_spec_confidence') setMinSpecConfidenceDraft(String(safe));
-      if (key === 'min_spec_clarity') setMinSpecClarityDraft(String(safe));
-      if (key === 'min_spec_assertiveness') setMinSpecAssertivenessDraft(String(safe));
-      if (key === 'min_spec_decidability') setMinSpecDecidabilityDraft(String(safe));
-      if (key === 'max_spec_ambiguity') setMaxSpecAmbiguityDraft(String(safe));
       return;
     }
     onChange({ [key]: safe } as Partial<BoardSettings>);
@@ -346,7 +331,7 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
         </SettingRow>
         <div>
           <label className="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">
-            Max test scenarios per card
+            Max scenarios per historical Test Card
           </label>
           <p className="mb-2 text-[10px] leading-4 text-gray-400 dark:text-gray-500">
             Limits how many scenarios a single card can be linked to.
@@ -902,8 +887,8 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
       </SettingsSection>
 
       <SettingsSection
-        title="Spec Validation Gate"
-        description="Spec validation, resource coverage and automatic resource derivation."
+        title="Spec resources"
+        description="Automatic resource derivation."
         icon={<Shield size={12} />}
       >
         <SettingRow label="Auto-derive Spec resources" description="Copy selected resources to new or linked cards.">
@@ -941,148 +926,6 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
           })}
         </div>
 
-        <SettingRow label="Require spec validation" description="Specs must pass Confidence, Clarity, Assertiveness, Decidability and Ambiguity gates before Validated.">
-          <SettingsToggle
-            checked={settings.require_spec_validation ?? true}
-            onChange={() => onChange({ require_spec_validation: !(settings.require_spec_validation ?? true) })}
-            ariaLabel="Require spec validation"
-          />
-        </SettingRow>
-
-        {settings.require_spec_validation && (
-          <div className="space-y-2" data-testid="spec-validation-thresholds">
-            <div
-              className="flex items-center justify-between gap-4"
-              data-testid="bsf-row-min_spec_confidence"
-            >
-              <label
-                htmlFor="bsf-num-min_spec_confidence"
-                className="min-w-0 text-xs font-medium text-gray-500 dark:text-gray-400"
-              >
-                Min Confidence
-              </label>
-              <div className="flex shrink-0 items-center gap-2">
-                <input
-                  id="bsf-num-min_spec_confidence"
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={minSpecConfidenceDraft}
-                  data-testid="bsf-num-min_spec_confidence"
-                  onChange={(e) => setMinSpecConfidenceDraft(e.target.value)}
-                  onBlur={(e) => commitNumericSetting('min_spec_confidence', e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                  className="w-20 rounded border border-gray-300 bg-white px-2 py-1 text-right text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                />
-                <span className="w-8 text-[10px] text-gray-400">/ 100</span>
-              </div>
-            </div>
-            <div
-              className="flex items-center justify-between gap-4"
-              data-testid="bsf-row-min_spec_clarity"
-            >
-              <label
-                htmlFor="bsf-num-min_spec_clarity"
-                className="min-w-0 text-xs font-medium text-gray-500 dark:text-gray-400"
-              >
-                Min Clarity
-              </label>
-              <div className="flex shrink-0 items-center gap-2">
-                <input
-                  id="bsf-num-min_spec_clarity"
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={minSpecClarityDraft}
-                  data-testid="bsf-num-min_spec_clarity"
-                  onChange={(e) => setMinSpecClarityDraft(e.target.value)}
-                  onBlur={(e) => commitNumericSetting('min_spec_clarity', e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                  className="w-20 rounded border border-gray-300 bg-white px-2 py-1 text-right text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                />
-                <span className="w-8 text-[10px] text-gray-400">/ 100</span>
-              </div>
-            </div>
-            <div
-              className="flex items-center justify-between gap-4"
-              data-testid="bsf-row-min_spec_assertiveness"
-            >
-              <label
-                htmlFor="bsf-num-min_spec_assertiveness"
-                className="min-w-0 text-xs font-medium text-gray-500 dark:text-gray-400"
-              >
-                Min Assertiveness
-              </label>
-              <div className="flex shrink-0 items-center gap-2">
-                <input
-                  id="bsf-num-min_spec_assertiveness"
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={minSpecAssertivenessDraft}
-                  data-testid="bsf-num-min_spec_assertiveness"
-                  onChange={(e) => setMinSpecAssertivenessDraft(e.target.value)}
-                  onBlur={(e) => commitNumericSetting('min_spec_assertiveness', e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                  className="w-20 rounded border border-gray-300 bg-white px-2 py-1 text-right text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                />
-                <span className="w-8 text-[10px] text-gray-400">/ 100</span>
-              </div>
-            </div>
-            <div
-              className="flex items-center justify-between gap-4"
-              data-testid="bsf-row-min_spec_decidability"
-            >
-              <label
-                htmlFor="bsf-num-min_spec_decidability"
-                className="min-w-0 text-xs font-medium text-gray-500 dark:text-gray-400"
-              >
-                Min Decidability
-              </label>
-              <div className="flex shrink-0 items-center gap-2">
-                <input
-                  id="bsf-num-min_spec_decidability"
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={minSpecDecidabilityDraft}
-                  data-testid="bsf-num-min_spec_decidability"
-                  onChange={(e) => setMinSpecDecidabilityDraft(e.target.value)}
-                  onBlur={(e) => commitNumericSetting('min_spec_decidability', e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                  className="w-20 rounded border border-gray-300 bg-white px-2 py-1 text-right text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                />
-                <span className="w-8 text-[10px] text-gray-400">/ 100</span>
-              </div>
-            </div>
-            <div
-              className="flex items-center justify-between gap-4"
-              data-testid="bsf-row-max_spec_ambiguity"
-            >
-              <label
-                htmlFor="bsf-num-max_spec_ambiguity"
-                className="min-w-0 text-xs font-medium text-gray-500 dark:text-gray-400"
-              >
-                Max Ambiguity
-              </label>
-              <div className="flex shrink-0 items-center gap-2">
-                <input
-                  id="bsf-num-max_spec_ambiguity"
-                  type="number"
-                  min={0}
-                  max={100}
-                  value={maxSpecAmbiguityDraft}
-                  data-testid="bsf-num-max_spec_ambiguity"
-                  onChange={(e) => setMaxSpecAmbiguityDraft(e.target.value)}
-                  onBlur={(e) => commitNumericSetting('max_spec_ambiguity', e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                  className="w-20 rounded border border-gray-300 bg-white px-2 py-1 text-right text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                />
-                <span className="w-8 text-[10px] text-gray-400">/ 100</span>
-              </div>
-            </div>
-          </div>
-        )}
       </SettingsSection>
 
       <SettingsSection

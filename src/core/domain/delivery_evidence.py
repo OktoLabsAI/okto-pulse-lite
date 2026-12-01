@@ -27,7 +27,7 @@ def require_delivery_entry_card_type(card_type: object, kind: str) -> None:
     allowed = {
         "progress": {"normal", "bug", "test"},
         "implementation": {"normal", "bug"},
-        "test": {"test"},
+        "test": {"normal", "bug", "test"},
     }
     if card_type not in allowed.get(kind, set()):
         raise ValueError("delivery_entry_card_type_invalid")
@@ -276,7 +276,7 @@ def require_test_result_admission(snapshot: DeliveryEvidenceSnapshot, fact: Test
     """
     error = "delivery_current_verified_test_and_implementation_required"
     if (snapshot.complete is not True or fact is None or fact.scope != snapshot.scope
-        or fact.card_type != CardType.TEST or fact.current_verified_run is not True
+        or fact.card_type not in {CardType.NORMAL, CardType.BUG, CardType.TEST} or fact.current_verified_run is not True
         or fact.card_status not in {CardStatus.STARTED, CardStatus.IN_PROGRESS, CardStatus.DONE}
         or fact.result not in {TestScenarioStatus.PASSED, TestScenarioStatus.FAILED}
         or not _text(fact.id, fact.card_id, fact.scenario_id, fact.receipt_id, fact.actor_id)):
@@ -503,7 +503,7 @@ def _evaluate_delivery_facts(
     for item in snapshot.tests:
         valid = (
             item.scope == snapshot.scope
-            and item.card_type == CardType.TEST
+            and item.card_type in {CardType.NORMAL, CardType.BUG, CardType.TEST}
             and delivery_proof_lifecycle_eligible(item.card_status, require_done=require_lifecycle)
             and item.result == TestScenarioStatus.PASSED
             and item.current_verified_run is True

@@ -12,7 +12,8 @@ the same payload.
 
 Call `pulse_next` for the specific Card or Spec before starting work. In
 planning, address the reported missing links and admission gates. Use the
-`source_ref` IDs to open the affected items. For Task links, use
+`source_ref` IDs to open the affected items. On an in-progress Spec,
+`next_work` identifies a Task you can start or continue with its context. For Task links, use
 `pulse_relation_save` with `relation_type=link_task` and select the requirement
 the Task implements. Run scenarios and record results during execution.
 

@@ -90,6 +90,9 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
 
     await _target(board_id, "spec", spec_id, actor, uow, board=board)
     card_id = arguments.get("card_id")
+    if card_id is None and kind == "test":
+        raise LiteToolError("VALIDATION_ERROR", "test_card_creation_retired",
+                            "Create the scenario in the Spec using pulse_scenario_save.")
     patch = dict(arguments["patch"])
     prerequisites = patch.pop("depends_on", None)
     knowledge_propagation = None

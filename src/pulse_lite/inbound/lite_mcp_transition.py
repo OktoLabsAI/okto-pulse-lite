@@ -244,7 +244,8 @@ async def _record_ambiguity(
 
 
 async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork, *,
-                      reuse_current_spec_assessment: bool = False) -> _Target:
+                      reuse_current_spec_assessment: bool = False,
+                      planning_review_completed: bool = False) -> _Target:
     model, command, use_case = _MOVES[target.native_kind]
     identity = target.entity.id
     board_id = target.board.id
@@ -254,6 +255,8 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
         raise LiteToolError("VALIDATION_ERROR", "invalid_move_fields", "The native move payload is invalid.") from exc
     try:
         kwargs = {"reuse_current_spec_assessment": True} if reuse_current_spec_assessment else {}
+        if planning_review_completed:
+            kwargs["planning_review_completed"] = True
         await use_case().execute(command(identity, data, **kwargs), actor=actor, uow=uow, commit_changes=False)
         await uow.prepare_mutation_result()
     except (LifecycleTransitionConflictError, GuidelinePolicyVersionConflict) as exc:

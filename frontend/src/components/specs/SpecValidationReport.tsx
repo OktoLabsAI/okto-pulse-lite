@@ -75,6 +75,15 @@ export function SpecValidationReport({
       {report.remaining_work_count != null && report.remaining_work_count > work.length && <p className="text-xs text-gray-600 dark:text-gray-300">
         Showing {work.length} items. Fix these and check again to see the remaining items.
       </p>}
+      {report.review_findings?.some(finding => finding.severity === 'advisory') && <details className="text-xs">
+        <summary className="cursor-pointer font-semibold">Review observations</summary>
+        <ul className="mt-2 space-y-2">
+          {report.review_findings.filter(finding => finding.severity === 'advisory').map((finding, index) => <li key={index}>
+            <p>{finding.detail}</p>
+            <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>
+          </li>)}
+        </ul>
+      </details>}
       {report.requirement_lint && <details className="text-xs">
         <summary className="cursor-pointer font-semibold">Requirement Lint · {report.requirement_lint.finding_count} advisory findings</summary>
         <ul className="mt-2 space-y-2">

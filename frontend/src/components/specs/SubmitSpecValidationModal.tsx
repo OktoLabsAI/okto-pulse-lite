@@ -24,6 +24,7 @@ import type {
   SpecValidationAssessmentInput,
   SpecValidationChecklistInput,
   SpecValidationReportResult,
+  SpecReviewFinding,
   SpecValidationWorkItem,
   SpecPlanningManifest,
   SpecDecompositionInput,
@@ -200,7 +201,8 @@ export function SubmitSpecValidationModal({
   const [checklistDraft, setChecklistDraft] = useState<Record<string, {
     outcome: SpecValidationChecklistInput['outcome'] | ''; anchor: string; rationale: string;
   }>>({});
-  draftDirty.current ||= Object.keys(checklistDraft).length > 0;
+  const [findingsDraft, setFindingsDraft] = useState<SpecReviewFinding[] | null>(null);
+  draftDirty.current ||= Object.keys(checklistDraft).length > 0 || findingsDraft !== null;
   const report = unifiedResult?.validation_report;
 
   const { dialogRef, onKeyDown } = useDialogFocusTrap(true, undefined, restoreFocusFallback);
@@ -358,19 +360,20 @@ export function SubmitSpecValidationModal({
       : metrics[metric].score > thresholds[metric]
   ));
   const outcomePasses = violations.length === 0 && recommendation === 'approve';
-  const showAssessment = !unified || report?.status === 'needs_input' && report.assessment_required;
-  const checklistItems = report?.status === 'needs_input' ? report.checklist_items : [];
+  const showAssessment = !unified;
+  const showReview = unified && Boolean(report?.review_required || report?.review_findings?.some(f => f.severity === 'blocking'));
+  const findings = findingsDraft ?? report?.review_findings ?? [];
+  const findingsReady = findings.every(f => f.detail.trim() && f.remediation.trim());
+  const checklistItems = report?.checklist_items ?? [];
   const unifiedChecklistReady = checklistItems.every(({ item_id, allow_na }) => {
     const draft = checklistDraft[item_id];
     return draft?.outcome && draft.anchor.trim()
       && (draft.outcome !== 'not_applicable' || allow_na && draft.rationale.trim());
   });
   const canSubmitUnified = (
-    (report?.status === 'needs_input' || report?.next_action === 'conclude_validation')
-    && report.planning_manifest !== null
-    && (!report.assessment_required || justificationsReady && pinpointsReady && recommendation !== null)
-    && (!report.decomposition_required || decompositionReady(decomposition))
-    && unifiedChecklistReady && !basisConflict
+    report?.planning_manifest
+    && (showReview ? findingsReady : report.next_action === 'conclude_validation' || checklistItems.length > 0 && unifiedChecklistReady)
+    && !basisConflict
   );
   const canSubmitLegacy =
     justificationsReady
@@ -417,7 +420,7 @@ export function SubmitSpecValidationModal({
       if (unified && report?.planning_manifest && unifiedResult) {
         const checklist = checklistItems.flatMap(({ item_id }) => {
           const item = checklistDraft[item_id];
-          return item.outcome ? [{
+          return item?.outcome ? [{
             item_id, outcome: item.outcome, anchor: item.anchor.trim(), rationale: item.rationale.trim() || undefined,
           }] : [];
         });
@@ -425,14 +428,14 @@ export function SubmitSpecValidationModal({
           expected_revision: unifiedResult.revision,
           validation: {
             expected_planning_manifest: report.planning_manifest,
-            ...(report.assessment_required ? { assessment } : {}),
-            ...(report.decomposition_required ? { decomposition } : {}),
-            ...(checklist.length ? { checklist } : {}),
+            ...(showReview ? { findings: findings.map(f => ({ ...f, detail: f.detail.trim(), remediation: f.remediation.trim() })) } : {}),
+            ...(unifiedChecklistReady && checklist.length ? { checklist } : {}),
           },
         };
         const result = await api.runSpecValidation(specId, { ...request, request_id: requestKey(request) });
         reportBasis.current = result;
         setUnifiedResult(result);
+        setFindingsDraft(null);
         onValidationChanged?.();
         return;
       }
@@ -506,6 +509,36 @@ export function SubmitSpecValidationModal({
             result={unifiedResult} loading={readinessLoading} submitting={submitting}
             onRefresh={() => setReadinessRefreshKey(value => value + 1)} onOpenItem={onOpenWorkItem}
           />}
+          {showReview && (
+            <section className="space-y-3">
+              <h3 className="font-semibold">Review the Spec</h3>
+              <p className="text-sm">Check that the planned work and tests cover the promised behavior. Add any gaps you find.</p>
+              {findings.map((finding, index) => (
+                <fieldset key={index} className="space-y-2 rounded border p-3">
+                  <legend>Finding {index + 1}</legend>
+                  <label className="block text-sm">Problem
+                    <textarea className="input w-full" value={finding.detail} maxLength={500}
+                      onChange={event => setFindingsDraft(findings.map((f, i) => i === index ? { ...f, detail: event.target.value } : f))} />
+                  </label>
+                  <label className="block text-sm">Correction
+                    <textarea className="input w-full" value={finding.remediation} maxLength={1000}
+                      onChange={event => setFindingsDraft(findings.map((f, i) => i === index ? { ...f, remediation: event.target.value } : f))} />
+                  </label>
+                  <label className="block text-sm">Impact
+                    <select className="input" value={finding.severity}
+                      onChange={event => setFindingsDraft(findings.map((f, i) => i === index ? { ...f, severity: event.target.value as SpecReviewFinding['severity'] } : f))}>
+                      <option value="blocking">Blocks start</option>
+                      <option value="advisory">Advisory</option>
+                    </select>
+                  </label>
+                  <button type="button" className="btn btn-secondary"
+                    onClick={() => setFindingsDraft(findings.filter((_, i) => i !== index))}>Remove finding</button>
+                </fieldset>
+              ))}
+              <button type="button" className="btn btn-secondary" disabled={findings.length >= 25}
+                onClick={() => setFindingsDraft([...findings, { detail: '', remediation: '', severity: 'blocking' }])}>Add finding</button>
+            </section>
+          )}
           {!unified && <section
             className={`rounded-lg border p-3 text-xs ${
               readinessLoading
@@ -835,14 +868,16 @@ export function SubmitSpecValidationModal({
           >
             {unified ? 'Close' : 'Cancel'}
           </button>
-          {(!unified || report?.status === 'needs_input' || report?.next_action === 'conclude_validation') && <button
+          {(!unified || showReview || checklistItems.length > 0 || report?.next_action === 'conclude_validation') && <button
             type="button"
             onClick={() => void handleSubmit()}
             disabled={!canSubmit}
             className="inline-flex items-center gap-1.5 rounded bg-violet-600 px-4 py-1.5 text-sm text-white hover:bg-violet-700 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
             <Check size={14} aria-hidden="true" />
-            {submitting ? 'Submitting…' : 'Conclude planning validation'}
+            {submitting ? 'Submitting…' : unified && (report?.status === 'blocked' ||
+              findings.some(f => f.severity === 'blocking') || showReview && !unifiedChecklistReady)
+              ? 'Save review' : 'Conclude planning validation'}
           </button>}
         </div>
       </div>

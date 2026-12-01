@@ -15,7 +15,7 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetTaskValidationCommand, GetTaskValidationUseCase
 from core.application.use_cases.missing_link_context import GetMissingLinkContextUseCase, MISSING_LINK_CONTEXT_PERMISSIONS
 from core.application.use_cases.mutation_permissions import entity_state
-from core.domain.delivery_inventory import delivery_digest
+from core.domain.delivery_inventory import COLLECTIONS, delivery_digest
 from core.domain.human_validation_cycle import is_current_edition
 from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
@@ -31,7 +31,9 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteM
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, LiteToolError, public_transition_blocker
-from pulse_lite.inbound.lite_mcp_planning import project_unified_validation_actions, quality_pending, read_execution_planning
+from pulse_lite.inbound.lite_mcp_planning import (
+    _PLAN_READ_PERMISSIONS, planning_item, project_unified_validation_actions, read_execution_planning,
+)
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
 
@@ -349,7 +351,7 @@ async def _guide(
     target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
     scope: AuthoredProgressScope | None = None, revision: int | None = None,
     cursor: str | None = None, limit: int | None = 25, include_delivery_gates: bool = False,
-    include_execution_planning: bool = False, planning_readiness: dict | None = None,
+    include_execution_planning: bool = False, include_work: bool = True,
 ) -> dict:
     board_id, entity_id = target.board.id, target.entity.id
     reference = {"type": target.kind, "id": entity_id}
@@ -402,19 +404,19 @@ async def _guide(
                 "id": "spec.in_progress.execution_plan",
                 "enabled": True, "severity": "blocking", "scope": reference, "revision": revision,
                 "evaluation_reason": (
-                    f"{allocated} of {total} planned scenarios have a Test Card. "
+                    f"{allocated} of {total} planned scenarios define a verification method and expected result. "
                     + ("The execution plan is complete." if ready else
                        "Resolve the remaining execution-plan gaps before submitting Spec Validation.")
                 ),
                 "result": "pass" if ready else "fail",
             })
-        if not pending and execution is not None:
-            if planning_readiness is None:
-                planning_readiness = (await uow.services.specs.get_planning_readiness(
-                    target.entity, target.board, can_read=can, can_act=can,
-                )).to_dict()
+        if not pending and validation_report["next_action"] != "read_start_readiness":
             projected_quality = True
-            pending.extend(quality_pending(entity_id, planning_readiness))
+            pending.append(planning_item(
+                "spec", entity_id, "validate_spec",
+                "Review and resolve the items in validation_report.remaining_work.",
+                kind="spec_validation",
+            ))
     structural_pending = bool(planning_links) or any(
         item["kind"] == "execution_plan_gap" for item in pending
     )
@@ -553,6 +555,8 @@ async def _guide(
                     continue
                 payload["related_bug"] = {"type": "bug", "id": bug_id}
                 break
+    if include_work and card_id is not None and target.kind != "test":
+        payload["work"] = await _card_work(target, actor, uow, scope=scope)
     if target.native_kind != "board":
         payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
@@ -766,11 +770,105 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
 
     guide = await _guide(
         target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)),
-        include_execution_planning=True, planning_readiness=details.get("validation_cycle", {}).get("planning_readiness"),
+        include_execution_planning=True,
     )
     if "validation_cycle" in details:
         project_unified_validation_actions(details["validation_cycle"])
+    if target.native_kind == "spec" and target.status == "in_progress":
+        work_blockers = []
+        async for row in uow.lite_progress.spec_work_cards(board_id=target.board.id, spec_id=target.entity.id):
+            if not decide_authorization(actor, PermissionRequirement(
+                "card.entity.read", entity="card", state=row.status.value,
+            )).allowed:
+                continue
+            card = await _target(target.board.id, "card", row.id, actor, uow, board=target.board)
+            card_guide = await _guide(card, actor=actor, uow=uow, include_work=False)
+            actions = card_guide["next_actions"]
+            if "transition:done" in actions:
+                action = "complete"
+            elif "transition:in_progress" in actions:
+                action = {"not_started": "start", "on_hold": "resume", "rejected": "reopen",
+                          "validation": "reopen"}.get(card.status, "continue")
+            elif card.status in {"started", "in_progress"} and (card_guide["pending"] or card_guide["completion"]["state"] == "pending"):
+                action = "continue"
+            else:
+                if len(work_blockers) < 10:
+                    work_blockers.extend(card_guide["pending"][:1])
+                continue
+            work = await _card_work(card, actor, uow)
+            if not work["context_accessible"]:
+                continue
+            if action == "continue":
+                ready, _ = await uow.services.cards.check_dependencies_met(card.entity.id)
+                if not ready:
+                    if len(work_blockers) < 10:
+                        work_blockers.append(planning_item(
+                            card.kind, card.entity.id, "resolve_prerequisites",
+                            "Finish the Task's prerequisites before continuing.", kind="transition_blocked",
+                        ))
+                    continue
+            details["next_work"] = {
+                **work, "action": action, "target": card_guide["target"], "revision": card_guide["revision"],
+                "transition_revision": card_guide["transition_revision"], "pending": card_guide["pending"],
+            }
+            break
+        if "next_work" not in details and work_blockers:
+            details["work_blockers"] = work_blockers[:10]
     return {**guide, **details}
+
+
+async def _card_work(target, actor, uow, *, scope=None):
+    card, spec = target.entity, target.spec
+    dependencies = await uow.services.cards.get_dependencies(card.id)
+    prerequisites = []
+    for dep in dependencies:
+        state = entity_state(dep)
+        if dep.board_id != target.board.id or not decide_authorization(actor, PermissionRequirement(
+            "card.entity.read", entity="card", state=state,
+        )).allowed:
+            continue
+        prerequisites.append({"id": dep.id, "title": dep.title, "status": state})
+    result = {"title": card.title, "description": card.description, "details": card.details,
+              "context_accessible": False, "prerequisites": prerequisites, "requirements": [],
+              "decisions": [], "criteria": [], "scenarios": []}
+    if spec is None:
+        return result
+    if not all(_can_read_spec_planning(actor, entity_state(spec), permission)
+               for permission in _PLAN_READ_PERMISSIONS):
+        return result
+    card_states = await uow.lite_progress.active_card_states(board_id=target.board.id, spec_id=spec.id)
+    if any(not decide_authorization(actor, PermissionRequirement(
+        "card.entity.read", entity="card", state=state.value,
+    )).allowed for state in card_states):
+        return result
+    plan = await uow.services.specs.read_execution_plan(spec)
+    if scope is None:
+        scope = await uow.lite_progress.authored_scope(board_id=target.board.id, spec_id=spec.id)
+    if scope is None:
+        return result
+    result["context_accessible"] = True
+    refs = ({row.binding.obligation_ref for row in plan.inventory.card_obligations(card.id)}
+            if plan.inventory.population_complete else set())
+    for prefix, field in COLLECTIONS:
+        if prefix in {"ac", "decision"}:
+            continue
+        for row in getattr(spec, field, None) or ():
+            if (f"{prefix}:{row['id']}" in refs or
+                    not plan.inventory.population_complete and card.id in (row.get("linked_task_ids") or ())):
+                result["requirements"].append({"kind": field, **{key: row[key] for key in (
+                    "id", "title", "text", "rule", "when", "then", "description",
+                ) if key in row}})
+    for row in spec.decisions or ():
+        obligations = (row.get("verification") or {}).get("obligation_refs") or ()
+        if refs.intersection(obligations) or card.id in (row.get("linked_task_ids") or ()):
+            result["decisions"].append({key: row[key] for key in ("id", "title", "rationale") if key in row})
+    for field, rows, subjects, keys in (
+        ("criteria", spec.acceptance_criteria, scope.criteria, ("id", "text")),
+        ("scenarios", spec.test_scenarios, scope.scenarios, ("id", "title", "given", "when", "then", "verification_method", "linked_criteria")),
+    ):
+        result[field] = [{key: row[key] for key in keys if key in row} for row in rows or ()
+                         if (subject := subjects.get(row["id"])) and card.id in subject.card_ids]
+    return result
 
 
 async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revision: int | None = None) -> int:
@@ -788,6 +886,12 @@ async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revi
         basis["edit_head"] = await uow.lite_progress.discovery_edit_head(
             board_id=target.board.id, kind=target.native_kind, identity=target.entity.id,
         )
+    if target.native_kind == "spec":
+        review = await uow.lite_progress.spec_review(
+            board_id=target.board.id, spec_id=target.entity.id, edition=target.entity.edition,
+        )
+        if review:
+            basis["review_id"] = review["review_id"]
     digest = delivery_digest(basis)
     # Thirteen hex digits keep the opaque revision exact in browser JSON.
     return int(digest[:13], 16) + 1
@@ -817,9 +921,21 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     replay = await store.recall_progress(actor=actor, board_id=board_id, request=request, current_spec_id=current_spec_id)
     if replay is not None:
         original_spec_id, response = replay
+        original_spec = target.spec
         if original_spec_id != current_spec_id:
-            await _target(board_id, "spec", original_spec_id, actor, uow, board=target.board, include_archived=True)
+            original_spec = (await _target(
+                board_id, "spec", original_spec_id, actor, uow, board=target.board, include_archived=True,
+            )).entity
         await require_gate_replay_access(target, response["next"]["gates"], actor, uow)
+        saved_work = response["next"].get("work")
+        if saved_work:
+            if saved_work.get("context_accessible") and not all(
+                _can_read_spec_planning(actor, entity_state(original_spec), permission)
+                for permission in _PLAN_READ_PERMISSIONS
+            ):
+                raise PermissionDeniedError("spec_work_context_read")
+            for dep in saved_work["prerequisites"]:
+                await _target(board_id, "card", dep["id"], actor, uow, board=target.board, include_archived=True)
         return response
     if target.spec is None:
         raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")

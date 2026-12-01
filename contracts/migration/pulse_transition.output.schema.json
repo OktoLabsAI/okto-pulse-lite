@@ -406,8 +406,12 @@
         },
         "planning_manifest": {
           "anyOf": [
-            { "$ref": "#/$defs/SpecPlanningManifest" },
-            { "type": "null" }
+            {
+              "$ref": "#/$defs/SpecPlanningManifest"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "checks": {
@@ -601,6 +605,64 @@
         "remaining_work_count": {
           "type": "integer",
           "minimum": 0
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "review_findings": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "detail",
+              "remediation",
+              "severity"
+            ],
+            "properties": {
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "remediation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "pattern": "\\S"
+              },
+              "severity": {
+                "enum": [
+                  "blocking",
+                  "advisory"
+                ]
+              },
+              "source_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "\\S"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

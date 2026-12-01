@@ -335,7 +335,7 @@ describe('CreateCardModal selective Knowledge integration', () => {
     },
   );
 
-  it('routes standard and test card types through their distinct create leaves', async () => {
+  it('creates only Tasks and Bugs from the board', async () => {
     permissionState.denied = new Set(['card.entity.create']);
     render(
       <CreateCardModal boardId="board-1" initialStatus="not_started" onClose={vi.fn()} />,
@@ -343,7 +343,7 @@ describe('CreateCardModal selective Knowledge integration', () => {
 
     expect(screen.getByRole('button', { name: 'Task' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Bug' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Test' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Test' })).not.toBeInTheDocument();
 
     permissionState.denied = new Set(['card.entity.create_test']);
     const { unmount } = render(
@@ -351,7 +351,7 @@ describe('CreateCardModal selective Knowledge integration', () => {
     );
     const dialogs = screen.getAllByRole('dialog');
     const secondDialog = dialogs.at(-1)!;
-    expect(within(secondDialog).getByRole('button', { name: 'Test' })).toBeDisabled();
+    expect(within(secondDialog).queryByRole('button', { name: 'Test' })).not.toBeInTheDocument();
     expect(within(secondDialog).getByRole('button', { name: 'Task' })).toBeEnabled();
     unmount();
   });

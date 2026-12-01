@@ -366,7 +366,7 @@ class CommunityDeliveryEvidenceStore:
                 if record.payload.get("kind") != "human_submission"
                 if (declaration := DeliveryProgress.model_validate(record.payload["progress"])).material_change != "none"]
 
-    async def _test(self, record, scope, bindings, spec, *, native_run=None):
+    async def _test(self, record, scope, bindings, spec, *, native_run=None, plan=None):
         payload = record.payload
         card = await self._get(Card, payload.get("card_id"))
         if card is None:
@@ -398,12 +398,16 @@ class CommunityDeliveryEvidenceStore:
             current_digest = None
         if native_run.scenario_sha256 != current_digest:
             reasons.append('verification_scenario_contract_changed')
+        assigned = card.card_type == CardType.TEST and scenario["id"] in (card.test_scenario_ids or [])
+        if card.card_type in {CardType.NORMAL, CardType.BUG} and card.spec_id == scope.spec_id:
+            plan = plan or await self._execution_plan(spec)
+            assigned = any(row["scenario_id"] == scenario["id"] and card.id in row["task_ids"]
+                           for row in plan.qualification["scenario_plans"])
         valid = (
             card.board_id == scope.board_id
             and card.spec_id == scope.spec_id
             and not card.archived
-            and card.card_type == CardType.TEST
-            and scenario["id"] in (card.test_scenario_ids or [])
+            and assigned
             and recorded_result in {"passed", "failed"}
             and native_run.outcome == recorded_result
             and native_run.current
@@ -549,7 +553,6 @@ class CommunityDeliveryEvidenceStore:
                 select(Card).where(
                     Card.board_id == board_id,
                     Card.spec_id == spec_id,
-                    Card.card_type == CardType.TEST,
                     Card.status.in_((CardStatus.STARTED, CardStatus.IN_PROGRESS, CardStatus.DONE)),
                     Card.archived.is_(False),
                 )
@@ -557,9 +560,14 @@ class CommunityDeliveryEvidenceStore:
         ).all()
         native = snapshot.effective_context.native_verification if snapshot.effective_context else None
         scenario_names = {s['id']: s.get('title', s['id']) for s in spec.test_scenarios or []}
+        plan = await self._execution_plan(spec)
+        scenario_owners = {
+            row["scenario_id"]: set(row["test_card_ids"]) | set(row["task_ids"])
+            for row in plan.qualification["scenario_plans"]
+        }
         for card in test_cards:
             for run in native.runs if native is not None and native.complete else ():
-                if not run.current or run.scenario_id not in (card.test_scenario_ids or []):
+                if not run.current or card.id not in scenario_owners.get(run.scenario_id, ()):
                     continue
                 candidate = CardRecord(
                     id=card.id + ":" + str(run.accepted_result_id),
@@ -572,7 +580,7 @@ class CommunityDeliveryEvidenceStore:
                         "test_receipt": run.receipt_id,
                     },
                 )
-                fact = await self._test(candidate, scope, (), spec, native_run=run)
+                fact = await self._test(candidate, scope, (), spec, native_run=run, plan=plan)
                 if fact and fact.current_verified_run:
                     candidates.append(
                         {
@@ -855,7 +863,7 @@ class CommunityDeliveryEvidenceStore:
                     reject(record, 'delivery_current_scenario_binding_invalid', bindings)
                     continue
                 try:
-                    fact = await self._test(record, spec_scope, bindings, spec, native_run=run)
+                    fact = await self._test(record, spec_scope, bindings, spec, native_run=run, plan=plan)
                 except (KeyError, TypeError, ValueError):
                     reject(record, 'delivery_test_payload_invalid', bindings)
                     continue
@@ -1431,7 +1439,7 @@ class CommunityDeliveryEvidenceStore:
                 if issue is not None:
                     raise ValueError(issue)
         elif command.kind == "test":
-            fact = await self._test(record, spec_scope, bindings, spec, native_run=selected_run)
+            fact = await self._test(record, spec_scope, bindings, spec, native_run=selected_run, plan=plan)
             # Authenticate and bind the result now; final delivery credit is a
             # separate read predicate and still requires passing + Done.
             candidate = DeliveryEvidenceSnapshot(

@@ -795,21 +795,9 @@ The system enforces traceability:
 
 These checks can be bypassed per-spec (\`skip_test_coverage\`, \`skip_rules_coverage\`, \`skip_trs_coverage\`, \`skip_contract_coverage\`) or globally in board Settings.
 
-### Spec Validation Gate
+### Validate a Spec
 
-Open **Validation** for the overall result of the current edition. **Details** contains the independent assessments and their history. The **Spec validation** guide in this Help explains each result, exceptions and the next step.
-
-When Spec Validation is enabled, evaluate the current edition from **Review** or **Approved** on five dimensions:
-
-| Metric | What it measures |
-|--------|-----------------|
-| **Confidence** (0–100) | How confident is the evaluator in the assessment? |
-| **Clarity** (0–100) | How clearly are the problem, solution and requirements expressed? |
-| **Assertiveness** (0–100) | How direct, measurable and testable are the statements? |
-| **Decidability** (0–100) | How many concrete implementation decisions can be made from the Spec? |
-| **Ambiguity** (0–100) | How many ways can the requirements be interpreted? (lower is better) |
-
-Each score includes a justification and may include metric-tagged pinpoint findings. Thresholds are configurable per board in Settings. These quality scores are one part of planning validation; all other applicable required checks must also be satisfied before the conclusion is accepted.
+Open **Validation** and select **Check pending work**. Review whether the Tasks and the expected test results cover the behavior. Record any findings with the affected item and the correction. The report includes all required checks for the current edition.
 
 ### Export
 
@@ -893,9 +881,7 @@ Additional statuses: \`on_hold\`, \`cancelled\`
 |------|---------|-----------------|
 | **Normal** | Regular implementation task | Subject to Task Validation Gate when enabled |
 | **Bug** | Defect tracking (see Bug Tracking section) | Subject to gate; additional test-first workflow |
-| **Test** | Test implementation task | **Bypasses** the validation gate — moves directly through the kanban |
-
-> Only \`card_type=test\` cards count toward **scenario-coverage**. A normal card with \`test_scenario_ids\` is accepted by the server but does not satisfy coverage. Use \`test\` whenever the intent is scenario coverage.
+Define tests as scenarios in the Spec. Each scenario describes the expected result and keeps its execution history. Tasks surface the scenarios that verify their criteria.
 
 ### Task detail tabs
 
@@ -1205,19 +1191,9 @@ and board binding history. New guidelines provide prose, scope and tags.
 
 Okto Pulse enforces a set of governance rules to maintain quality and traceability throughout the pipeline.
 
-### Spec Validation Gate (review or approved → validated)
+### Spec validation
 
-When \`require_spec_validation\` is enabled in board settings, specs must pass an evaluation before implementation can begin:
-
-| Metric | What it measures | Default |
-|--------|-----------------|---------|
-| **Confidence** | Evaluator confidence in the assessment | ≥ 70 |
-| **Clarity** | Problem, solution and requirements are clear | ≥ 80 |
-| **Assertiveness** | Statements are direct, measurable and testable | ≥ 80 |
-| **Decidability** | Requirements provide concrete decision parameters | ≥ 80 |
-| **Ambiguity** | How many interpretations possible | ≤ 30 |
-
-Every metric requires a justification. Evaluators may attach pinpoint findings tagged with the affected metric. The current lifecycle edition must pass all thresholds to advance.
+Validate the current Spec before starting its Tasks. Use **Check pending work** to review coverage, execution prerequisites and findings in one report.
 
 ### Spec → Done gates
 
@@ -1294,10 +1270,7 @@ When an architecture design review records **findings** against a spec, the spec
 
 ### Spec review and planning validation
 
-Review can include a content preview and feedback on requirements, rules,
-criteria and decisions. When the board enables the Spec Validation Gate, submit
-the planning assessment from **Review** or **Approved**. The author can submit
-it, and the board's deterministic checks still apply.
+Review requirements, rules, criteria, decisions and expected test results through **Check pending work**. Any blocking finding identifies a correction to make before starting.
 
 ### Open Q&A badge
 
@@ -1470,17 +1443,6 @@ These flags bypass specific coverage checks for the entire board:
 | \`min_completeness\` | 80 | Minimum completeness score to pass (0–100) |
 | \`max_drift\` | 50 | Maximum drift score allowed (0–100) |
 
-### Spec Validation Gate thresholds
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| \`require_spec_validation\` | true | Enable the spec validation gate (approved → validated) |
-| \`min_spec_confidence\` | 70 | Minimum evaluator-confidence score |
-| \`min_spec_clarity\` | 80 | Minimum clarity score |
-| \`min_spec_assertiveness\` | 80 | Minimum assertiveness score |
-| \`min_spec_decidability\` | 80 | Minimum decidability score |
-| \`max_spec_ambiguity\` | 30 | Maximum ambiguity score |
-
 ### Other settings
 
 | Setting | Default | Description |
@@ -1573,14 +1535,9 @@ The visible states are:
 - **Passed** — every required item passed for the current edition
 - **Failed** — at least one required item failed
 
-### Relationship with Spec Validation
+### Relationship with Spec validation
 
-The checklist and the score-based Spec Validation Gate are independent and cumulative:
-
-- With \`require_spec_validation=true\`, use the formal Spec Validation submission; a Blocking checklist must also be satisfied.
-- With \`require_spec_validation=false\`, a direct \`approved → validated\` transition is available, but a Blocking checklist still applies.
-
-Turning off the score-based gate does not turn off this checklist. Select the **Off** checklist mode when that separate gate must also be disabled.
+A Board checklist only blocks when the Board explicitly uses **Blocking** mode. Required checklist items and review findings appear in the same validation report. Review findings can be saved while checklist items are pending.
 
 ### Governance and permissions
 

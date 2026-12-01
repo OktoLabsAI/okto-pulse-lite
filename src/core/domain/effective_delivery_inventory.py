@@ -181,6 +181,14 @@ def resolve_effective_delivery_inventory(*, spec, cards, qualification):
         for value in collections[field]
         if isinstance(value, Mapping)
     }
+    criterion_owners = {}
+    for responsibility in responsibilities.rows:
+        if responsibility.blockers:
+            continue
+        for contribution in responsibility.contributions:
+            for criterion_id in contribution.criterion_ids:
+                criterion_owners.setdefault(criterion_id, set()).add(contribution.card_id)
+
     allocated = set()
     rows = []
     try:
@@ -253,6 +261,14 @@ def resolve_effective_delivery_inventory(*, spec, cards, qualification):
                 facts = (direct(obligation.binding, links[0]),)
             elif links:
                 blockers.add("delivery_inventory_allocation_unresolved")
+            elif prefix == "ac":
+                owners = criterion_owners.get(identity, set())
+                if len(owners) == 1:
+                    owner = next(iter(owners))
+                    facts = (direct(obligation.binding, owner, origin="inherited"),)
+                    allocated.add(owner)
+                elif owners:
+                    blockers.add("delivery_inventory_allocation_unresolved")
         if not facts:
             blockers.add("delivery_inventory_work_unassigned")
         rows.append(

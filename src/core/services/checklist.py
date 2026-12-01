@@ -862,7 +862,20 @@ class ChecklistService:
             raise ChecklistNotFoundError("checklist_spec_not_found")
         if not isinstance(snapshot, ChecklistSpecSnapshot):
             raise ChecklistPortContractError("checklist_subject_port_invalid")
-        binding = await self.resolve_edition_binding(subject=snapshot, persistence=persistence)
+        try:
+            binding = await self.resolve_edition_binding(subject=snapshot, persistence=persistence)
+        except ChecklistPortContractError as exc:
+            if exc.code != "checklist_validation_binding_snapshot_missing":
+                raise
+            configured = await persistence.get_binding(
+                board_id=board_id, target_type=ChecklistTargetType.SPEC,
+                phase=ChecklistPhase.SPEC_VALIDATION,
+            )
+            if configured is None:
+                return ChecklistGateDecision(ChecklistMode.OFF, True, "checklist_not_configured")
+            if configured.mode != ChecklistMode.BLOCKING:
+                return ChecklistGateDecision(configured.mode, True, "checklist_not_blocking")
+            raise
         current = await persistence.get_current(
             board_id=board_id,
             spec_id=spec_id,

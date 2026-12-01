@@ -680,7 +680,7 @@ class ListAllowedTransitionsUseCase:
         try:
             require_test_scenario_status_mutable(getattr(spec, "status", None))
         except StatusNotMutableError as exc:
-            if await services.specs._has_executable_test_card_for_scenario(
+            if await services.specs._has_executable_card_for_scenario(
                 spec,
                 scenario.id,
             ):
@@ -820,7 +820,6 @@ class ListAllowedTransitionsUseCase:
         dependency_readiness: Any | None = None,
     ) -> str | None:
         board = await services.boards.get_board(spec.board_id)
-        board_settings = (getattr(board, "settings", None) or {}) if board else {}
         direct_start = spec.status in {SpecStatus.DRAFT, SpecStatus.REVIEW} and target_status == "in_progress"
 
         if target_status in {"validated", "in_progress"}:
@@ -832,9 +831,7 @@ class ListAllowedTransitionsUseCase:
                 return self._exception_reason(exc)
 
         if target_status == "validated" or direct_start:
-            if spec.status in (SpecStatus.DRAFT, SpecStatus.REVIEW, SpecStatus.APPROVED) and board_settings.get(
-                "require_spec_validation", True
-            ):
+            if direct_start:
                 if spec.status == SpecStatus.APPROVED:
                     return (
                         "spec_validation_required: submit the Spec Validation Gate; "
@@ -892,13 +889,6 @@ class ListAllowedTransitionsUseCase:
                     "spec_dependencies_incomplete: "
                     f"{guidance} ({dependency_readiness.blocking_count} blocking)."
                 )
-        if target_status in {"validated", "in_progress"}:
-            verdict = services.specs.spec_decomposition_verdict(spec, board)
-            try:
-                verdict.require_allowed(target=target_status)
-            except ValueError as exc:
-                return self._exception_reason(exc)
-
         if transition_starts_spec_execution(spec.status, target_status):
             try:
                 await services.specs.require_execution_contract_ready(spec)
@@ -949,7 +939,7 @@ class ListAllowedTransitionsUseCase:
             return False, None
 
         direct_test_ids = getattr(card, "linked_test_task_ids", None) or []
-        if not direct_test_ids and await services.cards._has_direct_bug_regression(
+        if await services.cards._has_direct_bug_regression(
             card, require_passed=target == CardStatus.DONE,
         ):
             return True, None
@@ -997,16 +987,13 @@ class ListAllowedTransitionsUseCase:
             if eligible_count == 0:
                 return (
                     True,
-                    "missing_regression_test_task: zero eligible existing "
-                    "scenarios; use Path B to resolve the semantic gap before "
-                    "starting this bug.",
+                    "missing_regression_test_task: define a regression scenario in the Spec "
+                    "with the Bug's acceptance criteria before starting.",
                 )
             return (
                 True,
-                "missing_regression_test_task: create and link a fresh "
-                "regression test card using one of the "
-                f"{eligible_count} eligible existing scenario(s) before "
-                "starting this bug.",
+                "missing_regression_test_task: associate one of the "
+                f"{eligible_count} eligible Spec scenarios with the Bug before advancing.",
             )
 
         all_scenarios = {
@@ -1027,11 +1014,10 @@ class ListAllowedTransitionsUseCase:
                 )
             test_type = getattr(test_card, "card_type", CardType.NORMAL)
             test_type = getattr(test_type, "value", test_type)
-            if test_type != CardType.TEST.value:
+            if test_type not in {CardType.NORMAL.value, CardType.TEST.value}:
                 return (
                     True,
-                    f"regression_test_type_invalid: linked card '{test_id}' "
-                    "is not a test card.",
+                    f"regression_test_type_invalid: link the Task that executes the regression scenario instead of '{test_id}'.",
                 )
             scenario_ids = list(getattr(test_card, "test_scenario_ids", None) or [])
             if not scenario_ids:

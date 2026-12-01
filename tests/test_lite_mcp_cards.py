@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
-from core.domain.enums import SpecStatus
+from core.domain.enums import CardType, SpecStatus
 from core.domain.realm import RealmScope
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
@@ -144,22 +144,27 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 assert spec.test_scenarios[0]["linked_task_ids"] == [task]
             await save("foreign", {"title": "No leak", "depends_on": ["foreign-card"]}, error="NOT_FOUND")
             await save("bad-test", {"title": "Missing scenario"}, kind="test", error="VALIDATION_ERROR")
-            tested = await save("test", {
-                "title": "Verify it", "test_scenario_ids": ["scenario"], "depends_on": [task],
-            }, kind="test")
-            test = tested["card"]["id"]
+            retired = await save("new-test", {"title": "Verify it", "test_scenario_ids": ["scenario"]},
+                                 kind="test", error="VALIDATION_ERROR")
+            assert retired["reason"] == "test_card_creation_retired"
+            test = "legacy-test"
+            async with factory.begin() as session:
+                session.add(Card(id=test, board_id="work", spec_id="spec", title="Verify it", created_by="owner",
+                                 card_type=CardType.TEST, test_scenario_ids=["scenario"]))
+            tested = await save("link-historical-test", {"depends_on": [task]}, kind="test", card_id=test,
+                                expected_revision=(await guide(test, "test"))["revision"])
             assert tested["card"]["test_scenario_ids"] == ["scenario"]
             assert tested["blockers"] == [item for item in (await guide(test, "test"))["pending"] if item["blocking"]]
             before_limit_edit = (await rest.get(f"/cards/{test}")).json()
             over_limit = {"test_scenario_ids": ["scenario", "additional"]}
-            rejected_create = await save(
-                "above-board-limit", {"title": "Over-limit Test", **over_limit}, kind="test", error="POLICY_BLOCKED",
+            await save(
+                "above-board-limit", {"title": "Over-limit Test", **over_limit}, kind="test", error="VALIDATION_ERROR",
             )
             rejected_edit = await save(
                 "edit-above-board-limit", over_limit, kind="test", card_id=test,
                 expected_revision=tested["revision"], error="POLICY_BLOCKED",
             )
-            assert rejected_create == rejected_edit == {
+            assert rejected_edit == {
                 "reason": "max_scenarios_per_card_exceeded",
                 "facts": {"provided_count": 2, "max_scenarios_per_card": 1},
                 "remediation": "Create separate test cards and keep each one within the board limit.",
@@ -185,15 +190,12 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 "expected_behavior": "Status persists", "observed_behavior": "Status reset",
                 "steps_to_reproduce": "Open the saved record", "action_plan": "Read the stored status",
             }
-            regression = await save("regression", {
-                "title": "Verify the repair", "test_scenario_ids": ["scenario"],
-            }, kind="test")
             bug_patch = {
                 "title": "Fix saved status", "description": "Retain it between sessions", "details": "Update the reader",
                 "priority": "critical", "assignee_id": "owner", "labels": ["repair"],
                 "test_scenario_ids": ["scenario"], "severity": "minor", "expected_behavior": "Status stays saved",
                 "observed_behavior": "Status was cleared", "steps_to_reproduce": "Reopen the saved record",
-                "action_plan": "Restore the persisted value", "linked_test_task_ids": [regression["card"]["id"]],
+                "action_plan": "Restore the persisted value", "linked_test_task_ids": [test],
             }
             edited_bug = await save(
                 "bug-edit", bug_patch, kind="bug", card_id=bug["card"]["id"], expected_revision=bug["revision"],

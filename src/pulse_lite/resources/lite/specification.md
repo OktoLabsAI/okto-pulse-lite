@@ -33,21 +33,21 @@ You can also refresh this report with `pulse_transition`, `action=validate`,
 the Board and Spec IDs, and no `validation` payload. A preview takes no revision
 or request ID.
 
-- For each `repair`, follow its instruction for the referenced item. Use
-  the listed tool and fields. When a verification profile lacks a path, link
-  a criterion of that profile to the requirement and link the scenario that
-  exercises that criterion. Keep valid links and record execution results
-  only after running the tests.
-- For `configuration` or `access`, relay the specific item to the Board
-  administrator while continuing independent repairs. A missing checklist
-  binding is a Board setting. Requirement Lint runs automatically and its
+- Fix each reported item where it is authored. Link the responsible Task once
+  to the requirement. When the ownership is unique, its criteria inherit that
+  Task and the Task sees their Spec scenarios. Declare a split or override when
+  several Tasks implement different parts.
+- Compare the promised behavior with the planned work and expected test results.
+  Submit `validation.findings` through `pulse_transition` with `action=validate`.
+  Give each finding a problem, a concrete correction, severity and a source
+  reference when available. Use an empty list after a review that finds no gaps.
+  Recheck the actual work after resolving a blocking finding.
+- Any mandatory checklist items appear in the same report. The Board controls
+  whether the checklist blocks. Requirement Lint runs automatically and its
   findings are advisory.
-- When the report says `needs_input`, send the requested `evidence` fields
-  together through `pulse_transition` with `action=validate`.
-  Use the report's `transition_revision` as `expected_revision`, send its
-  `planning_manifest` as `validation.expected_planning_manifest`, and use a new
-  `request_id`. Give evidence-based scores and reasons, including any negative
-  conclusions. When a check failed, address the reason named in the report.
+- When submitting, use `transition_revision` as `expected_revision`, the
+  current `planning_manifest` as `validation.expected_planning_manifest`, and a
+  new `request_id`. After the Spec starts, call `pulse_next` on it for `next_work`.
 
 Coverage percentages describe authored links. The active Board policy,
 applicability and validation results determine which items prevent conclusion.

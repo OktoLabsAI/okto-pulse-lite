@@ -37,7 +37,8 @@ async def current_coverage_basis(context, *, amendment, task_id: str,
     if (task is None or spec is None
             or task.board_id != amendment.board_id or spec.board_id != amendment.board_id
             or getattr(task.status, "value", task.status) != "done"
-            or getattr(task.card_type, "value", task.card_type) != "test"
+            or getattr(task.card_type, "value", task.card_type) not in {"normal", "test"}
+            or (getattr(task.card_type, "value", task.card_type) == "normal" and task.spec_id != spec.id)
             or getattr(task, "archived", False)
             or scenario_id not in (task.test_scenario_ids or ())):
         return None

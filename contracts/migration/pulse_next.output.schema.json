@@ -19,17 +19,28 @@
           "maxLength": 255
         },
         "phase": {
-          "enum": ["planning", "execution", "closed"]
+          "enum": [
+            "planning",
+            "execution",
+            "closed"
+          ]
         },
         "completion": {
           "type": "object",
           "properties": {
             "state": {
-              "enum": ["pending", "ready", "confirmed", "cancelled"]
+              "enum": [
+                "pending",
+                "ready",
+                "confirmed",
+                "cancelled"
+              ]
             }
           },
           "additionalProperties": false,
-          "required": ["state"]
+          "required": [
+            "state"
+          ]
         },
         "policy": {
           "$ref": "#/$defs/BoardSettings"
@@ -142,6 +153,154 @@
         },
         "task_validation": {
           "$ref": "#/$defs/TaskValidationResponse"
+        },
+        "work": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "details": {},
+            "prerequisites": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "decisions": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "action": {
+              "enum": [
+                "start",
+                "resume",
+                "reopen",
+                "continue",
+                "complete"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/LiteEntityReference"
+            },
+            "revision": {
+              "type": "integer"
+            },
+            "transition_revision": {
+              "type": "integer"
+            },
+            "pending": {
+              "type": "array"
+            },
+            "context_accessible": {
+              "type": "boolean"
+            }
+          },
+          "description": "Prerequisites, requirements, decisions and expected results for this Task."
+        },
+        "next_work": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "details": {},
+            "prerequisites": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "decisions": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "action": {
+              "enum": [
+                "start",
+                "resume",
+                "reopen",
+                "continue",
+                "complete"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/LiteEntityReference"
+            },
+            "revision": {
+              "type": "integer"
+            },
+            "transition_revision": {
+              "type": "integer"
+            },
+            "pending": {
+              "type": "array"
+            },
+            "context_accessible": {
+              "type": "boolean"
+            }
+          },
+          "description": "The current or next startable Task in an in-progress Spec, with the action and context needed to execute it."
+        },
+        "work_blockers": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object"
+          },
+          "description": "Why candidate Tasks cannot start when there is no executable work in the current search."
         }
       },
       "additionalProperties": false,
@@ -221,8 +380,12 @@
         },
         "planning_manifest": {
           "anyOf": [
-            { "$ref": "#/$defs/SpecPlanningManifest" },
-            { "type": "null" }
+            {
+              "$ref": "#/$defs/SpecPlanningManifest"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "checks": {
@@ -416,6 +579,64 @@
         "remaining_work_count": {
           "type": "integer",
           "minimum": 0
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "review_findings": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "detail",
+              "remediation",
+              "severity"
+            ],
+            "properties": {
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "remediation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "pattern": "\\S"
+              },
+              "severity": {
+                "enum": [
+                  "blocking",
+                  "advisory"
+                ]
+              },
+              "source_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "\\S"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

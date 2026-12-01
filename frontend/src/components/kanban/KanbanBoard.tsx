@@ -73,8 +73,7 @@ interface KanbanBoardProps {
   refreshKey?: number;
 }
 
-const CARD_TYPE_FILTERS: KanbanCardFilterType[] = ['task', 'test', 'bug'];
-const REJECTED_CARD_TYPE_FILTERS: KanbanCardFilterType[] = ['task', 'bug'];
+const CARD_TYPE_FILTERS: KanbanCardFilterType[] = ['task', 'bug'];
 const KANBAN_COLUMN_LIMIT = 10;
 
 type CardTypeFiltersByStatus = Record<CardStatus, Set<KanbanCardFilterType>>;
@@ -101,10 +100,8 @@ function apiCardType(type: KanbanCardFilterType): CardType {
   return type === 'task' ? 'normal' : type;
 }
 
-function availableCardTypes(status: CardStatus): KanbanCardFilterType[] {
-  return status === 'rejected'
-    ? REJECTED_CARD_TYPE_FILTERS
-    : CARD_TYPE_FILTERS;
+function availableCardTypes(_status: CardStatus): KanbanCardFilterType[] {
+  return CARD_TYPE_FILTERS;
 }
 
 function createDefaultCardTypeFilters(): CardTypeFiltersByStatus {
@@ -201,8 +198,7 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
   const [viewAllContextKey, setViewAllContextKey] = useState<string | null>(null);
   const specDropdownRef = useRef<HTMLDivElement>(null);
   const hasPermission = permissions.has;
-  const canCreateCard = hasPermission('card.entity.create')
-    || hasPermission('card.entity.create_test');
+  const canCreateCard = hasPermission('card.entity.create');
   const canMoveCard = useCallback((
     sourceStatus: CardStatus,
     targetStatus: CardStatus,
@@ -331,11 +327,7 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
     for (const status of CARD_STATUSES) {
       const available = availableCardTypes(status);
       const active = cardTypeFilters[status] ?? new Set(available);
-      // Rejected is explicitly restricted to Tasks and Bugs so a malformed
-      // legacy Test Card can never acquire a Rejected UI affordance.
-      if (status === 'rejected' || active.size < available.length) {
-        cardTypesByStatus[status] = [...active].map(apiCardType);
-      }
+      cardTypesByStatus[status] = [...active].map(apiCardType);
     }
     return {
       perColumnLimit: KANBAN_COLUMN_LIMIT,

@@ -101,7 +101,7 @@ Para qualquer `MODIFY`, produzir um `before/after` de schema, regras, telas afet
 | R03 | Recibos formais, assinaturas e reservas de papéis | Manter revisão/histórico, idempotência e audit trail técnico. |
 | R04 | RBAC complexo de agentes, equipes, grants e presets | Não eliminar entidade de board, configurações, dados nem operações humanas. |
 | R05 | Coletores **obrigatórios** de evidência formal e emissores de recibo | Resultados, cenários, comandos/arquivos opcionais continuam registráveis; não apagar testes/evidências visuais. |
-| R06 | Test Cards como **etapa obrigatória** do processo | **Não remover cards do tipo Test nem cenários nem validação na UI** sem aprovação explícita; apenas retirar a exigência universal. |
+| R06 | Test Cards independentes | Decisão posterior do produto. Criar e executar testes como cenários da Spec. Preservar os Test Cards existentes para consulta e a rastreabilidade dos resultados. |
 | R07 | Publicação de Core e Community como dois pacotes/distribuições Lite | Código incorporado ao monorepo, sem duas wheels ou path dependency. |
 | R08 | Exposição MCP de centenas de operações antigas | Substituir por catálogo Lite, **não eliminar seus serviços internos ou funções UI**. |
 
@@ -305,7 +305,7 @@ Estes **68 aceites iniciais não são inventário exaustivo do produto**: o Code
 - Devolver um `project_summary` sem guidelines/gates/resources efetivos e chamar isso de contexto: **proibido**.
 - Trocar diagram/lineage React Flow por lista de IDs: **proibido**.
 - Encolher painel Settings porque auth/RBAC desapareceu: **proibido** (retirar apenas controles de RBAC).
-- Remover `Test` como entidade porque Test Card deixa de ser mandatário: **proibido**.
+- Preservar os registros históricos de `Test`. O planejamento e a execução novos usam os cenários da Spec.
 - Excluir KG/Analytics por serem “avançados” sem marca REMOVE: **proibido**.
 - Reimplementar modal visualmente parecido, mas sem keyboard/help/history: **proibido**.
 - Assumir que ferramenta MCP de nome preservado mantém semântica: **proibido** sem schema crosswalk.

@@ -3480,11 +3480,19 @@ export interface SpecValidationChecklistInput {
   rationale?: string;
 }
 
+export interface SpecReviewFinding {
+  detail: string;
+  remediation: string;
+  severity: 'blocking' | 'advisory';
+  source_ref?: { type: string; id: string };
+}
+
 export interface SpecValidationReportRequest {
   request_id: string;
   expected_revision?: number;
   validation?: {
     expected_planning_manifest: SpecPlanningManifest;
+    findings?: SpecReviewFinding[];
     assessment?: SpecValidationAssessmentInput;
     decomposition?: SpecDecompositionInput;
     checklist?: SpecValidationChecklistInput[];
@@ -3524,6 +3532,8 @@ export interface SpecValidationReportResult {
     remaining_work_count?: number;
     assessment_required: boolean;
     decomposition_required: boolean;
+    review_required?: boolean;
+    review_findings?: SpecReviewFinding[];
     checklist_items: { item_id: string; title: string; description: string; allow_na: boolean }[];
     requirement_lint?: {
       evaluated_rule_count: number;

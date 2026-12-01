@@ -310,13 +310,13 @@ function CoverageConfirmation({
       <legend className="px-1 font-semibold">Regression evidence</legend>
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="flex min-w-0 flex-col gap-1">
-          Regression Test Card
+          Task that ran the regression
           <select
             value={selectedTask}
             onChange={(event) => setTestTaskId(event.target.value)}
             className="rounded border border-gray-300 bg-transparent p-1 dark:border-gray-600"
           >
-            <option value="">Select a Test Card</option>
+            <option value="">Select a Task</option>
             {testTaskIds.map((id) => <option key={id} value={id}>{id}</option>)}
           </select>
         </label>

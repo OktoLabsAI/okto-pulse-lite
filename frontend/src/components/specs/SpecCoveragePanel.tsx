@@ -16,7 +16,6 @@ import type { CoverageGraphMode, CoverageSection, SpecCoverageResponse } from '.
 const dimensions: [string, string, string, CoverageSection][] = [
   ['Acceptance criteria → scenarios', 'ac_covered', 'ac_total', 'tests'],
   ['Functional requirements → rules', 'fr_covered', 'fr_total', 'rules'],
-  ['Scenarios → Test Cards', 'scenarios_linked', 'scenarios_total', 'tests'],
   ['Rules → Cards', 'brs_linked', 'brs_total', 'rules'],
   ['API contracts → Cards', 'contracts_linked', 'contracts_total', 'contracts'],
   ['Technical requirements → Cards', 'trs_linked', 'trs_total', 'trs'],

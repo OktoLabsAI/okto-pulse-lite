@@ -236,7 +236,13 @@ def resolve_implementation_responsibility(
             blockers[key].add("implementation_plan_invalid")
             continue
         if plan is None:
-            if key[0] != "business_rule" or links:
+            owners = set(links)
+            if len(owners) == 1 and owners <= eligible.keys():
+                owner = next(iter(owners))
+                fact = bind(key, owner, "direct", "whole_requirement", row_criteria[key], None)
+                if fact:
+                    facts[key].append(fact)
+            elif key[0] != "business_rule" or links:
                 blockers[key].add("implementation_plan_required")
             continue
         allocated = {item.card_id for item in plan.contributions}

@@ -32,6 +32,12 @@ def resolve_spec_execution_plan(*, spec, cards, admitted_methods):
         spec_id=spec.id,
         collections={field: getattr(spec, field, None) for _, field in COLLECTIONS},
     )
+    inventory = resolve_effective_delivery_inventory(spec=spec, cards=cards, qualification=qualification)
+    criterion_tasks = {
+        row.binding.obligation_ref.removeprefix("ac:"): row.required_contributions[0].card_id
+        for row in inventory.rows
+        if row.family == "ac" and not row.blockers and len(row.required_contributions) == 1
+    }
     qualification = resolve_verification_plan(
         qualification=qualification,
         board_id=spec.board_id,
@@ -40,13 +46,9 @@ def resolve_spec_execution_plan(*, spec, cards, admitted_methods):
         criteria=getattr(spec, "acceptance_criteria", None),
         cards=cards,
         admitted_methods=admitted_methods,
+        criterion_tasks=criterion_tasks,
     )
-    return SpecExecutionPlan(
-        qualification,
-        resolve_effective_delivery_inventory(
-            spec=spec, cards=cards, qualification=qualification
-        ),
-    )
+    return SpecExecutionPlan(qualification, inventory)
 
 
 def card_verification_plan(plan: SpecExecutionPlan | None, card_id: str) -> dict:
@@ -63,7 +65,7 @@ def card_verification_plan(plan: SpecExecutionPlan | None, card_id: str) -> dict
         for contribution in row.contributions:
             if contribution.card_id == card_id:
                 criteria.update(contribution.criterion_ids)
-        if row.family == "ac" and card_id in row.declared_card_ids:
+        if row.family == "ac" and any(fact.card_id == card_id for fact in row.contributions):
             criteria.add(row.binding.obligation_ref.removeprefix("ac:"))
     scenarios = {}
     for requirement in plan.qualification["requirements"]:

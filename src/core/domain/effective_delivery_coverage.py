@@ -411,7 +411,8 @@ def evaluate_effective_delivery_coverage(
                 or any(type(key) is not str or not key for key in row.criterion_ids)
                 or len(set(row.criterion_ids)) != len(row.criterion_ids)
                 or type(row.test_card_ids) is not tuple
-                or any(type(key) is not str or not key for key in row.test_card_ids)
+                or type(row.task_ids) is not tuple
+                or any(type(key) is not str or not key for key in (*row.test_card_ids, *row.task_ids))
                 or len(set(row.test_card_ids)) != len(row.test_card_ids)
                 or type(row.complete) is not bool):
                 scenarios_known = False
@@ -425,7 +426,7 @@ def evaluate_effective_delivery_coverage(
         if any(contribution_verification_criteria(row, contribution)
                for row in inventory.rows for contribution in row.contributions):
             blockers.add('delivery_verification_scenario_population_unavailable')
-    elif sum(len(row.criterion_ids) + len(row.test_card_ids) for row in required_scenarios) > 20000:
+    elif sum(len(row.criterion_ids) + len(row.test_card_ids) + len(row.task_ids) for row in required_scenarios) > 20000:
         return EffectiveDeliveryCoverage((), ('delivery_effective_resolution_limit',), ())
     if any(row.passing_criterion_ids is not None and type(row.passing_criterion_ids) is not tuple for row in tests):
         return EffectiveDeliveryCoverage((), ('delivery_scoped_population_mismatch',), ())
@@ -693,7 +694,7 @@ def evaluate_effective_delivery_coverage(
                 if criteria:
                     if (scenario is None or not scenario.complete
                         or scenario.method != test.verification_method
-                        or fact.card_id not in scenario.test_card_ids):
+                        or fact.card_id not in (*scenario.test_card_ids, *scenario.task_ids)):
                         continue
                     covered.intersection_update(scenario.criterion_ids)
                 if passing is not None and not criteria and fact.result != TestScenarioStatus.PASSED:

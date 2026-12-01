@@ -14,6 +14,9 @@ from sqlalchemy.orm import aliased
 from core.application.lite_scope_progress import AuthoredProgressScope, ProgressObservation, resolve_authored_progress_scope
 from core.application.use_cases.base import ActorContext
 from core.domain.delivery_inventory import delivery_digest
+from core.domain.implementation_responsibility import resolve_implementation_responsibility
+from core.domain.requirement_verification_resolution import resolve_requirement_verification
+from core.domain.requirement_verification import VERIFICATION_REQUIREMENT_FIELDS
 from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import (
@@ -288,7 +291,8 @@ class CommunityLiteProgressStore:
     ) -> AuthoredProgressScope | None:
         spec = (
             await self.session.execute(
-                select(Spec.acceptance_criteria, Spec.test_scenarios).where(
+                select(Spec.acceptance_criteria, Spec.test_scenarios,
+                       *(getattr(Spec, name) for name in VERIFICATION_REQUIREMENT_FIELDS.values())).where(
                     Spec.board_id == board_id, Spec.id == spec_id, Spec.archived.is_(False),
                 )
             )
@@ -296,18 +300,34 @@ class CommunityLiteProgressStore:
         if spec is None:
             return None
         cards = (await self.session.execute(
-            select(Card.id, Card.test_scenario_ids, Card.card_type).where(*self._active_cards(board_id, spec_id))
+            select(Card.id, Card.test_scenario_ids, Card.card_type, Card.status).where(*self._active_cards(board_id, spec_id))
         )).all()
         corrections = await self.corrective_links(board_id=board_id, spec_id=spec_id) if include_corrections else []
         return self._build_scope(board_id, spec_id, spec, cards, corrections)
 
     @staticmethod
     def _build_scope(board_id: str, spec_id: str, spec, cards, corrections) -> AuthoredProgressScope:
+        collections = {name: getattr(spec, name, None) or [] for name in VERIFICATION_REQUIREMENT_FIELDS.values()}
+        collections["acceptance_criteria"] = spec.acceptance_criteria or []
+        responsibility = resolve_implementation_responsibility(
+            board_id=board_id, spec_id=spec_id, collections=collections,
+            qualification=resolve_requirement_verification(spec_id=spec_id, collections=collections),
+            cards=[{"id": row.id, "card_type": row.card_type.value, "status": row.status.value,
+                    "board_id": board_id, "spec_id": spec_id, "archived": False} for row in cards],
+        )
+        criterion_owners = defaultdict(set)
+        if responsibility.population_complete:
+            for row in responsibility.rows:
+                if not row.blockers:
+                    for contribution in row.contributions:
+                        for criterion_id in contribution.criterion_ids:
+                            criterion_owners[criterion_id].add(contribution.card_id)
         scope = resolve_authored_progress_scope(
             board_id=board_id,
             spec_id=spec_id,
             criteria=spec.acceptance_criteria or [],
             scenarios=spec.test_scenarios or [],
+            inherited_criterion_owners={key: frozenset(value) for key, value in criterion_owners.items()},
             card_scenarios={row.id: row.test_scenario_ids or [] for row in cards},
             implementation_card_ids=frozenset(
                 row.id for row in cards if row.card_type != CardType.TEST
@@ -334,6 +354,7 @@ class CommunityLiteProgressStore:
         specs = select(
             Spec.id, Spec.title, Spec.version, Spec.status, Spec.skip_delivery_evidence,
             Spec.acceptance_criteria, Spec.test_scenarios,
+            *(getattr(Spec, name) for name in VERIFICATION_REQUIREMENT_FIELDS.values()),
         ).where(
             Spec.board_id == board_id, Spec.archived.is_(False), Spec.status != SpecStatus.CANCELLED,
         ).order_by(Spec.id).limit(_PROGRESS_BATCH_SIZE)
@@ -377,6 +398,41 @@ class CommunityLiteProgressStore:
             if len(batch) < _PROGRESS_BATCH_SIZE:
                 break
             after = batch[-1].id
+
+    async def spec_work_cards(self, *, board_id: str, spec_id: str):
+        query = select(Card.id, Card.status).where(
+            *self._active_cards(board_id, spec_id),
+            Card.card_type != CardType.TEST, Card.status != CardStatus.DONE,
+        ).order_by(
+            case((Card.status.in_((CardStatus.STARTED, CardStatus.IN_PROGRESS, CardStatus.VALIDATION)), 0), else_=1),
+            case((Card.priority == "critical", 0), (Card.priority == "very_high", 1),
+                 (Card.priority == "high", 2), (Card.priority == "medium", 3),
+                 (Card.priority == "low", 4), else_=5),
+            Card.position, Card.id,
+        ).limit(_PROGRESS_BATCH_SIZE)
+        offset = 0
+        while True:
+            rows = (await self.session.execute(query.offset(offset))).all()
+            for row in rows:
+                yield row
+            if len(rows) < _PROGRESS_BATCH_SIZE:
+                break
+            offset += len(rows)
+
+    async def spec_review(self, *, board_id: str, spec_id: str, edition: int) -> dict | None:
+        return await self.session.scalar(
+            select(LiteMutationReceiptRow.response).where(
+                LiteMutationReceiptRow.board_id == board_id,
+                LiteMutationReceiptRow.operation == "spec_review",
+                LiteMutationReceiptRow.response["spec_id"].as_string() == spec_id,
+                LiteMutationReceiptRow.response["edition"].as_integer() == edition,
+            ).order_by(LiteMutationReceiptRow.created_at.desc(), LiteMutationReceiptRow.request_id.desc()).limit(1)
+        )
+
+    def record_spec_review(self, *, actor: ActorContext, board_id: str, details: dict) -> None:
+        review_id = str(uuid4())
+        self.remember(actor=actor, board_id=board_id, operation="spec_review", request_id=review_id,
+                      request_digest=delivery_digest(details), response={**details, "review_id": review_id})
 
     async def corrective_links(self, *, board_id: str, spec_id: str) -> list[LiteCorrectiveLinkRow]:
         return list(await self.session.scalars(

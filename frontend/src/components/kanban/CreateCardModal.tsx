@@ -8,7 +8,7 @@ import { X, Bug } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { v4 as uuidv4 } from 'uuid';
 import { useDashboardApi } from '@/services/api';
-import { useDashboardStore, useColumns, useCurrentBoard } from '@/store/dashboard';
+import { useDashboardStore, useColumns } from '@/store/dashboard';
 import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -47,12 +47,7 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
   const permissions = usePermissions(boardId);
   const { addCardToColumn } = useDashboardStore();
   const columns = useColumns();
-  const currentBoard = useCurrentBoard();
   const formId = useId();
-  const configuredLimit = currentBoard?.id === boardId
-    ? Math.trunc(currentBoard.settings?.max_scenarios_per_card ?? 3)
-    : 3;
-  const scenarioLimit = Number.isFinite(configuredLimit) ? Math.max(1, configuredLimit) : 3;
 
   // All board cards for origin task selection
   const allBoardCards = useMemo(() => Object.values(columns).flat(), [columns]);
@@ -90,21 +85,8 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
   // Card type
   const [cardType, setCardType] = useState<CardType>('normal');
   const canCreateStandardCard = permissions.has('card.entity.create');
-  const canCreateTestCard = permissions.has('card.entity.create_test');
   const canReadBoardAgents = permissions.has('agent.board_access.read');
-  const canCreateSelectedType = cardType === 'test'
-    ? canCreateTestCard
-    : canCreateStandardCard;
-
-  useEffect(() => {
-    if (canCreateSelectedType) return;
-    if (canCreateStandardCard) setCardType('normal');
-    else if (canCreateTestCard) setCardType('test');
-  }, [canCreateSelectedType, canCreateStandardCard, canCreateTestCard]);
-
-  // Test fields
-  const [testScenarios, setTestScenarios] = useState<{ id: string; title: string; status: string }[]>([]);
-  const [selectedScenarioIds, setSelectedScenarioIds] = useState<string[]>([]);
+  const canCreateSelectedType = canCreateStandardCard;
 
   // Bug fields
   const [originTaskId, setOriginTaskId] = useState('');
@@ -187,21 +169,6 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
     };
   }, [boardId, selectedSpecId, knowledgeReload]);
 
-  // Load test scenarios when spec changes and card type is test
-  useEffect(() => {
-    if (cardType === 'test' && selectedSpecId) {
-      api.getSpec(selectedSpecId).then((spec) => {
-        const scenarios = (spec.test_scenarios || []).map((s: any) => ({
-          id: s.id, title: s.title, status: s.status,
-        }));
-        setTestScenarios(scenarios);
-      }).catch(() => setTestScenarios([]));
-    } else {
-      setTestScenarios([]);
-      setSelectedScenarioIds([]);
-    }
-  }, [cardType, selectedSpecId]);
-
   // When card type changes to bug, auto-select spec from origin task
   useEffect(() => {
     if (cardType === 'bug' && originTaskId) {
@@ -216,11 +183,7 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
     e.preventDefault();
 
     if (!canCreateSelectedType) {
-      toast.error(`Missing permission: ${
-        cardType === 'test'
-          ? 'card.entity.create_test'
-          : 'card.entity.create'
-      }`);
+      toast.error('Missing permission: card.entity.create');
       return;
     }
 
@@ -236,14 +199,6 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
     }
     if (!selectedSpecId) {
       toast.error('A spec must be selected');
-      return;
-    }
-    if (cardType === 'test' && selectedScenarioIds.length === 0) {
-      toast.error('Select at least one test scenario');
-      return;
-    }
-    if (cardType === 'test' && selectedScenarioIds.length > scenarioLimit) {
-      toast.error(`Max ${scenarioLimit} scenarios per card`);
       return;
     }
     if (cardType === 'bug') {
@@ -285,10 +240,6 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
         ),
         // Card type
         ...(cardType !== 'normal' ? { card_type: cardType } : {}),
-        // Test fields
-        ...(cardType === 'test' ? {
-          test_scenario_ids: selectedScenarioIds,
-        } : {}),
         // Bug fields
         ...(cardType === 'bug' ? {
           origin_task_id: originTaskId,
@@ -402,20 +353,6 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                 </button>
                 <button
                   type="button"
-                  onClick={() => setCardType('test')}
-                  aria-pressed={cardType === 'test'}
-                  disabled={!canCreateTestCard}
-                  title={canCreateTestCard ? 'Create a test card' : 'Missing permission: card.entity.create_test'}
-                  className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium border transition-colors ${
-                    cardType === 'test'
-                      ? 'bg-purple-50 border-purple-300 text-purple-700 dark:bg-purple-900/30 dark:border-purple-600 dark:text-purple-300'
-                      : 'bg-white border-gray-300 text-gray-600 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'
-                  } disabled:cursor-not-allowed disabled:opacity-40`}
-                >
-                  Test
-                </button>
-                <button
-                  type="button"
                   onClick={() => setCardType('bug')}
                   aria-pressed={cardType === 'bug'}
                   disabled={!canCreateStandardCard}
@@ -448,8 +385,7 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                 {specs
                   .filter((s) => cardType === 'bug'
                     ? ['approved', 'in_progress', 'done'].includes(s.status)
-                    : cardType === 'test'
-                    ? ['draft', 'approved', 'validated', 'in_progress', 'done'].includes(s.status)
+
                     : ['draft', 'approved', 'in_progress'].includes(s.status))
                   .map((s) => (
                   <option key={s.id} value={s.id}>{s.title} ({s.status})</option>
@@ -473,48 +409,6 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                 description="Opt in only to resources that this card actually needs."
                 testId="create-card-knowledge-propagation"
               />
-            )}
-
-            {/* Test: Scenario selector */}
-            {cardType === 'test' && selectedSpecId && (
-              <div role="group" aria-labelledby={`${formId}-scenarios`}>
-                <div className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  <span id={`${formId}-scenarios`}>Test Scenarios *</span>{' '}
-                  <span aria-live="polite" className="text-xs text-gray-400 font-normal">({selectedScenarioIds.length} selected, max {scenarioLimit})</span>
-                </div>
-                {testScenarios.length === 0 ? (
-                  <p className="text-xs text-gray-400">No test scenarios in this spec</p>
-                ) : (
-                  <div className="max-h-40 overflow-y-auto border border-gray-200 dark:border-gray-600 rounded-lg p-2 space-y-1">
-                    {testScenarios.map((s) => (
-                      <label
-                        key={s.id}
-                        className={`flex items-center gap-2 p-1.5 rounded text-sm cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 ${
-                          selectedScenarioIds.includes(s.id) ? 'bg-purple-50 dark:bg-purple-900/20' : ''
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={selectedScenarioIds.includes(s.id)}
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              if (selectedScenarioIds.length < scenarioLimit) {
-                                setSelectedScenarioIds([...selectedScenarioIds, s.id]);
-                              } else {
-                                toast.error(`Max ${scenarioLimit} scenarios per card`);
-                              }
-                            } else {
-                              setSelectedScenarioIds(selectedScenarioIds.filter((id) => id !== s.id));
-                            }
-                          }}
-                          className="rounded border-gray-300 dark:border-gray-600"
-                        />
-                        <span className="text-gray-800 dark:text-gray-200 truncate">{s.title}</span>
-                      </label>
-                    ))}
-                  </div>
-                )}
-              </div>
             )}
 
             {/* Bug: Origin Task selector */}
