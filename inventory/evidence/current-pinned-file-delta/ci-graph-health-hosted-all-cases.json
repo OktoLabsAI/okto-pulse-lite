@@ -939,5 +939,17 @@
         }
       ]
     }
-  ]
+  ],
+  "checkpoint_control": {
+    "scope": "Same selected IDs on the same hosted runner. The test probe checkpoints the resolved graph only under the session temporary root before its first health call per board.",
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46653785973/job/142664659436",
+    "probe_commit": "a0f30f070f73e828e97ec1fdd5f5316f2b1dcabf",
+    "probe_source": "https://github.com/OktoLabsAI/okto-pulse-lite/blob/a0f30f070f73e828e97ec1fdd5f5316f2b1dcabf/scripts/ci_r5_graph_diagnostic.py",
+    "job_log_sha256": "256361ba2ec113570531b934b2b352dcc892d39e891238be04cfae9faea294dc",
+    "checkpointed_cases_per_edition": 21,
+    "passing_cases_per_edition": 21,
+    "graph_state_for_every_case": "at_risk",
+    "read_only_consistency_failures": 0,
+    "product_sources_changed": false
+  }
 }

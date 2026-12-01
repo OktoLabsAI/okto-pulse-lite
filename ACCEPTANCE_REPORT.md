@@ -30,6 +30,8 @@ single Lite checkout, the `pulse-lite` CLI and a separate Lite home.
 The wheel rebuilt and installed successfully with that README. Its 1,485
 package members matched the qualified payload byte for byte. The rebuild
 changed `METADATA` and `RECORD`, leaving the metadata headers intact.
+The F16 closure audit checked 9,891 ownership rows and returned zero
+findings.
 [README and installed wheel comparison](inventory/evidence/current-pinned-file-delta/ci-readme-lite-wheel.json).
 
 The hosted Core run recorded all 15,845 selected cases. It reported 15,803
@@ -62,8 +64,10 @@ The smaller-session replay preserved all 1,946 case IDs and completed
 20 sessions of at most eight modules. It recorded 1,929 passes,
 13 skips and four graph write failures. The largest test fixture
 directory used 4,411,088 KiB. The Core workflow now uses eight modules
-per session for shard 5.
-[Core storage replay](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46647013149/job/142640822575).
+per session for shard 5. The primary run with this limit completed the
+same 1,946 case IDs. It recorded the same outcomes and no disk exhaustion.
+[Core storage replay](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46647013149/job/142640822575) ·
+[Primary shard 5](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770/job/142658954086).
 
 The current Community suite collected 8,001 selected cases. Collection
 across four jobs verified the same case identities with zero duplicates.
@@ -122,6 +126,13 @@ the graph snapshot probe as unavailable. The probe made no checkpoint
 changes to the disposable stores.
 [Case-by-case evidence](inventory/evidence/current-pinned-file-delta/ci-graph-health-hosted-all-cases.json) ·
 [Hosted replay](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46651411137/job/142656300106).
+
+The full checkpoint control then passed all 21 cases on each edition.
+The probe performed one checkpoint per case in its temporary graph before
+the first health query. Both editions reported `at_risk` across the 21
+cases and logged zero `read_only_consistency` failures. The primary suite
+continues to exercise the original fixture behavior.
+[Hosted checkpoint control](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46653785973/job/142664659436).
 
 Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
 replay verified the SHA of the retained Community 0.4.2 wheel and used

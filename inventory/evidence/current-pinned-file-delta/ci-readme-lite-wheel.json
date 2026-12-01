@@ -11,6 +11,12 @@
   ],
   "metadata_headers_changed": false,
   "descriptions_match_readme": true,
+  "f16_closure": {
+    "ownership_rows": 9891,
+    "findings": 0,
+    "documentation_findings": 0,
+    "exit_code": 0
+  },
   "installed_archive": {
     "name": "okto-pulse-lite",
     "version": "0.4.3",
