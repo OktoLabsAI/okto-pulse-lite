@@ -5790,19 +5790,24 @@ class CardService:
                 scenario.get("linked_criteria"),
                 criteria,
             )
+        uncovered_ids = [
+            criterion["id"] for i, criterion in enumerate(criteria)
+            if i not in covered_indices and isinstance(criterion, dict) and criterion.get("id")
+        ]
         uncovered = [
             f"[{i}] {_structured_ref_text(criterion)[:80]}..."
             for i, criterion in enumerate(criteria)
             if i not in covered_indices
         ]
         if uncovered:
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(uncovered)} acceptance criteria lack test scenarios. "
                 f"Uncovered: {'; '.join(uncovered[:5])}"
                 f"{f' (and {len(uncovered) - 5} more)' if len(uncovered) > 5 else ''}. "
                 f"Create test scenarios linked to each AC BEFORE submitting validation â€” "
                 f"once validation passes the spec is locked and scenarios cannot be added. "
-                f"Alternatively, enable 'skip test coverage' on the spec or board."
+                f"Alternatively, enable 'skip test coverage' on the spec or board.",
+                source_type="acceptance_criterion", source_ids=uncovered_ids,
             )
 
     async def check_test_coverage(self, spec: "Spec", board: "Board | None") -> None:
@@ -5850,12 +5855,13 @@ class CardService:
         if unlinked:
             titles = ", ".join(f'"{s["title"]}"' for s in unlinked[:3])
             suffix = f" and {len(unlinked) - 3} more" if len(unlinked) > 3 else ""
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(unlinked)} test scenario(s) "
                 f"in spec '{spec.title}' have no linked active cards "
                 f"({titles}{suffix}). "
                 f"Link each uncovered scenario to an active Task, Test or Bug on this board. "
-                f"Alternatively, enable 'skip test coverage' on the spec or board."
+                f"Alternatively, enable 'skip test coverage' on the spec or board.",
+                source_type="scenario", source_ids=[scenario["id"] for scenario in unlinked if scenario.get("id")],
             )
 
     async def check_rules_coverage(self, spec: "Spec", board: "Board | None") -> None:
@@ -6208,9 +6214,12 @@ class CardService:
 
         pending = [plan for plan in decision_verification_plans(spec) if not plan.complete]
         if pending:
-            raise ValueError("decision_verification_plan_incomplete: " + "; ".join(
-                f"{plan.decision_id}: {', '.join(plan.blockers)}" for plan in pending[:20]
-            ))
+            raise PlanningLinkError(
+                "decision_verification_plan_incomplete: " + "; ".join(
+                    f"{plan.decision_id}: {', '.join(plan.blockers)}" for plan in pending[:20]
+                ),
+                source_type="decision", source_ids=[plan.decision_id for plan in pending],
+            )
 
     async def resequence_columns(
         self,
@@ -11674,7 +11683,7 @@ class SpecService:
         """Expose the same edition-bound prerequisite used by conclusion."""
         return await self._enforce_spec_requirement_lint_gate(spec)
 
-    async def get_planning_readiness(self, spec, board, *, can_read, can_act):
+    async def get_planning_readiness(self, spec, board, *, can_read, can_act, link_gaps=None):
         """Read native planning judgments; caller owns scope and snapshot."""
         from core.ports.relational_application import require_relational_application_adapter
         from core.services.checklist import ChecklistService
@@ -11695,7 +11704,7 @@ class SpecService:
         return await read_spec_planning_readiness(
             spec=spec, board=board, specs=self, cards=CardService(self.db),
             resources=ResourceGateService(self.db), checklist=checklist,
-            can_read=can_read, can_act=can_act,
+            can_read=can_read, can_act=can_act, link_gaps=link_gaps,
         )
 
     def validate_transition_source_context(self, spec, target: SpecStatus) -> None:
@@ -11901,7 +11910,8 @@ class SpecService:
 
 
     async def move_spec(
-        self, spec_id: str, user_id: str, data: SpecMove, actor_name: str | None = None
+        self, spec_id: str, user_id: str, data: SpecMove, actor_name: str | None = None,
+        *, reuse_current_spec_assessment: bool = False,
     ) -> Spec | None:
         """Move a spec to a different status.
 
@@ -11971,17 +11981,23 @@ class SpecService:
         direct_start = starts_execution and spec.status in {SpecStatus.DRAFT, SpecStatus.REVIEW}
         board_settings = (board.settings or {}) if board else {}
         validation_required = board_settings.get("require_spec_validation", True)
+        reusing_assessment = (
+            reuse_current_spec_assessment
+            and validation_required
+            and data.status == SpecStatus.VALIDATED
+            and self.current_spec_assessment_is_approved(spec, board)
+        )
         # Starting before validation retains the configured planning checks.
         if data.status == SpecStatus.VALIDATED or direct_start:
             card_service = CardService(self.db)
-            await require_planning_coverage(card_service, spec, board, quality_enabled=False)
+            await require_planning_coverage(card_service, spec, board, quality_enabled=reusing_assessment)
 
             # Spec Validation Gate: when enabled, the only path to validated is via
             # submit_spec_validation (which runs the semantic gate). Direct move_spec
             # from approvedâ†’validated is blocked so users/agents cannot bypass the
             # quality check. Reopening a validated/in_progress/done Spec to Draft
             # starts the next editable validation edition.
-            if spec.status.value in SPEC_VALIDATION_SOURCE_STATES and validation_required:
+            if spec.status.value in SPEC_VALIDATION_SOURCE_STATES and validation_required and not reusing_assessment:
                 # R4-IMP1: same block, normalized operational contract (GateContractError
                 # subclasses ValueError â€” no state-machine change, no auto-promotion).
                 from core.services.gate_contracts import (
@@ -11992,6 +12008,13 @@ class SpecService:
                     spec_id=spec.id,
                     current_status=spec.status.value,
                     target_status=data.status.value,
+                )
+
+            if reusing_assessment:
+                await self._enforce_spec_requirement_lint_gate(spec)
+                await ResourceGateService(self.db).validate_or_raise_spec_resource_task_coverage(
+                    spec.board_id, spec.id, phase="spec_validation",
+                    enabled=ResourceGateService(self.db).is_spec_resource_task_coverage_required(board),
                 )
 
             await self._enforce_spec_checklist_gate(
@@ -12081,6 +12104,8 @@ class SpecService:
         # only the cheap mutable heads after acquiring the lifecycle fence so
         # a concurrent PASS -> FAIL replacement cannot be promoted.
         if data.status == SpecStatus.VALIDATED:
+            if reusing_assessment:
+                await self._enforce_spec_requirement_lint_gate(spec)
             await self._enforce_spec_checklist_gate(spec, surface="move_spec", freeze_draft_binding=True)
             self.spec_decomposition_verdict(spec, board).require_allowed(target="validated")
         if data.status == SpecStatus.DONE:
@@ -12461,6 +12486,23 @@ class SpecService:
         return True
 
     # ---- Spec Validation Gate ----
+
+    def current_spec_assessment_is_approved(self, spec, board) -> bool:
+        current = [row for row in spec.validations or ()
+                   if spec.current_validation_id and row.get("id") == spec.current_validation_id]
+        if len(current) != 1:
+            return False
+        row = current[0]
+        if (row.get("outcome") != "success" or row.get("recommendation") != "approve"
+                or row.get("validation_edition") != spec.edition or row.get("subject_version") != spec.version):
+            return False
+        config = self._resolve_spec_validation_config(board)
+        metrics = ("confidence", "clarity", "assertiveness", "decidability", "ambiguity")
+        if any(type(row.get(metric)) is not int for metric in metrics):
+            return False
+        return all(row[metric] >= config["min_spec_" + metric] for metric in metrics[:-1]) and (
+            row["ambiguity"] <= config["max_spec_ambiguity"]
+        )
 
     @staticmethod
     def _resolve_spec_validation_config(board: Board | None) -> dict[str, Any]:

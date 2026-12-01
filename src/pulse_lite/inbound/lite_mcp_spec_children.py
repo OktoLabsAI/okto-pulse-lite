@@ -2,7 +2,7 @@
 
 from uuid import uuid4
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, ValidationError
 
 from core.application.use_cases.authorization import PermissionRequirement, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError
@@ -26,7 +26,7 @@ from core.services.spec_structured_entities import (
 )
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, stale_revision
 
 
 class LiteCriterion(CriterionVerification):
@@ -83,8 +83,12 @@ async def _apply_structured(
     ))
     if not result.success:
         code = _STRUCTURED_ERRORS.get(result.error_code, "VALIDATION_ERROR")
+        detail = result.error_message if code == "VALIDATION_ERROR" else None
         raise LiteToolError(code, result.error_code or "invalid_spec_child",
-                            "The Spec did not accept this change.", retryable=code == "CONFLICT")
+                            detail[:1800] if detail else "The Spec did not accept this change.",
+                            retryable=code == "CONFLICT", details={
+                                "entity_type": entity_type, "fields": sorted(f"patch.{field}" for field in patch),
+                            })
     saved_spec = await spec_service.get_spec(spec.id)
     collection = getattr(saved_spec, STRUCTURED_SPEC_ENTITY_FIELDS[entity_type])
     item = next(row for row in collection if isinstance(row, dict) and row.get("id") == result.entity_id)
@@ -262,7 +266,7 @@ async def _save(
     if spec.archived:
         raise EntityNotFoundError("spec", spec_id)
     if spec.version != expected:
-        raise LiteMutationConflict("spec_revision_changed")
+        raise stale_revision("spec", expected, spec.version)
     try:
         response = await _WRITERS[child_type](arguments, actor, uow, spec)
     except LiteToolError:
@@ -271,12 +275,17 @@ async def _save(
         raise LiteToolError("POLICY_BLOCKED", "draft_required", "This edit requires an editable Draft Spec.") from exc
     except GuidelinePolicyVersionConflict as exc:
         raise LiteMutationConflict("spec_revision_changed") from exc
+    except ValidationError as exc:
+        issues = exc.errors(include_input=False, include_context=False, include_url=False)
+        raise LiteToolError("VALIDATION_ERROR", "invalid_spec_child", "Correct the reported Spec fields.", details={
+            "issues": [{"field": ".".join(map(str, issue["loc"])), "message": issue["msg"]} for issue in issues[:12]],
+        }) from exc
     except ValueError as exc:
         if str(exc) in {"spec_version_conflict", "scenario_snapshot_conflict"}:
             raise LiteMutationConflict("spec_revision_changed") from exc
         if str(exc).startswith("scenario_not_found:"):
             raise EntityNotFoundError("scenario", arguments.get("scenario_id")) from exc
-        raise LiteToolError("VALIDATION_ERROR", "invalid_spec_child", "The Spec did not accept this change.") from exc
+        raise LiteToolError("VALIDATION_ERROR", "invalid_spec_child", str(exc)[:1800] or "The Spec did not accept this change.") from exc
 
     uow.lite_progress.remember(**key, response=response)
     return response

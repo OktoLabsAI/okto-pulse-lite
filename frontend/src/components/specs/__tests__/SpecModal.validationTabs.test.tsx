@@ -1342,6 +1342,41 @@ describe('SpecModal validation navigation', () => {
     expect(screen.queryByRole('button', { name: 'Conclude planning validation' })).not.toBeInTheDocument();
   });
 
+  it('checks pending work from Validation and opens the exact repair area', async () => {
+    const result = await apiMock.runSpecValidation.getMockImplementation()!();
+    apiMock.runSpecValidation.mockResolvedValueOnce({
+      ...result,
+      validation_report: {
+        ...result.validation_report,
+        status: 'blocked',
+        remaining_work_count: 2,
+        remaining_work: [
+          { id: 'fr-1', check: 'execution_plan', kind: 'repair', action: 'link_requirement_verification_path',
+            source_ref: { type: 'functional_requirement', id: 'fr-1' }, source_label: 'Retain search results',
+            title: 'Link a criterion for the required verification profile', instruction: 'Required profiles: functional.',
+            reason_codes: ['verification_path_missing'], fields: ['patch.requirement_links'],
+            tool: 'pulse_criterion_save', required_profiles: ['functional'] },
+          { id: 'curated_checklist', check: 'curated_checklist', kind: 'configuration', action: 'configure_board_checklist',
+            source_ref: { type: 'spec', id: baseSpec.id }, source_label: null, title: 'Board checklist',
+            instruction: 'A Board administrator must configure the checklist.', reason_codes: ['checklist_validation_binding_snapshot_missing'],
+            fields: [], tool: null, required_profiles: [] },
+        ],
+        checks: [{ key: 'test_card_coverage', state: 'ready', mode: 'off', applicable: true, reason_codes: ['disabled_by_board_policy'] }],
+      },
+    });
+    renderSpec('draft');
+    await screen.findByText(baseSpec.title);
+    fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check pending work' }));
+    expect(await screen.findByText('2 pending validation items')).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'Fix in the Spec' })).getByText('Retain search results')).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'Board administrator' })).getByText('Board checklist')).toBeVisible();
+    fireEvent.click(screen.getByText('All validation checks and policy'));
+    expect(screen.getByText('Disabled by policy')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Open affected item' }));
+    expect(screen.getByRole('tab', { name: 'AC' })).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('preserves the validation report and recovery on a blocked policy edge', async () => {
     apiMock.getAllowedTransitions.mockResolvedValue({
       board_id: 'board-1',

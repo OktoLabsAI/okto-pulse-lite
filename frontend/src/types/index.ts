@@ -3491,6 +3491,21 @@ export interface SpecValidationReportRequest {
   };
 }
 
+export interface SpecValidationWorkItem {
+  id: string;
+  kind: 'repair' | 'evidence' | 'configuration' | 'decision' | 'access' | 'unavailable';
+  check: string;
+  action: string;
+  title: string;
+  instruction: string;
+  reason_codes: string[];
+  source_ref: { type: string; id: string };
+  source_label: string | null;
+  tool: string | null;
+  fields: string[];
+  required_profiles: string[];
+}
+
 export interface SpecValidationReportResult {
   state: string;
   revision: number;
@@ -3500,10 +3515,13 @@ export interface SpecValidationReportResult {
     next_action?: string;
     edition: number;
     spec_revision: number;
-    planning_manifest: SpecPlanningManifest;
+    planning_manifest: SpecPlanningManifest | null;
+    transition_revision?: number;
     checks: SpecPlanningReadiness['components'];
     pending: { id: string; reason: string; source_ref: { type: string; id: string } }[];
     total_pending: number;
+    remaining_work?: SpecValidationWorkItem[];
+    remaining_work_count?: number;
     assessment_required: boolean;
     decomposition_required: boolean;
     checklist_items: { item_id: string; title: string; description: string; allow_na: boolean }[];

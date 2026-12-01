@@ -23,7 +23,7 @@ from core.application.errors import SpecLineagePreflightError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.adapters.sqlalchemy_validation_cycle import _SPEC_SECTION_PERMISSIONS
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, stale_revision
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _target
 from pulse_lite.inbound.lite_mcp_read import read_entity
 
@@ -158,7 +158,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
             uow=uow, board_id=board_id,
         )
         if target.entity.version != arguments["expected_revision"]:
-            raise LiteMutationConflict("spec_revision_changed")
+            raise stale_revision("spec", arguments["expected_revision"], target.entity.version)
     for kind, parent_id in (("ideation", data.ideation_id), ("refinement", data.refinement_id)):
         if parent_id is not None:
             await _target(board_id, kind, parent_id, actor, uow, board=board)

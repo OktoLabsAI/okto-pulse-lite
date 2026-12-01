@@ -14,6 +14,7 @@ from weakref import WeakValueDictionary
 from fastmcp import FastMCP
 from fastmcp.tools.tool import Tool
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import best_match
 from mcp.types import TextContent, ToolAnnotations
 from pydantic import PrivateAttr
 from sqlalchemy.exc import OperationalError
@@ -118,6 +119,34 @@ def _schema(name: str, direction: str) -> dict:
         return json.loads(packaged.read_text(encoding="utf-8"))
     editable = Path(__file__).resolve().parents[3] / "contracts" / "migration" / filename
     return json.loads(editable.read_text(encoding="utf-8"))
+
+
+def _schema_issues(error) -> list[dict]:
+    errors = [error]
+    if error.validator in {"oneOf", "anyOf"} and error.context:
+        branches = {}
+        for issue in error.context:
+            branches.setdefault(issue.schema_path[0], []).append(issue)
+        errors = min(branches.values(), key=lambda items: sum(
+            10 if item.validator == "const" else 1 for item in items
+        ))
+    issues = []
+    for error in errors[:8]:
+        field = ".".join(map(str, error.absolute_path)) or "$"
+        issue = {"field": field, "rule": error.validator}
+        if error.validator in {"additionalProperties", "required"} and isinstance(error.instance, dict):
+            props = error.schema.get("properties", {})
+            if error.validator == "additionalProperties" and not error.schema.get("patternProperties"):
+                issue["unknown_fields"] = sorted(set(error.instance) - set(props))[:10]
+                issue["allowed_fields"] = sorted(props)[:32]
+            elif error.validator == "required":
+                issue["missing_fields"] = sorted(set(error.validator_value) - set(error.instance))[:10]
+        elif error.validator in {"type", "enum", "const", "minimum", "maximum", "minLength", "minItems"}:
+            allowed = error.validator_value
+            issue["expected"] = allowed[:20] if isinstance(allowed, list) else allowed
+        if issue not in issues:
+            issues.append(issue)
+    return issues
 
 
 def _public_transition_input(accepted: dict) -> dict:
@@ -245,9 +274,10 @@ class _LiteTool(Tool):
     _finish_project_create: Callable[[str, ActorContext], Awaitable[None]] | None = PrivateAttr(default=None)
 
     async def run(self, arguments: dict) -> _OutcomeToolResult:
-        invalid = next(self._input_validator.iter_errors(arguments), None)
+        invalid = best_match(self._input_validator.iter_errors(arguments))
         if invalid is not None:
-            return _error("VALIDATION_ERROR", "Arguments do not match the operation schema.", rule=str(invalid.validator))
+            issues = _schema_issues(invalid)
+            return _error("VALIDATION_ERROR", "Correct the reported fields and retry.", rule=str(invalid.validator), issues=issues)
         board_id = arguments.get("board_id")
         scope = arguments.get("scope")
         if board_id is None and scope and scope.get("type") == "board":
@@ -390,14 +420,14 @@ def build_lite_mcp_host(
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, traceability, design system, Knowledge or guide.", _read, True, False),
         ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
-        ("pulse_next", "Check start readiness, required next actions and confirmed completion for a target.", next_progress, True, False),
+        ("pulse_next", "Check start readiness, required next actions and confirmed completion. For a planning Spec, validation_report lists every current validation repair, required input, or Board action.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
         ("pulse_relation_save", "Manage Spec and Card precedence, corrective Bug links, Story origins and Card traceability to Specs and their children.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
         ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
-        ("pulse_transition", "Apply a lifecycle action. For a Spec, action=validate runs one report over all configured validation checks.", save_transition, False, True),
+        ("pulse_transition", "Apply a lifecycle action. For a Spec, action=validate previews or submits the same validation as the dashboard. Omit validation, request_id and expected_revision to inspect the current report.", save_transition, False, True),
         ("pulse_discovery_save", (
             "Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
             "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "

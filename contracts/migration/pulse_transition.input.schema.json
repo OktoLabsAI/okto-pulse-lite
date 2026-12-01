@@ -349,11 +349,26 @@
       "required": [
         "board_id",
         "entity_ref",
-        "request_id",
-        "expected_revision",
         "action"
       ],
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "not": {
+                  "const": "validate"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
+          }
+        },
         {
           "if": {
             "properties": {
@@ -386,7 +401,11 @@
               "action": {
                 "const": "validate"
               }
-            }
+            },
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
           }
         },
         {
@@ -405,7 +424,11 @@
               "required": [
                 "spec_validation"
               ]
-            }
+            },
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
           }
         }
       ]

@@ -25,33 +25,38 @@ ID that needs a link and inspect the current gates. The Spec workflow goes from
 Draft to In Progress to Done. Once the Board gates pass, use `pulse_transition`
 with `action=start`. Verify Done with `pulse_next` before reporting the Spec finished.
 
-Before requesting Spec Validation, resolve the execution-plan gaps returned by
-`pulse_next`. Each required scenario must have a same-Spec Test Card whose
-`test_scenario_ids` includes the scenario. An implementation Task follows its
-requirement and criterion links to discover its relevant tests. Link each
-acceptance criterion to its requirement and its implementing Task through
-`pulse_criterion_save`. Scenario results are recorded during execution.
+## Check and submit validation
 
-Call `pulse_transition` with `action=validate`, the Spec reference and its current
-`transition_revision` from `pulse_next` as `expected_revision`. Use a new
-`request_id`. The report runs Requirement Lint, checks coverage and the
-execution plan, and evaluates the Board's other configured gates together.
-The first call can omit `validation` to inspect checks and requested inputs.
+Read `pulse_next` for the Draft Spec. Its `validation_report.remaining_work`
+lists the same pending items as **Check pending work** in the dashboard.
+You can also refresh this report with `pulse_transition`, `action=validate`,
+the Board and Spec IDs, and no `validation` payload. A preview takes no revision
+or request ID.
 
-Provide the report's `planning_manifest` as `validation.expected_planning_manifest`
-when submitting evidence with the same action. Fill `validation.assessment`
-with the five scores, their justifications and a recommendation when requested.
-Include `validation.decomposition` and the checklist item results in
-`validation.checklist` when the report requires them. Cite actual evidence.
-The operation records its lint result when it concludes the technical assessment.
-Read `validation_report.next_action` after each call. `repair_execution_plan`
-points to the referenced items in `validation_report.pending`. A Board administrator
-selects the checklist policy when the Board has no binding.
+- For each `repair`, follow its instruction for the referenced item. Use
+  the listed tool and fields. When a verification profile lacks a path, link
+  a criterion of that profile to the requirement and link the scenario that
+  exercises that criterion. Keep valid links and record execution results
+  only after running the tests.
+- For `configuration` or `access`, relay the specific item to the Board
+  administrator while continuing independent repairs. A missing checklist
+  binding is a Board setting. Requirement Lint runs automatically and its
+  findings are advisory.
+- When the report says `needs_input`, send the requested `evidence` fields
+  together through `pulse_transition` with `action=validate`.
+  Use the report's `transition_revision` as `expected_revision`, send its
+  `planning_manifest` as `validation.expected_planning_manifest`, and use a new
+  `request_id`. Give evidence-based scores and reasons, including any negative
+  conclusions. When a check failed, address the reason named in the report.
 
-A `ready` validation report means the validation checks are satisfied. When the
-report requests `conclude_validation`, call the same action with only
-`validation.expected_planning_manifest` to mark the Spec as Validated.
-Refresh `pulse_next` before starting execution and follow its next action.
+Coverage percentages describe authored links. The active Board policy,
+applicability and validation results determine which items prevent conclusion.
+Use the Spec version returned by a successful edit as the revision for the next
+Spec or child edit. On a conflict, review what changed before retrying.
+
+If the report requests `conclude_validation`, send the planning manifest with
+the same action to mark the Spec Validated. Before starting work, follow
+`pulse_next` and check that its next actions allow start.
 Historical decomposition evaluations remain readable with `pulse_read` and
 `profile: "evaluations"`.
 

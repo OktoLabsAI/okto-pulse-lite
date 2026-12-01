@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react';
 import { SpecCoveragePanel } from './SpecCoveragePanel';
-import type { ReadinessSpecTab } from '@/components/code-traceability/readinessNavigation';
+import { readinessSpecLocation, type ReadinessSpecTab } from '@/components/code-traceability/readinessNavigation';
 import { useNativeReferenceFocus } from '@/components/shared/useNativeReferenceFocus';
 import { useWorkspaceRevisions } from '@/hooks/useWorkspaceRevisions';
 import { MissingLinkNotice } from '@/components/shared/MissingLinkNotice';
@@ -75,6 +75,7 @@ import type {
   ObservabilityRequirement,
   Spec,
   SpecStatus,
+  SpecValidationWorkItem,
   SpecQAItem,
   SpecHistoryEntry,
   SpecStructuredEntityOperation,
@@ -197,6 +198,19 @@ type ModalTab =
 
 type ResourceSubTab = 'mockups' | 'knowledge' | 'architecture';
 type ReferenceSubTab = 'origin' | 'cards';
+
+const validationTabs: Partial<Record<string, ModalTab>> = {
+  acceptance_coverage: 'acs', test_card_coverage: 'tests', business_coverage: 'rules',
+  technical_coverage: 'trs', contract_coverage: 'contracts', integration_coverage: 'irs',
+  observability_coverage: 'ors', task_requirement_links: 'coverage',
+  decision_verification: 'decisions', code_evidence: 'evidence-matrix',
+  architecture: 'resources', resource_coverage: 'resources', execution_plan: 'coverage',
+};
+const obligationPrefixes: Partial<Record<string, string>> = {
+  acceptance_criterion: 'ac', functional_requirement: 'fr', business_rule: 'br',
+  technical_requirement: 'tr', api_contract: 'api', integration_requirement: 'ir',
+  observability_requirement: 'or', decision: 'decision',
+};
 
 interface SpecSnapshotReloadOptions {
   includeRelated: boolean;
@@ -2065,6 +2079,30 @@ export function SpecModal({
     || canReadSpecValidation || canReadChecklist || canReadQuality || canReadDecomposition
   );
   const submitValidationOpen = showSubmitValidationModal;
+  const openValidationItem = (item: SpecValidationWorkItem) => {
+    if (item.kind !== 'repair') return undefined;
+    const { type, id } = item.source_ref;
+    if (modalStack && ['task', 'test', 'bug', 'card'].includes(type)) {
+      return () => {
+        setShowSubmitValidationModal(false);
+        modalStack.push({ type: 'card', id, boardId: spec.board_id });
+      };
+    }
+    const prefix = obligationPrefixes[type];
+    const location = type === 'scenario'
+      ? readinessSpecLocation({ type: 'scenario', id }, spec.id)
+      : prefix ? readinessSpecLocation({ type: 'obligation', id: `${prefix}:${id}` }, spec.id) : null;
+    const tab = item.action === 'link_requirement_verification_path' ? 'acs'
+      : item.action === 'link_criterion_to_scenario' ? 'tests'
+      : location?.tab ?? validationTabs[item.check];
+    if (!tab) return undefined;
+    return () => {
+      setShowSubmitValidationModal(false);
+      setReadinessReference(location?.tab === tab ? location.ref : null);
+      if (item.check === 'architecture') setResourceTab('architecture');
+      setActiveTab(tab);
+    };
+  };
   const clearDetailsStructuredEditor = () => setDetailsStructuredEditor(null);
 
   const unansweredQA = spec.qa_items?.filter((q) => !q.answered_at).length || 0;
@@ -2921,15 +2959,11 @@ export function SpecModal({
             </p>}
             <SpecValidationPanel
               unified
+              onCheckPending={canOpenValidation && !spec.archived && (canSubmitFromSpecStatus(spec.status) || spec.status === 'validated')
+                ? () => setShowSubmitValidationModal(true) : undefined}
               onReviewPlanningComponent={key => {
-                const destinations: Record<string, ModalTab> = {
-                  acceptance_coverage: 'acs', test_card_coverage: 'tests', business_coverage: 'frs',
-                  technical_coverage: 'trs', contract_coverage: 'contracts', integration_coverage: 'irs',
-                  observability_coverage: 'ors', task_requirement_links: 'coverage',
-                  decision_verification: 'decisions', code_evidence: 'evidence-matrix',
-                  architecture: 'resources', resource_coverage: 'resources',
-                };
-                if (destinations[key]) setActiveTab(destinations[key]);
+                const destination = validationTabs[key];
+                if (destination) setActiveTab(destination);
               }}
               anchorTexts={specAnchorTexts}
               boardId={spec.board_id}
@@ -3154,6 +3188,7 @@ export function SpecModal({
           canSubmitDecomposition={hasPermissionWithState(perms.has, 'spec.evaluations.submit', 'spec', spec.status)}
           restoreFocusFallback={restoreValidationFocus}
           onClose={() => setShowSubmitValidationModal(false)}
+          onOpenWorkItem={openValidationItem}
           onValidationChanged={async () => {
             try {
               await reloadSpecAfterStructuredEdit();

@@ -18,12 +18,11 @@ from core.domain.requirement_lint import (
     RequirementLocale, lint_requirements, requirement_lint_children_from_spec_payload,
 )
 from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
-from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict
+from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict, SpecPlanningManifestUnavailable
 from core.services.checklist import ChecklistError
 from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
-from pulse_lite.inbound.lite_mcp_planning import _PLAN_READ_PERMISSIONS, read_execution_planning
+from pulse_lite.inbound.lite_mcp_planning import _PLAN_READ_PERMISSIONS, read_execution_planning, validation_work
 from pulse_lite.inbound.lite_mcp_progress import _can_read_spec_planning, transition_revision
 
 
@@ -93,7 +92,11 @@ async def _record_checklist(spec, items, actor, uow):
     )
 
 
-async def validate_spec(target, arguments, actor, uow, *, submit_validation, apply_move):
+_NOT_READ = object()
+
+
+async def validate_spec(target, arguments, actor, uow, *, submit_validation=None, apply_move=None,
+                        execution_plan=_NOT_READ):
     spec, board = target.entity, target.board
     payload = arguments.get("validation")
     legacy = arguments.get("spec_validation")
@@ -117,10 +120,23 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
     def can(flag):
         return cards_visible if flag == "card.entity.read" else _can_read_spec_planning(actor, target.status, flag)
 
+    coverage_gaps = []
+
     async def readiness():
-        result = await uow.services.specs.get_planning_readiness(spec, board, can_read=can, can_act=can)
-        return {item.key: {**item.to_dict(), "next_action": None}
-                for item in result.components if item.key != "policy_compliance"}
+        coverage_gaps.clear()
+        result = await uow.services.specs.get_planning_readiness(
+            spec, board, can_read=can, can_act=can, link_gaps=coverage_gaps,
+        )
+        components = {item.key: {**item.to_dict(), "next_action": None}
+                      for item in result.components if item.key != "policy_compliance"}
+        quality = components["spec_validation"]
+        if (spec.status.value in SPEC_VALIDATION_SOURCE_STATES and quality["mode"] == "blocking"
+                and quality["state"] == "ready" and not uow.services.specs.current_spec_assessment_is_approved(spec, board)):
+            components["spec_validation"] = _check(
+                "spec_validation", "blocked", "spec_validation_current_evidence_required",
+                "The previous assessment does not cover the current Spec version or Board score thresholds.",
+            )
+        return components
 
     async def manifest():
         basis, = await uow.spec_planning_manifest.read_many(board_id=board.id, spec_ids=(spec.id,))
@@ -133,16 +149,25 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
                 raise SpecPlanningManifestConflict("Planning manifest does not identify the current Spec.")
             await uow.spec_planning_manifest.require_current(expected)
         except SpecPlanningManifestConflict as exc:
-            raise LiteMutationConflict("spec_validation_source_changed") from exc
+            raise LiteToolError(
+                "CONFLICT", "spec_validation_source_changed",
+                "Planning inputs changed. Rerun the same validation without evidence and review the changes before submitting.",
+                retryable=True, details={
+                    "spec_revision": spec.version, "current_revision": await transition_revision(target, uow),
+                    "revision_kind": "transition",
+                },
+            ) from exc
 
     checks = await readiness()
-    plan = await read_execution_planning(spec, uow.services.specs, can_read=can) if cards_visible else None
+    plan = None
+    if cards_visible:
+        plan = await read_execution_planning(spec, uow.services.specs, can_read=can) if execution_plan is _NOT_READ else execution_plan
     gaps = plan[3] if plan is not None else []
     checks["execution_plan"] = _check(
         "execution_plan", "unavailable" if plan is None else "ready" if plan[0] else "blocked",
         "execution_plan_read_access_required" if plan is None else None if plan[0] else "spec_execution_plan_incomplete",
         "Read access to the execution plan is required." if plan is None
-        else f"{plan[1]} of {plan[2]} planned scenarios have an allocated Test Card.",
+        else "The execution plan is complete." if plan[0] else f"The execution plan has {len(gaps)} item(s) to repair before work can start.",
     )
 
     lint = None
@@ -188,9 +213,10 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
     decomposition = payload.get("decomposition") if payload else None
     blocking = [check for key, check in checks.items()
                 if key not in {"spec_validation", "decomposition"} and check["state"] != "ready"]
-    can_record_lint = lint is None or can("spec.quality.assess")
+    lint_needed = lint is not None and not checks["requirement_lint"]["result_ids"]
+    can_record_lint = not lint_needed or can("spec.quality.assess")
     if editable and quality_enabled and assessment and not blocking and can_record_lint:
-        if lint is not None:
+        if lint_needed:
             await _record_lint(spec, lint, arguments["request_id"], actor, uow)
             await uow.prepare_mutation_result()
         basis = await manifest()
@@ -212,7 +238,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
             conclusion = await submit_validation(target, data, actor, uow)
         spec = await uow.services.specs.get_spec(spec.id)
         checks.update(await readiness())
-    elif editable and not quality_enabled and decomposition and not blocking:
+    elif editable and decomposition and not blocking and checks["spec_validation"]["state"] == "ready":
         await SubmitSpecEvaluationUseCase().execute(
             SubmitSpecEvaluationCommand(spec.id, decomposition), actor=actor, uow=uow, commit_changes=False,
         )
@@ -228,21 +254,40 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
     checklist = checks["curated_checklist"]
     needs_checklist = checklist["state"] == "blocked" and can("spec.checklist.execute")
     needs_assessment = quality_enabled and checks["spec_validation"]["state"] == "blocked" and can("spec.validation.submit")
-    needs_decomposition = checks["decomposition"]["state"] == "blocked" and can("spec.evaluations.submit")
+    needs_decomposition = (
+        checks["decomposition"]["state"] == "blocked"
+        and "decomposition_rejected" not in checks["decomposition"]["reason_codes"]
+        and can("spec.evaluations.submit")
+    )
+    try:
+        current_manifest = await manifest()
+    except SpecPlanningManifestUnavailable:
+        if payload is not None:
+            raise
+        current_manifest = None
+        checks["planning_snapshot"] = _check(
+            "planning_snapshot", "unavailable", "spec_planning_manifest_unavailable",
+            "The current planning revision is unavailable. Report this to the Board administrator before submitting validation.",
+        )
     unresolved = [check for check in checks.values() if check["state"] != "ready"]
+    reuse_approval = quality_enabled and uow.services.specs.current_spec_assessment_is_approved(spec, board)
+    still_editable = not spec.archived and spec.status.value in SPEC_VALIDATION_SOURCE_STATES
     can_conclude = (
-        editable and not quality_enabled and not unresolved
+        still_editable and (not quality_enabled or reuse_approval) and not unresolved
         and decide_authorization(actor, transition_permission_requirement("spec", target.status, "validated")).allowed
     )
     if payload and can_conclude:
-        target = await apply_move(target, {"status": "validated"}, actor, uow)
+        target = await apply_move(target, {"status": "validated"}, actor, uow,
+                                  **({"reuse_current_spec_assessment": True} if reuse_approval else {}))
         spec = target.entity
+        current_manifest = await manifest()
         can_conclude = False
-    only_inputs = bool(unresolved) and all(check["key"] in {
+    inputs = {
         *({"spec_validation"} if needs_assessment else ()),
         *({"decomposition"} if needs_decomposition else ()),
         *({"curated_checklist"} if needs_checklist else ()),
-    } for check in unresolved)
+    }
+    only_inputs = bool(unresolved) and all(check["key"] in inputs for check in unresolved)
     status = "ready" if not unresolved else "needs_input" if only_inputs else "blocked"
     if can_conclude:
         next_action = "conclude_validation"
@@ -256,10 +301,16 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
         next_action = "provide_validation_evidence"
     else:
         next_action = "inspect_validation_checks"
+    work = validation_work(spec, unresolved, gaps, inputs=inputs, coverage_gaps=coverage_gaps)
+    updated = target if spec is target.entity else replace(target, entity=spec, spec=spec)
+    current_revision = await transition_revision(updated, uow)
     report = {
         "status": status, "next_action": next_action, "edition": spec.edition, "spec_revision": spec.version,
-        "planning_manifest": (await manifest()).model_dump(mode="json"),
+        "transition_revision": current_revision,
+        "planning_manifest": current_manifest.model_dump(mode="json") if current_manifest is not None else None,
         "checks": list(checks.values()), "pending": gaps[:100], "total_pending": len(gaps),
+        "remaining_work": sorted(work, key=lambda item: item["kind"] == "repair")[:100],
+        "remaining_work_count": len(work),
         "assessment_required": needs_assessment, "decomposition_required": needs_decomposition,
         "checklist_items": [
             {"item_id": item.item_id, "title": item.title_pt, "description": item.description_pt, "allow_na": item.allow_na}
@@ -268,9 +319,8 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation, app
     }
     if lint_attached is not None:
         report["requirement_lint"] = lint_attached
-    updated = target if spec is target.entity else replace(target, entity=spec, spec=spec)
     state = updated.status
-    response = {"state": state, "revision": await transition_revision(updated, uow), "gates": [], "validation_report": report}
+    response = {"state": state, "revision": current_revision, "gates": [], "validation_report": report}
     if conclusion is not None:
         response["spec_validation"] = conclusion
     return response

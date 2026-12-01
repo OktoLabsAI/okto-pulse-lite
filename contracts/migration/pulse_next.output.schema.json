@@ -134,6 +134,9 @@
         "board_blockers": {
           "$ref": "#/$defs/LiteBoardBlockers"
         },
+        "validation_report": {
+          "$ref": "#/$defs/SpecValidationReport"
+        },
         "validation_cycle": {
           "$ref": "#/$defs/SpecValidationCycleResponse"
         },
@@ -171,6 +174,251 @@
     }
   ],
   "$defs": {
+    "SpecValidationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "edition",
+        "spec_revision",
+        "planning_manifest",
+        "checks",
+        "pending",
+        "total_pending",
+        "assessment_required",
+        "decomposition_required",
+        "checklist_items"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "needs_input",
+            "blocked"
+          ]
+        },
+        "next_action": {
+          "enum": [
+            "read_start_readiness",
+            "conclude_validation",
+            "repair_execution_plan",
+            "configure_board_checklist",
+            "provide_validation_evidence",
+            "inspect_validation_checks"
+          ]
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transition_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "planning_manifest": {
+          "anyOf": [
+            { "$ref": "#/$defs/SpecPlanningManifest" },
+            { "type": "null" }
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpecPlanningComponentResponse"
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LitePending"
+          }
+        },
+        "total_pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assessment_required": {
+          "type": "boolean"
+        },
+        "decomposition_required": {
+          "type": "boolean"
+        },
+        "checklist_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "title",
+              "description",
+              "allow_na"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "allow_na": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "requirement_lint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ruleset_digest",
+            "evaluated_rule_count",
+            "finding_count",
+            "findings"
+          ],
+          "properties": {
+            "ruleset_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evaluated_rule_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "finding_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_id",
+                  "rule",
+                  "message",
+                  "remediation"
+                ],
+                "properties": {
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "rule": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "remediation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "remaining_work": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "repair",
+                  "evidence",
+                  "configuration",
+                  "decision",
+                  "access",
+                  "unavailable"
+                ]
+              },
+              "check": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "instruction": {
+                "type": "string"
+              },
+              "reason_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source_ref": {
+                "$ref": "#/$defs/LiteEntityReference"
+              },
+              "source_label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tool": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "required_profiles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "check",
+              "action",
+              "title",
+              "instruction",
+              "reason_codes",
+              "source_ref",
+              "source_label",
+              "tool",
+              "fields",
+              "required_profiles"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "remaining_work_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
     "AnalyticsSettings": {
       "properties": {
         "version": {
@@ -1560,6 +1808,50 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 255
+        },
+        "repair": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "source_label": {
+              "type": "string"
+            },
+            "reason_codes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "required_profiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tool": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "title",
+            "source_label",
+            "reason_codes",
+            "required_profiles",
+            "tool",
+            "fields"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,

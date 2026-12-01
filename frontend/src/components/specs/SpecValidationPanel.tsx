@@ -66,6 +66,7 @@ interface SpecValidationPanelProps {
   canReadDecomposition?: boolean;
   canSubmitDecomposition?: boolean;
   onReviewPlanningComponent?: (key: string) => void;
+  onCheckPending?: () => void;
 }
 
 interface CurrentValidationCardProps {
@@ -211,6 +212,7 @@ export function SpecValidationPanel({
   canReadDecomposition = false,
   canSubmitDecomposition = false,
   onReviewPlanningComponent,
+  onCheckPending,
 }: SpecValidationPanelProps) {
   const api = useDashboardApi();
   const apiRef = useRef(api);
@@ -449,10 +451,13 @@ export function SpecValidationPanel({
       <ValidationCycleHeader
         title="Validation"
         edition={specEdition}
-        description="One planning conclusion, with independent assessments, criteria and histories for this edition."
+        description={unified ? 'Check what is pending under the Board’s current validation settings.' : 'One planning conclusion, with independent assessments, criteria and histories for this edition.'}
         icon={<FileCheck2 size={18} className="text-violet-600 dark:text-violet-300" aria-hidden="true" />}
         actions={(
           <span className="flex flex-wrap items-center gap-2">
+            {onCheckPending && <button type="button" className="btn btn-primary text-sm" onClick={onCheckPending}>
+              Check pending work
+            </button>}
             <button
               type="button"
               onClick={refreshWorkspace}
@@ -478,7 +483,7 @@ export function SpecValidationPanel({
 
       <SpecValidationSummaryCard summary={summary} edition={specEdition} loading={cycleLoading}
         actionLabel={canConclude ? 'Conclude planning validation' : 'Review pending check'}
-        onAction={canConclude ? onSubmitValidation : canReviewPending ? reviewPending : undefined}
+        onAction={canConclude ? onSubmitValidation : !unified && canReviewPending ? reviewPending : undefined}
       />
 
       <button type="button" aria-expanded={detailsExpanded} aria-controls={`${tabIdPrefix}-details`}

@@ -67,6 +67,18 @@ class LiteToolError(ValueError):
         self.details = details or {}
 
 
+def stale_revision(kind: str, expected: int, actual: int, *, spec_revision: int | None = None) -> LiteToolError:
+    next_step = (
+        "Rerun the same validation without evidence to get the current report and reassess the changed Spec."
+        if kind == "transition" else
+        "Use the Spec revision from the last write or current Spec read. Review changed content before retrying this edit."
+    )
+    details = {"revision_kind": kind, "expected_revision": expected, "current_revision": actual}
+    if spec_revision is not None:
+        details["spec_revision"] = spec_revision
+    return LiteToolError("CONFLICT", kind + "_revision_changed", next_step, retryable=True, details=details)
+
+
 def spec_checklist_rejection(exc: GateContractError, *, board_id: str) -> LiteToolError:
     native = exc.details
     details = {

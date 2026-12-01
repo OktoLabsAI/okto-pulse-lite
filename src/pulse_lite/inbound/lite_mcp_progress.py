@@ -384,12 +384,17 @@ async def _guide(
     planning_links = await _planning_links(target, actor, uow, completion) if planning else []
     pending = list(planning_links)
     gates, recommended = [], []
+    validation_report = None
     projected_quality = False
     if planning and target.native_kind == "spec" and include_execution_planning:
         def can(flag: str) -> bool:
             return _can_read_spec_planning(actor, target.status, flag)
 
         execution = await read_execution_planning(target.entity, uow.services.specs, can_read=can)
+        from pulse_lite.inbound.lite_mcp_validation import validate_spec
+
+        validated = await validate_spec(target, {}, actor, uow, execution_plan=execution)
+        validation_report = validated["validation_report"]
         if execution is not None:
             ready, allocated, total, execution_gaps = execution
             pending.extend(execution_gaps)
@@ -535,6 +540,8 @@ async def _guide(
     }
     if target.spec is not None:
         payload["spec_revision"] = target.spec.version
+        if validation_report is not None:
+            payload["validation_report"] = validation_report
         if card_id is not None and scope is not None and card_id in scope.card_ids:
             for bug_id, status in await uow.lite_progress.related_bugs(
                 board_id=board_id, spec_id=target.spec.id, origin_id=card_id,

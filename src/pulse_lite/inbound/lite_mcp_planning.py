@@ -11,17 +11,89 @@ _OBLIGATION_TYPES = {
     "ac": "acceptance_criterion", "api": "api_contract", "ir": "integration_requirement",
     "or": "observability_requirement", "decision": "decision", "card": "task", "spec": "spec",
 }
-_ACTION_HELP = {
-    "link_test_card_to_scenario": "Use pulse_card_save to add the scenario ID to the same-Spec Test Card's test_scenario_ids.",
-    "configure_test_scenario": "Use pulse_scenario_save to correct the scenario's criteria or verification method.",
-    "configure_criterion_verification": "Use pulse_criterion_save to set verification_profile and requirement_links for what the criterion verifies.",
-    "link_criterion_to_task": "Use pulse_criterion_save to assign the implementing Task in linked_task_ids.",
-    "configure_requirement_verification": "Use pulse_requirement_save to define how this requirement is verified and connect its criterion paths.",
-    "configure_implementation_responsibility": "Use pulse_requirement_save to define the implementing Card's contribution in implementation_plan.",
-    "configure_decision_verification": "Use pulse_requirement_save to connect the decision to how it will be verified.",
-    "define_execution_scope": "Author the required scope, criteria and implementing Cards before requesting validation.",
-    "inspect_execution_plan": "Inspect the Spec's authored coverage and repair the reported planning issue.",
+_REPAIR_GUIDANCE = {
+    "link_test_card_to_scenario": (
+        "Assign a Test Card to the scenario",
+        "Open the Test Card for this scenario and add the scenario to its linked scenarios. Keep any other scenarios already assigned to the card.",
+        "pulse_card_save", ("patch.test_scenario_ids",),
+    ),
+    "repair_test_card_scenarios": (
+        "Correct the Test Card’s scenario links",
+        "Remove invalid or duplicate scenario links from this Test Card and link the scenarios it actually verifies in this Spec.",
+        "pulse_card_save", ("patch.test_scenario_ids",),
+    ),
+    "configure_test_scenario": (
+        "Complete the test scenario",
+        "Set a verification method and link the acceptance criteria this scenario actually verifies.",
+        "pulse_scenario_save", ("patch.verification_method", "patch.linked_criteria"),
+    ),
+    "link_criterion_to_scenario": (
+        "Verify the criterion in a scenario",
+        "Find or create a scenario that exercises this criterion. Add the criterion ID to that scenario’s linked criteria, set its verification method and assign a Test Card when required.",
+        "pulse_scenario_save", ("patch.linked_criteria", "patch.verification_method"),
+    ),
+    "configure_criterion_verification": (
+        "Define what the criterion verifies",
+        "Set the criterion’s verification profile and link each active requirement or rule that it verifies. Set the condition being verified when the criterion has no text.",
+        "pulse_criterion_save", ("patch.verification_profile", "patch.requirement_links", "patch.text"),
+    ),
+    "link_criterion_to_task": (
+        "Assign an implementing Task to the criterion",
+        "Link the existing Task that implements this criterion in the same Spec. Keep other valid links and make sure the Task owns the relevant requirement contribution.",
+        "pulse_criterion_save", ("patch.linked_task_ids",),
+    ),
+    "configure_requirement_verification": (
+        "Define the requirement’s verification profiles",
+        "Set the requirement’s verification mode and required profiles. Use explicit verification for a requirement verified by its own criteria. Use inherited verification only when a real source requirement supplies the evidence.",
+        "pulse_requirement_save", ("patch.verification.mode", "patch.verification.required_profiles", "patch.verification.inheritance"),
+    ),
+    "link_requirement_verification_path": (
+        "Link a criterion for the required verification profile",
+        "Find or create an acceptance criterion for each listed profile. Set that profile on the criterion and add this requirement or rule to its requirement links. Link a scenario that verifies the criterion.",
+        "pulse_criterion_save", ("patch.verification_profile", "patch.requirement_links"),
+    ),
+    "configure_implementation_responsibility": (
+        "Assign the requirement’s implementation",
+        "Record the contributing Tasks and keep the requirement’s Task links in sync. For selected criteria, include their IDs and a summary of what the Task implements. For whole-requirement ownership, omit the criterion IDs.",
+        "pulse_requirement_save", ("patch.implementation_plan.contributions", "patch.linked_task_ids"),
+    ),
+    "configure_decision_verification": (
+        "Set the decision’s verification path",
+        "Link the decision to the requirement or criterion obligations that verify it, or define its inspection criteria when verification requires an inspection.",
+        "pulse_decision_save", ("patch.verification",),
+    ),
+    "link_task_to_requirement": (
+        "Link an implementing Task",
+        "Link the same-Spec Task responsible for implementing this item.",
+        "pulse_relation_save", ("source", "target", "relation_type"),
+    ),
+    "define_execution_scope": (
+        "Define the implementation and verification scope",
+        "Add the missing requirements, acceptance criteria and Tasks that represent the Spec’s intended behavior.",
+        "pulse_spec_save", (),
+    ),
+    "inspect_execution_plan": (
+        "Repair the affected execution-plan item",
+        "Open the affected item and use its check codes to inspect the incomplete or invalid part of the plan.",
+        None, (),
+    ),
 }
+
+_SPEC_PLAN_FIELDS = {
+    "functional_requirement": "functional_requirements", "technical_requirement": "technical_requirements",
+    "business_rule": "business_rules", "api_contract": "api_contracts", "integration_requirement": "integration_requirements",
+    "observability_requirement": "observability_requirements", "acceptance_criterion": "acceptance_criteria",
+    "decision": "decisions", "scenario": "test_scenarios",
+}
+
+
+def _source_labels(spec):
+    return {
+        (kind, row["id"]): label[:180]
+        for kind, field in _SPEC_PLAN_FIELDS.items()
+        for row in (getattr(spec, field, None) or ()) if isinstance(row, dict) and isinstance(row.get("id"), str)
+        if isinstance(label := (row.get("title") or row.get("text") or row.get("path")), str) and label.strip()
+    }
 
 
 def planning_item(source_type: str, identity: str, action: str, reason: str, *, kind: str) -> dict:
@@ -41,14 +113,19 @@ async def read_execution_planning(spec, specs, *, can_read):
     plan = await specs.read_execution_plan(spec)
     qualification = plan.qualification
     gaps: dict[tuple[str, str, str], set[str]] = {}
+    profiles: dict[tuple[str, str, str], set[str]] = {}
+    labels = _source_labels(spec)
 
-    def add(kind, identity, action, code):
-        gaps.setdefault((kind, identity, action), set()).add(code)
+    def add(kind, identity, action, code, *, profile=None):
+        key = kind, identity, action
+        gaps.setdefault(key, set()).add(code)
+        if profile:
+            profiles.setdefault(key, set()).add(profile)
 
     for issue in qualification["planning_issues"]:
         code = issue["code"]
         if card_id := issue.get("card_id"):
-            action = "link_test_card_to_scenario" if code.startswith("verification_card_scenario") else "inspect_execution_plan"
+            action = "repair_test_card_scenarios" if code.startswith("verification_card_scenario") else "inspect_execution_plan"
             add("test", card_id, action, code)
         elif scenario_id := issue.get("scenario_id"):
             add("scenario", scenario_id, "configure_test_scenario", code)
@@ -75,11 +152,14 @@ async def read_execution_planning(spec, specs, *, can_read):
         kind = requirement["requirement_type"]
         identity = requirement["requirement_id"]
         for entry in requirement["blockers"]:
-            add(kind, identity, "configure_requirement_verification", entry["code"])
+            code = entry["code"]
+            action = ("link_requirement_verification_path" if code == "verification_path_missing"
+                      else "configure_requirement_verification")
+            add(kind, identity, action, code, profile=entry.get("profile"))
             unresolved.add((kind, identity))
         for path in requirement["criteria_paths"]:
             for code in path["planning_blockers"]:
-                add("acceptance_criterion", path["criterion_id"], "configure_test_scenario", code)
+                add("acceptance_criterion", path["criterion_id"], "link_criterion_to_scenario", code)
 
     for obligation in plan.inventory.rows:
         if not obligation.blockers:
@@ -89,8 +169,13 @@ async def read_execution_planning(spec, specs, *, can_read):
         if kind is None:
             add("spec", spec.id, "inspect_execution_plan", "execution_obligation_type_unrecognized")
             continue
+        reasons = obligation.blockers
         if (kind, identity) in unresolved:
-            continue
+            # These are consequences of missing verification paths. Independently
+            # repairable contribution errors belong in the same report.
+            reasons = set(reasons) - {
+                "implementation_qualification_unresolved", "delivery_inventory_work_unassigned",
+            }
         action = {
             "ac": "link_criterion_to_task",
             "decision": "configure_decision_verification",
@@ -98,23 +183,134 @@ async def read_execution_planning(spec, specs, *, can_read):
             "card": "inspect_execution_plan",
             "spec": "inspect_execution_plan",
         }.get(family, "configure_implementation_responsibility")
-        for code in obligation.blockers:
+        for code in reasons:
             add(kind, identity, action, code)
 
     if not plan.complete and not gaps:
         for code in plan.inventory.issues or ("spec_execution_plan_incomplete",):
             add("spec", spec.id, "inspect_execution_plan", code)
-    pending = [
-        planning_item(
-            kind, identity, action,
-            f"{_ACTION_HELP.get(action, 'Use pulse_relation_save with relation_type=link_task.')} "
-            f"Planning checks: {', '.join(sorted(reasons))}.",
-            kind="execution_plan_gap",
-        )
-        for (kind, identity, action), reasons in gaps.items()
-    ]
+    pending = []
+    for (kind, identity, action), reasons in sorted(gaps.items()):
+        title, instruction, tool, fields = _REPAIR_GUIDANCE[action]
+        missing_profiles = sorted(profiles.get((kind, identity, action), ()))
+        if missing_profiles:
+            instruction += f" Required profiles: {', '.join(missing_profiles)}."
+        entry = planning_item(kind, identity, action, instruction, kind="execution_plan_gap")
+        entry["repair"] = {
+            "title": title, "source_label": labels.get((kind, identity), identity),
+            "reason_codes": sorted(reasons), "required_profiles": missing_profiles,
+            "tool": tool, "fields": list(fields),
+        }
+        pending.append(entry)
     allocated = sum(bool(scenario["test_card_ids"]) for scenario in scenarios)
     return plan.complete, allocated, len(scenarios), pending
+
+
+_CHECK_NAMES = {
+    "acceptance_coverage": "Acceptance criteria and scenario coverage",
+    "test_card_coverage": "Test Card coverage",
+    "business_coverage": "Business rule coverage",
+    "technical_coverage": "Technical requirement coverage",
+    "contract_coverage": "API contract coverage",
+    "integration_coverage": "Integration requirement coverage",
+    "observability_coverage": "Observability requirement coverage",
+    "task_requirement_links": "Task and requirement links",
+    "decision_verification": "Decision verification",
+    "code_evidence": "Code evidence",
+    "architecture": "Architecture",
+    "resource_coverage": "Resource coverage",
+    "execution_plan": "Execution plan",
+    "planning_snapshot": "Planning revision",
+    "requirement_lint": "Requirement Lint",
+    "curated_checklist": "Board checklist",
+    "spec_validation": "Spec assessment",
+    "decomposition": "Decomposition",
+}
+_EVIDENCE_FIELDS = {
+    "spec_validation": ("validation.assessment", "Score the five dimensions from the Spec and justify each score. Set the recommendation to reflect the evidence."),
+    "decomposition": ("validation.decomposition", "Assess the quality of the Task and Test breakdown and justify your recommendation."),
+    "curated_checklist": ("validation.checklist", "Answer the configured checklist items and cite evidence for each result."),
+}
+
+
+def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=()):
+    """Use the same repair instructions and scope for the dashboard and MCP."""
+    def item(*, identity, kind, check, action, title, instruction, reasons, source=None, label=None,
+             tool=None, fields=(), required_profiles=()):
+        return {
+            "id": identity, "kind": kind, "check": check, "action": action,
+            "title": title, "instruction": instruction, "reason_codes": list(reasons),
+            "source_ref": source or {"type": "spec", "id": spec.id}, "source_label": label,
+            "tool": tool, "fields": list(fields), "required_profiles": list(required_profiles),
+        }
+
+    work = []
+    for gap in gaps:
+        repair = gap["repair"]
+        work.append(item(
+            identity=gap["id"], kind="repair", check="execution_plan", action=gap["next_action"],
+            title=repair["title"], instruction=gap["reason"], reasons=repair["reason_codes"],
+            source=gap["source_ref"], label=repair["source_label"], tool=repair["tool"],
+            fields=repair["fields"], required_profiles=repair["required_profiles"],
+        ))
+    detailed = set()
+    labels = _source_labels(spec) if coverage_gaps else {}
+    queued = {(item["action"], item["source_ref"]["type"], item["source_ref"]["id"]) for item in work}
+    for check_key, gap in coverage_gaps:
+        if gap.source_ids:
+            detailed.add(check_key)
+        for source_id in sorted(set(gap.source_ids)):
+            business_rule_link = gap.source_type == "functional_requirement"
+            action = {
+                "acceptance_coverage": "link_criterion_to_scenario", "test_card_coverage": "link_test_card_to_scenario",
+                "decision_verification": "configure_decision_verification",
+            }.get(check_key, "link_business_rule_to_requirement" if business_rule_link else "link_task_to_requirement")
+            if (action, gap.source_type, source_id) in queued:
+                continue
+            title, instruction, tool, fields = (
+                (_CHECK_NAMES[check_key], "Link this requirement to the relevant business rule.",
+                 "pulse_requirement_save", ("patch.linked_requirements",))
+                if business_rule_link else _REPAIR_GUIDANCE[action]
+            )
+            work.append(item(
+                identity=f"{check_key}:{source_id}", kind="repair", check=check_key, action=action,
+                title=title, instruction=instruction, reasons=(check_key + "_required",),
+                source={"type": gap.source_type, "id": source_id},
+                label=labels.get((gap.source_type, source_id), source_id), tool=tool, fields=fields,
+            ))
+    for check in unresolved:
+        key, reasons = check["key"], check["reason_codes"]
+        if (key == "execution_plan" and gaps) or key in detailed:
+            continue
+        fields = ()
+        tool = None
+        if "checklist_validation_binding_snapshot_missing" in reasons:
+            kind, action = "configuration", "configure_board_checklist"
+            instruction = "In Board Settings, open Board Config and set the Spec Validation checklist mode. A Board administrator can make this change. Check again after it is saved."
+        elif "decomposition_rejected" in reasons:
+            kind, action = "decision", "resolve_rejected_decomposition"
+            instruction = (
+                "Review the rejected decomposition in Validation history and correct the plan. "
+                "Ask the responsible reviewer or Board administrator to confirm reopening a new edition before submitting validation again."
+            )
+        elif key in inputs:
+            kind, action, tool = "evidence", "provide_validation_evidence", "pulse_transition"
+            field, instruction = _EVIDENCE_FIELDS[key]
+            if check["message"]:
+                instruction = check["message"] + " " + instruction
+            fields = (field,)
+        elif any(code.endswith("access_required") for code in reasons) or key in _EVIDENCE_FIELDS and check["state"] == "blocked":
+            kind, action = "access", "request_access"
+            instruction = "Ask the Board administrator for the permission needed to review or resolve this check."
+        elif check["state"] == "unavailable":
+            kind, action = "unavailable", "inspect_check"
+            instruction = check["message"] or "The validation service could not determine this check’s result. Inspect the reported reason and rerun validation."
+        else:
+            kind, action = "repair", "repair_" + key
+            instruction = check["message"] or "Open this section of the Spec and resolve the failed check."
+        work.append(item(identity=key, kind=kind, check=key, action=action, title=_CHECK_NAMES[key],
+                         instruction=instruction, reasons=reasons, tool=tool, fields=fields))
+    return work
 
 
 VALIDATION_ACTIONS = frozenset({

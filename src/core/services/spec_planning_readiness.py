@@ -98,6 +98,7 @@ async def read_spec_planning_readiness(
     *, spec, board, specs, cards, resources, checklist: Callable[[], Awaitable],
     can_read: Callable[[str], bool],
     can_act: Callable[[str], bool],
+    link_gaps: list[tuple[str, PlanningLinkError]] | None = None,
 ) -> SpecPlanningReadiness:
     """No metadata polling: full admission reads run on explicit workspace load.
 
@@ -147,6 +148,8 @@ async def read_spec_planning_readiness(
                 next_action="resolve_checklist_configuration",
             )
         except ValueError as exc:
+            if isinstance(exc, PlanningLinkError) and link_gaps is not None:
+                link_gaps.append((key, exc))
             projection_unavailable = isinstance(exc, CodeTraceabilityContractError) and exc.code in {
                 "code_investigation_currentness_unknown", "code_traceability_projection_incomplete",
             }
@@ -186,11 +189,17 @@ async def read_spec_planning_readiness(
 
     def interpret_quality(row):
         passed = row is not None and row.get("outcome") == "success"
+        failures = []
+        if row and not passed:
+            failures = [value for value in row.get("threshold_violations") or () if isinstance(value, str)][:5]
+            if row.get("recommendation") == "reject":
+                failures.append("The reviewer recommended changes.")
         return SpecPlanningComponent(
             "spec_validation", "ready" if passed else "blocked", "blocking", True,
             native_result=row.get("outcome") if row else "missing",
             result_ids=(row["id"],) if row else (),
             reason_codes=() if passed else ("spec_validation_required" if row is None else "spec_validation_failed",),
+            message=" ".join(failures) or None,
             next_action=None if passed else action("spec.validation.submit", "submit_spec_validation"),
         )
 
@@ -202,6 +211,11 @@ async def read_spec_planning_readiness(
 
     def interpret_decomposition(verdict):
         # Off does not discard independently recorded reviews from history.
+        message = None
+        if verdict.blocker == "rejected":
+            message = f"{len(verdict.rejection_ids)} current decomposition review(s) rejected this edition."
+        elif verdict.blocker == "score_below_threshold":
+            message = f"The average approval score is {verdict.average_approval_score:g}. The Board requires {verdict.threshold}."
         return SpecPlanningComponent(
             "decomposition", "ready" if verdict.allowed else "blocked",
             "blocking" if verdict.required else "off", True,
@@ -209,6 +223,7 @@ async def read_spec_planning_readiness(
             result_ids=tuple(row["id"] for row in (spec.evaluations or [])
                              if spec_evaluation_is_current(row, spec.edition)),
             reason_codes=("decomposition_" + verdict.blocker,) if verdict.blocker else (),
+            message=message,
             next_action=None if verdict.allowed else action("spec.evaluations.submit", "submit_spec_evaluation"),
         )
 

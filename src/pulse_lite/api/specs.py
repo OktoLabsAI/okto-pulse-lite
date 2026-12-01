@@ -174,7 +174,6 @@ from pulse_lite.inbound.code_evidence_remediation import project_spec_code_trace
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
-from pulse_lite.inbound.lite_mcp_progress import _target, transition_revision
 from pulse_lite.inbound.lite_mcp_transition import save_transition
 from core.repositories import PulseUnitOfWork, UnitOfWorkFactory
 from core.models.schemas import (
@@ -2792,7 +2791,7 @@ async def run_spec_validation(
     uow: PulseUnitOfWork = Depends(get_read_unit_of_work),
 ):
     """Preview or conclude through the same operation offered to agents."""
-    from pulse_lite.adapters.lite_mcp_host import _schema
+    from pulse_lite.adapters.lite_mcp_host import _schema, _schema_issues
 
     try:
         if data.validation is None:
@@ -2808,12 +2807,14 @@ async def run_spec_validation(
             **data.model_dump(exclude_none=True), "board_id": spec.board_id,
             "entity_ref": {"type": "spec", "id": spec_id}, "action": "validate",
         }
-        if data.expected_revision is None:
-            target = await _target(spec.board_id, "spec", spec_id, actor, uow)
-            arguments["expected_revision"] = await transition_revision(target, uow)
         validator = Draft202012Validator(_schema("pulse_transition", "input"))
-        if not validator.is_valid(arguments):
-            raise HTTPException(status_code=422, detail="The Spec validation evidence is invalid.")
+        invalid = next(validator.iter_errors(arguments), None)
+        if invalid is not None:
+            raise HTTPException(status_code=422, detail={
+                "error": "invalid_spec_validation_evidence",
+                "message": "Correct the reported fields and retry.",
+                "issues": _schema_issues(invalid),
+            })
         result = await save_transition(arguments, actor, uow)
         if data.validation is not None:
             await uow.commit()

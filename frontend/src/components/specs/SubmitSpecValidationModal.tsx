@@ -13,6 +13,7 @@ import toast from 'react-hot-toast';
 import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { useDashboardApi } from '@/services/api';
+import { AuthenticatedFetchError } from '@/lib/authFetch';
 import type {
   BoardSettings,
   ChecklistSpecState,
@@ -23,12 +24,14 @@ import type {
   SpecValidationAssessmentInput,
   SpecValidationChecklistInput,
   SpecValidationReportResult,
+  SpecValidationWorkItem,
   SpecPlanningManifest,
   SpecDecompositionInput,
   ValidationSubmissionFence,
 } from '@/types';
 import { ValidationErrorDisplay } from './ValidationErrorDisplay';
 import { decompositionReady, emptyDecomposition, SpecDecompositionFields } from './SpecDecompositionFields';
+import { SpecValidationReport } from './SpecValidationReport';
 
 interface SubmitSpecValidationModalProps {
   specId: string;
@@ -46,6 +49,7 @@ interface SubmitSpecValidationModalProps {
   onClose: () => void;
   onSubmitted?: (result: SpecValidationSubmitResponse) => void;
   onValidationChanged?: () => void;
+  onOpenWorkItem?: (item: SpecValidationWorkItem) => (() => void) | undefined;
 }
 
 const MIN_JUSTIFICATION_LENGTH = 10;
@@ -152,6 +156,7 @@ export function SubmitSpecValidationModal({
   onClose,
   onSubmitted,
   onValidationChanged,
+  onOpenWorkItem,
 }: SubmitSpecValidationModalProps) {
   const currentSpecEdition = specEdition ?? 1;
   const api = useDashboardApi();
@@ -211,8 +216,9 @@ export function SubmitSpecValidationModal({
         .then((result) => {
           if (cancelled) return;
           const next = result.validation_report.planning_manifest;
-          if (next.board_id !== boardId || next.spec_id !== specId || next.edition < currentSpecEdition
-              || next.spec_version < specVersion) {
+          if ((next && (next.board_id !== boardId || next.spec_id !== specId))
+              || result.validation_report.edition < currentSpecEdition
+              || result.validation_report.spec_revision < specVersion) {
             throw new Error('The report does not match the current Spec. Refresh and try again.');
           }
           if (draftDirty.current && reportBasis.current && (
@@ -361,6 +367,7 @@ export function SubmitSpecValidationModal({
   });
   const canSubmitUnified = (
     (report?.status === 'needs_input' || report?.next_action === 'conclude_validation')
+    && report.planning_manifest !== null
     && (!report.assessment_required || justificationsReady && pinpointsReady && recommendation !== null)
     && (!report.decomposition_required || decompositionReady(decomposition))
     && unifiedChecklistReady && !basisConflict
@@ -407,7 +414,7 @@ export function SubmitSpecValidationModal({
       return submissionAttempt.current.key;
     };
     try {
-      if (unified && report && unifiedResult) {
+      if (unified && report?.planning_manifest && unifiedResult) {
         const checklist = checklistItems.flatMap(({ item_id }) => {
           const item = checklistDraft[item_id];
           return item.outcome ? [{
@@ -451,6 +458,10 @@ export function SubmitSpecValidationModal({
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Submission failed';
       setSubmissionError(message);
+      if (unified && error instanceof AuthenticatedFetchError && error.status === 409
+          && ['transition_revision_changed', 'spec_validation_source_changed'].includes(error.code ?? '')) {
+        setReadinessRefreshKey(value => value + 1);
+      }
       toast.error('Validation blocked');
     } finally {
       setSubmitting(false);
@@ -491,52 +502,10 @@ export function SubmitSpecValidationModal({
         </div>
 
         <div className="space-y-5 px-6 py-5">
-          {unified && <section className="space-y-3 rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700" aria-label="Validation report">
-            <div className="flex items-center justify-between gap-3">
-              <p role="status" className="font-semibold text-gray-900 dark:text-white">
-                {readinessLoading ? 'Running validation…' : unifiedResult?.state === 'validated' && report?.status === 'ready'
-                  ? 'Spec validated' : report?.status === 'ready' ? 'All validation checks passed'
-                  : report?.status === 'needs_input' ? 'Validation needs evidence'
-                  : report?.status === 'blocked' ? 'Validation blocked' : 'Validation report unavailable'}
-              </p>
-              <button type="button" className="btn btn-secondary text-xs" disabled={readinessLoading || submitting}
-                onClick={() => setReadinessRefreshKey(value => value + 1)}>Rerun checks</button>
-            </div>
-            {report && <>
-              <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-                {report.checks.map(check => (
-                  <li key={check.key} className="flex flex-wrap gap-x-2 gap-y-1 py-1.5">
-                    <span className="font-medium capitalize">{check.key.replace(/_/g, ' ')}</span>
-                    <span className={check.state === 'ready' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'}>
-                      {check.mode === 'off' ? 'Off' : check.state === 'ready' ? 'Passed' : check.state === 'blocked' ? 'Blocked' : 'Unavailable'}
-                    </span>
-                    {check.message && <span className="w-full text-gray-600 dark:text-gray-300">{check.message}</span>}
-                  </li>
-                ))}
-              </ul>
-              {report.total_pending > 0 && <details open>
-                <summary className="cursor-pointer font-semibold">Execution plan · {report.total_pending} pending</summary>
-                <ul className="mt-2 space-y-2">
-                  {report.pending.map(item => <li key={item.id}>
-                    <span className="font-medium capitalize">{item.source_ref.type.replace(/_/g, ' ')}</span>{' '}
-                    <code className="break-all">{item.source_ref.id}</code>
-                    <p className="text-gray-600 dark:text-gray-300">{item.reason}</p>
-                  </li>)}
-                  {report.total_pending > report.pending.length && <li>Showing {report.pending.length} issues.</li>}
-                </ul>
-              </details>}
-              {report.requirement_lint && <details>
-                <summary className="cursor-pointer font-semibold">Requirement Lint · {report.requirement_lint.evaluated_rule_count} checks, {report.requirement_lint.finding_count} findings</summary>
-                <ul className="mt-2 space-y-2">
-                  {report.requirement_lint.findings.map((finding, index) => <li key={`${finding.source_id}-${index}`}>
-                    <code className="break-all">{finding.source_id}</code>
-                    <p>{finding.message}</p>
-                    {finding.remediation && <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>}
-                  </li>)}
-                </ul>
-              </details>}
-            </>}
-          </section>}
+          {unified && <SpecValidationReport
+            result={unifiedResult} loading={readinessLoading} submitting={submitting}
+            onRefresh={() => setReadinessRefreshKey(value => value + 1)} onOpenItem={onOpenWorkItem}
+          />}
           {!unified && <section
             className={`rounded-lg border p-3 text-xs ${
               readinessLoading

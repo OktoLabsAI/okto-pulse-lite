@@ -44,6 +44,7 @@ from pulse_lite.inbound.code_evidence_remediation import (
 )
 from pulse_lite.inbound.lite_mcp_errors import (
     LiteToolError, full_context_denial, public_transition_blocker, spec_checklist_rejection, spec_gate_remediation,
+    stale_revision,
 )
 from pulse_lite.inbound.lite_mcp_progress import (
     _Target, _accessible_board, _can_read_spec_planning, _guide, _load_target_entity, _target,
@@ -115,8 +116,6 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     if unified_validation and "validation" not in arguments:
         await uow.begin_consistent_read()
         target = await _target(board_id, "spec", ref["id"], actor, uow)
-        if await transition_revision(target, uow) != arguments["expected_revision"]:
-            raise LiteMutationConflict("transition_revision_changed")
         return await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation,
                                    apply_move=_apply_move)
 
@@ -156,7 +155,10 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         response = await save_spec_evaluation(arguments, actor, uow, target)
         uow.lite_progress.remember(**key, response=response)
         return response
-    if await transition_revision(target, uow) != expected:
+    current_revision = await transition_revision(target, uow)
+    if current_revision != expected:
+        if unified_validation:
+            raise stale_revision("transition", expected, current_revision, spec_revision=target.entity.version)
         raise LiteMutationConflict("transition_revision_changed")
 
     legacy = arguments.get("spec_validation")
@@ -241,7 +243,8 @@ async def _record_ambiguity(
     return {"result_id": result.receipt_id, "subject_edition": result.subject_edition, "status": "accepted"}
 
 
-async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> _Target:
+async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork, *,
+                      reuse_current_spec_assessment: bool = False) -> _Target:
     model, command, use_case = _MOVES[target.native_kind]
     identity = target.entity.id
     board_id = target.board.id
@@ -250,9 +253,8 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
     except ValidationError as exc:
         raise LiteToolError("VALIDATION_ERROR", "invalid_move_fields", "The native move payload is invalid.") from exc
     try:
-        await use_case().execute(
-            command(identity, data), actor=actor, uow=uow, commit_changes=False,
-        )
+        kwargs = {"reuse_current_spec_assessment": True} if reuse_current_spec_assessment else {}
+        await use_case().execute(command(identity, data, **kwargs), actor=actor, uow=uow, commit_changes=False)
         await uow.prepare_mutation_result()
     except (LifecycleTransitionConflictError, GuidelinePolicyVersionConflict) as exc:
         raise LiteMutationConflict("transition_revision_changed") from exc

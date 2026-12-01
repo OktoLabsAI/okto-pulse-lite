@@ -276,11 +276,12 @@ class GetSpecUseCase:
 
 
 class MoveSpecCommand:
-    __slots__ = ("spec_id", "data")
+    __slots__ = ("spec_id", "data", "reuse_current_spec_assessment")
 
-    def __init__(self, spec_id: str, data: Any) -> None:
+    def __init__(self, spec_id: str, data: Any, *, reuse_current_spec_assessment: bool = False) -> None:
         self.spec_id = spec_id
         self.data = data
+        self.reuse_current_spec_assessment = reuse_current_spec_assessment
 
 
 class MoveSpecResult:
@@ -314,7 +315,8 @@ class MoveSpecUseCase:
             uow=uow,
             board_id=existing.board_id,
         )
-        spec = await service.move_spec(command.spec_id, actor.actor_id, command.data)
+        reuse = {"reuse_current_spec_assessment": True} if command.reuse_current_spec_assessment else {}
+        spec = await service.move_spec(command.spec_id, actor.actor_id, command.data, **reuse)
         if not spec:
             raise EntityNotFoundError("spec", command.spec_id)
         if not commit_changes:

@@ -111,6 +111,15 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
         assert invalid.isError
         assert invalid.structuredContent["error"]["code"] == "VALIDATION_ERROR"
         assert "private-value" not in invalid.content[0].text
+        bad_scenario = await client.call_tool_mcp("pulse_scenario_save", {
+            "board_id": "board-1", "spec_id": "spec", "scenario_id": "scenario",
+            "request_id": "edit", "expected_revision": 3, "patch": {"criterion_ids": ["private-value"]},
+        })
+        issue, = bad_scenario.structuredContent["error"]["details"]["issues"]
+        assert bad_scenario.isError
+        assert issue["field"] == "patch" and issue["unknown_fields"] == ["criterion_ids"]
+        assert "linked_criteria" in issue["allowed_fields"]
+        assert "private-value" not in bad_scenario.content[0].text
         assert resolve_actor.await_count == 0
         assert not openings
 
