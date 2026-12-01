@@ -1,7 +1,7 @@
 {
   "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
-  "workflow_source_commit": "724deeef8a88baae308d3e64e40302f9786b638e",
-  "workflow_git_blob": "ea37dcb3f21db3c3ddf7d2ab2114f9f7cb40b5e1",
+  "workflow_source_commit": "c117b3109b4f52523f27fc347208670c0d9b058d",
+  "workflow_git_blob": "86ab447b7efc4168a2089b7894b774f8cb396b58",
   "test_trees": {
     "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
@@ -9,6 +9,14 @@
   "hosted_core_storage_annotation": {
     "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46606134135/job/142499410056",
     "failure": "The runner exhausted its filesystem during the Core suite even with successful temporary fixture retention disabled."
+  },
+  "image_runner": {
+    "previous_combined_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46606134135/job/142499410583",
+    "frontend_suites_passed": 309,
+    "frontend_tests_passed": 3192,
+    "installed_wheel_smoke": "success",
+    "combined_image_failure": "No space left on device installing the wheel inside the Docker image.",
+    "dockerfile_blob": "7e7a3e8decd5b0892fe056ef2daddc48800627d5"
   },
   "original_core_cases": 15845,
   "assigned_core_cases": 15845,

@@ -655,7 +655,7 @@
     }
   },
   "latest_pinned_file_check": {
-    "tested_commit": "724deeef8a88baae308d3e64e40302f9786b638e",
+    "tested_commit": "c117b3109b4f52523f27fc347208670c0d9b058d",
     "change_matrix_git_blob": "55186c4e0bf2040429573a4b3eed332bcf07adc3",
     "command": [
       "python",
@@ -679,11 +679,11 @@
       },
       "result": {
         "path": "inventory/evidence/current-pinned-file-delta/result.json",
-        "sha256": "92b22949bf91243f96ef3a444c33ed0251ab39b83885f02037f30b218c6ac47f"
+        "sha256": "cafd569ac17c4884dbada3463796272d9b415e43278d17bfa8093874f3d29fec"
       },
       "deltas": {
         "path": "inventory/evidence/current-pinned-file-delta/deltas.csv",
-        "sha256": "246534fb3ed7203a703f42f355385c1102063b70fc039cb40a3299039aabe9e5"
+        "sha256": "3a2b22790f06c4cba01d15c679cefd5c8190f19e0e93cce3c91a00c99f5a3e95"
       }
     }
   }
