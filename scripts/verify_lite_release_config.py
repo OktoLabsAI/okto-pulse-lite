@@ -48,10 +48,27 @@ def runtime_comparison(exports):
 def verify_compose_isolation(root, matrix, entries, *, verify_artifacts):
     report = json.loads((root / CONTAINER_EVIDENCE).read_bytes())
     candidate = report["candidate_config_commit"]
+    resolver = json.loads(verify_file(root, report["build_script"]["resolver_followup"]).read_bytes())
+    original_build = git("show", f"{candidate}:build.sh")
+    expected_build = original_build.replace(
+        b"npm --prefix frontend ci\n",
+        b"# Use the resolver verified against the tagged cross-platform lockfile.\n"
+        b"npm exec --yes --package=npm@11.6.1 -- bash -e <<'FRONTEND_BUILD'\n"
+        b"npm --prefix frontend ci\n",
+        1,
+    ).replace(b'uv build --wheel "$@"\n', b'FRONTEND_BUILD\nuv build --wheel "$@"\n', 1)
+    resolver_source = resolver["source_commit"]
+    require(expected_build == git("show", f"{resolver_source}:build.sh")
+            and resolver["build_git_blob"] == git("rev-parse", f"{resolver_source}:build.sh").decode().strip()
+            and resolver["npm"]["selected_npm"] == "11.6.1"
+            and resolver["dispatch"]["verification_failure_exit"] == 27
+            and resolver["dispatch"]["stopped_before_wheel_after_verification_failure"],
+            "The resolver follow-up must preserve the qualified build commands and their failure propagation")
     for path in CONTAINER_FILES:
         identity = f"files:community:{path}"
+        source = resolver_source if path == "build.sh" else candidate
         require(matrix[identity]["disposition"] == "MODIFY" and CONTAINER_EVIDENCE in entries[identity]["evidence"]
-                and (root / path).read_bytes().replace(b"\r\n", b"\n") == git("show", f"{candidate}:{path}"),
+                and (root / path).read_bytes().replace(b"\r\n", b"\n") == git("show", f"{source}:{path}"),
                 f"The Compose isolation evidence differs from the current configuration for {path}")
     require(report["baseline_commit"] == BASELINES["community"][1], "Wrong baseline for Compose isolation")
     profiles = report["profiles"]

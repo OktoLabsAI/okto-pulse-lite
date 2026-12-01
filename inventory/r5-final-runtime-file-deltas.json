@@ -26,7 +26,7 @@
     "hosted_ci": "separately tracked by the R5 draft pull request",
     "bootstrap_compatibility": {
       "path": "inventory/evidence/current-pinned-file-delta/ci-npm-and-rkg01.json",
-      "sha256": "2eb38d441daef280446a2ae659df9f7d30d17ba79b2796fad1662ec9b6b5d042"
+      "sha256": "2244ef93482462cd84f6c52b7cc8e915ad454a73194f99171c1b8ab02270271e"
     }
   },
   "raw_observations": {

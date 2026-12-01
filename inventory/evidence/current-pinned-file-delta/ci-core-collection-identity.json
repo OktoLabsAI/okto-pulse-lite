@@ -1,0 +1,12 @@
+{
+  "original_core_cases": 15845,
+  "remaining_core_cases": 15833,
+  "isolated_rkg01_cases": 12,
+  "identical_case_ids": true,
+  "overlap": 0,
+  "raw_log_sha256": {
+    "original": "5cd6e9b6a8b71c6bd223990f03e56c70e4a25a3fb65936381a6c5d65fd69bec4",
+    "remaining": "cfa6cb67083346610477afb699f1a27e3d6c6b4c587dd84b669c7be313a4a90e",
+    "isolated": "fd63e2ef0c4ae0320503a43b0f1e2e20d36f6cf5e313f5f86942634c92b96ce8"
+  }
+}

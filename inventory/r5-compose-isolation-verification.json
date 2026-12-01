@@ -323,7 +323,11 @@
           "sha256": "875b868fe156b580e880156435088e9e6784f5dd80a8beb98d6939c66d8eb308"
         }
       }
-    ]
+    ],
+    "resolver_followup": {
+      "path": "inventory/evidence/current-pinned-file-delta/ci-npm-and-rkg01.json",
+      "sha256": "2244ef93482462cd84f6c52b7cc8e915ad454a73194f99171c1b8ab02270271e"
+    }
   },
   "historical_host_wheel_serve": {
     "wheel": {

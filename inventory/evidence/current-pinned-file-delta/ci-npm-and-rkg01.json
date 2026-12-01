@@ -51,7 +51,10 @@
     ],
     "wheel_arguments_forwarded": true,
     "install_failure_exit": 33,
-    "stopped_before_frontend_and_wheel_build": true
+    "stopped_before_frontend_and_wheel_build": true,
+    "verification_failure_exit": 27,
+    "stopped_before_wheel_after_verification_failure": true,
+    "verification_failure_log_sha256": "06e84cec93473d773853ab4de9fd9a7602945523b047a881a4e9e62748d27c3a"
   },
   "hosted_failure_run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46597222788"
 }
