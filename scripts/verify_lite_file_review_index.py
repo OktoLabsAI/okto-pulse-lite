@@ -20,6 +20,7 @@ WORKFLOWS = "inventory/r5-delivery-validation-file-deltas.json"
 PACKAGED_GUIDES = "inventory/r5-readiness-and-packaged-guides-qualification.json"
 RETAINED_ROUTES = "inventory/r5-mcp-retained-route-file-deltas.json"
 GRAPH_AND_PLANNING = "inventory/r5-graph-planning-file-deltas.json"
+NATIVE_DELIVERY = "inventory/r5-native-delivery-test-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -34,6 +35,7 @@ FILE_REPORTS = (
     FIXTURE_DELTAS,
     RETAINED_ROUTES,
     GRAPH_AND_PLANNING,
+    NATIVE_DELIVERY,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -97,10 +99,15 @@ def verify_passing_replays(root, replays, tree):
     for evidence in replays:
         runner = evidence["runner"]
         cases = ElementTree.parse(verify_file(root, evidence["junit"])).findall(".//testcase")
-        require(runner in {"pytest", "vitest"} and len(cases) == evidence["passed"]
+        require(runner in {"pytest", "vitest", "playwright"} and len(cases) == evidence["passed"]
                 and all(not list(case) for case in cases), f"{runner} replay did not pass")
-        modules = {path.removesuffix(".py").replace("/", ".") if runner == "pytest"
-                   else path.removeprefix("frontend/") for path in evidence["files"]}
+        if runner == "pytest":
+            modules = {path.removesuffix(".py").replace("/", ".") for path in evidence["files"]}
+        elif runner == "playwright":
+            modules = {Path(path).name for path in evidence["files"]}
+        else:
+            modules = {path.removeprefix("frontend/") for path in evidence["files"]}
+        require(len(modules) == len(evidence["files"]), f"Ambiguous {runner} replay sources")
         observed = set()
         for case in cases:
             owner = case.attrib["classname"]
@@ -142,7 +149,7 @@ def verify_packaged_file_review(root, report, deltas):
                 and deltas[receipt["id"]]["authority"] == receipt["authority"]
                 and set(receipt["replays"]) <= suites.keys() and receipt["replays"],
                 f"Packaged file review lacks scope or replay evidence: {path}")
-        if path.startswith(("tests/", "upstream/core/tests/")) or "/__tests__/" in path:
+        if path.startswith(("tests/", "upstream/core/tests/", "frontend/tests/")) or "/__tests__/" in path:
             require(any(path in suites[replay]["files"] for replay in receipt["replays"]),
                     f"The retained test source is absent from its replay: {path}")
     packaged = report["packaged_sources"]
@@ -155,14 +162,19 @@ def verify_packaged_file_review(root, report, deltas):
                 and sha256(source).hexdigest() == payload["sha256_lf"], f"Packaged source differs: {path}")
     for reference in report["installed_replay_references"]:
         verify_replay_source(root, reference)
-    for unresolved in report.get("unresolved_test_observations", []):
-        path = unresolved["source_path"]
-        require(path not in files and tree[path][1] == unresolved["source_blob"],
-                f"An unresolved test observation has a stale source: {path}")
-        cases = ElementTree.parse(verify_file(root, unresolved["junit"])).findall(".//testcase")
+    for observation in report.get("test_failure_observations", []):
+        path = observation["source_path"]
+        tested = tree_files(observation["source_commit"])
+        require(tested[path][1] == observation["source_blob"] and path in files
+                and tested[path][1] != tree[path][1]
+                and observation["resolved_by"] in files[path]["replays"],
+                f"A resolved test failure lacks matching before and after sources: {path}")
+        cases = ElementTree.parse(verify_file(root, observation["junit"])).findall(".//testcase")
         require(len(cases) == 1 and cases[0].get("classname") == path.removesuffix(".py").replace("/", ".")
-                and cases[0].get("name") == unresolved["case"] and cases[0].find("failure") is not None,
-                f"Unresolved test observation has no matching failing replay: {path}")
+                and cases[0].get("name") == observation["case"] and cases[0].find("failure") is not None,
+                f"Test failure observation has no matching replay: {path}")
+    for outcome in report.get("behavior_observations", []):
+        verify_file(root, outcome)
 
 
 def build_file_review_index(root: Path, matrix):
@@ -180,7 +192,7 @@ def build_file_review_index(root: Path, matrix):
             verify_retained_fixture_deltas(root, deltas, reviewed)
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
-        if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING}:
+        if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY}:
             verify_packaged_file_review(root, reviewed, deltas)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)

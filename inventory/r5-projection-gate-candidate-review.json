@@ -796,5 +796,14 @@
       "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-config.ts",
       "sha256": "38e93df75d86f84b639b6794cfadb212ac470634e3b6697fc9615702bca61e96"
     }
+  },
+  "worker_current_replay": {
+    "source_commit": "5b4892de476f66874949f06d3f81f327db533611",
+    "test_blob": "314b66b67cdb06471adf042afe6e4ac1afb19cc9",
+    "original_junit_sha256": "008ea4c8d3196a0d70d0140e43c96c5a947f0d7dc86a555421a8c070169c5602",
+    "junit": {
+      "path": "inventory/evidence/native-delivery-test-file-deltas/worker-recheck.xml",
+      "sha256": "83586c3a268056dd5e9e3a965a58118749afffbfc092b330051143549343214f"
+    }
   }
 }

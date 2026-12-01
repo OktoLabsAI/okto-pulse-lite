@@ -185,19 +185,23 @@ def verify_replacement_runs(root, scope, runs):
 
 def verify_replaced_test_selectors(root: Path, declarations, matrix):
     report = read_json(root, REPORT)
-    candidate = report["product_source"]
+    release = report["product_source"]
     retained = read_json(root, CORE_DISTRIBUTION)
-    require(candidate == retained["product_source"] and report["baseline_commits"] == {
+    require(release == retained["product_source"] and report["baseline_commits"] == {
         edition: pin[1] for edition, pin in BASELINES.items()
     }, "The replacement selector audit refers to a different release")
+    candidate = report.get("test_source", release)
     scope = build_replacement_scope(root, candidate, declarations, matrix)
     require(scope == report["scope"], "Pinned Pytest selector changes differ from the replacement report")
-    checkout, released = tree_files("HEAD"), tree_files(candidate)
+    if candidate != release:
+        require(scope == build_replacement_scope(root, release, declarations, matrix),
+                "The current selector audit differs from the tested replacements")
+    checkout, tested = tree_files("HEAD"), tree_files(candidate)
     paths = set(scope["target_blobs"]) | {
         destination(row["repository"], row["path"]) for row in declarations.values() if row["runner"] == "pytest"
     }
-    require(all(checkout.get(path) == released.get(path) for path in paths),
-            "The release test sources differ from the current checkout")
+    require(all(checkout.get(path) == tested.get(path) for path in paths),
+            "Audited selector sources differ from the current checkout")
     return {
         "changed_pytest_files": scope["changed_test_files"],
         "retained_selector_names": scope["retained_selector_names"],

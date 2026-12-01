@@ -1,7 +1,7 @@
 {
   "candidate_for_test_source_comparison": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "2e9736bf324cf8852d4451885dbff0b8a9065d78a098b99c89e372277adafa88",
+  "results_sha256": "20dc26fd6527e83398baf57f5b2bd8516e99f8c1bed0db6238a23e852e64b802",
   "runs": {
     "core": {
       "edition": "core",
@@ -3489,6 +3489,36 @@
         }
       },
       "test_source_comparison_commit": "5e585df217a9c218794fa82297bb5200802b831e"
+    },
+    "native-delivery-parity-5b4892de": {
+      "edition": "community",
+      "source_commit": "5b4892de476f66874949f06d3f81f327db533611",
+      "test_source_comparison_commit": "5b4892de476f66874949f06d3f81f327db533611",
+      "source_test_files": {
+        "tests/test_native_verification_context.py": {
+          "git_blob": "3f1e4581390ec8f846316921b3cac76b30aaa374",
+          "sha256_lf": "c3816b75cdd1e3c3d34c48f19ddbeab6c2fa99b6fc4780de82ea2d8d1b1b8b03"
+        }
+      },
+      "junit_records": 1,
+      "outcomes": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "junit": {
+          "path": "inventory/evidence/native-delivery-test-file-deltas/native-pytest.xml",
+          "sha256": "a15b1b67eb3e2861d29978a95829febae6fdf17619727ebb659d6edcf925361b"
+        }
+      }
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",

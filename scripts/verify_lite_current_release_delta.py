@@ -120,14 +120,31 @@ def verify_served_assets(wheel, served, count):
         require(proof["served_sha256"] == sha256(data).hexdigest(), f"Served frontend bytes differ for {name}")
 
 
+def verify_release_checkout(root, release):
+    changed = set(git("diff", "--name-only", release, "HEAD", "--", *SOURCE_SCOPE).decode().splitlines())
+    if not changed:
+        return
+    review = read(root / "inventory/r5-native-delivery-test-file-deltas.json")
+    observations = {entry["source_path"]: entry for entry in review["test_failure_observations"]}
+    require(changed == observations.keys(), "Unreviewed source changes after the installed audit")
+    for path, entry in observations.items():
+        receipt = review["files"][path]
+        require(path.startswith("tests/") and entry["resolved_by"] in receipt["replays"]
+                and git("rev-parse", f"{release}:{path}").decode().strip() == entry["source_blob"]
+                and git("rev-parse", f"HEAD:{path}").decode().strip() == receipt["candidate_blob"],
+                f"The verified test-only follow-up differs from the installed audit: {path}")
+        replay, = (run for run in review["replays"] if run["junit"]["path"] == entry["resolved_by"])
+        verify_file(root, replay["junit"])
+
+
 def verify_progress_pagination(root, previous, matrix, *, verify_artifacts):
     report = read(root / PROGRESS_PAGINATION)
     latest = report["source_commit"]
     base = previous["source_commit"]
     authorities = {PROGRESS_PANEL: "M05/M07/M09/A1-05/A16/A62", PROGRESS_TEST: "M09/A16/A62"}
     changes = git("diff", "--name-only", base, latest, "--", *SOURCE_SCOPE).decode().splitlines()
+    verify_release_checkout(root, latest)
     require(set(changes) == authorities.keys()
-            and not git("diff", "--name-only", latest, "HEAD", "--", *SOURCE_SCOPE)
             and report["frontend_tree"] == git("rev-parse", f"{latest}:src/pulse_lite/frontend_dist").decode().strip()
             and report["frontend_tree"] == git("rev-parse", "HEAD:src/pulse_lite/frontend_dist").decode().strip()
             and report["previous_wheel"] == previous["wheel"]
@@ -784,13 +801,13 @@ def verify_frontend_rest_consumers(root, matrix, entries, routes, ui, *, verify_
     capture = release["openapi_capture"]
     wire = read(root / "inventory/r5-current-rest-wire-contracts.json")
     editions = catalog["editions"]
+    verify_release_checkout(root, release["source_commit"])
     require(set(editions) == {"tagged", "lite"} and catalog["release_evidence"] == release_path
             and catalog["wheel_sha256"] == release["wheel"]["sha256"]
             and catalog["installed_openapi_sha256"] == capture["document"]["sha256"]
             and catalog["baseline_openapi_git_blob"] == wire["baseline_snapshot_git_blob"]
             and editions["tagged"]["source_commit"] == wire["baseline_commit"]
-            and editions["lite"]["source_commit"] == release["source_commit"]
-            and not git("diff", "--name-only", release["source_commit"], "HEAD", "--", *SOURCE_SCOPE),
+            and editions["lite"]["source_commit"] == release["source_commit"],
             "Frontend REST consumers use an unexpected source or wire contract")
     baseline_path = root / "inventory/baseline-openapi.json"
     baseline_bytes = baseline_path.read_bytes()

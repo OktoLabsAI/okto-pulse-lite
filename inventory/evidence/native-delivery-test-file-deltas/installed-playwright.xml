@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="installed-playwright">
+    <testcase classname="installed-delivery.spec.ts" name="installed SPA shows accepted native proof without granting missing IR coverage" />
+    <testcase classname="installed-delivery.spec.ts" name="installed Spec opens six structured sections by keyboard" />
+  </testsuite>
+</testsuites>

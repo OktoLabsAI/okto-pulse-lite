@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="worker">
+    <testcase classname="tests.test_readiness_projection_worker" name="test_projection_child_reuses_canonical_database_path" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_projection_child_does_not_cache_failed_initialization" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_projection_child_sets_bounded_gen2_threshold" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_projection_capture_reads_delta_with_source_revision" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_skipped_progress_revisions_use_durable_chain_only_when_complete" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_predecessor_loader_verifies_active_manifest_and_row_keys" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_verified_predecessor_cache_retains_only_current_scope_generation" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_broken_projection_process_falls_back_and_publishes[False]" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_broken_projection_process_falls_back_and_publishes[True]" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_pipeline_keeps_one_calculation_after_process_pool_breaks" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_pipeline_cancellation_waits_for_both_inflight_calculations" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_worker_publishes_one_complete_generation_after_source_commit" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_tampered_diagnostic_quarantines_active_generation" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_projection_cpu_runs_after_snapshot_checkout_is_released" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_invalid_staging_manifest_never_becomes_active" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_stage_verifier_checks_canonical_payload_and_typed_card_key" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_incremental_stage_copies_only_unchanged_units_and_verifies_payload" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_process_verifier_rejects_tampered_stage_before_publication" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_process_projects_and_stages_before_parent_publish" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_spawned_projection_uses_installation_verifier_without_creating_ledger" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_spawned_projection_reads_native_authority_without_writers[True-native_schema]" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_spawned_projection_reads_native_authority_without_writers[False-native_schema]" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_process_stage_cancellation_waits_for_child_result" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_incompatible_evaluator_generation_cannot_publish" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_older_snapshot_publishes_as_updating_without_losing_newer_debt" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_claim_round_robin_survives_restart_and_failing_scope" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_crash_replay_keeps_source_and_hides_unpublished_staging" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_eight_failures_terminal_then_fenced_admin_requeue" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_stage_storage_failure_keeps_previous_generation_until_repair" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_terminal_projection_error_is_correlated_without_leaking_exception_payload" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_requeue_log_correlates_generation_without_leaking_reason" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_failed_scope_does_not_block_another_scope" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_queue_status_exposes_revision_debt_and_retry_count" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_sustained_queue_lag_is_warned_without_exposing_payload" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_reconcile_audits_each_active_generation_in_a_page" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_reconcile_cursor_resumes_bounded_pages_after_restart" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_unrelated_board_commit_does_not_retry_projection_snapshot" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_many_source_revisions_coalesce_into_one_generation" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_one_calculation_worker_pipelines_only_when_multiple_scopes_are_pending" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_pipeline_returns_to_maintenance_under_continuous_backlog" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_over_cap_scope_is_unknown_while_healthy_scope_progresses" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_gc_failure_preserves_pending_projection_and_retries[error0]" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_gc_failure_preserves_pending_projection_and_retries[error1]" />
+    <testcase classname="tests.test_readiness_projection_worker" name="test_gc_cancellation_propagates_before_claim_and_pending_work_survives" />
+  </testsuite>
+</testsuites>

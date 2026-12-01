@@ -99036,7 +99036,9 @@
       "evidence": [
         "inventory/r5-community-sharded-qualification.json",
         "inventory/r5-native-delivery-canvas-verification.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-native-delivery-test-file-deltas.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_offset_int64_rest_boundaries.py#test_rest_lists_accept_the_maximum_valid_offset": {

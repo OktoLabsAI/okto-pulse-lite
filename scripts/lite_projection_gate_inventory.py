@@ -139,15 +139,26 @@ def projection_gate_review(root, candidates, bindings, matrix, entries, commit):
     }
 
 
-def worker_test_evidence(root, commit, *, verify_artifacts):
+def worker_test_evidence(root, commit, *, current_replay, verify_artifacts):
     archive = json.loads((root / DELIVERY_REVIEW).read_bytes())
     source = archive["source_commit"]
     inputs = ("src", "tests", "upstream/core/tests", "frontend", "pyproject.toml", "uv.lock")
-    if (git("diff", "--name-only", source, commit, "--", *inputs).strip()
-            or git("diff", "--name-only", commit, "--", *inputs).strip()):
-        raise ValueError("The archived worker test source or configuration differs from this candidate")
+    if git("diff", "--name-only", source, commit, "--", *inputs).strip():
+        raise ValueError("The archived worker test source or configuration differs from the reviewed commit")
     community = archive["tests"]["community"]
     count = community["counts"][WORKER_SUITE]
+    if git("diff", "--name-only", commit, "--", *inputs).strip():
+        runtime = ("src", "frontend", "pyproject.toml", "uv.lock")
+        test_file = WORKER_SUITE.replace(".", "/") + ".py"
+        if (not current_replay
+                or git("diff", "--name-only", current_replay["source_commit"], "--", *inputs).strip()
+                or git("diff", "--name-only", source, current_replay["source_commit"], "--", *runtime, test_file).strip()
+                or git("rev-parse", f'{current_replay["source_commit"]}:{test_file}').decode().strip()
+                   != current_replay["test_blob"]):
+            raise ValueError("Current worker evidence differs from the archived suite or runtime")
+        current = passing_tests_by_suite(verify_file(root, current_replay["junit"]), (WORKER_SUITE,))
+        if current != {WORKER_SUITE: count}:
+            raise ValueError("Current worker replay does not pass the complete archived suite")
     if verify_artifacts:
         report_path = verify_file(root, community["junit"])
         terminal = verify_file(root, community["terminal"]).read_text(encoding="utf-8-sig")
@@ -242,7 +253,8 @@ def verify_projection_gate_inventory(root, candidates, bindings, matrix, entries
         raise ValueError("Readiness projection evidence has missing or unrelated links")
     paths = sorted({row["lite_path"] for row in review["declarations"].values()})
     passed = verify_gate_review_tests(root, report, SUITES, paths, verify_artifacts=verify_artifacts)
-    worker = worker_test_evidence(root, report["source_commit"], verify_artifacts=verify_artifacts)
+    worker = worker_test_evidence(root, report["source_commit"], current_replay=report.get("worker_current_replay"),
+                                  verify_artifacts=verify_artifacts)
     if worker != report["worker_tests"]:
         raise ValueError("The readiness report has a different archived worker suite")
     verify_gate_probe(root, report["scope_probe"], report["source_commit"],

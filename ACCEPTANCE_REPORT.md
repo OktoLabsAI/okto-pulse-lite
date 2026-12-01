@@ -8,7 +8,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
-| A04 · Partial | The strict comparison checked 5,338 pinned files at `17ddaa9f`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. The accessibility review linked all 41 files classified exactly K01/A62 to fresh tests or installed observations. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) · [Accessibility file deltas](inventory/r5-accessibility-file-deltas.json) · [Retained package tests](inventory/r5-retained-package-deltas.json) · [Guideline file review](inventory/r5-guideline-metric-file-deltas.json) · [A04 file index](inventory/a04-file-review-index.csv) |
+| A04 · Partial | The strict comparison checked 5,338 pinned files at `5b4892de`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. The accessibility review linked all 41 files classified exactly K01/A62 to fresh tests or installed observations. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) · [Accessibility file deltas](inventory/r5-accessibility-file-deltas.json) · [Retained package tests](inventory/r5-retained-package-deltas.json) · [Guideline file review](inventory/r5-guideline-metric-file-deltas.json) · [A04 file index](inventory/a04-file-review-index.csv) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) · [Current keyboard tests](inventory/r5-accessibility-file-deltas.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the three partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -24,13 +24,20 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 492 files to strict or scoped source
-reviews. The broader review remains open for 328 files.
+approved matrix. It links 496 files to strict or scoped source
+reviews. The broader review remains open for 324 files.
+The Delivery test now checks the exact follow-up links for each transport
+and requires exact equality of the shared payload. Seven Pytest and four
+Playwright cases passed across the source and wheel replays. The native
+readiness generation advanced, both progress measures stayed at 42%,
+and the gate stayed blocked. The installed SPA served the exact wheel
+entry point and stored one new association on the copied database.
+[Native Delivery evidence](inventory/r5-native-delivery-test-file-deltas.json).
+
 The graph and planning review matched 24 paths. 376 Pytest cases passed.
 The runs exercised architecture classification and candidate reads, Decision
 history, filtered graph queries and recovery. Fourteen runtime modules
-match the final wheel. A Delivery test still fails on the difference between
-legacy MCP follow-up references and REST links.
+match the final wheel.
 [Graph and planning evidence](inventory/r5-graph-planning-file-deltas.json).
 
 The retained MCP destination review matched 18 files. It replayed

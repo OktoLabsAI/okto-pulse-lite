@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="standard">
+    <testcase classname="tests.test_native_verification_context" name="test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema]" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_decision_review_read_and_write_match_native_mcp" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_delivery_evidence_replays_across_rest_and_native_mcp[native_schema]" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_persisted_readiness_cursor_crosses_rest_and_native_mcp[native_schema]" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_readiness_requeue_keeps_both_http_paths_and_native_replay[native_schema]" />
+  </testsuite>
+</testsuites>

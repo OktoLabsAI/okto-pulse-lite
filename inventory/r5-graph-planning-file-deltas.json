@@ -436,18 +436,5 @@
       "path": "inventory/r5-research-decision-rest-writer.json",
       "sha256_lf": "6b1207154bdfb20c913539cd2174c64ec1157bad19615582346af8ab03969629"
     }
-  ],
-  "unresolved_test_observations": [
-    {
-      "source_path": "tests/test_native_verification_context.py",
-      "source_blob": "c2a7d532ad222393d3308999ddfb0f500d5017b7",
-      "case": "test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema]",
-      "observation": "The exact payload comparison failed on follow_up. The other 25 fields matched. The REST response uses method and path links while the native MCP response uses legacy tool names.",
-      "junit": {
-        "path": "inventory/evidence/graph-planning-file-deltas/native-oracle.xml",
-        "sha256": "da4a063cd8314f20d5baf32db69ecd121fdd860a55723a261690e751e104dbad"
-      },
-      "original_junit_sha256": "b8f834227c2c0b122de535fee1d82636cc0c305d1ece2670b74c2d156547c5ab"
-    }
   ]
 }
