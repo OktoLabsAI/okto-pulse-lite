@@ -6,18 +6,18 @@
   "standard_marker": "not e2e and not stress",
   "raw_observations": {
     "pending-delivery-gates": {
-      "test_source": "9eeabc6affaad78f9ed4ead6e8e2fd495838cfa9",
-      "raw_junit_sha256": "5e7eec565dd2ab2600c47cbda65b02477cb63ca54cb7e452855b2f912d3c6910",
+      "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
+      "raw_junit_sha256": "c7dcef3cb53b165f248d4849ad1491fc8109b9f59260a68a16a78225318bff35",
       "passed": 189
     },
     "pending-delivery-currentness": {
-      "test_source": "9eeabc6affaad78f9ed4ead6e8e2fd495838cfa9",
-      "raw_junit_sha256": "19753cb5ba50352f8125656c623cd521c7a1c74bf4eaf00f2467d9e7196da9a5",
+      "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
+      "raw_junit_sha256": "f1b4d9c32a489018bdf19e6d6b8a3011a63eff250d58fe6267d8619c07f822e0",
       "passed": 53
     },
     "delivery-native-side": {
       "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
-      "raw_junit_sha256": "1bfce9b8b892b5b95fbcfe3e523f040440f232140d64c45d0713f50fbbfb1af0",
+      "raw_junit_sha256": "196ef12be9e7855884a186f88616311f3b630f83910a1e0b0957d550385ad205",
       "passed": 19
     }
   },
@@ -658,5 +658,6 @@
         "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
       ]
     }
-  }
+  },
+  "raw_replay_environment": "The v0.4.3 Lite wheel and Python dependencies were loaded from the D: workspace. Temporary paths and package caches were located on D:."
 }

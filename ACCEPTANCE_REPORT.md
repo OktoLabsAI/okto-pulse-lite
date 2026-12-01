@@ -24,10 +24,18 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 710 files to strict or scoped source
-reviews. The broader review remains open for 110 files.
+approved matrix. It links 736 files to strict or scoped source
+reviews. The broader review remains open for 84 files.
+The Knowledge Graph and operations review covers 11 packaged runtime
+files, 14 inherited test files, and the manual KG tick script. On D:,
+193 focused cases passed across reader admission, query deadlines,
+independent health probes, retained knowledge routes, and native tick
+admission with isolated data stores.
+[Knowledge Graph and operations evidence](inventory/r5-knowledge-operations-file-deltas.json).
+
 The delivery and verification review covers 13 packaged runtime files
-and 18 inherited test files. All 261 focused cases passed. The tests
+and 18 inherited test files. All 261 focused cases passed again with the
+installed package, dependencies, caches, and temporary data on D:. The tests
 cover current evidence after a scenario changes, direct Bug regression
 links, native readiness and completion gates, and exact retries of
 quality assessments that materialize questions.

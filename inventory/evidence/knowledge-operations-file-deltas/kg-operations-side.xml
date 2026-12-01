@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="kg-operations-side">
+    <testcase classname="tests.test_health_route_observation" name="test_rest_route_metadata_cannot_block_the_event_loop" />
+    <testcase classname="tests.test_health_route_observation" name="test_rest_route_metadata_bounds_global_manifest" />
+    <testcase classname="tests.test_health_route_observation" name="test_previous_request_cannot_supply_stale_route_metadata" />
+    <testcase classname="tests.test_health_route_observation" name="test_missing_route_observation_port_never_calls_resolver" />
+    <testcase classname="tests.test_health_route_observation" name="test_repeated_route_reads_share_scope_on_worker_and_preserve_identity" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[evaluate]" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[skip]" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[no_action]" />
+    <testcase classname="upstream.core.tests.test_card9_takedown_telemetry" name="test_kg_operations_health_uses_delivered_and_independent_parity_probe[delivered_and_clean]" />
+    <testcase classname="upstream.core.tests.test_card9_takedown_telemetry" name="test_kg_operations_health_uses_delivered_and_independent_parity_probe[matching_stale]" />
+    <testcase classname="upstream.core.tests.test_card9_takedown_telemetry" name="test_kg_operations_health_uses_delivered_and_independent_parity_probe[board_stale]" />
+    <testcase classname="upstream.core.tests.test_card9_takedown_telemetry" name="test_kg_operations_health_fails_closed_when_parity_is_not_evaluable" />
+    <testcase classname="upstream.core.tests.test_kg_health_digest_overlay_transaction" name="test_digest_overlay_uses_an_isolated_cancel_safe_scope" />
+    <testcase classname="upstream.core.tests.test_kg_health_digest_overlay_transaction" name="test_digest_overlay_timeout_exits_isolated_scope_before_propagating" />
+  </testsuite>
+</testsuites>

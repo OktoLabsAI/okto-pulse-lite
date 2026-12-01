@@ -31,6 +31,7 @@ CORE_BEHAVIORAL_TESTS = "inventory/r5-core-behavioral-test-file-deltas.json"
 STARTUP_STORAGE = "inventory/r5-startup-storage-file-deltas.json"
 RESOURCE_LINEAGE = "inventory/r5-resource-lineage-file-deltas.json"
 DELIVERY_CURRENTNESS = "inventory/r5-delivery-currentness-file-deltas.json"
+KNOWLEDGE_OPERATIONS = "inventory/r5-knowledge-operations-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -54,6 +55,7 @@ FILE_REPORTS = (
     STARTUP_STORAGE,
     RESOURCE_LINEAGE,
     DELIVERY_CURRENTNESS,
+    KNOWLEDGE_OPERATIONS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -257,10 +259,13 @@ def verify_community_pytest_scope(root, report):
     tests = {path: receipt for path, receipt in report["files"].items() if path.startswith("tests/")}
     verify_reviewed_pytest_declarations(root, tests, declarations, edition="community")
     for path, receipt in report["files"].items():
-        if path.startswith("src/"):
+        if path.startswith(("src/", "scripts/")):
             observed = set().union(*(by_replay[replay] for replay in receipt["replays"]))
             require(receipt["cases"] and set(receipt["cases"]) <= observed,
                     f"Missing executed file scope witnesses for {path}")
+        if path.startswith("scripts/"):
+            tested_blob = git("rev-parse", f"{report['test_source']}:{path}").decode().strip()
+            require(tested_blob == receipt["candidate_blob"], f"Replay script differs from the reviewed source: {path}")
 
 
 def verify_startup_storage_scope(root, report):
@@ -367,13 +372,14 @@ def build_file_review_index(root: Path, matrix):
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
-                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS}:
+                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS,
+                        KNOWLEDGE_OPERATIONS}:
             verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
         if relative == CORE_BEHAVIORAL_TESTS:
             verify_core_behavioral_test_scope(root, reviewed)
         if relative == STARTUP_STORAGE:
             verify_startup_storage_scope(root, reviewed)
-        if relative in {RESOURCE_LINEAGE, DELIVERY_CURRENTNESS}:
+        if relative in {RESOURCE_LINEAGE, DELIVERY_CURRENTNESS, KNOWLEDGE_OPERATIONS}:
             verify_community_pytest_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
