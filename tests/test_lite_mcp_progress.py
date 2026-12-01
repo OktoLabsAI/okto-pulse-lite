@@ -453,6 +453,11 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                 assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
                 actor.permissions = permissions
 
+                async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                    await uow.begin_write()
+                    (await session.get(Spec, "second")).status = SpecStatus.IN_PROGRESS
+                    await uow.commit()
+
                 relink = await rest_client.post("/api/v1/specs/second/link-card/task")
                 assert relink.status_code == 200, relink.text
                 relinked_replay = await report(**arguments)
