@@ -3,15 +3,25 @@
 This report tracks completion against [PLAN.md](PLAN.md). Evidence applies to
 the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
-**Current acceptance is 87 of 92.**
+**Current acceptance is 88 of 92.**
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
-| A02 · Partial | The integrated audit reconciled 33,587 identities. It regenerated all 27,565 frozen source rows directly from the two tags. The tagged frontend inventory covers 3,762 declarations. Forty-two overlay renderers have matched desktop and mobile captures in both editions. The two Preset renderers have tagged captures and runtime evidence of the R04 launcher restriction. The four application routes and five Board tabs have paired desktop and mobile captures. The five tabs also have paired loading, error and empty captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. Paired production builds and component suites reconciled all 33 declarations with no source application path. | Complete reachability and capture evidence for other contextual renderers and remaining domain and gate semantics. [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) [Frozen source replay](inventory/r5-frozen-tagged-source-replay.json) · [Tagged JSX renderers](inventory/r5-tagged-ui-renderers.json) · [Board stage states](inventory/r5-board-stage-states-verification.json) · [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) · [Unlinked JSX evidence](inventory/r5-unlinked-jsx-renderers.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A04 · Partial | The strict comparison checked 5,338 pinned files at `17ddaa9f`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. The accessibility review linked all 41 files classified exactly K01/A62 to fresh tests or installed observations. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) · [Accessibility file deltas](inventory/r5-accessibility-file-deltas.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) · [Current keyboard tests](inventory/r5-accessibility-file-deltas.json) |
-| A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the four partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
+| A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the three partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
+
+**A02 passes.** The pinned inventory includes 290 tools, 425 application
+REST registrations, 3,762 UI declarations, 4,327 domain declarations,
+78 tagged status transitions, 63 gate contracts and 58 typed Board
+Settings fields. The audit regenerated the frozen tables and reconciled
+all 1,166 gate candidates. Each of the 526 JSX renderers has a record.
+Direct captures cover 146. Another 346 link to a captured entrypoint.
+Three bootstrap declarations link to the installed Board replay and
+31 link to isolated component checks. A03 tracks individual behavior
+and the remaining REST failures.
+[A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 All 33 declarations without a source application path are KEEP and share
 the same Git blobs in Community and Lite. In the paired local production

@@ -3098,6 +3098,94 @@ def verify_unlinked_ui_renderers(root: Path, matrix: dict, tagged: dict, report:
     return counts
 
 
+def build_a02_inventory_qualification(
+    tagged: dict, direct_captures: dict, stage: dict, unlinked: dict, inventory_counts: dict,
+) -> dict:
+    """Give every JSX renderer a source and capture context."""
+    declarations = tagged["declarations"]
+    mount, = (entry["declaration"] for entry in tagged["mounts"])
+    same_ids("Detached JSX declarations", (key for key, row in declarations.items() if not row["application_path"]),
+             unlinked["declarations"])
+    boot_source = {}
+    for path in ("frontend/src/main.tsx", "frontend/src/contexts/ApiContext.tsx"):
+        original = git("rev-parse", f"{tagged['baseline_commit']}:{path}").decode().strip()
+        for commit in (stage["product_source"], "HEAD"):
+            if git("rev-parse", f"{commit}:{path}").decode().strip() != original:
+                raise ValueError(f"Application bootstrap source differs: {path}")
+        boot_source[path] = original
+
+    capture_roots = {
+        identity: {"kind": entry["type"], "primary_capture": declarations[identity]["primary_capture"]}
+        for identity, entry in tagged["entrypoints"].items()
+    }
+    same_ids("Application capture entrypoints without a direct image",
+             (identity for identity, row in capture_roots.items() if row["primary_capture"] is None), [mount])
+
+    counts = Counter()
+    records = {}
+    for identity, renderer in sorted(declarations.items()):
+        primary = renderer["primary_capture"]
+        if primary != direct_captures.get(identity, {}).get("path"):
+            raise ValueError(f"Tagged renderer image is missing: {identity}")
+        entries = renderer["source_entrypoints"]
+        context_roots = [entry for entry in entries if capture_roots[entry]["primary_capture"] is not None]
+        if primary is not None:
+            method = "direct_capture"
+        elif identity in unlinked["declarations"]:
+            method = "isolated_component_check"
+        elif context_roots:
+            method = "captured_entrypoint"
+        elif entries == [mount] and renderer["path"] in boot_source:
+            method = "installed_bootstrap"
+        else:
+            raise ValueError(f"Tagged renderer has no capture context: {identity}")
+        counts[method] += 1
+        records[identity] = {
+            "method": method,
+            "primary_capture": primary,
+            "capture_entrypoints": context_roots,
+        }
+
+    return {
+        "criterion": "A02",
+        "scope": "Inventory of the pinned tool, REST, UI, domain and gate surfaces. Context captures identify the enclosing entrypoint and source path. The acceptance register tracks individual behavior separately.",
+        "tagged_sources": {edition: value[1] for edition, value in BASELINES.items()},
+        "inventory_counts": inventory_counts,
+        "evidence": {
+            "source_tables": "inventory/r5-frozen-tagged-source-replay.json",
+            "tools_and_schemas": "inventory/r5-native-mcp-source-verification.json",
+            "rest_registrations_and_handlers": "inventory/baseline-rest-handler-bindings.json",
+            "rest_openapi": "inventory/baseline-openapi.json",
+            "ui_declarations": "inventory/ui_components.csv",
+            "ui_renderers": "inventory/r5-tagged-ui-renderers.json",
+            "tagged_capture_bindings": "inventory/ui-baseline-captures.json",
+            "ui_rest_consumers": "inventory/r5-tagged-ui-rest-entrypoints.json",
+            "detached_renderers": "inventory/r5-unlinked-jsx-renderers.json",
+            "installed_bootstrap": "inventory/r5-board-stage-keyboard-verification.json",
+            "domain_declarations": "inventory/domain.csv",
+            "domain_relations": "inventory/baseline-relational-domain.json",
+            "state_transitions": "inventory/r5-sdlc-transition-census.json",
+            "persistence_schema": "inventory/r5-sqlite-schema-object-inventory.json",
+            "migrations": "inventory/r5-installed-storage-migration-chain.json",
+            "gate_contracts_and_settings": "GATE_MATRIX.csv",
+            "gate_candidates": "inventory/r5-gate-candidate-final-review.json",
+        },
+        "capture_counts": dict(counts),
+        "context_entrypoints": capture_roots,
+        "bootstrap": {
+            "entrypoint": mount,
+            "product_source": stage["product_source"],
+            "shared_git_blobs": boot_source,
+            "installed_frames": {
+                edition: {frame: payload["screenshots"][frame]["path"]
+                          for frame in ("desktop-tasks.png", "mobile-tasks.png")}
+                for edition, payload in stage["editions"].items()
+            },
+        },
+        "renderers": records,
+    }
+
+
 def ui_navigation_capture_map(root: Path, ui: dict, captures: dict, screenshots: dict, navigation: dict) -> dict:
     sources = {
         key: json.loads((root / captures["sources"][key]["report"]).read_bytes())
@@ -5345,6 +5433,26 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
+    a02_inventory = build_a02_inventory_qualification(
+        renderer_catalog, ui_catalog["entries"],
+        document("r5-board-stage-keyboard-verification.json"), document("r5-unlinked-jsx-renderers.json"), {
+            "matrix_identities": len(matrix),
+            "mcp_tools": len(tools),
+            "rest_inventory_rows": len(routes),
+            "rest_application_registrations": rest_handlers["counts"]["registrations"],
+            "ui_declarations": len(ui),
+            "jsx_renderers": len(renderer_catalog["declarations"]),
+            "domain_declarations": len(snapshots["domain"]),
+            "relational_navigations": relational_navigation["relationships"],
+            "tagged_status_transitions": sdlc_census["transition_counts"]["retained"],
+            "gate_contracts": sum(identity.startswith("gate_contract:") for identity in gates),
+            "board_settings_fields": sum(identity.startswith("board_setting:") for identity in gates),
+            "gate_candidates": gate_sources["final_candidate_review"]["total"],
+        },
+    )
+    require_fields("A02 inventory qualification", document("r5-a02-inventory-qualification.json"), a02_inventory)
+    require_fields("A02 acceptance", indexed_csv(root, INVENTORY / "acceptance-cases.csv")["A02"], {"status": "PASS"})
+
     return {
         "matrix_sha256": matrix_sha256,
         "baseline_git_files": dict(file_counts),
@@ -5423,6 +5531,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "story_topic_menu": story_topic_menu,
             "tagged_ui_renderers": ui_renderers,
             "unlinked_ui_renderers": ui_unlinked_renderers,
+            "a02_inventory_contexts": a02_inventory["capture_counts"],
             "board_stage_keyboard": board_stage_keyboard,
             "tagged_ui_rest_entrypoints": ui_rest_entrypoints,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
