@@ -32,6 +32,16 @@ one missing predecessor wheel and one shared SQLite fixture failure.
 Frontend tests, the installed wheel and the Docker image passed.
 [Hosted run](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785).
 
+The next Core run reconciled the same 15,845 cases and returned 15,805
+passes, 25 failures and 15 skips. Refinement and Readiness SC23 passed.
+The three remaining Readiness browser failures followed the runner's
+Chromium installation error on Ubuntu 26.04. The Python jobs now pin
+Ubuntu 24.04, which provides download URLs for the locked Playwright
+1.59.1 Chromium binaries. SC24 still requires the retained Community
+wheel. The 21 graph admission cases are still open.
+[Readiness runner log](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593350947) ·
+[Runner selection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
+
 The current Community suite collected 8,001 selected cases. Collection
 across four jobs verified the same case identities with zero duplicates.
 [Community collection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).

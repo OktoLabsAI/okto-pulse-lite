@@ -1,7 +1,7 @@
 {
   "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
-  "workflow_source_commit": "98f153904b73db2deb20284ab6dd845efd0c44a9",
-  "workflow_git_blob": "49802ef7699ed50ef21836586e75d97c9943eae0",
+  "workflow_source_commit": "1544c093dfea1854a8c7f749eed0a228168e2a59",
+  "workflow_git_blob": "d46bdce1ca4242fcef59cebf802005380dd01640",
   "test_trees": {
     "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
@@ -76,7 +76,7 @@
   ],
   "isolated_rkg01_cases": 12,
   "workflow_run_sha256": "cb465742953ce5ce6061800612773086946bfd5e614f8e943612edec249ccb27",
-  "python_job_sha256": "742ca5bdf27c31b59d5d9adc46148476adaffe0ecd7a9288bb8d73ebf84ca3f0",
+  "python_job_sha256": "32b0d15fcec93a9573498c23295c9268c3283f3b58989d3a3f375d4436bf7796",
   "session_batches": {
     "same_modules_in_order_per_shard": true,
     "separate_session_directories": true,
@@ -99,7 +99,7 @@
       9
     ],
     "maximum_core_modules_per_session": 16,
-    "python_job_sha256": "742ca5bdf27c31b59d5d9adc46148476adaffe0ecd7a9288bb8d73ebf84ca3f0",
+    "python_job_sha256": "32b0d15fcec93a9573498c23295c9268c3283f3b58989d3a3f375d4436bf7796",
     "workflow_run_sha256": "cb465742953ce5ce6061800612773086946bfd5e614f8e943612edec249ccb27",
     "previous_disk_exhaustion_jobs": [
       "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434985",
@@ -349,6 +349,28 @@
     ],
     "original_hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522669",
     "scope": "Current Windows collection of the unchanged Community suite with the CI marker expression.",
-    "concurrency_group_suffix": "-community-shards"
+    "concurrency_group_suffix": "-community-shards-ubuntu24"
+  },
+  "python_runner": {
+    "label": "ubuntu-24.04",
+    "playwright": "1.59.1",
+    "previous_observed_image": "ubuntu-26.04",
+    "previous_readiness_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593350947",
+    "previous_readiness_job_log_sha256": "74a07499e74d49cd3fe2d2cf49dbfad8c38080843b3e5870fed1f4c69e2c68a3",
+    "previous_core_outcomes": {
+      "PASSED": 15805,
+      "FAILED": 25,
+      "SKIPPED": 15
+    },
+    "registry_dry_run": {
+      "ubuntu24.04-x64": {
+        "download_urls": 3,
+        "transcript_sha256": "77a954c07d9dbff60113b39e267a578be24cd365fd4f67f946fb69a6f8fbe8e3"
+      },
+      "ubuntu26.04-x64": {
+        "download_urls": 0,
+        "transcript_sha256": "bce8e9d973c36d92b087aa4c08b7f6861ccd8e44a0920ec97cf641881484be2b"
+      }
+    }
   }
 }
