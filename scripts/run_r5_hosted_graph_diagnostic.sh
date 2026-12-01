@@ -47,21 +47,4 @@ run_probe lite-isolated "$workspace" core "$workspace/src" "$candidate/$case_nam
 OKTO_PULSE_CORE_REPO="$root/tagged-core" OKTO_PULSE_COMMUNITY_REPO="$root/tagged-community" \
   run_probe tagged-isolated "$root/tagged-core" okto_pulse.core \
     "$root/tagged-core/src:$root/tagged-community/src" "tests/$case_name" || status=$?
-run_probe lite-ci-order "$workspace" core "$workspace/src" \
-  "$candidate/test_fcc01c_me_presets_rest_uow.py" \
-  "$candidate/test_fcc07c_packaging_gate.py" \
-  "$candidate/test_fcc07e_orchestrator.py" \
-  "$candidate/test_get_board_design_system_block.py" \
-  "$candidate/test_global_outbox_dead_letter_health.py" \
-  "$candidate/test_governed_queue_worker_card4.py" \
-  "$candidate/test_health_graph_metrics_availability.py" \
-  "$candidate/test_human_validation_cycle_regressions.py" \
-  "$candidate/test_impl4_fr4_fr5.py" \
-  "$candidate/test_kg_03a_1_decision_enumeration.py" \
-  "$candidate/test_kg_async_mutation_offload.py" \
-  "$candidate/test_kg_board_source_store_hashes.py" \
-  "$candidate/test_kg_closeout_ownership_regression.py" \
-  "$candidate/test_kg_config_guard_endpoint.py" \
-  "$candidate/test_kg_cognitive_items.py" \
-  "$candidate/test_kg_cursor_timestamp_pagination.py" || status=$?
 exit "$status"

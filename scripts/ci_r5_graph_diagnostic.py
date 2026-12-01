@@ -2,6 +2,7 @@
 
 from importlib import import_module
 import json
+import logging
 import os
 from pathlib import Path
 import time
@@ -13,15 +14,18 @@ CASE = "test_allowed_cognitive_candidates_still_commit"
 
 
 @pytest.fixture(autouse=True)
-def report_graph_health(monkeypatch, request):
+def report_graph_health(monkeypatch, caplog, request):
     if request.node.name != CASE:
         return
 
     package = os.environ["PULSE_R5_GRAPH_CORE_PACKAGE"]
     output = Path(os.environ["PULSE_R5_GRAPH_RESULTS"])
     service = import_module(f"{package}.services.kg_health_service")
+    caplog.set_level(logging.DEBUG, logger=service.logger.name)
     collect = service._collect_materialization_evidence
     get_health = service.get_kg_health
+    graph_metrics = service._aggregate_graph_metrics
+    board_telemetry = service._probe_board_graph_telemetry
 
     def record(stage, **fields):
         with output.open("a", encoding="utf-8") as stream:
@@ -31,6 +35,18 @@ def report_graph_health(monkeypatch, request):
         evidence, reason, configured = await collect(*args, **kwargs)
         record("materialization", available=evidence is not None, reason=reason, configured=configured)
         return evidence, reason, configured
+
+    def observe_metrics(*args, **kwargs):
+        result = graph_metrics(*args, **kwargs)
+        record("graph_metrics", **{key: result.get(key) for key in ("status", "reason", "total_nodes")})
+        return result
+
+    def observe_board_telemetry(**kwargs):
+        result = board_telemetry(**kwargs)
+        record("board_telemetry", schema_version=kwargs["graph_schema_version"],
+               total_nodes=kwargs["total_nodes"], empty_after_history=kwargs["empty_after_materialized_history"],
+               wal_errors=result.recent_wal_errors, commit_errors=result.recent_commit_errors)
+        return result
 
     async def observe_health(*args, **kwargs):
         start = time.monotonic()
@@ -47,7 +63,18 @@ def report_graph_health(monkeypatch, request):
         )
         record("health", elapsed_seconds=round(time.monotonic() - start, 4),
                **{field: result.get(field) for field in fields})
+        failures = {
+            (entry.msg.split()[0], type(entry.args[-1]).__name__, str(entry.args[-1])[:240])
+            for entry in caplog.records
+            if entry.name == service.logger.name and isinstance(entry.args, tuple)
+            and entry.args and isinstance(entry.args[-1], Exception)
+            and entry.msg.startswith(("kg.health.graph_query_failed", "kg.health.graph_open_failed",
+                                      "kg.health.graph_schema_lookup_failed"))
+        }
+        record("graph_read_failures", failures=sorted(failures)[:8])
         return result
 
     monkeypatch.setattr(service, "_collect_materialization_evidence", observe_materialization)
+    monkeypatch.setattr(service, "_aggregate_graph_metrics", observe_metrics)
+    monkeypatch.setattr(service, "_probe_board_graph_telemetry", observe_board_telemetry)
     monkeypatch.setattr(service, "get_kg_health", observe_health)
