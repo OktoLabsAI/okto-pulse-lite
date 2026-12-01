@@ -79,7 +79,7 @@ def _run_frontend_scenario(scenario: str, *component_suites: str) -> None:
         print(component.stdout.strip())
     result = subprocess.run(
         [npx, "playwright", "test", "--config", "playwright.readiness.config.ts",
-         "--grep", f"^{scenario}:"],
+         "--grep", rf"\b{scenario}:"],
         cwd=frontend, capture_output=True, text=True, timeout=180, check=False,
     )
     if result.returncode != 0:

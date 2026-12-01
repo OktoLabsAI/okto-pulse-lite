@@ -42,6 +42,14 @@ wheel. The 21 graph admission cases are still open.
 [Readiness runner log](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593350947) ·
 [Runner selection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
 
+Ubuntu 24.04 installed the locked Chromium. The next three browser
+failures came from a Playwright filter that selected zero tests when
+the file name preceded the scenario title. The portable filter selected
+all four original browser cases. The three Readiness entry points
+passed locally, and all 27 Python case IDs in the module matched
+the previous CI collection.
+[Readiness selector evidence](inventory/evidence/current-pinned-file-delta/ci-readiness-portable-selector.json).
+
 The current Community suite collected 8,001 selected cases. Collection
 across four jobs verified the same case identities with zero duplicates.
 [Community collection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).

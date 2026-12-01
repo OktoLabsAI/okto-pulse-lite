@@ -1,0 +1,45 @@
+{
+  "test_path": "upstream/core/tests/test_readiness_native_scenarios.py",
+  "previous_blob": "4caffa149bcd9d39395fc31605925de1890d0919",
+  "candidate_blob": "32d03787afa25b3a942223e5fab20e5cd7965627",
+  "authorized_delta": "M01",
+  "comparison": "Only the Playwright scenario filter in the test helper changed.",
+  "core_case_count": 27,
+  "core_case_ids_sha256": "6a510253aba90933563ba0621cf5685fbda44dbd923449fcb3dce4db09f34aa7",
+  "browser_collections": {
+    "SC19": {
+      "previous_exit": 1,
+      "previous_count": 0,
+      "portable_exit": 0,
+      "portable_count": 1,
+      "selected_titles": [
+        "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2"
+      ]
+    },
+    "SC20": {
+      "previous_exit": 1,
+      "previous_count": 0,
+      "portable_exit": 0,
+      "portable_count": 2,
+      "selected_titles": [
+        "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+        "SC20: a failing Spec retains its prior generation while another Spec remains current"
+      ]
+    },
+    "SC21": {
+      "previous_exit": 1,
+      "previous_count": 0,
+      "portable_exit": 0,
+      "portable_count": 1,
+      "selected_titles": [
+        "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology"
+      ]
+    }
+  },
+  "windows_native_runner_cases_passed": 3,
+  "junit": {
+    "path": "inventory/evidence/current-pinned-file-delta/ci-readiness-portable-browser.xml",
+    "sha256": "839313cc55cc15c1151bd268c005d67a3b60690a13a52ec3abfc8ec419f9fe49"
+  },
+  "hosted_filter_failure": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46640870816/job/142619364713"
+}

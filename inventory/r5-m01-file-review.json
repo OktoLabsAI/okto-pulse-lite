@@ -565,8 +565,8 @@
       "authority": "M01",
       "observed": "changed",
       "baseline_blob": "5035eefa9f33c80bb88c4cf6556799bbbd079bd8",
-      "candidate_blob": "4caffa149bcd9d39395fc31605925de1890d0919",
-      "review": "Resolve the original Community, frontend and Core readiness cases from the monorepo or an explicit paired checkout.",
+      "candidate_blob": "32d03787afa25b3a942223e5fab20e5cd7965627",
+      "review": "Resolve the original Community, frontend and Core readiness cases from the monorepo or an explicit paired checkout. Select the same browser scenarios on POSIX and Windows by matching the scenario ID within the full Playwright title.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
