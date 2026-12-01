@@ -131,6 +131,9 @@ jobs:
           done
           # Release session-scoped graph and database files between groups.
           batch_size=16
+          if [[ "$CORE_SHARD" == 5 ]]; then
+            batch_size=8
+          fi
           # This integration module asserts zero Specs and Cards across its database.
           clean_db_module="$SUITE/test_refinement_cognitive_done_integration.py"
           for ((offset=0; offset<${#selected[@]}; offset+=batch_size)); do

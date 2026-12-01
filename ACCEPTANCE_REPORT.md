@@ -50,6 +50,14 @@ passed locally, and all 27 Python case IDs in the module matched
 the previous CI collection.
 [Readiness selector evidence](inventory/evidence/current-pinned-file-delta/ci-readiness-portable-selector.json).
 
+The original Ubuntu 24.04 Core shard 5 runner exhausted its disk.
+The smaller-session replay preserved all 1,946 case IDs and completed
+20 sessions of at most eight modules. It recorded 1,929 passes,
+13 skips and four graph write failures. The largest test fixture
+directory used 4,411,088 KiB. The Core workflow now uses eight modules
+per session for shard 5.
+[Core storage replay](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46647013149/job/142640822575).
+
 The current Community suite collected 8,001 selected cases. Collection
 across four jobs verified the same case identities with zero duplicates.
 [Community collection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
