@@ -40,12 +40,39 @@ run_probe() {
   return "$result"
 }
 
-candidate=upstream/core/tests
-case_name='test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit'
-export PULSE_R5_GRAPH_CHECKPOINT_CONTROL=1
+case_names=(
+  'test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit'
+  'test_kg_cognitive_source_commit.py::test_commit_appends_durable_record_before_success'
+  'test_kg_cognitive_source_commit.py::test_commit_uses_ambient_uow_and_batches_on_event_loop'
+  'test_kg_cognitive_source_commit.py::test_explicit_supersede_replay_repairs_missing_durable_record'
+  'test_kg_cognitive_source_commit.py::test_explicit_update_repairs_missing_durable_record'
+  'test_kg_cognitive_source_commit.py::test_fresh_identity_replay_repairs_missing_generation_zero_record'
+  'test_kg_cognitive_source_commit.py::test_nc8_reuse_derives_revision_from_post_update_attestation'
+  'test_kg_cognitive_source_commit.py::test_nc8_reuse_repairs_missing_generation_zero_record'
+  'test_kg_cognitive_source_commit.py::test_store_outage_aborts_commit_fail_closed_then_retry_works'
+  'test_kg_cognitive_source_commit.py::test_unexpected_store_failure_keeps_stable_error_and_compensates'
+  'test_kg_deterministic_identity.py::test_fresh_create_mints_deterministic_recipe_id'
+  'test_kg_deterministic_identity.py::test_replay_reuses_already_materialized_deterministic_id'
+  'test_kg_deterministic_identity.py::test_supersede_mints_generation_plus_one_deterministically'
+  'test_kg_deterministic_identity.py::test_supersede_missing_source_stays_blocked'
+  'test_kg_deterministic_identity.py::test_title_revision_supersedes_with_deterministic_trail'
+  'test_kg_nc8_supersede_trail.py::test_s7_case_and_unicode_variants_do_not_supersede'
+  'test_kg_nc8_supersede_trail.py::test_s7_replay_uses_active_successor_without_duplicate_pk'
+  'test_kg_nc8_supersede_trail.py::test_s7_same_title_content_change_stays_inplace_update'
+  'test_kg_nc8_supersede_trail.py::test_s7_title_change_supersedes_with_trail'
+  'test_kg_subtype_write_path.py::test_s3_absent_kind_of_keeps_current_flow'
+  'test_kg_subtype_write_path.py::test_s3_declared_kind_of_persists'
+)
+current_cases=()
+tagged_cases=()
+for name in "${case_names[@]}"; do
+  current_cases+=("upstream/core/tests/$name")
+  tagged_cases+=("tests/$name")
+done
+
 status=0
-run_probe lite-checkpoint "$workspace" core "$workspace/src" "$candidate/$case_name" || status=$?
+run_probe lite-isolated "$workspace" core "$workspace/src" "${current_cases[@]}" || status=$?
 OKTO_PULSE_CORE_REPO="$root/tagged-core" OKTO_PULSE_COMMUNITY_REPO="$root/tagged-community" \
-  run_probe tagged-checkpoint "$root/tagged-core" okto_pulse.core \
-    "$root/tagged-core/src:$root/tagged-community/src" "tests/$case_name" || status=$?
+  run_probe tagged-isolated "$root/tagged-core" okto_pulse.core \
+    "$root/tagged-core/src:$root/tagged-community/src" "${tagged_cases[@]}" || status=$?
 exit "$status"
