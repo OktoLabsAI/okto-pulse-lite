@@ -24,8 +24,15 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 468 files to strict or scoped source
-reviews. The broader review remains open for 352 files.
+approved matrix. It links 492 files to strict or scoped source
+reviews. The broader review remains open for 328 files.
+The graph and planning review matched 24 paths. 376 Pytest cases passed.
+The runs exercised architecture classification and candidate reads, Decision
+history, filtered graph queries and recovery. Fourteen runtime modules
+match the final wheel. A Delivery test still fails on the difference between
+legacy MCP follow-up references and REST links.
+[Graph and planning evidence](inventory/r5-graph-planning-file-deltas.json).
+
 The retained MCP destination review matched 18 files. It replayed
 Amendment coverage, Board template history, knowledge graph filters,
 and Readiness admission and response budgets. The current runs passed

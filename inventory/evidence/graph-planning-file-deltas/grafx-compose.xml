@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="grafx-compose">
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[None-outgoing]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[None-incoming]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[None-both]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[rel_types1-outgoing]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[rel_types1-incoming]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[rel_types1-both]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[rel_types2-outgoing]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[rel_types2-incoming]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_exact_serial_adjacency_equivalence_and_bounded_calls[rel_types2-both]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_supersedence_exact_bfs_order_depth_dedup_and_active_filter[0]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_supersedence_exact_bfs_order_depth_dedup_and_active_filter[1]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_supersedence_exact_bfs_order_depth_dedup_and_active_filter[2]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_supersedence_exact_bfs_order_depth_dedup_and_active_filter[3]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_supersedence_exact_bfs_order_depth_dedup_and_active_filter[4]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_supersedence_exact_bfs_order_depth_dedup_and_active_filter[100]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_warm_adjacency_cost_observation" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_supersedence_uses_real_core_routed_store_and_native_engine" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_supersedence_preserves_native_learning_type" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_similar_decisions_keep_canonical_ranking[API design-2]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_similar_decisions_keep_canonical_ranking[API design-51]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_similar_decisions_keep_canonical_ranking[-2]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_preserves_native_knowledge_query_payloads" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_knowledge_query_cache_keeps_requested_filters[decisions/history-params0-filter_params0]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_knowledge_query_cache_keeps_requested_filters[decisions/retained:decision/alternatives-params1-filter_params1]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_knowledge_query_cache_keeps_requested_filters[bug-learnings-params2-filter_params2]" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_contradictions_matches_native_with_warm_limits" />
+    <testcase classname="tests.test_grafx_composed_store_reads" name="test_rest_kg_schema_matches_public_native_global_and_board" />
+  </testsuite>
+</testsuites>

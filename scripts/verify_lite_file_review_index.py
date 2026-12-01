@@ -19,6 +19,7 @@ STRICT_AUTHORITY = "inventory/r5-product-file-authority.json"
 WORKFLOWS = "inventory/r5-delivery-validation-file-deltas.json"
 PACKAGED_GUIDES = "inventory/r5-readiness-and-packaged-guides-qualification.json"
 RETAINED_ROUTES = "inventory/r5-mcp-retained-route-file-deltas.json"
+GRAPH_AND_PLANNING = "inventory/r5-graph-planning-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -32,6 +33,7 @@ FILE_REPORTS = (
     WORKFLOWS,
     FIXTURE_DELTAS,
     RETAINED_ROUTES,
+    GRAPH_AND_PLANNING,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -125,34 +127,42 @@ def verify_reviewer_recheck(root, report):
     verify_passing_replays(root, recheck["replays"], tree)
 
 
-def verify_retained_route_review(root, report, deltas):
+def verify_packaged_file_review(root, report, deltas):
     verify_release_identity(root, report)
     tree = tree_files("HEAD")
     verify_passing_replays(root, report["replays"], tree)
     suites = {suite["junit"]["path"]: suite for suite in report["replays"]}
-    require(suites and len(suites) == len(report["replays"]), "Duplicate retained route replays")
+    require(suites and len(suites) == len(report["replays"]), "Duplicate packaged file replays")
     files = report["files"]
     reviewed = {receipt["id"] for receipt in files.values()}
     require(len(reviewed) == len(files) and reviewed == set(reported_file_reviews(files, deltas)),
-            "Retained route file review has incomplete Git receipts")
+            "Packaged file review has incomplete Git receipts")
     for path, receipt in files.items():
         require(deltas[receipt["id"]]["candidate_path"] == path
                 and deltas[receipt["id"]]["authority"] == receipt["authority"]
                 and set(receipt["replays"]) <= suites.keys() and receipt["replays"],
-                f"Retained route file review lacks scope or replay evidence: {path}")
+                f"Packaged file review lacks scope or replay evidence: {path}")
         if path.startswith(("tests/", "upstream/core/tests/")) or "/__tests__/" in path:
             require(any(path in suites[replay]["files"] for replay in receipt["replays"]),
                     f"The retained test source is absent from its replay: {path}")
     packaged = report["packaged_sources"]
     require(packaged.keys() == {path for path in files if path.startswith("src/")},
-            "Retained route wheel sources differ from reviewed runtime files")
+            "Packaged sources differ from reviewed runtime files")
     blobs = read_blobs({files[path]["candidate_blob"] for path in packaged})
     for path, payload in packaged.items():
         source = blobs[files[path]["candidate_blob"]].replace(b"\r\n", b"\n")
         require(payload["wheel_member"] == path.removeprefix("src/")
-                and sha256(source).hexdigest() == payload["sha256_lf"], f"Packaged route source differs: {path}")
+                and sha256(source).hexdigest() == payload["sha256_lf"], f"Packaged source differs: {path}")
     for reference in report["installed_replay_references"]:
         verify_replay_source(root, reference)
+    for unresolved in report.get("unresolved_test_observations", []):
+        path = unresolved["source_path"]
+        require(path not in files and tree[path][1] == unresolved["source_blob"],
+                f"An unresolved test observation has a stale source: {path}")
+        cases = ElementTree.parse(verify_file(root, unresolved["junit"])).findall(".//testcase")
+        require(len(cases) == 1 and cases[0].get("classname") == path.removesuffix(".py").replace("/", ".")
+                and cases[0].get("name") == unresolved["case"] and cases[0].find("failure") is not None,
+                f"Unresolved test observation has no matching failing replay: {path}")
 
 
 def build_file_review_index(root: Path, matrix):
@@ -170,8 +180,8 @@ def build_file_review_index(root: Path, matrix):
             verify_retained_fixture_deltas(root, deltas, reviewed)
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
-        if relative == RETAINED_ROUTES:
-            verify_retained_route_review(root, reviewed, deltas)
+        if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING}:
+            verify_packaged_file_review(root, reviewed, deltas)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:

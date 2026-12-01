@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="graph-recovery-community">
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_native_many_groups_digests_and_links_in_one_commit" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_failed_batch_rolls_back_nodes_and_links[after_nodes]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_failed_batch_rolls_back_nodes_and_links[after_links]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_failed_batch_rolls_back_nodes_and_links[commit_fence]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_failed_batch_rolls_back_nodes_and_links[interrupt]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_invalid_batch_never_leaves_materialization[missing_board]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_invalid_batch_never_leaves_materialization[duplicate]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_invalid_batch_never_leaves_materialization[layer]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_invalid_batch_never_leaves_materialization[scope]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_invalid_batch_never_leaves_materialization[vector]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_invalid_batch_never_leaves_materialization[too_many]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_repeated_source_refuses_without_changing_existing_batch" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_unproved_commit_report_is_not_acknowledged" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_materializer_uses_bounded_batches_instead_of_per_digest_commits" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_board_batch_rolls_back_when_the_commit_fence_is_lost" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_board_batch_refuses_existing_identity_and_leaves_no_prefix" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_failure_after_durable_prefix_never_promotes_or_changes_live" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_small_native_budget_retains_original_recovery_capability[max_transaction_rows]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_small_native_budget_retains_original_recovery_capability[max_result_rows]" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_budget_error_after_commit_attempt_never_retries" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_failed_rollback_does_not_authorize_budget_fallback" />
+    <testcase classname="tests.test_grafx_global_recovery_batch" name="test_silent_missing_links_are_refused_before_commit" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_recovery_runtime_composition_uses_live_registry_and_database_url" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_recovery_runtime_teardown_resets_before_off_loop_close" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_recovery_runtime_teardown_timeout_is_fail_closed" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_combined_lifespan_orders_recovery_before_graph_and_database_close" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_real_community_lifespan_publishes_then_resets_control_plane" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_real_lifespan_skips_graph_and_database_when_recovery_drain_fails" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_all_active_phases_defer_tick_and_terminal_release_resumes" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_recovery_admission_defers_for_tick_event_and_downstream_queue" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_tick_publication_writer_fence_wins_before_recovery_admission" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_recovery_winning_after_stale_read_forces_tick_rollback" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_tick_descendant_provenance_blocks_without_false_positive" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_busy_admission_writer_maps_to_bounded_retryable_refusal" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_tick_writer_fence_wins_against_explicit_resume" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_explicit_resume_reservation_wins_and_defers_tick_publication" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_blocked_resume_handoff_does_not_hold_relational_writer" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_blocked_revoker_probe_does_not_hold_relational_writer" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_confirmation_revocation_probe_does_not_hold_relational_writer" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_preparation_terminal_revocation_runs_after_t1_without_writer" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_startup_adopts_committed_preparation_settlement" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_startup_adopts_resume_reservation_left_before_handoff" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_handoff_failure_is_retried_by_owned_reservation_reconciler" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_finalize_busy_is_retried_after_writer_releases" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_expiry_reservation_blocks_confirmation_before_external_revoke" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_expiry_t2_rejects_changed_canonical_revocation_tuple" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_prepared_cancellation_t2_rejects_changed_intent_tuple" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_confirmation_winner_is_never_revoked_by_later_expiry_admission" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_permanent_settlement_error_keeps_fail_closed_slot_and_telemetry" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_permanent_handoff_conflict_terminalizes_and_releases_tick_fence" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_store_close_wakes_and_drains_resume_reconciler" />
+    <testcase classname="tests.test_kg_tick_global_recovery_coordination" name="test_store_close_wakes_and_drains_preparation_settlement_reconciler" />
+  </testsuite>
+</testsuites>
