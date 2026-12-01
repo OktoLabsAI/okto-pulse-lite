@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="reviewer-community">
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_admission_checks_confidence_and_preserves_assessor[at-minimum-different-assessor]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_admission_checks_confidence_and_preserves_assessor[at-minimum-same-assessor]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_admission_checks_confidence_and_preserves_assessor[below-minimum-different-assessor]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_admission_checks_confidence_and_preserves_assessor[below-minimum-same-assessor]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_assessment_rejects_non_exact_metrics_and_stale_fences[missing]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_assessment_rejects_non_exact_metrics_and_stale_fences[unknown]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_assessment_rejects_non_exact_metrics_and_stale_fences[not_applicable]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_assessment_rejects_non_exact_metrics_and_stale_fences[subject]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_assessment_rejects_non_exact_metrics_and_stale_fences[binding]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_assessment_rejects_non_exact_metrics_and_stale_fences[revision]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_thresholds_are_conjunctive_and_preserve_complete_evidence[70-75-outcomes0]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_thresholds_are_conjunctive_and_preserve_complete_evidence[69-75-outcomes1]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_thresholds_are_conjunctive_and_preserve_complete_evidence[70-76-outcomes2]" />
+    <testcase classname="tests.test_native_semantic_admission" name="test_native_thresholds_are_conjunctive_and_preserve_complete_evidence[71-74-outcomes3]" />
+  </testsuite>
+</testsuites>

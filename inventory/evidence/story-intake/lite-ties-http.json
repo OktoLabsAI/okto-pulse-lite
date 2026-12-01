@@ -1,0 +1,3036 @@
+{
+  "fixture.story-intake": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "name": "story-intake",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T04:01:34",
+      "updated_at": "2026-11-30T04:01:34",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "fixture.story-control": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+      "name": "story-control",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T04:02:02",
+      "updated_at": "2026-11-30T04:02:02",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "main-topic": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 201,
+    "body": {
+      "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "name": "Main Topic",
+      "description": null,
+      "archived": false,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:28",
+      "story_count": 0,
+      "active_count": 0,
+      "archived_count": 0,
+      "total_associated_count": 0
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics"
+  },
+  "side-topic": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 201,
+    "body": {
+      "id": "cb461134-d66b-4418-87c5-51f989344430",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "name": "Side Topic",
+      "description": null,
+      "archived": false,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:28",
+      "story_count": 0,
+      "active_count": 0,
+      "archived_count": 0,
+      "total_associated_count": 0
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics"
+  },
+  "empty-topic": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 201,
+    "body": {
+      "id": "61ee9091-3d60-467d-8882-71bee3dbfa50",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "name": "Empty Topic",
+      "description": null,
+      "archived": false,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:28",
+      "story_count": 0,
+      "active_count": 0,
+      "archived_count": 0,
+      "total_associated_count": 0
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics"
+  },
+  "foreign-topic": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 201,
+    "body": {
+      "id": "cac73238-657c-40f3-b39d-18db7e1f7e03",
+      "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+      "name": "Foreign Topic",
+      "description": null,
+      "archived": false,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:28",
+      "story_count": 0,
+      "active_count": 0,
+      "archived_count": 0,
+      "total_associated_count": 0
+    },
+    "request_path": "/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/topics"
+  },
+  "topic.rename": {
+    "method": "PATCH",
+    "route": "/api/v1/topics/{topic_id}",
+    "status": 200,
+    "body": {
+      "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "name": "Renamed Main Topic",
+      "description": null,
+      "archived": false,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:28",
+      "story_count": 0,
+      "active_count": 0,
+      "archived_count": 0,
+      "total_associated_count": 0
+    },
+    "request_path": "/topics/948151dc-2842-46f0-b329-a4b0fd920f07"
+  },
+  "topic.delete.empty": {
+    "method": "DELETE",
+    "route": "/api/v1/topics/{topic_id}",
+    "status": 200,
+    "body": {
+      "success": true,
+      "deleted_topic_id": "61ee9091-3d60-467d-8882-71bee3dbfa50"
+    },
+    "request_path": "/topics/61ee9091-3d60-467d-8882-71bee3dbfa50"
+  },
+  "topic.list.missing_board": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    },
+    "request_path": "/boards/00000000-0000-4000-8000-000000000079/topics"
+  },
+  "forward-story": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 201,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:28",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "reverse-story": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 201,
+    "body": {
+      "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reverse Story",
+      "description": "Intake fixture for reverse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:29",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "convert-story": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 201,
+    "body": {
+      "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Convert Story",
+      "description": "Intake fixture for convert",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:29",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "reuse-story": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 201,
+    "body": {
+      "id": "96e77200-01cf-496b-b737-f687a06d4066",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reuse Story",
+      "description": "Intake fixture for reuse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:29",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "archive-story": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 201,
+    "body": {
+      "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Archive Story",
+      "description": "Intake fixture for archive",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:29",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "foreign-story": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 201,
+    "body": {
+      "id": "c2c65d40-4fbc-40ca-a1ef-3faa19cb050d",
+      "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+      "topic_id": "cac73238-657c-40f3-b39d-18db7e1f7e03",
+      "title": "Foreign Story",
+      "description": "Intake fixture for foreign",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:29",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cac73238-657c-40f3-b39d-18db7e1f7e03",
+        "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+        "name": "Foreign Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories"
+  },
+  "story.create.foreign_topic": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 400,
+    "body": {
+      "detail": "Topic not found in this board"
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "story.list.missing_board": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    },
+    "request_path": "/boards/00000000-0000-4000-8000-000000000079/stories"
+  },
+  "story.get.missing": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 404,
+    "body": {
+      "detail": "Story not found"
+    },
+    "request_path": "/stories/00000000-0000-4000-8000-000000000079"
+  },
+  "topic.list.initial": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 200,
+    "body": [
+      {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28",
+        "story_count": 3,
+        "active_count": 3,
+        "archived_count": 0,
+        "total_associated_count": 3
+      },
+      {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28",
+        "story_count": 2,
+        "active_count": 2,
+        "archived_count": 0,
+        "total_associated_count": 2
+      }
+    ],
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics"
+  },
+  "topic.delete.nonempty": {
+    "method": "DELETE",
+    "route": "/api/v1/topics/{topic_id}",
+    "status": 409,
+    "body": {
+      "detail": {
+        "code": "topic_not_empty",
+        "detail": "Topic has associated Stories and cannot be deleted",
+        "active_count": 3,
+        "archived_count": 0,
+        "total_associated_count": 3,
+        "suggested_actions": [
+          "merge",
+          "move_stories",
+          "archive"
+        ]
+      }
+    },
+    "request_path": "/topics/948151dc-2842-46f0-b329-a4b0fd920f07"
+  },
+  "story.list.default": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 5,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "story.list.offset": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 5,
+      "total_overall": 5,
+      "offset": 1,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?offset=1"
+  },
+  "story.list.side_topic": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 2,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?topic_id=cb461134-d66b-4418-87c5-51f989344430"
+  },
+  "story.list.control": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "c2c65d40-4fbc-40ca-a1ef-3faa19cb050d",
+          "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+          "topic_id": "cac73238-657c-40f3-b39d-18db7e1f7e03",
+          "title": "Foreign Story",
+          "description": "Intake fixture for foreign",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:29",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 1,
+      "total_overall": 1,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories"
+  },
+  "story.list.search": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-01-01T12:00:00",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 1,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?search=Forward"
+  },
+  "story.list.invalid_limit": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 400,
+    "body": {
+      "detail": {
+        "error": "limit_not_allowed",
+        "limit": 0,
+        "allowed": [
+          25,
+          50,
+          100
+        ]
+      }
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?limit=0"
+  },
+  "fixture.forward-ideation": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "e1bc9aaa-64bb-4712-af17-c8874f43abbc",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "title": "Forward Ideation",
+      "description": "Story linkage fixture",
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:29",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "e1bc9aaa-64bb-4712-af17-c8874f43abbc",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.reverse-ideation": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "5e1d95fa-6598-49f7-a6ca-dd77af8ee908",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "title": "Reverse Ideation",
+      "description": "Story linkage fixture",
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:30",
+      "updated_at": "2026-11-30T04:02:30",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "5e1d95fa-6598-49f7-a6ca-dd77af8ee908",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.reuse-ideation": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "37499965-02d0-4e10-bb1f-425b0f3106ea",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "title": "Reuse Ideation",
+      "description": "Story linkage fixture",
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:30",
+      "updated_at": "2026-11-30T04:02:30",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "37499965-02d0-4e10-bb1f-425b0f3106ea",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.foreign-ideation": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "7fbbb88e-be07-4028-9348-e25edc5b3cdb",
+      "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+      "title": "Foreign Ideation",
+      "description": "Story linkage fixture",
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:30",
+      "updated_at": "2026-11-30T04:02:30",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "7fbbb88e-be07-4028-9348-e25edc5b3cdb",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "story.patch": {
+    "method": "PATCH",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story revised",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": [
+        "intake"
+      ],
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:30",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb"
+  },
+  "story.move.invalid": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 400,
+    "body": {
+      "detail": "Unregistered transition 'story:draft->converted'"
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/move"
+  },
+  "story.link.not_ready": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/ideations",
+    "status": 400,
+    "body": {
+      "detail": "Only ready Stories can be converted to Ideation. Current Story status is 'draft'. Move the Story to 'ready' before linking it."
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations"
+  },
+  "story.convert.not_ready": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories/convert-to-ideation",
+    "status": 400,
+    "body": {
+      "detail": "Only ready Stories can be converted to Ideation"
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories/convert-to-ideation"
+  },
+  "story.move.forward.triage": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story revised",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": [
+        "intake"
+      ],
+      "status": "triage",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:30",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/move"
+  },
+  "story.move.forward.ready": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story revised",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": [
+        "intake"
+      ],
+      "status": "ready",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:30",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/move"
+  },
+  "story.move.reverse.triage": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reverse Story",
+      "description": "Intake fixture for reverse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "triage",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:30",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f/move"
+  },
+  "story.move.reverse.ready": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reverse Story",
+      "description": "Intake fixture for reverse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "ready",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f/move"
+  },
+  "story.move.convert.triage": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Convert Story",
+      "description": "Intake fixture for convert",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "triage",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/32827469-65da-4e57-9664-7ce6f028dbb1/move"
+  },
+  "story.move.convert.ready": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Convert Story",
+      "description": "Intake fixture for convert",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "ready",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/32827469-65da-4e57-9664-7ce6f028dbb1/move"
+  },
+  "story.move.reuse.triage": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "96e77200-01cf-496b-b737-f687a06d4066",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reuse Story",
+      "description": "Intake fixture for reuse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "triage",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/96e77200-01cf-496b-b737-f687a06d4066/move"
+  },
+  "story.move.reuse.ready": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 200,
+    "body": {
+      "id": "96e77200-01cf-496b-b737-f687a06d4066",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reuse Story",
+      "description": "Intake fixture for reuse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "ready",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/96e77200-01cf-496b-b737-f687a06d4066/move"
+  },
+  "story.link.foreign_ideation": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/ideations",
+    "status": 404,
+    "body": {
+      "detail": "Story or Ideation not found"
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations"
+  },
+  "story.link.forward": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/ideations",
+    "status": 200,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story revised",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": [
+        "intake"
+      ],
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "69da35ef-b3b6-4331-8f43-ba3efae8ba2f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "ideation_id": "e1bc9aaa-64bb-4712-af17-c8874f43abbc",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:31"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations"
+  },
+  "story.link.duplicate": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/ideations",
+    "status": 400,
+    "body": {
+      "detail": "Story is already linked to this Ideation."
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb/ideations"
+  },
+  "story.link.batch_scope": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/stories",
+    "status": 404,
+    "body": {
+      "detail": "Story or Ideation not found"
+    },
+    "request_path": "/ideations/5e1d95fa-6598-49f7-a6ca-dd77af8ee908/stories"
+  },
+  "story.link.batch_rollback": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reverse Story",
+      "description": "Intake fixture for reverse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "ready",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f"
+  },
+  "story.link.reverse": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/stories",
+    "status": 200,
+    "body": {
+      "success": true,
+      "ideation_id": "5e1d95fa-6598-49f7-a6ca-dd77af8ee908",
+      "story_ids": [
+        "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f"
+      ]
+    },
+    "request_path": "/ideations/5e1d95fa-6598-49f7-a6ca-dd77af8ee908/stories"
+  },
+  "story.get.reverse": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reverse Story",
+      "description": "Intake fixture for reverse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "91668ccc-08a4-48e7-be41-b5de03524870",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "ideation_id": "5e1d95fa-6598-49f7-a6ca-dd77af8ee908",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:31"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f"
+  },
+  "story.convert.create": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories/convert-to-ideation",
+    "status": 200,
+    "body": {
+      "success": true,
+      "ideation": {
+        "id": "b4fd5134-3d77-4ccc-ac80-6166c3682e57",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "title": "Convert Story",
+        "description": "Ideation created from selected Stories.",
+        "problem_statement": "Selected Stories:\n- Convert Story (topic: Side Topic); actor: Operator; goal: Record the request; benefit: Preserve the Story history",
+        "complexity": null,
+        "status": "draft",
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:32",
+        "updated_at": "2026-11-30T04:02:32",
+        "labels": null,
+        "archived": false,
+        "pre_archive_status": null
+      },
+      "links": [
+        {
+          "id": "cf2f14d6-c269-432c-965c-a045cc521a62",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "ideation_id": "b4fd5134-3d77-4ccc-ac80-6166c3682e57",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:32"
+        }
+      ],
+      "propagated_mockups": 0
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories/convert-to-ideation"
+  },
+  "story.convert.reuse": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/stories/convert-to-ideation",
+    "status": 200,
+    "body": {
+      "success": true,
+      "ideation": {
+        "id": "37499965-02d0-4e10-bb1f-425b0f3106ea",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "title": "Reuse Ideation",
+        "description": "Story linkage fixture",
+        "problem_statement": null,
+        "complexity": null,
+        "status": "draft",
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:30",
+        "updated_at": "2026-11-30T04:02:30",
+        "labels": null,
+        "archived": false,
+        "pre_archive_status": null
+      },
+      "links": [
+        {
+          "id": "4c513aca-4d53-4fa9-8c05-fac25196cb2d",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "ideation_id": "37499965-02d0-4e10-bb1f-425b0f3106ea",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:32"
+        }
+      ],
+      "propagated_mockups": 0
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories/convert-to-ideation"
+  },
+  "story.get.reuse": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "96e77200-01cf-496b-b737-f687a06d4066",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reuse Story",
+      "description": "Intake fixture for reuse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "4c513aca-4d53-4fa9-8c05-fac25196cb2d",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "ideation_id": "37499965-02d0-4e10-bb1f-425b0f3106ea",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:32"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/96e77200-01cf-496b-b737-f687a06d4066"
+  },
+  "story.archive": {
+    "method": "DELETE",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Archive Story",
+      "description": "Intake fixture for archive",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": true,
+      "pre_archive_status": "draft",
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa"
+  },
+  "story.list.archive_hidden": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 4,
+      "total_overall": 4,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "story.list.archive_visible": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": true,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 5,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?include_archived=true"
+  },
+  "story.move.archived": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/move",
+    "status": 400,
+    "body": {
+      "detail": "This story is archived. Restore it before changing status."
+    },
+    "request_path": "/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa/move"
+  },
+  "story.restore": {
+    "method": "POST",
+    "route": "/api/v1/stories/{story_id}/restore",
+    "status": 200,
+    "body": {
+      "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Archive Story",
+      "description": "Intake fixture for archive",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa/restore"
+  },
+  "story.list.restored": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 5,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories"
+  },
+  "story.archive.again": {
+    "method": "DELETE",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "cb461134-d66b-4418-87c5-51f989344430",
+      "title": "Archive Story",
+      "description": "Intake fixture for archive",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": true,
+      "pre_archive_status": "draft",
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa"
+  },
+  "topic.merge": {
+    "method": "POST",
+    "route": "/api/v1/topics/{source_topic_id}/merge",
+    "status": 200,
+    "body": {
+      "success": true,
+      "source": {
+        "id": "cb461134-d66b-4418-87c5-51f989344430",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Side Topic",
+        "description": null,
+        "archived": true,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:32",
+        "story_count": 0,
+        "active_count": 0,
+        "archived_count": 0,
+        "total_associated_count": 0
+      },
+      "target": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28",
+        "story_count": 4,
+        "active_count": 4,
+        "archived_count": 1,
+        "total_associated_count": 5
+      },
+      "moved_count": 2,
+      "active_count": 1,
+      "archived_count": 1,
+      "target_total_before": 3,
+      "target_total_after": 5
+    },
+    "request_path": "/topics/cb461134-d66b-4418-87c5-51f989344430/merge"
+  },
+  "story.get.convert": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Convert Story",
+      "description": "Intake fixture for convert",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "cf2f14d6-c269-432c-965c-a045cc521a62",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "ideation_id": "b4fd5134-3d77-4ccc-ac80-6166c3682e57",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:32"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/32827469-65da-4e57-9664-7ce6f028dbb1"
+  },
+  "story.get.archived": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Archive Story",
+      "description": "Intake fixture for archive",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": true,
+      "pre_archive_status": "draft",
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa"
+  },
+  "story.get.forward": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story revised",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": [
+        "intake"
+      ],
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "69da35ef-b3b6-4331-8f43-ba3efae8ba2f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "ideation_id": "e1bc9aaa-64bb-4712-af17-c8874f43abbc",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:31"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb"
+  },
+  "story.list.linked": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 4,
+      "total_overall": 4,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?linked=true"
+  },
+  "story.list.final": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": true,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 5,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?include_archived=true"
+  },
+  "topic.list.final": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 200,
+    "body": [
+      {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28",
+        "story_count": 4,
+        "active_count": 4,
+        "archived_count": 1,
+        "total_associated_count": 5
+      }
+    ],
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics"
+  },
+  "story.list.control.final": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "c2c65d40-4fbc-40ca-a1ef-3faa19cb050d",
+          "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+          "topic_id": "cac73238-657c-40f3-b39d-18db7e1f7e03",
+          "title": "Foreign Story",
+          "description": "Intake fixture for foreign",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:29",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 1,
+      "total_overall": 1,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories"
+  },
+  "story.get.reverse.restart": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reverse Story",
+      "description": "Intake fixture for reverse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "91668ccc-08a4-48e7-be41-b5de03524870",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "ideation_id": "5e1d95fa-6598-49f7-a6ca-dd77af8ee908",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:31"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ac5d3d61-6282-44ce-b40b-5b6263bf6b5f"
+  },
+  "story.get.convert.restart": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Convert Story",
+      "description": "Intake fixture for convert",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "cf2f14d6-c269-432c-965c-a045cc521a62",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "ideation_id": "b4fd5134-3d77-4ccc-ac80-6166c3682e57",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:32"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/32827469-65da-4e57-9664-7ce6f028dbb1"
+  },
+  "story.get.reuse.restart": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "96e77200-01cf-496b-b737-f687a06d4066",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Reuse Story",
+      "description": "Intake fixture for reuse",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "4c513aca-4d53-4fa9-8c05-fac25196cb2d",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "ideation_id": "37499965-02d0-4e10-bb1f-425b0f3106ea",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:32"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/96e77200-01cf-496b-b737-f687a06d4066"
+  },
+  "story.get.archived.restart": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Archive Story",
+      "description": "Intake fixture for archive",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": null,
+      "status": "draft",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:29",
+      "updated_at": "2026-11-30T04:02:32",
+      "archived": true,
+      "pre_archive_status": "draft",
+      "screen_mockups": null,
+      "ideation_links": [],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/161b4f91-f8d8-4380-bfd3-3ffe99d229fa"
+  },
+  "story.get.forward.restart": {
+    "method": "GET",
+    "route": "/api/v1/stories/{story_id}",
+    "status": 200,
+    "body": {
+      "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+      "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+      "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+      "title": "Forward Story revised",
+      "description": "Intake fixture for forward",
+      "actor": "Operator",
+      "goal": "Record the request",
+      "benefit": "Preserve the Story history",
+      "labels": [
+        "intake"
+      ],
+      "status": "converted",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T04:02:28",
+      "updated_at": "2026-11-30T04:02:31",
+      "archived": false,
+      "pre_archive_status": null,
+      "screen_mockups": null,
+      "ideation_links": [
+        {
+          "id": "69da35ef-b3b6-4331-8f43-ba3efae8ba2f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "story_id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "ideation_id": "e1bc9aaa-64bb-4712-af17-c8874f43abbc",
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:31"
+        }
+      ],
+      "topic": {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28"
+      }
+    },
+    "request_path": "/stories/ae727f85-f773-492d-a339-f604d1e069eb"
+  },
+  "story.list.linked.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 4,
+      "total_overall": 4,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?linked=true"
+  },
+  "story.list.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "96e77200-01cf-496b-b737-f687a06d4066",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reuse Story",
+          "description": "Intake fixture for reuse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "32827469-65da-4e57-9664-7ce6f028dbb1",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Convert Story",
+          "description": "Intake fixture for convert",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "161b4f91-f8d8-4380-bfd3-3ffe99d229fa",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Archive Story",
+          "description": "Intake fixture for archive",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:32",
+          "archived": true,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ae727f85-f773-492d-a339-f604d1e069eb",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Forward Story revised",
+          "description": "Intake fixture for forward",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": [
+            "intake"
+          ],
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:28",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        },
+        {
+          "id": "ac5d3d61-6282-44ce-b40b-5b6263bf6b5f",
+          "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+          "topic_id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+          "title": "Reverse Story",
+          "description": "Intake fixture for reverse",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "converted",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:31",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 5,
+      "total_overall": 5,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/stories?include_archived=true"
+  },
+  "topic.list.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/topics",
+    "status": 200,
+    "body": [
+      {
+        "id": "948151dc-2842-46f0-b329-a4b0fd920f07",
+        "board_id": "27a42a17-d10d-4b03-8155-8e28d3bac33b",
+        "name": "Renamed Main Topic",
+        "description": null,
+        "archived": false,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:02:28",
+        "updated_at": "2026-11-30T04:02:28",
+        "story_count": 4,
+        "active_count": 4,
+        "archived_count": 1,
+        "total_associated_count": 5
+      }
+    ],
+    "request_path": "/boards/27a42a17-d10d-4b03-8155-8e28d3bac33b/topics"
+  },
+  "story.list.control.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/stories",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "c2c65d40-4fbc-40ca-a1ef-3faa19cb050d",
+          "board_id": "067e761c-f535-47c2-9b1e-2d08030b5e69",
+          "topic_id": "cac73238-657c-40f3-b39d-18db7e1f7e03",
+          "title": "Foreign Story",
+          "description": "Intake fixture for foreign",
+          "actor": "Operator",
+          "goal": "Record the request",
+          "benefit": "Preserve the Story history",
+          "labels": null,
+          "status": "draft",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T04:02:29",
+          "updated_at": "2026-11-30T04:02:29",
+          "archived": false,
+          "screen_mockups_count": 0
+        }
+      ],
+      "total_filtered": 1,
+      "total_overall": 1,
+      "offset": 0,
+      "limit": 25
+    },
+    "request_path": "/boards/067e761c-f535-47c2-9b1e-2d08030b5e69/stories"
+  }
+}

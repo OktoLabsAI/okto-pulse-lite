@@ -1,0 +1,93 @@
+{
+  "scope": "Exercise installed SQLAlchemy relationships with isolated in-memory join fixtures. Read foreign-key definitions, including column order and update and delete actions, from independently initialized native SQLite schemas.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "runner": {
+    "path": "inventory/evidence/relational-navigation/replay.py",
+    "sha256": "f6d78aa2eec8a842dafc077e687a913d9ae60d970c647ae5507dc86611c89214"
+  },
+  "authorized_lite_tables": [
+    "lite_card_progress_revisions",
+    "lite_corrective_links",
+    "lite_mutation_receipts",
+    "lite_progress_results"
+  ],
+  "negative_control": {
+    "identity": "Agent.board_grants",
+    "expected_remote_column": "agent_boards.agent_id",
+    "substituted_remote_column": "agent_boards.board_id",
+    "diagnostic": "Pinned join mismatch: Agent.board_grants",
+    "log": {
+      "path": "inventory/evidence/relational-navigation/negative.log",
+      "sha256": "846f7da8e567badb48043de6ced41e67a26d86f1570def1067a16068ff4f5e3a"
+    },
+    "exit": {
+      "path": "inventory/evidence/relational-navigation/negative.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    }
+  },
+  "editions": {
+    "tagged": {
+      "format": 408,
+      "counts": {
+        "by_direction": {
+          "MANYTOONE": 45,
+          "ONETOMANY": 42
+        },
+        "inherited_foreign_keys": 276,
+        "native_foreign_keys": 276,
+        "native_tables": 168,
+        "navigation_reads": 261,
+        "relationships": 87
+      },
+      "observation": {
+        "path": "inventory/evidence/relational-navigation/tagged/observed.json.gz",
+        "sha256": "20c89cec8fe72a4fc55081a33bf2cecb29982174e7e71621184b591858cca832"
+      },
+      "installed": {
+        "path": "inventory/evidence/relational-navigation/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "terminal_log": {
+        "path": "inventory/evidence/relational-navigation/tagged/terminal.log",
+        "sha256": "f04660020cc7d85c3cc63b08824d7332c35beb6452879b30e5ffe9614e0ff2c7"
+      },
+      "exit": {
+        "path": "inventory/evidence/relational-navigation/tagged/terminal.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "format": 411,
+      "counts": {
+        "by_direction": {
+          "MANYTOONE": 45,
+          "ONETOMANY": 42
+        },
+        "inherited_foreign_keys": 276,
+        "native_foreign_keys": 285,
+        "native_tables": 172,
+        "navigation_reads": 261,
+        "relationships": 87
+      },
+      "observation": {
+        "path": "inventory/evidence/relational-navigation/lite/observed.json.gz",
+        "sha256": "318ee674f0068f65ba097e38c92ee1a41d1d2c2836b331ce23cb4800cb10b397"
+      },
+      "installed": {
+        "path": "inventory/evidence/relational-navigation/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      },
+      "terminal_log": {
+        "path": "inventory/evidence/relational-navigation/lite/terminal.log",
+        "sha256": "a6266e13ff8c07ec64cfb89cde345bd3867f86c14c42eb3888e93687063e4186"
+      },
+      "exit": {
+        "path": "inventory/evidence/relational-navigation/lite/terminal.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "limitations": "The join fixtures contain only the participating tables and their primary keys. The native schema checks compare declared foreign keys and integrity of the fresh in-memory schemas. Application write paths and referential actions with populated data use their own fixtures."
+}

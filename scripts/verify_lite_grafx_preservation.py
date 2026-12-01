@@ -26,7 +26,7 @@ from pulse_lite.adapters.graph_backend_binding import (
 COMMUNITY_BASELINE = "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
 
 
-def measure_home(home: Path) -> dict[str, dict]:
+def measure_home(home: Path, *, definitions: dict | None = None) -> dict[str, dict]:
     store = CommunityGraphBackendBindingStore(home)
     bindings = [
         ("board", store.inspect_board_binding(board.name))
@@ -63,6 +63,8 @@ def measure_home(home: Path) -> dict[str, dict]:
                     {"tables": [asdict(table) for table in tables], "embedding_spaces": space_definitions},
                     sort_keys=True, default=str,
                 )
+                if definitions is not None and scope not in definitions:
+                    definitions[scope] = json.loads(encoded)
                 contract = grafx_recovery_contract(database, scope=scope)
                 measurements[scope].append({
                     "tables": len(tables),
@@ -92,9 +94,12 @@ def main() -> None:
     for name in ("baseline", "installed", "initialized", "restored", "wheel", "report"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--catalog-output", type=Path, help="Write the complete catalog definitions from each home")
     args = parser.parse_args()
-    homes = {name: measure_home(getattr(args, name))
-             for name in ("baseline", "installed", "initialized", "restored")}
+    inputs = {name: getattr(args, name).resolve() for name in ("baseline", "installed", "initialized", "restored")}
+    definitions = {name: {} for name in inputs}
+    homes = {name: measure_home(home, definitions=definitions[name] if args.catalog_output else None)
+             for name, home in inputs.items()}
     expected = catalog_definitions(homes["baseline"])
     if set(expected) != {"board", "global_discovery"}:
         raise ValueError("The baseline must have board and Global Discovery catalogs")
@@ -117,9 +122,12 @@ def main() -> None:
         "wheel_sha256": wheel_digest,
         "grafx_version": okto_grafx.__version__,
         "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
+        "inputs": {name: home.as_posix() for name, home in inputs.items()},
         "homes": homes,
     }
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if args.catalog_output:
+        args.catalog_output.write_text(json.dumps(definitions, sort_keys=True) + "\n", encoding="utf-8")
     print("Grafx catalog definitions preserved across baseline, installed and restored homes")
 
 

@@ -1,0 +1,8 @@
+/pinned-files.json -text
+*.log text eol=lf
+*.xml text eol=lf
+/regression-observed.json text eol=lf
+/*-wire-*.json text eol=lf
+/selection.json text eol=lf
+*.txt text eol=lf
+*.py text eol=lf

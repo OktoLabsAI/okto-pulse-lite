@@ -1,0 +1,17 @@
+{
+  "edition": "community",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "installed": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "installed_member_count": 1489
+  },
+  "original_stores_used": false
+}

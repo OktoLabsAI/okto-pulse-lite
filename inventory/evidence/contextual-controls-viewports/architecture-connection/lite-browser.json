@@ -1,0 +1,59 @@
+{
+  "browserVersion": "158.0.8127.18",
+  "writes": [
+    {
+      "method": "PATCH",
+      "path": "/api/v1/architecture/{id}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/architecture/{id}"
+    }
+  ],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 960,
+      "selectedBy": "pointer",
+      "interfaceSelected": true,
+      "connectionType": "elbow",
+      "versionGuard": 2,
+      "status": 200,
+      "warningsAcknowledged": false,
+      "panelBounds": {
+        "x": 1163,
+        "y": 61,
+        "width": 260,
+        "height": 810
+      },
+      "selectorBounds": {
+        "x": 1176,
+        "y": 225,
+        "width": 229,
+        "height": 35
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "selectedBy": "enter",
+      "interfaceSelected": true,
+      "connectionType": "elbow",
+      "versionGuard": 2,
+      "status": 200,
+      "warningsAcknowledged": false,
+      "panelBounds": {
+        "x": 113,
+        "y": 61,
+        "width": 260,
+        "height": 694
+      },
+      "selectorBounds": {
+        "x": 126,
+        "y": 225,
+        "width": 229,
+        "height": 35
+      }
+    }
+  ]
+}

@@ -199,5 +199,43 @@
       "forced": false
     }
   },
-  "scope": "Resource-to-Task coverage and Spec resource automation. Aggregate A16 remains partial."
+  "scope": "Resource-to-Task coverage and Spec resource automation. Aggregate A16 remains partial.",
+  "paired_native_resource_policies": {
+    "scope": "Installed v0.4.3 Community and current Lite author four Specs with identical mockups. Three Boards change a single resource setting. The first restart preserves three native denials and one control success. Restoring the three settings and restarting admits the same Specs without changing their mockups.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-resource-policies-restart/resource-decisions.py",
+      "sha256": "0ec3731d6481817470f8e924dcc47fa2f5077a07c1673ec41fbe9a844cf43851"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/tagged/observed.json.gz",
+          "sha256": "251511b56a1e6fa09e7f30a9757c426e71e2b51234217bab85b946095cbed2c4"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-resource-policies-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/lite/observed.json.gz",
+          "sha256": "a70039689746a1d0c44c16382b082ada50437a46b1ac827c38f0dcdcac28da69"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-resource-policies-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
 }

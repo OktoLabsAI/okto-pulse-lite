@@ -1,0 +1,42 @@
+............F................................                            [100%]
+================================== FAILURES ===================================
+______________ test_f16_real_core_community_closure_is_terminal _______________
+
+    def test_f16_real_core_community_closure_is_terminal() -> None:
+        report = build_community_saas_closure_report(
+            core_repo=CORE_REPO,
+            community_repo=COMMUNITY_REPO,
+        )
+    
+        assert report.ok, report.findings
+        assert len(report.rows) > 4000
+        assert all(row.target_owner and row.classification for row in report.rows)
+        assert not [row for row in report.rows if row.severity == "blocking"]
+        assert all(budget.current == budget.limit == 0 for budget in report.budgets)
+        assert report.evidence["distribution_report_ok"] is True
+        assert report.evidence["conformance_matrix_ok"] is True
+        assert report.evidence["singleton_gate_status"] == "passed"
+        core_package = repository_package_path(CORE_REPO, "core")
+        assert report.evidence["singleton_gate_scanned_file_count"] == sum(
+            1 for path in core_package.rglob("*.py") if path.is_file()
+        ) > 0
+        assert report.evidence["rebuild_storage_violation_count"] == 0
+    
+        expected = render_saas_closure_readme(report)
+>       assert (
+            validate_saas_closure_readmes(
+                report,
+                core_readme=(CORE_REPO / "README.md").read_text(encoding="utf-8"),
+                community_readme=(COMMUNITY_REPO / "README.md").read_text(encoding="utf-8"),
+            )
+            == ()
+        )
+E       AssertionError: assert (ClosureFindi...ure report.')) == ()
+E         
+E         Left contains 2 more items, first extra item: ClosureFinding(code='readme_closure_matrix_mismatch', surface='documentation', location='core README', detail='README F16 matrix differs from the executable closure report.')
+E         Use -v to get more diff
+
+tests\test_f16_saas_closure.py:42: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_f16_saas_closure.py::test_f16_real_core_community_closure_is_terminal
+1 failed, 44 passed, 1 deselected in 113.45s (0:01:53)

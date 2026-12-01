@@ -1,0 +1,118 @@
+{
+  "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "typescript": "5.6.3",
+  "baseline_definitions": {
+    "frontend/src/App.tsx": "3f573fe8a98f21ef2207207549821edb940a2b97",
+    "frontend/src/components/board/BoardStageContent.tsx": "ad8178544b13a3674ccfcff9cbc18082d41686a2",
+    "frontend/src/main.tsx": "ebd4330f0a54d43166a1e9b387a9497673d4f998",
+    "frontend/src/components/analytics/index.ts": "838a05460ceeed9c53d0846cdd992a6b021e4031",
+    "frontend/src/components/analytics/AnalyticsPage.tsx": "2311ca055f657732edcdb5309cbd2a1d3fda64f7",
+    "frontend/src/components/knowledge/KGHealthView.tsx": "d316a1cae7ada4516548c6ce93ca9a8f3228f425",
+    "frontend/src/components/knowledge/CognitiveActionCenterView.tsx": "e095ef1b20f315b40046653926f18be43b09fc37",
+    "frontend/src/components/stories/index.ts": "5fcfdb30896afa27fa4515d004fd3c1b78fe3a79",
+    "frontend/src/components/stories/StoriesPanel.tsx": "150b982b7f96bd3120757453049320897e95dc16",
+    "frontend/src/components/ideations/index.ts": "19b9c14969692b9f3c46a12386e26f97796eee2f",
+    "frontend/src/components/ideations/IdeationsPanel.tsx": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+    "frontend/src/components/refinements/index.ts": "fd573338740d2b8ead140eb9ed0b8b06bae1e8f3",
+    "frontend/src/components/refinements/RefinementsPanel.tsx": "726faab6c41f4646b246b7881cda3b5b945b905d",
+    "frontend/src/components/specs/index.ts": "ef41787caa869fd6c646645c36f83fc9cc557e40",
+    "frontend/src/components/specs/SpecsPanel.tsx": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+    "frontend/src/components/kanban/index.ts": "98be2af8e3d3c27d29897f3c6548066b7556e6f6",
+    "frontend/src/components/kanban/KanbanBoard.tsx": "3b679d7055b0012d65c86d23dc388464fbcf2b29"
+  },
+  "candidate_definitions": {
+    "frontend/src/App.tsx": "88f2092490ba9d1016671af212c1e2ccfd6925c5",
+    "frontend/src/components/board/BoardStageContent.tsx": "ad8178544b13a3674ccfcff9cbc18082d41686a2",
+    "frontend/src/main.tsx": "ebd4330f0a54d43166a1e9b387a9497673d4f998",
+    "frontend/src/components/analytics/index.ts": "838a05460ceeed9c53d0846cdd992a6b021e4031",
+    "frontend/src/components/analytics/AnalyticsPage.tsx": "4183b6f3e7e7248fe09e1db571b509d2e94209b4",
+    "frontend/src/components/knowledge/KGHealthView.tsx": "d316a1cae7ada4516548c6ce93ca9a8f3228f425",
+    "frontend/src/components/knowledge/CognitiveActionCenterView.tsx": "e095ef1b20f315b40046653926f18be43b09fc37",
+    "frontend/src/components/stories/index.ts": "5fcfdb30896afa27fa4515d004fd3c1b78fe3a79",
+    "frontend/src/components/stories/StoriesPanel.tsx": "43692aa90f9e9f47fee1739d82cceb883b52ad00",
+    "frontend/src/components/ideations/index.ts": "19b9c14969692b9f3c46a12386e26f97796eee2f",
+    "frontend/src/components/ideations/IdeationsPanel.tsx": "318fe8433984cdd92a24fba2812e3e901468bdee",
+    "frontend/src/components/refinements/index.ts": "fd573338740d2b8ead140eb9ed0b8b06bae1e8f3",
+    "frontend/src/components/refinements/RefinementsPanel.tsx": "56229c2912300184ad5c4328a67899c31befadb3",
+    "frontend/src/components/specs/index.ts": "ef41787caa869fd6c646645c36f83fc9cc557e40",
+    "frontend/src/components/specs/SpecsPanel.tsx": "8eec82afefe04fea60fe6199d16f450170af827a",
+    "frontend/src/components/kanban/index.ts": "98be2af8e3d3c27d29897f3c6548066b7556e6f6",
+    "frontend/src/components/kanban/KanbanBoard.tsx": "4311cb1d1ee061f162740c53eb418a6104f42b40"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "component": {
+        "path": "frontend/src/App.tsx",
+        "exported_as": "default"
+      }
+    },
+    {
+      "path": "/analytics",
+      "component": {
+        "path": "frontend/src/components/analytics/AnalyticsPage.tsx",
+        "exported_as": "AnalyticsPage"
+      },
+      "condition": "showAnalytics"
+    },
+    {
+      "path": "/kg-health",
+      "component": {
+        "path": "frontend/src/components/knowledge/KGHealthView.tsx",
+        "exported_as": "KGHealthView"
+      },
+      "condition": "showKGHealth && canReadKGHealth"
+    },
+    {
+      "path": "/cognitive-action-center",
+      "component": {
+        "path": "frontend/src/components/knowledge/CognitiveActionCenterView.tsx",
+        "exported_as": "CognitiveActionCenterView"
+      },
+      "condition": "showCognitiveActionCenter && currentBoard && canReadKGCognitive"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stories",
+      "label": "Stories",
+      "component": {
+        "path": "frontend/src/components/stories/StoriesPanel.tsx",
+        "exported_as": "StoriesPanel"
+      }
+    },
+    {
+      "id": "ideations",
+      "label": "Ideations",
+      "component": {
+        "path": "frontend/src/components/ideations/IdeationsPanel.tsx",
+        "exported_as": "IdeationsPanel"
+      }
+    },
+    {
+      "id": "refinements",
+      "label": "Refinements",
+      "component": {
+        "path": "frontend/src/components/refinements/RefinementsPanel.tsx",
+        "exported_as": "RefinementsPanel"
+      }
+    },
+    {
+      "id": "specs",
+      "label": "Specs",
+      "component": {
+        "path": "frontend/src/components/specs/SpecsPanel.tsx",
+        "exported_as": "SpecsPanel"
+      }
+    },
+    {
+      "id": "tasks",
+      "label": "Tasks",
+      "component": {
+        "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+        "exported_as": "KanbanBoard"
+      }
+    }
+  ],
+  "default_stage": "stories"
+}

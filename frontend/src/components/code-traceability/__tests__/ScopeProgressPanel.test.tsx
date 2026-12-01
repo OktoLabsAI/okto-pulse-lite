@@ -37,3 +37,32 @@ it.each([
   expect(screen.getByText('task c · Revision 4')).toBeVisible();
   expect(screen.getByText('Scenario results').nextElementSibling).toHaveTextContent(row.check);
 });
+
+it('keeps focus in the panel when navigating between progress pages', async () => {
+  const metric = { completed: 0, total: 0, percent: 'unknown' } as const;
+  const first: ScopeProgress = {
+    board_id: 'b', spec_id: 's', card_id: 'c', revision: 4, spec_revision: 2, lifecycle: 'in_progress',
+    implementation: metric, validation: metric, blocking_count: 0,
+    snapshot_id: 'snapshot', items: [], next_cursor: 'page-two',
+  };
+  api.getScopeProgress
+    .mockResolvedValueOnce(first)
+    .mockResolvedValueOnce({ ...first, next_cursor: null })
+    .mockResolvedValueOnce(first);
+  render(<ScopeProgressPanel boardId="b" specId="s" cardId="c" />);
+  const heading = screen.getByRole('heading', { name: 'Recorded progress' });
+
+  const next = await screen.findByRole('button', { name: 'Next items' });
+  next.focus();
+  fireEvent.click(next);
+  expect(heading).toHaveFocus();
+  expect(screen.getByRole('status')).toHaveTextContent('Loading progress');
+
+  const back = await screen.findByRole('button', { name: 'First items' });
+  expect(heading).toHaveFocus();
+  back.focus();
+  fireEvent.click(back);
+  expect(heading).toHaveFocus();
+  await screen.findByRole('button', { name: 'Next items' });
+  expect(heading).toHaveFocus();
+});

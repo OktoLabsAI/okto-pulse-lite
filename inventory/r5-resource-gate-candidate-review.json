@@ -1,0 +1,745 @@
+{
+  "scope": "Semantic source review of the pinned Resource Gate service, relational adapter, and REST module. The test results apply to the behaviors exercised by the six suites.",
+  "source_commit": "8596f509857644a2aeb6ed166fa6d69f59c0093a",
+  "semantics": {
+    "modules": {
+      "files:core:src/okto_pulse/core/services/resource_gate.py": {
+        "baseline_sha256": "aa8329271de809161be073be5eb88a9aeab209d8c01659939029ae5ed9fdfe80",
+        "lite_path": "src/core/services/resource_gate.py",
+        "lite_sha256": "ac4171a186c38fd75be74599da23ecc8d307f5022fce334b3a0f1e5bf969bb85"
+      },
+      "files:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py": {
+        "baseline_sha256": "8e9e37dde5f195262e76d31b9d73769eb7860c0fd0036977f21c9c09bf8a2585",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_resource_gate_service.py",
+        "lite_sha256": "c658ed1dd5d012bb673212da1d12be0329e28596a84e0b7aaa179f7cab852f28"
+      },
+      "files:community:src/okto_pulse/community/api/resource_gate.py": {
+        "baseline_sha256": "c623274dff8037fe434764ec9b45fe281d996a7b80ec5d1d9b4760ec26cef8be",
+        "lite_path": "src/pulse_lite/api/resource_gate.py",
+        "lite_sha256": "c8f13bfc18ee034e4b6ca1c0914b70ca4fb5c16d0087f653bd2d46ab8d11e611"
+      }
+    },
+    "declarations": {
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.__init__": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._active_knowledge_read": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._apply_physical_knowledge_authority": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._architecture_parent_column": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._architecture_refs": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._architecture_refs_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._artifact_ref": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._assignment_ref": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._assignment_ref_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._bounded_metadata_rows": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._collect_refs": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._collect_task_resource_id_coverage": {
+        "role": "task_coverage_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._deactivate_marks": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._dump_model": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_architecture_ref": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_effective_resource": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_knowledge_ref": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_mockup_ref": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._is_immediate_knowledge_parent": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._isoformat": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._json_array_metadata_rows": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._knowledge_refs": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._knowledge_refs_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._knowledge_scope_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_active_marks": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_entity_ref": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_parent_refs": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_source_entity_ref": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_spec_task_cards": {
+        "role": "task_coverage_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._metadata_assignment_matches_ref": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._metadata_assignments_share_identity": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._metadata_is_local_spec_attachment": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._mockup_refs": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._mockup_refs_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._model_options": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._resource_identity_values": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._serialize_na_mark": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._source_ref_values": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._validate_entity_type": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.clear_not_applicable": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.collect_refs": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.collect_refs_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.collect_task_resource_id_coverage": {
+        "role": "task_coverage_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.filter_inherited_refs": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.filter_inherited_refs_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.hydrate_effective_resource": {
+        "role": "resource_hydration",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_active_marks": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_entity_ref": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_entity_ref_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_parent_refs": {
+        "role": "relational_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_parent_refs_metadata": {
+        "role": "metadata_projection",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_spec_task_cards": {
+        "role": "task_coverage_lookup",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.save_not_applicable": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.serialize_na_mark": {
+        "role": "not_applicable_persistence",
+        "git_blob": "5afc8abf83bfe395a870ec0118ffef60d379c771",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/api/resource_gate.py#_resource_gate_exception": {
+        "role": "rest_error",
+        "git_blob": "adffc5015a4737f2c440cda3fd0801412fabdd72",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:community:src/okto_pulse/community/api/resource_gate.py#get_resource_gate_summary": {
+        "role": "rest_summary",
+        "git_blob": "adffc5015a4737f2c440cda3fd0801412fabdd72",
+        "gate_contracts": [],
+        "rest_routes": [
+          "api_routes:community:GET:/api/v1/resource-gate/{entity_type}/{entity_id}"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/api/resource_gate.py#update_resource_gate_board_settings": {
+        "role": "rest_settings",
+        "git_blob": "adffc5015a4737f2c440cda3fd0801412fabdd72",
+        "gate_contracts": [],
+        "rest_routes": [
+          "api_routes:community:PATCH:/api/v1/boards/{board_id}/settings/resource-gate"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.__init__": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_findings_metadata": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_propagation_closeout"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_propagation_closeout"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._coverage_obligation_refs": {
+        "role": "task_coverage",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._effective_architecture_refs": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._effective_resource_item": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._hydrate_effective_resource": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._legacy_resource_state_from_lineage_state": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._metadata_non_negative_int": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._metadata_run_block_reason": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._project_lineage_authority": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._project_resource_authority": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_findings_closeout"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_propagation_closeout"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._remediation": {
+        "role": "entity_completion",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resolve_resource_lineage": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resolve_state": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resource_identity_values": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resource_label": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._source_ref_values": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._summary_from_lineage": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._validate_entity_type": {
+        "role": "not_applicable_command",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._validate_resource_type": {
+        "role": "not_applicable_command",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._validate_source_channel": {
+        "role": "not_applicable_command",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.clear_not_applicable": {
+        "role": "not_applicable_command",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.collect_refs": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.collect_refs_metadata": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.filter_inherited_refs": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.filter_inherited_refs_metadata": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.get_effective_resources": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.get_summary": {
+        "role": "lineage_projection",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.is_spec_architecture_required_for_validation": {
+        "role": "board_policy",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.is_spec_resource_task_coverage_required": {
+        "role": "board_policy",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_active_marks": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_entity_ref": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_entity_ref_metadata": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_parent_refs": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_parent_refs_metadata": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.mark_not_applicable": {
+        "role": "not_applicable_command",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.serialize_na_mark": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.supports_metadata_lineage": {
+        "role": "adapter_delegation",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion": {
+        "role": "entity_completion",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_propagation_closeout"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_findings_closeout",
+          "gate_contract:architecture_propagation_closeout"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": {
+        "role": "entity_completion",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:architecture_findings_closeout",
+          "gate_contract:architecture_propagation_closeout",
+          "gate_contract:resource_gate"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_architecture_validation_resource": {
+        "role": "architecture_enforcement",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:resource_gate"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_resource_task_coverage": {
+        "role": "task_coverage",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [
+          "gate_contract:resource_gate"
+        ],
+        "rest_routes": []
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_spec_resource_task_coverage": {
+        "role": "task_coverage",
+        "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+        "gate_contracts": [],
+        "rest_routes": []
+      }
+    },
+    "counts": {
+      "modules": 3,
+      "declarations": 105,
+      "without_direct_binding": 94
+    }
+  },
+  "distribution_metadata": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tests": {
+    "core": {
+      "counts": {
+        "upstream.core.tests.test_resource_gate_na_inheritance": 5,
+        "upstream.core.tests.test_resource_gate_service": 23,
+        "upstream.core.tests.test_spec_resource_auto_propagation": 15
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/resource/core-pytest.log",
+        "sha256": "91a2af168202593aa16c0cd90e21ed8df20841300ce0dac46c83fea1645f6f8d"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/resource/core-junit.xml",
+        "sha256": "b5c8e6f813f76648e9f1a682c2d08162b96a7f34f07310c51999e4852a2039b7"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/resource/core-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/resource/core-selection.json",
+        "sha256": "80521cb704f5f0598478b1716ccdd124780a072f906064bd2176f327a4a2f8b5"
+      }
+    },
+    "community": {
+      "counts": {
+        "tests.test_resource_gate_metadata_only_adapter": 4,
+        "tests.test_spec_planning_resource_parity": 16,
+        "tests.test_ts_2215bcca_b7_selector_resource_gate_evidence": 1
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/resource/community-pytest.log",
+        "sha256": "a12d3ac6c9b50a272810e031cfb4f847eda73972b33847c842ed788b0c19fe6a"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/resource/community-junit.xml",
+        "sha256": "22905218942dbc92ffac0dd0e797287f3f9f02391770a0a36cbe4e466dc5a998"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/resource/community-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/resource/community-selection.json",
+        "sha256": "63280379d6beae4ec497e1fccf414bb0253b3af17b9aa267c8e3e769b15fee5f"
+      }
+    }
+  },
+  "test_replay": {
+    "review": "resource",
+    "runner": "scripts/replay_lite_gate_reviews.py",
+    "installation": {
+      "path": "inventory/evidence/gate-reviews/installation.json",
+      "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
+    }
+  }
+}

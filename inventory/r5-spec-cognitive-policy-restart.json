@@ -1,0 +1,244 @@
+{
+  "input_commit": "fb1f4fbefead4f0088aabd1202dc49c0cad99db9",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "A16"
+  ],
+  "scope": "Native In Progress to Done transition of Spec with pending direct Spec or active Decision cognitive items.",
+  "gate_ids": [
+    "board_setting:skip_cognitive_consolidation",
+    "gate_contract:sdlc_coverage_and_tasks"
+  ],
+  "original_stores_used": false,
+  "fixture": "REST creates separate Boards and specs with unrelated delivery proof advisory and resources marked not applicable. Disposable database fixtures start in progress and use the native semantic-subject seal. The installed cognitive ledger stores one direct Spec or active Decision item per case. Native REST drives policy edits, preview and transition. A second restart completes the control and restoration checks after confirming that native closeout updated ledger metadata while all original source references stayed pending.",
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/target-rest-m14-1148dba0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a"
+  },
+  "outcomes": {
+    "before": {
+      "edited.direct": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "edited.decision": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "control.direct": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "control.decision": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      }
+    },
+    "after_restart": {
+      "edited.direct": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "pending_source_preserved": true
+      },
+      "edited.decision": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "pending_source_preserved": true
+      },
+      "control.direct": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      },
+      "control.decision": {
+        "preview_blocked": true,
+        "reason": "cognitive_consolidation_pending",
+        "move_http": 400,
+        "status": "in_progress",
+        "status_history": 0,
+        "pending_source_preserved": true
+      }
+    },
+    "restored": {
+      "preview_blocked": true,
+      "reason": "cognitive_consolidation_pending",
+      "move_http": 400,
+      "status": "in_progress",
+      "status_history": 0,
+      "pending_source_preserved": true
+    },
+    "settings": {
+      "initial": false,
+      "edited_after_restart": true,
+      "control_after_restart": false,
+      "restored": false,
+      "unrelated_preserved": true
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/spec-cognitive-policy-replay/historical/replay.py",
+      "sha256": "c9d9d5b3f55f5f90fb872cb821f86a9d7629a7725afb2b36cea4f2fd3062e158"
+    },
+    {
+      "path": "inventory/evidence/spec-cognitive-policy-replay/historical/complete.py",
+      "sha256": "e8d42ff51e1d66612f6d8d70bcc9e26ac47a298b5dbf0ea399908dc3a0b7b079"
+    },
+    {
+      "path": "inventory/evidence/spec-cognitive-policy-replay/historical/reconcile.py",
+      "sha256": "c2003910c2d82baa7ebc9e82e4a59bcd9b3be53c99386c1c774bee9a32a29bac"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-result.json",
+        "sha256": "d1edc1f3a71e2874027d3c2e2dbdc902ab4221ac87ee743f503cf90ffa2b1e89"
+      },
+      "initial_http": {
+        "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-initial-http.json",
+        "sha256": "8f5c22b16f3c9131dd24f8e2613e219c14d45bf38808d1a1b865a7969f336653"
+      },
+      "http": {
+        "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-completed-http.json",
+        "sha256": "540d39e3170e9fa14238fffe3579f8164121d69501683b98e275c02d4bfaf595"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "inventory/evidence/spec-cognitive-policy-replay/lite-result.json",
+        "sha256": "afff33d0bcbdce1f806a8fd16c914cfb848f383f38e4777faba129d1fd23ab04"
+      },
+      "initial_http": {
+        "path": "inventory/evidence/spec-cognitive-policy-replay/lite-initial-http.json",
+        "sha256": "27c8503e2f0db5883204137f89753e0905d77b6b5fc7f426cf9cb181b1364515"
+      },
+      "http": {
+        "path": "inventory/evidence/spec-cognitive-policy-replay/lite-completed-http.json",
+        "sha256": "f57110e2962e917fb2100b830a1e42672ef71acef9f57532bc9bff04e9fbfd81"
+      }
+    }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "process_evidence": {
+    "runner": {
+      "path": "inventory/evidence/spec-cognitive-policy-replay/replay.py",
+      "sha256": "457414f8147d5f0c7d3b8ee7527e126c148eb25ea171d3c3eaa30d6ca4d76ef2"
+    },
+    "editions": {
+      "tagged": {
+        "initial": {
+          "log": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-initial.stdout",
+            "sha256": "6d7bf78caafae5a43187f638add85f785c9d8b44f0f5c2da34519a37f40844f1"
+          },
+          "terminal": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-initial.exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          }
+        },
+        "complete": {
+          "log": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-complete.stdout",
+            "sha256": "6ac194c72993a3b161d2cac2a367dea77b1057c406ab9ccc23ca312672afba9c"
+          },
+          "terminal": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-complete.exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          }
+        },
+        "reconcile": {
+          "log": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-reconcile.stdout",
+            "sha256": "617a816e669df64ff360b54f942fb4fe39c1c4ee7e0ee750ce3379e989ae529c"
+          },
+          "terminal": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/tagged-reconcile.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      },
+      "lite": {
+        "initial": {
+          "log": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/lite-initial.stdout",
+            "sha256": "6d7bf78caafae5a43187f638add85f785c9d8b44f0f5c2da34519a37f40844f1"
+          },
+          "terminal": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/lite-initial.exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          }
+        },
+        "complete": {
+          "log": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/lite-complete.stdout",
+            "sha256": "6ac194c72993a3b161d2cac2a367dea77b1057c406ab9ccc23ca312672afba9c"
+          },
+          "terminal": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/lite-complete.exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          }
+        },
+        "reconcile": {
+          "log": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/lite-reconcile.stdout",
+            "sha256": "d942545d26543ccd1741e38743689789fce72971bbd692570978f331bcfc15ab"
+          },
+          "terminal": {
+            "path": "inventory/evidence/spec-cognitive-policy-replay/lite-reconcile.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      }
+    }
+  }
+}

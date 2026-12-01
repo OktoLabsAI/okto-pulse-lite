@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc19_atomic_generation_switch_in_ui PASSED [ 50%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc20_pending_unknown_na_and_scope_isolation_in_ui PASSED [100%]
+
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\native-shards\frontend-retry\junit.xml -
+======================== 2 passed in 121.83s (0:02:01) ========================

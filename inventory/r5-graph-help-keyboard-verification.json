@@ -1,0 +1,207 @@
+{
+  "product_commit": "442d161d99163df4dd8a360395a8469be6d3ca9d",
+  "scope": "Keyboard navigation, modal ownership, and topic readability in the installed Knowledge Graph Help.",
+  "authority": [
+    "A62"
+  ],
+  "installed_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43f1d1a284c37882757e7a9054b93f1eb7ff7099118bccfe19842729c85effc4",
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "6f2e6f2a204e082f8ffb3979f7c5a560dd1cf446a280138f43ce2ebea14e901b",
+    "wheel_sha256": "43f1d1a284c37882757e7a9054b93f1eb7ff7099118bccfe19842729c85effc4",
+    "installed_member_count": 1486
+  },
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910"
+  },
+  "embedded_bundle_equivalence": {
+    "report": "inventory/r5-graph-help-keyboard-verification.json",
+    "embedded_frontend_git_tree": "6b90425649a74b180a1e9a35a548c67be3bcffe5",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "43f1d1a284c37882757e7a9054b93f1eb7ff7099118bccfe19842729c85effc4",
+    "previous_wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910"
+  },
+  "use_of_test_data": "Loopback Chromium against an automatically initialized disposable Board. No graph or help responses were intercepted.",
+  "browser": {
+    "candidate": {
+      "observations": [
+        {
+          "width": 1440,
+          "height": 1000,
+          "labeled": true,
+          "hasParentInert": true,
+          "separated": true,
+          "focusMoved": true,
+          "readingWidthPercent": 78,
+          "hasTopicSelector": false,
+          "keyboardTopic": true,
+          "focusReturned": true,
+          "launchPaths": 3,
+          "shortcutsBlocked": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "labeled": true,
+          "hasParentInert": true,
+          "separated": true,
+          "focusMoved": true,
+          "readingWidthPercent": 99,
+          "hasTopicSelector": true,
+          "keyboardTopic": true,
+          "focusReturned": true,
+          "launchPaths": 3,
+          "shortcutsBlocked": true
+        }
+      ],
+      "wheel_sha256": "43f1d1a284c37882757e7a9054b93f1eb7ff7099118bccfe19842729c85effc4",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/browser-candidate/observations.json",
+        "sha256": "698f9a47e4c79ab0effeef0e48093bc0b1c55ac6657045d19adabb3f72b6e65e"
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/browser-candidate/verify.log",
+        "sha256": "5888bb2a37cf9f17db7fe94315c52ad4cc215f8134f0bd4dcf8162cd0fccf7b7"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/browser-candidate/server.log",
+        "sha256": "20d870725c144446ba9da32fdab54668875a0dfa6f828e02ff0860feacaeb4e0"
+      }
+    },
+    "previous": {
+      "observations": [
+        {
+          "width": 1440,
+          "height": 1000,
+          "labeled": false,
+          "hasParentInert": false,
+          "separated": false,
+          "focusMoved": false,
+          "readingWidthPercent": 78,
+          "hasTopicSelector": false,
+          "keyboardTopic": false,
+          "focusReturned": false,
+          "launchPaths": 1,
+          "shortcutsBlocked": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "labeled": false,
+          "hasParentInert": false,
+          "separated": false,
+          "focusMoved": false,
+          "readingWidthPercent": 36,
+          "hasTopicSelector": false,
+          "keyboardTopic": false,
+          "focusReturned": false,
+          "launchPaths": 1,
+          "shortcutsBlocked": false
+        }
+      ],
+      "wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/browser-previous/observations.json",
+        "sha256": "8c1758ca378909bc770ba623e4a1bbd88f35f9dbd84ddc8ed5cec9e8692c140e"
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/browser-previous/verify.log",
+        "sha256": "3932647d01a8e3b110495445c156515e514ada94361335da1f2e3d502e00a760"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/browser-previous/server.log",
+        "sha256": "503d6f1e9949d705fb3701c0bbf3069036dc92c6f05cdb07f74b197bab708fa2"
+      }
+    }
+  },
+  "contract_registry_recheck": {
+    "rest": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/rest-contract.json",
+        "sha256": "675e71d44197cd811ab795bcf873952b2037534738c3885e88e22c27ec0c46e5"
+      },
+      "same_contract_as_previous": true,
+      "installed_registrations": 464
+    },
+    "mcp": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/mcp-registry.json",
+        "sha256": "c2f591dc685bc0febd85b92e75fc66c454a5595b0eed2dbac8d867ee116bfa51"
+      },
+      "same_contract_as_previous": true,
+      "pinned_tool_names": 290,
+      "public_tools": 19
+    }
+  },
+  "unit_tests": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/red.log",
+      "sha256": "bed4dde0a6bfb4151c895df66a7db2381a41001d0c9fb917037f7e8f929bb271"
+    },
+    "focused": {
+      "counts": {
+        "passed": 18
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/focused.xml",
+        "sha256": "26f97c5e2bf96e1a756c66a5ccfe01b022a63c9fb2625050fd2845c47c135846"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/focused.log",
+        "sha256": "e3ea53b8c559cd864110f9028adcb882fa96eed394c3a1d4c6c7c14c067b335a"
+      }
+    },
+    "full": {
+      "counts": {
+        "passed": 3152
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/full.xml",
+        "sha256": "1766132de7c92940e4470c247b537f9162878eae7c1351431230c0a6b8cc84b7"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-help-keyboard/full.log",
+        "sha256": "6fad9c01302a3fdd1bf84607b4687c73a9e4cee29b0eee12d6cc3587a3606b24"
+      }
+    }
+  },
+  "screenshots": {
+    "output/playwright/r5-graph-help-keyboard/candidate/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "edc49a08362c1ffb4f0174171a65f4af19b26fdedb60fe3b36722aeefbefc4a8"
+    },
+    "output/playwright/r5-graph-help-keyboard/candidate/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "69a7785f7ce649acf752def1c72c6e6936c3e2b25404218a33924f24da91ddb1"
+    },
+    "output/playwright/r5-graph-help-keyboard/previous/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "70456d8f4722b33cc3eedbb76e1ee1711618774d0fa255441364ae3ded35fceb"
+    },
+    "output/playwright/r5-graph-help-keyboard/previous/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "6048759e462d097cd08fa977865a2541554463401dbc9e83ac0c719a4fc976b2"
+    }
+  },
+  "pinned_help_source": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "previous_product_commit": "4bcce671f8d82641c916da18c640fe469485159d",
+    "path": "frontend/src/components/knowledge/KGHelpModal.tsx",
+    "previous_and_tag_git_blob": "9563df47d55538b3d5c694316168ea4c0c46922d"
+  },
+  "retained_topic_content": {
+    "path": "frontend/src/components/knowledge/KGHelpContent.tsx",
+    "git_blob": "4ea047a5c0b7639ea2099ffde72b7aa150adcca5"
+  }
+}

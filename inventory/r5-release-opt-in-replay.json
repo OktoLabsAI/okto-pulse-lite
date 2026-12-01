@@ -1,0 +1,789 @@
+{
+  "scope": "Release tests executed against the frozen R5 product candidate and disposable fixtures.",
+  "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "installed_member_count": 1486
+  },
+  "installed_browser_delivery": {
+    "wheel_provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+      "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+      "installed_member_count": 1486
+    },
+    "served_index_sha256": "afc95a58872e1d0abb9e28a5c6a7bea4cb2d06dca4119c847cac2666c2c27efc",
+    "served_entrypoint_matches_wheel": true,
+    "served_entrypoint_sha256": "9c770be81164401a1f6ee7bf673e7b21575fc1163ae709a94b6f289cab6a9828",
+    "fixture_sha256": "ce37d563cb61828ae9d8d884c52677cee4cfa2241d76a92e6b8e81363becacd5",
+    "browser_returncode": 0,
+    "prior_records_preserved": 4,
+    "new_records": 1,
+    "recorded_id": "card_delivery_084e27b5e5b74c088c1cc1f79102f07f",
+    "recorded_actor": "local-user",
+    "embedding": "deterministic stub; graph semantics not under test",
+    "pytest": {
+      "case": "test_installed_spa_preserves_native_partial_delivery",
+      "suite": "tests.test_installed_delivery_browser",
+      "passed": 1,
+      "seconds": 268.246,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-opt-in/junit.xml",
+        "sha256": "214ca9fd9849955703f22003704d8455f4048a9958611ffe21502d23519530d3"
+      }
+    },
+    "playwright_chromium": {
+      "case": "installed SPA shows accepted native proof without granting missing IR coverage",
+      "suite": "installed-delivery.spec.ts",
+      "passed": 1,
+      "seconds": 23.126,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-opt-in/pytest/test_installed_spa_preserves_n0/browser.xml",
+        "sha256": "b20e3e389c38dc800016e79bdfd466f163c013bd773f9469dd1ddaf1dbd57dc3"
+      }
+    },
+    "browser_result": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-opt-in/pytest/test_installed_spa_preserves_n0/installed-browser-result.json",
+      "sha256": "bdbd2d5e2fe04f452ecf32ce5352f17161a03c741a0c786a736e6790df14a9e8"
+    },
+    "fixture_unchanged": true
+  },
+  "postgresql_isolation": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "image": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635",
+    "client_version": "0.32.0",
+    "fixture": "fresh local PostgreSQL container, loopback port and tmpfs data",
+    "server_version": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "selector": "tests/test_skm_spec_dependency_postgresql.py::test_skm_postgresql_uow_starts_repeatable_read_before_query",
+    "exit_code": 0,
+    "passed": 1,
+    "database_used_only_for_test": true,
+    "test_container_removed": true,
+    "log_sha256": "cf14909d9f783a8a35657fddd1cecf94126fb6a29da78c9802173b13af09da95",
+    "xml_sha256": "4b15c5de4a78108e1c905e61f47e903bd3226b67b984a89db9ff661b1f473cd8",
+    "junit": {
+      "case": "test_skm_postgresql_uow_starts_repeatable_read_before_query",
+      "suite": "tests.test_skm_spec_dependency_postgresql",
+      "passed": 1,
+      "seconds": 2.88,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/postgres-opt-in/junit.xml",
+        "sha256": "4b15c5de4a78108e1c905e61f47e903bd3226b67b984a89db9ff661b1f473cd8"
+      }
+    },
+    "first_query_transaction_isolation": "REPEATABLE READ"
+  },
+  "installed_release_artifact": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "exit_code": 0,
+    "expected": 1,
+    "collected_outcomes": 1,
+    "passed": 1,
+    "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+    "offline_install": true,
+    "log_sha256": "a3224b1fbea43211cfb75ee12467ce3c891a4267f998f37c1670ba76efef7012",
+    "xml_sha256": "051e8864ceab4967bb2cd71404a3e68879769aa92e615a0abdf0083161b78ab2",
+    "junit": {
+      "case": "test_fresh_wheels_install_and_serve_from_isolated_venv",
+      "suite": "tests.test_release_artifact_gate",
+      "passed": 1,
+      "seconds": 1096.085,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/installed-opt-in-recheck/release.xml",
+        "sha256": "051e8864ceab4967bb2cd71404a3e68879769aa92e615a0abdf0083161b78ab2"
+      }
+    },
+    "asserted_surfaces": [
+      "Python isolated mode in a fresh venv",
+      "source-to-wheel-to-installed member identity for Lite and verified Grafx wheel origin",
+      "runtime and distribution versions, Help/About and installed manifests",
+      "SQLite bootstrap, crash resume and concurrent initialization with matching logical contents",
+      "early refusal and byte preservation for incompatible SQLite",
+      "five KG artifact families and SKA quality and research ledgers",
+      "installed init and restart, authenticated local project read and a ready Board graph",
+      "19 public MCP tools and eight resources",
+      "full backup restore"
+    ]
+  },
+  "standard_suite_snapshot": {
+    "core": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/core/manifest.json",
+        "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
+      },
+      "standard_cases_selected": 15839,
+      "total_groups": 52,
+      "completed_groups": 11,
+      "completed_results": {
+        "passed": 3432,
+        "skipped": 1
+      },
+      "groups": {
+        "001": {
+          "expected": 320,
+          "counts": {
+            "passed": 320
+          },
+          "junit_sha256": "2518dc0fda77901cb4c0bbd7c14f7563a81d21e9e10f2f5f9868289f1ebfc48e"
+        },
+        "002": {
+          "expected": 320,
+          "counts": {
+            "passed": 319,
+            "skipped": 1
+          },
+          "junit_sha256": "3590798f68e0438f84711d459b6dfee2f7fb19b9c939b5885e49cb383da9c644"
+        },
+        "003": {
+          "expected": 318,
+          "counts": {
+            "passed": 318
+          },
+          "junit_sha256": "132668da742c6b05a29c0e7fb5dd7dc6268ad707727ad652aa55340af8a9f16c"
+        },
+        "004": {
+          "expected": 315,
+          "counts": {
+            "passed": 315
+          },
+          "junit_sha256": "0eefd97ea858761c955b2891a4031ce8e8effa16d379d9eadd7c74aa0d8f3ace"
+        },
+        "005": {
+          "expected": 296,
+          "counts": {
+            "passed": 296
+          },
+          "junit_sha256": "49ff54c9d78235980fa79e8d68556eec461f9c81db4aeb886a6fdc1ec1aae9ff"
+        },
+        "006": {
+          "expected": 319,
+          "counts": {
+            "passed": 319
+          },
+          "junit_sha256": "291b089d895a483b0785ceab7b2780fa648df4eccc0197a6c17b84745f5f7d90"
+        },
+        "007": {
+          "expected": 292,
+          "counts": {
+            "passed": 292
+          },
+          "junit_sha256": "31663ea0b02058a64288b4db2c72fe55ab7476a825ab88f023e89fadf432adfb"
+        },
+        "008": {
+          "expected": 305,
+          "counts": {
+            "passed": 305
+          },
+          "junit_sha256": "433ebff5fb212872114fe00ce9548ce0e838cda47742d8249e5ec89e8c70eb96"
+        },
+        "009": {
+          "expected": 315,
+          "counts": {
+            "passed": 315
+          },
+          "junit_sha256": "15c02743d652bfeb82eab8a62035f5c2531b521e02ba45d114fcd4928dbaa402"
+        },
+        "010": {
+          "expected": 314,
+          "counts": {
+            "passed": 314
+          },
+          "junit_sha256": "44e77a137b9023d532caa6cd9a530105900ebd387d11b4ceaf81bd36cb460868"
+        },
+        "011": {
+          "expected": 319,
+          "counts": {
+            "passed": 319
+          },
+          "junit_sha256": "3bd1c9b1e04f6fa3666c1623d887c824e14c180515d6ecde3fd9331ce5821def"
+        }
+      }
+    },
+    "community": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/community/manifest.json",
+        "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
+      },
+      "standard_cases_selected": 7962,
+      "total_groups": 26,
+      "completed_groups": 2,
+      "completed_results": {
+        "passed": 618,
+        "failure": 1
+      },
+      "groups": {
+        "001": {
+          "expected": 314,
+          "counts": {
+            "passed": 313,
+            "failure": 1
+          },
+          "junit_sha256": "f759bace0644b0afb9c52d15626bde6faabbc61b759fa74894e1ef81eaa6a0a7"
+        },
+        "002": {
+          "expected": 305,
+          "counts": {
+            "passed": 305
+          },
+          "junit_sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        }
+      }
+    }
+  },
+  "status": {
+    "A68": "PARTIAL",
+    "A92": "PENDING",
+    "remaining": "Complete the standard Core and Community selections and the remaining acceptance evidence.",
+    "community_group_001_recheck": "inventory/r5-current-boundary-oracle-recheck.json"
+  },
+  "installed_recovery_external": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "exit_code": 1,
+    "expected": 8,
+    "collected_outcomes": 8,
+    "passed": 7,
+    "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+    "offline_install": true,
+    "log_sha256": "02b67b7eadc03669dda35dfadf83337b564f8dc57f47f1d566d42d78615cc117",
+    "xml_sha256": "e8b8615940db058cb595ad15af8c36534dc7d685f66758f7f9a27e48e3d3fbb9",
+    "cases": [
+      {
+        "case": "test_installed_runtime_paths_override_parent_campaign",
+        "outcome": "passed",
+        "seconds": 2.726
+      },
+      {
+        "case": "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+        "outcome": "passed",
+        "seconds": 0.114
+      },
+      {
+        "case": "test_installed_grafx_candidate_materializes_board_and_global_routes",
+        "outcome": "passed",
+        "seconds": 333.028
+      },
+      {
+        "case": "test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+        "outcome": "passed",
+        "seconds": 188.128
+      },
+      {
+        "case": "test_installed_internal_recovery_and_public_dlq_retirement",
+        "outcome": "passed",
+        "seconds": 945.066
+      },
+      {
+        "case": "test_installed_z2_unusable_worker_inputs_terminalize_failed[missing-recovery_worker_inputs_missing]",
+        "outcome": "passed",
+        "seconds": 206.578
+      },
+      {
+        "case": "test_installed_z2_unusable_worker_inputs_terminalize_failed[corrupt-recovery_worker_inputs_invalid]",
+        "outcome": "passed",
+        "seconds": 217.148
+      },
+      {
+        "case": "test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+        "outcome": "failure",
+        "seconds": 516.502
+      }
+    ],
+    "junit_path": "D:/tmp/r5qa-5ff971bc/installed-opt-in-external/recovery.xml",
+    "recheck_plan": "Re-run the hard-kill selector in an external disposable path with the required guard marker."
+  },
+  "installed_recovery_hard_kill_recheck": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "exit_code": 0,
+    "expected": 1,
+    "collected_outcomes": 1,
+    "passed": 1,
+    "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+    "offline_install": true,
+    "log_sha256": "17db856f11f0448613ac14e3aa0d3b2f4b42d4496b2805d4298da54d6439257a",
+    "xml_sha256": "56a359f47fba9096f57c1e065e3596168194635821de79ac39111175690e79f0",
+    "case": "test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+    "seconds": 808.523,
+    "junit_path": "D:/tmp/r5qa-5ff971bc/installed-hard-kill-path-replay/recovery.xml",
+    "fixture_path_guard": "global-recovery-installed-e2e"
+  },
+  "installed_recovery_distinct_cases_passed": 8,
+  "community_group_004_recheck": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "core_source_is_relocated_in_same_candidate": true,
+    "selector": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history",
+    "exit_code": 0,
+    "passed": 1,
+    "junit_sha256": "4f09ebf6db5797c73006ca528ffb579eb86ceeb352d017aaf3c2a2ea185b2548",
+    "log_sha256": "db3ad39983e76352ba49e29f458be168b447003cff8e7c9f98bbb0bd64a5c4a3",
+    "original_group_failure": {
+      "sha256": "ee8aeddff570001c8f21b2bc329fdf502ba3de48fe8893309dcc70a40d64e60e",
+      "path": "D:/tmp/r5qa-5ff971bc/community/004.xml"
+    },
+    "unrelocated_tag_path_recheck": {
+      "sha256": "d6ed2e7412cd2ebc28746de1fe4b26e319d4847dca52746d7f4501c52ac71ada",
+      "path": "D:/tmp/r5qa-5ff971bc/sc18-paired-core/sc18.xml"
+    },
+    "junit": {
+      "sha256": "4f09ebf6db5797c73006ca528ffb579eb86ceeb352d017aaf3c2a2ea185b2548",
+      "path": "D:/tmp/r5qa-5ff971bc/sc18-paired-core/sc18-relocated-core.xml"
+    }
+  },
+  "native_digest_unittest_rechecks": {
+    "R8PopulationAcceptance": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "selector": "R8PopulationAcceptance.test_real_population_boundaries_and_invariance",
+      "exit_code": 0,
+      "seconds": 187.84,
+      "log_sha256": "fe9612d98c169011d9978a8b14f1a5e2622d4214ad530d268178fece167eeb5a",
+      "diagnostic_states": [
+        "passed"
+      ],
+      "summaries": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8PopulationAcceptance/pulse-r8-acceptance-artifacts-_6q75o4l/summary.json",
+          "sha256": "dff4bb65d8306f9931ebd4e6e5f7d9f33df5012310a669234419f1142314d327"
+        }
+      ],
+      "stage_counts": {
+        "population": 1
+      },
+      "terminal": {
+        "sha256": "cc801470016db8532af0abc68c6c08d7d576544a122fd26cf03b9abb0ddfc997",
+        "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8PopulationAcceptance/terminal.json"
+      }
+    },
+    "R9AcknowledgementAcceptance": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "selector": "R9AcknowledgementAcceptance.test_real_provider_acknowledgement_boundaries",
+      "exit_code": 0,
+      "seconds": 1090.45,
+      "log_sha256": "c525b63b5b90d33c07259681b1b08af1f1efd27915a0a49b849aa53b64d8344f",
+      "diagnostic_states": [
+        "passed"
+      ],
+      "summaries": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R9AcknowledgementAcceptance/pulse-r8-acceptance-artifacts-0af2qhfa/summary.json",
+          "sha256": "5d28af03eb85eb32d84a392fd7ccdda03ca36f5e3396a5810538883b831df1e4"
+        }
+      ],
+      "stage_counts": {
+        "events": 1,
+        "faults": 16,
+        "commit-fence": 8
+      },
+      "terminal": {
+        "sha256": "d15272eb834163b9f3502987970031fabadf71414e6dac9c80e39fbc5b020f2c",
+        "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R9AcknowledgementAcceptance/terminal.json"
+      }
+    },
+    "R8ReproducibilityAcceptance": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "selector": "R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs",
+      "exit_code": 0,
+      "seconds": 1223.98,
+      "log_sha256": "2e32c28932ba1896bcb5896688d2b42ea118d68feb040468a4152ee1eab34711",
+      "diagnostic_states": [
+        "passed"
+      ],
+      "summaries": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8ReproducibilityAcceptance/pulse-r8-acceptance-artifacts-z1gqux5z/summary.json",
+          "sha256": "2e6438422528db8e158ba71d988223f4cde6b13f098bd5bfc8504f74c63f72a9"
+        }
+      ],
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8ReproducibilityAcceptance/terminal.json",
+        "sha256": "15a4e9d4991342d22f49ed585728e23cdd2538ff46fac35e37088a237e26bdcd"
+      },
+      "stage_counts": {
+        "population": 1,
+        "events": 1,
+        "faults": 16,
+        "commit-fence": 8,
+        "logs": 9
+      },
+      "passed_distinct_stage_cases": 35
+    }
+  },
+  "standard_suite_latest_checkpoint": {
+    "core": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/core/manifest.json",
+        "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
+      },
+      "standard_cases_selected": 15839,
+      "total_groups": 52,
+      "completed_groups": 19,
+      "completed_results": {
+        "passed": 5824,
+        "skipped": 2,
+        "error": 1
+      },
+      "groups": {
+        "001": {
+          "expected": 320,
+          "counts": {
+            "passed": 320
+          },
+          "junit_sha256": "2518dc0fda77901cb4c0bbd7c14f7563a81d21e9e10f2f5f9868289f1ebfc48e"
+        },
+        "002": {
+          "expected": 320,
+          "counts": {
+            "passed": 319,
+            "skipped": 1
+          },
+          "junit_sha256": "3590798f68e0438f84711d459b6dfee2f7fb19b9c939b5885e49cb383da9c644"
+        },
+        "003": {
+          "expected": 318,
+          "counts": {
+            "passed": 318
+          },
+          "junit_sha256": "132668da742c6b05a29c0e7fb5dd7dc6268ad707727ad652aa55340af8a9f16c"
+        },
+        "004": {
+          "expected": 315,
+          "counts": {
+            "passed": 315
+          },
+          "junit_sha256": "0eefd97ea858761c955b2891a4031ce8e8effa16d379d9eadd7c74aa0d8f3ace"
+        },
+        "005": {
+          "expected": 296,
+          "counts": {
+            "passed": 296
+          },
+          "junit_sha256": "49ff54c9d78235980fa79e8d68556eec461f9c81db4aeb886a6fdc1ec1aae9ff"
+        },
+        "006": {
+          "expected": 319,
+          "counts": {
+            "passed": 319
+          },
+          "junit_sha256": "291b089d895a483b0785ceab7b2780fa648df4eccc0197a6c17b84745f5f7d90"
+        },
+        "007": {
+          "expected": 292,
+          "counts": {
+            "passed": 292
+          },
+          "junit_sha256": "31663ea0b02058a64288b4db2c72fe55ab7476a825ab88f023e89fadf432adfb"
+        },
+        "008": {
+          "expected": 305,
+          "counts": {
+            "passed": 305
+          },
+          "junit_sha256": "433ebff5fb212872114fe00ce9548ce0e838cda47742d8249e5ec89e8c70eb96"
+        },
+        "009": {
+          "expected": 315,
+          "counts": {
+            "passed": 315
+          },
+          "junit_sha256": "15c02743d652bfeb82eab8a62035f5c2531b521e02ba45d114fcd4928dbaa402"
+        },
+        "010": {
+          "expected": 314,
+          "counts": {
+            "passed": 314
+          },
+          "junit_sha256": "44e77a137b9023d532caa6cd9a530105900ebd387d11b4ceaf81bd36cb460868"
+        },
+        "011": {
+          "expected": 319,
+          "counts": {
+            "passed": 319
+          },
+          "junit_sha256": "3bd1c9b1e04f6fa3666c1623d887c824e14c180515d6ecde3fd9331ce5821def"
+        },
+        "012": {
+          "expected": 282,
+          "counts": {
+            "passed": 282
+          },
+          "junit_sha256": "9345e32fa8c104d41925a9b3a273d8dfd721e1dd68023bb78a54a6a690305431"
+        },
+        "013": {
+          "expected": 312,
+          "counts": {
+            "passed": 312
+          },
+          "junit_sha256": "13ff69885b38ef0bc8ef448b67e518867ee7bf3be2702b753df8f0f4047003ef"
+        },
+        "014": {
+          "expected": 293,
+          "counts": {
+            "passed": 293
+          },
+          "junit_sha256": "93b516ec6c43f46f2e7758b2672f670e6d54832e931db84bcbabd09bffdeb311"
+        },
+        "015": {
+          "expected": 320,
+          "counts": {
+            "passed": 320
+          },
+          "junit_sha256": "9a151c1770f09e88761ddfd915d21d8e6a0cbb19249d4de972675e5bacfa023a"
+        },
+        "016": {
+          "expected": 303,
+          "counts": {
+            "passed": 303
+          },
+          "junit_sha256": "6b6aab79b43e7b4b1105718e0e375aca1de75e37779f64286cc12cbf6be1573b"
+        },
+        "017": {
+          "expected": 309,
+          "counts": {
+            "passed": 307,
+            "error": 1,
+            "skipped": 1
+          },
+          "junit_sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+        },
+        "018": {
+          "expected": 304,
+          "counts": {
+            "passed": 304
+          },
+          "junit_sha256": "25bdd694940adc6198c594f2b0ee37ebeebbf234adbffaccf60afa11264e9c8a"
+        },
+        "019": {
+          "expected": 271,
+          "counts": {
+            "passed": 271
+          },
+          "junit_sha256": "d55fd778a78fba388b64d1c6085d66627d082c0a37e6dcb97d435e31fa0234e0"
+        }
+      }
+    },
+    "community": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/community/manifest.json",
+        "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
+      },
+      "standard_cases_selected": 7962,
+      "total_groups": 26,
+      "completed_groups": 6,
+      "completed_results": {
+        "passed": 1862,
+        "failure": 2,
+        "skipped": 1
+      },
+      "groups": {
+        "001": {
+          "expected": 314,
+          "counts": {
+            "passed": 313,
+            "failure": 1
+          },
+          "junit_sha256": "f759bace0644b0afb9c52d15626bde6faabbc61b759fa74894e1ef81eaa6a0a7"
+        },
+        "002": {
+          "expected": 305,
+          "counts": {
+            "passed": 305
+          },
+          "junit_sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "003": {
+          "expected": 318,
+          "counts": {
+            "passed": 318
+          },
+          "junit_sha256": "f22bce844cf5abf5adfe33148aab8b3d638a11ef856633310287e7026ed30e8c"
+        },
+        "004": {
+          "expected": 304,
+          "counts": {
+            "passed": 303,
+            "failure": 1
+          },
+          "junit_sha256": "ee8aeddff570001c8f21b2bc329fdf502ba3de48fe8893309dcc70a40d64e60e"
+        },
+        "005": {
+          "expected": 308,
+          "counts": {
+            "passed": 307,
+            "skipped": 1
+          },
+          "junit_sha256": "df56e2a932e357d0de96fb7d95663a702b99f4afa7cb4415b4cec8761d1fab1a"
+        },
+        "006": {
+          "expected": 316,
+          "counts": {
+            "passed": 316
+          },
+          "junit_sha256": "333b5596714a9dd0ba60a03a3719a67e6d748f23cafa0cc330a41c514cc7fc01"
+        }
+      }
+    }
+  },
+  "core_group_017_packaging_recheck": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "selectors": [
+      "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant",
+      "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+    ],
+    "exit_code": 0,
+    "counts": {
+      "passed": 2
+    },
+    "build_python": "C:\\Users\\jpamb\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+    "build_python_version": "3.12.12",
+    "offline": true,
+    "explicit_clean_wheel_smoke": true,
+    "checksums": {
+      "f14.xml": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3",
+      "f14.log": "e3e5cef2d0f57ce21e0529e19c6a47f1feaff1fccd290e6dfc60eaa4fde3354e"
+    },
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+      "record_path": "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "wheel_sha256": "36214202f361870e6f7f9becd85c7a9d0760e7d3e0cc0f882b959b3cca22ba33"
+    },
+    "original_group_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/core/017.xml",
+      "sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+    },
+    "failed_build_diagnostic": {
+      "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/trace-replay/test_f14_contract_and_all_distribution_surfaces_are_conformant.stderr",
+      "sha256": "e1bfb8e550aa424d81fd359e6d8a8b7348aedefd3d068ad1d61690fbbb521019"
+    },
+    "successful_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/f14.xml",
+      "sha256": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3"
+    },
+    "successful_run": {
+      "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/terminal.json",
+      "sha256": "26d3408129650843f1b84516b564582d8203014ca17f1925ab041a3a243b1732"
+    }
+  },
+  "community_posix_local_key_permissions": {
+    "source_candidate": "cdea636c72ad92dae6a6c22f8bf56d4d5bb564a5",
+    "image": "sha256:bfa14481a6ddc7e4834eb187c412c446cc40c797e03805a0f8022eb42dddca8b",
+    "python": "3.12.16",
+    "pytest": "9.1.1",
+    "module_provenance": {
+      "python": "3.12.16",
+      "module": "/r5/src/pulse_lite/local_secrets.py",
+      "sha256": "b20c56104da7c18e677764177e8280bca46a823107032925e56edf89c0dd0641"
+    },
+    "source_mount_read_only": true,
+    "network_disabled": true,
+    "passed": 7,
+    "covered_windows_skip": "test_existing_key_permissions_are_restricted",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/posix-key-permissions/isolated/junit.xml",
+      "sha256": "c3a02c4f9a18694e8c03080cfb4f887ef71cc39b9ede44168f9e780d53c127a5"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/posix-key-permissions/isolated/pytest.log",
+      "sha256": "9e9b9c9b57878269e3d632f4d897de2551f3e008ba09d304651cb0c6f1b1e3da"
+    }
+  },
+  "pinned_planning_census_recheck": {
+    "scenario": "ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority",
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "prior_timeout": {
+      "path": "D:/tmp/r5qa-5ff971bc/pinned-acceptance-opt-in/034-community/run.log",
+      "sha256": "afcba22a788dfb818d6d2502f93826e507ce78016e1b244af36b0eecc35e1e4c"
+    },
+    "replayed_outcome": "passed",
+    "reports": {
+      "core": {
+        "cases": 73,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/001-core/junit.xml",
+          "sha256": "1461e8269e813685c47a2d97f646a8297848048a8d24fb9f1df56fbd28cee8d7"
+        }
+      },
+      "community": {
+        "cases": 129,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/002-community/junit.xml",
+          "sha256": "f0da4c9ed6116563b526ab59c6e5c764da31206dc6a62b4c84ebf99588da7ae1"
+        }
+      }
+    },
+    "wrapper_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/results.json",
+      "sha256": "f33483bf4b464be471be879c0da726af77f050cd02d0bda4e8c7894cc2044a40"
+    }
+  },
+  "pinned_acceptance_reconciliation": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "runner_sha256": "76b653cfe79663b5f7ae20aaae2feec6de05b46ba085e1fb1f71875f3ed317a8",
+    "sources_verified_equal": true,
+    "wrapper_methods": {
+      "executed": 58,
+      "passed_initially": 57,
+      "passed_on_matched_replay": 1,
+      "qualified": 58
+    },
+    "opt_in_fixture_methods": [
+      "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
+    ],
+    "child_runs": {
+      "selected": 88,
+      "passed_initially": 87,
+      "matched_successful_replay": 1,
+      "observations_by_role": {
+        "community": {
+          "passed": 985,
+          "other": 0
+        },
+        "frontend": {
+          "passed": 920,
+          "other": 380
+        },
+        "core": {
+          "passed": 645,
+          "other": 0
+        }
+      }
+    },
+    "failed_method_reconciliation": {
+      "method": "ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority",
+      "initial_group": "034-community",
+      "initial_status": "execution_error",
+      "replacement_group": "002-community",
+      "selectors_equal": true,
+      "launcher_equal": true,
+      "replacement_observed": {
+        "passed": 129,
+        "other": 0
+      }
+    },
+    "result_files": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-acceptance-opt-in/results.json",
+        "sha256": "94e8640d3ea9d6e4e0ccdc2ff2c98fb120ec2ef673caeb50618573de416e9dae"
+      },
+      "replay": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/results.json",
+        "sha256": "f33483bf4b464be471be879c0da726af77f050cd02d0bda4e8c7894cc2044a40"
+      }
+    },
+    "scope": "Frozen pinned acceptance wrapper methods and their child runs. Standard and other opt-in qualification are separate."
+  }
+}

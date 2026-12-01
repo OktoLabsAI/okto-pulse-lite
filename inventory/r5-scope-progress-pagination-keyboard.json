@@ -1,0 +1,81 @@
+{
+  "scope": "Keyboard focus during progress pagination in a disposable installation. The common panel also serves Spec and Card progress.",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "source_blobs": {
+    "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": "19a3128ec31c6908d6d527be01fe90f32be30994",
+    "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "27ba361578183a2e22e043dd7985d2a2166c39f8"
+  },
+  "frontend_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "identical_non_frontend_members": 1409,
+  "test_files": 26,
+  "passed": 333,
+  "original_stores_used": false,
+  "junit": {
+    "path": "inventory/evidence/scope-progress-pagination-replay/frontend.xml",
+    "sha256": "5b632b7aded74e9da4daa92b0a6c25818ffa7fb4a193c4c23b6496cafdfbf251"
+  },
+  "browser": {
+    "path": "inventory/evidence/scope-progress-pagination-replay/browser.json",
+    "sha256": "77528bbaa66ccf6e2c71425f7d3aadc8b4b2b2d32bc54c67080666f13b8f9448"
+  },
+  "browser_runner": {
+    "path": "inventory/evidence/scope-progress-pagination-replay/browser-check.js",
+    "sha256": "e47bee7effeda515013810130dbd73067aeb168c6f1705152b145b7ace9e02d1"
+  },
+  "installed": {
+    "path": "inventory/evidence/scope-progress-pagination-replay/ready.json",
+    "sha256": "c82ef273a8973c3b9211f4e6364006593ab8a24b5d5707e1c79956ceedc99937"
+  },
+  "frontend_build": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/frontend-build.log",
+    "sha256": "14979345c7d7312f752a4e50383d75816a07c2d7c33a84a439ca0bb22d703d64"
+  },
+  "historical_captures": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination.junit.xml",
+      "sha256": "041d69316dc48b4e03c9cfccef51df038fefb85d6245de2eaa6d4161a553d7af"
+    },
+    "browser": {
+      "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/browser.json",
+      "sha256": "00b32ffb35d16683bcfaee96a9a40ebe241f72cf82f3c76f03246d70aacd01e2"
+    },
+    "installed": {
+      "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/ready.json",
+      "sha256": "45b4b4e47da5626861e36d30d3380c4caeb37a5d189ed55a645c41da33f6fa6a"
+    }
+  },
+  "replay": {
+    "frontend_log": {
+      "path": "inventory/evidence/scope-progress-pagination-replay/frontend.log",
+      "sha256": "bd1cefcbb51aa7678e215612c9cd3bf2b573d8168ccd470f1ba19aeaaf6d7d17"
+    },
+    "frontend_exit": {
+      "path": "inventory/evidence/scope-progress-pagination-replay/frontend.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "browser_exit": {
+      "path": "inventory/evidence/scope-progress-pagination-replay/browser.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "served_assets": {
+      "path": "inventory/evidence/scope-progress-pagination-replay/served-assets.json",
+      "sha256": "98af569badece947dabfafdb9d66ca966467f1781fa568f9ecf30d7b72aa4581"
+    },
+    "served_assets_exit": {
+      "path": "inventory/evidence/scope-progress-pagination-replay/serve-assets.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "server_runner": {
+      "path": "inventory/evidence/scope-progress-pagination-replay/serve-pagination-replay.py",
+      "sha256": "7a492f44a010eea1551613dd6e618231195d9a8ef9461492aaa8b2cfdea25709"
+    }
+  }
+}

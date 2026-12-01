@@ -2,7 +2,7 @@
 // modal pattern: left nav with "Global Catalog" + "Board Design System" tabs, a small
 // default/effective info box, and card-based lists with a per-row action group
 // (set/unset default, edit, use/stop-using on the board, delete).
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   Edit3,
   FileText,
@@ -24,6 +24,7 @@ import {
   ImportExportButtons,
 } from '@/components/shared/ImportExportButtons';
 import { canonicalDefaultGuidelineRefs } from '@/components/guidelines/defaultGuidelineRefs';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { usePermissions } from '@/hooks/usePermissions';
 import type {
@@ -76,6 +77,11 @@ function payloadSummary(
 
 export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClose: () => void }) {
   useEscapeToClose(onClose);
+  const headingId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(true, '[data-testid="dsp-close"]');
+  const formOpener = useRef<HTMLButtonElement | null>(null);
+  const activeView = useRef<HTMLButtonElement>(null);
+  const focusFormTitle = useCallback((input: HTMLInputElement | null) => { input?.focus(); }, []);
   const api = useDashboardApi();
   const apiRef = useRef(api);
   apiRef.current = api;
@@ -202,8 +208,19 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
     setEditing(null);
   };
 
-  const openCreateGlobal = () => {
+  const cancelForm = () => {
+    resetForm();
+    formOpener.current?.focus();
+  };
+
+  const finishForm = () => {
+    resetForm();
+    activeView.current?.focus();
+  };
+
+  const openCreateGlobal = (opener: HTMLButtonElement) => {
     if (!canCreateDesignSystem) return;
+    formOpener.current = opener;
     setTitle('');
     setContent('');
     setEditing(null);
@@ -211,8 +228,9 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
     setShowInlineForm(false);
   };
 
-  const openCreateInline = () => {
+  const openCreateInline = (opener: HTMLButtonElement) => {
     if (!canCreateDesignSystem) return;
+    formOpener.current = opener;
     setTitle('');
     setContent('');
     setEditing(null);
@@ -220,7 +238,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
     setShowGlobalForm(false);
   };
 
-  const openEdit = async (designSystem: DesignSystem) => {
+  const openEdit = async (designSystem: DesignSystem, opener: HTMLButtonElement) => {
     if (!canEditDesignSystem) return;
     setBusy(true);
     setError(null);
@@ -232,6 +250,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
           'full',
           designSystem.scope === 'inline' ? boardId : undefined,
         );
+      formOpener.current = opener;
       setEditing(hydrated);
       setTitle(hydrated.title);
       setContent(contentFromPayload(hydrated.payload));
@@ -253,7 +272,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
         scope: 'global',
         payload: buildPayload(content),
       });
-      resetForm();
+      finishForm();
     });
   };
 
@@ -266,7 +285,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
         board_id: boardId,
         payload: buildPayload(content),
       });
-      resetForm();
+      finishForm();
     });
   };
 
@@ -277,7 +296,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
         title: title.trim(),
         payload: buildPayload(content),
       });
-      resetForm();
+      finishForm();
     });
   };
 
@@ -384,7 +403,9 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
   ) => (
     <div className="space-y-3 rounded-md border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900/70">
       <input
+        ref={focusFormTitle}
         type="text"
+        aria-label="Design System title"
         value={title}
         disabled={!canSave}
         onChange={(e) => setTitle(e.target.value)}
@@ -393,6 +414,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
         className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-blue-300 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
       />
       <textarea
+        aria-label="Design System content"
         value={content}
         disabled={!canSave}
         onChange={(e) => setContent(e.target.value)}
@@ -411,7 +433,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
         >
           {saveLabel}
         </button>
-        <button type="button" onClick={resetForm} className="rounded-md border border-gray-300 px-3 py-2 text-sm dark:border-gray-700">
+        <button type="button" onClick={cancelForm} className="rounded-md border border-gray-300 px-3 py-2 text-sm dark:border-gray-700">
           Cancel
         </button>
       </div>
@@ -473,12 +495,20 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" data-testid="design-system-panel">
-      <div className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={headingId}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900"
+      >
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 dark:border-gray-700 sm:flex-nowrap sm:gap-0 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2">
             <Palette size={20} className="text-blue-500" />
             <div>
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Design System</h2>
+              <h2 id={headingId} className="text-lg font-semibold text-gray-900 dark:text-white">Design System</h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">Catalog, board design system and assistant context</p>
             </div>
           </div>
@@ -494,6 +524,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
             <button
               type="button"
               onClick={() => setShowHelp((value) => !value)}
+              aria-expanded={showHelp}
               data-testid="dsp-help-toggle"
               className="inline-flex items-center gap-1 rounded-md border border-gray-300 px-2.5 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
             >
@@ -501,6 +532,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
               Help
             </button>
             <button
+              type="button"
               onClick={onClose}
               data-testid="dsp-close"
               className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-300"
@@ -520,6 +552,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
               ]).map((tab) => (
                 <button
                   key={tab.id}
+                  ref={activeTab === tab.id ? activeView : undefined}
                   type="button"
                   aria-pressed={activeTab === tab.id}
                   onClick={() => setActiveTab(tab.id)}
@@ -584,7 +617,8 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                       <button
                         type="button"
                         disabled={!canCreateDesignSystem}
-                        onClick={openCreateGlobal}
+                        onClick={(event) => openCreateGlobal(event.currentTarget)}
+                        aria-expanded={showGlobalForm}
                         className="inline-flex items-center gap-1 rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-gray-900"
                       >
                         <Plus size={13} /> New design system
@@ -698,7 +732,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                                   <button
                                     type="button"
                                     disabled={busy || !canEditDesignSystem}
-                                    onClick={() => openEdit(d)}
+                                    onClick={(event) => openEdit(d, event.currentTarget)}
                                     data-testid={`dsp-edit-${d.id}`}
                                     title="Edit"
                                     className="rounded p-1.5 text-gray-400 hover:bg-blue-50 hover:text-blue-500 disabled:opacity-50 dark:hover:bg-blue-900/20"
@@ -736,7 +770,8 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                       <button
                         type="button"
                         disabled={!canCreateDesignSystem}
-                        onClick={openCreateInline}
+                        onClick={(event) => openCreateInline(event.currentTarget)}
+                        aria-expanded={showInlineForm}
                         className="inline-flex items-center gap-1 rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700"
                       >
                         <Plus size={13} /> Create Inline
@@ -842,7 +877,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                                   <button
                                     type="button"
                                     disabled={busy || !canEditDesignSystem}
-                                    onClick={() => openEdit(d)}
+                                    onClick={(event) => openEdit(d, event.currentTarget)}
                                     data-testid={`dsp-edit-${d.id}`}
                                     title="Edit"
                                     className="rounded p-1.5 text-gray-400 hover:bg-blue-50 hover:text-blue-500 disabled:opacity-50 dark:hover:bg-blue-900/20"

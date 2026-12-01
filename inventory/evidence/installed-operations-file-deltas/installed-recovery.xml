@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="installed-recovery">
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_runtime_paths_override_parent_campaign" />
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install" />
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_grafx_candidate_materializes_board_and_global_routes" />
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http" />
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_internal_recovery_and_public_dlq_retirement" />
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_z2_unusable_worker_inputs_terminalize_failed[missing-recovery_worker_inputs_missing]" />
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_z2_unusable_worker_inputs_terminalize_failed[corrupt-recovery_worker_inputs_invalid]" />
+  </testsuite>
+</testsuites>

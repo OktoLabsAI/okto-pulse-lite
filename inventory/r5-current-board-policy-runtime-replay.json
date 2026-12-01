@@ -1,0 +1,213 @@
+{
+  "verified_backend_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "installed_member_count": 1486
+  },
+  "wheel_source_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "candidate_with_identical_backend": "4e61dc297f4e063417d48dcae673200dbe9001e7",
+  "replay_script": "scripts/verify_lite_board_settings_runtime.py",
+  "assertion_sha256": "ec84db2b2e4fb08ebb8fc687609a03f478d9b7c6f4dd7918c168ef4fb254023a",
+  "observed_paths_after_restart": [
+    "allow_agent_self_answering",
+    "analytics",
+    "analytics.flow_health",
+    "analytics.flow_health.general_stale_hours",
+    "analytics.flow_health.overrides",
+    "analytics.flow_health.rejected_stale_hours",
+    "analytics.flow_health.version",
+    "analytics.version",
+    "auto_derive_spec_resource_types",
+    "auto_derive_spec_resources_enabled",
+    "bug_learning_closeout",
+    "bug_test_gate_min_severity",
+    "code_traceability",
+    "code_traceability.accepted_attestor_policy",
+    "code_traceability.evidence_attestation",
+    "code_traceability.minimum_trust",
+    "code_traceability.mode",
+    "code_traceability.observed_state_policy",
+    "code_traceability.overlap_policy",
+    "code_traceability.preflight_freshness_seconds",
+    "code_traceability.receipt_content",
+    "code_traceability.target_resolution",
+    "delivery_evidence_gate",
+    "design_system_gate_mode",
+    "impact_evidence_mode",
+    "kg_query_timeout_ms",
+    "lint_languages",
+    "max_drift",
+    "max_ideation_ambiguity",
+    "max_refinement_ambiguity",
+    "max_scenarios_per_card",
+    "max_spec_ambiguity",
+    "min_completeness",
+    "min_confidence",
+    "min_spec_assertiveness",
+    "min_spec_clarity",
+    "min_spec_confidence",
+    "min_spec_decidability",
+    "missing_link_gate",
+    "require_full_context_for_critical_actions",
+    "require_ideation_ambiguity_gate",
+    "require_refinement_ambiguity_gate",
+    "require_spec_resource_task_coverage",
+    "require_spec_validation",
+    "require_task_validation",
+    "require_test_task_for_bug",
+    "reviewer_separation_mode",
+    "skip_code_evidence_coverage_global",
+    "skip_cognitive_consolidation",
+    "skip_contract_coverage_global",
+    "skip_decisions_coverage_global",
+    "skip_ir_coverage_global",
+    "skip_or_coverage_global",
+    "skip_rules_coverage_global",
+    "skip_task_requirement_link_gate_global",
+    "skip_test_coverage_global",
+    "skip_test_evidence_global",
+    "skip_trs_coverage_global"
+  ],
+  "control_board_settings_preserved": true,
+  "policy_fields_and_planning_checks": {
+    "skip_test_coverage_global": [
+      "acceptance_coverage",
+      "test_card_coverage"
+    ],
+    "skip_rules_coverage_global": [
+      "business_coverage"
+    ],
+    "skip_trs_coverage_global": [
+      "technical_coverage"
+    ],
+    "skip_contract_coverage_global": [
+      "contract_coverage"
+    ],
+    "skip_ir_coverage_global": [
+      "integration_coverage"
+    ],
+    "skip_or_coverage_global": [
+      "observability_coverage"
+    ],
+    "skip_task_requirement_link_gate_global": [
+      "task_requirement_links"
+    ]
+  },
+  "planning_decision_contract": [
+    "state",
+    "mode",
+    "native_result",
+    "reason_codes"
+  ],
+  "identical_rest_and_assigned_mcp_components": [
+    "spec_validation",
+    "decomposition",
+    "requirement_lint",
+    "curated_checklist",
+    "policy_compliance",
+    "acceptance_coverage",
+    "test_card_coverage",
+    "business_coverage",
+    "technical_coverage",
+    "contract_coverage",
+    "integration_coverage",
+    "observability_coverage",
+    "task_requirement_links",
+    "decision_verification",
+    "code_evidence",
+    "architecture",
+    "resource_coverage"
+  ],
+  "assigned_agent_policy_compliance": [
+    "ready",
+    "off",
+    "not_applicable",
+    []
+  ],
+  "extended_policy_edits": [
+    "require_architecture",
+    "disable_resource_coverage",
+    "reenable_resource_coverage",
+    "derive_mockups_only",
+    "disable_resource_automation",
+    "disable_spec_validation",
+    "skip_code_evidence"
+  ],
+  "different_decisions_after_board_edits": {
+    "initial": [
+      "acceptance_coverage",
+      "test_card_coverage",
+      "business_coverage",
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links"
+    ],
+    "after_restart": [
+      "spec_validation",
+      "requirement_lint",
+      "acceptance_coverage",
+      "test_card_coverage",
+      "business_coverage",
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links",
+      "code_evidence",
+      "resource_coverage"
+    ],
+    "after_restoring_policies": [
+      "acceptance_coverage",
+      "test_card_coverage",
+      "business_coverage",
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links",
+      "architecture",
+      "resource_coverage"
+    ],
+    "after_architecture_not_applicable": [
+      "acceptance_coverage",
+      "test_card_coverage",
+      "business_coverage",
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links",
+      "architecture",
+      "resource_coverage"
+    ]
+  },
+  "native_task_link_remediation_accepted": true,
+  "rejected_flow_health_revision": "flow_health_settings_version_conflict",
+  "rejected_invalid_settings": [
+    "impact_evidence_mode",
+    "code_traceability.preflight_freshness_seconds"
+  ],
+  "prior_probe": {
+    "outcome": "historical Policy Compliance redaction expectation was stale for the assigned credential",
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/board-settings-runtime/terminal.json",
+      "sha256": "f9cda04cfc37c6570fb84eef001f4429dc2ee190bb986bf61c16eb9e1d0f7aae"
+    }
+  },
+  "live_replay": {
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/board-settings-runtime-authority-replay-terminal.json",
+      "sha256": "e8aeb17853b5b98568c9b3d0d029281328e94ad2af246ff7db917a5eea4a0908"
+    },
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/board-settings-runtime-authority-replay/evidence.json",
+      "sha256": "7cef5aa9111e9e9b9e2b051e99200aede3a6c39757a5890add4f9c15713b2a79"
+    }
+  },
+  "A16": "PARTIAL"
+}

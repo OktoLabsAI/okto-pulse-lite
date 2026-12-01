@@ -1,0 +1,55 @@
+{
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "installed_member_count": 1488
+  },
+  "initial_policy": {
+    "mode": "advisory",
+    "evidence_attestation": "preferred",
+    "target_resolution": "advisory",
+    "accepted_attestor_policy": "granular_permission",
+    "minimum_trust": "single_attestation",
+    "preflight_freshness_seconds": 1800,
+    "overlap_policy": "warn",
+    "observed_state_policy": "allow_dirty_attestation",
+    "receipt_content": "safe_excerpt"
+  },
+  "policy_read_back_after_restart": {
+    "mode": "advisory",
+    "evidence_attestation": "preferred",
+    "target_resolution": "advisory",
+    "accepted_attestor_policy": "granular_permission",
+    "minimum_trust": "single_attestation",
+    "preflight_freshness_seconds": 1800,
+    "overlap_policy": "warn",
+    "observed_state_policy": "allow_dirty_attestation",
+    "receipt_content": "metadata_only"
+  },
+  "control_board_unchanged": true,
+  "observed": {
+    "rejected_writes": {
+      "same_request": {
+        "http": 409,
+        "code": "code_evidence_submission_failed",
+        "reason": "excerpt_forbidden_by_receipt_content"
+      },
+      "fresh_request": {
+        "http": 409,
+        "code": "code_evidence_submission_failed",
+        "reason": "excerpt_forbidden_by_receipt_content"
+      },
+      "supersede": {
+        "http": 409,
+        "code": "code_evidence_submission_failed",
+        "reason": "excerpt_forbidden_by_receipt_content"
+      }
+    },
+    "metadata_only_http": 201,
+    "excerpt_omitted_reason": "not_submitted",
+    "historical_excerpt_unchanged": true
+  }
+}

@@ -2,9 +2,10 @@
  * ContextSelector - Select which parts of a parent entity to carry into a derived entity
  */
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { MarkdownContent } from './MarkdownContent';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import {
   KnowledgePropagationSelector,
@@ -62,6 +63,8 @@ export function ContextSelector({
   const [knowledgeChoice, setKnowledgeChoice] = useState<KnowledgePropagationChoice>(
     EMPTY_KNOWLEDGE_PROPAGATION_CHOICE,
   );
+  const titleInputId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap();
 
   useEscapeToClose(onCancel, { priority: 10, canClose: !busy });
 
@@ -90,11 +93,14 @@ export function ContextSelector({
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70] p-4">
       <div
+        ref={dialogRef}
         className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl h-[85vh] flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-labelledby="context-selector-title"
         aria-describedby="context-selector-description"
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
       >
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
@@ -110,11 +116,13 @@ export function ContextSelector({
           <>
             {/* Title input */}
             <div className="px-6 py-3 border-b border-gray-100 dark:border-gray-700/50">
-              <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
-                {targetLabel} Title <span className="text-red-500">*</span>
+              <label htmlFor={titleInputId} className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
+                {targetLabel} Title <span aria-hidden="true" className="text-red-500">*</span>
               </label>
               <input
+                id={titleInputId}
                 type="text"
+                aria-required="true"
                 value={entityTitle}
                 onChange={(e) => setEntityTitle(e.target.value)}
                 placeholder={`What will this ${targetLabel.toLowerCase()} focus on?`}
@@ -123,7 +131,6 @@ export function ContextSelector({
                     ? 'border-amber-400 dark:border-amber-600 ring-1 ring-amber-200 dark:ring-amber-800'
                     : 'border-gray-300 dark:border-gray-600'
                 }`}
-                autoFocus
               />
               {!entityTitle.trim() && (
                 <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">Title is required to proceed</p>

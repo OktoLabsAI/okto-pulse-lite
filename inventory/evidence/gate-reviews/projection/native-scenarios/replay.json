@@ -1,0 +1,143 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "groups": {
+    "core-01-06": {
+      "artifacts": {
+        "selection.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-01-06/selection.json",
+          "sha256": "f7de353a44a06819b4c02427a08466a4ad93536d9c5f143c81eb0a36ff9d76c2"
+        },
+        "exit.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-01-06/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit.xml": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-01-06/junit.xml",
+          "sha256": "cb81818e8cc3e16fee9391400a2ab4820c2f09439ea01a90f98fe1bc6a655a7a"
+        },
+        "pytest.log": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-01-06/pytest.log",
+          "sha256": "4dc86282d49b69875040e8b904bc7257b1284f0bfe5e79879c5a904e7be66b4f"
+        }
+      }
+    },
+    "core-07-12": {
+      "artifacts": {
+        "selection.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-07-12/selection.json",
+          "sha256": "bf4c12983cf4cfddee6fc8a6fa618907f202fc37d4a73375c4bdced5d236445d"
+        },
+        "exit.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-07-12/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit.xml": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-07-12/junit.xml",
+          "sha256": "6d1c75bf5a32334c8ca712ff4609f13ce45cd9a6bbf7a5a9857189a01766067e"
+        },
+        "pytest.log": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-07-12/pytest.log",
+          "sha256": "b4193a9194b7f387bf618f6f3683290c93b70017b5e95bf9cdaa3b422d50c8b5"
+        }
+      }
+    },
+    "core-13-18": {
+      "artifacts": {
+        "selection.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-13-18/selection.json",
+          "sha256": "37f39ea109990b30a283daf8b04de7e91d4180eb5a246fc9dff401ded768b251"
+        },
+        "exit.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-13-18/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit.xml": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-13-18/junit.xml",
+          "sha256": "41fda0d4716760455fa8973d4b4b958edc1f423f20005d2797af1dd22eb01966"
+        },
+        "pytest.log": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-13-18/pytest.log",
+          "sha256": "a05981b7b7e920b1411171824fabbdf0cb117f5f67e3b77ead3fe3b0fca4e3e4"
+        }
+      }
+    },
+    "database": {
+      "artifacts": {
+        "selection.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database/selection.json",
+          "sha256": "27abb0f281a298e1d4f578b3eab68fa792f944ab91e3ad3ffd3f0fb985714aee"
+        },
+        "exit.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database/exit.json",
+          "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+        },
+        "junit.xml": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database/junit.xml",
+          "sha256": "64f88f03228a5abde60a01c4da81835a39c42d91ba681a2dcea289881d035ee8"
+        },
+        "pytest.log": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/database/pytest.log",
+          "sha256": "656aa0805a1b8d5a1c07b219d0b33d05c57deaaa7cdd01ad0c59748dd1070d1c"
+        }
+      }
+    },
+    "frontend": {
+      "artifacts": {
+        "selection.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend/selection.json",
+          "sha256": "eb16bc7b31feb66bff345244011c63edaafad778cce10b23cc363f08d61724f9"
+        },
+        "exit.json": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend/exit.json",
+          "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+        },
+        "junit.xml": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend/junit.xml",
+          "sha256": "d95cccdd50b49df9dec9658d3b83bdb30394979d5b679635aff64b48c3c916b1"
+        },
+        "pytest.log": {
+          "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend/pytest.log",
+          "sha256": "40dc611e454dcdfee8a1537fbd42ba5e8216a8a4936d40a7c07985acc429457c"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "test_sc01_canonical_parity": "passed",
+    "test_sc02_persisted_generation_integrity": "passed",
+    "test_sc03_phase_and_history_semantics": "passed",
+    "test_sc04_atomic_source_and_intent": "passed",
+    "test_sc05_fanout_revision_and_tombstone": "passed",
+    "test_sc06_report_replay_and_compound_rollback": "passed",
+    "test_sc07_closed_snapshot_and_coalescing": "passed",
+    "test_sc08_external_churn_and_population_limit": "passed",
+    "test_sc09_deadline_and_lost_lease": "passed",
+    "test_sc10_cas_and_monotonic_publication": "passed",
+    "test_sc11_pinned_generation_cursor": "passed",
+    "test_sc12_staging_retention_and_evaluator_version": "passed",
+    "test_sc13_crash_replay_and_staging_visibility": "passed",
+    "test_sc14_retry_fairness_and_governed_requeue": "passed",
+    "test_sc15_storage_failure_and_reconciliation": "passed",
+    "test_sc16_hot_read_and_transport_compatibility": "passed",
+    "test_sc17_current_access_and_cross_actor_cursor": "passed",
+    "test_sc18_readiness_never_authorizes_done": "passed",
+    "test_sc22_safe_upgrade_and_partial_ddl_failure": "passed",
+    "test_sc23_resumable_backfill_and_compatible_read_modes": "passed",
+    "test_sc25_instrumentation_samples_and_parity": "failure",
+    "test_sc26_overload_and_resource_isolation": "passed",
+    "test_sc27_safe_diagnostics": "failure",
+    "test_sc19_atomic_generation_switch_in_ui": "failure",
+    "test_sc20_pending_unknown_na_and_scope_isolation_in_ui": "failure",
+    "test_sc21_accessible_phase_and_freshness_in_ui": "passed",
+    "test_sc24_read_rollback_and_previous_binary_refusal": "passed"
+  },
+  "core_runner": {
+    "path": "inventory/evidence/gate-reviews/projection/native-scenarios/core-runner.py",
+    "sha256": "95312fbb1dc31ee1fe0ba40826a26bacf5e6d45a890374005384ff60050f6be3"
+  },
+  "frontend_runner": {
+    "path": "inventory/evidence/gate-reviews/projection/native-scenarios/frontend-runner.py",
+    "sha256": "b578e36ef7068eee3cb49b506e1cdee176fd2ba0d021cebc43541f788fa23900"
+  }
+}

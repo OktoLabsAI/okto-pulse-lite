@@ -1,0 +1,1373 @@
+{
+  "scope": "Native functional, integration, observability and technical Spec requirements through installed desktop and mobile UI, including a technical edit and Task binding.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "tagged": {
+      "screenshots": {
+        "desktop": {
+          "functional": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-functional.png",
+            "sha256": "337ebb89b7b540d50627d63e09fd801bb67d5ebafa6d1352f6a03c6308adef43",
+            "width": 1440,
+            "height": 960
+          },
+          "integration": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-integration.png",
+            "sha256": "08696682854e177b97f96e4e2aa74ddf3a699c774c74d46c9db2849ab817dd6a",
+            "width": 1440,
+            "height": 960
+          },
+          "observability": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-observability.png",
+            "sha256": "8d6a845454e9f76fcc09a528cf29e145b8d29cfa073df5a6664f55b9b0a14ef0",
+            "width": 1440,
+            "height": 960
+          },
+          "technical": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical.png",
+            "sha256": "ba0eeae2b21bd8110bef94148b4601a526a3013f30944bba53b70d228e7b4ef0",
+            "width": 1440,
+            "height": 960
+          },
+          "technical-edit": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-edit.png",
+            "sha256": "25487ab2101ead712d0a1de0b2ebdd34e9b48f840d7f5609e12f4d38c030e0e9",
+            "width": 1440,
+            "height": 960
+          },
+          "technical-linked": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/desktop-technical-linked.png",
+            "sha256": "3cd0f0375f949861272cc44fa208c4f64c16f7307e4318d903016a7b7666496f",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "functional": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-functional.png",
+            "sha256": "4e4ae9c6fdd6a152e833c6fb84bd569ed5ed16c03f603b2dcec048f3ad0c0993",
+            "width": 390,
+            "height": 844
+          },
+          "integration": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-integration.png",
+            "sha256": "9d14a25e6190922c378a7d37d14266eb67cca08794eea63163c15fc632e5c7e0",
+            "width": 390,
+            "height": 844
+          },
+          "observability": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-observability.png",
+            "sha256": "50d3399e6b75e02bb59b75ca1e759ffdb8f4f6794c783e2424d801ef7cc99b7f",
+            "width": 390,
+            "height": 844
+          },
+          "technical": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical.png",
+            "sha256": "dd9aba75f37606bba6a0b81662112084aebd3f248fc3cb7cc80c1e196de9e3b8",
+            "width": 390,
+            "height": 844
+          },
+          "technical-edit": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-edit.png",
+            "sha256": "1213d9d55b357208df44de195da43a1f100c90ce9f4ee0c357b2f5c1e1f57570",
+            "width": 390,
+            "height": 844
+          },
+          "technical-linked": {
+            "path": "output/playwright/r5-spec-requirement-editors/baseline/mobile-technical-linked.png",
+            "sha256": "775f400e630221d4e8201e8a9470a41245c6a6484055d6b38b1102c0e3589abe",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "browser": {
+        "desktop": {
+          "initial_version": 1,
+          "final_version": 7,
+          "status": "draft",
+          "edition": 1,
+          "writes": {
+            "functional": {
+              "method": "POST",
+              "path": "/api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/functional_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "title": "Retrieve a saved note",
+                  "text": "Show the exact note after reopening."
+                },
+                "expected_spec_version": 1
+              },
+              "body": {
+                "success": true,
+                "entity_type": "functional_requirement",
+                "operation": "create",
+                "spec_id": "14540da7-3878-4bda-b0e9-fd6072df3762",
+                "entity_id": "fr_639faa71",
+                "child_ref": "spec:14540da7-3878-4bda-b0e9-fd6072df3762:functional_requirement:fr_639faa71",
+                "spec_version": 2,
+                "changed_fields": [
+                  "functional_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "integration": {
+              "method": "POST",
+              "path": "/api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/integration_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "ir_1796067304435",
+                  "title": "Read the notes endpoint",
+                  "integration_type": "api",
+                  "description": "Return the stored note through the local service.",
+                  "provider": "Notes service",
+                  "consumer": "Notes viewer",
+                  "contract_ref": null,
+                  "endpoint": "/fixture/notes/{id}",
+                  "method": "GET",
+                  "data_contract": {
+                    "request": {
+                      "id": "note-id"
+                    },
+                    "response": {
+                      "text": "stored text"
+                    }
+                  },
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_api_contracts": null,
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 2
+              },
+              "body": {
+                "success": true,
+                "entity_type": "integration_requirement",
+                "operation": "create",
+                "spec_id": "14540da7-3878-4bda-b0e9-fd6072df3762",
+                "entity_id": "ir_1796067304435",
+                "child_ref": "spec:14540da7-3878-4bda-b0e9-fd6072df3762:integration_requirement:ir_1796067304435",
+                "spec_version": 3,
+                "changed_fields": [
+                  "integration_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "observability": {
+              "method": "POST",
+              "path": "/api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/observability_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "or_1796067305380",
+                  "title": "Record note retrieval count",
+                  "signal_type": "metric",
+                  "description": "Count successful note reads in the local service.",
+                  "target": "Notes service",
+                  "metric_name": "note_reads_total",
+                  "threshold": "Count every successful read",
+                  "severity": null,
+                  "owner": null,
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_integration_requirements": [
+                    "ir_1796067304435"
+                  ],
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 3
+              },
+              "body": {
+                "success": true,
+                "entity_type": "observability_requirement",
+                "operation": "create",
+                "spec_id": "14540da7-3878-4bda-b0e9-fd6072df3762",
+                "entity_id": "or_1796067305380",
+                "child_ref": "spec:14540da7-3878-4bda-b0e9-fd6072df3762:observability_requirement:or_1796067305380",
+                "spec_version": 4,
+                "changed_fields": [
+                  "observability_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical": {
+              "method": "POST",
+              "path": "/api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/technical_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "tr_1796067306196_b3g5",
+                  "text": "Keep the existing text encoding.",
+                  "linked_task_ids": null
+                },
+                "expected_spec_version": 4
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "create",
+                "spec_id": "14540da7-3878-4bda-b0e9-fd6072df3762",
+                "entity_id": "tr_1796067306196_b3g5",
+                "child_ref": "spec:14540da7-3878-4bda-b0e9-fd6072df3762:technical_requirement:tr_1796067306196_b3g5",
+                "spec_version": 5,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-edit": {
+              "method": "PATCH",
+              "path": "/api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/technical_requirement/tr_1796067306196_b3g5",
+              "status": 200,
+              "request": {
+                "operation": "update",
+                "payload": {
+                  "id": "tr_1796067306196_b3g5",
+                  "text": "Keep the existing UTF-8 text encoding.",
+                  "linked_task_ids": null,
+                  "status": "active"
+                },
+                "expected_spec_version": 5
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "update",
+                "spec_id": "14540da7-3878-4bda-b0e9-fd6072df3762",
+                "entity_id": "tr_1796067306196_b3g5",
+                "child_ref": "spec:14540da7-3878-4bda-b0e9-fd6072df3762:technical_requirement:tr_1796067306196_b3g5",
+                "spec_version": 6,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-link": {
+              "method": "POST",
+              "path": "/api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/technical_requirement/tr_1796067306196_b3g5",
+              "status": 200,
+              "request": {
+                "task_id": "c360e88d-c146-518f-b9e2-754251d33b25",
+                "operation": "link_task"
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "link_task",
+                "spec_id": "14540da7-3878-4bda-b0e9-fd6072df3762",
+                "entity_id": "tr_1796067306196_b3g5",
+                "child_ref": "spec:14540da7-3878-4bda-b0e9-fd6072df3762:technical_requirement:tr_1796067306196_b3g5",
+                "spec_version": 7,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            }
+          },
+          "identities": {
+            "functional": "fr_639faa71",
+            "integration": "ir_1796067304435",
+            "observability": "or_1796067305380",
+            "technical": "tr_1796067306196_b3g5",
+            "task": "c360e88d-c146-518f-b9e2-754251d33b25"
+          }
+        },
+        "mobile": {
+          "initial_version": 1,
+          "final_version": 7,
+          "status": "draft",
+          "edition": 1,
+          "writes": {
+            "functional": {
+              "method": "POST",
+              "path": "/api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/functional_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "title": "Retrieve a saved note",
+                  "text": "Show the exact note after reopening."
+                },
+                "expected_spec_version": 1
+              },
+              "body": {
+                "success": true,
+                "entity_type": "functional_requirement",
+                "operation": "create",
+                "spec_id": "12cebcf8-f564-4726-bf0c-5e297d820843",
+                "entity_id": "fr_639faa71",
+                "child_ref": "spec:12cebcf8-f564-4726-bf0c-5e297d820843:functional_requirement:fr_639faa71",
+                "spec_version": 2,
+                "changed_fields": [
+                  "functional_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "integration": {
+              "method": "POST",
+              "path": "/api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/integration_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "ir_1796067352448",
+                  "title": "Read the notes endpoint",
+                  "integration_type": "api",
+                  "description": "Return the stored note through the local service.",
+                  "provider": "Notes service",
+                  "consumer": "Notes viewer",
+                  "contract_ref": null,
+                  "endpoint": "/fixture/notes/{id}",
+                  "method": "GET",
+                  "data_contract": {
+                    "request": {
+                      "id": "note-id"
+                    },
+                    "response": {
+                      "text": "stored text"
+                    }
+                  },
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_api_contracts": null,
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 2
+              },
+              "body": {
+                "success": true,
+                "entity_type": "integration_requirement",
+                "operation": "create",
+                "spec_id": "12cebcf8-f564-4726-bf0c-5e297d820843",
+                "entity_id": "ir_1796067352448",
+                "child_ref": "spec:12cebcf8-f564-4726-bf0c-5e297d820843:integration_requirement:ir_1796067352448",
+                "spec_version": 3,
+                "changed_fields": [
+                  "integration_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "observability": {
+              "method": "POST",
+              "path": "/api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/observability_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "or_1796067353334",
+                  "title": "Record note retrieval count",
+                  "signal_type": "metric",
+                  "description": "Count successful note reads in the local service.",
+                  "target": "Notes service",
+                  "metric_name": "note_reads_total",
+                  "threshold": "Count every successful read",
+                  "severity": null,
+                  "owner": null,
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_integration_requirements": [
+                    "ir_1796067352448"
+                  ],
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 3
+              },
+              "body": {
+                "success": true,
+                "entity_type": "observability_requirement",
+                "operation": "create",
+                "spec_id": "12cebcf8-f564-4726-bf0c-5e297d820843",
+                "entity_id": "or_1796067353334",
+                "child_ref": "spec:12cebcf8-f564-4726-bf0c-5e297d820843:observability_requirement:or_1796067353334",
+                "spec_version": 4,
+                "changed_fields": [
+                  "observability_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical": {
+              "method": "POST",
+              "path": "/api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/technical_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "tr_1796067354081_54kw",
+                  "text": "Keep the existing text encoding.",
+                  "linked_task_ids": null
+                },
+                "expected_spec_version": 4
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "create",
+                "spec_id": "12cebcf8-f564-4726-bf0c-5e297d820843",
+                "entity_id": "tr_1796067354081_54kw",
+                "child_ref": "spec:12cebcf8-f564-4726-bf0c-5e297d820843:technical_requirement:tr_1796067354081_54kw",
+                "spec_version": 5,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-edit": {
+              "method": "PATCH",
+              "path": "/api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/technical_requirement/tr_1796067354081_54kw",
+              "status": 200,
+              "request": {
+                "operation": "update",
+                "payload": {
+                  "id": "tr_1796067354081_54kw",
+                  "text": "Keep the existing UTF-8 text encoding.",
+                  "linked_task_ids": null,
+                  "status": "active"
+                },
+                "expected_spec_version": 5
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "update",
+                "spec_id": "12cebcf8-f564-4726-bf0c-5e297d820843",
+                "entity_id": "tr_1796067354081_54kw",
+                "child_ref": "spec:12cebcf8-f564-4726-bf0c-5e297d820843:technical_requirement:tr_1796067354081_54kw",
+                "spec_version": 6,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-link": {
+              "method": "POST",
+              "path": "/api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/technical_requirement/tr_1796067354081_54kw",
+              "status": 200,
+              "request": {
+                "task_id": "2fda3572-0b8a-5d28-a4c7-ff643784b64d",
+                "operation": "link_task"
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "link_task",
+                "spec_id": "12cebcf8-f564-4726-bf0c-5e297d820843",
+                "entity_id": "tr_1796067354081_54kw",
+                "child_ref": "spec:12cebcf8-f564-4726-bf0c-5e297d820843:technical_requirement:tr_1796067354081_54kw",
+                "spec_version": 7,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            }
+          },
+          "identities": {
+            "functional": "fr_639faa71",
+            "integration": "ir_1796067352448",
+            "observability": "or_1796067353334",
+            "technical": "tr_1796067354081_54kw",
+            "task": "2fda3572-0b8a-5d28-a4c7-ff643784b64d"
+          }
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/spec-requirement-editors/tagged/browser.js",
+          "sha256": "e85123dcd713e007f7de4ec49125f2a04c7d2035b160da8d0aff613b6bf6375c"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/spec-requirement-editors/tagged/browser.log",
+          "sha256": "094f5155046dbc2d348395aed6d67c1872999dfcae2d973363d0b79017ae3134"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/spec-requirement-editors/tagged/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/spec-requirement-editors/tagged/observed.json",
+          "sha256": "670acc5ab0d6e49d0b11ababa4a10d58c222e64f4858cb7689ce2ef820de2e87"
+        },
+        "initial-browser.log": {
+          "path": "inventory/evidence/spec-requirement-editors/tagged/initial-browser.log",
+          "sha256": "1d145d5a6fad5ba734cbac4188787a66436c81bd8943cf6ef5c0ae33f3028d10"
+        },
+        "link-assertion.log": {
+          "path": "inventory/evidence/spec-requirement-editors/tagged/link-assertion.log",
+          "sha256": "51ff2ee74db9dec0d9f293bd4de2b2b5753075cd5ec4727e07a0b4ed24ab9e0d"
+        }
+      },
+      "native_writes": {
+        "path": "inventory/evidence/spec-requirement-editors/tagged/native-writes.log",
+        "sha256": "b9c601f0d4413e23e2bcae25ba368eabdac55352ac18908c86b7e935b8297474"
+      },
+      "installed": {
+        "path": "inventory/evidence/spec-requirement-editors/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/spec-requirement-editors/tagged/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "screenshots": {
+        "desktop": {
+          "functional": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/desktop-functional.png",
+            "sha256": "bd3c647335df8561b8a672789a436c5b53dd003697276636f7a37e5216b47341",
+            "width": 1440,
+            "height": 960
+          },
+          "integration": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/desktop-integration.png",
+            "sha256": "9c45fe4f9e367d2a970f4a968534ad93531c4e386f8d9b6cca4f06f0df0770c0",
+            "width": 1440,
+            "height": 960
+          },
+          "observability": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/desktop-observability.png",
+            "sha256": "b9a48821852ff54f25af72406d8a9b7ef7d82adb03ed33d23b9b7a03437ab8d1",
+            "width": 1440,
+            "height": 960
+          },
+          "technical": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/desktop-technical.png",
+            "sha256": "dc301f3a7c27297e0c8e1567d2f58e04a4f3129559755dd085c31a5a4e98e315",
+            "width": 1440,
+            "height": 960
+          },
+          "technical-edit": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/desktop-technical-edit.png",
+            "sha256": "f7ac8ad1ced3f7807f372770eb88650175e1f37b144fd4d6e97ae4f21273626c",
+            "width": 1440,
+            "height": 960
+          },
+          "technical-linked": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/desktop-technical-linked.png",
+            "sha256": "ccdb269d680ec04e402d38d105189d501aedfff0ab050adeb4796b3527c84d60",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "functional": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/mobile-functional.png",
+            "sha256": "4fa1643e778de2a6f439abc8631c35484c81aa068844e96a76183528aebf9d49",
+            "width": 390,
+            "height": 844
+          },
+          "integration": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/mobile-integration.png",
+            "sha256": "c272ed4db59ad6d1d5107b10824daa976e9f4bbede3724087a6af0cd3e4698b5",
+            "width": 390,
+            "height": 844
+          },
+          "observability": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/mobile-observability.png",
+            "sha256": "523a8545a304ab635a8fe52a949ef6f95a68fcdeeaaa088aa853d6b166b2fffe",
+            "width": 390,
+            "height": 844
+          },
+          "technical": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/mobile-technical.png",
+            "sha256": "39e9c6cb8526dd759567b154779520fba68e946a387b3cb9c01d89dfac840cbe",
+            "width": 390,
+            "height": 844
+          },
+          "technical-edit": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-edit.png",
+            "sha256": "63d626b05ef80368ca5c35b493a79dc52dad2e3328aa3fb10968a9469d1e7f2f",
+            "width": 390,
+            "height": 844
+          },
+          "technical-linked": {
+            "path": "output/playwright/r5-spec-requirement-editors/lite/mobile-technical-linked.png",
+            "sha256": "631eb61cb26d51c6ee062906a18a0467adc5ed34b043a6a60069ca9d0865e81f",
+            "width": 390,
+            "height": 844
+          }
+        }
+      },
+      "browser": {
+        "desktop": {
+          "initial_version": 1,
+          "final_version": 7,
+          "status": "draft",
+          "edition": 1,
+          "writes": {
+            "functional": {
+              "method": "POST",
+              "path": "/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/functional_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "title": "Retrieve a saved note",
+                  "text": "Show the exact note after reopening."
+                },
+                "expected_spec_version": 1
+              },
+              "body": {
+                "success": true,
+                "entity_type": "functional_requirement",
+                "operation": "create",
+                "spec_id": "fb466972-d038-44d8-a154-e5cd9f67374f",
+                "entity_id": "fr_639faa71",
+                "child_ref": "spec:fb466972-d038-44d8-a154-e5cd9f67374f:functional_requirement:fr_639faa71",
+                "spec_version": 2,
+                "changed_fields": [
+                  "functional_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "integration": {
+              "method": "POST",
+              "path": "/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/integration_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "ir_1796067304481",
+                  "title": "Read the notes endpoint",
+                  "integration_type": "api",
+                  "description": "Return the stored note through the local service.",
+                  "provider": "Notes service",
+                  "consumer": "Notes viewer",
+                  "contract_ref": null,
+                  "endpoint": "/fixture/notes/{id}",
+                  "method": "GET",
+                  "data_contract": {
+                    "request": {
+                      "id": "note-id"
+                    },
+                    "response": {
+                      "text": "stored text"
+                    }
+                  },
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_api_contracts": null,
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 2
+              },
+              "body": {
+                "success": true,
+                "entity_type": "integration_requirement",
+                "operation": "create",
+                "spec_id": "fb466972-d038-44d8-a154-e5cd9f67374f",
+                "entity_id": "ir_1796067304481",
+                "child_ref": "spec:fb466972-d038-44d8-a154-e5cd9f67374f:integration_requirement:ir_1796067304481",
+                "spec_version": 3,
+                "changed_fields": [
+                  "integration_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "observability": {
+              "method": "POST",
+              "path": "/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/observability_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "or_1796067305562",
+                  "title": "Record note retrieval count",
+                  "signal_type": "metric",
+                  "description": "Count successful note reads in the local service.",
+                  "target": "Notes service",
+                  "metric_name": "note_reads_total",
+                  "threshold": "Count every successful read",
+                  "severity": null,
+                  "owner": null,
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_integration_requirements": [
+                    "ir_1796067304481"
+                  ],
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 3
+              },
+              "body": {
+                "success": true,
+                "entity_type": "observability_requirement",
+                "operation": "create",
+                "spec_id": "fb466972-d038-44d8-a154-e5cd9f67374f",
+                "entity_id": "or_1796067305562",
+                "child_ref": "spec:fb466972-d038-44d8-a154-e5cd9f67374f:observability_requirement:or_1796067305562",
+                "spec_version": 4,
+                "changed_fields": [
+                  "observability_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical": {
+              "method": "POST",
+              "path": "/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/technical_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "tr_1796067306460_qcjq",
+                  "text": "Keep the existing text encoding.",
+                  "linked_task_ids": null
+                },
+                "expected_spec_version": 4
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "create",
+                "spec_id": "fb466972-d038-44d8-a154-e5cd9f67374f",
+                "entity_id": "tr_1796067306460_qcjq",
+                "child_ref": "spec:fb466972-d038-44d8-a154-e5cd9f67374f:technical_requirement:tr_1796067306460_qcjq",
+                "spec_version": 5,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-edit": {
+              "method": "PATCH",
+              "path": "/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/technical_requirement/tr_1796067306460_qcjq",
+              "status": 200,
+              "request": {
+                "operation": "update",
+                "payload": {
+                  "id": "tr_1796067306460_qcjq",
+                  "text": "Keep the existing UTF-8 text encoding.",
+                  "linked_task_ids": null,
+                  "status": "active"
+                },
+                "expected_spec_version": 5
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "update",
+                "spec_id": "fb466972-d038-44d8-a154-e5cd9f67374f",
+                "entity_id": "tr_1796067306460_qcjq",
+                "child_ref": "spec:fb466972-d038-44d8-a154-e5cd9f67374f:technical_requirement:tr_1796067306460_qcjq",
+                "spec_version": 6,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-link": {
+              "method": "POST",
+              "path": "/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/technical_requirement/tr_1796067306460_qcjq",
+              "status": 200,
+              "request": {
+                "task_id": "dcb2f136-b623-5692-b686-159784c5755f",
+                "operation": "link_task"
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "link_task",
+                "spec_id": "fb466972-d038-44d8-a154-e5cd9f67374f",
+                "entity_id": "tr_1796067306460_qcjq",
+                "child_ref": "spec:fb466972-d038-44d8-a154-e5cd9f67374f:technical_requirement:tr_1796067306460_qcjq",
+                "spec_version": 7,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            }
+          },
+          "identities": {
+            "functional": "fr_639faa71",
+            "integration": "ir_1796067304481",
+            "observability": "or_1796067305562",
+            "technical": "tr_1796067306460_qcjq",
+            "task": "dcb2f136-b623-5692-b686-159784c5755f"
+          }
+        },
+        "mobile": {
+          "initial_version": 1,
+          "final_version": 7,
+          "status": "draft",
+          "edition": 1,
+          "writes": {
+            "functional": {
+              "method": "POST",
+              "path": "/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/functional_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "title": "Retrieve a saved note",
+                  "text": "Show the exact note after reopening."
+                },
+                "expected_spec_version": 1
+              },
+              "body": {
+                "success": true,
+                "entity_type": "functional_requirement",
+                "operation": "create",
+                "spec_id": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+                "entity_id": "fr_639faa71",
+                "child_ref": "spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:functional_requirement:fr_639faa71",
+                "spec_version": 2,
+                "changed_fields": [
+                  "functional_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "integration": {
+              "method": "POST",
+              "path": "/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/integration_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "ir_1796067351337",
+                  "title": "Read the notes endpoint",
+                  "integration_type": "api",
+                  "description": "Return the stored note through the local service.",
+                  "provider": "Notes service",
+                  "consumer": "Notes viewer",
+                  "contract_ref": null,
+                  "endpoint": "/fixture/notes/{id}",
+                  "method": "GET",
+                  "data_contract": {
+                    "request": {
+                      "id": "note-id"
+                    },
+                    "response": {
+                      "text": "stored text"
+                    }
+                  },
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_api_contracts": null,
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 2
+              },
+              "body": {
+                "success": true,
+                "entity_type": "integration_requirement",
+                "operation": "create",
+                "spec_id": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+                "entity_id": "ir_1796067351337",
+                "child_ref": "spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:integration_requirement:ir_1796067351337",
+                "spec_version": 3,
+                "changed_fields": [
+                  "integration_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "observability": {
+              "method": "POST",
+              "path": "/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/observability_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "or_1796067352208",
+                  "title": "Record note retrieval count",
+                  "signal_type": "metric",
+                  "description": "Count successful note reads in the local service.",
+                  "target": "Notes service",
+                  "metric_name": "note_reads_total",
+                  "threshold": "Count every successful read",
+                  "severity": null,
+                  "owner": null,
+                  "linked_requirements": [
+                    "fr_639faa71"
+                  ],
+                  "linked_integration_requirements": [
+                    "ir_1796067351337"
+                  ],
+                  "linked_task_ids": null,
+                  "status": "active",
+                  "notes": null
+                },
+                "expected_spec_version": 3
+              },
+              "body": {
+                "success": true,
+                "entity_type": "observability_requirement",
+                "operation": "create",
+                "spec_id": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+                "entity_id": "or_1796067352208",
+                "child_ref": "spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:observability_requirement:or_1796067352208",
+                "spec_version": 4,
+                "changed_fields": [
+                  "observability_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical": {
+              "method": "POST",
+              "path": "/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/technical_requirement",
+              "status": 200,
+              "request": {
+                "payload": {
+                  "id": "tr_1796067352874_tqca",
+                  "text": "Keep the existing text encoding.",
+                  "linked_task_ids": null
+                },
+                "expected_spec_version": 4
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "create",
+                "spec_id": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+                "entity_id": "tr_1796067352874_tqca",
+                "child_ref": "spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:technical_requirement:tr_1796067352874_tqca",
+                "spec_version": 5,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-edit": {
+              "method": "PATCH",
+              "path": "/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/technical_requirement/tr_1796067352874_tqca",
+              "status": 200,
+              "request": {
+                "operation": "update",
+                "payload": {
+                  "id": "tr_1796067352874_tqca",
+                  "text": "Keep the existing UTF-8 text encoding.",
+                  "linked_task_ids": null,
+                  "status": "active"
+                },
+                "expected_spec_version": 5
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "update",
+                "spec_id": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+                "entity_id": "tr_1796067352874_tqca",
+                "child_ref": "spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:technical_requirement:tr_1796067352874_tqca",
+                "spec_version": 6,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            },
+            "technical-link": {
+              "method": "POST",
+              "path": "/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/technical_requirement/tr_1796067352874_tqca",
+              "status": 200,
+              "request": {
+                "task_id": "f1be9811-63d5-5c9d-b743-ef993ffe7dea",
+                "operation": "link_task"
+              },
+              "body": {
+                "success": true,
+                "entity_type": "technical_requirement",
+                "operation": "link_task",
+                "spec_id": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+                "entity_id": "tr_1796067352874_tqca",
+                "child_ref": "spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:technical_requirement:tr_1796067352874_tqca",
+                "spec_version": 7,
+                "changed_fields": [
+                  "technical_requirements"
+                ],
+                "error_code": null,
+                "error_message": null,
+                "required_permission": null,
+                "impact_report": null,
+                "ack_token": null,
+                "expires_at": null,
+                "entity_ids": [],
+                "structure_revision": null,
+                "structure_digest": null,
+                "idempotency_key": null,
+                "replayed": false,
+                "details": null
+              }
+            }
+          },
+          "identities": {
+            "functional": "fr_639faa71",
+            "integration": "ir_1796067351337",
+            "observability": "or_1796067352208",
+            "technical": "tr_1796067352874_tqca",
+            "task": "f1be9811-63d5-5c9d-b743-ef993ffe7dea"
+          }
+        }
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/spec-requirement-editors/lite/browser.js",
+          "sha256": "55e2f9e69d37212c16d92270df21e9b63a51f599ec97ebacc8715267c7ee81bc"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/spec-requirement-editors/lite/browser.log",
+          "sha256": "05fa1bd88371ac060362ffe407548fd1a87e7ea714d14dcd1f87e2f5c7a6dc91"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/spec-requirement-editors/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/spec-requirement-editors/lite/observed.json",
+          "sha256": "2891ec46341cb8198d6956516fea799c37753b1af76249dd2b069992c9c3e9e7"
+        },
+        "initial-browser.log": {
+          "path": "inventory/evidence/spec-requirement-editors/lite/initial-browser.log",
+          "sha256": "1d145d5a6fad5ba734cbac4188787a66436c81bd8943cf6ef5c0ae33f3028d10"
+        },
+        "link-assertion.log": {
+          "path": "inventory/evidence/spec-requirement-editors/lite/link-assertion.log",
+          "sha256": "51ff2ee74db9dec0d9f293bd4de2b2b5753075cd5ec4727e07a0b4ed24ab9e0d"
+        }
+      },
+      "native_writes": {
+        "path": "inventory/evidence/spec-requirement-editors/lite/native-writes.log",
+        "sha256": "14b452983d1ef41f228916afd5afee9fa3afe8cb1fb42c74f746945ab5a927d1"
+      },
+      "installed": {
+        "path": "inventory/evidence/spec-requirement-editors/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      },
+      "server_exit": {
+        "path": "inventory/evidence/spec-requirement-editors/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/spec-requirement-editors/fixture.py",
+    "sha256": "dec37bf2250da1ece5daad0f8c1e3b52e558322f9043d48764c1e3b24a047ecf"
+  },
+  "focused_tests": {
+    "suites": 3,
+    "passed": 163,
+    "log": {
+      "path": "inventory/evidence/spec-requirement-editors/vitest.log",
+      "sha256": "bfae4ad30a910cd55d160d3e662d8e780df4f6136858dfc4d80ba412023a9f96"
+    },
+    "exit": {
+      "path": "inventory/evidence/spec-requirement-editors/vitest.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "recovery": "An initial driver syntax error preceded all writes. After saving the desktop Task binding, the browser driver corrected its request-body assertion and resumed from browser checkpoints. The native HTTP trace proves exactly one successful write per action and fixture.",
+  "identical_pngs": {
+    "desktop": {
+      "functional": false,
+      "integration": false,
+      "observability": false,
+      "technical": false,
+      "technical-edit": false,
+      "technical-linked": false
+    },
+    "mobile": {
+      "functional": false,
+      "integration": false,
+      "observability": false,
+      "technical": false,
+      "technical-edit": false,
+      "technical-linked": false
+    }
+  }
+}

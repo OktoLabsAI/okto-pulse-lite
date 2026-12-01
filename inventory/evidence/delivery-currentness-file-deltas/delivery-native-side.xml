@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="delivery-native-side">
+    <testcase classname="tests.test_lite_completion" name="test_lite_completion_uses_current_scope_for_rest_and_mcp" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_direct_regression_allows_entry_without_a_test_card" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-01T00:00:00Z-False]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-03T00:00:00Z-True]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_direct_regression_refuses_an_unrelated_origin" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[minor-minor-True-True]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[major-minor-True-False]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[major-major-True-True]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[major-critical-True-True]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[critical-major-True-False]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[critical-critical-True-True]" />
+    <testcase classname="tests.test_lite_bug_regression" name="test_board_bug_severity_threshold_matches_preview_and_move[major-critical-False-False]" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_ambiguity_assessment_replays_and_materializes_questions_once[ideation]" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_ambiguity_assessment_replays_and_materializes_questions_once[refinement]" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_project_structure_collection_replays_across_transports" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_agent_removes_one_spec_child_in_a_scoped_transaction" />
+    <testcase classname="tests.test_lite_quality_assessment_transport" name="test_requirement_lint_keeps_native_scale_receipt_and_replay" />
+    <testcase classname="tests.test_lite_quality_assessment_transport" name="test_ideation_ambiguity_skip_remains_a_fenced_human_operation" />
+    <testcase classname="tests.test_lite_quality_assessment_transport" name="test_publish_health_uses_the_edition_route_and_the_same_local_projection" />
+  </testsuite>
+</testsuites>

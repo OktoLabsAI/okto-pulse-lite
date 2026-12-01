@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="remaining-native-stage">
+    <testcase classname="tests.test_lite_mcp_card_reads" name="test_card_detail_and_status_pages_preserve_native_scope_and_projection" />
+    <testcase classname="tests.test_lite_mcp_specs" name="test_spec_save_preserves_native_authoring_and_snapshot_fences" />
+    <testcase classname="tests.test_lite_mcp_cards" name="test_card_save_uses_native_cards_dependencies_and_revisions" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_ideation_can_enter_evaluation_and_return_to_draft" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_ideation_completion_reuses_structural_gates" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_new_transitions_use_a_separate_permission_generation" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_refinement_can_complete_from_review_with_the_existing_gates" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_openapi_publishes_narrow_edition_fenced_contract" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_invalid_payloads_stop_at_parse_boundary[payload0]" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_invalid_payloads_stop_at_parse_boundary[payload1]" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_invalid_payloads_stop_at_parse_boundary[payload2]" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_invalid_payloads_stop_at_parse_boundary[payload3]" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_invalid_payloads_stop_at_parse_boundary[payload4]" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_invalid_payloads_stop_at_parse_boundary[payload5]" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_valid_payload_reaches_use_case_boundary" />
+    <testcase classname="tests.test_refinement_ambiguity_gate_route" name="test_status_conflict_is_a_non_retryable_409" />
+    <testcase classname="tests.test_architecture_association_projection" name="test_current_architecture_association_is_present_in_worker_relationships" />
+    <testcase classname="tests.test_architecture_association_projection" name="test_association_rebuild_and_reclassification_converge[projection]" />
+    <testcase classname="tests.test_architecture_association_projection" name="test_association_rebuild_and_reclassification_converge[planning]" />
+  </testsuite>
+</testsuites>

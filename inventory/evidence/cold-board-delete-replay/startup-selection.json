@@ -1,0 +1,31 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "init-tests": [
+      "tests/test_cli_init.py",
+      "tests/test_seed_demo.py",
+      "tests/test_routed_global_discovery.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_cli_init.py": {
+      "git_blob": "fa12377ba5a1073f79fc8dc0a0d54fb51553e67f",
+      "sha256_lf": "18f5d6fd0181ecf75b5d7feed7fefa4e2faac46503778a8d1230a499269b5162"
+    },
+    "tests/test_seed_demo.py": {
+      "git_blob": "688b5533e2c716483faefbf861884df521bea5be",
+      "sha256_lf": "411184981016b56f3597d49c015f2894f7527f8f8b09333bda7a3ff16c61f444"
+    },
+    "tests/test_routed_global_discovery.py": {
+      "git_blob": "f6cae79575cf23728faf12758cddee3d45836793",
+      "sha256_lf": "99123961a2f1b461d5bac175941055d703940abd82836420035a2876ae0306c4"
+    }
+  },
+  "wheel_source_line_ending_alignments": 996
+}

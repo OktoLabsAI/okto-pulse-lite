@@ -1,0 +1,10 @@
+{
+  "review": "delivery",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_delivery_readiness_contracts.py",
+    "upstream/core/tests/test_delivery_readiness_gates.py",
+    "upstream/core/tests/test_delivery_readiness_paging.py",
+    "upstream/core/tests/test_persisted_delivery_readiness.py"
+  ]
+}

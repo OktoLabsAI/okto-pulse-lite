@@ -1,0 +1,628 @@
+{
+  "scope": "Count active Spec coverage exceptions from the effective gate results.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control_commit": "0805a14b2dc5fe38d0123d8016735a90c8c8d1dc",
+  "wheel_comparison": {
+    "before": {
+      "installed": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "89133dfd43bc0f9d742c0a89b539425b9209c1fc26a96dab4d360a18fa3d5bd4",
+        "wheel_sha256": "851578ed3d7a33b9d5e35982ffff547731452606e0444cf0bccb1a5cab233908",
+        "installed_member_count": 1486
+      },
+      "path": "D:/tmp/r5-tour-a62-13eb/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "after": {
+      "installed": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "dd8b15ca2d5561d846c1d5bdc498980404fe6c58b159da1101a3450acb5ad4dc",
+        "wheel_sha256": "c5e5bc3d3159961ddafc1abe4a09b278dd4038dedc8bfc016711da52f56c01d6",
+        "installed_member_count": 1486
+      },
+      "path": "D:/tmp/r5-planning-exception-0805/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "changed_members": [
+      "core/services/spec_planning_readiness.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "candidate_source_blob": "695bb9b7d26764f50e1b0f0841e7708dfd0da1fd"
+  },
+  "native_tests": {
+    "before": {
+      "passed": 2,
+      "failure": 1,
+      "junit": {
+        "path": "D:/tmp/r5-planning-exception-0805/red.xml",
+        "sha256": "54668c1e883554220e383298ede4aa99160fad14f59a0b32bc8ada96c7926b19"
+      }
+    },
+    "core": {
+      "passed": 73,
+      "junit": {
+        "path": "D:/tmp/r5-planning-exception-0805/core.xml",
+        "sha256": "f15ab103be11413ca4cf0f3f35f848e9197b2c230086aee796b9acc38574acaf"
+      }
+    },
+    "transport": {
+      "passed": 78,
+      "junit": {
+        "path": "D:/tmp/r5-planning-exception-0805/transport.xml",
+        "sha256": "50efc7249d8466ca63dfbc61e02b51889f7140fc04f2e77c501bbad5befddd07"
+      }
+    }
+  },
+  "installed": {
+    "control": {
+      "spec_override_only": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      },
+      "overlapping_override": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": true,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      },
+      "after_restart": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": true,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      },
+      "board_policy_restored": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      }
+    },
+    "candidate": {
+      "spec_override_only": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      },
+      "overlapping_override": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": true,
+          "exception_count": 0,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      },
+      "after_restart": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": true,
+          "exception_count": 0,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_board_policy"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      },
+      "board_policy_restored": {
+        "edited": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        },
+        "control": {
+          "scope_version": 2,
+          "scope_edition": 1,
+          "spec_override": true,
+          "board_policy": false,
+          "exception_count": 1,
+          "gate_results": {
+            "acceptance_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ],
+            "test_card_coverage": [
+              "ready",
+              "off",
+              "off",
+              [
+                "disabled_by_spec_exception"
+              ]
+            ]
+          },
+          "mcp_exception_count": null,
+          "mcp_unavailable_components": {
+            "policy_compliance": [
+              "read_access_required"
+            ]
+          }
+        }
+      }
+    },
+    "replay": {
+      "path": "D:/tmp/r5-planning-exception-0805/replay-existing.py",
+      "sha256": "21365c205e20cf927b2cdd79c526b9303a30e722f09713323e80204a942b8949"
+    },
+    "mcp_scope": "Authenticated pulse_next agreed with both REST coverage gate decisions. Policy Compliance was withheld by the fixture agent's read policy, so its aggregate exception count was unavailable."
+  },
+  "browser": {
+    "board_policy_count_visible": false,
+    "observed": {
+      "boardOff": {
+        "reason": "disabled by board policy",
+        "visible_exceptions": 0
+      },
+      "specOff": {
+        "reason": "disabled by spec exception",
+        "visible_exceptions": 1
+      },
+      "restored": {
+        "reason": "disabled by board policy",
+        "visible_exceptions": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-planning-exception-precedence/board-policy.png",
+        "sha256": "4bfa2739ae8191a597e2716af68c27c3a0d34c2a07cc25b80b01a409866e4fe8"
+      },
+      {
+        "path": "output/playwright/r5-planning-exception-precedence/spec-exception.png",
+        "sha256": "122de14c0b442ae8057100f510176cb4a2e833931b7f6d8d8920868a8f23f6a9"
+      }
+    ],
+    "partial_initial_log": {
+      "path": "D:/tmp/r5-planning-exception-0805/browser-flow.log",
+      "sha256": "9eb39801860f06451fcae9efa06b7aa9129f4419ef30f3e122a1d38e0b7768cf"
+    },
+    "final_log": {
+      "path": "D:/tmp/r5-planning-exception-0805/browser-complete.log",
+      "sha256": "2699ff5a15ed375bf456b5197a0ee0da6c9c3fad07539cf2478059100f4d7301"
+    }
+  },
+  "acceptance": {
+    "A03": "PARTIAL",
+    "A04": "PARTIAL",
+    "A16": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

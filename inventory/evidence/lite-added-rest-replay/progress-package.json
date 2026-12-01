@@ -1,0 +1,16 @@
+{
+  "wheel": {
+    "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+  },
+  "source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+  "node_id": "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+  "loaded_modules": {
+    "pulse_lite.api.scope_progress": "pulse_lite/api/scope_progress.py",
+    "core.application.lite_scope_progress": "core/application/lite_scope_progress.py",
+    "core": "core/__init__.py",
+    "pulse_lite": "pulse_lite/__init__.py"
+  },
+  "exit": 0,
+  "original_stores_used": false
+}

@@ -1,0 +1,24 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "marker_expression": "not e2e and not stress",
+  "selectors": [
+    "tests/test_native_br_verification_reuse.py::test_blocking_condition_reuses_one_test_card_and_authenticated_run",
+    "tests/test_native_verification_applicability.py::test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition",
+    "tests/test_native_verification_context.py::test_inherited_br_promoted_ir_and_partial_work_remain_distinct",
+    "tests/test_r05b_community_adapters.py::test_ts_2b099962_deferred_adapters_not_physically_moved",
+    "tests/test_r08c_worker_registry.py::test_r08c_worker_boundary_real_core_and_community_trees_pass",
+    "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc25_instrumentation_samples_and_parity",
+    "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc26_overload_and_resource_isolation",
+    "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc27_safe_diagnostics",
+    "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init",
+    "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed",
+    "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
+    "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation",
+    "tests/test_ska_permission_lineage_adapter.py::test_ska_tests_import_core_from_the_active_sibling_checkout",
+    "tests/test_skb3_semantic_guideline_persistence.py::test_canonical_resource_agent_journey_reassesses_same_edition_subject",
+    "tests/test_spec_takedown_ts17_ts27.py::test_ts21_second_serve_instance_fails_before_worker_or_queue_touch"
+  ]
+}

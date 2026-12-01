@@ -1,0 +1,47 @@
+{
+  "module": "src/core/services/delivery_readiness_lifecycle.py",
+  "module_sha256": "9eeca196f58a736ca95b10fbc0d496a62e1287a07bb717b5f8377e1fa5e3e99c",
+  "cases": {
+    "native_blocker": {
+      "status": "blocked",
+      "codes": [
+        "cards_incomplete"
+      ],
+      "store_reads": 0,
+      "progress_checks": 0,
+      "traceability_reads": 0
+    },
+    "no_store": {
+      "status": "allowed",
+      "codes": [],
+      "store_reads": 1,
+      "progress_checks": 0,
+      "traceability_reads": 1
+    },
+    "spec_progress_blocker": {
+      "status": "blocked",
+      "codes": [
+        "scope_progress_incomplete"
+      ],
+      "store_reads": 1,
+      "progress_checks": 1,
+      "traceability_reads": 0
+    },
+    "spec_progress_pass": {
+      "status": "allowed",
+      "codes": [],
+      "store_reads": 1,
+      "progress_checks": 1,
+      "traceability_reads": 1
+    },
+    "card_progress_blocker": {
+      "status": "blocked",
+      "codes": [
+        "scope_progress_incomplete"
+      ],
+      "store_reads": 1,
+      "progress_checks": 1,
+      "traceability_reads": 0
+    }
+  }
+}

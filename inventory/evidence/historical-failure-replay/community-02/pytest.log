@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+
+tests/test_native_br_verification_reuse.py::test_blocking_condition_reuses_one_test_card_and_authenticated_run[direct-native_schema] PASSED [  6%]
+tests/test_native_br_verification_reuse.py::test_blocking_condition_reuses_one_test_card_and_authenticated_run[derived-native_schema] PASSED [ 12%]
+tests/test_native_verification_applicability.py::test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition[native_schema] PASSED [ 18%]
+tests/test_native_verification_context.py::test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema] PASSED [ 25%]
+tests/test_r05b_community_adapters.py::test_ts_2b099962_deferred_adapters_not_physically_moved PASSED [ 31%]
+tests/test_r08c_worker_registry.py::test_r08c_worker_boundary_real_core_and_community_trees_pass PASSED [ 37%]
+tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc25_instrumentation_samples_and_parity PASSED [ 43%]
+tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc26_overload_and_resource_isolation PASSED [ 50%]
+tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc27_safe_diagnostics PASSED [ 56%]
+tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init PASSED [ 62%]
+tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed PASSED [ 68%]
+tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump PASSED [ 75%]
+tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation[native_schema] PASSED [ 81%]
+tests/test_ska_permission_lineage_adapter.py::test_ska_tests_import_core_from_the_active_sibling_checkout PASSED [ 87%]
+tests/test_skb3_semantic_guideline_persistence.py::test_canonical_resource_agent_journey_reassesses_same_edition_subject PASSED [ 93%]
+tests/test_spec_takedown_ts17_ts27.py::test_ts21_second_serve_instance_fails_before_worker_or_queue_touch PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+  It will be compatible before version 2.0.0.
+    from authlib.jose import JsonWebKey, JsonWebToken
+
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+    from ._compat import httpx2
+
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\replay\community-02\junit.xml -
+================= 16 passed, 3 warnings in 235.94s (0:03:55) ==================

@@ -1,0 +1,1927 @@
+{
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_source_sha256": {
+    "core/domain/sdlc_registry.py": "a2c79486bbc0e41aec81c4744c7b8fd00823d7f7287802e012c504c52c5ef2ed",
+    "core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e"
+  },
+  "candidate_source_sha256": {
+    "core/domain/sdlc_registry.py": "de76c71233a1229bd071c17697c28b4d7d2ad2adb275d36f572bc7e339bfad1f",
+    "core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e"
+  },
+  "states": {
+    "story": [
+      "draft",
+      "triage",
+      "ready",
+      "converted"
+    ],
+    "ideation": [
+      "draft",
+      "review",
+      "approved",
+      "evaluating",
+      "done",
+      "cancelled"
+    ],
+    "refinement": [
+      "draft",
+      "review",
+      "approved",
+      "done",
+      "cancelled"
+    ],
+    "spec": [
+      "draft",
+      "review",
+      "approved",
+      "validated",
+      "in_progress",
+      "done",
+      "cancelled"
+    ],
+    "card": [
+      "not_started",
+      "started",
+      "in_progress",
+      "validation",
+      "rejected",
+      "on_hold",
+      "done",
+      "cancelled"
+    ],
+    "test_scenario": [
+      "draft",
+      "ready",
+      "automated",
+      "passed",
+      "failed"
+    ]
+  },
+  "transition_counts": {
+    "retained": 78,
+    "added": 6,
+    "total": 84
+  },
+  "pinned_gate_counts": {
+    "cancellation_reason": 16,
+    "completion": 1,
+    "completion_rejection": 1,
+    "coverage_and_tasks": 1,
+    "execution_readiness": 1,
+    "ideation_done": 1,
+    "legacy_migration_return": 1,
+    "none": 27,
+    "refinement_done": 1,
+    "refinement_scope": 1,
+    "reopen": 9,
+    "resume": 1,
+    "rework_handoff": 1,
+    "spec_evaluation": 1,
+    "spec_validation": 1,
+    "task_validation": 2,
+    "test_rework": 1,
+    "test_scenario_progression": 8,
+    "unlock_content": 3
+  },
+  "candidate_gate_counts": {
+    "cancellation_reason": 16,
+    "completion": 1,
+    "completion_rejection": 1,
+    "coverage_and_tasks": 1,
+    "execution_readiness": 1,
+    "ideation_done": 1,
+    "legacy_migration_return": 1,
+    "none": 29,
+    "refinement_done": 2,
+    "refinement_scope": 1,
+    "reopen": 9,
+    "resume": 1,
+    "rework_handoff": 1,
+    "spec_evaluation": 3,
+    "spec_validation": 2,
+    "task_validation": 2,
+    "test_rework": 1,
+    "test_scenario_progression": 8,
+    "unlock_content": 3
+  },
+  "pinned_transitions": {
+    "story:draft->triage": {
+      "to_status": "triage",
+      "label": "Triage",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "story:draft->ready": {
+      "to_status": "ready",
+      "label": "Ready",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "story:triage->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "story:triage->ready": {
+      "to_status": "ready",
+      "label": "Ready",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "story:ready->triage": {
+      "to_status": "triage",
+      "label": "Triage",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:draft->review": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:draft->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:review->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:review->approved": {
+      "to_status": "approved",
+      "label": "Approved",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:review->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:approved->review": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:approved->evaluating": {
+      "to_status": "evaluating",
+      "label": "Evaluating",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:approved->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:evaluating->approved": {
+      "to_status": "approved",
+      "label": "Approved",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:evaluating->done": {
+      "to_status": "done",
+      "label": "Done",
+      "gate": "ideation_done",
+      "preconditions": [
+        "ambiguity_gate_ready",
+        "resource_gate_ready"
+      ],
+      "capabilities": [
+        "complete"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "ambiguity_assessment_missing",
+        "ambiguity_assessment_stale",
+        "ambiguity_score_exceeds_threshold",
+        "resource_gate_blocked",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "ideation:evaluating->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:done->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "version_bumped",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "ideation:cancelled->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "cancellation_cleared",
+        "version_bumped",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:draft->review": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "refinement_scope",
+      "preconditions": [
+        "in_scope_present"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "refinement_scope_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:draft->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:review->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:review->approved": {
+      "to_status": "approved",
+      "label": "Approved",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:review->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:approved->review": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:approved->done": {
+      "to_status": "done",
+      "label": "Done",
+      "gate": "refinement_done",
+      "preconditions": [
+        "ambiguity_gate_ready",
+        "resource_gate_ready",
+        "cognitive_gate_ready"
+      ],
+      "capabilities": [
+        "complete"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "ambiguity_assessment_missing",
+        "ambiguity_assessment_stale",
+        "ambiguity_score_exceeds_threshold",
+        "resource_gate_blocked",
+        "cognitive_gate_blocked",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "refinement:approved->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:done->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "version_bumped",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "refinement:cancelled->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "cancellation_cleared",
+        "version_bumped",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:draft->review": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:draft->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:review->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:review->approved": {
+      "to_status": "approved",
+      "label": "Approved",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:review->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:approved->review": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:approved->validated": {
+      "to_status": "validated",
+      "label": "Validated",
+      "gate": "spec_validation",
+      "preconditions": [
+        "spec_validation_ready"
+      ],
+      "capabilities": [
+        "validate"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "spec_validation_required",
+        "spec_checklist_gate_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "spec:approved->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "unlock_content",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:approved->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:validated->approved": {
+      "to_status": "approved",
+      "label": "Approved",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:validated->in_progress": {
+      "to_status": "in_progress",
+      "label": "In Progress",
+      "gate": "spec_evaluation",
+      "preconditions": [
+        "spec_evaluation_ready",
+        "spec_dependencies_ready"
+      ],
+      "capabilities": [
+        "start"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "spec_evaluation_required",
+        "spec_dependencies_incomplete",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:validated->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "unlock_content",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:validated->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:in_progress->validated": {
+      "to_status": "validated",
+      "label": "Validated",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:in_progress->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "unlock_content",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:in_progress->done": {
+      "to_status": "done",
+      "label": "Done",
+      "gate": "coverage_and_tasks",
+      "preconditions": [
+        "spec_gate_matrix_ready",
+        "all_cards_terminal",
+        "resource_gate_ready",
+        "cognitive_gate_ready"
+      ],
+      "capabilities": [
+        "complete"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "coverage_incomplete",
+        "cards_incomplete",
+        "resource_gate_blocked",
+        "cognitive_gate_blocked",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:in_progress->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:done->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "version_bumped",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "spec:cancelled->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "edition_bumped",
+        "current_validations_cleared",
+        "cancellation_cleared",
+        "version_bumped",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:not_started->in_progress": {
+      "to_status": "in_progress",
+      "label": "In Progress",
+      "gate": "execution_readiness",
+      "preconditions": [
+        "spec_dependencies_ready"
+      ],
+      "capabilities": [
+        "execute"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "spec_dependencies_incomplete",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:not_started->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:in_progress->not_started:normal": {
+      "to_status": "not_started",
+      "label": "Not Started",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [
+        "normal"
+      ],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:in_progress->not_started:test,bug": {
+      "to_status": "not_started",
+      "label": "Not Started",
+      "gate": "legacy_migration_return",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "card_legacy_return_not_eligible",
+        "transition_not_allowed"
+      ],
+      "card_types": [
+        "test",
+        "bug"
+      ],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:in_progress->validation": {
+      "to_status": "validation",
+      "label": "Validation",
+      "gate": "task_validation",
+      "preconditions": [],
+      "capabilities": [
+        "validate"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:in_progress->done": {
+      "to_status": "done",
+      "label": "Done",
+      "gate": "completion",
+      "preconditions": [
+        "completion_ready",
+        "cognitive_gate_ready"
+      ],
+      "capabilities": [
+        "complete"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "task_validation_required",
+        "test_scenarios_pending",
+        "cognitive_gate_blocked",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "card:in_progress->on_hold": {
+      "to_status": "on_hold",
+      "label": "On Hold",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [
+        "pause"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:in_progress->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:validation->in_progress:test": {
+      "to_status": "in_progress",
+      "label": "In Progress",
+      "gate": "test_rework",
+      "preconditions": [
+        "spec_dependencies_ready"
+      ],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "spec_dependencies_incomplete",
+        "transition_not_allowed"
+      ],
+      "card_types": [
+        "test"
+      ],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:validation->rejected:normal,bug": {
+      "to_status": "rejected",
+      "label": "Rejected",
+      "gate": "completion_rejection",
+      "preconditions": [
+        "sealed_rejection_cause"
+      ],
+      "capabilities": [
+        "record_consequence"
+      ],
+      "effects": [
+        "status_changed",
+        "rejection_cause_sealed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "task_validation_failed",
+        "completion_gate_blocked",
+        "transition_not_allowed"
+      ],
+      "card_types": [
+        "normal",
+        "bug"
+      ],
+      "policy_compliance": false,
+      "visibility": "internal"
+    },
+    "card:validation->done": {
+      "to_status": "done",
+      "label": "Done",
+      "gate": "task_validation",
+      "preconditions": [
+        "task_validation_approved_or_disabled",
+        "completion_ready",
+        "cognitive_gate_ready"
+      ],
+      "capabilities": [
+        "complete"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "task_validation_required",
+        "test_scenarios_pending",
+        "cognitive_gate_blocked",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "card:validation->on_hold": {
+      "to_status": "on_hold",
+      "label": "On Hold",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [
+        "pause"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:validation->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:on_hold->in_progress": {
+      "to_status": "in_progress",
+      "label": "In Progress",
+      "gate": "resume",
+      "preconditions": [
+        "spec_dependencies_ready"
+      ],
+      "capabilities": [
+        "resume"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "spec_dependencies_incomplete",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:on_hold->cancelled": {
+      "to_status": "cancelled",
+      "label": "Cancelled",
+      "gate": "cancellation_reason",
+      "preconditions": [
+        "non_empty_cancellation_reason"
+      ],
+      "capabilities": [
+        "cancel"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_recorded",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "cancellation_reason_required",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:done->in_progress": {
+      "to_status": "in_progress",
+      "label": "In Progress",
+      "gate": "reopen",
+      "preconditions": [
+        "spec_dependencies_ready"
+      ],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "spec_dependencies_incomplete",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:rejected->in_progress:normal,bug": {
+      "to_status": "in_progress",
+      "label": "In Progress",
+      "gate": "rework_handoff",
+      "preconditions": [
+        "current_rejection_cause_present",
+        "spec_dependencies_ready"
+      ],
+      "capabilities": [
+        "rework"
+      ],
+      "effects": [
+        "status_changed",
+        "current_rejection_cleared",
+        "rework_started",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "current_rejection_cause_missing",
+        "spec_dependencies_incomplete",
+        "transition_not_allowed"
+      ],
+      "card_types": [
+        "normal",
+        "bug"
+      ],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "card:cancelled->not_started": {
+      "to_status": "not_started",
+      "label": "Not Started",
+      "gate": "reopen",
+      "preconditions": [],
+      "capabilities": [
+        "reopen"
+      ],
+      "effects": [
+        "status_changed",
+        "cancellation_cleared",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "test_scenario:draft->ready": {
+      "to_status": "ready",
+      "label": "Ready",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "test_scenario:draft->automated": {
+      "to_status": "automated",
+      "label": "Automated",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:draft->passed": {
+      "to_status": "passed",
+      "label": "Passed",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:draft->failed": {
+      "to_status": "failed",
+      "label": "Failed",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:ready->draft": {
+      "to_status": "draft",
+      "label": "Draft",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "test_scenario:ready->automated": {
+      "to_status": "automated",
+      "label": "Automated",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:ready->passed": {
+      "to_status": "passed",
+      "label": "Passed",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:ready->failed": {
+      "to_status": "failed",
+      "label": "Failed",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:automated->ready": {
+      "to_status": "ready",
+      "label": "Ready",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "test_scenario:automated->passed": {
+      "to_status": "passed",
+      "label": "Passed",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:failed->ready": {
+      "to_status": "ready",
+      "label": "Ready",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    },
+    "test_scenario:failed->passed": {
+      "to_status": "passed",
+      "label": "Passed",
+      "gate": "test_scenario_progression",
+      "preconditions": [
+        "authenticated_test_evidence"
+      ],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "evidence_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": true,
+      "visibility": "public"
+    },
+    "test_scenario:passed->ready": {
+      "to_status": "ready",
+      "label": "Ready",
+      "gate": "none",
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "card_types": [],
+      "policy_compliance": false,
+      "visibility": "public"
+    }
+  },
+  "lite_additions": {
+    "ideation:draft->evaluating": {
+      "authority": "M03",
+      "baseline_template": "ideation:approved->evaluating",
+      "contract": {
+        "to_status": "evaluating",
+        "label": "Evaluating",
+        "gate": "none",
+        "preconditions": [],
+        "capabilities": [],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "transition_not_allowed"
+        ],
+        "card_types": [],
+        "policy_compliance": false,
+        "visibility": "public"
+      }
+    },
+    "ideation:evaluating->draft": {
+      "authority": "M03",
+      "baseline_template": "ideation:review->draft",
+      "contract": {
+        "to_status": "draft",
+        "label": "Draft",
+        "gate": "none",
+        "preconditions": [],
+        "capabilities": [],
+        "effects": [
+          "status_changed",
+          "edition_bumped",
+          "current_validations_cleared",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "transition_not_allowed"
+        ],
+        "card_types": [],
+        "policy_compliance": false,
+        "visibility": "public"
+      }
+    },
+    "refinement:review->done": {
+      "authority": "M03/M04/R01",
+      "baseline_template": "refinement:approved->done",
+      "contract": {
+        "to_status": "done",
+        "label": "Done",
+        "gate": "refinement_done",
+        "preconditions": [
+          "ambiguity_gate_ready",
+          "resource_gate_ready",
+          "cognitive_gate_ready"
+        ],
+        "capabilities": [
+          "complete"
+        ],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "ambiguity_assessment_missing",
+          "ambiguity_assessment_stale",
+          "ambiguity_score_exceeds_threshold",
+          "resource_gate_blocked",
+          "cognitive_gate_blocked",
+          "transition_not_allowed"
+        ],
+        "card_types": [],
+        "policy_compliance": true,
+        "visibility": "public"
+      }
+    },
+    "spec:review->validated": {
+      "authority": "M03/M04/M08/R01",
+      "baseline_template": "spec:approved->validated",
+      "contract": {
+        "to_status": "validated",
+        "label": "Validated",
+        "gate": "spec_validation",
+        "preconditions": [
+          "spec_validation_ready"
+        ],
+        "capabilities": [
+          "validate"
+        ],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "spec_validation_required",
+          "spec_checklist_gate_required",
+          "transition_not_allowed"
+        ],
+        "card_types": [],
+        "policy_compliance": true,
+        "visibility": "public"
+      }
+    },
+    "spec:review->in_progress": {
+      "authority": "M03/M04/M08/R01",
+      "baseline_template": "spec:validated->in_progress",
+      "contract": {
+        "to_status": "in_progress",
+        "label": "In Progress",
+        "gate": "spec_evaluation",
+        "preconditions": [
+          "spec_evaluation_ready",
+          "spec_dependencies_ready"
+        ],
+        "capabilities": [
+          "start"
+        ],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "spec_evaluation_required",
+          "spec_dependencies_incomplete",
+          "transition_not_allowed"
+        ],
+        "card_types": [],
+        "policy_compliance": false,
+        "visibility": "public"
+      }
+    },
+    "spec:done->in_progress": {
+      "authority": "M03",
+      "baseline_template": "spec:validated->in_progress",
+      "contract": {
+        "to_status": "in_progress",
+        "label": "In Progress",
+        "gate": "spec_evaluation",
+        "preconditions": [
+          "spec_evaluation_ready",
+          "spec_dependencies_ready"
+        ],
+        "capabilities": [
+          "start",
+          "reopen"
+        ],
+        "effects": [
+          "status_changed",
+          "activity_logged"
+        ],
+        "reason_codes": [
+          "spec_evaluation_required",
+          "spec_dependencies_incomplete",
+          "transition_not_allowed"
+        ],
+        "card_types": [],
+        "policy_compliance": false,
+        "visibility": "public"
+      }
+    }
+  }
+}

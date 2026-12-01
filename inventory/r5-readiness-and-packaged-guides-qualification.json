@@ -221,7 +221,8 @@
         "+An omitted `reviewer_separation_mode` uses `warn` with `source=\"board_default\"`. A stored `enforce` resolves to `warn` with `source=\"legacy_board_settings\"`. Admitted `off` and `warn` decisions retain their conflicts and source for audit."
       ],
       "native_uri": "okto-pulse://reference/errors",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Describe the advisory default and legacy resolution. Keep policy and attribution integrity failures explicit and keep the Board transaction fence."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md": {
       "authority": "M03/M08/R02",
@@ -244,7 +245,8 @@
         "+  modes. Assessment history records the submitting actor."
       ],
       "native_uri": "okto-pulse://reference/policy-compliance",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Allow author and assessor to be the same actor while preserving confidence admission, actor history and the response identity boundary."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md": {
       "authority": "M08/R02",
@@ -261,7 +263,8 @@
         "+  reported blocker."
       ],
       "native_uri": "okto-pulse://reference/projection-profiles",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Keep typed outcomes and address the reported blocker before retrying, with the formal independence step removed."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": {
       "authority": "M03/M04/M08/R01/A1-06",
@@ -301,7 +304,8 @@
         "+The board's reviewer policy is resolved before a task-validation mutation. Full task context compares the caller with the card creator, assignee, and executor. The append-only validation records that decision. `warn` flags conflicts and `off` records them without a warning. An omitted setting uses `warn` with `source=\"board_default\"`. A stored `enforce` resolves to `warn` with `source=\"legacy_board_settings\"`. Invalid policy values and malformed executor history are refused."
       ],
       "native_uri": "okto-pulse://reference/spec_gates",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Keep the Task Validation Gate, full context and append-only attribution while resolving a stored enforce setting to advisory warn."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md": {
       "authority": "M08/R02",
@@ -324,7 +328,8 @@
         "+Invalid policy values are refused without conversion."
       ],
       "native_uri": "okto-pulse://reference/tool-docs/board",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Document the advisory default for newly materialized Board settings, explicit off, legacy compatibility and invalid input rejection."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md": {
       "authority": "M08/R02",
@@ -344,7 +349,8 @@
         "+proof and inspection must pass. Results"
       ],
       "native_uri": "okto-pulse://reference/tool-docs/code-traceability",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Keep author and executor attribution and the requirement for both current proof and inspection under the advisory reviewer policy."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md": {
       "authority": "M08/R02",
@@ -372,7 +378,8 @@
         "+    the effective policy, warning, conflicts and source."
       ],
       "native_uri": "okto-pulse://reference/tool-docs/misc",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Keep context and attribution outputs and refusal on malformed policy or history while documenting same-actor validation."
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": {
       "authority": "M03/M04/M08/R01/A1-06",
@@ -441,7 +448,8 @@
         "+New boards and default-board template versions default to `warn`. A board without a stored setting uses `warn` with `source=\"board_default\"`. Invalid policy values and malformed executor history are refused. The Lite example board explicitly selects `off`."
       ],
       "native_uri": "okto-pulse://workflows/cards",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Keep preflight, reauthorization, freshness, validation and replay. Allow the implementor to submit validation and preserve recorded conflicts."
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md": {
       "authority": "M08/R02",
@@ -456,7 +464,8 @@
         "+| Validate/complete | Full gate context, current evidence/head/binding and reviewer attribution | Submit the type-specific gate; re-read status and blockers | An accepted submission is not automatically an approved delivery |"
       ],
       "native_uri": "okto-pulse://workflows/preflight",
-      "installed_loader_matches": true
+      "installed_loader_matches": true,
+      "authorized_delta": "Keep full gate context, current evidence and reviewer attribution during completion. Remove the mandatory independent reviewer from the checklist."
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md": {
       "authority": "M03/M04/M08/R01/A1-06",
@@ -2266,6 +2275,54 @@
         ]
       },
       "authority": "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13"
+    },
+    "files:community:frontend/src/components/board/reviewerSeparationSettings.ts": {
+      "candidate_path": "frontend/src/components/board/reviewerSeparationSettings.ts",
+      "authority": "M08/R02",
+      "baseline_blob": "7256399e23e899ecbcd7fc0c76d56e82457c5a5c",
+      "candidate_blob": "e8af5e3b0b8d0f95da914ccfb85a24d659415911",
+      "authorized_delta": "Offer off and warn, render legacy enforce as warn and continue to reject unknown values in both retained Board settings forms.",
+      "evidence": "inventory/evidence/retained-fixture-deltas/reviewer-frontend.xml"
+    },
+    "files:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py": {
+      "candidate_path": "src/core/domain/guideline_semantic_assessment.py",
+      "authority": "M03/M08/R02",
+      "baseline_blob": "9a3c92953acbdab817183893226345d064db305b",
+      "candidate_blob": "58f8403182e4ea2fc4ce1b906dcfbbe6e0d04c11",
+      "authorized_delta": "Apply the existing confidence threshold before issuing evidence. Admit the author as assessor while retaining native attribution and result persistence.",
+      "evidence": "inventory/evidence/retained-fixture-deltas/reviewer-core.xml"
+    },
+    "files:core:tests/test_board_governance_observability.py": {
+      "candidate_path": "upstream/core/tests/test_board_governance_observability.py",
+      "authority": "M08/R02",
+      "baseline_blob": "f49577f10ee1195cdb99784a34ca84f8d510c704",
+      "candidate_blob": "4825d274acc6f6ea2203edff5389e7a124840e66",
+      "authorized_delta": "Keep the full governance audit assertion and trigger it with the retained critical-context control now that self-answer admission is unconditional.",
+      "evidence": "inventory/evidence/retained-fixture-deltas/reviewer-core.xml"
+    },
+    "files:core:tests/test_sdlc_sprint_authority_v2.py": {
+      "candidate_path": "upstream/core/tests/test_sdlc_sprint_authority_v2.py",
+      "authority": "M08/R02",
+      "baseline_blob": "3e877ca1b8a9ef3a9db0e58af3f0e5bc6bd777a6",
+      "candidate_blob": "990fb8ba3e3c83026dfcc52618abf1eb7f119f7f",
+      "authorized_delta": "Retain attribution conflict and source assertions, and check how omitted and legacy enforce modes resolve under the advisory policy.",
+      "evidence": "inventory/evidence/retained-fixture-deltas/reviewer-core.xml"
+    },
+    "files:core:tests/test_native_semantic_admission.py": {
+      "candidate_path": "upstream/core/tests/test_native_semantic_admission.py",
+      "authority": "M03/M08/R02",
+      "baseline_blob": "55d38106c74c57d8b033a249bb6a041f9faa8318",
+      "candidate_blob": "904a7c2ec9b053fc1d7920ee5791f3cdb18cb7dd",
+      "authorized_delta": "Retain the original enforcement, assessor and confidence combinations. Expect admission at threshold for the same assessor.",
+      "evidence": "inventory/evidence/retained-fixture-deltas/reviewer-core.xml"
+    },
+    "files:community:tests/test_native_semantic_admission.py": {
+      "candidate_path": "tests/test_native_semantic_admission.py",
+      "authority": "M03/M08/R02",
+      "baseline_blob": "8ab2f0d4742d09aff6674bb2c179f84f0ce8c35c",
+      "candidate_blob": "ccfa6854432cd875204c4920f0c4f3d53e10b716",
+      "authorized_delta": "Cover same and distinct assessors just below and at the threshold. Preserve the no-write assertions on refusal and assert exact replay and persisted attribution on admission.",
+      "evidence": "inventory/evidence/retained-fixture-deltas/reviewer-community.xml"
     }
   },
   "operator_installed_case": {
@@ -2346,5 +2403,69 @@
       "files": 1,
       "test_baseline": 1
     }
+  },
+  "reviewer_guide_recheck": {
+    "files": 9,
+    "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "checks": [
+      "Both Git blobs and the file authority match the pinned comparison.",
+      "Every final wheel guide member has the same bytes as the Git source after newline normalization and the same payload hash as the installed native loader."
+    ],
+    "behavior_reference": "inventory/r5-board-qa-policy-verification.json",
+    "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "replays": [
+      {
+        "runner": "pytest",
+        "passed": 51,
+        "files": {
+          "tests/test_lite_reviewer_attribution.py": "d73dbfa6c12cc3988cf253e9cd9568f714e65cdd",
+          "upstream/core/tests/test_task_reviewer_separation.py": "f2319bf5c668a3b825a43691174b8557e9fd07f0"
+        },
+        "junit": {
+          "path": "inventory/evidence/retained-fixture-deltas/reviewer-only.xml",
+          "sha256": "0086b9668a5cd27d59e15624b5f7a3b7fcfecd277e77fc7d198e7022b50ff27d"
+        },
+        "original_junit_sha256": "0f782e1b40954ad5e79304e657845b3dbfa7fa0f046296c649cf60b2be3e3ed0"
+      },
+      {
+        "runner": "vitest",
+        "passed": 87,
+        "files": {
+          "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "1e104b5f5b29c823d53edca9d312d90b00adf793",
+          "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": "4b80bf7ea08ca9129431e84fc8f538f8c67ab307"
+        },
+        "junit": {
+          "path": "inventory/evidence/retained-fixture-deltas/reviewer-frontend.xml",
+          "sha256": "6eecddaaa306455ac5174c50010bdec5d60c2a72b5282a9fc7a16dfa4b5e802b"
+        },
+        "original_junit_sha256": "820ecc7953287c789f4e8a9926a78aeaa01a0fb97bef2b5be412435513085d32"
+      },
+      {
+        "runner": "pytest",
+        "passed": 24,
+        "files": {
+          "upstream/core/tests/test_board_governance_observability.py": "4825d274acc6f6ea2203edff5389e7a124840e66",
+          "upstream/core/tests/test_sdlc_sprint_authority_v2.py": "990fb8ba3e3c83026dfcc52618abf1eb7f119f7f",
+          "upstream/core/tests/test_native_semantic_admission.py": "904a7c2ec9b053fc1d7920ee5791f3cdb18cb7dd"
+        },
+        "junit": {
+          "path": "inventory/evidence/retained-fixture-deltas/reviewer-core.xml",
+          "sha256": "646e1147f3c27679a6a6469e81a845c03e6b8cb759b84f31eef5f9780cb682f3"
+        },
+        "original_junit_sha256": "1b48fb79605c8cf41ce84a140ba65d2fda8ee4c712ecd3032ca060b82ea0196b"
+      },
+      {
+        "runner": "pytest",
+        "passed": 14,
+        "files": {
+          "tests/test_native_semantic_admission.py": "ccfa6854432cd875204c4920f0c4f3d53e10b716"
+        },
+        "junit": {
+          "path": "inventory/evidence/retained-fixture-deltas/reviewer-community.xml",
+          "sha256": "b44e97cf3a2b579133efd57603d3a3233c2c45f6d5d65b59a75390d6e15ea393"
+        },
+        "original_junit_sha256": "31c841d54a35e1d9494373011202b6409a037f2ab832004ff5d30866355ca748"
+      }
+    ]
   }
 }

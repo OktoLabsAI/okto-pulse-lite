@@ -1,0 +1,118 @@
+{
+  "route": "POST /api/v1/kg/boards/{board_id}/exploration/analytics",
+  "simulated_elapsed_seconds": 0.25,
+  "before_edit": {
+    "edited": {
+      "http_status": 200,
+      "complete": true,
+      "nodes": 0
+    },
+    "control": {
+      "http_status": 200,
+      "complete": true,
+      "nodes": 0
+    }
+  },
+  "after_edit": {
+    "edited": {
+      "http_status": 500,
+      "problem": "graph_query_timeout"
+    },
+    "control": {
+      "http_status": 200,
+      "complete": true,
+      "nodes": 0
+    },
+    "control_lower_request": {
+      "http_status": 500,
+      "problem": "graph_query_timeout"
+    }
+  },
+  "invalid_zero_budget_http_status": 422,
+  "persisted_settings_after_restart_ms": {
+    "edited": 100,
+    "control": 1200
+  },
+  "queries_after_restart": {
+    "edited": {
+      "http_status": 500,
+      "problem": "graph_query_timeout"
+    },
+    "control": {
+      "http_status": 200,
+      "complete": true,
+      "nodes": 0
+    },
+    "control_lower_request": {
+      "http_status": 500,
+      "problem": "graph_query_timeout"
+    }
+  },
+  "after_restoring_longer_deadline": {
+    "http_status": 200,
+    "complete": true,
+    "nodes": 0
+  },
+  "authority": [
+    "A16",
+    "A17"
+  ],
+  "wheel_source_commit": "4bcce671f8d82641c916da18c640fe469485159d",
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "56057998af75dac3f0ac2c020a9e0207880de28b4255646069b492a3a44c3f58",
+    "wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+    "installed_member_count": 1486
+  },
+  "scope": "Loopback REST and the installed Grafx Analytics adapter, using two disposable Board stores and a deterministic deadline clock.",
+  "server_logs": {
+    "D:\\tmp\\r5qa-5ff971bc\\acceptance-gate-audit\\live-timeout\\serve-1.log": "4c730303d7c4dd21a08a4606f083d5e17ac86c50451997e50aab3971b1a25ca4",
+    "D:\\tmp\\r5qa-5ff971bc\\acceptance-gate-audit\\live-timeout\\serve-2.log": "3f956306c1dcf9cc5932ea0d4e5549065c36d4c6fdb69e8e662d9f9e12c18446"
+  },
+  "pinned_deadline_transport": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "matched_declarations": {
+      "analyze_graph": {
+        "pinned_path": "src/okto_pulse/community/api/kg_exploration.py",
+        "installed_path": "pulse_lite/api/kg_exploration.py",
+        "ast_sha256": "8f9aa6dedecd341182838b227302bbc78fc3a9f074ad5d5d896cbb653ae44098"
+      },
+      "_graph_problem": {
+        "pinned_path": "src/okto_pulse/community/api/kg_routes.py",
+        "installed_path": "pulse_lite/api/kg_routes.py",
+        "ast_sha256": "b5d38ee36159b6d48aca83c9067e5393f515cc0245fc22b2ad8effd47d586838"
+      }
+    }
+  },
+  "harness": {
+    "path": "scripts/verify_lite_kg_query_timeout.py",
+    "sha256": "da90877407900152554d83c13b099c31649d4b5186cc23db90bb15bfec097345"
+  },
+  "installed_transport_tests": {
+    "passed": 10,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/acceptance-gate-audit/installed-transport-tests/case.xml",
+      "sha256": "5d0cf9d4746a115354d0a927e7f83c3411499f26ad88c202f5cb3857d9fab95a"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/acceptance-gate-audit/installed-transport-tests/case.log",
+      "sha256": "31f35a792b7a2e11a56cb27b47fca2209a80d7e3b23d7e0e714f49f536ff0832"
+    },
+    "sources": [
+      {
+        "path": "tests/test_kg_query_policy_transports.py",
+        "sha256": "29024f158bfbdb604ca652f305cf61169b5450f41d37d9da27f7fb00c2a0f6a1"
+      },
+      {
+        "path": "tests/test_kg_power_rest_authorization.py",
+        "sha256": "30124006270a2f1b4daa2d95d2b0c026e6e9466f5e25bf1ff0889c7d97cfd272"
+      }
+    ],
+    "import_origins": {
+      "core": "D:\\tmp\\r5qa-5ff971bc\\global-search-keyboard\\package\\runtime\\Lib\\site-packages\\core\\__init__.py",
+      "pulse_lite": "D:\\tmp\\r5qa-5ff971bc\\global-search-keyboard\\package\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+    }
+  }
+}

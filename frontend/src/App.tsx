@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Quote, Lightbulb, Microscope, FileCheck2, Rocket } from 'lucide-react';
 import { authAdapter, portalAdapter } from '@/adapters';
 import toast from 'react-hot-toast';
@@ -43,6 +43,7 @@ interface GuidedHelpRootProps {
   onboardingOpen: boolean;
   metricsPromptOpen: boolean;
   modalOpen: boolean;
+  boardSettingsActive: boolean;
   analyticsOpen: boolean;
   kgHealthOpen: boolean;
 }
@@ -54,6 +55,7 @@ function GuidedHelpRoot({
   onboardingOpen,
   metricsPromptOpen,
   modalOpen,
+  boardSettingsActive,
   analyticsOpen,
   kgHealthOpen,
 }: GuidedHelpRootProps) {
@@ -67,6 +69,7 @@ function GuidedHelpRoot({
     <GuidedHelpProvider
       registry={guidedHelpRegistry}
       surface={surface}
+      paused={boardSettingsActive}
       suppressWhen={{
         termsOpen,
         onboardingOpen,
@@ -206,6 +209,7 @@ function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [createBoardOpen, setCreateBoardOpen] = useState(false);
+  const [boardSettingsOpen, setBoardSettingsOpen] = useState(false);
   const [agentsModalOpen, setAgentsModalOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [helpPanelOpen, setHelpPanelOpen] = useState(false);
@@ -213,6 +217,10 @@ function App() {
   const [portalBarVisible, setPortalBarVisible] = useState(true);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [metricsPromptOpen, setMetricsPromptOpen] = useState(false);
+  const boardContentRef = useRef<HTMLElement>(null);
+  const restoreBoardFocus = useCallback((opener: HTMLElement | null) => (
+    opener?.isConnected && opener !== document.body ? opener : boardContentRef.current
+  ), []);
 
   // Mount the OnboardingModal on the *first* render after Terms is accepted
   // (or skipped via CLI/env), but only if the user has not completed it yet.
@@ -499,6 +507,7 @@ function App() {
       onboardingOpen={onboardingOpen}
       metricsPromptOpen={metricsPromptOpen}
       modalOpen={createBoardOpen || agentsModalOpen || shareModalOpen || knowledgeGraphOpen}
+      boardSettingsActive={boardSettingsOpen && !helpPanelOpen}
       analyticsOpen={showAnalytics}
       kgHealthOpen={showKGHealth}
     >
@@ -506,13 +515,14 @@ function App() {
       <TermsAcceptanceModal onAccept={terms.accept} />
     )}
     {onboardingOpen && (
-      <OnboardingModal onClose={() => setOnboardingOpen(false)} />
+      <OnboardingModal onClose={() => setOnboardingOpen(false)} restoreFocusFallback={restoreBoardFocus} />
     )}
     {metricsPromptOpen && !terms.needsAcceptance && !onboardingOpen && (
       <MetricsSettingsPanel
         boardId={currentBoard?.id}
         initialPrompt
         onClose={closeMetricsPrompt}
+        restoreFocusFallback={restoreBoardFocus}
       />
     )}
     <div className={`flex h-screen min-h-0 flex-col overflow-hidden bg-surface-50 dark:bg-surface-950 ${terms.needsAcceptance ? 'pointer-events-none select-none' : ''}`}>
@@ -535,6 +545,8 @@ function App() {
         onBoardUpdated={refreshBoard}
         onOpenAnalytics={openAnalytics}
         onOpenKGHealth={canReadKGHealth ? openKGHealth : undefined}
+        boardSettingsOpen={boardSettingsOpen}
+        onBoardSettingsOpenChange={setBoardSettingsOpen}
         helpOpen={helpPanelOpen}
         onHelpOpenChange={setHelpPanelOpen}
         knowledgeGraphOpen={knowledgeGraphOpen}
@@ -553,7 +565,7 @@ function App() {
           canCreateBoard={canCreateBoard}
         />
 
-        <main className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden p-4">
+        <main ref={boardContentRef} tabIndex={-1} className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden p-4">
           {currentBoard ? (
             <>
               {/* Tab switcher */}

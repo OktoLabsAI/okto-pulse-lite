@@ -1,0 +1,30 @@
+{
+  "board": {
+    "require_task_validation": true,
+    "min_confidence": 75,
+    "min_completeness": 84,
+    "max_drift": 32
+  },
+  "active_template": {
+    "id": "e30bfdb2-9027-4116-85b6-4917f779fa5b",
+    "version": 2,
+    "settings": {
+      "require_task_validation": true,
+      "min_confidence": 65,
+      "min_completeness": 77,
+      "max_drift": 40
+    }
+  },
+  "prior_template": {
+    "id": "9c430e1e-c997-4f62-92fb-4fee3e300ee7",
+    "version": 1,
+    "settings": {
+      "require_task_validation": true,
+      "min_confidence": 65,
+      "min_completeness": 77,
+      "max_drift": 39
+    }
+  },
+  "unrelated_board_settings_preserved": true,
+  "original_stores_used": false
+}

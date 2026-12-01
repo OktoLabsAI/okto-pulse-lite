@@ -1,0 +1,269 @@
+{
+  "scope": "Saved Board observed-workspace policy, native Task start preview and mutation, and restoration after a second restart.",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/historical/replay.py",
+      "sha256": "a17fb01d31c88603fac810a9854579888816a7f226afc11d289300c9adb6377c"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/historical/replay.py",
+      "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
+    },
+    {
+      "path": "inventory/evidence/code-attestor-policy-replay/historical/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "baseline": {
+      "runner_exit": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "runner_log": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline.stdout",
+        "sha256": "30d17d2cae736b8eb3d8b1208e55de73b9fede6dd6edfff6d4f911e1534abf19"
+      },
+      "observations": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline-result.json",
+        "sha256": "5db94b375fd6e76a49f9f9c62abb33d5e75eca2e947fbeb2534f90a1bb0e77f3"
+      },
+      "wire": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/baseline-http.json",
+        "sha256": "1dff9c5aaecb1324f42a25cb7db0787b392705953212d65424a81cc69999c342"
+      },
+      "process_logs": [
+        {
+          "path": "inventory/evidence/card-observed-state-policy-replay/baseline-process-1.stdout",
+          "sha256": "b3e1d4cab8dd87c09fe10ce641d9293da097a18df88265897c4f23f7bed898dc"
+        },
+        {
+          "path": "inventory/evidence/card-observed-state-policy-replay/baseline-process-2.stdout",
+          "sha256": "a222b1f7f2d555ba2f97586e8e845b6a30232768b35a2f76fb3063935fc43cbd"
+        },
+        {
+          "path": "inventory/evidence/card-observed-state-policy-replay/baseline-process-3.stdout",
+          "sha256": "fd07724296bd934995eb0b1425c72e9f224ba68b95258d55d5d886b23014b194"
+        }
+      ],
+      "outcomes": {
+        "strict_after_restart": {
+          "edited": {
+            "policy": "require_committed_attestation",
+            "reason": "code_investigation_unavailable",
+            "move_http": 409,
+            "status": "not_started",
+            "history": 0
+          },
+          "control": {
+            "policy": "allow_dirty_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          },
+          "committed": {
+            "policy": "require_committed_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          }
+        },
+        "after_restoration_and_restart": {
+          "policy": "allow_dirty_attestation",
+          "reason": null,
+          "move_http": 200,
+          "status": "in_progress",
+          "history": 1
+        },
+        "final": {
+          "edited": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "control": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "committed": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          }
+        },
+        "receipt_storage_unchanged": true
+      },
+      "receipt_workspace": {
+        "edited": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "control": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "committed": {
+          "declared_dirty": false,
+          "reproducibility_claim": "committed"
+        }
+      },
+      "installed_members": {
+        "core": 948,
+        "community": 432
+      }
+    },
+    "lite": {
+      "runner_exit": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "runner_log": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite.stdout",
+        "sha256": "7c2d40af3be279142d163bcb37fcf1a56e82c7e02313c918421d3664f34c1b9f"
+      },
+      "observations": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite-result.json",
+        "sha256": "78829f7e6ce280277c62454d07b621fc1aedfb1b8c52de4e588709fab56ad3ec"
+      },
+      "wire": {
+        "path": "inventory/evidence/card-observed-state-policy-replay/lite-http.json",
+        "sha256": "b18d96ef10dfefb9451e877b691e97f45b5a0a0118dc5b3fd314ce574ed0f423"
+      },
+      "process_logs": [
+        {
+          "path": "inventory/evidence/card-observed-state-policy-replay/lite-process-1.stdout",
+          "sha256": "b2e077ab759219d1f291ea03f0e35ebb1453ed574feefa982b920755cee1aed3"
+        },
+        {
+          "path": "inventory/evidence/card-observed-state-policy-replay/lite-process-2.stdout",
+          "sha256": "b4d4fbed3add70a624314c55d05ae444d14f3a9203cde5a4c75f10c1e5558bd8"
+        },
+        {
+          "path": "inventory/evidence/card-observed-state-policy-replay/lite-process-3.stdout",
+          "sha256": "00411ae7a379ad80284b8f7edc77d6bcca8ab163237b76044fbc2ac78b8f54fd"
+        }
+      ],
+      "outcomes": {
+        "strict_after_restart": {
+          "edited": {
+            "policy": "require_committed_attestation",
+            "reason": "code_investigation_unavailable",
+            "move_http": 409,
+            "status": "not_started",
+            "history": 0,
+            "mcp_preview_matches": true
+          },
+          "control": {
+            "policy": "allow_dirty_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          },
+          "committed": {
+            "policy": "require_committed_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          }
+        },
+        "after_restoration_and_restart": {
+          "policy": "allow_dirty_attestation",
+          "reason": null,
+          "move_http": 200,
+          "status": "in_progress",
+          "history": 1
+        },
+        "final": {
+          "edited": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "control": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "committed": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          }
+        },
+        "receipt_storage_unchanged": true
+      },
+      "receipt_workspace": {
+        "edited": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "control": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "committed": {
+          "declared_dirty": false,
+          "reproducibility_claim": "committed"
+        }
+      },
+      "installed_members": {
+        "lite": 1485
+      }
+    }
+  },
+  "coverage_bindings": [
+    "board_setting:code_traceability.observed_state_policy",
+    "gate_contract:code_traceability_card_target",
+    "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
+    "api_routes:community:PATCH:/api/v1/boards/{board_id}",
+    "api_routes:community:POST:/api/v1/cards/{card_id}/move"
+  ],
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/local/replay.py",
+      "sha256": "ca8256b5bddf9b2cb28cf437ce4b20fea5b5ef710ced6603c0910a41f8625315"
+    },
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/local/helper/receipt-replay.py",
+      "sha256": "139e84581242bf0046405adfd3859665f825fa9ca240237373c08b0e5fe2e6c1"
+    },
+    {
+      "path": "inventory/evidence/card-observed-state-policy-replay/local/helper/replay-composed.py",
+      "sha256": "49e0702cc20e0575285aa8d9e5703c3069ae436f6945963a9221bee4e729be0e"
+    }
+  ]
+}

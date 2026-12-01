@@ -38,6 +38,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     DomainEventRow,
+    SemanticSubjectVersionEventRow,
     Spec,
     SpecDependency,
     SpecDependencyBoardLock,
@@ -733,6 +734,19 @@ async def test_rest_spec_dependency_ledger_matches_native(tmp_path: Path, monkey
         async with factory() as session:
             assert (await session.get(Spec, SOURCE_ID)).version == 5
             assert await session.scalar(select(func.count()).select_from(SpecDependencyOperation)) == 4
+            semantic_events = (await session.execute(
+                select(
+                    SemanticSubjectVersionEventRow.subject_version,
+                    SemanticSubjectVersionEventRow.last_semantic_editor_id,
+                )
+                .where(
+                    SemanticSubjectVersionEventRow.board_id == BOARD_ID,
+                    SemanticSubjectVersionEventRow.subject_type == "spec",
+                    SemanticSubjectVersionEventRow.subject_id == SOURCE_ID,
+                )
+                .order_by(SemanticSubjectVersionEventRow.head_revision)
+            )).all()
+            assert semantic_events == [(2, "owner"), (3, "agent-1"), (4, "owner"), (5, "agent-1")]
     finally:
         await engine.dispose()
 

@@ -1,0 +1,9 @@
+/replay_lite_current_test_blobs.py text eol=lf
+/verify_lite_spec_delivery_policy.py text eol=lf
+/replay_lite_requirement_lint.py text eol=lf
+/replay_lite_stage_rest.py text eol=lf
+/replay_lite_story_intake.py text eol=lf
+/finish_lite_story_intake.py text eol=lf
+/replay_lite_preset_pair.py text eol=lf
+/replay_lite_spec_preset_wire.py text eol=lf
+/replay_lite_card_spec.py text eol=lf

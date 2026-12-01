@@ -19,6 +19,7 @@ from __future__ import annotations
 import os
 import sys
 import tempfile
+from time import monotonic
 import uuid
 
 import pytest
@@ -243,31 +244,24 @@ def _issues_by_code(health, code):
 
 
 async def _health_with_parity_probe_ready(db_factory, board_id):
-    """Cold health probes run in a bounded single-flight pool; on the real
-    Grafx runtime the first call can exceed the probe budget (0.35s) and the
-    endpoint returns fail-safe projections. Kick the probes, drain the pool
-    through the public lifecycle facade, then read the completed results so
-    the asserts below judge the parity logic, not probe warm-up."""
+    """Observe an evaluated digest probe completed after this read began."""
     from core.services.application_kg import drain_kg_health_probes
 
-    async with db_factory() as db:
-        await get_kg_health(board_id, db)
-    drain_kg_health_probes(timeout_s=10)
-    async with db_factory() as db:
-        return await get_kg_health(board_id, db)
-
-
-async def _health_until_mismatch_cleared(db_factory, board_id):
-    """Re-read health after a reconcile: kick the probes again (the global
-    write advanced the materialization generation, bypassing stale caches),
-    drain, then read."""
-    from core.services.application_kg import drain_kg_health_probes
-
-    async with db_factory() as db:
-        await get_kg_health(board_id, db)
-    drain_kg_health_probes(timeout_s=10)
-    async with db_factory() as db:
-        return await get_kg_health(board_id, db)
+    # Health can return an earlier snapshot while the next bounded probe runs.
+    # In particular, a cached mismatch can predate the outbox drain.
+    started = monotonic()
+    attempts = 5
+    for attempt in range(attempts):
+        async with db_factory() as db:
+            health = await get_kg_health(board_id, db)
+        diagnostics = health["probe_diagnostics"]
+        parity = diagnostics["digest_layer_parity"]
+        age = diagnostics["parity_snapshot"]["age_seconds"]
+        if parity["status"] == "available" and age is not None and age <= monotonic() - started:
+            return health
+        if attempt + 1 < attempts:
+            drain_kg_health_probes(timeout_s=10)
+    pytest.fail(f"Did not observe fresh, evaluated digest parity: {parity}, age={age}")
 
 
 # ===========================================================================
@@ -486,7 +480,7 @@ async def test_health_surfaces_mismatch_with_fields_then_clears(db_factory):
 
     # After reconcile/drain the mismatch disappears from Health.
     assert await _run_outbox_no_refs(db_factory, board_id) == 1
-    health2 = await _health_until_mismatch_cleared(db_factory, board_id)
+    health2 = await _health_with_parity_probe_ready(db_factory, board_id)
     assert _issues_by_code(health2, MISMATCH_CODE) == []
 
 

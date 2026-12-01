@@ -1,0 +1,223 @@
+{
+  "scope": "Current native REST evidence gaps and HTTP failures reproduced on both tagged and final Lite packages, with persisted readbacks after restart.",
+  "tested_checkout": "ef77c9b17c3bff82aff66c918fb0cc2a9c663da7",
+  "original_stores_used": false,
+  "native_registrations": 425,
+  "confirmed_faults": {
+    "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips": 409,
+    "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke": 409,
+    "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": 500,
+    "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": 500
+  },
+  "editions": {
+    "baseline": {
+      "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+      "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+    },
+    "lite": {
+      "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+      "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+    }
+  },
+  "coverage": {
+    "script": {
+      "path": "inventory/evidence/current-rest-gaps/verify-rest-gaps.py",
+      "sha256": "5574fb92312b4d3bce074acdab707b535019256364cac88dbbf793744071cf12"
+    },
+    "census": {
+      "path": "inventory/evidence/current-rest-gaps/current-rest-census.json",
+      "sha256": "be1865bc97e727235b6af304ed9561e23eff9f20dd800b0d03012780f37db4a3"
+    }
+  },
+  "server_runner": {
+    "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+    "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+  },
+  "runner_dependency_setup": "The final Lite wheel has its own site-packages. The replay reuses the previously qualified dependency directory, with the new wheel first in path resolution.",
+  "replays": {
+    "semantic-exceptions-rest-replay": {
+      "runners": [
+        {
+          "filename": "drive.py",
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/drive.py",
+          "sha256": "b51a8c08762ef4436a2e4e7f4d012cd6f902983e9dd7e988b6a86190f5d1de30"
+        },
+        {
+          "filename": "seed.py",
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/seed-historical.py",
+          "sha256": "d9bb2aa1cab5486403dc71aa15f29c2f4cc088ecb8c489fa7508601b089631c1"
+        },
+        {
+          "filename": "replay.py",
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/replay.py",
+          "sha256": "0651fae30766f589600b1c9baf894e4fef46a37d4ffdff04cbd11f4a1aceff8f"
+        },
+        {
+          "filename": "faults.py",
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/faults.py",
+          "sha256": "04f242115857eba8e75a8493d1cf921035c00cfcddb96d85f99f94d1e7d0b587"
+        }
+      ],
+      "editions": {
+        "baseline": {
+          "qualified_neighbor_cases": 20,
+          "confirmed_faults": {
+            "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips": 409,
+            "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke": 409,
+            "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": 500
+          },
+          "verified_restart_cases": 10,
+          "sqlite_integrity": "ok",
+          "artifacts": {
+            "exit": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/baseline/driver.exit",
+              "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+            },
+            "fixture": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/baseline/fixture.json",
+              "sha256": "796d70c4232f9caaa1b44137dab0a6428c9a16f165be597f360001d3544fdd97"
+            },
+            "initial": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/baseline/initial.json",
+              "sha256": "164cb80ecd81bca5b97a31133d9c6ba9e88c20baa22dc681e074026318ea92a8"
+            },
+            "restart": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/baseline/restart.json",
+              "sha256": "a94ab3daa3de312c33ede1b87ca8ddb2e12d16205438037474a64ea81598be48"
+            },
+            "faults": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/baseline/faults.json",
+              "sha256": "8cf1214c4af266ce0e8dbb43a60e0f3cc7ba23c6a937efcbf35d532ea74c7ab3"
+            }
+          }
+        },
+        "lite": {
+          "qualified_neighbor_cases": 20,
+          "confirmed_faults": {
+            "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips": 409,
+            "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke": 409,
+            "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": 500
+          },
+          "verified_restart_cases": 10,
+          "sqlite_integrity": "ok",
+          "artifacts": {
+            "exit": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/lite/driver.exit",
+              "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+            },
+            "fixture": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/lite/fixture.json",
+              "sha256": "23cec413076052e08a0f00b261c0153a89bb8c5d25a408759012b1a97a21b108"
+            },
+            "initial": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/lite/initial.json",
+              "sha256": "7225a7be69a1bef89ba47113521354c5a44e19214f49e435b58073c0451766e4"
+            },
+            "restart": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/lite/restart.json",
+              "sha256": "e0b276feab23495b55b2ca4be5b97a30b93cbc0bd2227e26b85e77ce2daff48d"
+            },
+            "faults": {
+              "path": "inventory/evidence/current-rest-gaps/semantic-exceptions-rest-replay/lite/faults.json",
+              "sha256": "8cf1214c4af266ce0e8dbb43a60e0f3cc7ba23c6a937efcbf35d532ea74c7ab3"
+            }
+          }
+        }
+      }
+    },
+    "human-delivery-rebase-rest-replay": {
+      "runners": [
+        {
+          "filename": "drive.py",
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/drive.py",
+          "sha256": "9eb4d4c5b2413fcdd2e71b45c00e38eef6b9e8ac28bb209df7a70a90e46d1922"
+        },
+        {
+          "filename": "fixture.py",
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/fixture.py",
+          "sha256": "d0ea3ce742ad84e53c36cb6c4dfec562a8592711d22a24f6ee8e5ea988cf2a38"
+        },
+        {
+          "filename": "replay.py",
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/replay-historical.py",
+          "sha256": "2fb2b779ebb00b52b7058dce881b4509ad4349eb71e68131e91bb46f896e66a1"
+        },
+        {
+          "filename": "faults.py",
+          "path": "inventory/evidence/human-delivery-rebase-rest-replay/faults-historical.py",
+          "sha256": "8089c1da0c61a5529081ddd3f4de92ac93a31ebc9bbe57516d0d217504b9f2ff"
+        }
+      ],
+      "editions": {
+        "baseline": {
+          "qualified_neighbor_cases": 14,
+          "confirmed_faults": {
+            "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": 500
+          },
+          "verified_restart_cases": 5,
+          "sqlite_integrity": "ok",
+          "artifacts": {
+            "exit": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/baseline/driver.exit",
+              "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+            },
+            "initial": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/baseline/initial.json",
+              "sha256": "f077ec8504032cbd2b5adba988c8ee536090913b41fd3f3c96c134dcc1aec4ea"
+            },
+            "restart": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/baseline/restart.json",
+              "sha256": "7220dfd0da2441b39fa3cb5d5562437fbcb096799a39afcd571ca6bf489852cf"
+            },
+            "ledger_initial": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/baseline/ledger_initial.json",
+              "sha256": "ed6abf3dc86df0522e78be12c072e142f3486b3b9dc202fb26879dd693dcba19"
+            },
+            "ledger_restart": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/baseline/ledger_restart.json",
+              "sha256": "ed6abf3dc86df0522e78be12c072e142f3486b3b9dc202fb26879dd693dcba19"
+            },
+            "faults": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/baseline/faults.json",
+              "sha256": "2616fc959545e4efbdd67fbd0f4e0e180662cbb14bbd32e1ac3ea6952d34998d"
+            }
+          }
+        },
+        "lite": {
+          "qualified_neighbor_cases": 14,
+          "confirmed_faults": {
+            "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": 500
+          },
+          "verified_restart_cases": 5,
+          "sqlite_integrity": "ok",
+          "artifacts": {
+            "exit": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/lite/driver.exit",
+              "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+            },
+            "initial": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/lite/initial.json",
+              "sha256": "a89d9368ed8ecda927ebe13b2081cf0a8c35e9fe600d998064e688a0477732e0"
+            },
+            "restart": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/lite/restart.json",
+              "sha256": "8e5a81f5fbb5ebaf728c8e3cd3fe64af5e4864a61a789470367960074cd28bab"
+            },
+            "ledger_initial": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/lite/ledger_initial.json",
+              "sha256": "b7e298ae96230f713c3108b8cf742b9eb44401884df94fa1d52b7fed08e9ce3e"
+            },
+            "ledger_restart": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/lite/ledger_restart.json",
+              "sha256": "b7e298ae96230f713c3108b8cf742b9eb44401884df94fa1d52b7fed08e9ce3e"
+            },
+            "faults": {
+              "path": "inventory/evidence/current-rest-gaps/human-delivery-rebase-rest-replay/lite/faults.json",
+              "sha256": "df6afeff23f5bab790524d9794029eeb68046d0b038185f05b3d17d52437fe42"
+            }
+          }
+        }
+      }
+    }
+  }
+}

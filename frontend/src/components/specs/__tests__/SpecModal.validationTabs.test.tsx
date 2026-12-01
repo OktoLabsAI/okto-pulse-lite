@@ -309,6 +309,29 @@ async function openCriteria() {
 }
 
 describe('SpecModal validation navigation', () => {
+  it('exposes only the cancellation dialog as modal until it closes', async () => {
+    apiMock.getAllowedTransitions.mockResolvedValue({ allowed_transitions: [{
+      to_status: 'cancelled', label: 'Cancelled', blocked_reason: null,
+      policy_compliance: false, reason_codes: [], preconditions: [], capabilities: [], effects: ['status_changed'],
+    }] });
+    renderSpec('draft');
+    const specDialog = await screen.findByRole('dialog', { name: baseSpec.title });
+    const opener = await within(specDialog).findByRole('button', { name: 'Cancelled' });
+    expect(specDialog).toHaveAttribute('aria-modal', 'true');
+    opener.focus();
+    fireEvent.click(opener);
+
+    const cancellation = screen.getByRole('dialog', { name: 'Cancellation reason required' });
+    expect(cancellation).toHaveAttribute('aria-modal', 'true');
+    expect(specDialog).not.toHaveAttribute('aria-modal');
+    const reason = within(cancellation).getByRole('textbox', { name: 'Cancellation reason' });
+    await waitFor(() => expect(reason).toHaveFocus());
+    fireEvent.keyDown(reason, { key: 'Escape' });
+    expect(cancellation).not.toBeInTheDocument();
+    expect(specDialog).toHaveAttribute('aria-modal', 'true');
+    expect(opener).toHaveFocus();
+  });
+
   it('refreshes real Coverage in the Spec modal and opens the shared English Help through the application Header', async () => {
     coverageMock.renderReal = true;
     apiMock.getSpec.mockResolvedValue(baseSpec);

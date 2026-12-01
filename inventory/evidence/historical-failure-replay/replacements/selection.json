@@ -1,0 +1,25 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "marker_expression": "not e2e and not stress",
+  "selectors": [
+    "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan",
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution",
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_applies_in_review_and_approved",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_all_active_qa_services_record_same_actor_on_one_board",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_accepts_same_actor_with_legacy_false_flag",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_preserves_legacy_setting_and_records_same_actor",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_records_same_actor_and_audit",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_records_same_actor_and_audit",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_hides_questions_on_an_inaccessible_board",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[cancelled-False-test-False]",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[done-True-test-False]",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-normal-True]",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-test-True]"
+  ]
+}

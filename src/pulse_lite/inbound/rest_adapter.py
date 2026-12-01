@@ -14,6 +14,8 @@ propagates unchanged.
 
 from __future__ import annotations
 
+from urllib.parse import quote, urlencode
+
 from fastapi import HTTPException, status
 from core.domain.pending_qa import PendingQuestionsError
 
@@ -35,6 +37,7 @@ from core.inbound.policy_transition_error import (
 )
 from core.services.resource_gate import ResourceGateError
 from core.application.delivery_errors import DeliveryGateBlocked
+from core.models.delivery_report import DeliveryReportRejected
 from core.domain.human_validation_cycle import (
     LifecycleTransitionConflictError,
     SubjectEditRequiresDraftError,
@@ -42,6 +45,40 @@ from core.domain.human_validation_cycle import (
 from core.inbound.human_validation_cycle_error import (
     project_subject_edit_requires_draft_error,
 )
+
+
+def evidence_read_action(
+    action: str, route: str, *, board_id: str | None, spec_id: str | None,
+    query: dict[str, str] | None = None,
+) -> dict[str, str]:
+    board = quote(board_id, safe="") if board_id is not None else "{board_id}"
+    spec = quote(spec_id, safe="") if spec_id is not None else "{spec_id}"
+    path = f"/api/v1/boards/{board}/specs/{spec}/{route}"
+    if query:
+        path += "?" + urlencode(query)
+    return {"action": action, "method": "GET", "path": path}
+
+
+def _delivery_http_error(
+    exc: DeliveryGateBlocked | DeliveryReportRejected, *, card_id: str | None,
+) -> HTTPException:
+    detail = exc.to_error_dict()
+    alternative, = detail["remediation"]
+    action = alternative["action"]
+    readiness = detail["details"].get("readiness_query")
+    if readiness is not None:
+        query = {"view": readiness["view"]}
+        if readiness["card_id"] is not None:
+            query["card_id"] = readiness["card_id"]
+        remediation = {
+            **evidence_read_action(action, "delivery-evidence", board_id=readiness["board_id"],
+                                   spec_id=readiness["spec_id"], query=query),
+            "arguments": alternative["arguments"],
+        }
+    else:
+        card = quote(card_id, safe="") if card_id is not None else "{card_id}"
+        remediation = {"action": action, "method": "GET", "path": f"/api/v1/cards/{card}"}
+    return HTTPException(status_code=status.HTTP_409_CONFLICT, detail={**detail, "remediation": [remediation]})
 
 
 class RESTAdapterContract:
@@ -88,7 +125,7 @@ class RESTAdapterContract:
 
     @staticmethod
     def http_error(
-        exc: Exception, *, not_found_detail: str = "Not found"
+        exc: Exception, *, not_found_detail: str = "Not found", card_id: str | None = None,
     ) -> HTTPException:
         """Map a transport-neutral / domain error to the legacy HTTPException.
 
@@ -97,8 +134,8 @@ class RESTAdapterContract:
         """
         if isinstance(exc, PendingQuestionsError):
             return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.to_error_dict())
-        if isinstance(exc, DeliveryGateBlocked):
-            return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.to_error_dict())
+        if isinstance(exc, (DeliveryGateBlocked, DeliveryReportRejected)):
+            return _delivery_http_error(exc, card_id=card_id)
         if isinstance(exc, CommandValidationError):
             return HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)

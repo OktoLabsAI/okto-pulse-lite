@@ -1,0 +1,12 @@
+{
+  "source_commit": "5e585df217a9c218794fa82297bb5200802b831e",
+  "nodes": {
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_stored_allow_flag": "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted"
+  },
+  "source_test_files": {
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py": {
+      "git_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+      "sha256_lf": "6909cfa0183b4b6bbb4102036a41595876534fefa9c3fd122f3f4f4c1dcb1be9"
+    }
+  }
+}

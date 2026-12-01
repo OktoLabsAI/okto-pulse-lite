@@ -1,8 +1,39 @@
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ExcalidrawImportDialog } from '../ExcalidrawImportDialog';
 
 describe('ExcalidrawImportDialog', () => {
+  it('moves focus into the named dialog and returns it after Escape', async () => {
+    function Fixture() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Open import</button>
+          <ExcalidrawImportDialog open={open} onClose={() => setOpen(false)} onImport={vi.fn()} />
+        </>
+      );
+    }
+
+    render(<Fixture />);
+    const opener = screen.getByRole('button', { name: 'Open import' });
+    opener.focus();
+    fireEvent.click(opener);
+
+    const dialog = screen.getByRole('dialog', { name: 'Import Excalidraw' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    const close = screen.getByRole('button', { name: 'Close' });
+    const submit = screen.getByRole('button', { name: 'Import' });
+    await waitFor(() => expect(close).toHaveFocus());
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(submit).toHaveFocus();
+    fireEvent.keyDown(submit, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
   it('parses JSON and calls onImport with title and payload', async () => {
     const onImport = vi.fn().mockResolvedValue(undefined);
     render(

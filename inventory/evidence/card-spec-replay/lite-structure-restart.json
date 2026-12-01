@@ -1,0 +1,161 @@
+{
+  "cases": {
+    "structure.structure.spec.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "body": {
+        "contract_version": "project-structure/v1",
+        "state": "authored",
+        "spec_id": "72892c67-5d35-4ef4-b34b-666497756956",
+        "spec_version": 2,
+        "authored": true,
+        "structure_revision": 1,
+        "digest": "59cb002c88a51ce9e97972e6e976ebfce1856667291b6d3d3bf221706a681282",
+        "nodes": [
+          {
+            "id": "psn_source",
+            "parent_id": null,
+            "position": 0,
+            "kind": "folder",
+            "name": "src",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [],
+            "test_references": [],
+            "evidence_ids": []
+          },
+          {
+            "id": "psn_entry",
+            "parent_id": "psn_source",
+            "position": 0,
+            "kind": "file",
+            "name": "app.py",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [
+              {
+                "task_id": "73e86e2c-5772-5b3f-9cf9-840f9221aff5",
+                "role": "read",
+                "classification_at_link": "as_is"
+              }
+            ],
+            "test_references": [],
+            "evidence_ids": []
+          }
+        ]
+      }
+    },
+    "structure.structure.card.restart": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "status": 200,
+      "body": {
+        "contract_version": "project-structure/v1",
+        "state": "projected",
+        "spec_id": "72892c67-5d35-4ef4-b34b-666497756956",
+        "spec_version": 2,
+        "authored": true,
+        "structure_revision": 1,
+        "digest": "59cb002c88a51ce9e97972e6e976ebfce1856667291b6d3d3bf221706a681282",
+        "reference_type": "task",
+        "reference_id": "73e86e2c-5772-5b3f-9cf9-840f9221aff5",
+        "nodes": [
+          {
+            "node": {
+              "id": "psn_source",
+              "parent_id": null,
+              "position": 0,
+              "kind": "folder",
+              "name": "src",
+              "note": "",
+              "classification": "as_is",
+              "state": "existing",
+              "interpretation_limit": null,
+              "status": "active",
+              "task_references": [],
+              "test_references": [],
+              "evidence_ids": []
+            },
+            "depth": 1,
+            "direct": false,
+            "context_only": true,
+            "reference_role": null
+          },
+          {
+            "node": {
+              "id": "psn_entry",
+              "parent_id": "psn_source",
+              "position": 0,
+              "kind": "file",
+              "name": "app.py",
+              "note": "",
+              "classification": "as_is",
+              "state": "existing",
+              "interpretation_limit": null,
+              "status": "active",
+              "task_references": [
+                {
+                  "task_id": "73e86e2c-5772-5b3f-9cf9-840f9221aff5",
+                  "role": "read",
+                  "classification_at_link": "as_is"
+                }
+              ],
+              "test_references": [],
+              "evidence_ids": []
+            },
+            "depth": 2,
+            "direct": true,
+            "context_only": false,
+            "reference_role": "read"
+          }
+        ],
+        "affected_references": []
+      }
+    },
+    "structure.validation.history_empty.restart": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}/validations",
+      "status": 200,
+      "body": {
+        "spec_id": "72892c67-5d35-4ef4-b34b-666497756956",
+        "current_validation_id": null,
+        "current_edition": 1,
+        "current_validation": null,
+        "previous_count": 0,
+        "total": 0,
+        "limit": 50,
+        "offset": 0,
+        "lifecycle_state": "all",
+        "has_more": false,
+        "validations": []
+      }
+    },
+    "structure.validation.current_pending.restart": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}/validations/current",
+      "status": 200,
+      "body": {
+        "spec_id": "72892c67-5d35-4ef4-b34b-666497756956",
+        "edition": 1,
+        "lifecycle_state": "pending",
+        "current_validation": null,
+        "previous_count": 0
+      }
+    }
+  },
+  "ids": {
+    "b15cc0cb-3ca5-438b-926a-9af751385c57": "structure:work",
+    "1cd1e448-f3f1-41f6-a392-aceccbf8a0d2": "structure:foreign",
+    "72892c67-5d35-4ef4-b34b-666497756956": "structure:spec",
+    "73e86e2c-5772-5b3f-9cf9-840f9221aff5": "structure:structure-card"
+  },
+  "readbacks": {},
+  "outcome": "passed"
+}

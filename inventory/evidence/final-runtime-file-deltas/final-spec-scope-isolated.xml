@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-spec-scope-isolated">
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_every_foreign_main_spec_route_matches_missing_without_effects" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_board_create_and_list_role_realm_matrix" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_viewer_reads_but_representative_writes_are_hidden" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_editor_and_admin_can_update_and_delete[editor]" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_editor_and_admin_can_update_and_delete[admin]" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_foreign_child_ids_match_missing_and_never_mutate_owned_spec" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_denied_writes_stop_before_resolvers_children_writers_and_commit" />
+    <testcase classname="upstream.core.tests.test_spec_rest_scope_hardening" name="test_services_only_spec_preflight_trusts_only_bound_mcp_actor" />
+  </testsuite>
+</testsuites>

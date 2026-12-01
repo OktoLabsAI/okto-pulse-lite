@@ -1,0 +1,2754 @@
+{
+  "frozen_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "candidate": "c66d506aef6f8ec5446ed610bf1441d26e87957a",
+  "marker_expression": "not e2e and not stress",
+  "changed_test_files": {
+    "tests/test_application_persistence_adapter.py": {
+      "frozen_test_blob": "6ee666779b97e87b6f7cf7f06b34d1448b624aef",
+      "current_test_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "frozen_standard_variants": 8,
+      "peer_outcomes": {
+        "passed": 15
+      }
+    },
+    "tests/test_code_traceability_rest.py": {
+      "frozen_test_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+      "current_test_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "frozen_standard_variants": 17,
+      "peer_outcomes": {
+        "passed": 18
+      }
+    },
+    "tests/test_delivery_progress_read.py": {
+      "frozen_test_blob": "5a9230b9aaad9d4357b840c894dd298557bb2816",
+      "current_test_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+      "frozen_standard_variants": 11,
+      "peer_outcomes": {
+        "passed": 11
+      }
+    },
+    "tests/test_delivery_readiness_error_routes.py": {
+      "frozen_test_blob": "c56c5b6baaeb0c2b9bf81ac55887c9d16a917375",
+      "current_test_blob": "fa7407937598e42f560682ce3b78904b912e3769",
+      "frozen_standard_variants": 8,
+      "peer_outcomes": {
+        "passed": 8
+      }
+    },
+    "tests/test_delivery_readiness_surfaces.py": {
+      "frozen_test_blob": "258f52991b4d3da15fe0c5fd5ee40ce40ae6d5be",
+      "current_test_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "frozen_standard_variants": 22,
+      "peer_outcomes": {
+        "passed": 22
+      }
+    },
+    "tests/test_delivery_report.py": {
+      "frozen_test_blob": "7f144aacd57995a423e6cb81662b753ad570175c",
+      "current_test_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "frozen_standard_variants": 17,
+      "peer_outcomes": {
+        "passed": 17
+      }
+    },
+    "tests/test_delivery_resume_limits.py": {
+      "frozen_test_blob": "e419878c976f20acbc2e1f0630bd47d323a052de",
+      "current_test_blob": "7a33e637d15014e7b819c64f2274a35481166806",
+      "frozen_standard_variants": 1,
+      "peer_outcomes": {
+        "passed": 1
+      }
+    },
+    "tests/test_delivery_resume_related_tests.py": {
+      "frozen_test_blob": "7723101aa58e6c6a53f05896a75e36f669994d4d",
+      "current_test_blob": "0bc71d3df5215df0ce130f63a0287364a9cea2ff",
+      "frozen_standard_variants": 2,
+      "peer_outcomes": {
+        "passed": 2
+      }
+    },
+    "tests/test_installed_delivery_browser.py": {
+      "frozen_test_blob": "fa94176eb4efb5b3c7e8a2dd4552f7739c1794da",
+      "current_test_blob": "0bbf604921ac51366f9da240778dc3c54dff2a26",
+      "frozen_standard_variants": 0,
+      "peer_outcomes": {}
+    },
+    "tests/test_lite_checklist_rejection.py": {
+      "frozen_test_blob": null,
+      "current_test_blob": "c581fb58eb634bd26ba5a62a02f639838b5ba657",
+      "frozen_standard_variants": 0,
+      "peer_outcomes": {
+        "passed": 8
+      }
+    },
+    "tests/test_lite_completion.py": {
+      "frozen_test_blob": "c588bababd655297c82ff6489b7b9bd5d90ba58c",
+      "current_test_blob": "0db8225ccb657fe36aa332e2c63ef1467db188d7",
+      "frozen_standard_variants": 1,
+      "peer_outcomes": {
+        "passed": 1
+      }
+    },
+    "tests/test_lite_delivery_transport.py": {
+      "frozen_test_blob": "1ee4e0023c70b059353de9845957fe271f26fa5d",
+      "current_test_blob": "3487758107773071952b3de68e23ac0c46924cbd",
+      "frozen_standard_variants": 4,
+      "peer_outcomes": {
+        "passed": 4
+      }
+    },
+    "tests/test_lite_mcp_cards.py": {
+      "frozen_test_blob": "382f1ada4ef5bfa18b13aba41a6850197d46ee2c",
+      "current_test_blob": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+      "frozen_standard_variants": 1,
+      "peer_outcomes": {
+        "passed": 1
+      }
+    },
+    "tests/test_lite_mcp_specs.py": {
+      "frozen_test_blob": "a9666efd4545745123dda6575e9307725056b1b8",
+      "current_test_blob": "c223e7f37393307b68a61618a6ff12b15d6dc21b",
+      "frozen_standard_variants": 1,
+      "peer_outcomes": {
+        "passed": 1
+      }
+    },
+    "tests/test_lite_readiness_recovery.py": {
+      "frozen_test_blob": null,
+      "current_test_blob": "560201d723c8cac45743967ec7f13e88b04c2462",
+      "frozen_standard_variants": 0,
+      "peer_outcomes": {
+        "passed": 5
+      }
+    },
+    "tests/test_lite_readiness_rest_actions.py": {
+      "frozen_test_blob": null,
+      "current_test_blob": "0b26230f870134c02149da0889e43f9e3b7f828d",
+      "frozen_standard_variants": 0,
+      "peer_outcomes": {
+        "passed": 9
+      }
+    },
+    "tests/test_lite_review_policy.py": {
+      "frozen_test_blob": null,
+      "current_test_blob": "e9b557698f5e245716ba4bce64c3d7e038af8da6",
+      "frozen_standard_variants": 0,
+      "peer_outcomes": {
+        "passed": 2
+      }
+    },
+    "tests/test_lite_task_link_transport.py": {
+      "frozen_test_blob": "75c6f7fa63e44311518573119e716c7b08344479",
+      "current_test_blob": "8b94742436661858deb942a701530e3ab251f6b3",
+      "frozen_standard_variants": 3,
+      "peer_outcomes": {
+        "passed": 4
+      }
+    },
+    "tests/test_routed_board_graph_composition.py": {
+      "frozen_test_blob": "0a6ad17da9a4657057b5db99b56b7641adf84e2c",
+      "current_test_blob": "45edbc681269701f78911856c388c914f5991158",
+      "frozen_standard_variants": 44,
+      "peer_outcomes": {
+        "passed": 46
+      }
+    },
+    "tests/test_skm_spec_dependency_persistence.py": {
+      "frozen_test_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+      "current_test_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "frozen_standard_variants": 18,
+      "peer_outcomes": {
+        "passed": 18
+      }
+    },
+    "upstream/core/tests/test_cognitive_policy_preservation.py": {
+      "frozen_test_blob": "9f9c52f24839b2e62f0c1375bcd974dc0bf99ad8",
+      "current_test_blob": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+      "frozen_standard_variants": 9,
+      "peer_outcomes": {
+        "passed": 12
+      }
+    },
+    "upstream/core/tests/test_flow_health_settings.py": {
+      "frozen_test_blob": "4905f1d06227aaef38524dcb8f4c46304b5da3ff",
+      "current_test_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "frozen_standard_variants": 6,
+      "peer_outcomes": {
+        "passed": 6
+      }
+    },
+    "upstream/core/tests/test_kg_r1_imp2.py": {
+      "frozen_test_blob": "410728afa97f1768c8505614267f578f63bcfedc",
+      "current_test_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "frozen_standard_variants": 7,
+      "peer_outcomes": {
+        "passed": 6,
+        "failure": 1
+      }
+    },
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py": {
+      "frozen_test_blob": "4c2b4ae29c67634723e2ec206c3b63b83cec6d5c",
+      "current_test_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "frozen_standard_variants": 45,
+      "peer_outcomes": {
+        "passed": 45
+      }
+    },
+    "upstream/core/tests/test_mcp_rest_parity.py": {
+      "frozen_test_blob": "25c2f01495a0df3522921c1378e45125245c79ce",
+      "current_test_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "frozen_standard_variants": 28,
+      "peer_outcomes": {
+        "passed": 28
+      }
+    },
+    "upstream/core/tests/test_r08a_mcp_auth_port.py": {
+      "frozen_test_blob": "31f430dd9dded6e45a9f96864b9ebed3c267ba40",
+      "current_test_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "frozen_standard_variants": 11,
+      "peer_outcomes": {
+        "passed": 11
+      }
+    },
+    "upstream/core/tests/test_spec_planning_readiness.py": {
+      "frozen_test_blob": "7be0f7039ea7bd319dcc6a38ced6999eed7be813",
+      "current_test_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "frozen_standard_variants": 73,
+      "peer_outcomes": {
+        "passed": 76
+      }
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py": {
+      "frozen_test_blob": "1c6fbe49a247e08e3038123f32bc891b7b20fab8",
+      "current_test_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "frozen_standard_variants": 10,
+      "peer_outcomes": {
+        "passed": 10
+      }
+    }
+  },
+  "runs": {
+    "core-governance": {
+      "exit": 0,
+      "outcomes": {
+        "passed": 139
+      },
+      "files": [
+        "upstream/core/tests/test_cognitive_policy_preservation.py",
+        "upstream/core/tests/test_flow_health_settings.py",
+        "upstream/core/tests/test_mcp_consolidated_list_handlers.py",
+        "upstream/core/tests/test_spec_planning_readiness.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-governance.xml",
+        "sha256": "304cae067baf0bc663c20a4ea5ee9d9100719c61aea157f2af6898022bf4eed6"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-governance.log",
+        "sha256": "ae299498f6c641e47e68a5bf6fde8440c5b1936d88caf6eae37f4e8f10da7cb9"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-governance.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-governance.txt",
+        "sha256": "6d6bdaefaf38c5c50216eafcc30fa40617f1e24a359958b5e71f1d3de8c64532"
+      }
+    },
+    "core-boundaries": {
+      "exit": 1,
+      "outcomes": {
+        "passed": 55,
+        "failure": 1
+      },
+      "files": [
+        "upstream/core/tests/test_kg_r1_imp2.py",
+        "upstream/core/tests/test_mcp_rest_parity.py",
+        "upstream/core/tests/test_r08a_mcp_auth_port.py",
+        "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-boundaries.xml",
+        "sha256": "e30789f10fab22722f793d6a6f127ce32e3fdc961597549f98f8b3ad1e75686b"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-boundaries.log",
+        "sha256": "beca5995003eccdbae6aae07b397c5cdfd24d7760e3d561d452be6bd9c99c653"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-boundaries.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/core-boundaries.txt",
+        "sha256": "613145b275aa0f3b93c06e31ce3b686d78c4066cb3e4721ac20b58d33c3155af"
+      }
+    },
+    "community-delivery": {
+      "exit": 0,
+      "outcomes": {
+        "passed": 65
+      },
+      "files": [
+        "tests/test_delivery_progress_read.py",
+        "tests/test_delivery_readiness_error_routes.py",
+        "tests/test_delivery_readiness_surfaces.py",
+        "tests/test_delivery_report.py",
+        "tests/test_delivery_resume_limits.py",
+        "tests/test_delivery_resume_related_tests.py",
+        "tests/test_lite_delivery_transport.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-delivery.xml",
+        "sha256": "50cfff1d5578260fc09695f574c962d1eecc10ac1ebe0e92e39212b1d12efd68"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-delivery.log",
+        "sha256": "9e073f79942b28a024bacb4c4e2fe82ad849b275c242bbd777a757d8089c418b"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-delivery.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-delivery.txt",
+        "sha256": "815809c62f220c33ead74a814bbcee317615c68f7f5fd5d14273c57d2e58da26"
+      }
+    },
+    "community-lifecycle": {
+      "exit": 0,
+      "outcomes": {
+        "passed": 31
+      },
+      "files": [
+        "tests/test_code_traceability_rest.py",
+        "tests/test_lite_checklist_rejection.py",
+        "tests/test_lite_completion.py",
+        "tests/test_lite_mcp_cards.py",
+        "tests/test_lite_mcp_specs.py",
+        "tests/test_lite_review_policy.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-lifecycle.xml",
+        "sha256": "ee1514a76e0cce84a6041505aff7f16f52bf88d00386bc21fc84567ed6349558"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-lifecycle.log",
+        "sha256": "767d9fbd7bc1e807c496427e1143ab3de33c8460376afb48884a0c51340feaa3"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-lifecycle.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-lifecycle.txt",
+        "sha256": "80ab03070b3a648ab9f54e9064f3f8fee84300660645acfa2b50baff16af3d27"
+      }
+    },
+    "community-recovery": {
+      "exit": 0,
+      "outcomes": {
+        "passed": 97
+      },
+      "files": [
+        "tests/test_application_persistence_adapter.py",
+        "tests/test_installed_delivery_browser.py",
+        "tests/test_lite_readiness_recovery.py",
+        "tests/test_lite_readiness_rest_actions.py",
+        "tests/test_lite_task_link_transport.py",
+        "tests/test_routed_board_graph_composition.py",
+        "tests/test_skm_spec_dependency_persistence.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-recovery.xml",
+        "sha256": "a431395a7d362c1712dd8d57f4279dcf83f18b1badeffb8efe04d3f89898defe"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-recovery.log",
+        "sha256": "6595d03614984f23651c9a2f8c8d17c40f86732f421e7085b3a32a00ec359293"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-recovery.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/community-recovery.txt",
+        "sha256": "c67acc11d829e5b22e0de0cc99fa5c19672d5e0db8bb88b0cf5f1a3f53eb20bd"
+      }
+    }
+  },
+  "completed_runs": 5,
+  "retained_standard_variants": 347,
+  "missing_standard_variants": [],
+  "current_only_variants": [
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[compact]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[json-null]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[spaced]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[sql-null]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[unicode]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot[False]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_application_persistence_adapter.py::test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot[True]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_code_traceability_rest.py::test_saved_attestor_policy_rechecks_membership_on_investigation_replay",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[failed-item-move]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[failed-item-submission]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-binding-move]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-binding-submission]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-receipt-move]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[missing-receipt-submission]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[stale-edition-move]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_checklist_rejection.py::test_lite_preserves_native_checklist_diagnostics[stale-edition-submission]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_recovery.py::test_pending_readiness_retries_same_card_and_filters_after_publication[native_schema]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_recovery.py::test_requeue_conflict_recovers_to_read_and_never_retries_post[/delivery-readiness-projection/requeue-native_schema]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_recovery.py::test_requeue_conflict_recovers_to_read_and_never_retries_post[/readiness/requeue-native_schema]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_recovery.py::test_stale_readiness_restarts_without_snapshot_or_issue_id[native_schema]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_recovery.py::test_summary_and_projection_recovery_keep_their_own_valid_filters[native_schema]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_no_rest_route_without_admission_and_complete_scope[forbidden]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_no_rest_route_without_admission_and_complete_scope[requires_input]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_no_rest_route_without_admission_and_complete_scope[unavailable]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_readiness_summary_and_detail_actions_keep_the_native_admission[associate_implementation-POST-/cards/c/specs/s/delivery-evidence]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_readiness_summary_and_detail_actions_keep_the_native_admission[associate_verification-POST-/cards/c/specs/s/delivery-evidence]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_readiness_summary_and_detail_actions_keep_the_native_admission[inspect_lifecycle-GET-/allowed-transitions?entity_type=card&entity_id=c]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_readiness_summary_and_detail_actions_keep_the_native_admission[restore_evaluation-GET-/specs/s/delivery-evidence?view=readiness&card_id=c]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_readiness_summary_and_detail_actions_keep_the_native_admission[review_decision-GET-/specs/s/decision-reviews]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_readiness_rest_actions.py::test_response_budget_measures_rest_actions_before_choosing_page_size",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_review_policy.py::test_semantic_assessment_allows_review_and_approved_but_rejects_draft[refinement]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_review_policy.py::test_semantic_assessment_allows_review_and_approved_but_rejects_draft[spec]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_lite_task_link_transport.py::test_task_scenario_link_cap_keeps_native_error_details",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[False]",
+      "outcome": "passed"
+    },
+    {
+      "node": "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[True]",
+      "outcome": "passed"
+    },
+    {
+      "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_patch_preserves_the_existing_decomposition_policy[False]",
+      "outcome": "passed"
+    },
+    {
+      "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_patch_preserves_the_existing_decomposition_policy[True]",
+      "outcome": "passed"
+    },
+    {
+      "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_patch_preserves_the_existing_decomposition_threshold",
+      "outcome": "passed"
+    },
+    {
+      "node": "upstream/core/tests/test_spec_planning_readiness.py::test_decomposition_off_reports_the_effective_source[False-True-decomposition_disabled_by_spec_exception]",
+      "outcome": "passed"
+    },
+    {
+      "node": "upstream/core/tests/test_spec_planning_readiness.py::test_decomposition_off_reports_the_effective_source[True-False-decomposition_disabled_by_board_policy]",
+      "outcome": "passed"
+    },
+    {
+      "node": "upstream/core/tests/test_spec_planning_readiness.py::test_decomposition_off_reports_the_effective_source[True-True-decomposition_disabled_by_board_policy]",
+      "outcome": "passed"
+    }
+  ],
+  "frozen_opt_in_variants": [
+    "tests/test_installed_delivery_browser.py::test_installed_spa_preserves_native_partial_delivery"
+  ],
+  "current_observation_count": 388,
+  "installed_opt_in": {
+    "node": "tests/test_installed_delivery_browser.py::test_installed_spa_preserves_native_partial_delivery",
+    "observations": {
+      "wheel_provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+        "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+        "installed_member_count": 1488
+      },
+      "served_index_sha256": "0050e13aab66ee0d7b7d70af4a3183bb83e771f79c1d62f69152adfa37488c80",
+      "served_entrypoint_matches_wheel": true,
+      "served_entrypoint_sha256": "08a95467b8892335acab4b2d9c462aa2b1b1ac551feef5621d448ee2052d9d24",
+      "fixture_sha256": "331425d0841e9f6653755a2b76565f680f6898b6b312e6ee54508ee60d41fed8",
+      "browser_returncode": 0,
+      "prior_records_preserved": 4,
+      "new_records": 1,
+      "recorded_id": "card_delivery_389853aa7a40489ab0858723357708eb",
+      "recorded_actor": "local-user",
+      "embedding": "deterministic stub; graph semantics not under test"
+    },
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+      "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/delivery-browser.xml",
+      "sha256": "411c93ae3ed7ffa30283b82725d0f225471f0a9935a9b56486e374548ce8692e"
+    },
+    "browser_cases": [
+      "installed SPA shows accepted native proof without granting missing IR coverage",
+      "installed Spec opens six structured sections by keyboard"
+    ],
+    "test_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/delivery-browser.log",
+      "sha256": "e529c8c71c57b79d893b8bdcdd8c604a5fb2c8972240e756410b8bb026dd2e79"
+    },
+    "browser_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/delivery-browser-temp/test_installed_spa_preserves_n0/browser.xml",
+      "sha256": "14629c73da8720aa2377acff819db0e9e50ce559d84de301c9085b79dcdbbefc"
+    },
+    "browser_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/delivery-browser-temp/test_installed_spa_preserves_n0/browser.log",
+      "sha256": "132767e43a46eb11d357893f941c970a66afb2393b767bfc2fe89a63403708e8"
+    },
+    "fixture": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/native-canvas/test_inherited_br_promoted_ir_0/candidates.sqlite",
+      "sha256": "331425d0841e9f6653755a2b76565f680f6898b6b312e6ee54508ee60d41fed8"
+    },
+    "result": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/delivery-browser-temp/test_installed_spa_preserves_n0/installed-browser-result.json",
+      "sha256": "347bd4f5b617f34d8001f8f42a94346f5b3683ea544e1320c03fdd3e7e08c816"
+    }
+  },
+  "current_pass_count": 387,
+  "open_standard_variants": [
+    {
+      "node": "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
+      "run": "core-boundaries",
+      "instrumented_diagnostic": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-diagnostic.xml",
+          "sha256": "8208efa26d6d1450abc7ae2efcaa2938f494d4dc55b4946b819c6df0c76427e6"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-diagnostic.log",
+          "sha256": "7795e00bea6559fb79a1ae575227a8efc6471949ace1764cef9714cadfa6aa1a"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-diagnostic.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "runner": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-diagnostic.py",
+          "sha256": "24679618a458724f6f733491190aeebf69d6eeeed1b27761581fea17b51d5417"
+        }
+      },
+      "isolated_recheck": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-recheck.xml",
+          "sha256": "42e00c1ef0c36951b5935274c65fbcf9bd2832ef3b2dbbad29bc58cccbc4df6a"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-recheck.log",
+          "sha256": "1c0ef5e090747edc0dabb69b3fd1445ec77afc3afbe662f0898c9dd2c5b85dcd"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-recheck.exit",
+          "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+        }
+      },
+      "route_deadline_followup": {
+        "pinned_provenance": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-pinned-provenance.json",
+          "sha256": "e2b7173b2e2ad3b55cc3035fa25094defc4753dec09714ca8878b86ea17827ff"
+        },
+        "pinned": {
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-pinned.py",
+            "sha256": "ee09f8cde75b2a9e9d275d4b830a34f84ed10549dbd86bbe491c0b30485c3579"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-pinned.xml",
+            "sha256": "9bb42b6d4855930052e176dd3196d3ef261ac6b1b141c808974667483fb20865"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-pinned.log",
+            "sha256": "2b212e2a9a7b7071577018c8bda4f79c03c622e4d999efdd088b523ef657b69f"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-pinned.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "candidate": {
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-current-pair.py",
+            "sha256": "1fa72a4cebb279a3bf9cb977858675bde2693ec87a7107f6801e6868a56221c4"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-current-pair.xml",
+            "sha256": "9b7594cd1b4bed8dde8d88e263b02ba0b019c760204c0be14a14e7b8e8acc863"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-current-pair.log",
+            "sha256": "1777d957fa592d30eee6bf402b834856cc993c520f8892a3eff34fce8d45675f"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-current-pair.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "routed_trace": {
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-route-detail.py",
+            "sha256": "8d438eb005a96de5fd3f26e3c2c45f255cd614a0816217a7e82e26c385b56359"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-route-detail.xml",
+            "sha256": "8d3714f407e9567b511b3320377ab66fbe4b85c4b6e14ba1120af0acfbe1e58e"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-route-detail.log",
+            "sha256": "0c930b25c4c2fb53ce4ac93e1d8955b5c813095bd83c5ba8eccfd22eae89aabb"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-route-detail.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        }
+      }
+    }
+  ],
+  "pinned_test_declarations": {
+    "test_baseline:core:tests/test_cognitive_policy_preservation.py#test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate": {
+      "source_blob": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+      "variants": [
+        "test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[BLOCKING]",
+        "test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[None]",
+        "test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[advisory]",
+        "test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[blocking]",
+        "test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[unknown]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_cognitive_policy_preservation.py#test_unsupported_patch_does_not_author_policy": {
+      "source_blob": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+      "variants": [
+        "test_unsupported_patch_does_not_author_policy[None]",
+        "test_unsupported_patch_does_not_author_policy[advisory]",
+        "test_unsupported_patch_does_not_author_policy[blocking]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_cognitive_policy_preservation.py#test_board_service_roundtrip_keeps_existing_blocking_policy": {
+      "source_blob": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+      "variants": [
+        "test_board_service_roundtrip_keeps_existing_blocking_policy"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_flow_health_settings.py#test_board_settings_publish_closed_versioned_flow_health_defaults": {
+      "source_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "variants": [
+        "test_board_settings_publish_closed_versioned_flow_health_defaults"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_flow_health_settings.py#test_successor_policy_preserves_the_complete_board_settings_document": {
+      "source_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "variants": [
+        "test_successor_policy_preserves_the_complete_board_settings_document"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_flow_health_settings.py#test_restore_uses_defaults_and_advances_revision": {
+      "source_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "variants": [
+        "test_restore_uses_defaults_and_advances_revision"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_flow_health_settings.py#test_flow_projection_resolves_the_typed_nested_policy": {
+      "source_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "variants": [
+        "test_flow_projection_resolves_the_typed_nested_policy"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_flow_health_settings.py#test_board_service_write_fences_the_full_settings_document": {
+      "source_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "variants": [
+        "test_board_service_write_fences_the_full_settings_document"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_flow_health_settings.py#test_board_service_lost_update_race_fails_before_mutation": {
+      "source_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "variants": [
+        "test_board_service_lost_update_race_fails_before_mutation"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_unavailable_parity_is_preserved_as_not_evaluated": {
+      "source_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "variants": [
+        "test_unavailable_parity_is_preserved_as_not_evaluated"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts": {
+      "source_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "variants": [
+        "test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_detector_finds_stale_digest_then_reconcile_clears": {
+      "source_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "variants": [
+        "test_detector_finds_stale_digest_then_reconcile_clears"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt": {
+      "source_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "variants": [
+        "test_mismatch_does_not_override_canonical_debt"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_query_global_layer_coherence": {
+      "source_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "variants": [
+        "test_query_global_layer_coherence"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_seed_only_digest_rejected_by_pipeline": {
+      "source_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "variants": [
+        "test_seed_only_digest_rejected_by_pipeline"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation[okto_pulse_list_by_board]",
+        "test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation[okto_pulse_list_knowledge]",
+        "test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation[okto_pulse_list_qa]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_validate_filters_empty_ok": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_validate_filters_empty_ok"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_validate_filters_none_ok": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_validate_filters_none_ok"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_validate_filters_valid_key_ok": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_validate_filters_valid_key_ok"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_validate_filters_valid_derivation_pending_key_ok": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_validate_filters_valid_derivation_pending_key_ok"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_validate_filters_invalid_key_rejected": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_validate_filters_invalid_key_rejected"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_validate_filters_unknown_scope_rejects_all": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_validate_filters_unknown_scope_rejects_all"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_supported_entity_types": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_supported_entity_types"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_structured_error_basic": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_structured_error_basic"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_structured_error_with_suggested_tool": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_structured_error_with_suggested_tool"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_unsupported_entity": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_unsupported_entity"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_qa_unsupported_entity": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_qa_unsupported_entity"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_knowledge_unsupported_entity": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_knowledge_unsupported_entity"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_snapshots_unsupported_entity": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_snapshots_unsupported_entity"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_invalid_filter_key": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_invalid_filter_key"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_knowledge_invalid_filter_key": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_knowledge_invalid_filter_key"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_rejects_filters_as_json_string": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_rejects_filters_as_json_string"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_rejects_malformed_filters_json": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_rejects_malformed_filters_json"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_qa_rejects_filters_as_json_string": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_qa_rejects_filters_as_json_string"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_qa_status_filter_narrows_by_answer_state": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_qa_status_filter_narrows_by_answer_state"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_qa_invalid_status_value_returns_structured_error": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_qa_invalid_status_value_returns_structured_error"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_knowledge_rejects_filters_as_json_string": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_knowledge_rejects_filters_as_json_string"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_rejects_empty_string_filters": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_rejects_empty_string_filters"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_spec_default_limit_is_100": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_spec_default_limit_is_100"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_ideation_default_limit_is_100": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_ideation_default_limit_is_100"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_spec_structure": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_spec_structure"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_ideation_structure": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_ideation_structure"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_refinement_requires_ideation_id": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_refinement_requires_ideation_id"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_refinement_with_ideation_id": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_refinement_with_ideation_id"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_filters_ideation_derivation_pending": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_filters_ideation_derivation_pending"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_filters_refinement_derivation_pending": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_filters_refinement_derivation_pending"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_legacy_list_tools_are_not_registered": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_legacy_list_tools_are_not_registered"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_consolidated_list_tools_are_registered": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_consolidated_list_tools_are_registered"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_deprecated_list_logging_helpers_are_absent": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_deprecated_list_logging_helpers_are_absent"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_valid_status_filter": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_valid_status_filter"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_sprint_is_retired": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_sprint_is_retired"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_returns_entity_type": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_returns_entity_type"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_snapshots_ideation": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_snapshots_ideation"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_snapshots_refinement": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_snapshots_refinement"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_description_documents_filters_per_entity_type": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_description_documents_filters_per_entity_type"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_invalid_filter_error_teaches_derivation_pending": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_by_board_invalid_filter_error_teaches_derivation_pending"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_tools_resource_documents_derivation_pending_triage": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_list_tools_resource_documents_derivation_pending_triage"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_agent_instructions_do_not_reference_legacy_list_tools": {
+      "source_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+      "variants": [
+        "test_agent_instructions_do_not_reference_legacy_list_tools"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestCoverageParity.test_coverage_row_keys_match": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_coverage_row_keys_match"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestCoverageParity.test_coverage_row_has_migrated_keys": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_coverage_row_has_migrated_keys"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestFunnelParity.test_funnel_top_level_keys_match": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_funnel_top_level_keys_match"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestFunnelParity.test_funnel_has_rich_shape": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_funnel_has_rich_shape"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestVelocityParity.test_velocity_weekly_bucket_keys_match": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_velocity_weekly_bucket_keys_match"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestVelocityParity.test_velocity_daily_granularity_accepted": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_velocity_daily_granularity_accepted"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestVelocityParity.test_velocity_bucket_has_migrated_keys": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_velocity_bucket_has_migrated_keys"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestSpecCoverageSummaryParity.test_all_expected_keys_present": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_all_expected_keys_present"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestSpecCoverageSummaryParity.test_override_args_do_not_change_shape": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_override_args_do_not_change_shape"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDecisionsHelpersParity.test_filter_shape_stable": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_filter_shape_stable"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDecisionsHelpersParity.test_stats_has_fixed_keys": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_stats_has_fixed_keys"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestBlockersParity.test_blockers_payload_shape": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_blockers_payload_shape"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestBlockersParity.test_filter_type_echoed_and_applied": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_filter_type_echoed_and_applied"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestBlockersParity.test_cancelled_specs_do_not_surface_uncovered_scenarios": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_cancelled_specs_do_not_surface_uncovered_scenarios"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestBlockersParity.test_invalid_stale_hours_raises": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_invalid_stale_hours_raises"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_task_gate_has_all_expected_keys": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_task_gate_has_all_expected_keys"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_spec_gate_has_all_expected_keys": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_spec_gate_has_all_expected_keys"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_task_gate_empty_input": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_task_gate_empty_input"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_spec_gate_empty_input": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_spec_gate_empty_input"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_spec_gate_aggregates_native_five_dimensions": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_spec_gate_aggregates_native_five_dimensions"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_task_gate_first_pass_tracked": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_task_gate_first_pass_tracked"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_classify_multi_count": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_classify_multi_count"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestValidationGateParity.test_classify_spec_multi_count": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_classify_spec_multi_count"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_rest_analytics_imports_service_functions": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_rest_analytics_imports_service_functions"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_server_delegates_analytics_to_use_cases": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_mcp_server_delegates_analytics_to_use_cases"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_re_exports_decisions_helpers": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_mcp_re_exports_decisions_helpers"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_re_exports_spec_coverage": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_mcp_re_exports_spec_coverage"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_architecture_rest_and_mcp_share_core_services": {
+      "source_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "variants": [
+        "test_architecture_rest_and_mcp_share_core_services"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_5cdbfe80_port_imports_in_isolation": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_5cdbfe80_port_imports_in_isolation"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_c8e09c8d_three_transports_and_request_scope": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_c8e09c8d_three_transports_and_request_scope"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_c8e09c8d_conversion_shim_preserves_precedence_and_source": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_c8e09c8d_conversion_shim_preserves_precedence_and_source"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_c8e09c8d_request_shim_and_legacy_helpers_present": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_c8e09c8d_request_shim_and_legacy_helpers_present"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_real_core_has_no_new_credential_violations": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_2411ba5b_real_core_has_no_new_credential_violations"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_new_direct_use_is_blocked": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_2411ba5b_new_direct_use_is_blocked[core]",
+        "test_ts_2411ba5b_new_direct_use_is_blocked[okto_pulse/core]"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_3ce862a7_agent_contracts_unchanged": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_3ce862a7_agent_contracts_unchanged"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_178da21e_port_and_gate_introduce_no_saas_symbols": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_178da21e_port_and_gate_introduce_no_saas_symbols"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_178da21e_agent_credential_contract_not_removed": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_ts_178da21e_agent_credential_contract_not_removed"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_port_dtos_and_protocol_shapes": {
+      "source_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "variants": [
+        "test_port_dtos_and_protocol_shapes"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_complete_readiness_keeps_native_ids_and_has_no_combined_score": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_complete_readiness_keeps_native_ids_and_has_no_combined_score"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_native_failure_cannot_be_compensated_by_another_review": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_native_failure_cannot_be_compensated_by_another_review[failed-approve-100-spec_validation]",
+        "test_native_failure_cannot_be_compensated_by_another_review[success-approve-40-decomposition]",
+        "test_native_failure_cannot_be_compensated_by_another_review[success-reject-100-decomposition]",
+        "test_native_failure_cannot_be_compensated_by_another_review[success-request_changes-100-decomposition]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_hidden_component_does_not_run_reader_or_expose_receipt_or_actions": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_hidden_component_does_not_run_reader_or_expose_receipt_or_actions"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_technical_failure_is_unavailable_without_protected_exception_text": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_technical_failure_is_unavailable_without_protected_exception_text"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_disabled_quality_does_not_require_its_exclusive_prerequisites": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_disabled_quality_does_not_require_its_exclusive_prerequisites"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_advisory_findings_remain_advisory_and_actions_require_write_authority": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_advisory_findings_remain_advisory_and_actions_require_write_authority"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_shared_coverage_writer_keeps_native_error_and_order": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_shared_coverage_writer_keeps_native_error_and_order"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_aggregate_refuses_an_incomplete_component_census": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_aggregate_refuses_an_incomplete_component_census"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_policy_projection_preserves_native_judgment": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_policy_projection_preserves_native_judgment[advisory_fail-ready-advisory]",
+        "test_policy_projection_preserves_native_judgment[blocking_fail-blocked-blocking]",
+        "test_policy_projection_preserves_native_judgment[blocking_pass-ready-blocking]",
+        "test_policy_projection_preserves_native_judgment[missing-blocked-blocking]",
+        "test_policy_projection_preserves_native_judgment[no_applicable_metrics-ready-off]",
+        "test_policy_projection_preserves_native_judgment[off-ready-off]",
+        "test_policy_projection_preserves_native_judgment[unavailable-unavailable-None]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_disabled_quality_and_decomposition_do_not_require_read_permissions": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_disabled_quality_and_decomposition_do_not_require_read_permissions"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_malformed_quality_edition_is_unavailable_not_authored_rejection": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_malformed_quality_edition_is_unavailable_not_authored_rejection"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[dangling_head]",
+        "test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[duplicate_head]",
+        "test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[missing_outcome]",
+        "test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[unknown_outcome]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_coverage_hides_native_diagnostics_without_component_read": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_coverage_hides_native_diagnostics_without_component_read[api_contracts-spec.contracts.read-contract_coverage-check_contract_coverage]",
+        "test_coverage_hides_native_diagnostics_without_component_read[integration_requirements-spec.integration_requirements.read-integration_coverage-check_ir_coverage]",
+        "test_coverage_hides_native_diagnostics_without_component_read[observability_requirements-spec.observability_requirements.read-observability_coverage-check_or_coverage]",
+        "test_coverage_hides_native_diagnostics_without_component_read[test_scenarios-spec.tests.read-test_card_coverage-check_test_coverage]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-board]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-none]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-spec]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-board]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-none]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-spec]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-board]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-none]",
+        "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-spec]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_skip_does_not_disclose_projection_without_read_permission": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_code_evidence_skip_does_not_disclose_projection_without_read_permission[code_traceability.evidence.read]",
+        "test_code_evidence_skip_does_not_disclose_projection_without_read_permission[code_traceability.investigation.read]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_validation_summary_requires_complete_current_planning": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_validation_summary_requires_complete_current_planning[done]",
+        "test_validation_summary_requires_complete_current_planning[in_progress]",
+        "test_validation_summary_requires_complete_current_planning[validated]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_quality_success_never_hides_failed_decomposition": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_quality_success_never_hides_failed_decomposition"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_unreadable_component_does_not_invent_failure_counts_or_disclose_ids": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_unreadable_component_does_not_invent_failure_counts_or_disclose_ids"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_previous_missing_or_failed_result_cannot_validate": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_previous_missing_or_failed_result_cannot_validate[None-None]",
+        "test_previous_missing_or_failed_result_cannot_validate[failed-1]",
+        "test_previous_missing_or_failed_result_cannot_validate[success-2]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_prevalidation_status_never_becomes_validated_from_green_components[cancelled]",
+        "test_prevalidation_status_never_becomes_validated_from_green_components[draft]",
+        "test_prevalidation_status_never_becomes_validated_from_green_components[review]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_ready_to_conclude_does_not_grant_action_permission": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_ready_to_conclude_does_not_grant_action_permission[approved]",
+        "test_ready_to_conclude_does_not_grant_action_permission[review]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_effective_exceptions_are_explicit_and_unknown_is_not_zero": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_effective_exceptions_are_explicit_and_unknown_is_not_zero"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_disabled_quality_never_disables_other_planning_gates": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_disabled_quality_never_disables_other_planning_gates"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_validation_summary_rejects_invalid_authority_inputs": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid0]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid1]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid2]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid3]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid4]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid5]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid6]",
+        "test_validation_summary_rejects_invalid_authority_inputs[invalid7]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_exception_count_counts_shared_skip_once_and_not_board_configuration": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_exception_count_counts_shared_skip_once_and_not_board_configuration[other-board-skip]",
+        "test_exception_count_counts_shared_skip_once_and_not_board_configuration[quality-off-only]",
+        "test_exception_count_counts_shared_skip_once_and_not_board_configuration[same-board-skip]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_exception_count_requires_current_readable_native_policy_counts": {
+      "source_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "variants": [
+        "test_exception_count_requires_current_readable_native_policy_counts[None-True-None]",
+        "test_exception_count_requires_current_readable_native_policy_counts[counts0-True-3]",
+        "test_exception_count_requires_current_readable_native_policy_counts[counts1-False-None]",
+        "test_exception_count_requires_current_readable_native_policy_counts[counts2-True-0]",
+        "test_exception_count_requires_current_readable_native_policy_counts[counts3-True-None]",
+        "test_exception_count_requires_current_readable_native_policy_counts[counts4-True-None]"
+      ],
+      "run": "core-governance"
+    },
+    "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts1_spec_done_rolls_back_at_each_uow_phase": {
+      "source_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "variants": [
+        "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard]",
+        "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent]",
+        "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone]",
+        "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_unlink]",
+        "test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit]"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts45_targeted_intent_crash_retry_is_order_independent": {
+      "source_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "variants": [
+        "test_ts45_targeted_intent_crash_retry_is_order_independent"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt": {
+      "source_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "variants": [
+        "test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_spec_delete_mints_only_spec_takedown_without_sprint_lookup": {
+      "source_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "variants": [
+        "test_spec_delete_mints_only_spec_takedown_without_sprint_lookup"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents": {
+      "source_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "variants": [
+        "test_ts7_three_delete_uows_converge_independent_intents"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest": {
+      "source_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "variants": [
+        "test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest"
+      ],
+      "run": "core-boundaries"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_card_gate_projection_keeps_history_bodies_inside_sqlite": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_card_gate_projection_keeps_history_bodies_inside_sqlite"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_application_persistence_round_trip_includes_and_rollback": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_application_persistence_round_trip_includes_and_rollback"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_application_persistence_synchronizes_legacy_direct_commit": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_application_persistence_synchronizes_legacy_direct_commit"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_card_rejection_cause_and_validation_receipt_round_trip": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_card_rejection_cause_and_validation_receipt_round_trip"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_spec_lifecycle_fence_serializes_concurrent_validation_heads": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_spec_lifecycle_fence_serializes_concurrent_validation_heads"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_deferred_allow_audit_does_not_lock_sqlite_during_read_phase": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_deferred_allow_audit_does_not_lock_sqlite_during_read_phase"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_ideation_derivation_pending_treats_null_complexity_as_false": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_ideation_derivation_pending_treats_null_complexity_as_false"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_application_persistence_adapter.py#test_agent_seen_item_is_board_scoped": {
+      "source_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "variants": [
+        "test_agent_seen_item_is_board_scoped"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_transport_bodies_exclude_every_path_owned_identifier": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_transport_bodies_exclude_every_path_owned_identifier"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_error_envelope_matches_typed_core_contract": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_rest_error_envelope_matches_typed_core_contract"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_projection_route_maps_detail_gate_contract_error_to_409": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_projection_route_maps_detail_gate_contract_error_to_409"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_projection_route_accepts_full_gate_and_executes_use_case": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_projection_route_accepts_full_gate_and_executes_use_case"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_cursor_is_signed_and_bound_to_board_and_filters": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_cursor_is_signed_and_bound_to_board_and_filters"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_cursor_decode_uses_fixed_signature_boundary": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_cursor_decode_uses_fixed_signature_boundary"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_routes_are_board_scoped_and_overlap_ack_is_card_scoped": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_routes_are_board_scoped_and_overlap_ack_is_card_scoped"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_selects_explicit_v2_command_without_adapter_semantics": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence-supersession]",
+        "test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence]",
+        "test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-investigation-receipt]"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_rest_v2_openapi_contracts_are_closed_and_version_visible": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_rest_v2_openapi_contracts_are_closed_and_version_visible"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_code_traceability_rest.py#test_code_traceability_community_modules_have_no_source_acquisition": {
+      "source_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "variants": [
+        "test_code_traceability_community_modules_have_no_source_acquisition"
+      ],
+      "run": "community-lifecycle"
+    },
+    "test_baseline:community:tests/test_delivery_progress_read.py#test_older_checkpoint_and_full_detail_remain_reachable_without_credit": {
+      "source_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+      "variants": [
+        "test_older_checkpoint_and_full_detail_remain_reachable_without_credit"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_progress_read.py#test_cursor_refuses_scope_or_generation_change": {
+      "source_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+      "variants": [
+        "test_cursor_refuses_scope_or_generation_change[actor]",
+        "test_cursor_refuses_scope_or_generation_change[append]",
+        "test_cursor_refuses_scope_or_generation_change[edition]",
+        "test_cursor_refuses_scope_or_generation_change[limit]",
+        "test_cursor_refuses_scope_or_generation_change[malformed]",
+        "test_cursor_refuses_scope_or_generation_change[revoke]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_progress_read.py#test_no_foreign_detail_and_no_graph_or_whole_spec_read": {
+      "source_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+      "variants": [
+        "test_no_foreign_detail_and_no_graph_or_whole_spec_read"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache": {
+      "source_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+      "variants": [
+        "test_rest_mcp_read_parity_and_no_cache[ledger]",
+        "test_rest_mcp_read_parity_and_no_cache[progress]",
+        "test_rest_mcp_read_parity_and_no_cache[resume]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_read_error_http_classification_preserves_the_mcp_code_and_native_reason": {
+      "source_blob": "fa7407937598e42f560682ce3b78904b912e3769",
+      "variants": [
+        "test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_assessment_unavailable-503]",
+        "test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_cursor_stale-409]",
+        "test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_limit_exceeded-503]",
+        "test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_query_invalid-422]",
+        "test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_scope_mismatch-404]",
+        "test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_snapshot_changed-409]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error": {
+      "source_blob": "fa7407937598e42f560682ce3b78904b912e3769",
+      "variants": [
+        "test_existing_move_routes_and_tools_publish_compact_delivery_error[card-native_schema]",
+        "test_existing_move_routes_and_tools_publish_compact_delivery_error[spec-native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_persisted_rest_reads_published_generation_with_current_authorization": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_persisted_rest_reads_published_generation_with_current_authorization[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_incompatible_persisted_generation_is_unavailable_without_actions": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_incompatible_persisted_generation_is_unavailable_without_actions[delivery-readiness-evaluator/future-native_schema]",
+        "test_incompatible_persisted_generation_is_unavailable_without_actions[delivery-readiness-evaluator/v7-native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_persisted_rest_and_mcp_never_enter_source_evaluator_or_diagnostics": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_persisted_rest_and_mcp_never_enter_source_evaluator_or_diagnostics[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_persisted_spec_projection_requires_current_card_read_permission": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_persisted_spec_projection_requires_current_card_read_permission[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls[None-native_schema]",
+        "test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls[task-native_schema]",
+        "test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls[test-native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_persisted_diagnostics_restrict_detail_after_current_permission_change": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_persisted_diagnostics_restrict_detail_after_current_permission_change[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_S05_query_errors_are_structured_on_both_surfaces": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_S05_query_errors_are_structured_on_both_surfaces[patch0-native_schema]",
+        "test_S05_query_errors_are_structured_on_both_surfaces[patch1-native_schema]",
+        "test_S05_query_errors_are_structured_on_both_surfaces[patch2-native_schema]",
+        "test_S05_query_errors_are_structured_on_both_surfaces[patch3-native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snapshot": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snapshot[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_scope_error_is_not_empty_success": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_scope_error_is_not_empty_success[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_S12_current_denial_overrides_old_authenticated_permission_claims": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_S12_current_denial_overrides_old_authenticated_permission_claims[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_readiness_rest_query_rejects_unknown_fields": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_readiness_rest_query_rejects_unknown_fields[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_P08_board_summary_matches_authorized_native_details_without_writes": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_P08_board_summary_matches_authorized_native_details_without_writes[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_P08_board_summary_reports_pending_initial_without_false_zero": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_P08_board_summary_reports_pending_initial_without_false_zero[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_P08_board_summary_rest_mcp_parity": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_P08_board_summary_rest_mcp_parity[native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_P08_summary_reauthorizes_current_access": {
+      "source_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "variants": [
+        "test_P08_summary_reauthorizes_current_access[card-native_schema]",
+        "test_P08_summary_reauthorizes_current_access[evidence-native_schema]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_atomic_report_manifest_replay_and_later_rework_do_not_resubmit": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_atomic_report_manifest_replay_and_later_rework_do_not_resubmit"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_pre_upgrade_started_report_only_replays_identical_receipt": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_pre_upgrade_started_report_only_replays_identical_receipt"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[impact]",
+        "test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[late]",
+        "test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[permission]",
+        "test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[selection]",
+        "test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[state]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_inline_execution_and_its_events_rollback_when_report_is_rejected": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_inline_execution_and_its_events_rollback_when_report_is_rejected"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_canonical_transports_compose_and_preserve_report_gate[False-mcp]",
+        "test_canonical_transports_compose_and_preserve_report_gate[False-rest]",
+        "test_canonical_transports_compose_and_preserve_report_gate[True-mcp]",
+        "test_canonical_transports_compose_and_preserve_report_gate[True-rest]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_concurrent_identical_submissions_share_one_batch_and_report": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_concurrent_identical_submissions_share_one_batch_and_report"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_report_and_new_evidence_serialize_without_mixing_snapshots": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_report_and_new_evidence_serialize_without_mixing_snapshots[False]",
+        "test_report_and_new_evidence_serialize_without_mixing_snapshots[True]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_report.py#test_unknown_report_outcome_retries_once_in_fresh_session": {
+      "source_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "variants": [
+        "test_unknown_report_outcome_retries_once_in_fresh_session[False]",
+        "test_unknown_report_outcome_retries_once_in_fresh_session[True]"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_resume_limits.py#test_multibyte_manifest_is_capped_without_skipping_progress_cursor": {
+      "source_blob": "7a33e637d15014e7b819c64f2274a35481166806",
+      "variants": [
+        "test_multibyte_manifest_is_capped_without_skipping_progress_cursor"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_related_signed_tests_respect_split_contributions_and_inherited_rule": {
+      "source_blob": "0bc71d3df5215df0ce130f63a0287364a9cea2ff",
+      "variants": [
+        "test_related_signed_tests_respect_split_contributions_and_inherited_rule"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_missing_test_owner_is_unknown_work_not_zero_verification": {
+      "source_blob": "0bc71d3df5215df0ce130f63a0287364a9cea2ff",
+      "variants": [
+        "test_missing_test_owner_is_unknown_work_not_zero_verification"
+      ],
+      "run": "community-delivery"
+    },
+    "test_baseline:community:tests/test_installed_delivery_browser.py#test_installed_spa_preserves_native_partial_delivery": {
+      "source_blob": "0bbf604921ac51366f9da240778dc3c54dff2a26",
+      "variants": [
+        "test_installed_spa_preserves_native_partial_delivery"
+      ],
+      "run": "installed_opt_in"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_coverage_cold_readers_never_open_checkpoint_or_prepare": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_coverage_cold_readers_never_open_checkpoint_or_prepare"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_activation_observation_never_cold_opens_or_acquires_writer": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_activation_observation_never_cold_opens_or_acquires_writer"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_activation_observation_revalidates_route_while_pinned_and_releases_on_failure": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_activation_observation_revalidates_route_while_pinned_and_releases_on_failure"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_activation_observation_refuses_close_without_touching_reader": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_activation_observation_refuses_close_without_touching_reader"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_core_activation_recovers_after_real_admission_contention": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_core_activation_recovers_after_real_admission_contention"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_coverage_unconfigured_readers_report_configuration_without_opening": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_coverage_unconfigured_readers_report_configuration_without_opening"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_prepared_readers_pin_exact_generation_and_release_on_failure": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_prepared_readers_pin_exact_generation_and_release_on_failure"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_lifecycle_prepares_after_durability_without_removing_any_step": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_lifecycle_prepares_after_durability_without_removing_any_step[checkpoint-expected0]",
+        "test_lifecycle_prepares_after_durability_without_removing_any_step[flush-expected1]",
+        "test_lifecycle_prepares_after_durability_without_removing_any_step[fsync-expected2]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_optional_reader_preparation_failure_does_not_rewrite_durability": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_optional_reader_preparation_failure_does_not_rewrite_durability"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_runtime_budget_uses_composed_constructor_values_without_opening_graphs": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_runtime_budget_uses_composed_constructor_values_without_opening_graphs"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_schema_manager_receives_the_same_scoped_reader_scheduler": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_schema_manager_receives_the_same_scoped_reader_scheduler"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_grafx_common_write_fence_revalidates_lease_and_route": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_grafx_common_write_fence_revalidates_lease_and_route"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_grafx_common_write_fence_rejects_stale_route": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_grafx_common_write_fence_rejects_stale_route"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_first_reader_join_checkpoints_transparently_when_wal_is_ahead": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_first_reader_join_checkpoints_transparently_when_wal_is_ahead[foreground]",
+        "test_first_reader_join_checkpoints_transparently_when_wal_is_ahead[lifecycle]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_build_is_read_only_and_every_board_port_shares_one_route_identity": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_build_is_read_only_and_every_board_port_shares_one_route_identity"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_health_proves_unbound_empty_board_absent_without_opening_or_writing": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_health_proves_unbound_empty_board_absent_without_opening_or_writing"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_board_reader_lanes_are_distinct_from_the_writer_participant": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_board_reader_lanes_are_distinct_from_the_writer_participant"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_builder_accepts_and_validates_exact_prebuilt_shared_components": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_builder_accepts_and_validates_exact_prebuilt_shared_components"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_builder_applies_one_generation_policy_to_the_shared_pool": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_builder_applies_one_generation_policy_to_the_shared_pool"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_explicit_initialization_is_the_only_grafx_first_boot_door": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_explicit_initialization_is_the_only_grafx_first_boot_door"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_adopt_existing_board_route_is_noncreating_and_publishes_only_storage": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_adopt_existing_board_route_is_noncreating_and_publishes_only_storage"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_adopt_returns_an_existing_binding_without_recreating_missing_physical": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_adopt_returns_an_existing_binding_without_recreating_missing_physical"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_adopt_fails_closed_on_ambiguous_existing_storage": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_adopt_fails_closed_on_ambiguous_existing_storage"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_adoption_retries_only_a_typed_persisted_grafx_geometry": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_adoption_retries_only_a_typed_persisted_grafx_geometry"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_routed_grafx_open_validates_without_schema_initialization": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_routed_grafx_open_validates_without_schema_initialization"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_reader_preparation_reports_actual_available_participants": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_reader_preparation_reports_actual_available_participants[0]",
+        "test_reader_preparation_reports_actual_available_participants[1]",
+        "test_reader_preparation_reports_actual_available_participants[2]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_no_configured_readers_cannot_report_prepared": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_no_configured_readers_cannot_report_prepared"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_direct_lifecycle_requires_explicit_reader_readiness": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_direct_lifecycle_requires_explicit_reader_readiness[False]",
+        "test_direct_lifecycle_requires_explicit_reader_readiness[None]",
+        "test_direct_lifecycle_requires_explicit_reader_readiness[True]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_routed_open_writer_success_does_not_imply_reader_success": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_routed_open_writer_success_does_not_imply_reader_success"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_routed_open_refuses_lost_ownership_before_preparing_readers": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_routed_open_refuses_lost_ownership_before_preparing_readers[prepare_query_reader]",
+        "test_routed_open_refuses_lost_ownership_before_preparing_readers[prepare_query_readers]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_transaction_pins_shared_grafx_handle_until_terminal_close": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_transaction_pins_shared_grafx_handle_until_terminal_close"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_transaction_terminal_close_is_safe_in_copied_worker_context": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_transaction_terminal_close_is_safe_in_copied_worker_context"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_routed_board_graph_composition.py#test_retired_rollout_storage_is_refused_without_writes": {
+      "source_blob": "45edbc681269701f78911856c388c914f5991158",
+      "variants": [
+        "test_retired_rollout_storage_is_refused_without_writes[initialize-directory]",
+        "test_retired_rollout_storage_is_refused_without_writes[initialize-file]",
+        "test_retired_rollout_storage_is_refused_without_writes[inspect-directory]",
+        "test_retired_rollout_storage_is_refused_without_writes[inspect-file]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_dependency_delete_guards_block_direct_erasure_and_allow_parent_cascades": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_dependency_delete_guards_block_direct_erasure_and_allow_parent_cascades"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_relational_authority_rejects_cross_board_edges_and_spec_reparenting": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_relational_authority_rejects_cross_board_edges_and_spec_reparenting"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incoming_lifecycle_guard_keeps_one_bounded_probe_row": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_incoming_lifecycle_guard_keeps_one_bounded_probe_row"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_mutation_ledger_replays_exact_actor_type_and_preserves_audit": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_mutation_ledger_replays_exact_actor_type_and_preserves_audit"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incompatible_mutation_receipt_is_refused_without_repair": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_incompatible_mutation_receipt_is_refused_without_repair[1]",
+        "test_incompatible_mutation_receipt_is_refused_without_repair[None]",
+        "test_incompatible_mutation_receipt_is_refused_without_repair[missing]",
+        "test_incompatible_mutation_receipt_is_refused_without_repair[true]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_add_rolls_back_every_sql_effect_after_injected_failure": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_ac19_add_rolls_back_every_sql_effect_after_injected_failure"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_remove_rolls_back_every_sql_effect_after_injected_failure": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_ac19_remove_rolls_back_every_sql_effect_after_injected_failure"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_page_and_batch_are_bounded_and_archived_done_is_a_blocker": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_page_and_batch_are_bounded_and_archived_done_is_a_blocker"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_page_uses_one_snapshot_across_concurrent_commit": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_sqlite_page_uses_one_snapshot_across_concurrent_commit[add]",
+        "test_sqlite_page_uses_one_snapshot_across_concurrent_commit[remove]"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_uow_snapshot_starts_before_authorization_read": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_sqlite_uow_snapshot_starts_before_authorization_read"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_readiness_keeps_exact_blocker_categories_beyond_detail_limit": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_readiness_keeps_exact_blocker_categories_beyond_detail_limit"
+      ],
+      "run": "community-recovery"
+    },
+    "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_board_lock_serializes_reciprocal_adds_as_one_cycle": {
+      "source_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "variants": [
+        "test_sqlite_board_lock_serializes_reciprocal_adds_as_one_cycle"
+      ],
+      "run": "community-recovery"
+    }
+  },
+  "scope": "Standard selection from the Python test files changed since the frozen qualification, plus its installed Delivery browser test. The standard runner uses the candidate source tree.",
+  "standard_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/pytest_current.py",
+    "sha256": "b02d8a243061194c550cc6b44fbb2965531fb75cd0c48cdb78a3272d35ea3d52"
+  },
+  "runner_versions": {
+    "python": "3.13.1",
+    "pytest": "8.3.4",
+    "pytest_asyncio": "0.25.3"
+  },
+  "runner_versions_capture": {
+    "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/runner-versions.json",
+    "sha256": "6dff147719b5d8d221078a4213a3b56ce21de136fe0a3a400bd7cf0ba6edcd78"
+  },
+  "wheel_preservation": "inventory/r5-current-wheel-preservation.json",
+  "qualified_standard_replay": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "collection_runner": {
+      "path": "inventory/evidence/changed-standard-replay/collect-frozen-changed-tests.py",
+      "sha256": "ca92811e95e33b7ed881f8439092ee25b7842dc3d39b36db146f5125220e05aa"
+    },
+    "runner": {
+      "path": "inventory/evidence/changed-standard-replay/replay-changed-tests.py",
+      "sha256": "bbd89bf366d6b56cc3f2e702843d05aec5d89ffafddab7af5187329ededb6210"
+    },
+    "frozen_collection": {
+      "core": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/selection.json",
+          "sha256": "b114d7c7925c2c1f291b1c47dfa2bd9cf2fc79deabc1008ad7ea9dc481ea2c2f"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/pytest.log",
+          "sha256": "76e67087dde1d4b1f061063bce1430cc0f7544eca233131933504047cd570a26"
+        },
+        "collection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/core/collection.json",
+          "sha256": "f56764940064c2610c187388ee6b6b7cce5b3d48262d1c9c3691efd7608d9872"
+        }
+      },
+      "community": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/selection.json",
+          "sha256": "830151178e8c0168913df323ef94c31afda8d654e73be024fe98ed0da5746f65"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/pytest.log",
+          "sha256": "adbe691aab139244b6432fb7e5834f37b410b0307cae6e509ace1b2c54a9a2fe"
+        },
+        "collection": {
+          "path": "inventory/evidence/changed-standard-replay/frozen/community/collection.json",
+          "sha256": "11e6f282c06db49c26cc68d25263bcb01c7dbadf334b31a20c9eeddf404c4b3f"
+        }
+      }
+    },
+    "runs": {
+      "core-governance": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/selection.json",
+          "sha256": "26127e11b5d6f8af3645e8cb663597ca544d7beb8c5dcbd6f5a02b56162230c6"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/pytest.log",
+          "sha256": "4d80d82c0070d23a13007177049fa277db86cf48930ca9d0091efd8b8b973fe5"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/core-governance/junit.xml",
+          "sha256": "bf4cde15efbb80cd531f496773af0ffc8fe9b824797987171362eab52ca3317c"
+        }
+      },
+      "core-boundaries": {
+        "selection": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/selection.json",
+          "sha256": "170081b9d10efc1999fa7880e6420752e25f479adb23bae046273a51192d0fea"
+        },
+        "terminal": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/pytest.log",
+          "sha256": "3bcb47a6b11a938b40a0e1185b5fdb4497c19fffd9e70daa7be0c8ee494292f8"
+        },
+        "junit": {
+          "path": "inventory/evidence/kg-health-parity/replay/core-boundaries/junit.xml",
+          "sha256": "113d7661223c92b44096688ed0558e5ee3b37a9c36d8cd28f101b1f7dd8e4028"
+        }
+      },
+      "community-delivery": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/selection.json",
+          "sha256": "df84c8335365bfdce14242adadbb8dfee17f1d61d6baa641c05f8e2a324403f2"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/pytest.log",
+          "sha256": "9f7d2a8360719f4ebc0267e53da6f13091d83d1347e836764c1fff29d14e11a0"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/community-delivery/junit.xml",
+          "sha256": "4339c81ee380f10e7896e5bc88b56c7eb1f7234801287843ad445ea2f11f019a"
+        }
+      },
+      "community-lifecycle": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/selection.json",
+          "sha256": "295ba9fbd26e0e6a14f5e506c8e380e4d4ccfb7e33ff0cb342e6a34d966103b4"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/pytest.log",
+          "sha256": "bd9791c02b89ee966b12f3f0149fb05e131b807d66c32fca694f4199b7458508"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/community-lifecycle/junit.xml",
+          "sha256": "836fa737d2b7a8a45ae19345491d339980fd8448ad3148e719910e67f9de30a1"
+        }
+      },
+      "community-recovery": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/selection.json",
+          "sha256": "60b7b80e4f2a8f88e659321e4d4c34712703a77349993158c8224bdb5e776c00"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/pytest.log",
+          "sha256": "75e4abf8b90b7e241224ecef0246f3fd68415312941e365e4be17e1410c5d88b"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/community-recovery/junit.xml",
+          "sha256": "141c329c6b50fbbd28429354115a762176d9e08a122bfb64dd504bac6cee0be6"
+        }
+      }
+    }
+  },
+  "qualified_installed_opt_in": {
+    "selection": {
+      "path": "inventory/evidence/changed-standard-replay/installed/selection.json",
+      "sha256": "ab179c2ba8d9aa44950ab6391a991370d2bf2e863eb36d9434f4c813363a7811"
+    },
+    "terminal": {
+      "path": "inventory/evidence/changed-standard-replay/installed/exit.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    "junit": {
+      "path": "inventory/evidence/changed-standard-replay/installed/junit.xml",
+      "sha256": "02c98c1f60d0d69a95fdc12c41c2bccc2ff5395600271c433722098806b7451d"
+    },
+    "test_log": {
+      "path": "inventory/evidence/changed-standard-replay/installed/pytest.log",
+      "sha256": "5e82074b20e120156336dc4963c0638f14f0005c03416d03aa774ad7caf87d0b"
+    },
+    "browser_junit": {
+      "path": "inventory/evidence/changed-standard-replay/installed/browser.xml",
+      "sha256": "14662ca3e2f8deb59e75dfed4371248d5f4fa454983be62e85e06729a7173383"
+    },
+    "browser_log": {
+      "path": "inventory/evidence/changed-standard-replay/installed/browser.log",
+      "sha256": "303e1eee131974f287b25b79484c9098211b724f898669c5221a343ef760d711"
+    },
+    "result": {
+      "path": "inventory/evidence/changed-standard-replay/installed/installed-browser-result.json",
+      "sha256": "53c26846487645239c87c83730f0aa8f844fe591ea970fe71634f1a765372843"
+    },
+    "runner": {
+      "path": "inventory/evidence/changed-standard-replay/installed/replay-installed-delivery.py",
+      "sha256": "43e5fb7cbb2a50c3a1a8c0dc8a33ad88e4bb8788c330f94729192134ae2d7ea7"
+    },
+    "fixture": {
+      "path": "C:/Users/jpamb/AppData/Local/Temp/pulse-lite-native-delivery-current/browser-final/tests/test_inherited_br_promoted_ir_0/candidates.sqlite",
+      "sha256": "ce37d563cb61828ae9d8d884c52677cee4cfa2241d76a92e6b8e81363becacd5"
+    }
+  },
+  "historical_isolated_retry": {
+    "selection": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/selection.json",
+      "sha256": "fb5ab0da787ede1263a1035640ac331f3da61c5f220c117e9b8d8f67d1ecc342"
+    },
+    "terminal": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/exit.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    "junit": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/junit.xml",
+      "sha256": "4f584fdbb95b3c155dbe4a52fd7e313fa472130f54fdc4370a01d1fe50080ca2"
+    },
+    "log": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/pytest.log",
+      "sha256": "6622ad0dec42a7c908e6e1e3453bb5d6357f3314d71f074aa9e21dfbf3c62b70"
+    },
+    "runner": {
+      "path": "inventory/evidence/changed-standard-replay/historical-kg-retry/replay-isolated-kg.py",
+      "sha256": "1faed04bd06d5f1f90ea77f0a39ef64d6468eaa5dd0578f3425b4212b6cd01c8"
+    }
+  },
+  "qualified_kg_deadline_replay": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "paired_runner": {
+      "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-kg-deadline-pair.py",
+      "sha256": "8581ef3856610f192c340f2ba68ecbea5fc8f097df22bd23a30b23980f005f13"
+    },
+    "paired": {
+      "tagged": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/selection.json",
+          "sha256": "bc8b2930754765cfdc53c8d0e15fd9511e3bfc124f1b773daf0e571f94de15b7"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/junit.xml",
+          "sha256": "5d83c9ef8b69a637c76a11418c0a59edf3961da9dac5ad25bee148dca1caaa71"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/tagged/pytest.log",
+          "sha256": "11be06c6af0237943cb9a0c080c635bbe67176b31425589a36c4a53868a7b34e"
+        }
+      },
+      "qualified": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/selection.json",
+          "sha256": "96a6274ed7427c40a076f2c5cff5eba55c393f5181651c8fdfb25bc281144222"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/junit.xml",
+          "sha256": "11352139a590b5112b06cdc020dda7e0a1109c13aa6b2b208a9cc4dae311a359"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified/pytest.log",
+          "sha256": "2e7eee560896d57881c28b8094c42672669c6c39f5659a90557bafcf953f2962"
+        }
+      }
+    },
+    "controlled": {
+      "historical-graph": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/selection.json",
+          "sha256": "ecc859cb41656f0be8dc2be63375ab37cc1e7435d77ba0abd5f8ebdcb17d355f"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/exit.json",
+          "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/junit.xml",
+          "sha256": "39d8b7e782f134895408a58ea50730601812b23ce61098fce0d5af05e49d7e1a"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/pytest.log",
+          "sha256": "9d68cececf7ebbb621cfb69426191b0af76d69ae708cd477f159e2875146d71c"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-graph/observations.json",
+          "sha256": "ec89a234a7ba46a58e5ee13216387e25627a9a6cf1bca5a649b3ff1c10e4253d"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-controlled-kg-deadlines.py",
+          "sha256": "a2b4c979211f13f4555b4c62fc04d12f89a170866e4aa820ee83823550134865"
+        }
+      },
+      "qualified-graph": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/selection.json",
+          "sha256": "19dcf7ad8db0ddb8eb719308e577fbc03ae82219ad46a62d2ae5b556482f1d64"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/junit.xml",
+          "sha256": "3011a06eb8ba022916448225b01b234d80d3e2e2efa6cdb0b0ec36f9489064e7"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/pytest.log",
+          "sha256": "3b85046c1aa6edd5b786d120b3b7cd67cd270933146827c47848209d3a218f48"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/qualified-graph/observations.json",
+          "sha256": "b6b99cda047e57b3febdcc5de7c431fc7f839a2e6a7def046200e437a5a74a74"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-controlled-kg-deadlines.py",
+          "sha256": "a2b4c979211f13f4555b4c62fc04d12f89a170866e4aa820ee83823550134865"
+        }
+      },
+      "historical-parity": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/selection.json",
+          "sha256": "dea95cbbbfbd54bb7d24b16f397c944b3df08352e1c161cabcfa8917612d962d"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/exit.json",
+          "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/junit.xml",
+          "sha256": "d37f6db41cb6084cf405e0aaef8bbcf4e33d5fbe8f9bfbf1a49796367adb2487"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/pytest.log",
+          "sha256": "5470bfc9257d482c7d9be21ba55665a7a7939ffae7329d338f4a4f6a6f5fe73e"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity/observations.json",
+          "sha256": "65b5822a5ea790893c3506ac79a8319b01ffd2471e33119af197214333ae9b71"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-controlled-kg-deadlines.py",
+          "sha256": "a2b4c979211f13f4555b4c62fc04d12f89a170866e4aa820ee83823550134865"
+        }
+      },
+      "historical-parity-recovery": {
+        "selection": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/selection.json",
+          "sha256": "fea17ec27dc0616f79e74cb89d14733371aae7d5a2667ee51a32dea280f11e44"
+        },
+        "terminal": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/exit.json",
+          "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+        },
+        "junit": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/junit.xml",
+          "sha256": "4690636185aff9e7ecc4d3d369020aa587394b1a6701c0bed7619d0de1041056"
+        },
+        "log": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/pytest.log",
+          "sha256": "653ccb57dfd3f60a7ff708955b1c37e0d6a4b795d1e285fe8307d611d5715676"
+        },
+        "observations": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/historical-parity-recovery/observations.json",
+          "sha256": "828c911920bcf11b55786f40a8ca89f3bedc802e924c5519b057d183b8e8bb34"
+        },
+        "runner": {
+          "path": "inventory/evidence/changed-standard-replay/kg-deadline/replay-kg-parity-recovery.py",
+          "sha256": "1b38acf741d970f0b82b3834de23249645215da0b82122d6702c9bea8fce3620"
+        }
+      }
+    }
+  }
+}

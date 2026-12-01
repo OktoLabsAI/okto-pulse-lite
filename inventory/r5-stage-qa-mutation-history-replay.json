@@ -1,0 +1,587 @@
+{
+  "scope": "Stage Q&A replies, Knowledge and question deletion, and authored Ideation and Refinement history.",
+  "authority": [
+    "A03",
+    "A04",
+    "A92",
+    "R02"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead"
+  },
+  "lite_source_commit": "9956f6bb14c426def24e027c029d289bed638d3d",
+  "fixture": "Separate temporary SQLite homes. Boards, Ideations and Specs were created over REST. Draft Refinements were inserted under their fixture Ideations. The first accepted Ideation title change was preserved while the replay runner's history-field assertion was corrected.",
+  "comparison": "Full response bodies and statuses match after canonicalizing generated IDs, timestamps and Knowledge hashes, which are independently checked against the original envelope. The saved same-author Q&A setting is replayed separately under R02.",
+  "artifact_inputs": {
+    "tagged": {
+      "initial_title_observation": {
+        "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/tagged/raw.json",
+        "sha256": "5bc8ad5a1111734e443f83b284a546a2df2de73e35935c3e8360b01a5c6d57ae"
+      },
+      "raw": {
+        "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/tagged-2/raw.json",
+        "sha256": "745a184933876475e47eda0cea88389d514f643eff6f0c9963124119022b98d6"
+      },
+      "ids": {
+        "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/tagged-2/ids.json",
+        "sha256": "25bbc4e3f70d8773963180c7124f7ff44be103305c4bb215357294e7f71ab882"
+      }
+    },
+    "lite": {
+      "initial_title_observation": {
+        "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/lite/raw.json",
+        "sha256": "d3de1345cc7c3f9d8e3e04aea11b2b3ea686e255896c9a886451e61fe8c404b4"
+      },
+      "raw": {
+        "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/lite-2/raw.json",
+        "sha256": "1694433f02fcd24cfca25f4154057a4df2f86c2950588c4bd36942ff917c3b9a"
+      },
+      "ids": {
+        "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/lite-2/ids.json",
+        "sha256": "62140110eac31ad5673fbc59b4afa6f6a0e1d83e02ede56f5b8401b2a6026318"
+      }
+    }
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/replay.py",
+    "sha256": "63c11b27ab638888c962398dd95992e4d5c7db8077f5ddeea0d586459272df1e"
+  },
+  "launcher": {
+    "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+    "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+  },
+  "common_cases": {
+    "ideations.title.patch": {
+      "operation": "PATCH:/api/v1/ideations/{ideation_id}",
+      "status": 200,
+      "body_sha256": "e99c2a8ff4266f4f70f7a790ed040925484248a66fb07c2e391259f8f328bf81"
+    },
+    "ideations.title.history": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/history",
+      "status": 200,
+      "body_sha256": "9f7f7873c3027aa25ce392523a25675017ec267f2a075c14f6d040707a1daca0"
+    },
+    "ideations.title.history_missing": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/history",
+      "status": 404,
+      "body_sha256": "8cd1a9b1d7c343644277b2419ea3b0e5160d6f3d03a35df9a3794f9b46ce8f01"
+    },
+    "ideations.answer.wrong_parent": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "ideations.answer.invalid_option": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "status": 422,
+      "body_sha256": "33448f0c713663b671a0803367490a3c184dcea9ba39892b949a570b93891cc6"
+    },
+    "ideations.question.after_invalid": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "3dfe4b599bcea12684fc8788e8c9a0a33cf466913c907b51a202059c44b5f3ed"
+    },
+    "ideations.answer.choice": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "status": 200,
+      "body_sha256": "1b79ba5206e3017efc3a1230d238e7f1128a053850eddd9626890e499593cf23"
+    },
+    "ideations.answer.text": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "status": 200,
+      "body_sha256": "17e9061593f3a2f6fa5f6fb57d003913930378d9a65472dd8e9db27891b3bd16"
+    },
+    "ideations.question.delete_wrong_parent": {
+      "operation": "DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "ideations.question.delete": {
+      "operation": "DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+      "status": 204,
+      "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "ideations.question.delete_again": {
+      "operation": "DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "ideations.question.empty": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.question.peer_survives": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "522f21c0e1303d7346a256c53555516176d993c99ece425aba4cefc19939188c"
+    },
+    "ideations.knowledge.delete_wrong_parent": {
+      "operation": "DELETE:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "ideations.knowledge.delete": {
+      "operation": "DELETE:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 204,
+      "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "ideations.knowledge.delete_again": {
+      "operation": "DELETE:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "ideations.knowledge.empty": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.knowledge.absent": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "ideations.knowledge.peer_detail": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "ade8589ca09289446cce2a2b51ff393fd748a89d585697131ff5d2642e51bcab"
+    },
+    "refinements.title.patch": {
+      "operation": "PATCH:/api/v1/refinements/{refinement_id}",
+      "status": 200,
+      "body_sha256": "93fe30e67aca6cf9a00f4534068c667e1f7b884df629eb0308072dc5dcdf3acb"
+    },
+    "refinements.title.history": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/history",
+      "status": 200,
+      "body_sha256": "3bee8a14e8ec5225a42feef90e140a493859396c6651289aaef4e2974c515de0"
+    },
+    "refinements.title.history_missing": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/history",
+      "status": 404,
+      "body_sha256": "c9f9e6a373f566139a3861df77af41d5fc96cdd2fab71739a8e2873ea279e379"
+    },
+    "refinements.answer.wrong_parent": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "refinements.answer.invalid_option": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "status": 422,
+      "body_sha256": "33448f0c713663b671a0803367490a3c184dcea9ba39892b949a570b93891cc6"
+    },
+    "refinements.question.after_invalid": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "7f71d769fa230090e9d83e60b589b7e00601e388f25f50fe8f1d098f19c46881"
+    },
+    "refinements.answer.choice": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "status": 200,
+      "body_sha256": "cf90bba242b51ae3c6e5d3564be4197588943c752fb7777f4492ed1ecf10dffc"
+    },
+    "refinements.answer.text": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "status": 200,
+      "body_sha256": "4e680433775f06c3a1b243880f083acce03f0daee12edcb5cbd9c80f804dc003"
+    },
+    "refinements.question.delete_wrong_parent": {
+      "operation": "DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "refinements.question.delete": {
+      "operation": "DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+      "status": 204,
+      "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "refinements.question.delete_again": {
+      "operation": "DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "refinements.question.empty": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.question.peer_survives": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "22c251553867d9e1ef5177e34ebba09bc04468f5519f933243aa4de5c5a750f2"
+    },
+    "refinements.knowledge.delete_wrong_parent": {
+      "operation": "DELETE:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "refinements.knowledge.delete": {
+      "operation": "DELETE:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 204,
+      "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "refinements.knowledge.delete_again": {
+      "operation": "DELETE:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "refinements.knowledge.empty": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.knowledge.absent": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "refinements.knowledge.peer_detail": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "6078add6ada750cae03c596771bce7c312f7b9fe1935d0981130b228fcbe9450"
+    },
+    "specs.answer.wrong_parent": {
+      "operation": "POST:/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "specs.answer.invalid_option": {
+      "operation": "POST:/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+      "status": 422,
+      "body_sha256": "33448f0c713663b671a0803367490a3c184dcea9ba39892b949a570b93891cc6"
+    },
+    "specs.question.after_invalid": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "9119ce1f2bd99be61e69ef7ecac1ac041098ddb2501920cb54d7608993899e9b"
+    },
+    "specs.answer.choice": {
+      "operation": "POST:/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+      "status": 200,
+      "body_sha256": "2c33004ccc3b8c97d6dd5668363ba92b3bc51bf6f36c6f0a3bda25da36f8caf5"
+    },
+    "specs.answer.text": {
+      "operation": "POST:/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+      "status": 200,
+      "body_sha256": "f33a49a83f9f6038234d6615d056bd992ccf23d9ad0e513adadfa30bf29836fd"
+    },
+    "specs.question.delete_wrong_parent": {
+      "operation": "DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "specs.question.delete": {
+      "operation": "DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}",
+      "status": 204,
+      "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "specs.question.delete_again": {
+      "operation": "DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}",
+      "status": 404,
+      "body_sha256": "f5c8f3eac752d0c84942fabf6678d8145f7c203e908c393b24b9a1ec4ef6805d"
+    },
+    "specs.question.empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.question.peer_survives": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "8a65b772fb87b847c1b8e5d5913a17ddcd4177cc0a7c3e738ff918a1054446ee"
+    },
+    "specs.knowledge.delete_wrong_parent": {
+      "operation": "DELETE:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "specs.knowledge.delete": {
+      "operation": "DELETE:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 204,
+      "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "specs.knowledge.delete_again": {
+      "operation": "DELETE:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "specs.knowledge.empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.knowledge.absent": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "specs.knowledge.peer_detail": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "d13f8be371440e6dabec42bdf45d348d12a5c7fc652215c9c2fd9996b748d910"
+    },
+    "ideations.title.history.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/history",
+      "status": 200,
+      "body_sha256": "9f7f7873c3027aa25ce392523a25675017ec267f2a075c14f6d040707a1daca0"
+    },
+    "ideations.question.empty.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.question.peer_survives.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "522f21c0e1303d7346a256c53555516176d993c99ece425aba4cefc19939188c"
+    },
+    "ideations.knowledge.empty.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.knowledge.absent.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "ideations.knowledge.peer_detail.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "ade8589ca09289446cce2a2b51ff393fd748a89d585697131ff5d2642e51bcab"
+    },
+    "refinements.title.history.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/history",
+      "status": 200,
+      "body_sha256": "3bee8a14e8ec5225a42feef90e140a493859396c6651289aaef4e2974c515de0"
+    },
+    "refinements.question.empty.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.question.peer_survives.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "22c251553867d9e1ef5177e34ebba09bc04468f5519f933243aa4de5c5a750f2"
+    },
+    "refinements.knowledge.empty.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.knowledge.absent.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "refinements.knowledge.peer_detail.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "6078add6ada750cae03c596771bce7c312f7b9fe1935d0981130b228fcbe9450"
+    },
+    "specs.question.empty.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.question.peer_survives.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "8a65b772fb87b847c1b8e5d5913a17ddcd4177cc0a7c3e738ff918a1054446ee"
+    },
+    "specs.knowledge.empty.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.knowledge.absent.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "specs.knowledge.peer_detail.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "d13f8be371440e6dabec42bdf45d348d12a5c7fc652215c9c2fd9996b748d910"
+    }
+  },
+  "common_statuses": {
+    "200": 39,
+    "404": 23,
+    "422": 3,
+    "204": 6
+  },
+  "r02_observed": {
+    "tagged": {
+      "ideations": {
+        "status": 403,
+        "stored_legacy_flag": false,
+        "error_reason": "self_answering_not_allowed",
+        "recorded_answer": null,
+        "same_author": false
+      },
+      "refinements": {
+        "status": 403,
+        "stored_legacy_flag": false,
+        "error_reason": "self_answering_not_allowed",
+        "recorded_answer": null,
+        "same_author": false
+      },
+      "specs": {
+        "status": 403,
+        "stored_legacy_flag": false,
+        "error_reason": "self_answering_not_allowed",
+        "recorded_answer": null,
+        "same_author": false
+      }
+    },
+    "lite": {
+      "ideations": {
+        "status": 200,
+        "stored_legacy_flag": false,
+        "error_reason": null,
+        "recorded_answer": "Same author and responder.",
+        "same_author": true
+      },
+      "refinements": {
+        "status": 200,
+        "stored_legacy_flag": false,
+        "error_reason": null,
+        "recorded_answer": "Same author and responder.",
+        "same_author": true
+      },
+      "specs": {
+        "status": 200,
+        "stored_legacy_flag": false,
+        "error_reason": null,
+        "recorded_answer": "Same author and responder.",
+        "same_author": true
+      }
+    }
+  },
+  "coverage": {
+    "linked_operations": [
+      "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+      "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+      "api_routes:community:DELETE:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "api_routes:community:DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}",
+      "api_routes:community:GET:/api/v1/ideations/{ideation_id}/history",
+      "api_routes:community:GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "api_routes:community:GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "api_routes:community:GET:/api/v1/ideations/{ideation_id}/qa",
+      "api_routes:community:GET:/api/v1/refinements/{refinement_id}/history",
+      "api_routes:community:GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "api_routes:community:GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "api_routes:community:GET:/api/v1/refinements/{refinement_id}/qa",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/knowledge",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/qa",
+      "api_routes:community:PATCH:/api/v1/ideations/{ideation_id}",
+      "api_routes:community:PATCH:/api/v1/refinements/{refinement_id}",
+      "api_routes:community:POST:/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "api_routes:community:POST:/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/qa/{qa_id}/answer"
+    ],
+    "previously_contract_only": [
+      "api_routes:community:GET:/api/v1/ideations/{ideation_id}/history",
+      "api_routes:community:GET:/api/v1/refinements/{refinement_id}/history",
+      "api_routes:community:PATCH:/api/v1/ideations/{ideation_id}",
+      "api_routes:community:PATCH:/api/v1/refinements/{refinement_id}",
+      "api_routes:community:POST:/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "api_routes:community:POST:/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/qa/{qa_id}/answer"
+    ],
+    "initial_contract_only_total": 174,
+    "remaining_contract_only_total": 167
+  },
+  "source_tests": {
+    "passed": 9,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/qualified.xml",
+      "sha256": "748c9b916b90d49ede7d4c975de6b49c35447e3a54ad14cdd56e6e239babacc6"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/qualified.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-qa-lifecycle-109afffc/qualified.log",
+      "sha256": "131e92b78458a220dca74c3858cd78f888444bed030e135e6660a5fc842f8b2b"
+    }
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "inventory/evidence/stage-qa-mutation/replay_stage_qa.py",
+      "sha256": "be89abfc8262728726662801fb6a72f3c1796494be88db31547e19ef2f4ee1d4"
+    },
+    "observations": {
+      "tagged": {
+        "raw": {
+          "path": "inventory/evidence/stage-qa-mutation/tagged-http.json",
+          "sha256": "315fe9712eb926e473a7a570a075ec984ff5b934d6fb8732782f7541349b002e"
+        },
+        "ids": {
+          "path": "inventory/evidence/stage-qa-mutation/tagged-ids.json",
+          "sha256": "00032aebfe200bf7f376cf6f90dc8c9a7bf2b2972dc18cb50612ef85f643e3d7"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-qa-mutation/tagged-observed.json",
+          "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "inventory/evidence/stage-qa-mutation/lite-http.json",
+          "sha256": "0b37ba40696389c1a6bcb3ed1347e09c25b3b6bcfe82d45519fea849f513a730"
+        },
+        "ids": {
+          "path": "inventory/evidence/stage-qa-mutation/lite-ids.json",
+          "sha256": "b60147fdcfa64e66ff897035c5943596aa276f71ed43c3ef0ce15600ca79ac20"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-qa-mutation/lite-observed.json",
+          "sha256": "c2f7c520323af6aa1089174f623584514be089eb038972955ada7e2526914a30"
+        }
+      }
+    },
+    "tests": {
+      "selection": {
+        "path": "inventory/evidence/stage-qa-mutation/source-selection.json",
+        "sha256": "afa2eb31ea1f3c31d6461b1f1e1fa8586b8229828d3051ba8b2ca718f8c8398d"
+      },
+      "junit": {
+        "path": "inventory/evidence/stage-qa-mutation/source-junit.xml",
+        "sha256": "881dbce0ebb30d23a940fca585f7e00e9a8ece811d72f5bc5e0d945cbf9f0043"
+      },
+      "terminal": {
+        "path": "inventory/evidence/stage-qa-mutation/source-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/stage-qa-mutation/source-pytest.log",
+        "sha256": "0b4f37b2cc711c3f8448f88abd08d5e3f8c10874f2260bd99c4b85d0e073e5af"
+      }
+    }
+  }
+}

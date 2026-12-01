@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-service-policy">
+    <testcase classname="tests.test_spec_planning_critical_context_parity" name="test_composed_conclusion_rejects_each_unavailable_critical_context[quality-rest]" />
+    <testcase classname="tests.test_spec_planning_critical_context_parity" name="test_composed_conclusion_rejects_each_unavailable_critical_context[quality-mcp]" />
+    <testcase classname="tests.test_spec_planning_critical_context_parity" name="test_composed_conclusion_rejects_each_unavailable_critical_context[decomposition-rest]" />
+    <testcase classname="tests.test_spec_planning_critical_context_parity" name="test_composed_conclusion_rejects_each_unavailable_critical_context[decomposition-mcp]" />
+    <testcase classname="upstream.core.tests.test_board_governance_critical_context_guard" name="test_disabled_guard_preserves_existing_behavior_without_resolver_call" />
+    <testcase classname="upstream.core.tests.test_board_governance_critical_context_guard" name="test_enabled_guard_resolves_full_context_and_returns_safe_fingerprint" />
+    <testcase classname="upstream.core.tests.test_board_governance_critical_context_guard" name="test_enabled_guard_fails_closed_when_no_resolver_is_registered" />
+    <testcase classname="upstream.core.tests.test_board_governance_critical_context_guard" name="test_enabled_guard_fails_closed_on_resolver_or_fingerprint_failure" />
+    <testcase classname="upstream.core.tests.test_board_governance_critical_context_guard" name="test_critical_action_registry_covers_required_categories" />
+    <testcase classname="tests.test_lite_scenario_card_coverage" name="test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[normal]" />
+    <testcase classname="tests.test_lite_scenario_card_coverage" name="test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[test]" />
+    <testcase classname="tests.test_lite_scenario_card_coverage" name="test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[bug]" />
+    <testcase classname="tests.test_lite_scenario_card_coverage" name="test_spec_planning_coverage_still_rejects_inactive_links[cancelled-False]" />
+    <testcase classname="tests.test_lite_scenario_card_coverage" name="test_spec_planning_coverage_still_rejects_inactive_links[done-True]" />
+    <testcase classname="tests.test_lite_scenario_card_coverage" name="test_active_task_scenario_reference_counts_without_a_test_card" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_ideation_can_enter_evaluation_and_return_to_draft" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_ideation_completion_reuses_structural_gates" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_new_transitions_use_a_separate_permission_generation" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_refinement_can_complete_from_review_with_the_existing_gates" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation" />
+    <testcase classname="tests.test_lite_guideline_migration" name="test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest" />
+  </testsuite>
+</testsuites>

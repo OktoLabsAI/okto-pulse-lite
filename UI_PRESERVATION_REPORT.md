@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 775 PNGs referenced by the 105 screenshot links in
+The Git tree contains all 844 PNGs referenced by the 128 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -737,3 +737,788 @@ Not Started to In Progress through the existing drop handler. REST returned
 both saved transitions.
 [Task keyboard captures](output/playwright/r5-task-keyboard) ·
 [Installed wheel verification](inventory/r5-task-keyboard-navigation-verification.json).
+
+### Spec planning policy and applicability
+
+The installed validation panel explained the two disabled resource checks.
+Changing two switches in Board Settings persisted both policy edits through
+REST. The same Spec showed Architecture Not applicable from the saved mark
+and resource allocation Required for the uncovered mockup. Policy Compliance
+showed Not applicable for the operator throughout. The browser verified the
+changed view at 1,440 and 390 px with the Board sidebar collapsed at 390 px.
+[Planning captures](output/playwright/r5-gate-status) ·
+[Installed verification](inventory/r5-spec-planning-resource-status-verification.json).
+
+### Bug regression policy
+
+The Board form displays the current minimum severity alongside the regression
+switch. With the gate off, the saved threshold stays visible in the disabled
+control. The installed browser changed the Board policy at 1,440 px and
+staged and saved a Global Default template at 390 px. The mobile replay
+closed the existing guided tour and reopened the Board dialog before editing.
+[Board settings captures](output/playwright/r5-bug-regression-settings) ·
+[Installed verification](inventory/r5-bug-regression-settings-ui-verification.json).
+
+### Board Settings and the active tour
+
+The mobile control capture shows the tour covering Board Settings at 390 px.
+The corrected dialog opens Global Default on mobile and desktop while the
+guide is paused. Closing the dialog restores its opener's focus and reveals
+the same guide step. The Evidence Gate banner uses the same pause behavior.
+[Desktop and mobile captures](output/playwright/r5-board-tour-pause) ·
+[Installed verification](inventory/r5-board-tour-pause-verification.json).
+
+### Coverage exception precedence
+
+At 1,440 px, the installed browser saved the Board's Skip test coverage
+setting in both directions and reopened the Spec after each change. With
+the Board bypass active, both coverage checks showed Off with the Board
+reason. The validation summary displays an exception notice only when the
+Spec exception applies. Clearing the bypass displayed one exception and
+the Spec reason on both checks.
+[Planning captures](output/playwright/r5-planning-exception-precedence) ·
+[Installed verification](inventory/r5-planning-exception-precedence-verification.json).
+
+### Agents keyboard navigation
+
+The installed Agents panel receives focus on its close button when opened
+by keyboard from the Header. Tab wraps in both directions, Board Access
+remains available, and Escape returns focus to the Header menu. Chromium
+verified the flow at 1,440 and 390 px with a disposable Board.
+[Desktop and mobile captures](output/playwright/r5-agents-keyboard) ·
+[Installed verification](inventory/r5-agents-keyboard-verification.json).
+
+### Help Guide keyboard navigation
+
+At 1,440 and 390 px, the installed Help Guide wrapped focus within the
+visible controls from both the Header menu and the Board's contextual
+Checklist help. Escape closed Help and restored the opener. A second
+Escape closed the Board dialog and returned focus to the menu. The
+mobile topic selector was operable with the keyboard. Board Settings
+help now records the native default of three scenarios per Test Card.
+The two sampled captures matched byte for byte between the wheels.
+[Desktop and mobile captures](output/playwright/r5-help-keyboard) ·
+[Installed verification](inventory/r5-help-keyboard-verification.json).
+
+### New Card keyboard navigation
+
+The New Card dialog focuses Title on opening, keeps Tab within the form
+and restores focus to Add card on Escape or after creation. At 1,440 and
+390 px, Chromium created a Task, a Test Card and a Bug on the Board with
+a limit of four scenarios, then created a Test Card on the Board with
+a limit of one. The dialog reported the count and enforced each Board's
+limit. The REST API returned 201 for all eight Cards and returned their
+saved fields on readback.
+[Desktop and mobile captures](output/playwright/r5-card-creation-keyboard) ·
+[Installed verification](inventory/r5-card-creation-keyboard-verification.json).
+
+### Tagged Sigma canvas interactions
+
+The UI census links the tagged GraphCanvas, NodeDetailPanel, NodeTooltip
+and NodePreviewPanel declarations to their rendered captures. The
+paired Chromium run exercised pointer selection, the delayed tooltip,
+the click preview and the double-click detail panel. It used controlled
+graph rows and live-stream frames to reproduce the UI states.
+[Tagged captures](output/playwright/r5-sigma-interactions/tag) ·
+[Lite captures](output/playwright/r5-sigma-interactions/lite) ·
+[Interaction evidence](inventory/r5-sigma-interactions-and-snapshots.json).
+
+### Keyboard navigation in node details
+
+The node preview opens details with Enter. Focus moves to the details
+dialog and cycles through its controls. Back stays reachable when a
+related node is open. Back shows the original node, and Escape restores
+focus to the preview's Show more button.
+[Desktop and mobile captures](output/playwright/r5-kg-detail-keyboard) ·
+[Keyboard verification](inventory/r5-kg-detail-keyboard-verification.json).
+
+### Keyboard navigation in Global Discovery
+
+The search field has an accessible name. Tab moves to the title in the
+result table, where Enter and Space open its node details. Escape returns
+focus to that title. Both installed builds open details when the user
+clicks a result row. The desktop and mobile captures use the same
+controlled search result. The tagged graph capture also binds the sidebar
+controls and the Refresh action to their original declarations.
+[Search captures](output/playwright/r5-global-search-keyboard) ·
+[Keyboard verification](inventory/r5-global-search-keyboard-verification.json) ·
+[Tagged capture bindings](inventory/ui-baseline-captures.json).
+
+### Knowledge Graph Help keyboard and mobile layout
+
+The graph toolbar, empty-state help button, and question-mark shortcut
+open the same titled dialog. The graph's controls stop receiving input
+while help is open. Tab and Shift+Tab cycle through the help controls.
+Escape or the Close help button returns focus to the opener.
+
+The desktop topic list and schema label remain visible. At 390 × 844,
+the topic selector sits above the text, which occupies 99% of the
+dialog width. The preceding installed build used 36% at that size.
+[Paired help captures](output/playwright/r5-graph-help-keyboard) ·
+[Installed verification](inventory/r5-graph-help-keyboard-verification.json).
+
+### Keyboard resizing in graph controls
+
+At 1440 × 1000 the separator receives visible focus by Tab. Left and
+Right adjust the width, Home and End reach the 180 and 520 px limits,
+and Enter restores 256 px. The rendered layout returned to the
+keyboard-selected width after reload. Both builds supported dragging
+and double-click reset.
+
+At 390 × 844 the stacked controls retain the desktop width preference.
+Focus moves to the matching button when the user collapses or expands
+the controls. The two captures at this size match byte for byte.
+[Paired controls captures](output/playwright/r5-graph-sidebar-keyboard) ·
+[Installed verification](inventory/r5-graph-sidebar-keyboard-verification.json).
+
+### Knowledge Graph agent guidance
+
+The paired installed browser captures at 1,440 and 390 px show the
+Knowledge Graph Help topic and the Global Discovery result panel. The
+Help topic names the two public Knowledge tools and the native REST
+routes. Global Discovery names its search route and identifies the MCP
+option for canonical knowledge. The saved query still displays its
+application operation identity. The Working-layer example uses a
+controlled result row.
+[Desktop and mobile captures](output/playwright/r5-knowledge-mcp-guidance) ·
+[Installed verification](inventory/r5-knowledge-mcp-guidance-verification.json).
+
+### Independent Delivery evidence after restart
+
+Chromium opened both generated Tasks from the My Boards list. Each Delivery
+matrix showed the current criterion and requirement titles, with two
+implemented and verified rows and separate 100% progress bars. The first
+capture includes the graph availability notice from the disposable fixture.
+[Payment Task](output/playwright/r5-installed-two-basis-delivery/payment.png) and
+[Authorization Task](output/playwright/r5-installed-two-basis-delivery/authorization.png).
+
+### Human Task submissions in the installed Delivery tab
+
+Chromium submitted the native update and delivery forms from the copied
+Board. Both forms exposed two text fields and used the original Community
+form declaration. The server generated the audit receipts and retained
+them after restart. The captures include the graph availability notice
+from the disposable fixture.
+[Update form](output/playwright/r5-installed-human-delivery/human-update.png) and
+[Delivery form](output/playwright/r5-installed-human-delivery/human-report.png).
+
+### Impact evidence in an existing unlinked Task
+
+The tagged and Lite packages both opened the legacy execution report for
+an existing Task without a Spec. At 1,440 and 390 pixels, the impact editor
+produced identical cropped PNGs. A missing impact claim kept the typed
+report open, and the keyboard could add the file declaration and submit.
+In both editions the normal status action for a linked Task opened the
+human Delivery report form. The native delivery selection has separate
+REST evidence.
+[Tagged captures](output/playwright/r5-card-impact-selection/baseline) ·
+[Lite captures](output/playwright/r5-card-impact-selection/lite) ·
+[Paired application evidence](inventory/r5-card-impact-selection-browser-verification.json).
+
+### Historical A/B delivery on the unified Lite wheel
+
+The original edition 3 fixture passed all 11 Task delivery checkpoints on a
+disposable copy. The matrix showed 100% implementation throughout and moved
+from 0% verification to 66% in the controlled B-failure state, then to 100%
+after both bases were associated again. The app saved both human submissions
+with native receipts. Guided Help is visible in the original captures.
+[Initial matrix, isolated failure, recovery and human submissions](output/playwright/r5-r64-historical) ·
+[Checkpoint and receipt evidence](inventory/r5-historical-r6-fixture-evidence.json).
+
+### Keyboard focus in imported Excalidraw diagrams
+
+The installed Spec Resources dialog opened the original visual canvas for a
+native Excalidraw import. Chromium captured the details dialog with focus on
+Close at desktop and mobile widths. The browser verified the order of
+dismissal and the editor restored focus to the original shape.
+[Desktop](output/playwright/r5-architecture-keyboard/details-1440.png) ·
+[Mobile](output/playwright/r5-architecture-keyboard/details-390.png) ·
+[Installed verification](inventory/r5-architecture-keyboard-verification.json).
+
+### Legacy architecture canvas in Spec Resources
+
+The tagged application and the installed Lite wheel imported the same
+Excalidraw scene into separate disposable Specs. Chromium captured the
+embedded workspace, the fitted fullscreen canvas and the entity details
+dialog at 1440 × 960 and 390 × 844. Both editions presented the same two
+shapes and their connection. Double-click opened the store's details,
+and the REST records were identical before and after viewing.
+
+At 390 px the tagged three-column workspace clipped the fullscreen control
+and required keyboard activation. Lite adapts the columns to the width of
+the Spec dialog, and the fullscreen canvas fits within the viewport insets.
+The installed regression covered pointer entry and exit at 390 and 320 px
+and confirmed three columns in the expanded 1440 px dialog. Some captures
+include an availability notice from the disposable Board.
+[Tagged captures](output/playwright/r5-architecture-legacy-pair/tag) ·
+[Lite captures](output/playwright/r5-architecture-legacy-pair/lite) ·
+[Package and browser verification](inventory/r5-architecture-legacy-pair-verification.json).
+
+### Architecture boundary editor in Spec Resources
+
+Both installed editions rendered the same labels, inputs and add/remove
+controls at 1,440 and 390 pixels. The focused field remained visible,
+blank rows prompted for correction, and editing preserved punctuation
+and row order through save and restart. The embedded responsive
+workspace gives the editor different widths in the paired images.
+[Tagged captures](output/playwright/r5-architecture-boundaries/baseline) ·
+[Lite captures](output/playwright/r5-architecture-boundaries/lite) ·
+[Browser and restart evidence](inventory/r5-architecture-boundaries-browser-verification.json).
+
+### Current frontend preservation
+
+The final A61 replay verified the original source paths and matched the
+tagged Vitest and Playwright declarations to current results. Chromium
+passed the native Board, Knowledge Graph and visual cases on the installed
+wheel. The installed Delivery run preserved prior records and admitted
+one native proof association on a disposable copy.
+[Current frontend test and source reconciliation](inventory/r5-current-frontend-preservation.json).
+
+### Production bundle module comparison
+
+The pinned Community source rebuild assigned 377 application modules to
+production chunks. Lite assigned 373, including 369 of those modules.
+The eight dropped from the import graph belong to permission presets
+(R04). Their Git blobs match the tag. The two Community entry points into
+that code, Header and Agents, still ship in Lite. The comparison also
+accounts for eight custom Guideline metric authoring exports (A1-13) and
+five preset delta and ceiling exports (R04) in modules common to both builds.
+
+All 79 final Lite outputs match the installed wheel by path, size and
+SHA-256. The Community rebuild matched 46 of 78 outputs by path and hash
+against the tagged distribution. The Community module comparison therefore
+uses the pinned source rebuild. The focused Vitest run passed 384 tests
+across 22 files, including Header, Agents, permissions, Guidelines and
+Spec Validation.
+[Production bundle verification](inventory/r5-ui-bundle-module-verification.json).
+
+The Spec planning panel now explains the origin of a disabled Task
+decomposition check in its existing disclosure. It distinguishes Board
+policy from an exception recorded for the Spec. The validation summary
+and panel tests passed against both explanations.
+[Task decomposition policy verification](inventory/r5-decomposition-policy-origin-verification.json).
+
+The existing New Board form now has an accessible dialog name and
+associated field labels. The installed Chromium run verified initial
+focus, wrapping Tab and Shift+Tab, and focus return on Escape from the
+menu and sidebar. It also created and read back a Board at both widths.
+[Board creation keyboard verification](inventory/r5-board-creation-keyboard-verification.json).
+
+The Board sidebar keeps its existing collapse animation. When collapsed,
+its controls leave the keyboard order. The Header button exposes the
+disclosure state, the navigation landmark has a name, and the selected
+Board is marked current in the list.
+[Board sidebar keyboard verification](inventory/r5-sidebar-keyboard-verification.json).
+
+When opening a Board, the interface keeps its content available while
+retrying a transient graph activation error. In the installed Chromium
+replay the corrected wheel recovered automatically after the storage window
+reopened and cleared the progress notice.
+[Board graph activation verification](inventory/r5-board-activation-retry-verification.json).
+
+The original New Ideation, New Refinement and New Spec forms expose
+dialog and field names. In desktop and narrow Chromium, they keep
+Tab navigation inside the form and return focus to the launcher after
+Escape. Removing a draft entry in Refinement or Spec returns focus to
+the list input.
+[Stage creation keyboard verification](inventory/r5-stage-creation-keyboard-verification.json).
+
+### Spec cancellation confirmation
+
+The cancellation dialog takes modal ownership from the Spec workspace
+while open. At desktop and narrow widths, Tab stays in the confirmation,
+and Escape or Keep spec returns focus to Cancelled. The Spec state
+remains unchanged when the user dismisses the confirmation.
+[Browser results and screenshots](inventory/r5-spec-cancellation-keyboard-verification.json).
+
+
+### Stage creation forms
+
+Chromium opened and dismissed New Story, Ideation, Refinement, Spec and
+Card in the tagged and current installed applications at 1440 × 960 and
+390 × 844 using the keyboard. All six fixture collections read back
+unchanged. The browser recorded native keyboard focus before clearing
+it in both editions for the light-theme captures. Seven full screenshots
+matched. The other three pairs differed in the mobile backdrop and in
+the rounded corners, with 21, 17 and 5 changed corner pixels. Form
+interiors and the visible field counts and labels matched in all ten
+pairs. Lite exposed named dialogs for all five forms and focused
+`Close story` on opening New Story. The tagged UI left focus on the
+New Story opener.
+[Tagged captures](output/playwright/r5-stage-creation-visual-pair/baseline) ·
+[Lite captures](output/playwright/r5-stage-creation-visual-pair/lite) ·
+[Comparison and test evidence](inventory/r5-stage-creation-visual-pair.json).
+
+
+### New Story field names
+
+The existing New Story form now associates each visible label with its
+control. Status exposes the existing conversion explanation. Chromium
+verified keyboard entry and saving at desktop and mobile widths, with
+native readback of both created Stories.
+[Installed Story form evidence](inventory/r5-story-form-accessibility-verification.json).
+
+### Native Excalidraw import dialog
+
+The original Excalidraw import opens as a named dialog. The two-column
+desktop layout becomes a scrollable single column on mobile. Chromium
+verified focus on entry, cycling in both directions and returning to the
+launcher on Escape. Both viewport runs imported using Enter and focused
+the Architecture toolbar after saving.
+[Desktop](output/playwright/r5-excalidraw-import-keyboard/import-1440.png) ·
+[Mobile](output/playwright/r5-excalidraw-import-keyboard/import-390.png) ·
+[Installed import results](inventory/r5-excalidraw-import-keyboard.json).
+
+### Entity Export settings and preview
+
+The final installed replay captured the settings and preview of both Story
+and Spec at each viewport, for 16 frames. All eight downloads returned HTTP
+200, both editions restored keyboard focus, and the two disposable databases
+retained the source records after restart.
+Three capture pairs matched pixel for pixel. In the tagged mobile Spec
+settings capture, a temporary graph refresh banner covers the heading.
+The viewport map uses the Story settings captures.
+[Tagged frames](output/playwright/r5-entity-export-viewport-pair/baseline) ·
+[Lite frames](output/playwright/r5-entity-export-viewport-pair/lite) ·
+[Installed replay](inventory/r5-entity-export-viewport-pair.json).
+
+In a separate dismissal replay, both editions restored launcher focus and
+parent modal ownership after Escape from the Preview tab, Enter on Cancel,
+or Space on the close button. The sandboxed Spec HTML preview received
+focus through Tab at both widths. Inside that frame, Escape left the
+dialog open and focus remained in the frame after 12 forward Tab presses.
+The driver restored focus by targeting Cancel directly. The observed
+frame behavior remains open under A62.
+
+The tagged and Lite exports opened from Story and Spec and kept keyboard
+focus inside the dialog. Both editions rendered the selected structural
+preview and downloaded the report for the current scope. The HTML preview
+used a sandbox, and the downloaded HTML contained the original Spec
+description. The capture comparison includes the visible background.
+The Story settings capture matched pixel for pixel. The Spec settings
+pair differed by 644 pixels, and the two mobile previews differed by
+16,132 and 16,138 pixels.
+[Tagged captures](output/playwright/r5-entity-export/baseline) ·
+[Lite captures](output/playwright/r5-entity-export/lite) ·
+[Installed comparison](inventory/r5-entity-export-browser-verification.json).
+
+### Populated stage views and Code Evidence
+
+The capture catalog links the populated Stories, Ideations, Refinements,
+Specs and Tasks views to their declarations in the tagged source. It also
+includes Task comments, Q&A, Code Evidence and the Investigation Receipt.
+[Rendered capture audit](inventory/r5-rendered-capture-coverage.json).
+
+### Overview, menus and dialogs in both themes
+
+The installed comparison captures the five stage overviews and the
+original Board navigation, Help, About, Agents, Analytics, Knowledge
+Graph, Guidelines, Design System and Board settings. The catalog maps
+each tagged desktop and mobile image to its visible renderers. The RGB
+replay confirmed the recorded comparison for all 84 pairs, including
+40 pixel-identical pairs.
+[Tagged declaration bindings](inventory/ui-baseline-captures.json) ·
+[Overview capture audit](inventory/r5-overview-capture-coverage.json).
+
+### Lineage canvas keyboard selection
+
+In the installed Lite wheel, Tab reaches named nodes. Enter selects
+the Bug in Origin / derivation and Space selects the Test in Dependencies.
+The selected entity can be opened through Show details. Closing the
+dialogs returns focus to the Lineage launcher. The browser exercised
+both viewport widths without a pointer in the graph.
+[Desktop capture](output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png) ·
+[Mobile capture](output/playwright/r5-lineage-node-keyboard/lineage-node-430.png).
+
+### Investigation receipt keyboard navigation
+
+The tagged and Lite receipt dialogs both cycle focus and return it to the
+exact receipt launcher on Escape. In both editions, opening and cancelling
+the revocation form moves focus to the document body. The comparison
+covered desktop and mobile on disposable stores. This inherited issue
+remains open under A62.
+[Tagged receipt at 1440 and 390 px](output/playwright/r5-receipt-keyboard-verified/tagged) ·
+[Lite receipt at 1440 and 390 px](output/playwright/r5-receipt-keyboard-verified/lite) ·
+[Browser evidence](inventory/r5-receipt-revocation-keyboard-verification.json).
+
+### Knowledge Graph node preview
+
+At 1440 × 900 and 390 × 844, clicking a synthetic Bug in Sigma opened the
+same preview text, confidence and relevance in both installed editions.
+Enter on Close cleared the selection. At 390 px, the preview title widened
+from 71 px to 294 px in Lite, and the pointer reached Zoom out. The tagged
+minimap covered that target. These observations exercise the responsive
+layout change around the retained preview renderer.
+[Tagged captures](output/playwright/r5-node-preview-viewport-pair/baseline) ·
+[Lite captures](output/playwright/r5-node-preview-viewport-pair/lite) ·
+[Browser evidence](inventory/r5-node-preview-viewport-pair.json).
+
+### Board, Analytics and Knowledge Graph history
+
+The installed tag and Lite both opened the four SPA routes directly and
+restored the matching view when navigating Back and Forward. Enter selected
+each of the five SDLC panels and opened the Cognitive Action Center from
+KG Health. Using the Action Center close button left KG Health visible at
+the Board URL in both editions. The screenshots show the remaining panel
+at 390 × 844. The replay logs record the URL.
+[Tagged capture](output/playwright/r5-installed-navigation/tagged-mobile-kg-after-close.png) ·
+[Lite capture](output/playwright/r5-installed-navigation/lite-mobile-kg-after-close.png) ·
+[Browser evidence](inventory/r5-installed-navigation-verification.json).
+
+### Metrics opt-in and settings
+
+The installed editions rendered the startup Metrics prompt and the Metrics
+panel from the Board menu at 1440 × 900 and 390 × 844. Enter dismissed the
+startup prompt through Not now, and the dismissal survived reload.
+The menu reopened Metrics by keyboard. Refresh returned the native
+local summary, and Escape closed the panel. Both fixture summaries
+reported Metrics Off before and after the run. Lite exposed a named
+dialog and switch and initially focused Close. The focus outline
+accounted for all 248 differing pixels in each pair.
+[Paired screenshots](output/playwright/r5-metrics-panel) ·
+[Browser and consent evidence](inventory/r5-metrics-panel-visual-pair.json).
+
+### Task Validation thresholds
+
+The historical Lite wheel exposed all three Task Validation inputs by
+their visible names. The desktop keyboard replay saved Min Confidence
+in Board Config and saved Max Drift in a new Global Default version.
+The mobile browser reopened both forms and displayed the saved values.
+Native REST confirmed the values and the preceding template version.
+[Desktop and mobile screenshots](output/playwright/r5-task-threshold-replay) ·
+[Installed threshold evidence](inventory/r5-task-threshold-labels-verification.json).
+
+### Archived tagged captures
+
+Desktop and mobile captures from the installed Community `v0.4.3` now
+link to the declarations that render the recorded stage, menu, dialog or
+panel. The catalog records the source report and checksum for every image.
+[Baseline capture catalog](inventory/ui-baseline-captures.json).
+
+### KG Health and Cognitive Action Center
+
+Both installed editions opened KG Health from the Board menu. Enter
+scrolled to Diagnostics and opened Cognitive Action Center on the empty
+My Board fixture. Community `v0.4.3` and Lite showed the same headings in
+all six pairs. The desktop Diagnostics captures show an unavailable graph
+schema and a scheduler that had never run in Community. Lite shows graph
+schema `0.8.0` and a completed tick. The desktop health signal counts
+were three and two. The mobile counts were four and two. These captures
+record the diagnostic state at the time of each run. The three frontend
+renderer blobs match the Community tag. The scheduler diagnostics
+function matches the Core tag when parsed as Python source.
+
+| View | Community | Lite | Changed pixels |
+| --- | --- | --- | ---: |
+| KG Health desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-health.png) | 0 |
+| KG Health mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png) | 0 |
+| Diagnostics desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-diagnostics.png) | 61,539 |
+| Diagnostics mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-diagnostics.png) | 50 |
+| Cognitive Action Center desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-cognitive-action-center.png) | 0 |
+| Cognitive Action Center mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-cognitive-action-center.png) | 0 |
+
+[Installed route evidence](inventory/r5-kg-route-comparison.json).
+
+### Retained dialogs and Analytics full views
+
+Community `v0.4.3` and the installed Lite wheel ran in the light theme at
+1440 × 900 and 390 × 844. The captures cover Onboarding, the Create Board
+form, Coverage & Traceability, Delivery Intelligence, Flow Health,
+KG Effectiveness and Bug clusters. Create Board used the same field values
+in both editions and the test cancelled the form. The Analytics views opened
+on the empty My Board fixture.
+
+Ten of the 14 pairs matched pixel for pixel, including both Create Board
+captures. Mobile Onboarding differed in the blurred Board list behind
+the overlay. Flow Health displayed different timestamps and Board policy
+identifiers. On mobile, Lite also wrapped the date controls according to
+the approved responsive change. Desktop KG Effectiveness differed in
+the graph diagnostics and update timestamp. Lite rendered an extra
+Active Queue heading outside the captured viewport on mobile.
+
+All five Analytics documents returned HTTP 200 without visible alerts.
+Both final runs recorded zero domain writes and zero server errors.
+Read-only SQLite checks confirmed the same Board identities and domain
+counts before and after each run.
+[Tagged captures](output/playwright/r5-retained-dialog-analytics/baseline) ·
+[Lite captures](output/playwright/r5-retained-dialog-analytics/lite) ·
+[Measured comparison](inventory/r5-retained-dialog-analytics-captures.json) ·
+[Approved responsive change](inventory/r5-analytics-date-layout-verification.json).
+
+### Standalone Guideline editor, Kanban and permission presets
+
+In installed Community and Lite, the expanded Kanban column showed all
+11 fixture cards and opened and closed with Enter at 1440 × 900 and
+390 × 844. The Community desktop capture showed an update status under
+card progress and differed by 37,539 pixels. The mobile crop differed
+by six pixels near the bottom edge. The Guideline editor loaded the same
+draft text and closed with Escape. Community showed custom metric
+authoring. Lite applied the A1-13 restriction and retained the
+system-owned Confidence metric.
+
+Community exposed Presets and its editor at both viewports. Lite removed
+the menu entry under R04. The 28 focused tests passed for the retained
+permission components. Share was absent from both standalone menus because
+both editions use the standalone adapter. The Lite browser run observed
+one type of operational error, HTTP 503 from Board graph activation.
+Both disposable databases passed integrity checks and retained all 11
+fixture cards.
+[Tagged captures](output/playwright/r5-standalone-editor-comparison/baseline) ·
+[Lite captures](output/playwright/r5-standalone-editor-comparison/lite) ·
+[Installed comparison](inventory/r5-standalone-editor-comparison.json).
+
+### Spec cancellation, planning validation and Excalidraw import
+
+Community v0.4.3 and Lite opened all three dialogs at 1440 × 900 and
+390 × 844. The cancellation form kept confirmation disabled with a blank
+reason. In Lite, the reason field had an accessible name and dismissing
+the cancellation and Excalidraw dialogs returned focus to their launchers.
+Closing the planning validation dialog moved focus to Close spec.
+
+Planning validation reached the ready state with the same assessment
+fields. Community opened the form from Approved and Lite opened it from
+Review under R01. In the settled mobile capture, all 236 changed pixels
+fall within the close button's focus indicator. The Excalidraw JSON editor
+measured 44 px wide on mobile in Community and 324 px in Lite. The native
+Spec and validation readbacks matched before and after each run. Both
+disposable databases passed SQLite integrity checks.
+[Tagged captures](output/playwright/r5-installed-spec-dialogs/baseline) ·
+[Lite captures](output/playwright/r5-installed-spec-dialogs/lite) ·
+[Installed comparison](inventory/r5-installed-spec-dialogs.json).
+
+### First-access Terms and Board guideline configuration
+
+Both installed editions opened Terms of Use version 0.2.0 at 1440 × 900
+and 390 × 844. The acceptance button enabled after scrolling to the end.
+Escape kept the dialog open. Lite focused the text region so End could
+complete the scroll. The Community run used the mouse wheel. Neither
+fixture recorded acceptance in the browser or installed server.
+Both disposable first-access homes contained zero acceptance files after
+shutdown.
+
+The Board guideline dialog showed the active context-only revision
+v1.0.0, a disabled save button and the message confirming that the exact
+settings were already active. Enter closed the dialog in both editions.
+The stored binding matched its initial readback. The Community capture
+includes Add semantic metrics. Lite applies the A1-13 restriction to
+that authoring control and retains the revision and Board policy summary.
+All four disposable databases passed SQLite integrity checks.
+[Tagged captures](output/playwright/r5-terms-guideline-configuration/baseline) ·
+[Lite captures](output/playwright/r5-terms-guideline-configuration/lite) ·
+[Installed comparison](inventory/r5-terms-guideline-configuration.json).
+
+### Expanded Kanban and Global Discovery node details
+
+The desktop and mobile expanded Kanban captures now identify both
+KanbanColumnPage and the nested KanbanColumn. The tagged and Lite source
+mount the page when selecting View all. The current captures and
+comparison are linked below.
+
+Global Discovery opened the full Retained Bug dialog in both installed
+editions. The browser used identical controlled GET responses for the
+graph, search, node and source. It exercised a missing source and a
+resolved version 7 source link. Lite opened the result with Enter.
+Community opened it by clicking the result row. Escape closed the dialog
+and preserved the search term in both editions. The resolved dialog
+differed by 63 pixels on desktop and 19 pixels on mobile.
+[Expanded Kanban comparison](inventory/r5-standalone-editor-comparison.json) ·
+[Tagged captures](output/playwright/r5-installed-node-detail-modal/baseline) ·
+[Lite captures](output/playwright/r5-installed-node-detail-modal/lite) ·
+[Installed node comparison](inventory/r5-installed-node-detail-modal.json).
+
+### Spec decision and scenario verification editors
+
+The Community and Lite decision editors selected the same functional
+obligation and added an observable inspection condition for the entire
+Spec. Both desktop and mobile pairs matched pixel for pixel. Cancel
+discarded the draft in both installations.
+
+The scenario editor offered the same four verification methods. In
+both installations, selecting Inspection enabled Save without changing
+the stored method. Community expanded the scenario by clicking its
+title. Lite used Enter on the scenario button. The paired editor crops
+had the same dimensions at each width, with 884 changed pixels on
+desktop and 2,053 on mobile. REST confirmed the fixture Spec was
+unchanged after the browser runs.
+[Tagged captures](output/playwright/r5-spec-verification-editors/baseline) ·
+[Lite captures](output/playwright/r5-spec-verification-editors/lite) ·
+[Installed comparison](inventory/r5-spec-verification-editors.json).
+
+The archived graph captures show the Help dialog and the Sigma node detail
+sidebar. Both are tied to the declarations that rendered them.
+[Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·
+[Tagged node detail](output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png).
+
+The retained graph captures cover an empty Board, a graph filtered to
+zero nodes and pagination. The packaged frontend captures show the Board
+landing view, graph navigation and the fallback list without WebGL.
+[Tagged graph states](output/playwright/r5-graph-browser/tag) ·
+[Lite graph states](output/playwright/r5-graph-browser/lite) ·
+[Tagged packaged frontend](output/playwright/r5-root-frontend/tag) ·
+[Lite packaged frontend](output/playwright/r5-root-frontend/lite).
+
+### Spec dependency dialogs and lifecycle
+
+The canonical inventory now binds the Dependencies tab, Add dependency
+and Remove dependency dialogs to tagged desktop and mobile captures. The
+paired captures show the unfinished prerequisite gate, the selected
+prerequisite and the removal dialog before confirmation. The desktop
+history shows the removal reason. The mobile history capture shows the
+Removed only filter.
+[Tagged captures](output/playwright/r5-spec-dependency-dialogs/baseline) ·
+[Lite captures](output/playwright/r5-spec-dependency-dialogs/lite) ·
+[Installed comparison](inventory/r5-spec-dependency-dialogs-verification.json).
+
+### Spec project structure and verification editors
+
+The desktop and mobile captures pair the native project node form,
+acceptance criterion verification plan and requirement qualification
+form. Each is bound to its tagged declaration in the UI inventory.
+The test saved a file classified AS-IS, the covered aspect of an
+acceptance criterion and the required functional profile. All three
+values survived restart in both installed editions.
+
+The qualification screenshots matched byte for byte at both widths.
+The project-node and criterion screenshots differed in the full
+workspace. In the desktop Lite captures, the Reference gate banner was
+visible above each editor and moved its form lower in the viewport.
+[Tagged captures](output/playwright/r5-spec-planning-editors/baseline) ·
+[Lite captures](output/playwright/r5-spec-planning-editors/lite) ·
+[Installed comparison](inventory/r5-spec-planning-editors-verification.json).
+
+### Contextual controls on Tasks, in Spec Q&A and in Architecture
+
+The installed editions preserved the Spec filter on Tasks and the
+mention suggestions in Spec Q&A at both viewport sizes. Both let the
+operator select and clear the linked Spec using the keyboard. Escape
+left the Spec filter open. In Q&A, Escape closed the suggestion and
+Enter inserted the selected mention while retaining input focus.
+The Architecture connection panel opened from the arrow at both
+viewport sizes. Both editions stored the interface link and the Curved
+type after a version-checked save and restart. The tagged panel extended
+15 pixels past the right edge at each width. The Lite panel fit and
+kept the native connection controls.
+[Tagged frames](output/playwright/r5-contextual-controls/baseline) ·
+[Lite frames](output/playwright/r5-contextual-controls/lite) ·
+[Paired replay](inventory/r5-contextual-controls-viewports.json).
+
+### Tagged overlay declarations and calls
+
+The viewport map checks matching named scenarios in both editions for
+42 declarations. It links the two tagged Preset renderers to the R04
+launcher change and to the runtime counts from the Header at both widths.
+[Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json).
+
+### Stories Topic actions
+
+Both installed editions opened the Topic action menu with Enter and
+selected the matching editor when switching Topics. Merge required
+confirmation, and Archive / delete opened the editor's impact summary.
+Escape left the menu open in both editions. Enter on the launcher closed
+it. At 390 px the Topics panel partially clipped Archive / delete before
+activation. The browser exercised that action with Enter in both editions.
+Six desktop and mobile capture pairs matched pixel for pixel. The disposable
+Topics and their counts stayed the same after restart.
+[Tagged captures](output/playwright/r5-story-topic-menu/baseline) ·
+[Lite captures](output/playwright/r5-story-topic-menu/lite) ·
+[Browser evidence](inventory/r5-story-topic-menu-browser.json).
+
+The overlay census replays the tagged JSX and resolves component imports,
+including re-exports. It lists exact rendered elements and lexical
+call sites alongside known declaration-level captures. Shared dialogs
+can have several callers with different actions or labels.
+
+The Global Discovery desktop and mobile captures now also identify
+`ScopedNodeDetail`, which renders the accessible Node detail dialog
+within `NodeDetailModal`. The existing paired browser evidence covers
+unresolved and resolved source views.
+[Tagged overlay inventory](inventory/r5-tagged-ui-overlays.json) ·
+[Installed node detail replay](inventory/r5-installed-node-detail-modal.json).
+
+### Board tour, derivation context and submission guide
+
+The capture pairs show the opening Board tour step, the expanded
+Ideation description in the context selector and the native
+Refinement submission guide. The desktop and mobile context-selector
+PNGs and the mobile tour PNG matched byte for byte. The submission
+guide shows each edition's supported workflow.
+[Tagged captures](output/playwright/r5-help-context-guide/baseline) ·
+[Lite captures](output/playwright/r5-help-context-guide/lite) ·
+[Installed comparison](inventory/r5-help-context-guide-verification.json).
+
+### Guideline retirement and policy exceptions
+
+Paired desktop and mobile captures show the reason fields for
+retirement, semantic waiver request, waiver approval and a binding
+skip. The approval form is bound to both its action component and its
+shared frame. The desktop retirement captures also show the authorized
+change to custom metric authoring in the surrounding revision editor.
+[Tagged captures](output/playwright/r5-policy-dialogs/baseline) ·
+[Lite captures](output/playwright/r5-policy-dialogs/lite) ·
+[Installed comparison](inventory/r5-policy-dialogs-verification.json).
+
+### Standalone overlay exports and primary navigation
+
+Share Board and the exported semantic waiver request were captured
+through a source fixture with the real components and synthetic API
+reads. The desktop and mobile PNGs matched between Community and Lite.
+The standalone host's Share Board slot remains empty.
+
+The navigation capture map links the four application routes and the
+five Board tabs to existing paired screenshots at both widths.
+[Tagged component captures](output/playwright/r5-unmounted-overlays/baseline) ·
+[Lite component captures](output/playwright/r5-unmounted-overlays/lite) ·
+[Navigation capture map](inventory/r5-ui-navigation-capture-map.json).
+
+### Spec requirement authoring
+
+Paired desktop and mobile captures show the four populated requirement
+creation forms, the inline technical requirement edit and the saved
+technical Task link with coverage at 1/1. The acceptance replay tracks
+each native write and checks the saved records again after restart.
+[Tagged captures](output/playwright/r5-spec-requirement-editors/baseline) ·
+[Lite captures](output/playwright/r5-spec-requirement-editors/lite) ·
+[Installed comparison](inventory/r5-spec-requirement-editors-verification.json).
+
+### Board stage loading, error and empty states
+
+The five native Board tabs have 30 desktop and mobile screenshot pairs
+covering the pending read, an injected HTTP 503 and the empty view
+after the native HTTP 200 retry. Twenty-six pairs matched pixel for
+pixel. The four differences show a background Graph notification on
+desktop and different horizontal positions in the recovered Tasks view.
+The mobile Stories error view shows the same partially clipped
+New Story label in both editions. The captures bind the native stage
+renderers, the shared loader and paginator, and the empty Kanban column.
+[Tagged captures](output/playwright/r5-board-stage-states/baseline) ·
+[Lite captures](output/playwright/r5-board-stage-states/lite) ·
+[Installed comparison](inventory/r5-board-stage-states-verification.json).
+
+### Board stage keyboard navigation
+
+Tab reaches all five view buttons in order. Enter and Space activate
+the focused view and leave keyboard focus on its button. At 390 pixels,
+the same focus clipping occurs on both wheels when moving forward to
+Specs and backward to Ideations. The view activates and the native
+server returns the expected content in both cases. The screenshots show
+the cropped label and focus ring at the edges of the scroll container.
+[Tagged captures](output/playwright/r5-board-stage-keyboard/baseline) ·
+[Lite captures](output/playwright/r5-board-stage-keyboard/lite) ·
+[Keyboard observations](inventory/r5-board-stage-keyboard-verification.json).
+
+### Knowledge Graph Help topics
+
+The pinned source links the Help panel's React body slot to its section
+registry and to the Node Types and Connection Types catalog components.
+The application source map also records the React mount, the Research
+Decision component alias and the React Flow Lineage node registration.
+[Tagged JSX inventory](inventory/r5-tagged-ui-renderers.json).
+
+The desktop and mobile pairs show Overview and Connection Types.
+Both editions expose the same five topic bodies and display schema
+version 0.7.0. The Lite dialog uses a topic selector at 390 pixels,
+where the available text width grows from 125 to 349 pixels. The
+replay also records the Lite dialog's focus entry and restoration.
+[Tagged captures](output/playwright/r5-tagged-graph-help-pair/baseline) ·
+[Lite captures](output/playwright/r5-tagged-graph-help-pair/lite) ·
+[Installed comparison](inventory/r5-tagged-graph-help-pair.json).

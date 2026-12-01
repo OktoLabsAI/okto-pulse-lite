@@ -1,0 +1,179 @@
+{
+  "edition": "tagged",
+  "cases": {
+    "desktop": {
+      "title": "Spec planning editors desktop",
+      "spec": "7ab98b3b-df63-4d5e-9eee-0adf93dfb277",
+      "structure_path": "/boards/dd0dd8db-0a03-4842-875f-7fe43d0dd7b4/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/project-structure",
+      "initial": {
+        "spec_version": 1,
+        "spec_status": "draft",
+        "spec_edition": 1,
+        "verification": null,
+        "profile": null,
+        "links": null,
+        "structure_revision": 0,
+        "authored": false,
+        "nodes": []
+      }
+    },
+    "mobile": {
+      "title": "Spec planning editors mobile",
+      "spec": "f0e35342-c668-44ff-b7f6-ed18ff3abe39",
+      "structure_path": "/boards/dd0dd8db-0a03-4842-875f-7fe43d0dd7b4/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/project-structure",
+      "initial": {
+        "spec_version": 1,
+        "spec_status": "draft",
+        "spec_edition": 1,
+        "verification": null,
+        "profile": null,
+        "links": null,
+        "structure_revision": 0,
+        "authored": false,
+        "nodes": []
+      }
+    }
+  },
+  "saved": {
+    "desktop": {
+      "spec_version": 4,
+      "spec_status": "draft",
+      "spec_edition": 1,
+      "verification": {
+        "mode": "explicit",
+        "required_profiles": [
+          "functional"
+        ],
+        "inheritance": [],
+        "evidence_policy_ref": "pulse-verification/v1"
+      },
+      "profile": "functional",
+      "links": [
+        {
+          "requirement_type": "functional_requirement",
+          "requirement_id": "fr_note_lookup",
+          "aspect": "Exact content after reopening"
+        }
+      ],
+      "structure_revision": 1,
+      "authored": true,
+      "nodes": [
+        {
+          "id": "psn_bee078a6ef51",
+          "name": "notes.py",
+          "kind": "file",
+          "classification": "as_is",
+          "state": "existing",
+          "note": "Retrieve the note without changing its text.",
+          "parent_id": null
+        }
+      ]
+    },
+    "mobile": {
+      "spec_version": 4,
+      "spec_status": "draft",
+      "spec_edition": 1,
+      "verification": {
+        "mode": "explicit",
+        "required_profiles": [
+          "functional"
+        ],
+        "inheritance": [],
+        "evidence_policy_ref": "pulse-verification/v1"
+      },
+      "profile": "functional",
+      "links": [
+        {
+          "requirement_type": "functional_requirement",
+          "requirement_id": "fr_note_lookup",
+          "aspect": "Exact content after reopening"
+        }
+      ],
+      "structure_revision": 1,
+      "authored": true,
+      "nodes": [
+        {
+          "id": "psn_76dfc9825f4f",
+          "name": "notes.py",
+          "kind": "file",
+          "classification": "as_is",
+          "state": "existing",
+          "note": "Retrieve the note without changing its text.",
+          "parent_id": null
+        }
+      ]
+    }
+  },
+  "reopened": {
+    "desktop": {
+      "spec_version": 4,
+      "spec_status": "draft",
+      "spec_edition": 1,
+      "verification": {
+        "mode": "explicit",
+        "required_profiles": [
+          "functional"
+        ],
+        "inheritance": [],
+        "evidence_policy_ref": "pulse-verification/v1"
+      },
+      "profile": "functional",
+      "links": [
+        {
+          "requirement_type": "functional_requirement",
+          "requirement_id": "fr_note_lookup",
+          "aspect": "Exact content after reopening"
+        }
+      ],
+      "structure_revision": 1,
+      "authored": true,
+      "nodes": [
+        {
+          "id": "psn_bee078a6ef51",
+          "name": "notes.py",
+          "kind": "file",
+          "classification": "as_is",
+          "state": "existing",
+          "note": "Retrieve the note without changing its text.",
+          "parent_id": null
+        }
+      ]
+    },
+    "mobile": {
+      "spec_version": 4,
+      "spec_status": "draft",
+      "spec_edition": 1,
+      "verification": {
+        "mode": "explicit",
+        "required_profiles": [
+          "functional"
+        ],
+        "inheritance": [],
+        "evidence_policy_ref": "pulse-verification/v1"
+      },
+      "profile": "functional",
+      "links": [
+        {
+          "requirement_type": "functional_requirement",
+          "requirement_id": "fr_note_lookup",
+          "aspect": "Exact content after reopening"
+        }
+      ],
+      "structure_revision": 1,
+      "authored": true,
+      "nodes": [
+        {
+          "id": "psn_76dfc9825f4f",
+          "name": "notes.py",
+          "kind": "file",
+          "classification": "as_is",
+          "state": "existing",
+          "note": "Retrieve the note without changing its text.",
+          "parent_id": null
+        }
+      ]
+    }
+  },
+  "integrity": "ok",
+  "original_stores_used": false
+}

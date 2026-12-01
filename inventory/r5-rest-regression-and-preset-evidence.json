@@ -1,0 +1,889 @@
+{
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536"
+  },
+  "installed_test_scope": "Retained HTTP tests exercise routers, service behavior and SQLite fixture readbacks on the installed Lite wheel. Selected witnesses assert the indicated route response or persisted effect. Test cases with substituted mutation stores or materializers are omitted from these inventory links. The standalone guideline router is mounted without the /api/v1 prefix in its test and mapped to the frozen, versioned OpenAPI operation.",
+  "installed_suites": {
+    "planning": {
+      "passed": 118,
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/observe.py",
+        "sha256": "463b70ad7cdc59625112cfe827a6798d9cb61ce777954d0d9c2567f4b7897a0f"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/planning/junit.xml",
+        "sha256": "8df922cf9b9c15f617899986cc69c8252dc11f999f031f4128ab1de49dc059b3"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/planning/observed.json",
+        "sha256": "4c91d478c7ce08ad7e2a4ee876d71ca37420c2fb1cf7b4380daabc60d2dddee4"
+      }
+    },
+    "governance-fixed": {
+      "passed": 63,
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/observe-governance.py",
+        "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/governance-fixed/junit.xml",
+        "sha256": "b26b0e853f4b7c492e6a6f4023b7f3c14977f53ba7a3f3313d4e6f6c78626901"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/governance-fixed/observed.json",
+        "sha256": "64dedc9e9f4fd04a52b6f664a879f8160c36926105d983306777dfced8a1cae2"
+      }
+    },
+    "guideline-root": {
+      "passed": 1,
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/observe-guideline-root.py",
+        "sha256": "c4d0c64628bcd6cf4d08436837138e2e7615ba07846b96622b88629899ff7961"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/guideline-root/junit.xml",
+        "sha256": "beab798b8b44cf220cbf51bb8d9c0754a89afa13d01fe0b45ae9267948b2e7f9"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/guideline-root/observed.json",
+        "sha256": "05eb0b33ac1ed18e77611e09c0dabdba580ece3e411835629082d42b0455029e"
+      }
+    },
+    "supplemental": {
+      "passed": 130,
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/observe.py",
+        "sha256": "463b70ad7cdc59625112cfe827a6798d9cb61ce777954d0d9c2567f4b7897a0f"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/supplemental/junit.xml",
+        "sha256": "b7f451c6b0b24c0bc8ed69564ef661e4875e8ea4111d0fad8014375adc3f5402"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/supplemental/observed.json",
+        "sha256": "b1faea4ee9ba84b2bfa7841964613b53230844b40e609426451491d2a3cdff1f"
+      }
+    }
+  },
+  "installed_witnesses": {
+    "GET:/api/v1/boards/{board_id}": {
+      "group": "supplemental",
+      "case": "test_lite_quality_assessment_transport::test_requirement_lint_keeps_native_scale_receipt_and_replay",
+      "test_source": {
+        "path": "tests/test_lite_quality_assessment_transport.py",
+        "sha256": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}": {
+      "group": "planning",
+      "case": "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]",
+      "test_source": {
+        "path": "tests/test_sqlalchemy_checklist.py",
+        "sha256": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+      },
+      "statuses": [
+        200,
+        404
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/guidelines/export": {
+      "group": "guideline-root",
+      "case": "test_skb_b12_guideline_import_export_persistence::test_lite_text_import_preserves_existing_metric_definitions",
+      "test_source": {
+        "path": "tests/test_skb_b12_guideline_import_export_persistence.py",
+        "sha256": "ef0d35b6927c3de680857657cbf2ed48bfd7ae16800bf70bb2f0306736262cc4"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/policy-waivers": {
+      "group": "governance-fixed",
+      "case": "test_lite_guideline_migration::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest",
+      "test_source": {
+        "path": "tests/test_lite_guideline_migration.py",
+        "sha256": "b02b7d1b168ace3a488e2c4846e2da87f9bb03e7515f269202610a6334515f14"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}": {
+      "group": "governance-fixed",
+      "case": "test_lite_guideline_migration::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest",
+      "test_source": {
+        "path": "tests/test_lite_guideline_migration.py",
+        "sha256": "b02b7d1b168ace3a488e2c4846e2da87f9bb03e7515f269202610a6334515f14"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events": {
+      "group": "governance-fixed",
+      "case": "test_lite_guideline_migration::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest",
+      "test_source": {
+        "path": "tests/test_lite_guideline_migration.py",
+        "sha256": "b02b7d1b168ace3a488e2c4846e2da87f9bb03e7515f269202610a6334515f14"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state": {
+      "group": "planning",
+      "case": "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]",
+      "test_source": {
+        "path": "tests/test_sqlalchemy_checklist.py",
+        "sha256": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure": {
+      "group": "planning",
+      "case": "test_structured_spec_transport::test_project_structure_collection_replays_across_transports",
+      "test_source": {
+        "path": "tests/test_structured_spec_transport.py",
+        "sha256": "79ea3e0afb1c281df05d72e128be6de6919784cf9a9d12ffa4d8f898d5b3efc0"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/metrics/publish-health": {
+      "group": "supplemental",
+      "case": "test_lite_quality_assessment_transport::test_publish_health_uses_the_edition_route_and_the_same_local_projection",
+      "test_source": {
+        "path": "tests/test_lite_quality_assessment_transport.py",
+        "sha256": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/quality-assessment-receipts/{receipt_id}": {
+      "group": "supplemental",
+      "case": "test_lite_quality_assessment_transport::test_requirement_lint_keeps_native_scale_receipt_and_replay",
+      "test_source": {
+        "path": "tests/test_lite_quality_assessment_transport.py",
+        "sha256": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings": {
+      "group": "supplemental",
+      "case": "test_lite_quality_assessment_transport::test_requirement_lint_keeps_native_scale_receipt_and_replay",
+      "test_source": {
+        "path": "tests/test_lite_quality_assessment_transport.py",
+        "sha256": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/specs/{spec_id}": {
+      "group": "supplemental",
+      "case": "test_lite_architecture_mockup_migration::test_mockup_direct_pages_and_design_gate_match_native_mcp",
+      "test_source": {
+        "path": "tests/test_lite_architecture_mockup_migration.py",
+        "sha256": "7ac136e5fe11e89f4bc99c4b60d15efba5d02083604614de2b3495a70ee5c2ec"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "GET:/api/v1/specs/{spec_id}/quality-assessments/current": {
+      "group": "supplemental",
+      "case": "test_lite_quality_assessment_transport::test_requirement_lint_keeps_native_scale_receipt_and_replay",
+      "test_source": {
+        "path": "tests/test_lite_quality_assessment_transport.py",
+        "sha256": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method": {
+      "group": "planning",
+      "case": "test_scenario_verification_method::test_rest_mcp_same_body_writer_version_conflict_and_closed_method[integration]",
+      "test_source": {
+        "path": "tests/test_scenario_verification_method.py",
+        "sha256": "c48ca13db7e0c59e46673af66e2c59c36608cbd9ecf143733c6aebb603f6b276"
+      },
+      "statuses": [
+        200,
+        409,
+        422
+      ]
+    },
+    "PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip": {
+      "group": "supplemental",
+      "case": "test_lite_quality_assessment_transport::test_ideation_ambiguity_skip_remains_a_fenced_human_operation",
+      "test_source": {
+        "path": "tests/test_lite_quality_assessment_transport.py",
+        "sha256": "c06098715f9eb146972a5a516346b8e808e91303bca663f088711cf6e2073ce8"
+      },
+      "statuses": [
+        200,
+        409
+      ]
+    },
+    "POST:/api/v1/boards/{board_id}/guidelines": {
+      "group": "governance-fixed",
+      "case": "test_guideline_transport::test_guideline_rest_and_lite_share_exact_pinned_revisions",
+      "test_source": {
+        "path": "tests/test_guideline_transport.py",
+        "sha256": "7359502d57545fb57d30c9e4194ceae25c97f6c7451214602f48f5e341109cbe"
+      },
+      "statuses": [
+        201
+      ]
+    },
+    "POST:/api/v1/boards/{board_id}/guidelines/import": {
+      "group": "guideline-root",
+      "case": "test_skb_b12_guideline_import_export_persistence::test_lite_text_import_preserves_existing_metric_definitions",
+      "test_source": {
+        "path": "tests/test_skb_b12_guideline_import_export_persistence.py",
+        "sha256": "ef0d35b6927c3de680857657cbf2ed48bfd7ae16800bf70bb2f0306736262cc4"
+      },
+      "statuses": [
+        200,
+        400
+      ]
+    },
+    "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
+      "group": "governance-fixed",
+      "case": "test_guideline_transport::test_guideline_rest_and_lite_share_exact_pinned_revisions",
+      "test_source": {
+        "path": "tests/test_guideline_transport.py",
+        "sha256": "7359502d57545fb57d30c9e4194ceae25c97f6c7451214602f48f5e341109cbe"
+      },
+      "statuses": [
+        201
+      ]
+    },
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions": {
+      "group": "planning",
+      "case": "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]",
+      "test_source": {
+        "path": "tests/test_sqlalchemy_checklist.py",
+        "sha256": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+      },
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit": {
+      "group": "planning",
+      "case": "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]",
+      "test_source": {
+        "path": "tests/test_sqlalchemy_checklist.py",
+        "sha256": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "POST:/api/v1/guidelines": {
+      "group": "governance-fixed",
+      "case": "test_guideline_transport::test_guideline_rest_and_lite_share_exact_pinned_revisions",
+      "test_source": {
+        "path": "tests/test_guideline_transport.py",
+        "sha256": "7359502d57545fb57d30c9e4194ceae25c97f6c7451214602f48f5e341109cbe"
+      },
+      "statuses": [
+        201
+      ]
+    },
+    "POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}": {
+      "group": "planning",
+      "case": "test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+      "test_source": {
+        "path": "tests/test_lite_task_link_transport.py",
+        "sha256": "3794688ee328f0ec67061c3c4c0914c86c38f0d128a89a22d1f879138becb66e"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "POST:/api/v1/specs/{spec_id}/link-card/{card_id}": {
+      "group": "planning",
+      "case": "test_lite_task_link_transport::test_task_spec_link_version_permissions_and_single_receipt",
+      "test_source": {
+        "path": "tests/test_lite_task_link_transport.py",
+        "sha256": "3794688ee328f0ec67061c3c4c0914c86c38f0d128a89a22d1f879138becb66e"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
+      "group": "planning",
+      "case": "test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+      "test_source": {
+        "path": "tests/test_lite_task_link_transport.py",
+        "sha256": "3794688ee328f0ec67061c3c4c0914c86c38f0d128a89a22d1f879138becb66e"
+      },
+      "statuses": [
+        200
+      ]
+    },
+    "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview": {
+      "group": "planning",
+      "case": "test_lite_spec_child_migration::test_legacy_spec_child_creates_and_api_update_preserve_authored_values",
+      "test_source": {
+        "path": "tests/test_lite_spec_child_migration.py",
+        "sha256": "f1dd1beb933fe55db9e6df94885516d6ef5939efaf521b5a4f27524a2970905b"
+      },
+      "statuses": [
+        200
+      ]
+    }
+  },
+  "preset_replay": {
+    "fixture": "Full loopback REST requests to separate temporary SQLite homes. All authored presets are disposable fixtures.",
+    "comparison": "Generated UUIDs and clock values are normalized. The six added transition flags and their observed grants are checked before comparison of the retained fields.",
+    "transition_permissions": {
+      "ideation.move.draft_to_evaluating": "Spec",
+      "ideation.move.evaluating_to_draft": "Spec",
+      "refinement.move.review_to_done": "Spec",
+      "spec.move.done_to_in_progress": null,
+      "spec.move.review_to_in_progress": null,
+      "spec.move.review_to_validated": "Validator"
+    },
+    "manifest_findings": {
+      "preset": "Spec",
+      "declared_but_not_projected": [
+        "spec.move.done_to_in_progress",
+        "spec.move.review_to_in_progress"
+      ],
+      "authority": "files:core:src/okto_pulse/core/domain/permissions.py"
+    },
+    "known_tagged_defects": [
+      "Both editions return HTTP 500 for a non-boolean flag in a mixed import batch because the validation context contains a ValueError. The valid first item remains absent."
+    ],
+    "restart_observation": "Both editions refresh the imported preset updated_at after restarting. All other list fields and the other four readbacks agree once the new export timestamp is excluded.",
+    "runners": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/hold.py",
+        "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/replay.py",
+        "sha256": "222226d68a5f53f1d8ce3e293b8626bf42cc5081fc4de2a2e69cd2b2766c51ed"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/reopen-readbacks.py",
+        "sha256": "64c8172adc7a1121a0d18841f73583b695149fef561b39d1e0c1b88b30da39ff"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "observations": {
+      "tagged": {
+        "raw": {
+          "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/baseline/raw.json",
+          "sha256": "76feea155ecaaa7e1bf9d39e1fa858af839ad117ebf33c83ac7958a060ceb199"
+        },
+        "identifiers": {
+          "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/baseline/ids.json",
+          "sha256": "92d00959590585e271ef45bd215f32d6e8bff374d8ef3d837b219953d8ec22a4"
+        },
+        "invalid_leaf_log": {
+          "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/baseline/serve-1.log",
+          "sha256": "b0506ba7e38165519e682dc54f0f5e75185d7f0150d6eb3c98b6b6f043b176c9"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/candidate/raw.json",
+          "sha256": "8de3bf97b88ac6af8bbe3db2062d5d8d610448dc5bdac7686ad98e75528f859b"
+        },
+        "identifiers": {
+          "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/candidate/ids.json",
+          "sha256": "a00bbd20d7656420b4039d74809d0dd57bd69a4ce8ec236a0976802a27bcc4d3"
+        },
+        "invalid_leaf_log": {
+          "path": "D:/tmp/r5qa-5ff971bc/rest-regression-index-3c9cde2d/preset-pair/candidate/serve-1.log",
+          "sha256": "29911d470f9cd25a3112f20660ff2c95fd2853968e6dd0c092503dd91149e3db"
+        }
+      }
+    },
+    "cases": {
+      "list.initial": {
+        "operation": "GET:/api/v1/presets",
+        "status": 200,
+        "body_sha256": "2b032a5bc5fd70f102bdcd94218e7e29d2db489184d8e655c3d7ed7d3724c4c9"
+      },
+      "create.nonboolean": {
+        "operation": "POST:/api/v1/presets",
+        "status": 422,
+        "body_sha256": "5069210c69bac6059c43a0a4663e5fb8b7e0af45cf88f7c49d64f49a329a4907"
+      },
+      "create.custom": {
+        "operation": "POST:/api/v1/presets",
+        "status": 201,
+        "body_sha256": "9a1a98a94310f32eb4560381ba17e9c0e0d1fbcfd04fb68bc476712e45de5d27"
+      },
+      "clone.missing": {
+        "operation": "POST:/api/v1/presets/{preset_id}/clone",
+        "status": 404,
+        "body_sha256": "6f3c21eb1c50db8dc907933bb3c96a51a11d96e7394db476a554e17b3607c070"
+      },
+      "clone.custom": {
+        "operation": "POST:/api/v1/presets/{preset_id}/clone",
+        "status": 201,
+        "body_sha256": "4f66a9aae0713b79070d2adf54d7ce8d676c06bebcf9ec91d219d50b85a9d3c2"
+      },
+      "delete.inherited_parent": {
+        "operation": "DELETE:/api/v1/presets/{preset_id}",
+        "status": 403,
+        "body_sha256": "51a79a5853f58c4c9778722cd410e44d1f84a5b01e17ebc050f3e1e0158ce91e"
+      },
+      "update.builtin": {
+        "operation": "PUT:/api/v1/presets/{preset_id}",
+        "status": 403,
+        "body_sha256": "4ca57d11146f6383ac1ee8c0a7b626e8ca329d3cd7ebcfc759df415709b1d252"
+      },
+      "delete.builtin": {
+        "operation": "DELETE:/api/v1/presets/{preset_id}",
+        "status": 403,
+        "body_sha256": "4ca57d11146f6383ac1ee8c0a7b626e8ca329d3cd7ebcfc759df415709b1d252"
+      },
+      "update.custom": {
+        "operation": "PUT:/api/v1/presets/{preset_id}",
+        "status": 200,
+        "body_sha256": "0459a36b5bead03111b7ead7365ceb668abe3404664c2c677e22d0161c4236f5"
+      },
+      "list.inherited": {
+        "operation": "GET:/api/v1/presets",
+        "status": 200,
+        "body_sha256": "4df7744e4ef210a271fb1b094b7aba1bb49d0c3ee15d8493e34b5f2f6b0786f8"
+      },
+      "export.custom": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 200,
+        "body_sha256": "42fd6bd9dce0c0e3a216d8335a4cd3ca46ee8afd611f55824f26f2ce7c596d97"
+      },
+      "export.missing": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 404,
+        "body_sha256": "01aa42690fa664a1f0916d3f2255fc82f22627427891d9570578e5ada5611dd8"
+      },
+      "import.malformed": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 400,
+        "body_sha256": "4374e9fe304e1659f3b93c96c832465adbc1370d735b5017f46491c44c004070"
+      },
+      "import.invalid_leaf_tagged_defect": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 500,
+        "body_sha256": "b86737d295c063056074b2bcae7f0051e0aab7e5e48107fcf9ad8dbc5536454c"
+      },
+      "export.absent_after_invalid_leaf": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 404,
+        "body_sha256": "01aa42690fa664a1f0916d3f2255fc82f22627427891d9570578e5ada5611dd8"
+      },
+      "import.reject_unknown_field": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 400,
+        "body_sha256": "4377edc98e025cf4eb2b498e26f4997aa25b1df2c70cbfcfcb477784864e851d"
+      },
+      "import.preview": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 200,
+        "body_sha256": "0f4f206bf764ed5bde9285bd9280e1365dad702dced7c42240f570a09912c134"
+      },
+      "export.absent_after_preview": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 404,
+        "body_sha256": "01aa42690fa664a1f0916d3f2255fc82f22627427891d9570578e5ada5611dd8"
+      },
+      "import.commit": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 200,
+        "body_sha256": "bcc93da36e1e126de1bd1ea8011dea121dfbc7e472a0c2767c5c79f2c60e1d3b"
+      },
+      "import.refuse_unconfirmed_replace": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 200,
+        "body_sha256": "490655295fe5225758cd35037de1a06dbe82d817392ad868fd9ed942d23f9ddd"
+      },
+      "import.confirm_replace": {
+        "operation": "POST:/api/v1/presets/import",
+        "status": 200,
+        "body_sha256": "4efd9fe2b718b4c3b4533181996029f2ecf6673a05ef3d49a45b85580a1c3ab1"
+      },
+      "export.replaced": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 200,
+        "body_sha256": "d93681966ec73330dfbd72e7aaa0dcfb92851a252924dbc1909d352dfd2670c0"
+      },
+      "delete.child": {
+        "operation": "DELETE:/api/v1/presets/{preset_id}",
+        "status": 204,
+        "body_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      "delete.child_already_absent": {
+        "operation": "DELETE:/api/v1/presets/{preset_id}",
+        "status": 404,
+        "body_sha256": "01aa42690fa664a1f0916d3f2255fc82f22627427891d9570578e5ada5611dd8"
+      },
+      "export.child_absent": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 404,
+        "body_sha256": "01aa42690fa664a1f0916d3f2255fc82f22627427891d9570578e5ada5611dd8"
+      },
+      "list.final": {
+        "operation": "GET:/api/v1/presets",
+        "status": 200,
+        "body_sha256": "40fa2626cf98161e4b5ec494355dcbc8610d2104bd006111653e9abe205905b9"
+      },
+      "export.catalog": {
+        "operation": "GET:/api/v1/presets/export",
+        "status": 200,
+        "body_sha256": "7aa6a78569a6d4b3329553b6d907a150f5c7365318434d6e73c69831cdb20fd7"
+      },
+      "export.imported": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 200,
+        "body_sha256": "bcfb3dee891cb3b250f41a9c42c26630fff4d85ed3fc92abd312512f6b2ddd2f"
+      },
+      "export.replaced.restart": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 200,
+        "body_sha256": "d93681966ec73330dfbd72e7aaa0dcfb92851a252924dbc1909d352dfd2670c0"
+      },
+      "export.child_absent.restart": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 404,
+        "body_sha256": "01aa42690fa664a1f0916d3f2255fc82f22627427891d9570578e5ada5611dd8"
+      },
+      "list.final.restart": {
+        "operation": "GET:/api/v1/presets",
+        "status": 200,
+        "body_sha256": "40fa2626cf98161e4b5ec494355dcbc8610d2104bd006111653e9abe205905b9"
+      },
+      "export.catalog.restart": {
+        "operation": "GET:/api/v1/presets/export",
+        "status": 200,
+        "body_sha256": "7aa6a78569a6d4b3329553b6d907a150f5c7365318434d6e73c69831cdb20fd7"
+      },
+      "export.imported.restart": {
+        "operation": "GET:/api/v1/presets/{preset_id}/export",
+        "status": 200,
+        "body_sha256": "bcfb3dee891cb3b250f41a9c42c26630fff4d85ed3fc92abd312512f6b2ddd2f"
+      }
+    },
+    "qualified_replay": {
+      "runner": {
+        "path": "scripts/replay_lite_preset_pair.py",
+        "sha256": "ce2ac7ca045911c27934f2538553e33e62e5c213753cb8b2ce4ede182c8d4c4d"
+      },
+      "observations": {
+        "tagged": {
+          "raw": {
+            "path": "inventory/evidence/preset-pair/tagged-http.json",
+            "sha256": "3f3651fe4118c0360a3cd40064fc839aadf51c5892cece965b5d424314e00c0c"
+          },
+          "identifiers": {
+            "path": "inventory/evidence/preset-pair/tagged-ids.json",
+            "sha256": "8be066440bd6d2d72afba5b8cdcff340af4710be14e77cda718056a3d50b0139"
+          },
+          "runtime": {
+            "path": "inventory/evidence/preset-pair/tagged-observed.json",
+            "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+          },
+          "invalid_leaf_log": {
+            "path": "inventory/evidence/preset-pair/tagged-serve-1.log",
+            "sha256": "0d932c4f68acf98eec39a62383e4d6bcab1d814d2dbfab87180d086d525ce226"
+          }
+        },
+        "lite": {
+          "raw": {
+            "path": "inventory/evidence/preset-pair/lite-http.json",
+            "sha256": "1d424fc85afb62175ca825396a4995bf75fec76cc02bc503a41356bcc85ad09b"
+          },
+          "identifiers": {
+            "path": "inventory/evidence/preset-pair/lite-ids.json",
+            "sha256": "cba6cc716419a98e0572ac8aced429100e9852e9ed9b667402aecea058e9df7d"
+          },
+          "runtime": {
+            "path": "inventory/evidence/preset-pair/lite-observed.json",
+            "sha256": "e12a1c09746787024b70d0585121a8014471c02f68750e0717a2a429f1104265"
+          },
+          "invalid_leaf_log": {
+            "path": "inventory/evidence/preset-pair/lite-serve-1.log",
+            "sha256": "c96daa15f0aef9cc8112816e891df5ffc3a687f870330a941f4f0a7472f4447e"
+          }
+        }
+      }
+    }
+  },
+  "coverage": {
+    "input_commit": "3c9cde2daacbd4925ec04af8b13d9db4809268c9",
+    "linked_operations": [
+      "api_routes:community:DELETE:/api/v1/presets/{preset_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/export",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "api_routes:community:GET:/api/v1/metrics/publish-health",
+      "api_routes:community:GET:/api/v1/presets",
+      "api_routes:community:GET:/api/v1/presets/export",
+      "api_routes:community:GET:/api/v1/presets/{preset_id}/export",
+      "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}",
+      "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments/current",
+      "api_routes:community:PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method",
+      "api_routes:community:PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+      "api_routes:community:POST:/api/v1/guidelines",
+      "api_routes:community:POST:/api/v1/presets",
+      "api_routes:community:POST:/api/v1/presets/import",
+      "api_routes:community:POST:/api/v1/presets/{preset_id}/clone",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/link-card/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
+      "api_routes:community:PUT:/api/v1/presets/{preset_id}"
+    ],
+    "previously_contract_only": [
+      "api_routes:community:DELETE:/api/v1/presets/{preset_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/export",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "api_routes:community:GET:/api/v1/metrics/publish-health",
+      "api_routes:community:GET:/api/v1/presets",
+      "api_routes:community:GET:/api/v1/presets/export",
+      "api_routes:community:GET:/api/v1/presets/{preset_id}/export",
+      "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}",
+      "api_routes:community:GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments/current",
+      "api_routes:community:PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/scenarios/{scenario_id}/verification-method",
+      "api_routes:community:PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+      "api_routes:community:POST:/api/v1/guidelines",
+      "api_routes:community:POST:/api/v1/presets",
+      "api_routes:community:POST:/api/v1/presets/import",
+      "api_routes:community:POST:/api/v1/presets/{preset_id}/clone",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/link-card/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
+      "api_routes:community:PUT:/api/v1/presets/{preset_id}"
+    ],
+    "initial_contract_only_total": 157,
+    "remaining_contract_only_total": 124
+  },
+  "qualified_rest_witnesses": {
+    "runner": {
+      "path": "inventory/evidence/rest-regression-witnesses/observe_rest_witnesses.py",
+      "sha256": "d8cdd000f292957e2080dc0be54f2798542df677646065088b645370069efc77"
+    },
+    "runs": {
+      "governance-fixed": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/governance-fixed-pytest.log",
+          "sha256": "33bd14565d693213ca5a6698d3374ba916d37cc0c917db358b776d604d197e26"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/governance-fixed-junit.xml",
+          "sha256": "0856ec77cc7820066f1b3563667eee46379b8d8106d60a0b79814fd8bfe4c928"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/governance-fixed-observed.json",
+          "sha256": "413acaa0cb3e9f43a3a48469ba87796a3c6fc4770bb7d5d6dedf52d67cea71df"
+        }
+      },
+      "guideline-root": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/guideline-root-pytest.log",
+          "sha256": "9ebd49634bb1056c3e2261d5bcbeb702f5e32121d54faeae7c2323d527b1d79c"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/guideline-root-junit.xml",
+          "sha256": "f7b62a5d52345c39cfe9734f79e9da4e0ebdc8cc28a7af0fcdbd5f838da5c761"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/guideline-root-observed.json",
+          "sha256": "4bfa4887ca986c59ccf2072014e7e38092adbe48c1f2e750c223c8dc5ba73bd2"
+        }
+      },
+      "planning": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/planning-pytest.log",
+          "sha256": "8fb4bfe30821ededc0d0f1bf662c15a5e8d29e58adc8c8495f06e93693bd4626"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/planning-junit.xml",
+          "sha256": "0f235f1c0336303c7d9aeb7c16be0d6063c2122700bfe87f5eb8f0c388afe6bc"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/planning-observed.json",
+          "sha256": "af161aa5deb45955867b133a02c97e3eaed3d3882164b76b9f5741348035fc7b"
+        }
+      },
+      "supplemental": {
+        "log": {
+          "path": "inventory/evidence/rest-regression-witnesses/supplemental-pytest.log",
+          "sha256": "5cd80eae6d9642afe70269988ac5353fca349ec6dc7a87bfee911f77978b7d0d"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-witnesses/supplemental-junit.xml",
+          "sha256": "3e886801a2eb7a6d0b9df75b79584aed5f2a30a2d2cc2ecaff4c319fe7a1f54e"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-witnesses/supplemental-observed.json",
+          "sha256": "2b29ddf01e1860a6b659c3c45c4bf53c2db18b9f77de1d7d12322e9e0271ce30"
+        }
+      }
+    }
+  },
+  "qualified_installed_suites": {
+    "historical_runner": {
+      "path": "inventory/evidence/rest-regression-full/historical-observe.py",
+      "sha256": "463b70ad7cdc59625112cfe827a6798d9cb61ce777954d0d9c2567f4b7897a0f"
+    },
+    "selection": {
+      "path": "inventory/evidence/rest-regression-full/selection.json",
+      "sha256": "7b92896c6a3bc82847da41704602b39eae3bdd20307f1a7934235752c3ef0b07"
+    },
+    "runs": {
+      "planning": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe.py",
+          "sha256": "511fc49aa4905bb5b6fbcbd036d4d9522f101dd8cfe8b760be1e87d584634ebc"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/planning.log",
+          "sha256": "73d3046af75ebc56db24960e4f841fce73158b10ad0f2d14b89dda9bc2059984"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/planning-junit.xml",
+          "sha256": "b38b432577905b6df1c7324d62460cb8fcb644a495fe70d5a867095b166f6cb5"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/planning-observed.json",
+          "sha256": "d95c9d0d968a8e32fbae4c17afd6b4f2ce882279de56eed31b758b049b55e89c"
+        }
+      },
+      "governance-fixed": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe-governance.py",
+          "sha256": "78a2c9e4d1a9b5b7d623433798af80dbb857e87f2d7c47ee6701cf5ff32843dd"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/governance-fixed.log",
+          "sha256": "d0fd055a697a78702bc16b1998ccecfbae0cfb3cd3fa20d75140f72c40cd9f31"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/governance-fixed-junit.xml",
+          "sha256": "1e676d286c4d66ff03b797d9dd192388c04e50bfd0587903fdb0a38ca3ab77f0"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/governance-fixed-observed.json",
+          "sha256": "0a81d1ffc66310391cda4238a8a3197e2aad7bec2d9ca73ec35df2b0181bd1bb"
+        }
+      },
+      "guideline-root": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe-guideline-root.py",
+          "sha256": "2a8433309a532a911daf2624451ce65453f794a384aeb2cbc456d3871976620c"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/guideline-root.log",
+          "sha256": "989495479e6f6236d866f0f0ee36d6c65edbfa81e3b1f415ee9429598c0a31e4"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/guideline-root-junit.xml",
+          "sha256": "bf5a75f8b0140f43e438b0c96a645716e08ec29a399f63fbd042ae7a1eb19af1"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/guideline-root-observed.json",
+          "sha256": "982e9aa1b655f2064bdd1044624a6840a9a689645e633cecd0dcb90b9363e557"
+        }
+      },
+      "supplemental": {
+        "runner": {
+          "path": "inventory/evidence/rest-regression-full/observe.py",
+          "sha256": "511fc49aa4905bb5b6fbcbd036d4d9522f101dd8cfe8b760be1e87d584634ebc"
+        },
+        "log": {
+          "path": "inventory/evidence/rest-regression-full/supplemental.log",
+          "sha256": "9fdf8a95cc4636cb298010d1934dfdcf437c907239919e277790a4d5f8027753"
+        },
+        "junit": {
+          "path": "inventory/evidence/rest-regression-full/supplemental-junit.xml",
+          "sha256": "603126e68b10a0f8a701369a6b1658b2af5b282fa2370217c66a827761ef80a0"
+        },
+        "observations": {
+          "path": "inventory/evidence/rest-regression-full/supplemental-observed.json",
+          "sha256": "37c4178e9eb5a9ec97c6a40603778187008ea5e8682ba9441a7d16824c9910cb"
+        },
+        "static_recheck": {
+          "log": {
+            "path": "inventory/evidence/rest-regression-full/static-control.log",
+            "sha256": "932a05e6701cb0c73b0956391a50073eeb5d0d23cd7080ef72f5f64cd31030eb"
+          },
+          "junit": {
+            "path": "inventory/evidence/rest-regression-full/static-control-junit.xml",
+            "sha256": "c299a712ad5cbac3429c3cb49047e0c915f18bdb3459e1cc5d3270671dfaf4d5"
+          },
+          "observations": {
+            "path": "inventory/evidence/rest-regression-full/static-control-observed.json",
+            "sha256": "5c98aff61c10feada7c431159b755328d4fc3dda1fe07d2bd3c7704422d4fd7b"
+          }
+        }
+      }
+    }
+  }
+}

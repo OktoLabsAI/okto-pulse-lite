@@ -132,6 +132,47 @@ async def test_inherited_br_promoted_ir_and_partial_work_remain_distinct(classif
     }, indent=2, default=str), encoding="utf-8")
 
 
+def assert_resume_parity(native, rest):
+    identity = {"board_id": "board", "spec_id": "spec"}
+    card = {"card_id": "implementation-card"}
+    evidence_path = "/api/v1/boards/board/specs/spec/delivery-evidence"
+    test_card_ids = sorted({
+        card_id
+        for item in native["verification_plan"]["items"]
+        for card_id in item["test_card_ids"]
+    })
+
+    assert native["follow_up"] == {
+        "targets": {"tool": "okto_pulse_list_implementation_targets", "board_id": "board",
+                    **card, "lifecycle_status": "active", "limit": 50},
+        "ledger": {"tool": "okto_pulse_get_delivery_evidence", **identity, **card, "view": "ledger"},
+        "progress": {"tool": "okto_pulse_get_delivery_evidence", **identity, **card, "view": "progress"},
+        "spec_rollup": {"tool": "okto_pulse_get_delivery_evidence", **identity},
+        "test_card_ledgers": [
+            {"tool": "okto_pulse_get_delivery_evidence", **identity, "card_id": card_id, "view": "ledger"}
+            for card_id in test_card_ids
+        ],
+        "transition_gates": {"tool": "okto_pulse_get_task_context", "board_id": "board",
+                             **card, "profile": "full", "context_scope": "gate"},
+    }
+    assert rest["follow_up"] == {
+        "targets": {"method": "GET", "path": "/api/v1/boards/board/implementation-targets"
+                    "?card_id=implementation-card&lifecycle_status=active&limit=50"},
+        "ledger": {"method": "GET", "path": evidence_path + "?card_id=implementation-card&view=ledger"},
+        "progress": {"method": "GET", "path": evidence_path + "?card_id=implementation-card&view=progress"},
+        "spec_rollup": {"method": "GET", "path": evidence_path},
+        "test_card_ledgers": [
+            {"method": "GET", "path": evidence_path + f"?card_id={card_id}&view=ledger"}
+            for card_id in test_card_ids
+        ],
+        "transition_gates": {"tool": "pulse_read", "arguments": {
+            "board_id": "board", "target_type": "card", "target_id": "implementation-card",
+            "profile": "context", "context": {"profile": "full", "context_scope": "gate"},
+        }},
+    }
+    assert {**native, "follow_up": rest["follow_up"]} == rest
+
+
 async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
     from contextlib import asynccontextmanager
     from types import SimpleNamespace
@@ -206,11 +247,12 @@ async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
                 "board_id": "board", "spec_id": "spec", **query})
             body = json.loads(result.content[0].text)
             assert not result.is_error, body
-            assert body["data"] == response.json()
             if view == "rollup":
+                assert body["data"] == response.json()
                 assert response.json() == json.loads(json.dumps(delivery, default=str))
             else:
                 resume = response.json()
+                assert_resume_parity(body["data"], resume)
                 assert resume["latest_checkpoint"]["actor_id"] == "executor"
                 assert not resume["actions"]["record_progress"]
     if os.environ.get("PULSE_NATIVE_BROWSER_TEST") == "1":

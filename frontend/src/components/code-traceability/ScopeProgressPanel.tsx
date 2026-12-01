@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import { useDashboardApi } from '@/services/api';
 import type { BoardScopeProgress, ScopeProgress, ScopeProgressGate, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
@@ -70,6 +70,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
 }) {
   const api = useDashboardApi();
   const heading = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const [refresh, setRefresh] = useState(0);
   const scope = JSON.stringify([boardId, specId, cardId, revision, refresh]);
   const [page, setPage] = useState<{ scope: string; cursor: string; snapshot: string }>();
@@ -108,9 +109,13 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
   const subject = value && 'items' in value ? value : undefined;
+  const showPage = (nextPage: typeof page) => {
+    headingRef.current?.focus();
+    setPage(nextPage);
+  };
   return <section aria-labelledby={heading} className="space-y-3 rounded-xl border border-gray-200 p-4 text-sm dark:border-gray-700">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h4 id={heading} className="font-semibold">{specId ? 'Recorded progress' : 'Board progress'}</h4>
+      <h4 id={heading} ref={headingRef} tabIndex={-1} className="font-semibold">{specId ? 'Recorded progress' : 'Board progress'}</h4>
       <button type="button" className="btn btn-secondary text-xs" onClick={() => setRefresh(current => current + 1)}>
         Refresh progress
       </button>
@@ -160,11 +165,11 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
           </ul>
         </details>}
         {(requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
-          {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => setPage(undefined)}>
+          {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => showPage(undefined)}>
             {board ? 'First Specs' : 'First items'}
           </button>}
           {value.next_cursor && <button type="button" className="btn btn-secondary text-xs"
-            onClick={() => setPage({ scope, cursor: value.next_cursor!, snapshot: value.snapshot_id })}>
+            onClick={() => showPage({ scope, cursor: value.next_cursor!, snapshot: value.snapshot_id })}>
             {board ? 'Next Specs' : 'Next items'}
           </button>}
         </div>}

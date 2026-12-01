@@ -9,9 +9,33 @@ import json
 from pathlib import Path
 import re
 
-from lite_baseline_inventory import ROOT, write_csv, write_json
+from lite_baseline_inventory import BASELINES, ROOT, write_csv, write_json
+from lite_baseline_rest_handlers import (
+    REPORT as REST_HANDLER_BINDINGS, frontend_consumers_by_operation, handler_inventory_fields,
+)
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
+from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_native_rules, planning_test_references
+from lite_grafx_schema_inventory import OBJECTS as GRAFX_SCHEMA_OBJECTS, PREFIX as GRAFX_SCHEMA_PREFIX
+from lite_grafx_schema_inventory import REPORT as GRAFX_SCHEMA_REPORT, grafx_matrix_rows
+from lite_sqlite_schema_inventory import OBJECTS as SQLITE_SCHEMA_OBJECTS, PREFIX as SQLITE_SCHEMA_PREFIX
+from lite_sqlite_schema_inventory import REPORT as SQLITE_SCHEMA_REPORT, sqlite_matrix_rows
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
+from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, board_policy_default, native_gate_rows
+from lite_operational_gate_inventory import (
+    ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    CARD_OBSERVED_STATE_POLICY,
+    RECEIPT_CONTENT_PAIRED_EVIDENCE,
+    REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
+    CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_DISPOSITION_POLICY, SPEC_MISSING_LINK_POLICY,
+    SourceDeclarations,
+    operational_gate_rows,
+)
+from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
+from lite_sdlc_transition_census import (
+    CARD_COGNITIVE_POLICY, ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
+    SPEC_COMPLETION_COVERAGE, TASK_VALIDATION_SWITCH, read_registry, rest_transition_bindings,
+    transition_gate_rows,
+)
 
 
 INVENTORY = ROOT / "inventory"
@@ -29,6 +53,7 @@ ADDENDUM_GATE_AUTHORITIES = {
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
 AMBIGUITY_GATE_VISIBILITY_EVIDENCE = "inventory/r5-ambiguity-gate-visibility-verification.json"
+AMBIGUITY_PROGRESS_GATE_EVIDENCE = "inventory/r5-public-ambiguity-gate-verification.json"
 LITE_FRONTEND_ADDITIONS = {
     "frontend/playwright.root-smoke.config.ts": (
         "M01/K14",
@@ -70,13 +95,16 @@ LITE_FRONTEND_ADDITIONS = {
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
     ),
     "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": (
-        "M05/M07/M09/A1-05/A16", "Show recorded implementation, validation, and the effective completion gate in native detail views.",
+        "M05/M07/M09/A1-05/A16/A62", "Show recorded implementation, validation, and the effective completion gate in native detail views. Keep keyboard focus within the panel during pagination.",
     ),
     "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": (
-        "M09/A16", "Verify that the evaluated, blocked, and disabled completion gate stays visible with its effective configuration.",
+        "M09/A16/A62", "Verify the evaluated, blocked, and disabled completion gate and keyboard focus when changing progress pages.",
     ),
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": (
-        "M13", "Exercise the Lite Quickstart while keeping the native Help entry points.",
+        "M13/A62", "Verify the Lite Quickstart, native Board default and responsive keyboard navigation in Help.",
+    ),
+    "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx": (
+        "K01/A62", "Verify initial focus, Tab wrapping and reopening focus for the two native context selector modes.",
     ),
     "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": (
         "K07", "Verify the original guideline unlink route and HTTP 204 response.",
@@ -94,19 +122,31 @@ NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.
 SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
+QUALITATIVE_THRESHOLD_EVIDENCE = "inventory/r5-legacy-qualitative-threshold-verification.json"
+COMPACT_BOARD_SETTINGS_EVIDENCE = "inventory/r5-compact-board-settings-verification.json"
+SPEC_COVERAGE_EXCEPTION_EVIDENCE = "inventory/r5-planning-exception-precedence-verification.json"
+SPEC_PLANNING_BOARD_READ_EVIDENCE = "inventory/r5-mcp-planning-board-read-verification.json"
+SPEC_RESOURCE_STATUS_EVIDENCE = "inventory/r5-spec-planning-resource-status-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
 DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
 BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verification.json"
+KG_QUERY_TIMEOUT_EVIDENCE = "inventory/r5-kg-query-timeout-verification.json"
 RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verification.json"
 BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verification.json"
 BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.json"
 BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verification.json"
+BUG_REGRESSION_SETTINGS_EVIDENCE = "inventory/r5-bug-regression-settings-ui-verification.json"
+A16_BOARD_POLICY_EVIDENCE = "inventory/r5-a16-gate-policy-coverage.json"
+BUG_REGRESSION_BOARD_AUTHORITY = "M07/M08/R06/K06/A1-07/A16"
+BUG_REGRESSION_BOARD_FIELDS = ("require_test_task_for_bug", "bug_test_gate_min_severity")
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
+BUG_LEARNING_BOARD_REPLAY = "inventory/r5-bug-learning-board-restart-verification.json"
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
 IMPACT_EVIDENCE_BOARD_EVIDENCE = "inventory/r5-impact-evidence-board-verification.json"
 CRITICAL_CONTEXT_DENIAL_EVIDENCE = "inventory/r5-lite-critical-context-denial-verification.json"
+CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE = "inventory/r5-critical-context-policy-restart.json"
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 MISSING_REFERENCE_CLOSEOUT_EVIDENCE = "inventory/r5-missing-reference-closeout-verification.json"
@@ -114,9 +154,11 @@ RELATIONAL_REFERENCE_GATE_EVIDENCE = "inventory/r5-relational-reference-gate-ver
 DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
 PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
 TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verification.json"
+CODE_EVIDENCE_SKIP_RESTART = "inventory/r5-code-evidence-skip-restart-verification.json"
 TRACEABILITY_PHASE_INVENTORY_EVIDENCE = "inventory/r5-code-traceability-phase-inventory.json"
 BOARD_QA_POLICY_EVIDENCE = "inventory/r5-board-qa-policy-verification.json"
 EVIDENCE_V2_CURRENTNESS = "inventory/r5-evidence-v2-currentness-verification.json"
+TEST_CARD_COVERAGE_POLICY_EVIDENCE = "inventory/r5-test-card-coverage-policy-verification.json"
 GATE_TEST_EVIDENCE = {
     "board_setting:allow_agent_self_answering": BOARD_QA_POLICY_EVIDENCE,
     "board_setting:reviewer_separation_mode": BOARD_QA_POLICY_EVIDENCE,
@@ -133,32 +175,43 @@ GATE_TEST_EVIDENCE = {
     },
     "board_setting:missing_link_gate": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {RELATIONAL_REFERENCE_GATE_EVIDENCE}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {RELATIONAL_REFERENCE_GATE_EVIDENCE}; {SPEC_MISSING_LINK_POLICY}; "
+        f"{CARD_MISSING_LINK_POLICY}"
     ),
     "board_setting:skip_decisions_coverage_global": (
         f"{DECISION_COVERAGE_TRANSPORT_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"
     ),
     "board_setting:code_traceability": TRACEABILITY_MODE_BOARD_EVIDENCE,
-    "board_setting:code_traceability.mode": TRACEABILITY_MODE_BOARD_EVIDENCE,
+    "board_setting:code_traceability.mode": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_EXECUTION_RECEIPT_POLICY}",
+    "board_setting:code_traceability.evidence_attestation": TRACEABILITY_MODE_BOARD_EVIDENCE,
+    "board_setting:code_traceability.receipt_content": TRACEABILITY_MODE_BOARD_EVIDENCE,
+    "board_setting:code_traceability.overlap_policy": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_OVERLAP_POLICY}",
+    "board_setting:code_traceability.observed_state_policy": (
+        f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_OBSERVED_STATE_POLICY}"
+    ),
     **{
-        f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
-        for field in (
-            "target_resolution", "preflight_freshness_seconds", "minimum_trust",
-            "accepted_attestor_policy", "evidence_attestation", "overlap_policy",
-            "observed_state_policy", "receipt_content",
-        )
+        f"board_setting:code_traceability.{field}": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_TARGET_RECEIPT_POLICY}"
+        for field in ("target_resolution", "preflight_freshness_seconds")
     },
-    "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
-    "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:code_traceability.minimum_trust": (
+        f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_TARGET_RECEIPT_POLICY}; {CARD_EXECUTION_RECEIPT_POLICY}"
+    ),
+    "board_setting:code_traceability.accepted_attestor_policy": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {ATTESTOR_POLICY}",
+    "board_setting:bug_learning_closeout": (
+        f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; {BUG_LEARNING_BOARD_REPLAY}"
+    ),
+    "board_setting:kg_query_timeout_ms": f"{BOARD_POLICY_READBACK_EVIDENCE}; {KG_QUERY_TIMEOUT_EVIDENCE}",
     "board_setting:skip_task_requirement_link_gate_global": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
     ),
-    "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
-    "board_setting:max_scenarios_per_card": SCENARIO_LIMIT_BOARD_EVIDENCE,
+    "board_setting:skip_test_evidence_global": f"{BOARD_SCENARIO_EVIDENCE}; {SCENARIO_BOARD_POLICIES}",
+    "board_setting:max_scenarios_per_card": f"{SCENARIO_LIMIT_BOARD_EVIDENCE}; {SCENARIO_BOARD_POLICIES}",
     "board_setting:impact_evidence_mode": IMPACT_EVIDENCE_BOARD_EVIDENCE,
     "board_setting:require_full_context_for_critical_actions": CRITICAL_CONTEXT_DENIAL_EVIDENCE,
     "board_setting:lint_languages": LINT_LANGUAGE_BOARD_EVIDENCE,
-    "board_setting:skip_cognitive_consolidation": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
+    "board_setting:skip_cognitive_consolidation": "; ".join(
+        (COGNITIVE_CLOSEOUT_BOARD_EVIDENCE, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, CARD_COGNITIVE_POLICY)
+    ),
     "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,
     **{
         f"board_setting:{field}": RESOURCE_COVERAGE_BOARD_EVIDENCE
@@ -171,19 +224,26 @@ GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
         for field in (
-            "skip_test_coverage_global", "skip_rules_coverage_global", "skip_trs_coverage_global",
+            "skip_rules_coverage_global", "skip_trs_coverage_global",
             "skip_contract_coverage_global", "skip_ir_coverage_global", "skip_or_coverage_global",
         )
     },
+    "board_setting:skip_test_coverage_global": (
+        f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}; "
+        f"{TEST_CARD_COVERAGE_POLICY_EVIDENCE}; {SPEC_COMPLETION_COVERAGE}"
+    ),
     "board_setting:skip_code_evidence_coverage_global": BOARD_COVERAGE_OVERRIDE_EVIDENCE,
-    "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
+    "board_setting:design_system_gate_mode": (
+        "inventory/r5-design-system-gate-settings-verification.json; "
+        "inventory/r5-design-system-gate-restart-parity.json"
+    ),
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {EVIDENCE_V2_CURRENTNESS}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {EVIDENCE_V2_CURRENTNESS}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}"
     ),
     "board_setting:require_task_validation": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {TASK_VALIDATION_SWITCH}"
     ),
     "board_setting:require_spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
@@ -196,25 +256,67 @@ GATE_TEST_EVIDENCE = {
     **dict.fromkeys((
         "board_setting:require_ideation_ambiguity_gate", "board_setting:max_ideation_ambiguity",
         "board_setting:require_refinement_ambiguity_gate", "board_setting:max_refinement_ambiguity",
-    ), f"{AMBIGUITY_GATE_VERIFICATION}; {AMBIGUITY_GATE_VISIBILITY_EVIDENCE}"),
+    ), f"{AMBIGUITY_GATE_VERIFICATION}; {AMBIGUITY_GATE_VISIBILITY_EVIDENCE}; {AMBIGUITY_PROGRESS_GATE_EVIDENCE}"),
     "gate_contract:spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
         f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_VALIDATION_REPLAY_EVIDENCE}"
     ),
     "gate_contract:spec_checklist": CHECKLIST_BOARD_EVIDENCE,
-    "gate_contract:spec_dependencies": "inventory/r5-spec-dependency-rest.json",
-    "gate_contract:spec_qualitative_evaluation": NATIVE_GATE_OUTCOMES_EVIDENCE,
-    "gate_contract:state_transition": f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}",
+    "gate_contract:spec_dependencies": (
+        "inventory/r5-spec-dependency-rest.json; inventory/r5-installed-spec-dependency-gate-verification.json"
+    ),
+    "gate_contract:spec_qualitative_evaluation": (
+        f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; inventory/r5-decomposition-policy-origin-verification.json; "
+        f"{QUALITATIVE_THRESHOLD_EVIDENCE}; {COMPACT_BOARD_SETTINGS_EVIDENCE}"
+    ),
+    "gate_contract:state_transition": (
+        f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}; {SDLC_TRANSITION_CENSUS}"
+    ),
     "gate_contract:human_control_required": NATIVE_GATE_OUTCOMES_EVIDENCE,
-    "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
-    "gate_contract:cognitive_readiness": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
+    "gate_contract:test_card_completion": f"{GATE_POLICY_VERIFICATION}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}",
+    "gate_contract:cognitive_readiness": (
+        f"{COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; "
+        f"inventory/r5-cognitive-readiness-rollout-verification.json; {CARD_COGNITIVE_POLICY}"
+    ),
     "gate_contract:resource_gate": (
         f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}; {RESOURCE_COVERAGE_BOARD_EVIDENCE}"
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/hooks/useBoardRuntimeActivation.ts": {"<module>", "useBoardRuntimeActivation"},
+    "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {"<module>"},
+    "frontend/src/components/shared/ActivityHistoryList.tsx": {"<module>", "ActivityHistoryList"},
+    "frontend/src/components/specs/ContractsTab.tsx": {"ContractsTabEditor"},
+    "frontend/src/components/specs/DecisionsTab.tsx": {"DecisionsTabEditor"},
+    "frontend/src/components/specs/IntegrationRequirementsTab.tsx": {"IntegrationRequirementsTabEditor"},
+    "frontend/src/components/specs/ObservabilityRequirementsTab.tsx": {"ObservabilityRequirementsTabEditor"},
+    "frontend/src/components/specs/RulesTab.tsx": {"RulesTabEditor"},
+    "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {"Action"},
+    "frontend/src/components/code-traceability/readinessDiagnostic.ts": {"readinessDiagnostic"},
+    "frontend/src/types/delivery-readiness.ts": {"<module>", "ReadinessAction"},
+    "frontend/src/App.tsx": {"<module>", "GuidedHelpRoot", "GuidedHelpRootProps"},
+    "frontend/src/components/layout/MetricsSettingsPanel.tsx": {"<module>", "MetricsSettingsPanel", "MetricsSettingsPanelProps"},
+    "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {"<module>"},
+    "frontend/src/components/onboarding/OnboardingModal.tsx": {"<module>", "OnboardingModal", "OnboardingModalProps"},
+    "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {"<module>"},
+    "frontend/src/components/ideations/CreateIdeationModal.tsx": {"<module>", "CreateIdeationModal"},
+    "frontend/src/components/refinements/CreateRefinementModal.tsx": {"<module>", "CreateRefinementModal", "ListEditor"},
+    "frontend/src/components/specs/CreateSpecModal.tsx": {"<module>", "CreateSpecModal", "ListEditor"},
+    "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx": {"<module>"},
+    "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {"GuidedHelpProvider"},
+    "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {"GuidedHelpPopover"},
+    "frontend/src/components/guided-help/types.ts": {"GuidedHelpProviderProps", "GuidedHelpPopoverProps"},
+    "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {"<module>"},
     "frontend/src/components/knowledge/EmptyState.tsx": {"<module>", "EmptyState"},
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {"<module>", "KnowledgeGraphPage"},
+    "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {"<module>"},
+    "frontend/src/components/knowledge/NodeDetailModal.tsx": {"<module>", "NodeDetailModal", "Props", "ScopedNodeDetail"},
+    "frontend/src/components/knowledge/GlobalSearchView.tsx": {"<module>", "BoardDiscoveryView"},
+    "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {"<module>"},
+    "frontend/src/components/knowledge/KGHelpModal.tsx": {"<module>", "KGHelpModal"},
+    "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {"<module>"},
+    "frontend/src/components/modals/ModalStackRenderer.tsx": {"ModalStackRenderer"},
+    "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {"<module>"},
     "frontend/src/components/shared/AccessibleTabs.tsx": {
         "<module>", "AccessibleTabItem", "AccessibleTabList", "AccessibleTabListProps",
         "PRIMARY_IDLE", "PRIMARY_SELECTED", "SECONDARY_IDLE", "SECONDARY_SELECTED",
@@ -231,11 +333,11 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/kanban/KanbanBoard.tsx": {"<module>", "KanbanBoard"},
     "frontend/src/components/kanban/KanbanCard.tsx": {"<module>", "KanbanCard"},
     "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {"<module>", "renderCard"},
-    "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "IdeationModal"},
+    "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "HistoryTab", "IdeationModal", "VersionsTab"},
     "frontend/src/components/ideations/IdeationsPanel.tsx": {"<module>", "IdeationsPanel"},
     "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {"<module>"},
     "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {"<module>"},
-    "frontend/src/components/refinements/RefinementModal.tsx": {"<module>", "RefinementModal"},
+    "frontend/src/components/refinements/RefinementModal.tsx": {"<module>", "HistoryTab", "RefinementModal", "VersionsTab"},
     "frontend/src/components/refinements/RefinementsPanel.tsx": {"<module>", "RefinementsPanel"},
     "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {"<module>"},
     "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {"<module>"},
@@ -249,17 +351,32 @@ UI_DELTA_SYMBOLS = {
         "<module>", "DEFAULT_TEMPLATE_SETTINGS", "toBoardSettings", "DefaultBoardConfigPanel",
     },
     "frontend/src/components/board/BoardSettingsForm.tsx": {"<module>", "BoardSettingsForm"},
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
+        "<module>", "ExcalidrawImportDialog", "ExcalidrawImportDialogProps",
+    },
+    "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {"<module>"},
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {"<module>"},
+    "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx": {"<module>", "SubmissionGuideDialog"},
+    "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {"<module>"},
     "frontend/src/components/help/HelpPanel.tsx": {"<module>", "HelpPanel", "MCP_URL_EXAMPLE_KEY"},
+    "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {"<module>"},
     "frontend/src/components/kanban/CardModal.tsx": {
         "<module>", "ActivityTab", "CardLineagePanel", "CardModal", "CommentsTab",
         "DependenciesSection", "QATab", "TestScenariosSection", "ValidationsTab",
     },
+    "frontend/src/components/kanban/CreateCardModal.tsx": {"<module>", "CreateCardModal"},
+    "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {"<module>"},
     "frontend/src/components/kanban/PathBRemediationPanel.tsx": {"<module>", "PathBRemediationPanel"},
     "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {"<module>"},
     "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {"<module>"},
     "frontend/src/components/layout/AgentsModal.tsx": {"<module>", "AgentsModal", "PermissionBaseReviewNotice"},
-    "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal"},
+    "frontend/src/components/layout/CreateBoardModal.tsx": {"<module>", "CreateBoardModal"},
+    "frontend/src/components/layout/Sidebar.tsx": {"Sidebar", "BoardList"},
+    "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {"<module>"},
+    "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal", "TestScenariosTab"},
+    "frontend/src/components/specs/SubmitSpecValidationModal.tsx": {"<module>", "SubmitSpecValidationModal", "SubmitSpecValidationModalProps"},
+    "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx": {"<module>", "renderPlanningReview"},
     "frontend/src/components/stories/StoriesPanel.tsx": {"<module>", "StoriesPanel"},
     "frontend/src/components/stories/StoryModal.tsx": {"<module>", "StoryModal"},
     "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {"<module>"},
@@ -268,13 +385,19 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {"<module>"},
     "frontend/src/components/specs/specValidationAvailability.ts": {"<module>"},
     "frontend/src/hooks/useDialogFocusTrap.ts": {"<module>", "useDialogFocusTrap"},
-    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {"<module>"},
+    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {"<module>", "TrappedDialog"},
+    "frontend/src/components/onboarding/TermsAcceptanceModal.tsx": {"<module>", "TermsAcceptanceModal"},
+    "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {"<module>"},
+    "frontend/src/components/shared/ContextSelector.tsx": {"<module>", "ContextSelector"},
+    "frontend/src/components/shared/CancellationReasonDialog.tsx": {"<module>", "CancellationReasonDialog"},
+    "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx": {"<module>"},
     "frontend/src/components/traceability/lineageQueryTypes.ts": {"<module>", "LineagePathStep"},
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
     "frontend/src/components/analytics/DateFilter.tsx": {"<module>", "DateFilter"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel", "CoverageContent"},
     "frontend/src/components/specs/SpecValidationPanel.tsx": {"<module>", "SpecValidationPanel"},
+    "frontend/src/components/specs/SpecPlanningSummary.tsx": {"<module>", "SpecPlanningSummary"},
     "frontend/src/types/index.ts": {
         "<module>", "SpecValidationConclusionResponse", "SpecValidationSubmitResponse", "RequirementLintPreflight",
     },
@@ -370,6 +493,7 @@ CORE_RELOCATED_SOURCE_TESTS = {
 
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_spec_planning_resource_parity.py": {"test_native_resource_readiness_matches_public_promotions"},
     "tests/test_grafx_global_recovery_batch.py": {"test_materializer_uses_bounded_batches_instead_of_per_digest_commits"},
     "tests/test_global_discovery_recovery_installed_e2e.py": {
         "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
@@ -392,6 +516,9 @@ TEST_DELTA_SYMBOLS = {
         "test_test_scenario_same_status_evidence_uses_execute_permission",
     },
     **CORE_RELOCATED_SOURCE_TESTS,
+    "tests/test_kg_health.py": CORE_RELOCATED_SOURCE_TESTS["tests/test_kg_health.py"] | {
+        "test_each_blocking_health_probe_respects_endpoint_budget",
+    },
     "tests/test_kg_spec_draft_canonical_leak.py": {
         "test_done_spec_materializes_canonical_positive_control",
         "test_non_final_spec_never_materializes_canonical",
@@ -777,7 +904,12 @@ TEST_DELTA_SYMBOLS = {
     },
     "tests/test_resource_gate_mcp.py": {"test_resource_gate_mcp_summary_mark_and_clear_na"},
     "tests/test_mcp_copy_architecture_projection.py": {"test_copy_architecture_handler_summary_full_and_unsupported"},
+    "tests/test_mcp_rest_parity.py": {"TestDelegationContract.test_architecture_rest_and_mcp_share_core_services"},
     "tests/test_kg_graph_export.py": {"test_s7_surfaces_contract"},
+    "tests/test_kg_r1_imp2.py": {
+        "test_health_surfaces_mismatch_with_fields_then_clears",
+        "test_mismatch_does_not_override_canonical_debt",
+    },
     "tests/test_skb_b12_guideline_import_export_use_case.py": {
         "test_metric_import_requires_author_capability_before_adapter_access",
         "test_same_id_changed_import_appends_a_new_revision_without_overwrite",
@@ -1235,6 +1367,23 @@ CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES = {
 }
 DELIVERY_REST_TRANSPORT_TEST = "inventory/r5-delivery-and-decision-review-transport-parity.json"
 DELIVERY_SPEC_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}"
+EVIDENCE_ERROR_REST_DELTA = (
+    "M02/R08/K17",
+    "Point Decision review and Delivery evidence error remediation to the retained Board and Spec scoped REST reads.",
+)
+DELIVERY_CLOSEOUT_REST_GUIDANCE = (
+    "Direct typed Delivery closeout refusals to the retained scoped REST readiness or Card read."
+)
+DELIVERY_READINESS_RETRY_GUIDANCE = (
+    "Use the retained scoped REST read for readiness error recovery, preserving valid filters and dropping stale paging state."
+)
+DELIVERY_RESUME_REST_GUIDANCE = (
+    "Project Card resume follow-up actions to retained REST reads and public pulse_read within the native response budget."
+)
+DELIVERY_READINESS_REST_ACTIONS = (
+    "M02/R08/K17",
+    "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+)
 DELIVERY_REST_ROUTES = {
     "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
     "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
@@ -1333,6 +1482,164 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "frontend/scripts/build-mermaid-assets.mjs": (
+        "", "M01/A1-10/A65", "Build the packaged Mermaid parser and preview before producing the frontend wheel assets.",
+    ),
+    "frontend/scripts/mermaid-parser-encoding.mjs": (
+        "", "M01/A1-10", "Encode the embedded Mermaid parser for syntax validation in the installed distribution.",
+    ),
+    "frontend/scripts/mermaid-parser-entry.mjs": (
+        "", "M01/A1-10", "Expose authored Mermaid syntax validation in the generated parser bundle.",
+    ),
+    "frontend/scripts/mermaid-preview-entry.mjs": (
+        "", "M01/A1-10", "Bundle the Mermaid preview used by the retained architecture Resources interface.",
+    ),
+    "frontend/tests/canvas/architecture-keyboard.spec.ts": (
+        "", "K01/A1-10/A62", "Verify keyboard navigation on the retained architecture canvas.",
+    ),
+    "frontend/tests/e2e/installed-code-evidence.spec.ts": (
+        "", "M02/R08/K17/A1-04", "Exercise retained code evidence authoring and linking on the installed frontend and REST API.",
+    ),
+    "frontend/tests/e2e/installed-delivery-gates.spec.ts": (
+        "", "M05/M08/A1-05/A1-07/A16", "Exercise effective delivery gates and their reasons on the installed frontend.",
+    ),
+    "frontend/tests/e2e/installed-knowledge-resources.spec.ts": (
+        "", "M11/A1-08", "Exercise the retained Knowledge and attachment workflows on the installed frontend.",
+    ),
+    "frontend/tests/e2e/installed-scope-progress.spec.ts": (
+        "", "M05/A1-05", "Exercise installation-time delivery progress displays for retained Spec and Card views.",
+    ),
+    "src/core/application/board_policy.py": (
+        "resolve_board_governance", "M01/M08/K06/K15",
+        "Share native Board settings normalization and effective governance at the application boundary.",
+    ),
+    "src/core/domain/scope_progress.py": (
+        "project_scope_progress", "M05/M06/M07/A1-05/A1-07",
+        "Project independent implementation and validation from active scope, authored criteria and current scenario results.",
+    ),
+    "src/core/domain/story_permissions.py": (
+        "story_move_permission, story_update_permissions, topic_update_permissions", "M01/M14/K15/K17",
+        "Place native Story and Topic state and field permission rules in the shared domain boundary.",
+    ),
+    "src/core/kg/cognitive_pending_update.py": (
+        "update_agent_cognitive_pending_item", "M01/M02/M11/R08/K15/K17",
+        "Share native validation and persistence for cognitive pending updates with the retained REST destination.",
+    ),
+    "src/core/kg/consolidation_transaction.py": (
+        "commit_consolidation_transaction", "M01/M02/M11/R08/K15/K17",
+        "Share native consolidation commit, hold and compensation across the retained transports.",
+    ),
+    "src/core/kg/reflective_query.py": (
+        "execute_reflective_query", "M01/M02/M11/R08/K17",
+        "Share bounded native reflective graph queries with the REST destination for the retired MCP tool.",
+    ),
+    "src/core/mcp/history_projection.py": (
+        "project_history_page", "M01/M02/M09/K15",
+        "Project native revision pages for aggregate MCP reads while retaining history ordering and pagination.",
+    ),
+    "src/core/services/architecture_mermaid.py": (
+        "require_mermaid_text, mermaid_syntax_issues", "M01/A1-10/A65",
+        "Validate newly authored Mermaid diagram text using the embedded parser.",
+    ),
+    "src/core/services/lite_completion.py": (
+        "require_lite_completion, lite_bug_regression_ready", "M05/M07/M08/A1-05/A1-07",
+        "Resolve completion and Bug regression from current authored scope and persisted result heads.",
+    ),
+    "src/core/services/mermaid_parser.js": (
+        "", "M01/A1-10/A65", "Ship the generated Mermaid parser used by the installed syntax validator.",
+    ),
+    **{
+        f"src/pulse_lite/adapters/format{version}_schema.json.gz": (
+            "", "M12/A66", f"Fingerprint SQLite format {version} before an explicit upgrade on a disposable copy.",
+        )
+        for version in (408, 409, 410)
+    },
+    "src/pulse_lite/adapters/lite_home_backup.py": (
+        "create_home_backup, restore_home_backup", "M12/A64/A66/A67",
+        "Capture and restore stopped Lite homes with verified file digests and explicit destinations.",
+    ),
+    "src/pulse_lite/adapters/lite_operational_resources.py": (
+        "operational_resources, read_operational_resource, register_operational_resources", "M02/M13/A43",
+        "Register the eight versioned MCP resources and expose the matching read fallback.",
+    ),
+    "src/pulse_lite/adapters/lite_progress_storage_upgrade.py": (
+        "upgrade_lite_progress_copy", "M05/M07/M12/A66",
+        "Upgrade supported SQLite formats for progress and corrective work on an explicit copy.",
+    ),
+    "src/pulse_lite/adapters/sqlalchemy_board_overview.py": (
+        "CommunityBoardOverviewStore", "M01/M02/M09/K15/K17",
+        "Read native Board counts and bounded entity previews for aggregate MCP context.",
+    ),
+    "src/pulse_lite/adapters/sqlalchemy_lite_knowledge.py": (
+        "CommunityLiteKnowledgeStore", "M02/M11/K15/A1-08",
+        "Persist Lite Knowledge proposals through native Board-scoped proposal records.",
+    ),
+    "src/pulse_lite/api/board_activity.py": (
+        "get_board_activity", "M02/M14/R08/K15/K17",
+        "Expose the native Board activity history and its filters to permitted REST callers.",
+    ),
+    "src/pulse_lite/api/kg_agent_workflows.py": (
+        "", "M02/M11/M14/R08/K17",
+        "Keep native Knowledge Graph queries and cognitive pending actions reachable through assigned-Board REST routes.",
+    ),
+    "src/pulse_lite/api/kg_consolidation.py": (
+        "begin_session, commit_session", "M02/M11/M14/R08/K15/K17",
+        "Expose the original agent consolidation session lifecycle through assigned-Board REST routes.",
+    ),
+    "src/pulse_lite/api/resource_actions.py": (
+        "append_screen_mockup_annotation, copy_spec_mockups_to_card, copy_answered_spec_qa_to_card",
+        "M02/R08/K12/K17/A1-08/A1-09",
+        "Expose native mockup annotations and Spec context copies through retained REST workflows.",
+    ),
+    "src/pulse_lite/api/scope_progress.py": (
+        "get_board_scope_progress, get_scope_progress", "M05/M09/A1-05/A16",
+        "Expose current Board and Spec progress and gate diagnostics to the retained frontend.",
+    ),
+    "src/pulse_lite/inbound/code_evidence_remediation.py": (
+        "spec_evidence_remediation, project_spec_code_traceability_error", "M02/M08/R08/K17/A1-04",
+        "Point native Code Evidence refusals to callable Lite actions while preserving the original gate reasons.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_context.py": (
+        "effective_board_policy, read_board_context", "M02/M09/K06",
+        "Read effective Board settings, Guideline revisions and Design System references from a bounded native snapshot.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_corrections.py": (
+        "save_correction", "M02/M07/K11/K15",
+        "Create explicit corrective work and its relation while preserving the original Bug history and ownership.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_knowledge.py": (
+        "search_knowledge", "M02/M11/R08/A1-08",
+        "Search native graph and resource representations through the Lite MCP catalog.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_knowledge_proposals.py": (
+        "propose_knowledge, read_knowledge_proposal", "M02/M11/K15/A1-08",
+        "Author and read versioned Knowledge proposals with checked Board-local source references.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_projects.py": (
+        "read_project, save_project", "M02/M09/M14/K06/K15/K16",
+        "Run project administration through native Board settings and the Lite mutation boundary.",
+    ),
+    **{
+        f"src/pulse_lite/resources/lite/{filename}": ("", "M02/M13/A43", description)
+        for filename, description in {
+            "bootstrap.md": "Document the initial Lite session, catalog discovery and required context reads.",
+            "discovery.md": "Document Lite Story, Ideation, Refinement and discovery actions.",
+            "execution.md": "Document task execution, explicit results and validation in the Lite workflow.",
+            "knowledge.md": "Document native Knowledge searches and Board-scoped proposals.",
+            "manifest.json": "Declare the eight operational resource IDs, versions, URI mappings and hashes.",
+            "progress.md": "Document progress measurements, pending work and explicit validation.",
+            "project-resources.md": "Document native project resources, context and authoring destinations.",
+            "recovery.md": "Document Lite error recovery and retry guidance for the public MCP actions.",
+            "specification.md": "Document the Spec lifecycle, authoring and validation operations.",
+        }.items()
+    },
+    "src/pulse_lite/inbound/readiness_rest_actions.py": (
+        "project_readiness_actions", *DELIVERY_READINESS_REST_ACTIONS,
+    ),
+    "src/pulse_lite/delivery_resume_budget.py": (
+        "bound_card_resume", "M01/M02/R08/K15/K17",
+        "Reuse the native manifest truncation before and after REST follow-up projection without shortening progress pages.",
+    ),
     "scripts/lite_plan_contracts.py": (
         "generate, lite_gate_result_schema", "M02/A03/A43/A92",
         "Regenerate published tool contracts with typed gate origins and verify the versioned schemas without rewriting them.",
@@ -1393,7 +1700,7 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/verify_lite_file_delta.py": (
         "verify, main", "M01/A04/A92",
-        "Audit pinned Git modes and blobs and fail CI on unreviewed KEEP and namespace changes or stale file reviews.",
+        "Audit pinned Git modes and blobs and fail CI on unreviewed KEEP changes, namespace changes, missing MODIFY files, unreviewed Analytics changes or stale reviews.",
     ),
     "scripts/audit_lite_declarations.py": (
         "audit, main", "M01/A03/A04/A68/A92",
@@ -1401,7 +1708,11 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/lite_baseline_ui.mjs": (
         "", "M01/A02/A03/A04/A68/A92",
-        "Inventory the pinned frontend declarations using the same symbol extraction as the preservation check.",
+        "Inventory the pinned frontend declarations with verified SPA routes and SDLC tab entry points.",
+    ),
+    "scripts/lite_ui_navigation.mjs": (
+        "navigationEntries", "M01/A02/A03/A04/A68/A92",
+        "Derive the SPA route paths, history bindings and SDLC tab destinations from tagged frontend syntax.",
     ),
     "scripts/lite_ui_symbols.mjs": (
         "topLevelSymbols, declarationSignature", "M01/A02/A03/A04/A68/A92",
@@ -1409,11 +1720,23 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/verify_lite_ui_declarations.mjs": (
         "", "M01/A03/A04/A68/A92",
-        "Reject changes to named KEEP declarations in changed pinned frontend modules.",
+        "Reject changes to named KEEP declarations and pinned route or SDLC tab bindings.",
     ),
     "scripts/verify_lite_frontend_resources.mjs": (
         "", "M01/A03/A04/A68/A92",
         "Verify packaged KEEP diagram modules after resolving generated chunk names and compare the committed evidence.",
+    ),
+    "scripts/verify_lite_frontend_inventory.py": (
+        "verify_frontend_inventory", "M01/A02/A03/A04/A68/A92",
+        "Regenerate the tagged frontend catalogs and reject missing or changed declarations, tests, or API references in CI.",
+    ),
+    "scripts/measure_lite_ui_bundle.mjs": (
+        "", "M01/A02/A03/A04/A68/A92",
+        "Measure source module membership, rendered exports and final asset hashes in the Vite production bundle.",
+    ),
+    "scripts/compare_lite_rest_contracts.py": (
+        "compare", "M01/A02/A03/A04/A68/A92",
+        "Compare dereferenced wire contracts from the tagged and installed OpenAPI documents against the route matrix.",
     ),
     "scripts/run_lite_pinned_acceptance.py": (
         "main, ScenarioRuns", "M01/A03/A68/A92",
@@ -1423,6 +1746,22 @@ LITE_FILE_DELTAS = {
         "verify", "M01/A03/A04/A68/A92",
         "Verify matrix and inventory consistency, including required addendum and gate evidence links.",
     ),
+    "scripts/verify_lite_standard_qualification.py": (
+        "reconcile, main", "M01/A03/A68/A92",
+        "Match terminal JUnit observations to the frozen standard test collection and verify replay provenance.",
+    ),
+    "scripts/lite_sdlc_transition_census.py": (
+        "transition_census", "M03/M04/M08/A02/A03/A04/A68/A92",
+        "Compare the pinned SDLC registry to the Lite transition contracts and verify authorized additions.",
+    ),
+    "scripts/lite_operational_gate_inventory.py": (
+        "operational_gate_rows, operational_gate_sources", "M08/A02/A03/A04/A16/A68/A92",
+        "Bind native operational gate declarations to the pinned Board defaults, UI and test evidence.",
+    ),
+    "scripts/lite_native_gate_inventory.py": (
+        "native_gate_rows", "M08/A02/A03/A16/A68/A92",
+        "Replay normalized gate names against the tagged policy, service, UI and test declarations.",
+    ),
     "scripts/verify_lite_offline_install.py": (
         "verify, main", "M01/R07/M12/A03/A67/A68/A92",
         "Qualify the unified wheel and its locked runtime in an isolated offline install.",
@@ -1430,6 +1769,18 @@ LITE_FILE_DELTAS = {
     "scripts/verify_lite_board_settings_runtime.py": (
         "exercise", "K06/M08/A15/A16/A68",
         "Verify that all pinned Board Settings fields survive REST writes and restart in the installed application.",
+    ),
+    "scripts/verify_lite_receipt_revocation_keyboard.py": (
+        "verify_receipt_revocation_keyboard", "M01/A03/A62/A68",
+        "Check paired installed evidence for receipt keyboard navigation and retain the inherited focus gap.",
+    ),
+    "scripts/verify_lite_release_config.py": (
+        "verify_release_config", "M01/R07/A04/A68/A92",
+        "Check the pinned runtime lock, container smoke failure propagation, and Compose storage isolation.",
+    ),
+    "scripts/verify_lite_overlap_policy_restart.py": (
+        "main", "K06/M08/A16/A68/A1-07",
+        "Verify the persisted parallel-overlap decision and its release after a peer is paused on the installed wheel.",
     ),
     "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
         "thread_records, recall_progress", "M02/M05/R08/K12/K15/K17",
@@ -1449,19 +1800,20 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_cards.py": (
         "save_card, save_card_dependency", "M02/M14/K15/A46/A47",
-        "Check current Card, Spec and diagnostic read access before returning saved Card and dependency responses.",
+        "Check current Card, Spec and diagnostic read access before replaying saved responses. "
+        "Preserve native Test Card scenario-limit facts on rejected creates and edits.",
     ),
     "src/pulse_lite/inbound/lite_mcp_specs.py": (
         "save_spec", "M02/M14/K15/A46/A47",
-        "Check current Spec, source and diagnostic access before replaying a saved Spec and validation summary.",
+        "Check current Spec, source and diagnostic access before replaying a saved Spec and validation summary. Return a typed scenario identity conflict from the native writer.",
     ),
     "tests/test_lite_mcp_cards.py": (
         "test_card_save_uses_native_cards_dependencies_and_revisions", "M02/M14/K15/A46/A47",
-        "Verify Card and dependency replay visibility and the single committed Card edit at a shared revision.",
+        "Verify replay visibility, the single committed Card edit at a shared revision and typed scenario-limit rejection.",
     ),
     "tests/test_lite_mcp_specs.py": (
         "test_spec_save_preserves_native_authoring_and_snapshot_fences", "M02/M14/K15/A46/A47",
-        "Verify replay visibility and the single committed Spec response for edits sharing a revision.",
+        "Verify replay visibility, the single committed Spec response for edits sharing a revision and atomic scenario identity conflicts across REST and MCP.",
     ),
     "tests/test_lite_mcp_retire.py": (
         "test_retire_uses_native_archives_revisions_and_move_gates", "M02/M14/K15/A46/A47",
@@ -1472,16 +1824,18 @@ LITE_FILE_DELTAS = {
         "Expose the native SDLC report and four bounded traceability queries under the same Lite read operation.",
     ),
     "src/pulse_lite/inbound/lite_mcp_access.py": (
-        "_BOARD_OPERATIONS", "M02/M14/R08/K05/K17",
-        "Bind the native related-context, Bug learning and amendment read flags to the local Board grant.",
+        "_BOARD_OPERATIONS", "M02/M09/M14/R08/K05/K17/A16",
+        "Bind native related-context, Bug learning, amendment, Guideline assessment and waiver reads to the local Board grant.",
     ),
     "tests/test_lite_task_link_transport.py": (
-        "test_task_spec_link_version_permissions_and_single_receipt", "M02/M14/R08/K15/A46/A47",
-        "Verify the retained task link permissions, exact replay and single committed receipt.",
+        "test_task_spec_link_version_permissions_and_single_receipt, test_task_scenario_link_cap_keeps_native_error_details",
+        "M02/M14/R08/K15/A46/A47",
+        "Verify retained task link permissions, exact replay, one committed receipt and REST/MCP scenario-limit errors.",
     ),
     "src/pulse_lite/inbound/lite_mcp_task_links.py": (
         "link_task", "M02/M14/R08/K15/K17/A46",
-        "Bind nine native Card traceability targets and check current Card and impacted Spec read access on replay.",
+        "Bind nine native Card traceability targets and check current read access on replay. "
+        "Preserve native Test Card scenario-limit facts on rejected links.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_children.py": (
         "_requirement, _scenario, _decision", "M02/R08/K05/K15/K17/A1-04",
@@ -1489,7 +1843,7 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
         "save_transition, _apply_move, _submit_validation", "M02/M08/M09/M14/R08/K15/K17",
-        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and describe the public Spec gate operations.",
+        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and retain the native Checklist cause on Spec rejection. Reauthorize validation and decomposition read access through the native receipt rule.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": (
         "save_spec_evaluation", "M08/K15",
@@ -1505,7 +1859,7 @@ LITE_FILE_DELTAS = {
     ),
     "tests/test_lite_completion.py": (
         "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M08/M09/M14/K15/A16/A46/A47",
-        "Verify unavailable Draft transitions, Spec gate remediation through the public operations, admission by the authorized author and exact lifecycle retries.",
+        "Verify unavailable Draft transitions, Spec gate remediation through the public operations, admission by the authorized author, exact lifecycle retries and current read permission for any returned decomposition.",
     ),
     "tests/test_lite_mcp_allowed_transitions.py": (
         "test_lite_transition_discovery_preserves_registry_scope_and_policy", "M02/M09/K15/K17",
@@ -1514,15 +1868,16 @@ LITE_FILE_DELTAS = {
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
         "next_progress, _guide, report_progress, read_scope_progress", "M02/M05/M09/R08/K15/K17/A16",
         "Project native gate explanations, origins and effective requirements with Lite operations and the scoped REST read. "
-        "Show authorized relational reference gate metadata. Preserve planning revisions and replay progress with the original Spec and reference context read fences.",
+        "Show authorized relational reference gate metadata. Preserve planning revisions and replay progress with the original Spec and reference context read fences. Recommend an admitted Done edge first.",
     ),
     "tests/test_lite_mcp_progress.py": (
         "test_report_commits_the_same_guide_as_next_and_preserves_scope", "M05/K15/A46/A47",
         "Exercise exact progress replay after native REST unlink and relink, including typed collisions and current permissions.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
-        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker", "M02/M08/M09/K09/K15/K17/A1-08",
-        "Preserve native Knowledge and critical-context errors and share actionable Spec gate guidance at the public MCP boundary.",
+        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker, card_policy_rejection, spec_checklist_rejection",
+        "M02/M08/M09/K09/K15/K17/A1-08/A46",
+        "Preserve native Knowledge, critical-context, Test Card scenario-limit and Spec Checklist errors and share actionable Spec gate guidance.",
     ),
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, _list, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
@@ -1770,6 +2125,12 @@ QUALITY_REST_ROUTES = {
 REQUIREMENT_LINT_WRITE_ROUTE_IDS = {
     f"api_routes:community:{route}" for route in QUALITY_REST_ROUTES["record_requirement_lint"]
 }
+REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS = {
+    f"api_routes:community:{route}" for route in QUALITY_REST_ROUTES["get_requirement_lint_preflight"]
+}
+REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY = "M02/K17"
+REQUIREMENT_LINT_ADMISSION_AUTHORITY = "M04"
+SPEC_VALIDATION_CYCLE_ROUTE = "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle"
 QUALITY_KEYSET_ROUTE_IDS = {
     f"api_routes:community:GET:/api/v1/{kind}s/{{{kind}_id}}/{collection}"
     for kind in ("ideation", "refinement", "spec")
@@ -2655,10 +3016,12 @@ POLICY_DELTAS = {
         "M08/R01", "Require current passing scenario results when configured. Keep review thresholds for optional execution reviews.",
     ),
     "require_test_task_for_bug": (
-        "M07/M08/R06", "Stop using a Test Card as a mandatory step. Preserve Test Cards and their scenario validation.",
+        BUG_REGRESSION_BOARD_AUTHORITY,
+        "Expose the native Bug regression policy in Board Settings. Accept eligible direct scenarios as well as retained Test Cards.",
     ),
     "bug_test_gate_min_severity": (
-        "M07/M08/R06", "Remove the mandatory Test Card requirement while preserving historical severity configuration.",
+        BUG_REGRESSION_BOARD_AUTHORITY,
+        "Expose the persisted minimum severity for Bug regression coverage. Apply the native minor, major and critical ordering.",
     ),
     "skip_test_evidence_global": (
         "M08/R05", "Keep checks on explicit validation results and remove any requirement for a formal collector.",
@@ -2682,6 +3045,8 @@ CODE_ATTESTATION_ROUTES = frozenset({
     "POST:/code-evidence/{evidence_id}/supersede",
     "POST:/specs/{spec_id}/code-evidence-links",
     "GET:/code-traceability-projection",
+    "POST:/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+    "POST:/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
 })
 CODE_ATTESTATION_ROUTE_IDS = frozenset(
     f"api_routes:community:{method}:/api/v1/boards/{{board_id}}{path}"
@@ -2719,14 +3084,50 @@ REFINEMENT_AMBIGUITY_DOCS = {
     "src/okto_pulse/core/mcp/resources/workflows/refinements.md": REFINEMENT_AMBIGUITY_DELTA,
 }
 
-TASK_LINK_PLANNING_DELTA = (
-    "M01/K06/A16/A1-06",
-    "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. Preserve native predicates, per-Task exceptions and Code Evidence integrity checks.",
+SPEC_RESOURCE_STATUS_DELTA = (
+    "M08/K06/A16/A1-06",
+    "Distinguish checks disabled by Board policy from native inapplicability in Spec planning diagnostics. "
+    "Explain whether a Board policy or a Spec exception disables Task decomposition.",
+)
+SPEC_PLANNING_READINESS_DELTA = (
+    "M01/M08/K06/A16/A1-06",
+    "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. "
+    "Report the native Architecture N/A mark independently from disabled policy. "
+    "Preserve native predicates, per-Task exceptions and Code Evidence integrity checks. "
+    "Count Spec coverage exceptions only when they determine an effective gate result. "
+    "Report the effective Board or Spec origin when Task decomposition is Off.",
 )
 LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
 FILE_DELTAS = {
-    ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): TASK_LINK_PLANNING_DELTA,
+    ("community", "frontend/src/hooks/useBoardRuntimeActivation.ts"): (
+        "K01/M11/A62", "Allow the explicit Board switch to outlast temporary graph contention with a bounded backoff for typed busy responses.",
+    ),
+    ("community", "frontend/src/hooks/useBoardRuntimeActivation.test.tsx"): (
+        "K01/M11/A62", "Verify bounded retries, automatic recovery and one terminal busy notification.",
+    ),
+    ("community", "frontend/src/App.tsx"): (
+        "K01/K06/K10/A62", "Pause the active guided tour while the Board settings dialog takes focus. Restore keyboard focus after onboarding and the initial metrics prompt.",
+    ),
+    ("community", "frontend/src/components/guided-help/GuidedHelpProvider.tsx"): (
+        "K01/K10/A62", "Suspend interaction and tracking during a pause. Retain the requested tour step for resumption.",
+    ),
+    ("community", "frontend/src/components/guided-help/GuidedHelpPopover.tsx"): (
+        "K01/K10/A62", "Hide the paused popover and preserve the dialog opener's restored keyboard focus on resume.",
+    ),
+    ("community", "frontend/src/components/guided-help/types.ts"): (
+        "K01/K10/A62", "Type the optional tour pause and hidden popover states.",
+    ),
+    ("community", "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx"): (
+        "K01/K10/A62", "Verify guide pause, same-step resumption and focus restoration without dismissal.",
+    ),
+    ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): SPEC_PLANNING_READINESS_DELTA,
+    ("community", "frontend/src/components/specs/SpecPlanningSummary.tsx"): SPEC_RESOURCE_STATUS_DELTA,
+    ("community", "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"): SPEC_RESOURCE_STATUS_DELTA,
+    ("community", "tests/test_spec_planning_resource_parity.py"): (
+        SPEC_RESOURCE_STATUS_DELTA[0],
+        "Verify the Board disablement reason and the native Architecture N/A mark before promotion through REST and MCP.",
+    ),
     ("core", "tests/test_kg_global_discovery.py"): ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
     ("core", "tests/test_rkg04_connectivity_dlq_reprocess.py"): ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
     ("core", "tests/test_rkg07_replay_regression.py"): ("M01/M11/A39/A68", "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay."),
@@ -2769,6 +3170,12 @@ FILE_DELTAS = {
         )
         for path in CORE_RELOCATED_SOURCE_TESTS
     },
+    ("core", "tests/test_kg_health.py"): (
+        "M01/K17", "Retain the relocated assertions and verify digest parity independently of unrelated metrics timeouts.",
+    ),
+    ("core", "src/okto_pulse/core/services/kg_health_service.py"): (
+        "M01/M11/K17", "Preserve evaluated native digest parity when the separate graph metrics probe is unavailable.",
+    ),
     ("core", "tests/test_kg_spec_draft_canonical_leak.py"): (
         "M01/K17", "Seed stable child IDs and an empty architecture source and history for the retained KG visibility checks.",
     ),
@@ -2800,7 +3207,42 @@ FILE_DELTAS = {
         "M10/K17", "Exercise the canonical coverage response model with its HTTP serialization options.",
     ),
     ("community", "src/okto_pulse/community/inbound/rest_adapter.py"): (
-        BOARD_METRICS_AUTHORITY, "Allow a REST handler to carry a proven agent Board grant to the native analytics reader.",
+        BOARD_METRICS_AUTHORITY,
+        "Allow a REST handler to carry a proven agent Board grant to the native analytics reader. "
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE,
+    ),
+    ("community", "tests/test_delivery_readiness_error_routes.py"): (
+        "M02/R08/K17", "Verify followable REST readiness actions and the original native closure diagnostics.",
+    ),
+    ("community", "tests/test_delivery_report.py"): (
+        "M02/R08/K17", "Verify the current Card recovery route on a rejected atomic Delivery report.",
+    ),
+    **{
+        ("community", path): DELIVERY_READINESS_REST_ACTIONS
+        for path in (
+            "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx",
+            "frontend/src/components/code-traceability/readinessDiagnostic.ts",
+            "frontend/src/types/delivery-readiness.ts",
+            "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx",
+            "tests/test_delivery_readiness_surfaces.py",
+        )
+    },
+    **{
+        ("core", path): ("M01/" + DELIVERY_READINESS_REST_ACTIONS[0], DELIVERY_READINESS_REST_ACTIONS[1])
+        for path in ("src/okto_pulse/core/application/use_cases/delivery_evidence.py",
+                     "src/okto_pulse/core/services/delivery_readiness.py")
+    },
+    ("community", "src/okto_pulse/community/adapters/delivery_resume_reader.py"): (
+        "M01/M02/R08/K15/K17", "Share the retained native resume budget with the Lite REST projection.",
+    ),
+    ("community", "tests/test_delivery_progress_read.py"): (
+        "M02/R08/K17", "Verify the current REST resume actions and all retained native history fields.",
+    ),
+    ("community", "tests/test_delivery_resume_limits.py"): (
+        "M02/R08/K15/K17", "Verify that REST resume still bounds multibyte manifests and preserves the progress cursor.",
+    ),
+    ("community", "tests/test_delivery_resume_related_tests.py"): (
+        "M02/R08/K17", "Verify that the REST resume action preserves the related Test Card ledger scope.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/base.py"): (
         BOARD_METRICS_AUTHORITY, "Record a verified Board grant in the use case actor context.",
@@ -2973,7 +3415,7 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_spec_takedown_ts1_ts8.py"): (
         "M01/K15/K17",
-        "Use canonical structured criteria for the original Spec take-down fixtures.",
+        "Use canonical structured criteria for the original Spec take-down fixtures and release cached Grafx participants between independent scenarios.",
     ),
     ("community", "tests/conftest.py"): (
         "M01/K17",
@@ -3051,9 +3493,13 @@ FILE_DELTAS = {
         "M11/K15/K17",
         "Exercise the declared reflective query deadline while retaining the rejected terminal result.",
     ),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py"): (
+        "M01/M08/K06/A1-06/A1-07",
+        "Record the current semantic subject revision in the same transaction as each successful Spec dependency edit.",
+    ),
     ("community", "tests/test_skm_spec_dependency_persistence.py"): (
-        "M02/R08/K04/K15/K17",
-        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove.",
+        "M02/R08/K04/K15/K17/A1-06/A16",
+        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove. Verify semantic editor attribution for each committed version.",
     ),
     ("community", "tests/test_skm_spec_dependency_schema.py"): (
         "M05/M08/K15",
@@ -3161,8 +3607,8 @@ FILE_DELTAS = {
         "Exercise the persisted projection and detailed rollup, record the signed association through the native Card route and read it back in the Card history panel.",
     ),
     ("community", "frontend/tests/e2e/installed-delivery.spec.ts"): (
-        "M01/K01/K15/K17/A1-04/A1-05",
-        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage.",
+        "M01/K01/K15/K17/A1-04/A1-05/A62",
+        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage. Verify keyboard disclosure and native readback in six Spec sections at desktop and mobile widths.",
     ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",
@@ -3332,11 +3778,14 @@ FILE_DELTAS = {
     ("core", "tests/test_kg_query_contract_v1.py"): (
         "M01/K17", "Resolve the relocated native Knowledge Graph tool documentation for the machine-readable contract checks.",
     ),
+    ("community", "src/okto_pulse/community/adapters/grafx_database_pool.py"): (
+        "M01/M11/K17/A39", "Let existing-only observers skip a contended pool without opening or changing a participant.",
+    ),
     ("community", "src/okto_pulse/community/adapters/routed_board_graph_composition.py"): (
-        "M01/K15/K17", "Prepare cold Grafx reader lanes through the existing fenced checkpoint recovery.",
+        "M01/M11/K15/K17/A39", "Prepare cold Grafx reader lanes through fenced checkpoint recovery and try alternate prepared lanes before waiting on a contended pool.",
     ),
     ("community", "tests/test_routed_board_graph_composition.py"): (
-        "M01/K15/K17", "Verify checkpoint recovery for both foreground and lifecycle reader admission.",
+        "M01/M11/K15/K17/A39", "Verify fenced checkpoint recovery and existing-only admission during an unrelated Board open.",
     ),
     **{
         ("core", f"tests/{name}"): (
@@ -3684,8 +4133,14 @@ FILE_DELTAS = {
     ("core", "tests/test_mcp_copy_architecture_projection.py"): (
         "M01/M02/R08/K17", "Verify the native document path and compare copy profiles, errors and persisted designs through REST.",
     ),
+    ("core", "tests/test_mcp_rest_parity.py"): (
+        "M01/M02/R08/K17", "Verify architecture delegation in the retained native MCP handlers and the shared REST and Lite MCP use cases.",
+    ),
     ("core", "tests/test_kg_graph_export.py"): (
         "M02/M11/R08/K17", "Verify the native export contract and the assigned-agent REST destination.",
+    ),
+    ("core", "tests/test_kg_r1_imp2.py"): (
+        "M01/K09/A68", "Wait for a fresh evaluated Health probe before asserting native mismatch, reconciliation and cause precedence.",
     ),
     ("core", "src/okto_pulse/core/kg/query_contract.py"): (
         "M01/M02/R08/K17", "Share the native related-context relationship filter parser across transports.",
@@ -3735,12 +4190,15 @@ FILE_DELTAS = {
     **{
         ("core", f"src/okto_pulse/core/{path}"): SPEC_VALIDATION_DELTA
         for path in (
-            "application/use_cases/submit_spec_validation.py",
             "domain/spec_planning_readiness.py",
             "domain/spec_validation.py",
             "domain/validation_cycle.py",
         )
     },
+    ("core", "src/okto_pulse/core/application/use_cases/submit_spec_validation.py"): (
+        f"{SPEC_VALIDATION_DELTA[0]}/M02/K15",
+        f"{SPEC_VALIDATION_DELTA[1]} Share the native receipt read requirements with the Lite replay path.",
+    ),
     ("core", "src/okto_pulse/core/services/quality_assessment.py"): QUALITY_REVIEW_DELTA,
     **{("core", path): delta for path, delta in REFINEMENT_AMBIGUITY_DOCS.items()},
     ("community", "frontend/src/components/quality/QualityPanel.tsx"): (
@@ -3749,11 +4207,14 @@ FILE_DELTAS = {
     ),
     **{
         ("community", f"frontend/src/components/{folder}/{modal}.tsx"): (
-            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[0]}/K01/A62",
-            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus.",
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[0]}/K01/A60/A62",
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus. Expose keyboard controls for historical changes and saved versions. Wrap Activity summaries and metadata in narrow panels.",
         )
         for folder, modal in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"))
     },
+    ("community", "frontend/src/components/shared/ActivityHistoryList.tsx"): (
+        "K01/A60/A62", "Share the Activity heading layout across Discovery, Spec and Card. Wrap labels and metadata in narrow panels and make keyboard focus visible.",
+    ),
     **{
         ("community", f"frontend/src/components/{folder}/{panel}.tsx"): (
             "K01/A62", "Open the retained detail from a native title button and make the title focus visible.",
@@ -3761,11 +4222,21 @@ FILE_DELTAS = {
         for folder, panel in (("ideations", "IdeationsPanel"), ("refinements", "RefinementsPanel"), ("stories", "StoriesPanel"))
     },
     ("community", "frontend/src/components/stories/StoryModal.tsx"): (
-        "K01/A62", "Give the Story dialog a name and manage focus during opening, navigation and dismissal.",
+        "K01/A62", "Name the Story dialog and creation fields and preserve focus during opening, navigation and dismissal.",
+    ),
+    ("community", "frontend/src/components/architecture/ExcalidrawImportDialog.tsx"): (
+        "K13/A62", "Name the native Excalidraw import dialog and keep its controls keyboard accessible at desktop and mobile widths.",
+    ),
+    ("community", "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx"): (
+        "K13/A62", "Verify focus enters the native import dialog and returns to its launcher after Escape.",
+    ),
+    ("community", "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx"): (
+        "K13/A62", "Verify focus returns to the architecture toolbar after a confirmed import.",
     ),
     **{
         ("community", f"frontend/src/components/{folder}/__tests__/{test}.test.tsx"): (
-            "K01/A62", "Verify the native detail dialog's name, initial focus and focus restoration.",
+            "K01/A62", "Verify the native detail dialog's name, initial focus and focus restoration."
+            + (" Verify disclosures in Activity and Versions." if folder != "stories" else " Verify the New Story control labels and required fields."),
         )
         for folder, test in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"), ("stories", "StoriesPanel"))
     },
@@ -3860,14 +4331,21 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
     ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): (
         "K01/A1-14/A60/A62",
-        "Preserve mixed payload editing and keep native Design System search and actions reachable on narrow screens.",
+        "Preserve mixed payload editing and keep native Design System search and actions reachable on narrow screens. "
+        "Label the dialog and retain keyboard focus within it, including the global and Board forms.",
     ),
-    ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
+    ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): (
+        "A1-14/A62",
+        "Verify that editing prose preserves structured payload fields and cancelling a form restores keyboard focus.",
+    ),
     ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
     ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and count the Card copy summary inside the copy transaction."),
     ("community", "src/okto_pulse/community/api/architecture.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and offer the native copy profiles alongside the existing design array."),
     ("core", "src/okto_pulse/core/mcp/copy_projection.py"): ("M01/M02/R08", "Share exact copy result shaping between the REST and native MCP adapters while retaining native metrics."),
-    ("community", "frontend/src/components/architecture/ArchitectureTab.tsx"): ("A1-10", "Offer new Mermaid source and preserve Excalidraw canvas, creation and imports."),
+    ("community", "frontend/src/components/architecture/ArchitectureTab.tsx"): (
+        "A1-10/K13/A62",
+        "Preserve Excalidraw canvas, creation and imports alongside new Mermaid source. Restore focus after import readback.",
+    ),
     ("community", "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"): ("A1-10", "Add a sandboxed Mermaid preview and keep exact source editing alongside the original visual editor."),
     ("community", "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx"): ("A1-10", "Verify isolated preview, syntax error display and exact Mermaid source editing alongside Excalidraw."),
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
@@ -3962,14 +4440,18 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/config.py"): ("M01/M12", "Resolve the new data home and bundled distribution version."),
     ("community", "src/okto_pulse/community/cli.py"): ("M01/M11/M12", "Add the Lite command, home selection and backup. Complete pending starter graph setup during init."),
     ("community", "src/okto_pulse/community/app.py"): ("M01", "Preserve published OpenAPI component IDs after internal module relocation."),
-    ("community", "src/okto_pulse/community/main.py"): ("M11/M12/M14", "Bootstrap the initial Board graph under Lite data-home ownership and compose active-key authentication for local MCP and the bounded Code Evidence REST operations."),
+    ("community", "src/okto_pulse/community/main.py"): ("M11/M12/M14", "Bootstrap the initial Board and Global Discovery graphs under Lite data-home ownership and compose active-key authentication for local MCP and the bounded Code Evidence REST operations."),
     ("community", "src/okto_pulse/community/seed.py"): ("M11/M12", "Commit the initial graph bootstrap intent alongside the starter Board."),
     ("community", "tests/test_seed_demo.py"): ("M11/M12", "Verify that starter graph setup survives a restart or cancelled seed commit."),
     ("community", "tests/test_cli_init.py"): ("M01/M12", "Run the native graph bootstrap assertions against the relocated CLI and a valid isolated Lite home."),
     ("community", "src/okto_pulse/community/auth.py"): ("M14/R04", "Identify the authenticated local operator independently from enrolled agents."),
     ("community", "src/okto_pulse/community/adapters/mcp_auth.py"): ("M14/R04", "Use the active key lookup for Lite MCP and resolve board access separately."),
     ("community", "src/okto_pulse/community/adapters/relational_application.py"): ("M14/R04", "Resolve the local operator without inherited agent policy and retain preset records."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04/R08/K17", "Resolve authenticated local ownership and match agent mentions literally."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): (
+        "M08/M14/R04/R08/K15/K17/A16/A47",
+        "Resolve authenticated local ownership and match agent mentions literally. "
+        "Compare SQLite Board settings by their contents and retain the exact stored snapshot for the write fence.",
+    ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): (
         f"M08/R01/M14/R04/A1-06/{AMBIGUITY_ASSESSMENT_REPLAY_DELTA[0]}",
@@ -3994,9 +4476,9 @@ FILE_DELTAS = {
     ),
     ("core", "src/okto_pulse/core/application/use_cases/guideline_import_export.py"): ("A1-13", "Reject imports containing metric definitions and preserve local metrics on a same-identity text import."),
     ("core", "src/okto_pulse/core/application/use_cases/policy_governance.py"): (
-        "M02/R08/A1-12/A1-13",
+        "M02/M03/M08/R01/R08/A1-06/A1-12/A1-13",
         "Allow transports to inherit active legacy thresholds and enforce them during adoption. "
-        "Share the deterministic native retirement identity with REST.",
+        "Share the deterministic native retirement identity with REST. Admit scoped semantic assessments in Review for Refinement and Spec.",
     ),
     ("core", "src/okto_pulse/core/mcp/policy_governance_tools.py"): (
         "M01/M02/R08/A1-12", "Use the same deterministic retirement identity helper as REST.",
@@ -4014,7 +4496,19 @@ FILE_DELTAS = {
         "K01/K09/A60/A62", "Keep the original empty graph guidance and action reachable on narrow screens.",
     ),
     ("community", "frontend/src/components/knowledge/KnowledgeGraphPage.tsx"): (
-        "K01/K09/A60/A62", "Stack the existing graph and controls on narrow screens and transfer keyboard focus when the controls toggle.",
+        "K01/K09/A60/A62", "Stack the graph and controls on narrow screens, transfer focus when the controls toggle, and provide keyboard resizing with the same stored width as dragging.",
+    ),
+    ("community", "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx"): (
+        "K01/K09/A62", "Verify the keyboard resize limits, reset, focus, and persisted width alongside the graph diagnostics.",
+    ),
+    ("community", "frontend/src/components/knowledge/NodeDetailModal.tsx"): (
+        "K01/K09/K14/A62", "Keep keyboard focus within node details and restore the opener when the dialog closes.",
+    ),
+    ("community", "frontend/src/components/modals/ModalStackRenderer.tsx"): (
+        "K01/K09/K14/A62", "Keep the existing Back action in the node details dialog's keyboard order.",
+    ),
+    ("community", "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx"): (
+        "K01/K09/K14/A62", "Exercise node details focus entry and restoration, Tab cycling and the existing Back action.",
     ),
     ("community", "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"): ("A1-13", "Verify read-only legacy thresholds, preview requests and the preserved adoption workflow."),
     ("community", "frontend/src/components/guidelines/guidelineEditorShared.ts"): ("A1-13", "Remove entity choices that were specific to editing custom metric definitions."),
@@ -4028,7 +4522,13 @@ FILE_DELTAS = {
     ("community", "tests/test_skb_b13_policy_governance_rest.py"): ("A1-13", "Verify metric authoring restrictions and preservation of metric fields in impact and export responses."),
     ("community", "tests/test_skb3_semantic_policy_governance_rest.py"): ("A1-13", "Verify preview rejects threshold maps and historical metric codes retain the native alphabet."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
-    ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
+    ("core", "src/okto_pulse/core/services/board_governance.py"): (
+        "M03/R02/K06/A16",
+        "Allow repeat Q&A authorship and preserve stored cognitive and decomposition policies, including the qualitative threshold, across typed settings edits.",
+    ),
+    ("core", "tests/test_cognitive_policy_preservation.py"): (
+        "K06/A16", "Verify that typed edits preserve existing legacy decomposition policy without authorizing a new patch field.",
+    ),
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R01/R02/A1-06", "Use Lite reviewer and Q&A defaults and decode legacy values. Report the actual Spec status after assessment in Review."),
     ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01/A1-06", "Allow direct Ideation evaluation and governed Spec validation and start from Review."),
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
@@ -4036,7 +4536,13 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M02/M03/M08/R08/K15/K17", "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports."),
     ("core", "tests/test_spec_dependencies_core.py"): ("M03/M08", "Verify that the native dependency fence applies when execution starts from Review."),
     ("community", "tests/test_skm_spec_dependency_rest.py"): ("M02/K15/K17", "Verify legacy records without audit snapshots preserve their response shape."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot. Attach the already-staged audit record to critical-context denials."),
+    ("core", "src/okto_pulse/core/domain/test_scenarios.py"): (
+        "M01/M02/K15/A46", "Share the typed native conflict for duplicate Board-scoped test scenario identities.",
+    ),
+    ("core", "src/okto_pulse/core/services/main.py"): (
+        "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13/A46",
+        "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot. Attach the already-staged audit record to critical-context denials. Preserve Board-scoped scenario identity validation and type its duplicate errors.",
+    ),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal and preserve native Spec dependency audit snapshots.",
@@ -4118,14 +4624,40 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M02/M03/M08/M10/M11/K15", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot. Preserve only the native denial audit after a critical action rolls back."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
-        "M03/M05/M08/R01/R02/A1-06", "Describe progress validation and the Refinement ambiguity gate for Review and Approved.",
+        "M03/M05/M08/R01/R02/R06/K01/K06/A1-06/A1-07/A16/A62",
+        "Describe progress validation and Refinement ambiguity. Expose the Bug regression policy and minimum severity. "
+        "Associate the Task Validation thresholds with their visible labels.",
     ),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K01/K17/A1-05/A16/A62", "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision. Name the Card dialog and manage keyboard focus."),
     ("community", "frontend/src/components/kanban/KanbanCard.tsx"): ("K01/A62", "Expose separate native controls for opening the Card and starting the retained drag action."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05/K01/A62", "Verify the native move using recorded progress in the existing Delivery panel and restore focus to the dialog opener."),
     ("community", "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"): ("K01/A62", "Check distinct drag and open controls, including archived cards."),
-    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, show the actual start blocker, identify the reference gate's scope and revision, and contain keyboard focus in the loaded Spec dialog."),
+    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, retain the start and reference gate explanations and Scenario actions, and restore focus across Spec and validation dialogs."),
+    ("community", "frontend/src/components/specs/SubmitSpecValidationModal.tsx"): (
+        "K01/A62", "Name the retained planning validation dialog, contain keyboard focus and restore the launcher or a stable Spec control.",
+    ),
+    ("community", "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx"): (
+        "K01/A62", "Verify the native validation dialog's accessible name, focus cycling and dismissal when the launcher is replaced.",
+    ),
     ("community", "frontend/src/components/specs/SpecsPanel.tsx"): ("K01/A62", "Open the retained Spec detail from an accessible title button and show the existing Spec actions when they receive keyboard focus."),
+    ("community", "frontend/src/components/specs/IntegrationRequirementsTab.tsx"): (
+        "K01/A62", "Expose a native keyboard disclosure for Integration Requirements and preserve separate authoring actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/ObservabilityRequirementsTab.tsx"): (
+        "K01/A62", "Expose a native keyboard disclosure for Observability Requirements and preserve separate authoring actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/ContractsTab.tsx"): (
+        "K01/A62", "Expose a native Contract disclosure and preserve separate edit and remove actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/DecisionsTab.tsx"): (
+        "K01/A62", "Expose a native Decision disclosure and preserve separate edit and revoke actions, review status and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/RulesTab.tsx"): (
+        "K01/A62", "Expose a native Business Rule disclosure and preserve separate edit and remove actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"): (
+        "K01/A62", "Verify native disclosures in five structured requirement sections, separate authoring actions and preserved readiness selectors.",
+    ),
     ("community", "frontend/src/components/shared/MissingLinkNotice.tsx"): (
         "M08/K17/A16", "Show the current native reference gate even with no unresolved references or with blocking disabled.",
     ),
@@ -4133,27 +4665,88 @@ FILE_DELTAS = {
         "M08/A16", "Verify reference gate state, policy, reasons and the original authorization boundary.",
     ),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
-    ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06/K01/A62", "Verify Scenario authoring and the native Spec dialog's initial focus, keyboard cycle and focus restoration."),
+    ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06/K01/A62", "Verify the native Scenario disclosure, Scenario authoring and the Spec dialog's initial focus, keyboard cycle and focus restoration."),
     ("community", "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"): ("K01/A62", "Verify that the Spec title is a native button within the existing heading."),
-    ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): ("K01/A62", "Preserve deliberate focus already set inside a dialog and let its nested controls handle their own keys."),
-    ("community", "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"): ("K01/A62", "Verify that the dialog focus trap preserves an intentional initial focus target."),
+    ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): (
+        "K01/A62",
+        "Preserve deliberate focus and wrap Tab among visible controls. Allow a dialog to choose its fallback when the captured opener is gone.",
+    ),
+    ("community", "frontend/src/components/kanban/CreateCardModal.tsx"): ("K01/K06/M08/A16/A62", "Apply the current Board scenario limit in the retained creation form and expose labels, selection and keyboard focus."),
+    ("community", "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx"): ("K01/K06/M08/A16/A62", "Verify existing card creation alongside contextual scenario limits, field names and focus restoration."),
+    ("community", "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"): ("K01/A62", "Verify intentional initial focus, wrapping past hidden controls and restoration to the opener."),
+    ("community", "frontend/src/components/onboarding/TermsAcceptanceModal.tsx"): (
+        "K01/A62", "Focus the scrollable terms and contain keyboard focus while preserving read-to-end acceptance.",
+    ),
+    ("community", "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"): (
+        "K01/A62", "Verify initial focus on the terms and keyboard cycling around the guarded acceptance action.",
+    ),
+    ("community", "frontend/src/components/onboarding/OnboardingModal.tsx"): (
+        "K01/A62", "Reuse the shared focus trap and restore focus when dismissing onboarding.",
+    ),
+    ("community", "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"): (
+        "K01/A62", "Verify focus return to the Board when onboarding opens without a triggering control.",
+    ),
+    ("community", "frontend/src/components/layout/MetricsSettingsPanel.tsx"): (
+        "K01/A62", "Name the metrics dialog and switch, contain keyboard navigation, and return focus on dismissal.",
+    ),
+    ("community", "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"): (
+        "K01/A62", "Verify dialog names, keyboard focus and dismissal without updating metrics consent.",
+    ),
+    ("community", "frontend/src/components/ideations/CreateIdeationModal.tsx"): (
+        "K01/A62", "Name the existing Ideation form and inputs, contain Tab, and return focus on dismissal.",
+    ),
+    ("community", "frontend/src/components/refinements/CreateRefinementModal.tsx"): (
+        "K01/A62", "Name the existing Refinement form and list actions, contain Tab, and restore focus after deletion or dismissal.",
+    ),
+    ("community", "frontend/src/components/specs/CreateSpecModal.tsx"): (
+        "K01/A62", "Name the existing Spec form and list actions, contain Tab, and restore focus after deletion or dismissal.",
+    ),
+    ("community", "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx"): (
+        "K01/A62", "Check Spec creation focus after list deletion and Escape without submitting the draft.",
+    ),
+    ("community", "frontend/src/components/shared/ContextSelector.tsx"): (
+        "K01/A62", "Name the title field and contain keyboard navigation in existing refinement and Spec derivation dialogs.",
+    ),
+    ("community", "frontend/src/components/shared/CancellationReasonDialog.tsx"): (
+        "K01/A62", "Keep keyboard navigation in the cancellation confirmation and restore the triggering control on dismissal.",
+    ),
+    ("community", "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"): (
+        "K01/A62", "Verify the cancellation confirmation's focus, keyboard cycle and dismissal without changing its reason validation.",
+    ),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
     ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): (
-        "M08/R02", "Exercise the updated author-separation controls and Code Traceability receipt settings.",
+        "M08/R02/K01/K06/A1-07/A16/A62",
+        "Exercise the updated review, Code Traceability and Bug regression controls. "
+        "Verify the visible names and keyboard submission of all Task Validation thresholds.",
     ),
     ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): (
-        "M03/M08/R02/K01/A62",
-        "Use current authorship and reviewer defaults for new templates and allow the existing actions to wrap on narrow screens.",
+        "M03/M08/R02/K01/K06/A1-07/A16/A62",
+        "Use current authorship defaults, carry the stored Bug regression policy into the shared form, and allow actions to wrap.",
     ),
-    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M03/M08/R02", "Test current authorship defaults and versioned reviewer settings."),
-    ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
+    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): (
+        "M03/M08/R02/K06/A1-07/A16", "Test current authorship defaults and versioned reviewer and Bug regression policies.",
+    ),
+    ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04/A62", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors. Name the retained dialog and preserve keyboard focus and return through the Header menu."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
+    ("community", "frontend/src/components/layout/CreateBoardModal.tsx"): (
+        "K01/K06/A62", "Name the retained Board creation dialog and fields. Wrap Tab and restore focus to the opener or the persistent Board launcher.",
+    ),
+    ("community", "frontend/src/components/layout/Sidebar.tsx"): (
+        "K01/K06/A62", "Name Board navigation and identify the current Board. Exclude collapsed controls from keyboard navigation "
+        "and keep a focus return target when creating the first Board removes the empty-state launcher.",
+    ),
+    ("community", "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx"): (
+        "K01/K06/A62", "Verify Board creation dialog labels and keyboard focus, including focus return when the launcher is removed.",
+    ),
     ("community", "frontend/src/components/layout/Header.tsx"): (
-        "M03/M08/M13/M14/R02/R04/A1-06/A62",
-        "Display stored Board policies, provide keyboard navigation for the Board settings tabs, fit About to short viewports and remove the former agent preset menu item.",
+        "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
+        "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item. "
+        "Return focus to the menu button when New Dashboard opens the Board creation dialog. "
+        "Use the menu button as the focus return target for Metrics and Design System. "
+        "Expose the sidebar disclosure state and focus its button on collapse.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
         "K01/A62",
@@ -4184,16 +4777,40 @@ FILE_DELTAS = {
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
-    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
+    ("community", "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx"): (
+        "M02/M13/R03/R08/A1-01",
+        "Point Refinement and Task guidance to the Lite guides and callable tools. Document optional native Code Evidence through REST and remove the formal receipt requirement from the Lite instructions.",
+    ),
+    ("community", "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx"): (
+        "M02/M13/R03/R08/A1-01",
+        "Verify both rendered and copied agent workflows against the current Lite tool, guide and REST boundaries.",
+    ),
+    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M02/M13/M14/R04/R08/A1-13/A62", "Document Lite operations, retained Knowledge Graph REST routes, local credentials, Board assignment, guideline metrics and the native scenario default. Keep keyboard focus in Help and restore the opener."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx"): (
+        "M02/M13/R08", "Verify that Knowledge Graph Help names the callable Lite tools and the retained REST paths.",
+    ),
+    ("community", "frontend/src/components/knowledge/GlobalSearchView.tsx"): (
+        "M02/R08/K17/A62", "Describe Global Discovery's retained REST operation and distinguish it from canonical MCP knowledge search. Keep application operation provenance and provide keyboard access to the result details.",
+    ),
+    ("community", "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx"): (
+        "M02/R08/K17/A62", "Verify retained search, saved-query provenance, Lite guidance and accessible controls that open result details on the originating board.",
+    ),
+    ("community", "frontend/src/components/knowledge/KGHelpModal.tsx"): (
+        "M13/K10/A62", "Keep all graph help topics and the schema label, make the dialog usable on narrow screens and keep focus in the active help layer.",
+    ),
+    ("community", "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx"): (
+        "M13/K10/A62", "Verify the help topic control, inactive graph, Escape ownership and focus restoration alongside the retained schema guidance.",
+    ),
     ("community", "frontend/src/components/guided-help/registry.ts"): (
         "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",
     ),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
-        "M08/M13/M14/R04/A1-06/A62",
-        "Verify persisted Board policies, narrow setting updates, About attribution, keyboard tab navigation and focus return.",
+        "M08/M13/M14/R04/K06/A1-06/A1-07/A16/A62",
+        "Verify persisted Board policies including Bug regression, synchronized dialog state, narrow updates, About attribution and keyboard navigation. "
+        "Check the sidebar disclosure and focused Board navigation before and after collapse.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
-    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M02/M13/M14/R04/A1-13", "Verify the published Lite guide, local board access guidance and read-only guideline metric definitions."),
 }
 
 
@@ -4423,13 +5040,20 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
 
 
 PLANNING_REGISTRY_PATH = "src/okto_pulse/core/domain/spec_planning_readiness.py"
-PLANNING_GATE_PREFIX = "gate_contract:spec_planning_"
 PLANNING_GATE_ALIASES = {
     "spec_validation": "gate_contract:spec_validation",
     "decomposition": "gate_contract:spec_qualitative_evaluation",
     "curated_checklist": "gate_contract:spec_checklist",
 }
+PLANNING_BOARD_FIELDS = {
+    "requirement_lint": ("require_spec_validation",),
+    "policy_compliance": (),
+    "architecture": ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types"),
+    "resource_coverage": ("require_spec_validation", "require_spec_resource_task_coverage"),
+}
 INSTALLED_PLANNING_GATES_EVIDENCE = "inventory/r5-installed-planning-gate-census.json"
+REQUIREMENT_LINT_RESTART = "inventory/r5-requirement-lint-edition-restart.json"
+REQUIREMENT_LINT_CONTROLS = "inventory/r5-requirement-lint-board-controls.json"
 
 
 def pinned_planning_components(source: bytes) -> dict[str, int]:
@@ -4463,6 +5087,15 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     )
     methods = {node.name: node for node in card_service.body if isinstance(node, ast.AsyncFunctionDef)}
     settings_by_field = {setting["setting"]: setting for setting in board_settings}
+    core_sources = SourceDeclarations(lambda path: (core_snapshot / path).read_bytes(), OPERATIONAL_GATE_CORE)
+    _, board_model = core_sources.declaration("models/schemas.py", "BoardSettings")
+
+    def board_default(field):
+        schema = json.loads(settings_by_field[field]["baseline_contract"])
+        return board_policy_default(schema, field, board_model)
+
+    test_refs = planning_test_references({row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")})
+    native_rules = planning_native_rules(lambda path: (core_snapshot / path).read_bytes())
     purposes = {
         "acceptance_coverage": "Require scenario coverage for acceptance criteria.",
         "test_card_coverage": "Require an active linked Test Card for each scenario.",
@@ -4499,16 +5132,18 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
                 "entity": "Spec",
                 "stage": "technical validation" if key == "acceptance_coverage" else "planning and execution admission",
                 "purpose": purposes[key],
+                "scope": "Spec in Board scope",
+                "native_rule": native_rules[key],
                 "content_field": field,
                 "board_override": board_override,
-                "board_override_default": json.loads(setting["baseline_contract"]).get("default") if setting else None,
+                "board_override_default": board_default(board_override) if board_override else None,
                 "entity_override": entity_override,
                 "preview": "Spec planning readiness",
                 "lite_action": "pulse_transition validate" if key == "acceptance_coverage" else "pulse_transition validate or start",
             }, ensure_ascii=False, sort_keys=True),
             "ui_references": setting["ui_references"] if setting else "[]",
             "service_reference_candidates": json.dumps([service_ref]),
-            "test_reference_candidates": "[]",
+            "test_reference_candidates": json.dumps(test_refs[key]),
             "disposition": "KEEP",
             "authority": "DEFAULT KEEP/A1-06",
             "resulting_rule": purposes[key],
@@ -4533,6 +5168,8 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         else:
             row["authority"] += "/K06/A16"
         row["resulting_rule"] += " Report the Board policy or Spec exception when disabled."
+        if key in {"acceptance_coverage", "test_card_coverage"}:
+            row["test_evidence"] += f"; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}"
         if key == "task_requirement_links":
             row["resulting_rule"] = (
                 f'{purposes[key]} Show Off for a Board-wide exception. '
@@ -4550,47 +5187,91 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     }
     additional = {
         "requirement_lint": (
-            ("require_spec_validation", "lint_languages"),
             "Require accepted Requirement Lint for the current edition when technical validation is enabled.",
             ("tests/test_spec_planning_lint_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
         "policy_compliance": (
-            (), "Apply the native transition requirements from adopted Guideline metrics and current policy evidence.",
-            ("tests/test_spec_planning_policy_parity.py",),
+            "Apply the native transition requirements from adopted Guideline metrics and current policy evidence.",
+            ("tests/test_spec_planning_policy_parity.py", SPEC_PLANNING_BOARD_READ_EVIDENCE),
         ),
         "architecture": (
-            ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types"),
             "Require a provided or explicitly inapplicable Architecture resource when Board propagation requires it.",
             ("tests/test_spec_planning_resource_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
         "resource_coverage": (
-            ("require_spec_validation", "require_spec_resource_task_coverage"),
             "Require task coverage of effective Architecture and Mockups at configured technical validation.",
             ("tests/test_spec_planning_resource_parity.py", RESOURCE_COVERAGE_BOARD_EVIDENCE, INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
     }
-    for key, (fields, purpose, evidence_paths) in additional.items():
-        field_defaults = {field: json.loads(settings_by_field[field]["baseline_contract"]).get("default") for field in fields}
+    diagnostics = {
+        "policy_compliance": (
+            "Show native inapplicability in the operator panel. "
+            "Include the native assessment and waiver read projection in the assigned Board's MCP validation cycle."
+        ),
+        "architecture": "Report when Board policy disables Architecture and when the Spec has a native N/A mark.",
+        "resource_coverage": "Identify whether Board policy disabled resource task coverage or Spec validation.",
+    }
+    for key, (purpose, evidence_paths) in additional.items():
+        fields = PLANNING_BOARD_FIELDS[key]
+        field_defaults = {field: board_default(field) for field in fields}
         ui_refs = sorted({ref for field in fields for ref in json.loads(settings_by_field[field]["ui_references"])})
-        rows.append({
+        services = [f"core:{readiness_path}:{observations[key]}"]
+        if key == "requirement_lint":
+            services.extend(core_sources.reference("services/main.py", symbol) for symbol in (
+                "SpecService.require_planning_lint", "SpecService._enforce_spec_requirement_lint_gate",
+            ))
+        row = {
             "id": PLANNING_GATE_PREFIX + key,
             "setting": key,
             "schema": f"core:{PLANNING_REGISTRY_PATH}:{registry[key]}",
             "baseline_contract": json.dumps({
                 "entity": "Spec", "stage": "planning admission", "purpose": purpose, "board_settings": field_defaults,
+                "scope": "Spec in Board scope", "native_rule": native_rules[key],
                 "preview": "Spec planning readiness", "lite_action": "pulse_transition validate or start",
             }, ensure_ascii=False, sort_keys=True),
             "ui_references": json.dumps(ui_refs),
-            "service_reference_candidates": json.dumps([f"core:{readiness_path}:{observations[key]}"]),
-            "test_reference_candidates": "[]",
+            "service_reference_candidates": json.dumps(services),
+            "test_reference_candidates": json.dumps(test_refs[key]),
             "disposition": "KEEP",
             "authority": "DEFAULT KEEP/A1-06",
             "resulting_rule": purpose,
             "test_evidence": "; ".join(evidence_paths),
-        })
+        }
+        if key in diagnostics:
+            row.update(disposition="MODIFY", authority=SPEC_RESOURCE_STATUS_DELTA[0],
+                       resulting_rule=f"{purpose} {diagnostics[key]}")
+            row["test_evidence"] += "; frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"
+            row["test_evidence"] += f"; {SPEC_RESOURCE_STATUS_EVIDENCE}"
+        rows.append(row)
     if {row["setting"] for row in rows} | PLANNING_GATE_ALIASES.keys() != registry.keys():
         raise ValueError("Planning gate rows do not cover the pinned component registry")
     return rows
+
+
+def code_traceability_scope_bindings(pinned_source) -> dict:
+    native = SourceDeclarations(pinned_source, OPERATIONAL_GATE_CORE)
+    path = "services/main.py"
+    symbol = "evaluate_code_traceability_transition"
+    source, evaluator = native.declaration(path, symbol)
+    fields = {"settings", "board_id", "subject_id", "version_field", "subject_version"}
+    assignments = {
+        target.id: ast.get_source_segment(source, statement.value)
+        for statement in evaluator.body if isinstance(statement, ast.Assign)
+        for target in statement.targets if isinstance(target, ast.Name) and target.id in fields
+    }
+    if assignments.keys() != fields:
+        raise ValueError("Missing a pinned Code Traceability scope field")
+    fallback, = (
+        node for node in evaluator.body if isinstance(node, ast.If)
+        and any(isinstance(statement, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "subject_version" for target in statement.targets
+        ) for statement in node.body)
+    )
+    return {
+        "source": native.reference(path, symbol),
+        "selectors": assignments,
+        "revision_fallback": ast.get_source_segment(source, fallback),
+    }
 
 
 def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> list[dict]:
@@ -4619,6 +5300,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
     }
     settings = {item["setting"]: item for item in board_settings}
+    scope_bindings = code_traceability_scope_bindings(lambda path: (core_snapshot / path).read_bytes())
     receipt_fields = (
         "code_traceability.preflight_freshness_seconds",
         "code_traceability.minimum_trust",
@@ -4635,7 +5317,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_refinement_evidence_blockers",
             "test": "test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt",
             "changed": True,
-            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE,),
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE, REFINEMENT_RECEIPT_POLICY, REFINEMENT_RECEIPT_MODES),
         },
         "spec_evidence_disposition": {
             "entity": "Spec",
@@ -4647,7 +5329,8 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_spec_disposition_blockers",
             "test": "test_spec_inheritance_includes_prior_active_evidence_from_snapshot",
             "changed": True,
-            "evidence": (BOARD_COVERAGE_OVERRIDE_EVIDENCE, "tests/test_spec_validation_lifecycle_gate.py"),
+            "evidence": (BOARD_COVERAGE_OVERRIDE_EVIDENCE, "tests/test_spec_validation_lifecycle_gate.py",
+                         SPEC_DISPOSITION_POLICY),
         },
         "card_target": {
             "entity": "Card",
@@ -4658,7 +5341,8 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_card_target_blockers",
             "test": "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
             "changed": False,
-            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE,),
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE, CARD_TARGET_RECEIPT_POLICY, CARD_OVERLAP_POLICY,
+                         CARD_OBSERVED_STATE_POLICY),
         },
         "card_execution": {
             "entity": "Card",
@@ -4669,7 +5353,8 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_card_execution_blockers",
             "test": "test_card_execution_requires_current_agent_result_receipt",
             "changed": False,
-            "evidence": ("upstream/core/tests/test_code_traceability_gate.py", TRACEABILITY_MODE_BOARD_EVIDENCE),
+            "evidence": ("upstream/core/tests/test_code_traceability_gate.py", TRACEABILITY_MODE_BOARD_EVIDENCE,
+                         CARD_EXECUTION_RECEIPT_POLICY),
         },
     }
     if contracts.keys() != phase_lines.keys():
@@ -4685,6 +5370,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "baseline_contract": json.dumps({
                 "entity": contract["entity"],
                 "stage": phase,
+                "scope": {"subject_type": contract["entity"].lower(), **scope_bindings},
                 "transition": contract["baseline_transition"],
                 "purpose": contract["condition"],
                 "board_settings": {
@@ -4773,37 +5459,62 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     visit("BoardSettings")
     if unknown := POLICY_DELTAS.keys() - {row["setting"] for row in rows}:
         raise ValueError(f"Settings not found in baseline schema: {sorted(unknown)}")
-    gate_path = "src/okto_pulse/core/services/gate_contracts.py"
-    gate_source = (snapshots / "okto-pulse-core" / gate_path).read_text(encoding="utf-8")
-    for node in ast.parse(gate_source).body:
-        if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Constant):
-            continue
-        for target in node.targets:
-            if not isinstance(target, ast.Name) or not target.id.startswith("GATE_"):
-                continue
-            if target.id == "GATE_READINESS_SOURCE":
-                continue
-            gate = node.value.value
-            is_human = target.id == "GATE_HUMAN_CONTROL_REQUIRED"
-            rows.append({
-                "id": f"gate_contract:{gate}", "setting": gate,
-                "schema": f"core:{gate_path}:{node.lineno}",
-                "baseline_contract": target.id,
-                "ui_references": "[]",
-                "service_reference_candidates": json.dumps([f"core:{gate_path}:{node.lineno}"]),
-                "test_reference_candidates": "[]",
-                "disposition": "MODIFY" if is_human else "KEEP",
-                "authority": "M04/M08/R01/R02" if is_human else "DEFAULT KEEP",
-                "resulting_rule": (
-                    "Remove mandatory human approval and actor separation on lifecycle admission. Preserve authored decisions and the operator controls for explicit policy overrides."
-                    if is_human else "Preserve the deterministic gate and decision contract."
-                ),
-                "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
-            })
+    for row in native_gate_rows(
+        lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(),
+        lambda path: (community / path).read_bytes(),
+        schemas["BoardSettings"]["properties"],
+    ):
+        is_human = row["setting"] == "human_control_required"
+        rows.append({
+            **row,
+            "disposition": "MODIFY" if is_human else "KEEP",
+            "authority": "M04/M08/R01/R02" if is_human else "DEFAULT KEEP",
+            "resulting_rule": (
+                "Remove mandatory human approval and actor separation on lifecycle admission. Preserve authored decisions and the operator controls for explicit policy overrides."
+                if is_human else "Preserve the deterministic gate and decision contract."
+            ),
+            "test_evidence": "; ".join((GATE_TEST_EVIDENCE[row["id"]], NATIVE_GATE_BINDINGS_EVIDENCE)),
+        })
     board_rows = [row for row in rows if row["id"].startswith("board_setting:")]
+    bug_gate_path = "src/okto_pulse/core/domain/card_transition.py"
+    bug_gate_tree = ast.parse((snapshots / "okto-pulse-core" / bug_gate_path).read_bytes())
+    bug_gate_methods = {
+        node.name: node.lineno for node in bug_gate_tree.body
+        if isinstance(node, ast.FunctionDef)
+    }
+    bug_gate_settings = [row for row in board_rows if row["setting"] in BUG_REGRESSION_BOARD_FIELDS]
+    assert len(bug_gate_settings) == len(BUG_REGRESSION_BOARD_FIELDS)
+    for row in bug_gate_settings:
+        row["ui_references"] = json.dumps([f"{ui_path}#BoardSettingsForm"])
+        row["test_evidence"] += f"; {BUG_REGRESSION_SETTINGS_EVIDENCE}; {A16_BOARD_POLICY_EVIDENCE}"
+    rows.append({
+        "id": "gate_contract:bug_regression", "setting": "bug_regression",
+        "schema": f"core:{bug_gate_path}:{bug_gate_methods['bug_regression_gate_applies']}",
+        "baseline_contract": json.dumps({
+            "entity": "Bug", "scope": "board", "stage": "execution advances",
+            "board_settings": {row["setting"]: json.loads(row["baseline_contract"])["default"] for row in bug_gate_settings},
+            "blocker": "missing_regression_test_task",
+        }, sort_keys=True),
+        "ui_references": json.dumps([f"{ui_path}#BoardSettingsForm"]),
+        "service_reference_candidates": json.dumps([
+            f"core:{bug_gate_path}:{bug_gate_methods[method]}"
+            for method in ("bug_regression_gate_applies", "bug_regression_evidence_block")
+        ]),
+        "test_reference_candidates": json.dumps(sorted({
+            ref for row in bug_gate_settings for ref in json.loads(row["test_reference_candidates"])
+        })),
+        "disposition": "MODIFY", "authority": BUG_REGRESSION_BOARD_AUTHORITY,
+        "resulting_rule": "Apply the configured Board minimum severity on execution advances, with direct regression scenarios or linked Test evidence.",
+        "test_evidence": "; ".join((BUG_REGRESSION_SEVERITY_EVIDENCE, BUG_REGRESSION_SETTINGS_EVIDENCE,
+                                    A16_BOARD_POLICY_EVIDENCE)),
+    })
     rows.extend(spec_planning_gate_rows(snapshots / "okto-pulse-core", board_rows))
     rows.extend(code_traceability_gate_rows(snapshots / "okto-pulse-core", board_rows))
     for row in rows:
+        if row["id"] == "board_setting:require_full_context_for_critical_actions":
+            row["test_evidence"] += f"; {CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE}"
+        if row["id"] == "board_setting:code_traceability.receipt_content":
+            row["test_evidence"] += f"; {RECEIPT_CONTENT_PAIRED_EVIDENCE}"
         if row["id"] == "gate_contract:spec_validation":
             row.update(disposition="MODIFY", authority="M03/M04/M08/R01/K06/A16",
                        resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured. Identify the Board policy when technical validation is disabled.")
@@ -4812,6 +5523,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:analytics.version", "board_setting:analytics.flow_health",
         )):
             row["test_evidence"] += "; inventory/r5-flow-health-policy-verification.json"
+        if row["id"] == "board_setting:analytics.flow_health":
+            row["test_evidence"] += f"; {COMPACT_BOARD_SETTINGS_EVIDENCE}"
         if row["id"] in {
             "gate_contract:spec_validation", "gate_contract:resource_gate", "gate_contract:spec_planning_code_evidence",
             "board_setting:require_spec_validation", "board_setting:require_spec_resource_task_coverage",
@@ -4819,8 +5532,45 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:skip_code_evidence_coverage_global",
         }:
             row["test_evidence"] += f"; {INSTALLED_PLANNING_GATES_EVIDENCE}"
+        if row["id"] in {
+            "board_setting:skip_code_evidence_coverage_global", "gate_contract:spec_planning_code_evidence",
+            "gate_contract:code_traceability_spec_evidence_disposition",
+        }:
+            row["test_evidence"] += f"; {CODE_EVIDENCE_SKIP_RESTART}"
+        if row["id"] in {
+            "board_setting:require_spec_validation", "gate_contract:spec_validation", "gate_contract:spec_checklist",
+        }:
+            row["test_evidence"] += "; inventory/r5-native-spec-validation-policy-verification.json"
+        if row["id"] in {"board_setting:require_spec_validation", "gate_contract:spec_planning_requirement_lint"}:
+            row["test_evidence"] += f"; {REQUIREMENT_LINT_RESTART}"
+        if row["id"] in {
+            "board_setting:require_spec_validation", "board_setting:lint_languages",
+            "gate_contract:spec_planning_requirement_lint",
+        }:
+            row["test_evidence"] += f"; {REQUIREMENT_LINT_CONTROLS}"
+        if row["id"] in {f"board_setting:code_traceability.{field}" for field in REFINEMENT_RECEIPT_FIELDS}:
+            row["test_evidence"] += f"; {REFINEMENT_RECEIPT_POLICY}"
+        if row["id"] == "gate_contract:spec_planning_requirement_lint":
+            row["resulting_rule"] += " Name the effective Board policy in the Lite Off diagnostic."
+        if row["id"] == "gate_contract:spec_validation":
+            row["test_evidence"] += "; inventory/r5-spec-validation-race-and-replay-verification.json"
+        if row["id"] in {
+            "board_setting:skip_decisions_coverage_global", "gate_contract:spec_planning_decision_verification",
+        }:
+            row["test_evidence"] += "; inventory/r5-current-decision-planning-policy-verification.json"
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
+    rows.extend(operational_gate_rows(
+        lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(),
+        lambda path: (snapshots / "okto-pulse" / path).read_bytes(),
+        board_rows,
+    ))
+    pinned_source = snapshots / "okto-pulse-core" / "src" / "okto_pulse"
+    registry_source = (pinned_source / REGISTRY_SOURCE).read_bytes()
+    _, pinned_edges = read_registry(registry_source, (pinned_source / ENUM_SOURCE).read_bytes())
+    tests = {row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")}
+    rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows, tests,
+                                    pinned_source=lambda path: (snapshots / "okto-pulse-core" / path).read_bytes()))
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 
@@ -4857,10 +5607,16 @@ def bind_api_clients(routes: list[dict]) -> None:
         clients[(row["method"], route_key(row["route"]))].append(
             f'{row["path"]}:{row["line"]}#{row["owner"]}'
         )
+    tagged = read_json(INVENTORY / "r5-frontend-rest-consumer-bindings.json")["editions"]["tagged"]
+    if tagged["source_commit"] != BASELINES["community"][1]:
+        raise ValueError("Frontend REST bindings use a different tagged Community tree")
+    confirmed_consumers = frontend_consumers_by_operation(tagged["ui_route_dependencies"])
     for route in routes:
         route["frontend_callsite_candidates"] = json.dumps(
             clients.get((route["method"], route_key(route["route"])), []),
         )
+        operation = f'{route["method"]}:{route["openapi_path"]}'
+        route["confirmed_frontend_declarations"] = json.dumps(confirmed_consumers.get(operation, []))
 
 
 # Apply the reviewed delta to each affected surface. A file can carry
@@ -4886,6 +5642,145 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "domain:community:src/okto_pulse/community/api/analytics_transport.py#CoverageObligationDTO": (
+        "M10/K17", "Expose the two optional native Decision verification fields in canonical coverage.",
+    ),
+    "domain:community:src/okto_pulse/community/api/bug_cognitive_closure.py#BugCognitiveClosureEvaluateRequest": (
+        "M02/M11/R08/K17", "Accept nullable evidence before native cognitive closeout validation.",
+    ),
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#GuidelineRevisionPatchRequest": (
+        "A1-13", "Close Guideline revision authoring to custom metric definitions and retain the validated content edits.",
+    ),
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#PreviewGuidelineImpactRequest": (
+        "A1-13", "Use inherited metric thresholds in impact previews without accepting new overrides.",
+    ),
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#RetireGuidelineRequest": (
+        "M02/R08/A1-12", "Accept an omitted retirement identity and use the original deterministic identity.",
+    ),
+    "domain:community:src/okto_pulse/community/api/quality_assessments.py#RequirementLintAssessmentInput": (
+        "M02/K17", "Accept the optional native evaluated rule count with its strict lower bound.",
+    ),
+    "domain:community:src/okto_pulse/community/api/specs.py#SpecDependencyRecordResponse": (
+        "M02/R08/K15/K17", "Return the six optional native create and remove audit snapshot fields.",
+    ),
+    "domain:community:src/okto_pulse/community/api/specs.py#ScenarioEvidenceExecutionRequest": SCENARIO_REPLAY_DELTA,
+    "domain:community:src/okto_pulse/community/config.py#CommunitySettings": (
+        "M01/M12", "Resolve the separate Lite home by default and retain the legacy KG path sentinel.",
+    ),
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_spec_structure": (
+        "M01/K17/A03",
+        "Check the seeded Spec by identity while preserving the native list payload and edition assertions.",
+    ),
+    "files:community:tests/test_application_persistence_adapter.py": (
+        "M08/K15/A16/A47",
+        "Verify equivalent SQLite Board settings JSON and reject a real change while acquiring the write fence.",
+    ),
+    **dict.fromkeys((
+        "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings",
+        "api_routes:community:POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore",
+    ), (
+        "M08/K06/K15/A16",
+        "Preserve preexisting legacy lifecycle settings when saving or restoring Flow Health. "
+        "Accept equivalent SQLite settings JSON and reject a changed snapshot or stale policy revision.",
+    )),
+    **dict.fromkeys((
+        "files:core:tests/test_flow_health_settings.py",
+        "test_baseline:core:tests/test_flow_health_settings.py#test_board_service_write_fences_the_full_settings_document",
+    ), (
+        "K06/K15/A16",
+        "Verify that the revisioned Flow Health save preserves stored legacy lifecycle settings.",
+    )),
+    **dict.fromkeys((
+        "api_routes:community:POST:/api/v1/boards/{board_id}/specs",
+        "api_routes:community:PATCH:/api/v1/specs/{spec_id}",
+    ), (
+        "M02/K15/K17/A46",
+        "Return a typed HTTP 409 for a duplicate scenario identity. Preserve the accepted request and response contracts.",
+    )),
+    **dict.fromkeys((
+        "api_routes:community:GET:/api/v1/boards",
+        "api_routes:community:GET:/api/v1/boards/{board_id}",
+        "api_routes:community:POST:/api/v1/boards",
+    ), (
+        "M03/M08/R02/K06/A15",
+        "Apply the Lite defaults for same-agent answering and advisory reviewer separation. Preserve typed Board Settings, "
+        "explicit stored values and existing list, read and write contracts.",
+    )),
+    "api_routes:community:PATCH:/api/v1/boards/{board_id}": (
+        "M03/M08/R02/K06/A15",
+        "Apply Lite Board defaults and preserve stored cognitive and decomposition policy, including the legacy qualitative threshold, "
+        "across typed settings edits.",
+    ),
+    "api_routes:community:GET:/api/v1/boards/{board_id}/lineage": (
+        "M07/K03/A10/A55",
+        "Add the explicitly saved corrects relation to lineage. Preserve precedes, the existing relation types and the response envelope.",
+    ),
+    **{
+        f"api_routes:community:{operation}": EVIDENCE_ERROR_REST_DELTA
+        for operation in (
+            DELIVERY_REST_ROUTES["get_decision_reviews"],
+            DELIVERY_REST_ROUTES["record_decision_reviews"],
+            f"POST:{DELIVERY_SPEC_PATH}/delivery-evidence",
+        )
+    },
+    f"api_routes:community:{DELIVERY_REST_ROUTES['get_delivery_evidence']}": (
+        EVIDENCE_ERROR_REST_DELTA[0],
+        f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_READINESS_RETRY_GUIDANCE} {DELIVERY_RESUME_REST_GUIDANCE} "
+        + DELIVERY_READINESS_REST_ACTIONS[1],
+    ),
+    **{
+        f"gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#{symbol}": DELIVERY_READINESS_REST_ACTIONS
+        for symbol in ("DeliveryReadinessService.read_persisted_detail", "PreparedDeliveryReadiness.__init__",
+                       "PreparedDeliveryReadiness._fit")
+    },
+    **{
+        f"test_baseline:community:tests/test_delivery_readiness_surfaces.py#{symbol}": DELIVERY_READINESS_REST_ACTIONS
+        for symbol in ("test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls",
+                       "test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snapshot")
+    },
+    "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache": (
+        "M02/R08/K17", "Follow the REST history links and compare the resume facts with the retained native transport.",
+    ),
+    "test_baseline:community:tests/test_delivery_resume_limits.py#test_multibyte_manifest_is_capped_without_skipping_progress_cursor": (
+        "M02/R08/K15/K17", "Check the original multibyte response cap and cursor after transport projection.",
+    ),
+    "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_related_signed_tests_respect_split_contributions_and_inherited_rule": (
+        "M02/R08/K17", "Preserve the linked Test Card identity in the public REST ledger action.",
+    ),
+    **{
+        f"api_routes:community:{operation}": ("M02/R08/K17", DELIVERY_READINESS_RETRY_GUIDANCE)
+        for operation in (
+            DELIVERY_REST_ROUTES["get_delivery_readiness_summary"],
+            DELIVERY_REST_ROUTES["get_persisted_delivery_readiness"],
+            DELIVERY_REST_ROUTES["requeue_persisted_delivery_readiness"],
+            f"GET:{DELIVERY_SPEC_PATH}/delivery-summary",
+            f"POST:{DELIVERY_SPEC_PATH}/delivery-readiness-projection/requeue",
+        )
+    },
+    **{
+        f"gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#{handler}": (
+            "M02/R08/K17", DELIVERY_READINESS_RETRY_GUIDANCE,
+        )
+        for handler in ("get_delivery_readiness_summary", "get_persisted_delivery_readiness",
+                        "requeue_persisted_delivery_readiness")
+    },
+    f"api_routes:community:{DELIVERY_REST_ROUTES['record_delivery_evidence']}": (
+        EVIDENCE_ERROR_REST_DELTA[0], f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE}",
+    ),
+    "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error": (
+        "M02/R08/K17", "Verify REST closeout readiness reads and the original native error envelope.",
+    ),
+    "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate": (
+        "M02/R08/K17", "Verify the REST Card recovery action and atomic rollback after a rejected report.",
+    ),
+    "ui_components:community:frontend/src/App.tsx#App::154": FILE_DELTAS["community", "frontend/src/App.tsx"],
+    "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": (
+        "M08/K06/A1-07/A16", "Type both retained Bug regression settings so the Board and template forms can edit them.",
+    ),
+    "files:community:frontend/src/types/index.ts": (
+        f"{SPEC_VALIDATION_DELTA[0]}/K06/A1-07/A16",
+        f"{SPEC_VALIDATION_DELTA[1]} Type both native Bug regression settings for the shared Board form.",
+    ),
     "test_baseline:community:tests/test_release_artifact_gate.py#test_fresh_wheels_install_and_serve_from_isolated_venv": ("M01/M02/R07/R08", "Qualify one Lite wheel with native manifests, installed provenance, the retained runtime matrix and the exact public catalog. Keep the historical paired release contract."),
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph": ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
@@ -4960,6 +5855,7 @@ REVIEWED_SURFACE_DELTAS = {
         "M02/M11/R08", "Resolve an empty generation selector as the native implicit generation while preserving explicit filters and Board scope.",
     ),
     **dict.fromkeys((
+        "domain:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog",
         "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec",
         "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.propagate_effective_resources_to_spec",
         "gate_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py#propagate_effective_resources_to_spec",
@@ -4971,6 +5867,24 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._diagrams_for_validation": (
         "A1-10", "Keep the structured topology loader for legacy diagrams and use the separate Mermaid text contract.",
+    ),
+    "domain:core:src/okto_pulse/core/services/architecture.py#ArchitecturePropagationEligibilityPolicy": (
+        "A1-10", "Run the existing critique outside the event loop during propagation revalidation.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/operational_rest.py#EvaluateBugCognitiveClosureByBugIdCommand": (
+        KG_BUG_COGNITIVE_DELTA[0], KG_BUG_COGNITIVE_DELTA[1],
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#PreviewGuidelineImpactCommand": (
+        "A1-13", "Accept omitted threshold overrides for the preview that inherits the active revision's legacy thresholds.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#AdoptGuidelineRevisionCommand": (
+        "A1-13", "Allow adoption to request preservation of the active legacy thresholds, with the original default for existing callers.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py#RemoveSpecDependencyCommand": (
+        "M02/K15/K17", "Accept the edge's target Spec for Lite callers while keeping the original dependency identity accepted.",
+    ),
+    "domain:core:src/okto_pulse/core/services/board_governance.py#BoardGovernanceSettings": (
+        "M01/M03/R02", "Share the previously declared settings record with the application layer, retain the service import and resolve repeat Q&A authorship.",
     ),
     **dict.fromkeys((
         "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate",
@@ -5050,16 +5964,20 @@ REVIEWED_SURFACE_DELTAS = {
     )),
     "files:core:tests/test_spec_planning_readiness.py": (
         "M03/M08/R01/K06/A16/A1-06",
-        "Check readiness, coverage policy explanations and retained Code Evidence integrity. Verify that clearing the Board-wide Task-link override restores the native blocker.",
+        "Check readiness, effective decomposition exceptions, coverage policy explanations and retained Code Evidence integrity. "
+        "Verify that clearing the Board-wide Task-link override restores the native blocker.",
     ),
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": (
         "K06/A16/A1-06", "Verify the projected policy reason only after the native Code Evidence projection passes integrity checks.",
+    ),
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_exception_count_counts_shared_skip_once_and_not_board_configuration": (
+        "K06/A16/A1-06", "Check that a Board-wide bypass masks the matching Spec exception until the policy is restored.",
     ),
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_active_api_contract_still_requires_a_task_and_names_public_tool": (
         "M02/R08/A1-06", "Keep the API contract coverage blocker and confirm that it names the Lite Task link operation.",
     ),
     "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": (
-        "K06/A16/A1-06", TASK_LINK_PLANNING_DELTA[1],
+        "M08/K06/A16/A1-06", SPEC_PLANNING_READINESS_DELTA[1],
     ),
     "domain:core:src/okto_pulse/core/domain/spec_dependency.py#transition_starts_spec_execution": (
         "M03/M08/K05", "Treat direct Review starts and Done reopens as execution starts for the native dependency fence.",
@@ -5068,7 +5986,7 @@ REVIEWED_SURFACE_DELTAS = {
         "M03/M08/R01", "Return Review for an unpromoted validation result while preserving the Approved and Validated status values.",
     ),
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationUseCase.execute": (
-        "M02/K15", "Let the Lite transition writer commit validation and its replay outcome together. Preserve the default native commit.",
+        "M02/K15", "Let the Lite transition writer commit validation and its replay outcome together. Preserve the default native commit and share the current receipt read requirements.",
     ),
     "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#build_spec_validation_summary": (
         "M03/M08/R01", "Project Review as eligible for conclusion after the native prerequisites pass. Keep conclusion authorization explicit.",
@@ -5088,8 +6006,11 @@ REVIEWED_SURFACE_DELTAS = {
         "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle",
         "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_lifecycle_plan",
     ), (
-        "M03/M08/R01/A1-06", "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+        "M03/M08/R01/A1-06", "Freeze Guidelines scope at Refinement and Spec Review admission. Freeze native lint and Checklist at Spec Review with the same edition and version fences.",
     )),
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#require_policy_assessment_lifecycle": (
+        "M03/M08/R01/A1-06", "Admit version- and edition-fenced semantic guideline assessments on the authorized Refinement and Spec Review paths.",
+    ),
     "domain:core:src/okto_pulse/core/domain/permissions.py#_VALIDATOR_TRANSITION_GRANTS@902": (
         "M03/M08/R01/R04", "Add Review to Validated to the retained Validator profile for the new native validation entry state.",
     ),
@@ -5133,6 +6054,9 @@ REVIEWED_SURFACE_DELTAS = {
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.has": (
         "M02/M14", "Honor the caller's native permission predicate when projecting planning and validation fields.",
     ),
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess": (
+        "M02/M14", "Honor the caller's native permission predicate when projecting planning and validation fields.",
+    ),
     "domain:core:src/okto_pulse/core/services/story_permissions.py#status_value": (
         "M01",
         "Move the status serializer to Core domain and retain the original service import.",
@@ -5165,8 +6089,9 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/R07", "Build the original graph audit path labels from the package root in _scan_targets.",
     ),
     "api_routes:community:POST:/api/v1/cards/{card_id}/move": (
-        "M08/A1-07",
-        "Return the native Code Traceability conflict envelope with the gate reason and remediation.",
+        "M08/A1-07/M02/R08/K17",
+        "Return the native Code Traceability conflict envelope with the gate reason and remediation. "
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE,
     ),
     "architecture:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py": (
         "M01",
@@ -5404,6 +6329,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.",
     ),
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_5cdbfe80_port_imports_in_isolation": (
+        "M01/K17/A03",
+        "Use the relocated Core import root for the subprocess and retain the forbidden-import assertions.",
+    ),
     "files:core:tests/test_r08c_facade_migration.py": (
         "M01/M14/K17",
         "Verify credential references remain inside the tagged shim and the approved public composition hooks.",
@@ -5517,15 +6446,28 @@ REVIEWED_SURFACE_DELTAS = {
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move": (
         "M08/A1-06", "Project native Resource and Code Traceability gate rejections as typed conflicts during Refinement transitions.",
     ),
-    **dict.fromkeys((
-        "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
-        "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
-    ), (
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/validation": (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",
+    ),
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/move": (
+        f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
+        f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer. "
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE
+        + " Direct pending Code Evidence to the retained Matrix and the scoped REST link or disposition actions.",
+    ),
+    **dict.fromkeys(REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS, (
+        REQUIREMENT_LINT_ADMISSION_AUTHORITY,
+        "Resolve Requirement Lint preflight during Review or Approved with the native subject and edition.",
     )),
+    SPEC_VALIDATION_CYCLE_ROUTE: (
+        REQUIREMENT_LINT_ADMISSION_AUTHORITY,
+        "Expose the native Spec validation cycle state and available actions in Review as well as Approved.",
+    ),
     **dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS, (
-        "M02/K17", "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
+        f"{REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY}/{REQUIREMENT_LINT_ADMISSION_AUTHORITY}",
+        "Accept Requirement Lint during Review or Approved while retaining the native submission fence "
+        "and optional legacy evaluated rule count.",
     )),
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": (
         "M01/M02/M11/R08/K17",
@@ -5596,6 +6538,12 @@ PACKAGE_RELOCATION_JUSTIFICATION = "Relocate the package and resolve names. Pres
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
+    if entry["id"] == "domain:community:src/okto_pulse/community/api/policy_governance.py#GuidelineMetricRequest":
+        entry.update(
+            disposition="REMOVE", authority="A1-13",
+            justification="Remove the DTO for authoring new custom metrics and retain persisted metric response types.",
+        )
+        return
     if delta := (
         REVIEWED_SURFACE_DELTAS.get(entry["id"])
         or GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"])
@@ -5647,11 +6595,21 @@ def apply_source_delta(entry: dict) -> None:
         if path == "src/okto_pulse/core/services/main.py" and entry["id"].startswith("files:"):
             entry["authority"] += "/A16"
             entry["justification"] += f" {LINK_GUIDANCE_DELTA}"
+        if path == "src/okto_pulse/core/services/main.py" and entry["id"].startswith(("files:", "architecture:")):
+            entry["justification"] += " Keep stored lifecycle settings across revisioned Flow Health writes."
+        if path == "src/okto_pulse/community/api/code_traceability.py" and entry["id"].startswith(("files:", "architecture:")):
+            entry["authority"] += "/R08/K17"
+            entry["justification"] += (
+                f" {EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE} {DELIVERY_READINESS_RETRY_GUIDANCE}"
+                f" {DELIVERY_RESUME_REST_GUIDANCE}"
+                f" {DELIVERY_READINESS_REST_ACTIONS[1]}"
+            )
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
-            entry["authority"] += "/M14/K12/K15"
+            entry["authority"] += "/M14/K12/K15/A46"
             entry["justification"] += (
                 f" {SCENARIO_REPLAY_DELTA[1]} "
-                "Bind Project structure collection operations to their native receipts and expose per-ID removal for an assigned agent."
+                "Bind Project structure collection operations to their native receipts and expose per-ID removal for an assigned agent. "
+                "Project native duplicate scenario identities as a typed HTTP conflict."
             )
     elif moved and entry["id"].startswith(("files:", "architecture:")):
         entry.update(
@@ -5667,7 +6625,7 @@ def build_matrix(
     groups = (
         (routes, "community", lambda row: "KEEP", lambda row: "DEFAULT KEEP",
          "Preserve the HTTP operation and its original consumers."),
-        (read_csv(inventory / "ui_components.csv"), "community", lambda row: row["disposition"],
+        (read_csv(inventory / "ui_components.csv"), "community", lambda row: "KEEP",
          lambda row: "DEFAULT KEEP", "Preserve the Community UI surface."),
         (tools, "core", lambda row: "REMOVE" if row["destination"] == "FORMAL_REMOVAL" else "MODIFY",
          lambda row: row["authority"], "Apply the approved change to MCP exposure."),
@@ -5762,6 +6720,8 @@ def build_matrix(
             "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": "",
             "disposition": "MODIFY", "authority": authority, "justification": justification,
         })
+    matrix.extend(sqlite_matrix_rows(inventory))
+    matrix.extend(grafx_matrix_rows(inventory))
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")
@@ -5770,13 +6730,47 @@ def build_matrix(
     return sorted(matrix, key=lambda row: row["id"])
 
 
+def ui_inventory_classification(entry: dict) -> dict[str, str]:
+    return {
+        "disposition": entry["disposition"],
+        "justification": "DEFAULT KEEP" if entry["disposition"] == "KEEP" else entry["justification"],
+    }
+
+
+def write_ui_classifications(path: Path, matrix: dict[str, dict]) -> None:
+    components = read_csv(path)
+    fields = list(components[0])
+    for component in components:
+        component.update(ui_inventory_classification(matrix[component["id"]]))
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        stream.write(",".join(fields) + "\n")
+        csv.DictWriter(stream, fields, lineterminator="\n", quoting=csv.QUOTE_ALL).writerows(components)
+
+
+def write_domain_classifications(path: Path, matrix: dict[str, dict]) -> None:
+    declarations = read_csv(path)
+    for declaration in declarations:
+        declaration["disposition"] = matrix[declaration["id"]]["disposition"]
+    write_csv(path, " ".join(declarations[0]), declarations)
+
+
 def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict]) -> None:
     order = build_matrix(INVENTORY, routes, tools, settings, resources)
     write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(order[0]), order)
-    dispositions = {row["id"]: row["disposition"] for row in order}
+    matrix = {row["id"]: row for row in order}
+    handlers = read_json(ROOT / REST_HANDLER_BINDINGS)
+    if handlers["baseline_commit"] != BASELINES["community"][1] or handlers["routes"].keys() != {
+        route["id"] for route in routes if route["repository"] == "community"
+    }:
+        raise ValueError("REST handler bindings do not match the tagged application routes")
+    transitions = rest_transition_bindings(read_json(ROOT / SDLC_TRANSITION_CENSUS))
     for route in routes:
-        route["disposition"] = dispositions[route["id"]]
+        route["disposition"] = matrix[route["id"]]["disposition"]
+        route.update(handler_inventory_fields(route["id"], handlers))
+        route["sdlc_registry_binding"] = json.dumps(transitions.get(route["id"]))
     write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
+    write_ui_classifications(INVENTORY / "ui_components.csv", matrix)
+    write_domain_classifications(INVENTORY / "domain.csv", matrix)
 
     coverage_path = INVENTORY / "feature-preservation-coverage.json"
     recorded = read_json(coverage_path)["surfaces"] if coverage_path.is_file() else {}
@@ -5803,6 +6797,10 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             evidence.append(SOURCE_PROOFS)
         if identity in declaration_links:
             evidence.append(DECLARATION_RESULTS)
+        if identity.startswith(SQLITE_SCHEMA_PREFIX):
+            evidence.extend((SQLITE_SCHEMA_OBJECTS, SQLITE_SCHEMA_REPORT))
+        if identity.startswith(GRAFX_SCHEMA_PREFIX):
+            evidence.extend((GRAFX_SCHEMA_OBJECTS, GRAFX_SCHEMA_REPORT))
         evidence = list(dict.fromkeys([*evidence, *addendum_evidence.get(identity, ()), *gate_evidence.get(identity, ())]))
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {

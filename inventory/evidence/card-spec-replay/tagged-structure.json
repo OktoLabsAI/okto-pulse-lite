@@ -1,0 +1,641 @@
+{
+  "cases": {
+    "structure.work": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "id": "19730fcf-fb16-4b34-9f5a-1e8d7be06511",
+        "name": "REST structure work main",
+        "description": null,
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "enforce",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "default_config_snapshot": null,
+        "created_at": "2026-11-30T04:43:07",
+        "updated_at": "2026-11-30T04:43:07",
+        "cards": [],
+        "agents": [],
+        "counts": null
+      }
+    },
+    "structure.foreign": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "id": "29ac17d0-ea27-4114-b756-22774229256c",
+        "name": "REST structure foreign main",
+        "description": null,
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": false,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "enforce",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "default_config_snapshot": null,
+        "created_at": "2026-11-30T04:43:29",
+        "updated_at": "2026-11-30T04:43:29",
+        "cards": [],
+        "agents": [],
+        "counts": null
+      }
+    },
+    "structure.spec": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "missing_link_context": null,
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "19730fcf-fb16-4b34-9f5a-1e8d7be06511",
+          "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+        "board_id": "19730fcf-fb16-4b34-9f5a-1e8d7be06511",
+        "title": "Fixture Spec",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": null,
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:43:48",
+        "updated_at": "2026-11-30T04:43:48",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "773fe73d7c1401e030583c54f53d553246a68c76d0de788827b3a5d103cd1565",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "c6aa293d778d1a1076c96299cf0f878d26e2b23adcd5c3c9bbd5c8341d9cdb8b",
+        "scenario_snapshot": "f5c8d77c33397f6ef80c941adcf1c798a92c36e9ceea61d4fe0a7059233e8d56"
+      }
+    },
+    "structure.structure-card": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "19730fcf-fb16-4b34-9f5a-1e8d7be06511",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca",
+          "priority": "none",
+          "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+          "status": "not_started",
+          "title": "Fixture structure-card"
+        },
+        "operation_id": "kbop_ef186bf1b1ee4e30b57eb68ac6418b29",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "structure.structure.empty": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "body": {
+        "contract_version": "project-structure/v1",
+        "state": "not_authored",
+        "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+        "spec_version": 1,
+        "authored": false,
+        "structure_revision": 0,
+        "digest": null,
+        "nodes": []
+      }
+    },
+    "structure.structure.batch": {
+      "method": "PATCH",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "body": {
+        "replayed": false,
+        "spec_version": 2,
+        "structure_revision": 1,
+        "affected_node_ids": [
+          "psn_source",
+          "psn_entry"
+        ],
+        "nodes": [
+          {
+            "id": "psn_source",
+            "parent_id": null,
+            "position": 0,
+            "kind": "folder",
+            "name": "src",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [],
+            "test_references": [],
+            "evidence_ids": []
+          },
+          {
+            "id": "psn_entry",
+            "parent_id": "psn_source",
+            "position": 0,
+            "kind": "file",
+            "name": "app.py",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [
+              {
+                "task_id": "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca",
+                "role": "read",
+                "classification_at_link": "as_is"
+              }
+            ],
+            "test_references": [],
+            "evidence_ids": []
+          }
+        ]
+      }
+    },
+    "structure.structure.replay": {
+      "method": "PATCH",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "body": {
+        "replayed": true,
+        "spec_version": 2,
+        "structure_revision": 1,
+        "affected_node_ids": [
+          "psn_source",
+          "psn_entry"
+        ],
+        "nodes": [
+          {
+            "id": "psn_source",
+            "parent_id": null,
+            "position": 0,
+            "kind": "folder",
+            "name": "src",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [],
+            "test_references": [],
+            "evidence_ids": []
+          },
+          {
+            "id": "psn_entry",
+            "parent_id": "psn_source",
+            "position": 0,
+            "kind": "file",
+            "name": "app.py",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [
+              {
+                "task_id": "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca",
+                "role": "read",
+                "classification_at_link": "as_is"
+              }
+            ],
+            "test_references": [],
+            "evidence_ids": []
+          }
+        ]
+      }
+    },
+    "structure.structure.stale": {
+      "method": "PATCH",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 409,
+      "body": {
+        "detail": {
+          "error": "version_conflict",
+          "message": "Expected spec version 1, found 2."
+        }
+      }
+    },
+    "structure.structure.spec": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "body": {
+        "contract_version": "project-structure/v1",
+        "state": "authored",
+        "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+        "spec_version": 2,
+        "authored": true,
+        "structure_revision": 1,
+        "digest": "2af1f36a77e1297ac37ce2f0a75f03c181dd8d274879c3a959060611d6ed41b2",
+        "nodes": [
+          {
+            "id": "psn_source",
+            "parent_id": null,
+            "position": 0,
+            "kind": "folder",
+            "name": "src",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [],
+            "test_references": [],
+            "evidence_ids": []
+          },
+          {
+            "id": "psn_entry",
+            "parent_id": "psn_source",
+            "position": 0,
+            "kind": "file",
+            "name": "app.py",
+            "note": "",
+            "classification": "as_is",
+            "state": "existing",
+            "interpretation_limit": null,
+            "status": "active",
+            "task_references": [
+              {
+                "task_id": "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca",
+                "role": "read",
+                "classification_at_link": "as_is"
+              }
+            ],
+            "test_references": [],
+            "evidence_ids": []
+          }
+        ]
+      }
+    },
+    "structure.structure.card": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "status": 200,
+      "body": {
+        "contract_version": "project-structure/v1",
+        "state": "projected",
+        "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+        "spec_version": 2,
+        "authored": true,
+        "structure_revision": 1,
+        "digest": "2af1f36a77e1297ac37ce2f0a75f03c181dd8d274879c3a959060611d6ed41b2",
+        "reference_type": "task",
+        "reference_id": "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca",
+        "nodes": [
+          {
+            "node": {
+              "id": "psn_source",
+              "parent_id": null,
+              "position": 0,
+              "kind": "folder",
+              "name": "src",
+              "note": "",
+              "classification": "as_is",
+              "state": "existing",
+              "interpretation_limit": null,
+              "status": "active",
+              "task_references": [],
+              "test_references": [],
+              "evidence_ids": []
+            },
+            "depth": 1,
+            "direct": false,
+            "context_only": true,
+            "reference_role": null
+          },
+          {
+            "node": {
+              "id": "psn_entry",
+              "parent_id": "psn_source",
+              "position": 0,
+              "kind": "file",
+              "name": "app.py",
+              "note": "",
+              "classification": "as_is",
+              "state": "existing",
+              "interpretation_limit": null,
+              "status": "active",
+              "task_references": [
+                {
+                  "task_id": "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca",
+                  "role": "read",
+                  "classification_at_link": "as_is"
+                }
+              ],
+              "test_references": [],
+              "evidence_ids": []
+            },
+            "depth": 2,
+            "direct": true,
+            "context_only": false,
+            "reference_role": "read"
+          }
+        ],
+        "affected_references": []
+      }
+    },
+    "structure.structure.card_foreign": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "status": 404,
+      "body": {
+        "detail": {
+          "error": "card_not_found",
+          "message": "Card or linked Spec not found."
+        }
+      }
+    },
+    "structure.validation.history_empty": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}/validations",
+      "status": 200,
+      "body": {
+        "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+        "current_validation_id": null,
+        "current_edition": 1,
+        "current_validation": null,
+        "previous_count": 0,
+        "total": 0,
+        "limit": 50,
+        "offset": 0,
+        "lifecycle_state": "all",
+        "has_more": false,
+        "validations": []
+      }
+    },
+    "structure.validation.current_pending": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}/validations/current",
+      "status": 200,
+      "body": {
+        "spec_id": "75be41d6-bbe3-4426-8d14-5129844bbc5e",
+        "edition": 1,
+        "lifecycle_state": "pending",
+        "current_validation": null,
+        "previous_count": 0
+      }
+    },
+    "structure.validation.bad_filter": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}/validations",
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "literal_error",
+            "loc": [
+              "query",
+              "lifecycle_state"
+            ],
+            "msg": "Input should be 'all', 'current' or 'previous'",
+            "input": "unsupported",
+            "ctx": {
+              "expected": "'all', 'current' or 'previous'"
+            }
+          }
+        ]
+      }
+    },
+    "structure.validation.missing_current": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}/validations/current",
+      "status": 404,
+      "body": {
+        "detail": "Spec not found"
+      }
+    }
+  },
+  "ids": {
+    "19730fcf-fb16-4b34-9f5a-1e8d7be06511": "structure:work",
+    "29ac17d0-ea27-4114-b756-22774229256c": "structure:foreign",
+    "75be41d6-bbe3-4426-8d14-5129844bbc5e": "structure:spec",
+    "a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca": "structure:structure-card"
+  },
+  "readbacks": {
+    "structure.structure.spec": [
+      "/boards/19730fcf-fb16-4b34-9f5a-1e8d7be06511/specs/75be41d6-bbe3-4426-8d14-5129844bbc5e/project-structure",
+      "/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      200
+    ],
+    "structure.structure.card": [
+      "/boards/19730fcf-fb16-4b34-9f5a-1e8d7be06511/cards/a4ce6fc1-3614-5fa6-af67-c0eaf4b4aeca/project-structure",
+      "/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      200
+    ],
+    "structure.validation.history_empty": [
+      "/specs/75be41d6-bbe3-4426-8d14-5129844bbc5e/validations",
+      "/api/v1/specs/{spec_id}/validations",
+      200
+    ],
+    "structure.validation.current_pending": [
+      "/specs/75be41d6-bbe3-4426-8d14-5129844bbc5e/validations/current",
+      "/api/v1/specs/{spec_id}/validations/current",
+      200
+    ]
+  },
+  "outcome": "passed"
+}

@@ -1,0 +1,5 @@
+### Error
+locator.press: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog', { name: 'Spec planning editors desktop', exact: true }).getByRole('tab', { name: /^AC(?: \d+)?$/ })[22m
+

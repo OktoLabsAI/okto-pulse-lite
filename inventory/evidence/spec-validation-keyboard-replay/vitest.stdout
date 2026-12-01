@@ -1,0 +1,28 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/spec-validation/source/frontend
+
+ ✓ src/components/specs/__tests__/SpecChecklistPanel.test.tsx (28 tests) 10736ms
+     ✓ contains keyboard focus in the named planning validation dialog and restores its opener  949ms
+     ✓ restores focus to the Spec control when a transition refresh removes the launcher  582ms
+     ✓ preserves a complete draft on external changes and requires review before a fresh execution  628ms
+     ✓ submits exactly the ten ordered template items with required anchors  385ms
+     ✓ blocks an open execution when its permission is revoked  391ms
+     ✓ blocks an open execution when its stage is revoked  399ms
+     ✓ keeps Spec Validation fail-closed until a blocking receipt is current  619ms
+     ✓ submits five justified scores and a metric-tagged pinpoint  980ms
+     ✓ keeps the operation key on retry and replaces it only when the submitted content changes  530ms
+     ✓ includes a separately authored decomposition only when the evaluator opts in with permission  846ms
+     ✓ does not offer a decomposition contribution without its independent permission  595ms
+     ✓ refuses a missing planning basis  655ms
+     ✓ refuses a foreign-board planning basis  597ms
+     ✓ refuses a foreign-spec planning basis  325ms
+     ✓ refreshes the basis only if the draft is clean (dirty=false)  656ms
+     ✓ refreshes the basis only if the draft is clean (dirty=true)  790ms
+ ✓ src/hooks/__tests__/useDialogFocusTrap.test.tsx (2 tests) 432ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  05:25:54
+   Duration  18.27s (transform 406ms, setup 651ms, import 1.07s, tests 11.17s, environment 4.58s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/spec-validation/vitest.xml

@@ -21,6 +21,24 @@ const baseSettings: BoardSettings = {
   max_drift: 30,
 };
 
+describe('BoardSettingsForm — Task Validation threshold labels', () => {
+  it.each([
+    ['Min Confidence', 'min_confidence'],
+    ['Min Completeness', 'min_completeness'],
+    ['Max Drift', 'max_drift'],
+  ])('announces %s and saves its value from the keyboard', (label, setting) => {
+    const onChange = vi.fn();
+    render(<BoardSettingsForm settings={{ ...baseSettings, require_task_validation: true }} onChange={onChange} />);
+    const input = screen.getByRole('spinbutton', { name: label });
+    expect(screen.getByLabelText(label)).toBe(input);
+    input.focus();
+    fireEvent.change(input, { target: { value: '81' } });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ [setting]: 81 });
+  });
+});
+
 describe('BoardSettingsForm — missing reference policy', () => {
   it('defaults to advisory without writing and saves only the human selection', () => {
     const onChange = vi.fn();
@@ -79,6 +97,35 @@ describe('BoardSettingsForm — Bug Learning policy', () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ bug_learning_closeout: 'advisory' });
     rerender(<BoardSettingsForm settings={baseSettings} onChange={onChange} />);
     expect(select).toHaveValue('advisory');
+  });
+});
+
+describe('BoardSettingsForm — Bug regression policy', () => {
+  it('uses the native defaults and sends only the changed setting', () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<BoardSettingsForm settings={baseSettings} onChange={onChange} />);
+    const toggle = screen.getByRole('switch', { name: 'Require Bug regression coverage' });
+    const severity = screen.getByRole('combobox', { name: 'Minimum Bug severity for regression coverage' });
+
+    expect(toggle).toBeChecked();
+    expect(severity).toHaveValue('minor');
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.change(severity, { target: { value: 'major' } });
+    fireEvent.click(toggle);
+    expect(onChange.mock.calls).toEqual([
+      [{ bug_test_gate_min_severity: 'major' }],
+      [{ require_test_task_for_bug: false }],
+    ]);
+
+    rerender(<BoardSettingsForm settings={{ ...baseSettings, require_test_task_for_bug: false, bug_test_gate_min_severity: 'critical' }} onChange={onChange} />);
+    expect(toggle).not.toBeChecked();
+    expect(severity).toBeDisabled();
+    expect(severity).toHaveValue('critical');
+    rerender(<BoardSettingsForm settings={{ ...baseSettings, bug_test_gate_min_severity: 'legacy' }} onChange={onChange} />);
+    expect(severity).toBeEnabled();
+    expect(severity).toHaveValue('minor');
+    expect(onChange).toHaveBeenCalledTimes(2);
   });
 });
 

@@ -1,0 +1,1853 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "All inherited file changes with the exact M02/R08/K17 or M03/M04/M08/R01/A1-06 authority, and the added Lite Readiness action module.",
+  "notes": [
+    "Current source tests cover Review and Approved, the native validation fences, and typed Delivery REST actions. Packaged source hashes verify which runtime modules and documentation are shipped.",
+    "The four inherited REST failures are tracked separately in the current REST qualification gaps."
+  ],
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "counts": {
+    "files": 40,
+    "added_product_files": 1,
+    "packaged_sources": 13,
+    "frontend_passes": 144,
+    "core_passes": 289,
+    "community_passes": 321
+  },
+  "original_junit_sha256": {
+    "frontend": "a7c5de1a633788b6ca776f3065edc2171aa1e29c68aad37ca367d8573e4c61f5",
+    "core": "c69b7dcc48ebf62ffdd1934cae519eb57dbffdcc1377667a3f4d284dc531b8cd",
+    "community": "1e7a7633bf9864285c5169afc8313535f2bbfda7591d1527e7da4a99b1b016ee",
+    "quality-core": "4177a0decffacc2f8043a1f977db236b3492a3b0d3783c437963e1036ed8ad69",
+    "quality-rest": "49af5878f07cb851e63dcd6d7a6dd5fda9b11aee1fd0cfa38e756b8f95ae9dce"
+  },
+  "observations": {
+    "path": "inventory/evidence/delivery-validation-file-deltas/observations.json.gz",
+    "sha256": "61ef30337f282532e615b3abd7926a6c0054faf6cb30f96550ea833794e9c2a9"
+  },
+  "files": {
+    "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {
+      "id": "files:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx",
+      "baseline_blob": "9731ea8a872d9b3eb63b5d00a751fe3ee25f4a93",
+      "candidate_blob": "6799f7e9be2f72a7ccc731d33c0b76e9b9094f18",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+      "normalized_hunks": [
+        [
+          "replace",
+          59,
+          1,
+          59,
+          3
+        ],
+        [
+          "insert",
+          61,
+          0,
+          63,
+          2
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx",
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx"
+      ]
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx": {
+      "id": "files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx",
+      "baseline_blob": "4bd2a16914b0c2c9c3bc4f973a691793d818ab11",
+      "candidate_blob": "899eb75d92724e55bd14ac554e2c0a2e5a168ae5",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+      "normalized_hunks": [
+        [
+          "insert",
+          50,
+          0,
+          50,
+          13
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx"
+      ]
+    },
+    "frontend/src/components/code-traceability/readinessDiagnostic.ts": {
+      "id": "files:community:frontend/src/components/code-traceability/readinessDiagnostic.ts",
+      "baseline_blob": "2a3de0745d207b1e39c69abec89bd5a80583cabf",
+      "candidate_blob": "cc5e78bdf396330beff88f5d11ded9e70e43f9ba",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+      "normalized_hunks": [
+        [
+          "replace",
+          35,
+          1,
+          35,
+          3
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx",
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx"
+      ]
+    },
+    "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
+      "id": "files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+      "baseline_blob": "d330b97a9320e64eebb03e3df90d174d84ed68e7",
+      "candidate_blob": "c401538911b8cf943e5bf8fe68cb1eeb23722d44",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate.",
+      "normalized_hunks": [
+        [
+          "replace",
+          736,
+          1,
+          736,
+          1
+        ],
+        [
+          "replace",
+          743,
+          1,
+          743,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+      ]
+    },
+    "frontend/src/components/specs/SpecValidationPanel.tsx": {
+      "id": "files:community:frontend/src/components/specs/SpecValidationPanel.tsx",
+      "baseline_blob": "70c2f2e3c2d62a9dba998917993ad43ffa30bb21",
+      "candidate_blob": "57910555d6c3a23311d455829f0038b5bfd8b3b5",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          50,
+          0,
+          50,
+          1
+        ],
+        [
+          "replace",
+          182,
+          2,
+          183,
+          2
+        ],
+        [
+          "replace",
+          801,
+          1,
+          802,
+          1
+        ],
+        [
+          "replace",
+          823,
+          1,
+          824,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx",
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
+      "id": "files:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+      "baseline_blob": "6ba611f0d61d3d54caf6d6229260d94fdfb23308",
+      "candidate_blob": "214474728534d359312688007646190097086d89",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          312,
+          0,
+          312,
+          23
+        ],
+        [
+          "replace",
+          1261,
+          1,
+          1284,
+          2
+        ],
+        [
+          "insert",
+          1263,
+          0,
+          1287,
+          3
+        ],
+        [
+          "replace",
+          1267,
+          1,
+          1294,
+          1
+        ],
+        [
+          "replace",
+          1275,
+          2,
+          1302,
+          1
+        ],
+        [
+          "replace",
+          1298,
+          1,
+          1324,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx"
+      ]
+    },
+    "frontend/src/components/specs/specValidationAvailability.ts": {
+      "id": "files:community:frontend/src/components/specs/specValidationAvailability.ts",
+      "baseline_blob": "33c7c82fd0e9d80f79863b6b0d8888a7dea6bf01",
+      "candidate_blob": "e7e7dfcd75dfb3414dc7f0c67d72dbccc6cde86a",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          4,
+          0,
+          4,
+          1
+        ],
+        [
+          "insert",
+          10,
+          0,
+          11,
+          4
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "frontend/src/types/delivery-readiness.ts": {
+      "id": "files:community:frontend/src/types/delivery-readiness.ts",
+      "baseline_blob": "8cb1f7c737e0095166969272ef31f25f239589bd",
+      "candidate_blob": "75e6024e254e04ddf4161cde64694ab1e9b36e1f",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+      "normalized_hunks": [
+        [
+          "replace",
+          83,
+          1,
+          83,
+          2
+        ],
+        [
+          "insert",
+          156,
+          0,
+          157,
+          4
+        ]
+      ],
+      "fresh_test_suites": [
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx",
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+      "baseline_blob": "2ffbd50d74a74394c11156f5ce986e7e7004c6ac",
+      "candidate_blob": "9ab1e3a3bc2cdd176a5df5d0ce44d4c7952af29c",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review.",
+      "normalized_hunks": [
+        [
+          "insert",
+          52,
+          0,
+          52,
+          1
+        ],
+        [
+          "replace",
+          278,
+          1,
+          279,
+          1
+        ],
+        [
+          "insert",
+          293,
+          0,
+          294,
+          4
+        ],
+        [
+          "replace",
+          307,
+          4,
+          312,
+          4
+        ],
+        [
+          "replace",
+          312,
+          1,
+          317,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_validation_lifecycle_gate.py",
+        "tests/test_lite_quality_assessment_transport.py"
+      ]
+    },
+    "src/pulse_lite/adapters/test_evidence.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/test_evidence.py",
+      "baseline_blob": "65d171f26c647dbc6e6d16353b69985f9638fb6d",
+      "candidate_blob": "e595d2c2ed8ac9a8e179485102943dc873b9e5e5",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Describe the existing bounded replay used by both transports.",
+      "normalized_hunks": [
+        [
+          "replace",
+          668,
+          1,
+          668,
+          1
+        ],
+        [
+          "replace",
+          1588,
+          1,
+          1588,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_delivery_report.py",
+        "tests/test_delivery_readiness_surfaces.py",
+        "upstream/core/tests/test_card_scenario_invalidation.py"
+      ]
+    },
+    "src/pulse_lite/api/quality_assessments.py": {
+      "id": "files:community:src/okto_pulse/community/api/quality_assessments.py",
+      "baseline_blob": "da3d9b0c566b6b379b1ee09130185e11124921ae",
+      "candidate_blob": "b6cf6c9c090c8988c33a117b55756a2ce8d00a01",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Accept the evaluated rule count on Requirement Lint writes and the native cursor on optional subject quality pages.",
+      "normalized_hunks": [
+        [
+          "replace",
+          6,
+          1,
+          6,
+          1
+        ],
+        [
+          "insert",
+          55,
+          0,
+          55,
+          1
+        ],
+        [
+          "insert",
+          61,
+          0,
+          62,
+          1
+        ],
+        [
+          "insert",
+          63,
+          0,
+          65,
+          1
+        ],
+        [
+          "insert",
+          152,
+          0,
+          155,
+          1
+        ],
+        [
+          "insert",
+          278,
+          0,
+          282,
+          9
+        ],
+        [
+          "replace",
+          358,
+          9,
+          371,
+          6
+        ],
+        [
+          "insert",
+          368,
+          0,
+          378,
+          1
+        ],
+        [
+          "replace",
+          370,
+          1,
+          381,
+          8
+        ],
+        [
+          "replace",
+          381,
+          11,
+          399,
+          10
+        ],
+        [
+          "insert",
+          671,
+          0,
+          688,
+          1
+        ],
+        [
+          "insert",
+          709,
+          0,
+          727,
+          1
+        ],
+        [
+          "replace",
+          711,
+          2,
+          730,
+          1
+        ],
+        [
+          "insert",
+          731,
+          0,
+          749,
+          1
+        ],
+        [
+          "insert",
+          736,
+          0,
+          755,
+          7
+        ],
+        [
+          "insert",
+          754,
+          0,
+          780,
+          1
+        ],
+        [
+          "replace",
+          758,
+          2,
+          785,
+          1
+        ],
+        [
+          "insert",
+          780,
+          0,
+          806,
+          1
+        ],
+        [
+          "insert",
+          785,
+          0,
+          812,
+          7
+        ],
+        [
+          "insert",
+          814,
+          0,
+          848,
+          1
+        ],
+        [
+          "replace",
+          820,
+          1,
+          855,
+          1
+        ],
+        [
+          "insert",
+          829,
+          0,
+          864,
+          1
+        ],
+        [
+          "insert",
+          838,
+          0,
+          874,
+          1
+        ],
+        [
+          "replace",
+          846,
+          1,
+          883,
+          1
+        ],
+        [
+          "insert",
+          855,
+          0,
+          892,
+          1
+        ],
+        [
+          "delete",
+          899,
+          1,
+          937,
+          0
+        ],
+        [
+          "replace",
+          901,
+          1,
+          938,
+          1
+        ],
+        [
+          "delete",
+          909,
+          1,
+          946,
+          0
+        ],
+        [
+          "replace",
+          911,
+          1,
+          947,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_quality_assessment_routes_contract.py",
+        "tests/test_lite_quality_assessment_transport.py",
+        "tests/test_spec_planning_lint_parity.py"
+      ]
+    },
+    "tests/test_af09_mcp_trace_sink_adapter.py": {
+      "id": "files:community:tests/test_af09_mcp_trace_sink_adapter.py",
+      "baseline_blob": "e91d97380c0d2b8513f8fea831d1e4d0c91ca8d1",
+      "candidate_blob": "a1d4f8d0a98e87317a8c90b8e7f4ff8d5392ae7f",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Check that the Lite serving entry point still forwards its MCP trace sink.",
+      "normalized_hunks": [
+        [
+          "replace",
+          113,
+          1,
+          113,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_af09_mcp_trace_sink_adapter.py"
+      ]
+    },
+    "tests/test_c5_list_routes_pagination.py": {
+      "id": "files:community:tests/test_c5_list_routes_pagination.py",
+      "baseline_blob": "b84760ca8e4afd67c2a32a6eaadf11a9c075bc3a",
+      "candidate_blob": "9d9523df432ded85946656f428055e8939a95cd0",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Compare the Lite Story page to the native REST order, search and Board scope.",
+      "normalized_hunks": [
+        [
+          "insert",
+          32,
+          0,
+          32,
+          2
+        ],
+        [
+          "insert",
+          353,
+          0,
+          355,
+          23
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_c5_list_routes_pagination.py"
+      ]
+    },
+    "tests/test_delivery_progress_read.py": {
+      "id": "files:community:tests/test_delivery_progress_read.py",
+      "baseline_blob": "6a20d12e59b782ef81d1d7df7b4881211001cac4",
+      "candidate_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify the current REST resume actions and all retained native history fields.",
+      "normalized_hunks": [
+        [
+          "insert",
+          94,
+          0,
+          94,
+          1
+        ],
+        [
+          "replace",
+          110,
+          2,
+          111,
+          6
+        ],
+        [
+          "replace",
+          114,
+          1,
+          119,
+          1
+        ],
+        [
+          "insert",
+          116,
+          0,
+          121,
+          20
+        ],
+        [
+          "replace",
+          129,
+          2,
+          154,
+          6
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_delivery_progress_read.py"
+      ]
+    },
+    "tests/test_delivery_readiness_error_routes.py": {
+      "id": "files:community:tests/test_delivery_readiness_error_routes.py",
+      "baseline_blob": "f5bacc2c42859fb7c9ce2d47bc8f0daf718ba614",
+      "candidate_blob": "fa7407937598e42f560682ce3b78904b912e3769",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify followable REST readiness actions and the original native closure diagnostics.",
+      "normalized_hunks": [
+        [
+          "replace",
+          8,
+          1,
+          8,
+          2
+        ],
+        [
+          "insert",
+          11,
+          0,
+          12,
+          3
+        ],
+        [
+          "replace",
+          39,
+          1,
+          43,
+          4
+        ],
+        [
+          "replace",
+          59,
+          1,
+          66,
+          16
+        ],
+        [
+          "replace",
+          71,
+          1,
+          93,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_delivery_readiness_error_routes.py"
+      ]
+    },
+    "tests/test_delivery_readiness_surfaces.py": {
+      "id": "files:community:tests/test_delivery_readiness_surfaces.py",
+      "baseline_blob": "41634b8d01804837ac024966ab1eaff54dd7a732",
+      "candidate_blob": "7accde25615665240b4815744101cad34c66ff22",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+      "normalized_hunks": [
+        [
+          "insert",
+          21,
+          0,
+          21,
+          1
+        ],
+        [
+          "replace",
+          194,
+          1,
+          195,
+          1
+        ],
+        [
+          "replace",
+          267,
+          1,
+          268,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_delivery_readiness_surfaces.py"
+      ]
+    },
+    "tests/test_delivery_report.py": {
+      "id": "files:community:tests/test_delivery_report.py",
+      "baseline_blob": "3317024655106bbf6e4e879715af9ecd3473ca88",
+      "candidate_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify the current Card recovery route on a rejected atomic Delivery report.",
+      "normalized_hunks": [
+        [
+          "insert",
+          248,
+          0,
+          248,
+          5
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_delivery_report.py"
+      ]
+    },
+    "tests/test_delivery_resume_related_tests.py": {
+      "id": "files:community:tests/test_delivery_resume_related_tests.py",
+      "baseline_blob": "256f83b11191c9a0e229cda9670c0e2afa74a491",
+      "candidate_blob": "0bc71d3df5215df0ce130f63a0287364a9cea2ff",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify that the REST resume action preserves the related Test Card ledger scope.",
+      "normalized_hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          39,
+          0,
+          40,
+          4
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_delivery_resume_related_tests.py"
+      ]
+    },
+    "tests/test_mcp_host_adapter.py": {
+      "id": "files:community:tests/test_mcp_host_adapter.py",
+      "baseline_blob": "0876fd3c5590cbf880fd0f3ca22bce9e00ee4a7e",
+      "candidate_blob": "8990b0c0f970d039431535639d210f19f5afc586",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Require the Lite-owned public MCP host and preserve the Core transport ownership boundary.",
+      "normalized_hunks": [
+        [
+          "replace",
+          499,
+          7,
+          499,
+          1
+        ],
+        [
+          "replace",
+          507,
+          2,
+          501,
+          9
+        ],
+        [
+          "replace",
+          511,
+          1,
+          512,
+          2
+        ],
+        [
+          "replace",
+          515,
+          2,
+          517,
+          1
+        ],
+        [
+          "replace",
+          518,
+          1,
+          519,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_mcp_host_adapter.py"
+      ]
+    },
+    "tests/test_spec_planning_lint_parity.py": {
+      "id": "files:community:tests/test_spec_planning_lint_parity.py",
+      "baseline_blob": "a57ff459556ad6de6f0718165b2631bde8532b10",
+      "candidate_blob": "d550b4f2548e255a554b0a44a65f53060ec69c69",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Use the registered relational adapter in the shared REST fixture that exercises both native Spec validation paths and Card moves.",
+      "normalized_hunks": [
+        [
+          "replace",
+          60,
+          2,
+          60,
+          4
+        ],
+        [
+          "replace",
+          65,
+          2,
+          67,
+          3
+        ],
+        [
+          "insert",
+          68,
+          0,
+          71,
+          1
+        ],
+        [
+          "replace",
+          70,
+          1,
+          74,
+          2
+        ],
+        [
+          "replace",
+          72,
+          1,
+          77,
+          2
+        ],
+        [
+          "insert",
+          93,
+          0,
+          99,
+          6
+        ],
+        [
+          "insert",
+          98,
+          0,
+          110,
+          3
+        ],
+        [
+          "replace",
+          101,
+          1,
+          116,
+          1
+        ],
+        [
+          "replace",
+          103,
+          1,
+          118,
+          1
+        ],
+        [
+          "insert",
+          132,
+          0,
+          147,
+          1
+        ],
+        [
+          "replace",
+          186,
+          1,
+          202,
+          2
+        ],
+        [
+          "replace",
+          203,
+          1,
+          220,
+          2
+        ],
+        [
+          "insert",
+          228,
+          0,
+          246,
+          85
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_planning_lint_parity.py"
+      ]
+    },
+    "tests/test_spec_validation_lifecycle_gate.py": {
+      "id": "files:community:tests/test_spec_validation_lifecycle_gate.py",
+      "baseline_blob": "4a1d1306ce185e22b9aea877d81eb9d44951e3e1",
+      "candidate_blob": "e0eb136a0188e640fb49b80b7ecd9315d4ac5290",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "replace",
+          153,
+          1,
+          153,
+          1
+        ],
+        [
+          "replace",
+          581,
+          4,
+          581,
+          2
+        ],
+        [
+          "replace",
+          586,
+          13,
+          584,
+          11
+        ],
+        [
+          "replace",
+          600,
+          29,
+          596,
+          6
+        ],
+        [
+          "replace",
+          1125,
+          1,
+          1098,
+          1
+        ],
+        [
+          "replace",
+          1144,
+          1,
+          1117,
+          3
+        ],
+        [
+          "insert",
+          1155,
+          0,
+          1130,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/domain/quality_assessment_lifecycle.py": {
+      "id": "files:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py",
+      "baseline_blob": "7d66218f3166ae0b4d8f9eaec32ba958686b23fd",
+      "candidate_blob": "630eeee3ad97aab32a695f3861ca81e544d2f3ec",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          247,
+          0,
+          247,
+          8
+        ],
+        [
+          "replace",
+          248,
+          2,
+          256,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_quality_assessment_lifecycle.py",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/domain/spec_planning_readiness.py": {
+      "id": "files:core:src/okto_pulse/core/domain/spec_planning_readiness.py",
+      "baseline_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+      "candidate_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "replace",
+          156,
+          1,
+          156,
+          1
+        ],
+        [
+          "replace",
+          166,
+          1,
+          166,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/domain/spec_validation.py": {
+      "id": "files:core:src/okto_pulse/core/domain/spec_validation.py",
+      "baseline_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+      "candidate_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          19,
+          0,
+          19,
+          2
+        ],
+        [
+          "insert",
+          334,
+          0,
+          336,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/domain/validation_cycle.py": {
+      "id": "files:core:src/okto_pulse/core/domain/validation_cycle.py",
+      "baseline_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+      "candidate_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          13,
+          0,
+          13,
+          1
+        ],
+        [
+          "replace",
+          819,
+          1,
+          820,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/mcp/resources/reference/quality-assessments.md": {
+      "id": "files:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md",
+      "baseline_blob": "204488ee268f8e77513dce4f0696c3ec1fd17294",
+      "candidate_blob": "0a0d4ecc82bfe96e55f9c5f9848ef4bda376feef",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate.",
+      "normalized_hunks": [
+        [
+          "replace",
+          24,
+          2,
+          24,
+          2
+        ],
+        [
+          "replace",
+          29,
+          2,
+          29,
+          2
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_quality_assessment_service.py",
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/mcp/resources/reference/tool-docs/quality.md": {
+      "id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md",
+      "baseline_blob": "e9075fe070b34591a76d49372c4f1e0ca5abe4e0",
+      "candidate_blob": "ab396c568f43dacefc70e0232e57b9ca8a33bf6a",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation and Refinement ambiguity assessment from Review. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "replace",
+          20,
+          2,
+          20,
+          2
+        ],
+        [
+          "replace",
+          56,
+          2,
+          56,
+          2
+        ],
+        [
+          "replace",
+          158,
+          2,
+          158,
+          3
+        ],
+        [
+          "replace",
+          191,
+          4,
+          192,
+          5
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_quality_assessment_service.py",
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/mcp/resources/workflows/refinements.md": {
+      "id": "files:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md",
+      "baseline_blob": "ac0f0197c06434a4a851b429d0fd1f6586baa803",
+      "candidate_blob": "b4cc5dd3c85dd90ee5d5364bca48fcdd50451aef",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate.",
+      "normalized_hunks": [
+        [
+          "replace",
+          45,
+          2,
+          45,
+          2
+        ],
+        [
+          "replace",
+          54,
+          1,
+          54,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_quality_assessment_service.py",
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
+    },
+    "src/core/services/gate_contracts.py": {
+      "id": "files:core:src/okto_pulse/core/services/gate_contracts.py",
+      "baseline_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+      "candidate_blob": "3ce24d5a0a8a9f245fdad2847a8fb41d1dcf3a02",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "replace",
+          128,
+          6,
+          128,
+          10
+        ],
+        [
+          "replace",
+          138,
+          1,
+          142,
+          5
+        ],
+        [
+          "replace",
+          143,
+          1,
+          151,
+          1
+        ],
+        [
+          "replace",
+          676,
+          1,
+          684,
+          1
+        ],
+        [
+          "replace",
+          697,
+          1,
+          705,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_validation_lifecycle_gate.py",
+        "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py"
+      ]
+    },
+    "src/core/services/quality_assessment.py": {
+      "id": "files:core:src/okto_pulse/core/services/quality_assessment.py",
+      "baseline_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+      "candidate_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation and Refinement ambiguity assessment from Review. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          51,
+          0,
+          51,
+          1
+        ],
+        [
+          "replace",
+          669,
+          1,
+          670,
+          1
+        ],
+        [
+          "replace",
+          681,
+          1,
+          682,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_quality_assessment_service.py",
+        "tests/test_lite_quality_assessment_transport.py",
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+      ]
+    },
+    "upstream/core/tests/test_af23_allowed_transitions.py": {
+      "id": "files:core:tests/test_af23_allowed_transitions.py",
+      "baseline_blob": "c58af18621071a7770f25736d810d19d9201c3e0",
+      "candidate_blob": "a790d4f5c5d8d8c18daab3ace1c83e4e276381a4",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Verify the ordered Review transitions for an authorized board agent.",
+      "normalized_hunks": [
+        [
+          "insert",
+          666,
+          0,
+          666,
+          2
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_af23_allowed_transitions.py"
+      ]
+    },
+    "upstream/core/tests/test_card_scenario_invalidation.py": {
+      "id": "files:core:tests/test_card_scenario_invalidation.py",
+      "baseline_blob": "f72ad5a140a43db610c5be373cdd94e39dcea0ae",
+      "candidate_blob": "4432027e2e644b4277a65c053ac3bf63ec135054",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify that both scoped deletion and the REST collection writer invalidate each Card traceability projection.",
+      "normalized_hunks": [
+        [
+          "replace",
+          146,
+          1,
+          146,
+          4
+        ],
+        [
+          "insert",
+          149,
+          0,
+          152,
+          1
+        ],
+        [
+          "insert",
+          150,
+          0,
+          154,
+          5
+        ],
+        [
+          "replace",
+          151,
+          2,
+          160,
+          2
+        ],
+        [
+          "replace",
+          154,
+          3,
+          163,
+          3
+        ],
+        [
+          "replace",
+          159,
+          3,
+          168,
+          8
+        ],
+        [
+          "replace",
+          163,
+          1,
+          177,
+          1
+        ],
+        [
+          "replace",
+          166,
+          1,
+          180,
+          1
+        ],
+        [
+          "replace",
+          171,
+          1,
+          185,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_card_scenario_invalidation.py"
+      ]
+    },
+    "upstream/core/tests/test_code_traceability_settings_permissions.py": {
+      "id": "files:core:tests/test_code_traceability_settings_permissions.py",
+      "baseline_blob": "d283aef225241abdd0e37479b09d66d4c7ee3839",
+      "candidate_blob": "3924ede1ff71a9c72a61db93c51393d1a407cd56",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "replace",
+          147,
+          1,
+          147,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_code_traceability_settings_permissions.py"
+      ]
+    },
+    "upstream/core/tests/test_default_board_config_api.py": {
+      "id": "files:core:tests/test_default_board_config_api.py",
+      "baseline_blob": "a2b5d6a34d05c00da377a8d0346bcc6a5e6633a6",
+      "candidate_blob": "e1e15a9ad111237889600274b6c030aa63e69c48",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Compare native default-board template administration and history to the existing REST destinations.",
+      "normalized_hunks": [
+        [
+          "insert",
+          82,
+          0,
+          82,
+          19
+        ],
+        [
+          "replace",
+          291,
+          1,
+          310,
+          1
+        ],
+        [
+          "insert",
+          301,
+          0,
+          320,
+          5
+        ],
+        [
+          "insert",
+          308,
+          0,
+          332,
+          3
+        ],
+        [
+          "insert",
+          312,
+          0,
+          339,
+          3
+        ],
+        [
+          "replace",
+          314,
+          1,
+          344,
+          1
+        ],
+        [
+          "insert",
+          383,
+          0,
+          413,
+          11
+        ],
+        [
+          "replace",
+          384,
+          1,
+          425,
+          13
+        ],
+        [
+          "insert",
+          386,
+          0,
+          439,
+          3
+        ],
+        [
+          "insert",
+          391,
+          0,
+          447,
+          6
+        ],
+        [
+          "insert",
+          394,
+          0,
+          456,
+          21
+        ],
+        [
+          "replace",
+          395,
+          4,
+          478,
+          1
+        ],
+        [
+          "insert",
+          402,
+          0,
+          482,
+          27
+        ],
+        [
+          "insert",
+          405,
+          0,
+          512,
+          8
+        ],
+        [
+          "replace",
+          407,
+          1,
+          522,
+          15
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_default_board_config_api.py"
+      ]
+    },
+    "upstream/core/tests/test_mcp_permission_registry.py": {
+      "id": "files:core:tests/test_mcp_permission_registry.py",
+      "baseline_blob": "a948d8b11e222530f4abc80558766d24cfd99cb8",
+      "candidate_blob": "dab28ea400f8350088609a5b7f93b1d67f40c26d",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Require the exact approved Ideation evaluation, Refinement completion and Spec validation, start and reopen permission leaves.",
+      "normalized_hunks": [
+        [
+          "insert",
+          78,
+          0,
+          78,
+          1
+        ],
+        [
+          "insert",
+          86,
+          0,
+          87,
+          1
+        ],
+        [
+          "insert",
+          97,
+          0,
+          99,
+          1
+        ],
+        [
+          "insert",
+          109,
+          0,
+          112,
+          2
+        ],
+        [
+          "insert",
+          122,
+          0,
+          127,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_mcp_permission_registry.py"
+      ]
+    },
+    "upstream/core/tests/test_permission_namespace_introductions.py": {
+      "id": "files:core:tests/test_permission_namespace_introductions.py",
+      "baseline_blob": "c3fba419eb53f6938c2bcf761daa738c44e6a1cd",
+      "candidate_blob": "93f83c0fbb632a43068aa12045e98d3888bcd6e5",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "normalized_hunks": [
+        [
+          "insert",
+          9,
+          0,
+          9,
+          1
+        ],
+        [
+          "insert",
+          14,
+          0,
+          15,
+          1
+        ],
+        [
+          "replace",
+          52,
+          1,
+          54,
+          1
+        ],
+        [
+          "insert",
+          80,
+          0,
+          82,
+          14
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_permission_namespace_introductions.py"
+      ]
+    },
+    "upstream/core/tests/test_r01a_stories_uow.py": {
+      "id": "files:core:tests/test_r01a_stories_uow.py",
+      "baseline_blob": "b4e748c5a64d4c704755546aad9286d08c095fae",
+      "candidate_blob": "d6db98bfb9cc9ba17f69615554ccc3dc579155a3",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify that the retained Topic REST action archives and restores the same persisted Topic.",
+      "normalized_hunks": [
+        [
+          "replace",
+          42,
+          1,
+          42,
+          2
+        ],
+        [
+          "replace",
+          73,
+          1,
+          74,
+          1
+        ],
+        [
+          "replace",
+          75,
+          1,
+          76,
+          1
+        ],
+        [
+          "replace",
+          77,
+          1,
+          78,
+          1
+        ],
+        [
+          "insert",
+          192,
+          0,
+          193,
+          13
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_r01a_stories_uow.py"
+      ]
+    },
+    "upstream/core/tests/test_resource_gate_mcp.py": {
+      "id": "files:core:tests/test_resource_gate_mcp.py",
+      "baseline_blob": "441689a1c0722b69c80adb42ba85451333b0edeb",
+      "candidate_blob": "c9e4357e22b2474370838f5535a1405d7213c1be",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Check native Resource Gate summary, marker and reason history through both transports.",
+      "normalized_hunks": [
+        [
+          "insert",
+          10,
+          0,
+          10,
+          2
+        ],
+        [
+          "replace",
+          12,
+          1,
+          14,
+          1
+        ],
+        [
+          "insert",
+          74,
+          0,
+          76,
+          18
+        ],
+        [
+          "replace",
+          75,
+          1,
+          95,
+          3
+        ],
+        [
+          "insert",
+          77,
+          0,
+          99,
+          7
+        ],
+        [
+          "replace",
+          78,
+          6,
+          107,
+          1
+        ],
+        [
+          "insert",
+          86,
+          0,
+          110,
+          3
+        ],
+        [
+          "delete",
+          95,
+          3,
+          122,
+          0
+        ],
+        [
+          "insert",
+          99,
+          0,
+          123,
+          1
+        ],
+        [
+          "insert",
+          102,
+          0,
+          127,
+          7
+        ],
+        [
+          "delete",
+          105,
+          3,
+          137,
+          0
+        ],
+        [
+          "replace",
+          109,
+          1,
+          138,
+          2
+        ],
+        [
+          "insert",
+          120,
+          0,
+          150,
+          24
+        ],
+        [
+          "delete",
+          122,
+          3,
+          176,
+          0
+        ],
+        [
+          "replace",
+          126,
+          1,
+          177,
+          2
+        ],
+        [
+          "insert",
+          130,
+          0,
+          182,
+          1
+        ],
+        [
+          "insert",
+          135,
+          0,
+          188,
+          12
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_resource_gate_mcp.py"
+      ]
+    },
+    "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py": {
+      "id": "files:core:tests/test_skb3_semantic_policy_transition_gate.py",
+      "baseline_blob": "03263dfecce124838efc8ff060ae01a7668e6603",
+      "candidate_blob": "518e152aa14fe4301972e3edc48c9435a474d4c2",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "authorized_delta": "Verify the additional Refinement and Spec transitions use the native semantic policy.",
+      "normalized_hunks": [
+        [
+          "replace",
+          237,
+          1,
+          237,
+          1
+        ],
+        [
+          "delete",
+          247,
+          1,
+          247,
+          0
+        ],
+        [
+          "insert",
+          251,
+          0,
+          250,
+          1
+        ],
+        [
+          "insert",
+          252,
+          0,
+          252,
+          1
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py"
+      ]
+    },
+    "upstream/core/tests/test_spec_structured_entities.py": {
+      "id": "files:core:tests/test_spec_structured_entities.py",
+      "baseline_blob": "226470f0b7431c72fdb61c8a44344a75fee5c274",
+      "candidate_blob": "9f32a6b682ac45f9ffa68c8e50ccae0fe05bbe07",
+      "authority": "M02/R08/K17",
+      "authorized_delta": "Verify the REST impact acknowledgement and Decision revocation retain the original record.",
+      "normalized_hunks": [
+        [
+          "insert",
+          1933,
+          0,
+          1933,
+          25
+        ]
+      ],
+      "fresh_test_suites": [
+        "upstream/core/tests/test_spec_structured_entities.py"
+      ]
+    }
+  },
+  "authorized_additions": {
+    "src/pulse_lite/inbound/readiness_rest_actions.py": {
+      "id": "files:lite:src/pulse_lite/inbound/readiness_rest_actions.py",
+      "candidate_blob": "8b908676aa3bba3e4ff19b3999749bae249530fe",
+      "fresh_test_suites": [
+        "tests/test_delivery_readiness_surfaces.py",
+        "tests/test_delivery_readiness_error_routes.py",
+        "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx"
+      ]
+    }
+  }
+}

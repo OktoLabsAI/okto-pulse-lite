@@ -1379,7 +1379,11 @@ async def require_policy_assessment_lifecycle(
         )
     current_status = getattr(getattr(live, "status", None), "value", None)
     required_status = _POLICY_ASSESSMENT_ADMISSION_STATUS[subject.entity_type]
-    if current_status != required_status:
+    review_admission = current_status == "review" and subject.entity_type in {
+        PolicyEntityType.REFINEMENT,
+        PolicyEntityType.SPEC,
+    }
+    if current_status != required_status and not review_admission:
         raise GuidelinePolicyLifecycleConflict(
             "guideline_policy_lifecycle_conflict",
             details=(

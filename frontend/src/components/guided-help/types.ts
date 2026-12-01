@@ -121,6 +121,7 @@ export interface GuidedHelpProviderProps {
   storage?: GuidedHelpStorage;
   telemetryAdapter?: GuidedHelpTelemetryAdapter;
   enabled?: boolean;
+  paused?: boolean;
 }
 
 export interface GuidedHelpPopoverProgress {
@@ -133,6 +134,7 @@ export interface GuidedHelpPopoverProps {
   anchorRect: DOMRect | null;
   placement?: GuidedHelpPlacement;
   progress: GuidedHelpPopoverProgress;
+  hidden?: boolean;
   canGoBack?: boolean;
   onBack: () => void;
   onNext: () => void;

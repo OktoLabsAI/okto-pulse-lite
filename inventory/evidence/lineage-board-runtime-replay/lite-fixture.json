@@ -1,0 +1,28 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+      },
+      "package_members": 1485
+    }
+  ],
+  "board": "fb14a01f-fe86-4153-9428-7f3b71b9d6f3",
+  "marker": {
+    "sha256": "831863db325778b5fc789f4304b8fd2419156ee30779e987d0cfebb830f614ad",
+    "generation": "generation-1"
+  },
+  "tables": {
+    "ideations": 2,
+    "specs": 5,
+    "cards": 6,
+    "spec_dependencies": 5,
+    "card_dependencies": 4
+  },
+  "rows_sha256": "f598e568e9c9b6f9e2387b9c09917d6b63dfa2555979fd65913ab15b4128a3b9",
+  "original_stores_used": false,
+  "node_id": "entity_faccfacb3360bae8255480b7",
+  "node_title": "Board fb14a01f-fe86-4153-9428-7f3b71b9d6f3",
+  "sqlite_input_unchanged": true
+}

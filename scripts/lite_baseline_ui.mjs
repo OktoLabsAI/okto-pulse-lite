@@ -18,12 +18,20 @@ const snapshot = resolve(snapshotArg);
 const output = resolve(outputArg);
 const ref = 'refs/tags/upstream/community/v0.4.3';
 const baselineCaptures = JSON.parse(readFileSync(join(root, 'inventory/ui-baseline-captures.json'), 'utf8'));
+const navigation = JSON.parse(readFileSync(join(root, 'inventory/r5-ui-navigation-inventory.json'), 'utf8'));
+const restConsumers = JSON.parse(readFileSync(join(root, 'inventory/r5-frontend-rest-consumer-bindings.json'), 'utf8')).editions.tagged;
 const communityCommit = execFileSync('git', ['-C', root, 'rev-parse', `${ref}^{commit}`], {
   encoding: 'utf8',
 }).trim();
 if (baselineCaptures.baseline_commit !== communityCommit) {
   throw new Error('Baseline UI captures refer to a different Community commit');
 }
+if (navigation.baseline !== communityCommit) throw new Error('Navigation inventory uses a different Community commit');
+if (restConsumers.source_commit !== communityCommit) throw new Error('Frontend REST bindings use a different Community commit');
+const navigationEntries = new Map([
+  ...navigation.routes.map(({ path, component }) => [component.path, { ...component, entry: `route ${path}` }]),
+  ...navigation.stages.map(({ id, component }) => [component.path, { ...component, entry: `board tab ${id}` }]),
+]);
 const sources = execFileSync('git', ['-C', root, 'ls-tree', '-rz', ref, '--', 'frontend'], {
   encoding: 'utf8',
 }).split('\0').filter(Boolean);
@@ -169,21 +177,28 @@ for (const [path, module] of modules) {
     usage.push({ path, references: [...module.apiReferences].sort(), direct_consumers: consumers });
   }
   apiByModule[path] = allApiReferences(path);
+  const navigationEntry = navigationEntries.get(path);
   for (const item of [{ symbol: '<module>', exported_as: '', line: 1 }, ...module.symbols]) {
     const id = `ui_components:community:${path}#${item.symbol}:${item.exported_as}:${item.line}`;
     components.push({
       id,
       repository: 'community', path, ...item,
-      entry_point: area === 'components' ? screen.replace(/\.[jt]sx?$/, '') : area,
+      entry_point: navigationEntry && (item.symbol === '<module>' || item.exported_as === navigationEntry.exported_as)
+        ? navigationEntry.entry : area === 'components' ? screen.replace(/\.[jt]sx?$/, '') : area,
       consumers: JSON.stringify(consumers),
       api_reference_candidates: `frontend-api-by-module.json#/${path.replaceAll('/', '~1')}`,
       screenshot_baseline: baselineCaptures.entries[id]?.path ?? '',
       git_blob: module.blob, disposition: 'KEEP', justification: 'DEFAULT KEEP',
+      confirmed_rest_operations: JSON.stringify(restConsumers.ui_route_dependencies[id]?.operations ?? []),
     });
   }
 }
 if (components.filter(row => row.screenshot_baseline).length !== Object.keys(baselineCaptures.entries).length) {
   throw new Error('Baseline UI captures include an unknown declaration');
+}
+const componentIds = new Set(components.map((row) => row.id));
+if (Object.keys(restConsumers.ui_route_dependencies).some((id) => !componentIds.has(id))) {
+  throw new Error('Frontend REST bindings include an unknown tagged declaration');
 }
 
 function csv(filename, rows) {

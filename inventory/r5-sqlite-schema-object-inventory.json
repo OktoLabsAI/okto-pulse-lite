@@ -1,0 +1,130 @@
+{
+  "scope": "Explicit SQLite schema objects on read-only tagged, migrated, initialized, backup and restored fixture databases. SQLite internal autoindexes are represented by their table constraints in the locked schema.",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "original_stores_used": false,
+  "objects_by_disposition": {
+    "KEEP": {
+      "index": 300,
+      "table": 168,
+      "trigger": 575
+    },
+    "MODIFY": {
+      "index": 5,
+      "table": 4,
+      "trigger": 6
+    }
+  },
+  "databases": {
+    "tagged": {
+      "database": {
+        "member": "migrations/tagged/version408.db",
+        "sha256": "03000daccfdbe3cabca83ef5407d4e5f52aeda1470f34aff21dfe730c572a070"
+      },
+      "schema": {
+        "version": 408,
+        "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "objects": 1043
+      }
+    },
+    "408": {
+      "database": {
+        "member": "migrations/lite/version408.db",
+        "sha256": "595a48d3178fe66b825ec4b61968c746d9b43002d07655951ff0ba9812a61111"
+      },
+      "schema": {
+        "version": 408,
+        "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "objects": 1043
+      }
+    },
+    "409": {
+      "database": {
+        "member": "migrations/lite/version409.db",
+        "sha256": "6afff548802482a77acbf6386fa33d497738ffc050f4fc7ba1088b3d0589bfa0"
+      },
+      "schema": {
+        "version": 409,
+        "sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+        "objects": 1051
+      }
+    },
+    "410": {
+      "database": {
+        "member": "migrations/lite/version410.db",
+        "sha256": "313d9a9f853479a83bc358630d145918f6cc3986cc7d990ee24e02a155280661"
+      },
+      "schema": {
+        "version": 410,
+        "sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+        "objects": 1057
+      }
+    },
+    "411": {
+      "database": {
+        "member": "migrations/lite/version411.db",
+        "sha256": "cbdd2af1c9ff5f1536185656499f5644b98234c60098e0d1e98ee3b30cae955d"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "initialized": {
+      "database": {
+        "member": "smoke/initialized/pulse.db",
+        "sha256": "0926fe581524dc06da75bd20557e036ce100e21279debdd93e97e89f78333bee"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "backup": {
+      "database": {
+        "member": "smoke/backup/home/data/pulse.db",
+        "sha256": "39946f113e501c95afe51ee81d07c02652141be10bfd462a758b4be97c8e5eae"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "restored": {
+      "database": {
+        "member": "smoke/restored/pulse.db",
+        "sha256": "27b068636a7d8e3ad07f4ab0d0a2eb2abd8b606c2384eb3fc5f8bbda18847099"
+      },
+      "schema": {
+        "version": 411,
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    }
+  },
+  "backup_smoke": {
+    "manifest": {
+      "member": "smoke/backup/manifest.json",
+      "sha256": "75ecbf0eb785407fe05f354617de5c6e78915b3c5c4f4e8e0a2cabf6a7a0948c"
+    },
+    "result": {
+      "member": "smoke/result.json",
+      "sha256": "b4ed7c697692d022a478651fa1443a963e9036e6edccbd696d912ae260871e32"
+    },
+    "restored_upload": {
+      "member": "smoke/restored/local-smoke-fixture.bin",
+      "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+    }
+  },
+  "artifact_bundle": {
+    "path": "inventory/evidence/storage-replay/sqlite-replay.zip",
+    "sha256": "91a094015c3d8b557e668dd2ed5c9ecf46c139ce3015460d0c7e941c467e6a8b"
+  }
+}

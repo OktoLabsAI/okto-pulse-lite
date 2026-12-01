@@ -1,0 +1,175 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\installed-a92-c8bc8195-replay\live-home\lite-home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Pulse Lite...
+  App:  http://127.0.0.1:65319  (API + Frontend)
+  MCP:  http://127.0.0.1:65320/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\compose-release-replay\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\compose-release-replay\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [34288]
+INFO:     Waiting for application startup.
+INFO:     Started server process [34288]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:65320 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+
+============================================================
+  Okto Pulse Community — First Boot Setup
+============================================================
+  Board created: My Board (b7c011ee-7e7a-415f-8a7e-0e929e6b8f32)
+  Agent created: Local Agent
+  API Key: [redacted test credential]
+  MCP URL: http://localhost:65320/mcp?api_key=[redacted test credential]
+============================================================
+
+  Global Discovery: materialized
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:65319 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"bb34ada5bc2c4e63a869b88243d3c65d","elapsed_ms":303.0,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"82268e9d41cd982c90b1532d4916fa0a153e745a8b269ea0a870f7dc8eec021e","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"bb34ada5bc2c4e63a869b88243d3c65d","claimed_count":0,"elapsed_ms":5.967,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"82268e9d41cd982c90b1532d4916fa0a153e745a8b269ea0a870f7dc8eec021e","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"bb34ada5bc2c4e63a869b88243d3c65d","elapsed_ms":10.145,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"82268e9d41cd982c90b1532d4916fa0a153e745a8b269ea0a870f7dc8eec021e","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:65319/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:65319
+INFO:     MCP Server initialized successfully - http://127.0.0.1:65320/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"bb34ada5bc2c4e63a869b88243d3c65d","elapsed_ms":19.541,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"82268e9d41cd982c90b1532d4916fa0a153e745a8b269ea0a870f7dc8eec021e","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"bb34ada5bc2c4e63a869b88243d3c65d","elapsed_ms":353.324,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"82268e9d41cd982c90b1532d4916fa0a153e745a8b269ea0a870f7dc8eec021e","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:65421 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65423 - "GET /assets/arc-DA1FCpuC.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65424 - "GET /assets/architecture-7EHR7CIX-CTves0zr.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65425 - "GET /assets/architectureDiagram-3BPJPVTR-8t7lz9g6.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65426 - "GET /assets/array-BifhSqXX.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65427 - "GET /assets/blockDiagram-GPEHLZMM-DifYBjJQ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65428 - "GET /assets/c4Diagram-AAUBKEIU-4QMm07YH.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65430 - "GET /assets/channel-CMe-i6uN.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /assets/chunk-2J33WTMH-Bfd05U9O.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65433 - "GET /assets/chunk-3OPIFGDE-BXDUXTe8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65434 - "GET /assets/chunk-4BX2VUAB-CT7Or1GW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65435 - "GET /assets/chunk-55IACEB6-ChhAL0uI.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65436 - "GET /assets/chunk-5ZQYHXKU-D0E2hIGz.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65437 - "GET /assets/chunk-727SXJPM-C9H5zHwF.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65438 - "GET /assets/chunk-AQP2D5EJ-CEkkf-e3.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65439 - "GET /assets/chunk-BSJP7CBP-ixL7P0PJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65440 - "GET /assets/chunk-CSCIHK7Q-DlaI-3Hx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65441 - "GET /assets/chunk-FMBD7UC4-CLQ2S4Yh.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65442 - "GET /assets/chunk-L5ZTLDWV-C9FD4JxW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65443 - "GET /assets/chunk-ND2GUHAM-CNan4nKV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "GET /assets/chunk-NNHCCRGN-DlpIbxXb.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65445 - "GET /assets/chunk-NZK2D7GU-BEs8jJr4.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65446 - "GET /assets/chunk-O5CBEL6O-DJQds4QX.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65447 - "GET /assets/chunk-QZHKN3VN-FRdgp8a5.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65448 - "GET /assets/classDiagram-4FO5ZUOK-CJ2sVzKn.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65449 - "GET /assets/classDiagram-v2-Q7XG4LA2-CJ2sVzKn.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65450 - "GET /assets/cose-bilkent-S5V4N54A-DburZpQV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65451 - "GET /assets/cytoscape.esm-DelgaX4f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65452 - "GET /assets/dagre-BM42HDAG-B2raw3QN.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65453 - "GET /assets/dagre-Bx709z4p.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65454 - "GET /assets/diagram-2AECGRRQ-Dy1kG2gG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65455 - "GET /assets/diagram-5GNKFQAL-D0c2fjJL.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65456 - "GET /assets/diagram-KO2AKTUF-BEdSJKRk.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65457 - "GET /assets/diagram-LMA3HP47-DCKE3uC6.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65458 - "GET /assets/diagram-OG6HWLK6-Cl2Q0GSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65459 - "GET /assets/dist-Beqw4fXJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65460 - "GET /assets/erDiagram-TEJ5UH35-C8Fkl0-6.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65461 - "GET /assets/eventmodeling-FCH6USID-2F5gwpjH.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65462 - "GET /assets/flowDiagram-I6XJVG4X-BeyRRUir.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65463 - "GET /assets/ganttDiagram-6RSMTGT7-CrhhukHr.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65464 - "GET /assets/gitGraph-WXDBUCRP-qkCa_mTh.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65465 - "GET /assets/gitGraphDiagram-PVQCEYII-BDm0amhk.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65466 - "GET /assets/graphlib-B8gBHxth.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65467 - "GET /assets/index-BMh0KBLK.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65468 - "GET /assets/index-BaL6fhKc.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65469 - "GET /assets/info-J43DQDTF---7BOnfc.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65470 - "GET /assets/infoDiagram-5YYISTIA-GFnqELCR.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65471 - "GET /assets/ishikawaDiagram-YF4QCWOH-D05lsVJL.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65472 - "GET /assets/journeyDiagram-JHISSGLW-DTHWzh7u.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65473 - "GET /assets/kanban-definition-UN3LZRKU-BbvVleCb.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65474 - "GET /assets/katex-B11obVnJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /assets/line-CIOEpePV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65476 - "GET /assets/logo-dark-tDHaTGaZ.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65477 - "GET /assets/logo-light-D2cCA_Xz.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65478 - "GET /assets/mermaid-parser.core-C3RO1Szj.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65479 - "GET /assets/mermaid-preview.generated-Con7KBO_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65480 - "GET /assets/mindmap-definition-RKZ34NQL-B1srZFA0.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65481 - "GET /assets/oktolabs-icon-CTo2UV0H.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65482 - "GET /assets/packet-YPE3B663-DaPSNRUd.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65483 - "GET /assets/path-BWPyau1x.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65484 - "GET /assets/pie-LRSECV5Y-D5Gwe1ow.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65485 - "GET /assets/pieDiagram-4H26LBE5-BBSw4zs1.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "GET /assets/pulse-icon-DpkC5foU.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65487 - "GET /assets/quadrantDiagram-W4KKPZXB-h1YGUWwg.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65488 - "GET /assets/radar-GUYGQ44K-DU9f2ZHP.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65489 - "GET /assets/requirementDiagram-4Y6WPE33-CnfiGjXc.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65490 - "GET /assets/rough.esm-CSKSodPl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65491 - "GET /assets/sankeyDiagram-5OEKKPKP-oD-73o7f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65492 - "GET /assets/sequenceDiagram-3UESZ5HK-Bd6e4p2W.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65493 - "GET /assets/src-BKR-Ap-5.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65494 - "GET /assets/stateDiagram-AJRCARHV-LS7B_b8T.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "GET /assets/stateDiagram-v2-BHNVJYJU-Dnnos2M8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65496 - "GET /assets/timeline-definition-PNZ67QCA-DSf2vuS8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65497 - "GET /assets/treeView-BLDUP644-CdQGG7Jz.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65498 - "GET /assets/treemap-LRROVOQU-D5ZItA_2.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65499 - "GET /assets/vennDiagram-CIIHVFJN-CXP2vP8H.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65500 - "GET /assets/wardley-L42UT6IY-g8ecCPEa.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65501 - "GET /assets/wardleyDiagram-YWT4CUSO-C624c1yR.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65502 - "GET /assets/xychartDiagram-2RQKCTM6-GinW7WrC.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65503 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65504 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65505 - "HEAD /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65506 - "GET /docs/oauth2-redirect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65507 - "HEAD /docs/oauth2-redirect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65508 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65513 - "HEAD /openapi.json HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"0b2480f35fd943ce925b43dc567abc4d","elapsed_ms":44.482,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f947b3e4ff558939b6e721be806698aaa452eed17c8fd0049ff2907d019e25a4","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     127.0.0.1:65514 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"0b2480f35fd943ce925b43dc567abc4d","claimed_count":0,"elapsed_ms":3.551,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f947b3e4ff558939b6e721be806698aaa452eed17c8fd0049ff2907d019e25a4","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"0b2480f35fd943ce925b43dc567abc4d","elapsed_ms":5.823,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"f947b3e4ff558939b6e721be806698aaa452eed17c8fd0049ff2907d019e25a4","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     127.0.0.1:65515 - "HEAD /redoc HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"0b2480f35fd943ce925b43dc567abc4d","elapsed_ms":15.248,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f947b3e4ff558939b6e721be806698aaa452eed17c8fd0049ff2907d019e25a4","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"0b2480f35fd943ce925b43dc567abc4d","elapsed_ms":79.25,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"f947b3e4ff558939b6e721be806698aaa452eed17c8fd0049ff2907d019e25a4","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     outbox.operation {"batch_id":"6d97d26fe547452e8a84265d73c58509","elapsed_ms":20.925,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e5e591eb9f942f433385ccc23046021f08e499570290f6f5e499cba95d6f4cd6","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"6d97d26fe547452e8a84265d73c58509","claimed_count":0,"elapsed_ms":5.066,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e5e591eb9f942f433385ccc23046021f08e499570290f6f5e499cba95d6f4cd6","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     127.0.0.1:65516 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"6d97d26fe547452e8a84265d73c58509","elapsed_ms":17.21,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"e5e591eb9f942f433385ccc23046021f08e499570290f6f5e499cba95d6f4cd6","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"6d97d26fe547452e8a84265d73c58509","elapsed_ms":11075.878,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e5e591eb9f942f433385ccc23046021f08e499570290f6f5e499cba95d6f4cd6","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"6d97d26fe547452e8a84265d73c58509","elapsed_ms":11129.533,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e5e591eb9f942f433385ccc23046021f08e499570290f6f5e499cba95d6f4cd6","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:65534 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49163 - "POST /api/v1/agents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49164 - "POST /api/v1/agents/e223e88f-924d-41fd-9d10-58789b6be5d2/boards/ca235b20-2a99-472d-a749-ed88db74703b HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) — starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [34288]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 3, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 107}
+INFO:     KG graphs closed on shutdown (boards_closed=3 boards_failed=0 duration_ms=107)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [34288]

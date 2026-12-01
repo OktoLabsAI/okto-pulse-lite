@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { useDashboardApi } from '@/services/api';
 import type {
@@ -38,6 +39,7 @@ interface SubmitSpecValidationModalProps {
   canExecuteChecklist: boolean;
   canSubmitDecomposition?: boolean;
   refreshKey?: number;
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null;
   onClose: () => void;
   onSubmitted: (result: SpecValidationSubmitResponse) => void;
 }
@@ -141,6 +143,7 @@ export function SubmitSpecValidationModal({
   canExecuteChecklist,
   canSubmitDecomposition = false,
   refreshKey = 0,
+  restoreFocusFallback,
   onClose,
   onSubmitted,
 }: SubmitSpecValidationModalProps) {
@@ -181,6 +184,8 @@ export function SubmitSpecValidationModal({
   const [readinessLoading, setReadinessLoading] = useState(true);
   const [readinessRefreshKey, setReadinessRefreshKey] = useState(0);
 
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(true, undefined, restoreFocusFallback);
+  const titleId = useId();
   useEscapeToClose(onClose, { canClose: !submitting, priority: 10 });
 
   useEffect(() => {
@@ -369,14 +374,23 @@ export function SubmitSpecValidationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-2xl dark:bg-gray-900">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={`${titleId}-subject`}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-2xl dark:bg-gray-900"
+      >
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-700">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white">
+            <h2 id={titleId} className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white">
               <Shield size={16} aria-hidden="true" />
               Conclude planning validation
             </h2>
-            <p className="mt-0.5 max-w-md truncate text-xs text-gray-500 dark:text-gray-400">
+            <p id={`${titleId}-subject`} className="mt-0.5 max-w-md truncate text-xs text-gray-500 dark:text-gray-400">
               {specTitle} · Edition {currentSpecEdition}
             </p>
           </div>

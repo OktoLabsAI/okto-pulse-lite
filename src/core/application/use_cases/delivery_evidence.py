@@ -1,5 +1,7 @@
 """Authenticated shared REST/MCP delivery evidence entry point."""
 
+from collections.abc import Callable
+
 from core.application.use_cases.authorization import (
     PermissionRequirement,
     require_authorization,
@@ -20,6 +22,9 @@ from core.application.use_cases.mutation_permissions import transition_permissio
 
 
 class GetDeliveryEvidenceUseCase:
+    def __init__(self, *, readiness_renderer: Callable[[dict], dict] | None = None):
+        self.readiness_renderer = readiness_renderer
+
     async def execute(
         self, command: DeliveryEvidenceQuery, *, actor, uow: PulseUnitOfWork
     ):
@@ -32,9 +37,10 @@ class GetDeliveryEvidenceUseCase:
         if isinstance(command, DeliveryEvidenceReadQuery) and command.view == 'readiness':
             from core.ports.delivery_readiness import ReadinessActor
 
+            readiness_actor = ReadinessActor(actor.actor_id, actor.actor_kind, actor.realm_id, actor.board_id)
+            options = {"response_renderer": self.readiness_renderer} if self.readiness_renderer is not None else {}
             return await uow.services.delivery_readiness.read_persisted_detail(
-                command.readiness_query(), actor=ReadinessActor(
-                    actor.actor_id, actor.actor_kind, actor.realm_id, actor.board_id))
+                command.readiness_query(), actor=readiness_actor, **options)
         if isinstance(command, DeliveryEvidenceReadQuery) and command.card_id is not None:
             if command.view == "resume":
                 result = await uow.services.delivery_evidence.card_resume(command, actor_id=actor.actor_id)

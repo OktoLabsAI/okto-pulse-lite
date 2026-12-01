@@ -1,0 +1,190 @@
+{
+  "authority": [
+    "A62",
+    "K13"
+  ],
+  "previous_commit": "87810faa",
+  "source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+  "source_blobs": {
+    "frontend/src/components/architecture/ArchitectureTab.tsx": "43152882cd3550a773e5d0d7c1eb4c591ac175c9",
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": "7a4a966e0347c407878d51a84d682c222bb3d9a6",
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": "0f472c3c2630d3866427162a624a272316294b09",
+    "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": "18fa56fe63c9e817cc58ecc23526ed59f0f83392"
+  },
+  "original_stores_used": false,
+  "fixture": "Rebuilt historical Lite wheels used separate disposable homes with two draft Specs each. The corrected installation recorded the native payload and matched the full diagram and payload again after restart.",
+  "prior_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "42c2c79a35523f2b9c4ec9019783580d21dcc332c3f320036a00fbf1c425b598"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+  },
+  "browser": {
+    "control": {
+      "runs": [
+        {
+          "width": 1440,
+          "named": false,
+          "modal": false,
+          "focusEntered": false,
+          "layout": {
+            "modalFits": true,
+            "editorWidth": 582,
+            "submitFits": true
+          },
+          "restored": false
+        },
+        {
+          "width": 390,
+          "named": false,
+          "modal": false,
+          "focusEntered": false,
+          "layout": {
+            "modalFits": true,
+            "editorWidth": 44,
+            "submitFits": true
+          },
+          "restored": false
+        }
+      ]
+    },
+    "fixed": {
+      "runs": [
+        {
+          "width": 1440,
+          "named": true,
+          "modal": true,
+          "focusEntered": true,
+          "layout": {
+            "modalFits": true,
+            "editorWidth": 582,
+            "submitFits": true
+          },
+          "wrapsForward": true,
+          "wrapsBack": true,
+          "restored": true,
+          "restoredAfterImport": true,
+          "postImportFocus": "refresh",
+          "title": "Imported by keyboard at 1440",
+          "read_back": {
+            "format": "excalidraw_json",
+            "type": "container",
+            "shape": "keyboard-shape"
+          }
+        },
+        {
+          "width": 390,
+          "named": true,
+          "modal": true,
+          "focusEntered": true,
+          "layout": {
+            "modalFits": true,
+            "editorWidth": 324,
+            "submitFits": true
+          },
+          "wrapsForward": true,
+          "wrapsBack": true,
+          "restored": true,
+          "restoredAfterImport": true,
+          "postImportFocus": "refresh",
+          "title": "Imported by keyboard at 390",
+          "read_back": {
+            "format": "excalidraw_json",
+            "type": "container",
+            "shape": "keyboard-shape"
+          }
+        }
+      ],
+      "restart_readbacks": 2
+    }
+  },
+  "observations": {
+    "control": {
+      "path": "inventory/evidence/excalidraw-import/control.json",
+      "sha256": "418ea1f632cba9e8987da9f017cda76acb7e4ee1697c97ea0b863b0ee87f41db"
+    },
+    "fixed": {
+      "path": "inventory/evidence/excalidraw-import/fixed.json",
+      "sha256": "052bd156335e41a072517a69cbf870aaefa38082baa85d51103ef34d80a37d32"
+    }
+  },
+  "runners": [
+    {
+      "path": "scripts/replay_lite_excalidraw_import.js",
+      "sha256_lf": "5874fada8d8e65e66bb49b756c153d5169bd7724e79746d7fb4158b2a3bfa5e9"
+    },
+    {
+      "path": "scripts/replay_lite_excalidraw_import.py",
+      "sha256_lf": "82b4f62ee6b67a8021af2b4ce6140640379bb2203b9643e53abfcfc10910eb16"
+    },
+    {
+      "path": "scripts/replay_lite_story_accessibility.py",
+      "sha256_lf": "aee643d6a95264b2296f3926d104fc6ed103e3b1053e6d073b9a2994cf88d8e2"
+    },
+    {
+      "path": "scripts/replay_lite_stage_creation.py",
+      "commit": "76a3390546a0d81002a3b07ed9dabb696e1e7b6d",
+      "sha256_lf": "2ba570bb3866713389d11eab23614b31864da310eeea394e90fd948ffbd2630f"
+    },
+    {
+      "path": "scripts/verify_lite_frontend_resources.mjs",
+      "sha256_lf": "955214532bd9954c1f378055a0db6a6d2ff510401a67a41f8ecdac80776a1f31"
+    }
+  ],
+  "vitest": {
+    "passed": 38,
+    "junit": {
+      "path": "inventory/evidence/excalidraw-import/excalidraw-junit.xml",
+      "sha256": "d9b4cb00d7edb4732acf1a5b66b2617da48fc892e64e6361c0b0d60d9111c4d1"
+    }
+  },
+  "screenshots": {
+    "1440": {
+      "path": "output/playwright/r5-excalidraw-import-keyboard/import-1440.png",
+      "sha256": "a2c88e5c7c4d0491ccc97706e788aa91c4a6440a8a3d9f4aff6ab689854108f1"
+    },
+    "390": {
+      "path": "output/playwright/r5-excalidraw-import-keyboard/import-390.png",
+      "sha256": "d29708f9dc95ae3b0b601950d2e1f582c5b7e1e408b7960ea3b69dc8cba379e0"
+    }
+  },
+  "package": {
+    "frontend_tree": "1f9effe150145a5ddd4f3ec24cb8691b801c7d25",
+    "packaged_files": 80,
+    "non_frontend_files_identical": 1407,
+    "build_metadata_changes": {
+      "METADATA": [
+        "Metadata-Version: 2.4",
+        "Metadata-Version: 2.5"
+      ],
+      "WHEEL": [
+        "Generator: hatchling 1.29.0",
+        "Generator: hatchling 1.33.0"
+      ]
+    },
+    "http_manifest_entries": 79,
+    "diagram_modules": 27,
+    "diagram_source": {
+      "path": "inventory/evidence/excalidraw-import/diagram-source.json",
+      "sha256": "607f199b3369104fff93020c91a67b836c6e78f39cdd9d9f1b730551074669ec"
+    },
+    "served_assets": {
+      "path": "inventory/evidence/excalidraw-import/served-assets.json",
+      "sha256": "ce292918d6efd035a961ae0c8e96fc860f3b337d934cdc585753ad39ad83b867"
+    },
+    "rebuilt_non_frontend_files_identical": 1409
+  },
+  "rebuilt_wheels": {
+    "control": {
+      "path": "dist/story-accessibility/fixed/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "0cd89fae7ed5e858d2c43605cd43477a64814777e83672a2a0d755a00203e7a6"
+    },
+    "fixed": {
+      "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+    }
+  },
+  "control_source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3"
+}

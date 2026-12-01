@@ -1,0 +1,8 @@
+lite pending: cognitive_consolidation_pending: cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)
+lite pending_with_skip: allowed
+lite expired: skip_expired: skip_expired: card done transition blocked by cognitive readiness (root_cause_unconfirmed)
+lite valid: allowed
+lite ready: allowed
+lite advisory_expired: allowed
+lite rollout_disabled: allowed
+lite confirmed all cognitive completion cases

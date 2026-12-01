@@ -1,0 +1,36 @@
+{
+  "edition": "lite",
+  "origin": "http://127.0.0.1:60329",
+  "board": {
+    "id": "fb14a01f-fe86-4153-9428-7f3b71b9d6f3",
+    "title": "My Board"
+  },
+  "packages": [
+    {
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "members": 1485,
+      "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl"
+    }
+  ],
+  "cases": {
+    "desktop": {
+      "id": "ea41e882-06e2-58a2-a26f-4bcdd457b935",
+      "title": "Execution report desktop Task",
+      "card_path": "/cards/ea41e882-06e2-58a2-a26f-4bcdd457b935"
+    },
+    "mobile": {
+      "id": "7a285006-e57d-5322-95e8-edfe4478ca54",
+      "title": "Execution report mobile Task",
+      "card_path": "/cards/7a285006-e57d-5322-95e8-edfe4478ca54"
+    },
+    "linked": {
+      "id": "5913ca22-2c7c-5a92-84f9-b14f5520273f",
+      "title": "Execution report linked Task",
+      "card_path": "/cards/5913ca22-2c7c-5a92-84f9-b14f5520273f"
+    }
+  },
+  "synthetic_impact_path": "src/completion.py",
+  "unlinked_creation_status": 400,
+  "legacy_link_fixture": true,
+  "original_stores_used": false
+}

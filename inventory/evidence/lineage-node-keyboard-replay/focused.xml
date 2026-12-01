@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="31" failures="0" errors="0" time="5.4622037">
+    <testsuite name="src/hooks/__tests__/useDialogFocusTrap.test.tsx" timestamp="2026-11-30T12:51:44.606Z" hostname="Alienware_m15" tests="3" failures="0" errors="0" skipped="0" time="0.6330665">
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; includes a native disclosure in Tab wrapping and skips its collapsed content" time="0.4440238">
+        </testcase>
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; preserves focus deliberately set inside the dialog before the initial frame" time="0.0539018">
+        </testcase>
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; sets initial focus, wraps Tab in both directions, and restores the opener" time="0.1307548">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/traceability/__tests__/LineageGraphModal.test.tsx" timestamp="2026-11-30T12:51:44.608Z" hostname="Alienware_m15" tests="27" failures="0" errors="0" skipped="0" time="4.7895238">
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; assigns explicit right-to-left handles for forward edges and reversed handles only for back edges" time="0.0023774">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; loads source paths on demand and continues from a canonical frontier without opening work" time="0.6220359">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; shows tasks directly after Specs without a Sprint stage or navigation target" time="0.0333229">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; keeps the lineage graph open when Show details opens an entity modal" time="0.0265435">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; selects a focused lineage node from a React Flow selection event for Enter" time="0.1790847">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; selects a focused lineage node from a React Flow selection event for  " time="0.123375">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; does not attribute requested-entity counts to another selected node" time="0.1192417">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; shows details for a selected Story node" time="0.0180805">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; orders the stage bar with Stories before Ideation without horizontal overflow" time="0.01336">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; uses two-thirds horizontal spacing between lineage stages" time="0.0174068">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; renders bug regression test links in the lineage graph" time="0.0139638">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; overlays all lineage dependencies without replacing origin nodes or edges" time="0.4490612">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; deduplicates card variants and renders their real related types" time="0.2323378">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; preserves lineage nodes and edges when dependency IDs collide" time="0.2354043">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; keeps integer dependency columns from overlapping adjacent SDLC nodes" time="0.1777963">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; keeps dependent Specs in their Refinement lanes when derivatives fan out" time="0.1622444">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; centers Refinements on multi-Spec branch lanes without overlap" time="0.1873475">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; routes a lineage edge through reverse handles when dependency order opposes it" time="0.1728555">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; disables edge animation for dense dependency overlays" time="0.2203461">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; shows an empty overlay state while preserving the complete lineage" time="0.1697883">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; offers dependency view for any entity with a resolved lineage" time="0.1434326">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; keeps lineage visible while the dependency overlay is loading" time="0.1780817">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; keeps lineage visible and retryable when the dependency overlay fails" time="0.2616349">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; never composes a dependency snapshot requested during a lineage refresh" time="0.4041595">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; fails closed on a lineage membership drift without hiding the base graph" time="0.2818801">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; rejects an old-server lineage payload without replacing the base lineage" time="0.2916837">
+        </testcase>
+        <testcase classname="src/components/traceability/__tests__/LineageGraphModal.test.tsx" name="LineageGraphModal &gt; exposes modal, toggle, region, and live-state semantics" time="0.0493544">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/traceability/__tests__/useMeasuredLineageNodes.test.ts" timestamp="2026-11-30T12:51:44.613Z" hostname="Alienware_m15" tests="1" failures="0" errors="0" skipped="0" time="0.0396134">
+        <testcase classname="src/components/traceability/__tests__/useMeasuredLineageNodes.test.ts" name="controlled lineage measurements &gt; publishes dimensions for the minimap without permitting drag, deletion or selection changes" time="0.0347905">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,172 @@
+{
+  "scope": "Installed Task completion through the independent cognitive consolidation and supplementary readiness gates.",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K17",
+    "A1-06",
+    "A16"
+  ],
+  "input_commit": "d8cf4e83438f97391a843b98f3fb056698b5f074",
+  "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "gate_ids": [
+    "board_setting:skip_cognitive_consolidation",
+    "gate_contract:cognitive_readiness",
+    "gate_contract:sdlc_completion"
+  ],
+  "original_stores_used": false,
+  "fixture": "Two disposable Boards use native REST for setup, public setting edits, previews and Task moves. The parent Specs and inherited untyped policy are preconditioned in disposable SQLite. The native filesystem adapter materializes synthetic cognitive items. The real server starts with the rollout flag enabled and restarts with it disabled to retry the same previously blocked Task. The public Board PATCH exposes the consolidation skip and omits the inherited rollout policy.",
+  "before_toggle": {
+    "raw_legacy_policy": "blocking",
+    "skip_consolidation": false
+  },
+  "after_toggle": {
+    "raw_legacy_policy": "blocking",
+    "skip_consolidation": true
+  },
+  "after_restart": {
+    "raw_legacy_policy": "blocking",
+    "skip_consolidation": true
+  },
+  "decisions": {
+    "pending": {
+      "reason": "cognitive_consolidation_pending",
+      "http": 409,
+      "status": "in_progress",
+      "moves": 1
+    },
+    "pending_with_skip": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "expired": {
+      "reason": "skip_expired",
+      "http": 409,
+      "status": "in_progress",
+      "moves": 1
+    },
+    "valid": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "ready": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "advisory_expired": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "rollout_disabled": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/card-cognitive-readiness-replay/historical/replay.py",
+      "sha256": "56b2238eaaeeae6d0f59100daac0dfa733e4e128f86dcc7bb0b8bf803b1c935a"
+    },
+    {
+      "path": "inventory/evidence/card-execution-policy-replay/historical/replay.py",
+      "sha256": "2dcc0f3f8666ce438c6b25639681efef92a9b1ebbd250d9ee5a9a57cdfe3d2cf"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/historical/replay.py",
+      "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
+    },
+    {
+      "path": "inventory/evidence/code-attestor-policy-replay/historical/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/tagged-result.json",
+        "sha256": "dfef56654c834329c9f2d2583e3fb3148e20d271ea85e460634b811dfe744170"
+      },
+      "http": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/tagged-http.json",
+        "sha256": "e2f73f4306575f0aeadabc17d16da3c188c1375c080666d5ff3c386efa43dbf4"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/tagged.stdout",
+        "sha256": "5f24a68528bdbbb9bdccfcfb1c8901d9ef48a361d5c067b52a6f06cdc1256587"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/lite-result.json",
+        "sha256": "9b7b53b11afc05e0e63547f3cfa8b5c94a3449b808c543b9fccda253614e2595"
+      },
+      "http": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/lite-http.json",
+        "sha256": "ad4a031edd406eb5e1e59ebb4a06646336a9902954d8778d9182603565ed9921"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-cognitive-readiness-replay/lite.stdout",
+        "sha256": "ea2deb2119ea913009ee9d974fdd2c9b811a49d93c690759c01d4886d94a2e6b"
+      }
+    }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-cognitive-readiness-replay/local/replay-final.py",
+      "sha256": "4e19523dd1a9bf11c9072ea6499e68c1635fda98a33c6aa64c74187e85f347c2"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/local/replay.py",
+      "sha256": "357ac8b06f4caa4cd36c720d3d55e6a63630eba225db3a5465905988c7f7a11c"
+    },
+    {
+      "path": "inventory/evidence/card-execution-policy-replay/local/replay.py",
+      "sha256": "35d9c8045765c7f319ba8dff8e1bc126781140c408069d3a62b2e234185064de"
+    }
+  ]
+}

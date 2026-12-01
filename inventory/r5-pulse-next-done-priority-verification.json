@@ -1,0 +1,308 @@
+{
+  "scope": "Recommendation order only. The installed test reran the prior Test Card Board policy exercise in a fresh disposable store.",
+  "previous_source_commit": "2e5daf2666fd7f5f5240e0abb4eef79d23559f68",
+  "installed_package_verification": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "89dbe2ecc9574416ae5171c5e366599950956b8be67a5020de03031e0a1415d6",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "installed_member_count": 1486
+  },
+  "wheel_delta": {
+    "previous_wheel_sha256": "a4ea04f33973c143f341f21efb9f6f056d45f9fe40d0ff28e13e0e91b28b4bd1",
+    "current_wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "members_compared": 1486,
+    "unchanged_members": 1485,
+    "changed_members": [
+      "pulse_lite/inbound/lite_mcp_progress.py"
+    ],
+    "frontend_members": 80
+  },
+  "current_source": {
+    "path": "src/pulse_lite/inbound/lite_mcp_progress.py",
+    "sha256": "443dcad5f8542a9e0faaa5d3f45c238db790421767a4ed0e27ebd3425382124b"
+  },
+  "native_fixture": {
+    "runner": "scripts/verify_lite_test_card_coverage_policy.py",
+    "source_sha256": "084ba9e1872765c53feebf4243ee545c7fae1697b81e4c8c9e4a26e8196ebdcf",
+    "previous_evidence": "inventory/r5-test-card-coverage-policy-verification.json",
+    "preparation": "Only the two new Specs' statuses were prepared offline, to isolate Test Card admission.",
+    "server_log_sha256": [
+      "9d64bdcebca7312c2f3b6479245f62eeac1324fa1fdd36a90051efde4329d1ab",
+      "eb6d2e57c27636dde2479c4ad5578fe1bb0818ab1b3d5b00cf7d08bf2c8deae6",
+      "b1be15efb3140a1876abbe6e194d6eec2d8ed5d2316a81a12876b5e979a2adfb"
+    ]
+  },
+  "recommendations": {
+    "initial": {
+      "previous": {
+        "scoped_gate_result": "fail",
+        "native_done_admitted": false,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "current": {
+        "scoped_gate_result": "fail",
+        "native_done_admitted": false,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      }
+    },
+    "coverage_skipped": {
+      "previous": {
+        "scoped_gate_result": "skipped",
+        "native_done_admitted": true,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "current": {
+        "scoped_gate_result": "skipped",
+        "native_done_admitted": true,
+        "next_actions": [
+          "transition:done",
+          "report_scenario_result",
+          "resolve_gate"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      }
+    },
+    "delivery_precedence": {
+      "previous": {
+        "scoped_gate_result": "fail",
+        "native_done_admitted": false,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "current": {
+        "scoped_gate_result": "fail",
+        "native_done_admitted": false,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      }
+    },
+    "after_restart": {
+      "previous": {
+        "scoped_gate_result": "skipped",
+        "native_done_admitted": true,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "current": {
+        "scoped_gate_result": "skipped",
+        "native_done_admitted": true,
+        "next_actions": [
+          "transition:done",
+          "report_scenario_result",
+          "resolve_gate"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      }
+    },
+    "control_after_restart": {
+      "previous": {
+        "scoped_gate_result": "fail",
+        "native_done_admitted": false,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      },
+      "current": {
+        "scoped_gate_result": "fail",
+        "native_done_admitted": false,
+        "next_actions": [
+          "report_scenario_result",
+          "resolve_gate",
+          "transition:validation"
+        ],
+        "scenario": "not_run",
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        }
+      }
+    }
+  },
+  "refusals": {
+    "initial": {
+      "rest": {
+        "status": 409,
+        "decision": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      },
+      "mcp": {
+        "decision": "POLICY_BLOCKED",
+        "reason": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      }
+    },
+    "blocking": {
+      "rest": {
+        "status": 409,
+        "decision": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      },
+      "mcp": {
+        "decision": "POLICY_BLOCKED",
+        "reason": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      }
+    },
+    "control_after_restart": {
+      "decision": "POLICY_BLOCKED",
+      "reason": "scope_progress_incomplete",
+      "status_after": "in_progress"
+    }
+  },
+  "advisory_completions_after_restart": {
+    "rest": {
+      "lifecycle": "done",
+      "scenario": "not_run",
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    "mcp": {
+      "lifecycle": "done",
+      "scenario": "not_run",
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      }
+    }
+  },
+  "regression": {
+    "previous_wheel": {
+      "expected_failure": "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "first_recommendation": "link_criterion",
+      "junit_sha256": "1383a1d5f1be81363e99bd64f17cce59616b1f9cfcea602c899e7cebea343d49"
+    },
+    "current_wheel": {
+      "passed": 45,
+      "cases": [
+        "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "test_report_commits_the_same_guide_as_next_and_preserves_scope",
+        "test_lite_lifecycle_moves_share_current_rest_state",
+        "test_board_traceability_mode_patch_reaches_the_card_start_gate",
+        "test_board_receipt_policy_patch_reaches_the_card_start_gate[committed]",
+        "test_board_receipt_policy_patch_reaches_the_card_start_gate[dirty_worktree]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-mcp]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-rest]",
+        "test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-mcp]",
+        "test_saved_board_code_traceability_controls_card_completion[rest]",
+        "test_saved_board_code_traceability_controls_card_completion[mcp]",
+        "test_required_refinement_evidence_gates_completion"
+      ],
+      "junit_sha256": "d8179dd159135bc4330bba23301c227445ee18c7c888f9f8509db7e7f89050dd"
+    }
+  }
+}

@@ -1312,7 +1312,8 @@
           "enum": [
             "lite_scope_progress",
             "core_sdlc_registry_v1",
-            "relational_source"
+            "relational_source",
+            "core_ambiguity_gate_v1"
           ]
         },
         "configuration": {
@@ -1438,6 +1439,48 @@
                 },
                 "required": [
                   "mode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "core_ambiguity_gate_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "maximum_score": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "reason_code": {
+                    "type": "string",
+                    "enum": [
+                      "ambiguity_gate_disabled",
+                      "ambiguity_gate_skipped",
+                      "ambiguity_assessment_missing",
+                      "ambiguity_assessment_stale",
+                      "ambiguity_score_exceeds_threshold",
+                      "ambiguity_gate_ready"
+                    ]
+                  }
+                },
+                "required": [
+                  "maximum_score",
+                  "reason_code"
                 ],
                 "additionalProperties": false
               }

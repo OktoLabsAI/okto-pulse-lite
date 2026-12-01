@@ -1,6 +1,7 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { FileUp, X, AlertTriangle, Info } from 'lucide-react';
 import type { ArchitectureDiagramType } from '@/types';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 
 export interface ExcalidrawImportPreflight {
@@ -30,6 +31,7 @@ interface ExcalidrawImportDialogProps {
   replaceOptions?: { id: string; title: string }[];
   blockedReason?: string;
   baseReview?: ReactNode;
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null;
 }
 
 export function ExcalidrawImportDialog({
@@ -40,7 +42,10 @@ export function ExcalidrawImportDialog({
   replaceOptions = [],
   blockedReason,
   baseReview,
+  restoreFocusFallback,
 }: ExcalidrawImportDialogProps) {
+  const titleId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(open, undefined, restoreFocusFallback);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [title, setTitle] = useState('Imported architecture');
   const [description, setDescription] = useState('');
@@ -193,19 +198,27 @@ export function ExcalidrawImportDialog({
 
   return (
     <div className="fixed inset-0 z-[80] bg-black/50 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+      <div
+        ref={dialogRef}
+        onKeyDown={onKeyDown}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900"
+      >
+        <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between shrink-0">
           <div>
             <p className="text-xs uppercase tracking-wide text-gray-500">Architecture Import</p>
-            <h3 className="text-base font-semibold text-gray-900 dark:text-white">Import Excalidraw</h3>
+            <h3 id={titleId} className="text-base font-semibold text-gray-900 dark:text-white">Import Excalidraw</h3>
           </div>
           <button type="button" disabled={saving} onClick={onClose} className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded" title="Close">
             <X size={18} />
           </button>
         </div>
 
-        <div className="grid grid-cols-[280px_1fr] min-h-[520px]">
-          <aside className="border-r border-gray-200 dark:border-gray-700 p-4 space-y-4 bg-gray-50 dark:bg-gray-950">
+        <div className="grid min-h-0 grid-cols-1 overflow-y-auto md:grid-cols-[280px_minmax(0,1fr)] md:grid-rows-[minmax(520px,auto)]">
+          <aside className="border-b border-gray-200 dark:border-gray-700 p-4 space-y-4 bg-gray-50 dark:bg-gray-950 md:border-b-0 md:border-r">
             <input
               ref={fileRef}
               type="file"
@@ -254,7 +267,7 @@ export function ExcalidrawImportDialog({
             </label>
           </aside>
 
-          <main className="p-4 space-y-3">
+          <div className="min-w-0 p-4 space-y-3">
             {blockedReason && <div role="status" className="rounded border border-amber-300 p-3 text-sm dark:border-amber-800">
               <p>{blockedReason}</p>{baseReview}
             </div>}
@@ -268,10 +281,10 @@ export function ExcalidrawImportDialog({
               className="w-full h-[380px] px-3 py-2 text-xs font-mono border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 resize-none"
             />
             {renderFeedback()}
-          </main>
+          </div>
         </div>
 
-        <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700 flex items-center justify-end gap-2">
+        <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700 flex items-center justify-end gap-2 shrink-0">
           <button type="button" disabled={saving} onClick={onClose} className="btn btn-secondary text-sm">Cancel</button>
           <button
             type="button"

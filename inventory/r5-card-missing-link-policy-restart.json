@@ -1,0 +1,171 @@
+{
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K15",
+    "A1-07",
+    "A16"
+  ],
+  "gate_ids": [
+    "board_setting:missing_link_gate",
+    "gate_contract:missing_link_gate"
+  ],
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "input_commit": "08140770e347063094d53353bff7e03eb555bde7",
+  "scope": "Card Validation to Done with a dangling linked Test Task reference under persisted Board policy.",
+  "original_stores_used": false,
+  "fixture": "The installed packages create Boards, Specs and Cards over REST. Disposable SQLite seeds the retained Validation state of a legacy standalone Card and one dangling linked Test Task ID. The installed semantic authority adapter seals that state. All observed policy decisions and completion writes run over native REST.",
+  "outcomes": {
+    "before": {
+      "edited": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "validation",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      },
+      "control": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "validation",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      }
+    },
+    "after_restart": {
+      "edited": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "mode": "advisory",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      },
+      "control": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "validation",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      }
+    },
+    "restored": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "settings": {
+      "initial": "blocking",
+      "edited_after_restart": "advisory",
+      "control_after_restart": "blocking",
+      "restored": "blocking",
+      "unrelated_preserved": true
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/card-missing-link-policy-replay/historical/replay-card.py",
+      "sha256": "ea3d46f6564c8ecebae22f03d6fa213923d3fdfcfdb8e5a71ecea29077a7c57b"
+    },
+    {
+      "path": "inventory/evidence/spec-missing-link-policy-replay/historical/replay.py",
+      "sha256": "d94eb45799338dc6786967f51fdc54c55b07d5a0f31df98824f9d36628bca71f"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/tagged-result.json",
+        "sha256": "1ce6e45d9fe91e2fa11240a04690c1baf8d87a0419fdc1a71a073782684fdd44"
+      },
+      "http": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/tagged-http.json",
+        "sha256": "5c01d819e287ae60f525a03897b79191f4a4763159f614bc5f0094f5a9aab210"
+      },
+      "log": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/tagged.stdout",
+        "sha256": "5406b64c1a9139c0f3d379e02eadbefc3cd9562715d1cddc9edb4ec70d2949e0"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/lite-result.json",
+        "sha256": "33af9b1acae8f700009015e189f29ab8abb9a6d464383290f9c467a5dc5db1a8"
+      },
+      "http": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/lite-http.json",
+        "sha256": "a3b380039357f410632ab27637f601d5ca487938692d25c2ceabb9dfc3d335de"
+      },
+      "log": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/lite.stdout",
+        "sha256": "265890a0e7bae2b8cb2f1ee71d34ece137174dd1a69a1db243111dc6c415b945"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-missing-link-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-missing-link-policy-replay/local/replay-card.py",
+      "sha256": "1d9019e3c951943d0d5371918410cc9ca7885405145cd4bf6aebcda7f8519dc2"
+    },
+    {
+      "path": "inventory/evidence/card-missing-link-policy-replay/local/helper/replay.py",
+      "sha256": "29099a1bffac0bcbe9aacc61cb578123cd5877e81bfe9e807899f8be52a9a947"
+    }
+  ]
+}

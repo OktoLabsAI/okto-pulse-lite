@@ -1,0 +1,472 @@
+{
+  "scope": "Tagged-to-release review of startup, seed, credential, migration, settings persistence and recovery sources and their test files.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "34e0b5cf85b93563435bdde347486d80b2a0b3c2",
+  "standard_marker": "not e2e and not stress",
+  "raw_observations": {
+    "pending-plumbing-tests": {
+      "junit_sha256": "7a6a31c0933d0e970c18dc4fa504bece787a9927f72c56a3ed3d34775f47d2fe",
+      "collected": 266,
+      "passed": 266
+    },
+    "pending-storage-side": {
+      "junit_sha256": "a1892849aa46f306dce72b517371a7c4508cead9d15b3a4dfa2c05319abad54e",
+      "collected": 12,
+      "passed": 12
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml",
+        "sha256": "7a7720efc2e73729d256acfa96843922552809e27b5332ce38060c74c58931aa"
+      },
+      "passed": 266,
+      "files": {
+        "tests/test_amendment_storage_upgrade.py": "22b99a5f6e3df39ec34ec02d02a69a637869f982",
+        "tests/test_application_persistence_adapter.py": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+        "tests/test_cli_init.py": "fa12377ba5a1073f79fc8dc0a0d54fb51553e67f",
+        "tests/test_cli_init_lock_capability.py": "9ee8028e24dd8b46c22c8862810b2f830889e53c",
+        "tests/test_cli_storage_guidance.py": "f1bfa601ec0b6c709d9990e13bf163a8f8297097",
+        "tests/test_data_home_identity.py": "b9995dd14e687c80c2c7ea914dc393bb59876d45",
+        "tests/test_frontend_release_version.py": "652ddf56de0ac82e9a4f28d2336ca888a7cb8494",
+        "tests/test_governed_artifact_deletion_persistence.py": "a3b31bb0735bbc74257651d426803fd635333084",
+        "tests/test_hnd2_credential_surface_gate.py": "5e35982968fbd0b9681e059a4ca3bb8b832fa9f3",
+        "tests/test_issue_84_88_regressions.py": "b847892532aebe9d81ed3fa4e4f5514f6028e358",
+        "tests/test_joint_recovery_snapshot.py": "93e3f9d3ea7ff5e57340da94283f7461adfe7756",
+        "tests/test_readiness_projection_worker.py": "314b66b67cdb06471adf042afe6e4ac1afb19cc9",
+        "tests/test_readiness_schema_upgrade.py": "224aa3470cc9f46c46ce2ae3e12901b4480de231",
+        "tests/test_recovery_storage_references.py": "e7ff49f57fe551db688f04fa27d0bc7675de717f",
+        "tests/test_storage_upgrade_v043.py": "2e5165dc93c883b3a9ec8e940701e1d05670ea33",
+        "tests/test_verification_storage_upgrade.py": "f236f6710a7951e6bf286f55f800c3bca1c58a1b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml",
+        "sha256": "d1ff1ff426769da8413e906091d1acfa6c17de4cc1b44de291bb54288ac4c304"
+      },
+      "passed": 12,
+      "files": {
+        "tests/test_agent_mentions_rest.py": "079111edd22ac30c4fb2d736b483da68b521e90a",
+        "tests/test_f01_community_orm_ownership.py": "be96003e8aa224245f48c1c6949669974e0f0e13",
+        "tests/test_seed_demo.py": "688b5533e2c716483faefbf861884df521bea5be"
+      }
+    }
+  ],
+  "packaged_sources": {
+    "src/core/ports/application_persistence.py": {
+      "wheel_member": "core/ports/application_persistence.py",
+      "sha256_lf": "b7dc9a9f9caaaf2caa6fcd35dc4f0e1de29be19ad72deea31e1b1ff9bdbfad2f"
+    },
+    "src/pulse_lite/adapters/credential_surface_gate.py": {
+      "wheel_member": "pulse_lite/adapters/credential_surface_gate.py",
+      "sha256_lf": "e42c4fcfc2c65bac6036ea931b6a769f98b85cad011bef29082bf7df7be33977"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_application_persistence.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_application_persistence.py",
+      "sha256_lf": "1a1e9c36a2178a988c941b1705c6d8f56a439f76cd20f52a88befce35a270a2d"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_schema_contract.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_schema_contract.py",
+      "sha256_lf": "d40e0404810d11c6f0b3b81a637d3a65c695ad21987c227bd2368bff36821030"
+    },
+    "src/pulse_lite/cli.py": {
+      "wheel_member": "pulse_lite/cli.py",
+      "sha256_lf": "b8a260d56b9e0b2e0b42dd602c8d3ad59dc7df09d955be1d9c56728d17290556"
+    },
+    "src/pulse_lite/config.py": {
+      "wheel_member": "pulse_lite/config.py",
+      "sha256_lf": "663e4b6834ea4da4535fa211828fd8b4471e903887e82c1251959b19bae345a6"
+    },
+    "src/pulse_lite/data_home.py": {
+      "wheel_member": "pulse_lite/data_home.py",
+      "sha256_lf": "772e33e233bcbae896c36cac0e453532ceadfc0464c31951624fde37496d5e98"
+    },
+    "src/pulse_lite/seed.py": {
+      "wheel_member": "pulse_lite/seed.py",
+      "sha256_lf": "d33b0034ad479fd6ed06b35a0a95fbd75e9ffabb587e293d512b903cfc66a200"
+    }
+  },
+  "installed_replay_references": [],
+  "installed_smoke": {
+    "result": {
+      "path": "inventory/evidence/startup-storage-file-deltas/installed-smoke.json",
+      "sha256": "84a2659f3d29ae74ad8a8cc302b7e6c5c25513dea7556e426b6f2310cbec3b22"
+    },
+    "runner": {
+      "path": "scripts/smoke_lite_wheel.py",
+      "sha256_lf": "f1ff121ee1ff88285c6eb63aa7f10e17f4ac9182c75a4fa3956e1779beffda0a"
+    },
+    "raw_output_sha256": "50abc951ace5221a7e0896bbbc66c4c508419567afac05821a785b4ba025da86",
+    "original_databases_used": false
+  },
+  "installed_migration": {
+    "path": "inventory/r5-installed-storage-migration-chain.json",
+    "sha256_lf": "26f79590b3be0f625d6637ffabb43902ec705ac654f67e7a3ff4232a956d3398"
+  },
+  "files": {
+    "src/core/ports/application_persistence.py": {
+      "id": "files:core:src/okto_pulse/core/ports/application_persistence.py",
+      "authority": "M01/M02/M14/R08/K17",
+      "baseline_blob": "a58459cc085855a919e2465dbe7453ad8f63a355",
+      "candidate_blob": "dc78ba08abe8468bc14df309c3121ec3195792bf",
+      "authorized_delta": "Support case-insensitive literal matching for agent mentions.",
+      "review": "Adds a typed literal substring filter for preserved mentions. The existing operator types remain available.",
+      "cases": [
+        "tests/test_agent_mentions_rest.py::test_agent_mentions_rest_matches_native_and_serializes_seen_replay"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/credential_surface_gate.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/credential_surface_gate.py",
+      "authority": "M01/M12/M14/K17",
+      "baseline_blob": "0429ea595c7592f8993155a316604e9bc69c1aa2",
+      "candidate_blob": "c6a626eeb072204d9b45135838ac4fe4aa6531a3",
+      "authorized_delta": "Scan the relocated package and preserve the reveal-once authorization and legacy source audits.",
+      "review": "Audits the installed Lite Python tree and recognizes the relocated reveal-once entrypoints. The legacy layout continues to use the same allowlist and the same rejection behavior.",
+      "cases": [
+        "tests/test_hnd2_credential_surface_gate.py::test_hnd2_credential_surface_gate_blocks_printing_agent_api_key[okto_pulse/community]",
+        "tests/test_hnd2_credential_surface_gate.py::test_hnd2_credential_surface_gate_blocks_printing_agent_api_key[pulse_lite]",
+        "tests/test_hnd2_credential_surface_gate.py::test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces",
+        "tests/test_hnd2_credential_surface_gate.py::test_hnd2_init_requires_primary_delivery_without_recovering_returned_key[False]",
+        "tests/test_hnd2_credential_surface_gate.py::test_hnd2_init_requires_primary_delivery_without_recovering_returned_key[True]"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_application_persistence.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py",
+      "authority": "M08/M14/R04/R08/K15/K17/A16/A47",
+      "baseline_blob": "360aedca2f186279b69190e7f2dfbd4a00d7adc3",
+      "candidate_blob": "3f77640f634600ad0ffac85a397a2d51ef92471f",
+      "authorized_delta": "Resolve authenticated local ownership and match agent mentions literally. Compare SQLite Board settings by their contents and retain the exact stored snapshot for the write fence.",
+      "review": "Uses literal matching for mentions, preserves local operator authority in its own realm, and compares Board settings semantically before fencing the exact SQLite snapshot. Concurrent writes still prevent stale updates.",
+      "cases": [
+        "tests/test_agent_mentions_rest.py::test_agent_mentions_rest_matches_native_and_serializes_seen_replay",
+        "tests/test_application_persistence_adapter.py::test_agent_seen_item_is_board_scoped",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[compact]",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[json-null]",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[spaced]",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[sql-null]",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_accepts_equivalent_sqlite_json[unicode]",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot[False]",
+        "tests/test_application_persistence_adapter.py::test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot[True]"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml",
+        "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_schema_contract.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_schema_contract.py",
+      "authority": "M01/M05/M07/K15",
+      "baseline_blob": "0d50ccbd28191c292810292b0f2c02426002bfb7",
+      "candidate_blob": "bd3b225a7f92d93a3332f16e928297f605b7e6b2",
+      "authorized_delta": "Record the exact current ORM metadata digest alongside the inherited Community digest.",
+      "review": "Retains the baseline ORM digest and records the complete format-411 metadata digest. The verified table set differs by the four Lite progress and revision tables.",
+      "cases": [
+        "tests/test_f01_community_orm_ownership.py::test_community_engine_and_session_create_full_schema",
+        "tests/test_f01_community_orm_ownership.py::test_community_metadata_matches_complete_current_schema_contract",
+        "tests/test_f01_community_orm_ownership.py::test_schema_contract_hash_preserves_compound_index_expression_order"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml"
+      ]
+    },
+    "src/pulse_lite/cli.py": {
+      "id": "files:community:src/okto_pulse/community/cli.py",
+      "authority": "M01/M11/M12",
+      "baseline_blob": "aa1d236d4a73aade11bff7236eb752bfeaab1010",
+      "candidate_blob": "5bb92b8301855220adecb863254f2c79415d3b78",
+      "authorized_delta": "Add the Lite command, home selection and backup. Complete pending starter graph setup during init.",
+      "review": "Registers the Lite name and selected home, claims new stores under the serve lock, resumes a pending starter graph, and exposes explicit backup and copy operations. Installed evidence also exercises refusal and reports verified upgrade destinations.",
+      "cases": [
+        "tests/test_cli_init.py::test_init_real_engine_closes_wals_and_reopens_every_graph_strictly_offline",
+        "tests/test_cli_init.py::test_init_registers_community_kg_before_seed_and_fails_closed",
+        "tests/test_cli_init.py::test_mcp_export_uses_only_freshly_revealed_credentials",
+        "tests/test_cli_init_lock_capability.py::test_init_refuses_live_runtime_before_composition",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[False-init]",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[False-serve]",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[True-init]",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[True-serve]"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "src/pulse_lite/config.py": {
+      "id": "files:community:src/okto_pulse/community/config.py",
+      "authority": "M01/M12",
+      "baseline_blob": "0757d6e0b7edf26a066113837e846490115caafa",
+      "candidate_blob": "73fe177d1b6560f2535a4c6cc908d4758589b282",
+      "authorized_delta": "Resolve the new data home and bundled distribution version.",
+      "review": "Resolves the Lite default home and derives the local graph path from the chosen data directory. Explicit paths, the established precedence, and compatible legacy graph syntax remain supported.",
+      "cases": [
+        "tests/test_data_home_identity.py::test_data_home_origin_precedence_is_resolved_once",
+        "tests/test_data_home_identity.py::test_dotenv_data_dir_equal_to_default_keeps_source_provenance",
+        "tests/test_data_home_identity.py::test_explicit_empty_data_dir_uses_default_without_old_alias",
+        "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home[blank]",
+        "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home[both]",
+        "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home[default]",
+        "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home[dotenv]",
+        "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home[env]",
+        "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home[legacy]"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "src/pulse_lite/data_home.py": {
+      "id": "files:community:src/okto_pulse/community/data_home.py",
+      "authority": "M12",
+      "baseline_blob": "a1e4eeb760f3bbf5763dba65da630065b3aa6091",
+      "candidate_blob": "892af6cc4fabcc0c9553a67323a482243405f7d6",
+      "authorized_delta": "Claim new Lite stores and refuse unmarked stores or shared SQLite files before mutations.",
+      "review": "Preflights store ownership, refuses original, unmarked or linked SQLite files before database access, and writes the Lite identity only under the initialization lock.",
+      "cases": [
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[False-init]",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[False-serve]",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[True-init]",
+        "tests/test_cli_storage_guidance.py::test_incompatible_storage_guidance[True-serve]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[database]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[journal]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[shm]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[wal]",
+        "tests/test_data_home_identity.py::test_cmd_serve_refuses_upstream_home_before_port_or_lock",
+        "tests/test_data_home_identity.py::test_existing_unmarked_database_is_refused_without_writes",
+        "tests/test_data_home_identity.py::test_fresh_default_serve_claims_home_and_prints_identity_before_urls"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "src/pulse_lite/seed.py": {
+      "id": "files:community:src/okto_pulse/community/seed.py",
+      "authority": "M11/M12",
+      "baseline_blob": "34b36b6306aa59ec81d6635e7452e36d3fc3f7db",
+      "candidate_blob": "5ba3381b49879620ce1c33b8dedea43edf9f2d1f",
+      "authorized_delta": "Commit the initial graph bootstrap intent alongside the starter Board.",
+      "review": "Commits the starter graph intent with the initial Board. Restart can pick up pending work, and completion is limited to the matching Board without creating another key.",
+      "cases": [
+        "tests/test_seed_demo.py::test_primary_commit_delivers_key_despite_cancellation",
+        "tests/test_seed_demo.py::test_primary_commit_failure_does_not_deliver_key",
+        "tests/test_seed_demo.py::test_seed_only_my_board_and_agent_is_idempotent[0]",
+        "tests/test_seed_demo.py::test_seed_only_my_board_and_agent_is_idempotent[1]",
+        "tests/test_seed_demo.py::test_seed_only_my_board_and_agent_is_idempotent[None]"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml"
+      ]
+    },
+    "tests/test_amendment_storage_upgrade.py": {
+      "id": "files:community:tests/test_amendment_storage_upgrade.py",
+      "authority": "M01/M08/R07/K15/K17",
+      "baseline_blob": "97ccd666a4988fab2b0df60f38f0b8ee3b47afc4",
+      "candidate_blob": "22b99a5f6e3df39ec34ec02d02a69a637869f982",
+      "authorized_delta": "Keep the frozen SQLite conversion contracts and test the explicit Lite progress copy.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_application_persistence_adapter.py": {
+      "id": "files:community:tests/test_application_persistence_adapter.py",
+      "authority": "M08/K15/A16/A47",
+      "baseline_blob": "3b5788543d6f59cfb60f4ce8118ff325491d91d2",
+      "candidate_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+      "authorized_delta": "Verify equivalent SQLite Board settings JSON and reject a real change while acquiring the write fence.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_cli_init.py": {
+      "id": "files:community:tests/test_cli_init.py",
+      "authority": "M01/M12",
+      "baseline_blob": "da9ddd75bd641a7f52d598d2a3e3947daaebd1b4",
+      "candidate_blob": "fa12377ba5a1073f79fc8dc0a0d54fb51553e67f",
+      "authorized_delta": "Run the native graph bootstrap assertions against the relocated CLI and a valid isolated Lite home.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_cli_init_lock_capability.py": {
+      "id": "files:community:tests/test_cli_init_lock_capability.py",
+      "authority": "M01/M12",
+      "baseline_blob": "e9134259e231b4a4473d8f23a627d5c46f918df9",
+      "candidate_blob": "9ee8028e24dd8b46c22c8862810b2f830889e53c",
+      "authorized_delta": "Test init admission against a complete Lite home identity and a live local lock.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_cli_storage_guidance.py": {
+      "id": "files:community:tests/test_cli_storage_guidance.py",
+      "authority": "M01/R07/K15/K17",
+      "baseline_blob": "21d7e179992153649a852fc3214a0cae136f1caf",
+      "candidate_blob": "f1bfa601ec0b6c709d9990e13bf163a8f8297097",
+      "authorized_delta": "Check the Lite data-home guard and incompatibility guidance on disposable installations.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_data_home_identity.py": {
+      "id": "files:community:tests/test_data_home_identity.py",
+      "authority": "M12",
+      "baseline_blob": "f1fb84cea6a17f2397165fe63fbf611bd6d1a2aa",
+      "candidate_blob": "b9995dd14e687c80c2c7ea914dc393bb59876d45",
+      "authorized_delta": "Isolate default database identity checks from the surrounding test runner configuration.",
+      "replaced_selectors": [
+        "test_baseline:community:tests/test_data_home_identity.py#test_cmd_serve_default_preflight_exits_two_without_lock_or_directory",
+        "test_baseline:community:tests/test_data_home_identity.py#test_default_uninitialized_home_fails_before_creating_any_path",
+        "test_baseline:community:tests/test_data_home_identity.py#test_existing_default_serve_prints_warning_and_identity_before_urls",
+        "test_baseline:community:tests/test_data_home_identity.py#test_main_run_default_preflight_returns_two_before_lock_or_directory"
+      ],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_f01_community_orm_ownership.py": {
+      "id": "files:community:tests/test_f01_community_orm_ownership.py",
+      "authority": "M01/M05/M07/K15",
+      "baseline_blob": "073aa00bdedd3e1a8d622550d77e46cf327325df",
+      "candidate_blob": "be96003e8aa224245f48c1c6949669974e0f0e13",
+      "authorized_delta": "Verify the exact inherited metadata and the four additions to the current Lite schema.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml"
+      ]
+    },
+    "tests/test_frontend_release_version.py": {
+      "id": "files:community:tests/test_frontend_release_version.py",
+      "authority": "M01/M13/R07",
+      "baseline_blob": "e862c524444cc0fbcd8bfdb6ef2f22261c4b605d",
+      "candidate_blob": "652ddf56de0ac82e9a4f28d2336ca888a7cb8494",
+      "authorized_delta": "Verify the About version, scenario labels and Help text in the packaged Lite frontend.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_governed_artifact_deletion_persistence.py": {
+      "id": "files:community:tests/test_governed_artifact_deletion_persistence.py",
+      "authority": "M01/K05/K17",
+      "baseline_blob": "7f371a0b15ac0e9c7dadef91c878006fb58a8ef5",
+      "candidate_blob": "a3b31bb0735bbc74257651d426803fd635333084",
+      "authorized_delta": "Verify tombstone participation under the pinned v10 trigger manifest.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_hnd2_credential_surface_gate.py": {
+      "id": "files:community:tests/test_hnd2_credential_surface_gate.py",
+      "authority": "M01/M12/M14/K17",
+      "baseline_blob": "bcc186b49a0d9902fa8c6306d0f9a4060fcf4ee5",
+      "candidate_blob": "5e35982968fbd0b9681e059a4ca3bb8b832fa9f3",
+      "authorized_delta": "Verify credential output guards and reveal-once initialization in the Lite package and local SQLite home.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_issue_84_88_regressions.py": {
+      "id": "files:community:tests/test_issue_84_88_regressions.py",
+      "authority": "M12/K15",
+      "baseline_blob": "a37a3d3ebd4eb1930a9200cbe4440acedc0dc861",
+      "candidate_blob": "b847892532aebe9d81ed3fa4e4f5514f6028e358",
+      "authorized_delta": "Check acceptance in the isolated Lite default home and preserve the legacy location.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_joint_recovery_snapshot.py": {
+      "id": "files:community:tests/test_joint_recovery_snapshot.py",
+      "authority": "M01/R07/K15/K17",
+      "baseline_blob": "a348b52395caf080b9d8d8242e774373d5a2d4e1",
+      "candidate_blob": "93e3f9d3ea7ff5e57340da94283f7461adfe7756",
+      "authorized_delta": "Verify the complete backup carries Grafx generations, SQLite and attachment bytes.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_readiness_projection_worker.py": {
+      "id": "files:community:tests/test_readiness_projection_worker.py",
+      "authority": "M12",
+      "baseline_blob": "5a09c474f0511efcd8704770ac9f8c61795a69f5",
+      "candidate_blob": "314b66b67cdb06471adf042afe6e4ac1afb19cc9",
+      "authorized_delta": "Publish disposable copies through each supported Lite schema version before exercising Readiness backfill.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_readiness_schema_upgrade.py": {
+      "id": "files:community:tests/test_readiness_schema_upgrade.py",
+      "authority": "M01/M08/R07/K15",
+      "baseline_blob": "2d9f4a09fda7690c19d7b35dcf11032d2e9d84d2",
+      "candidate_blob": "224aa3470cc9f46c46ce2ae3e12901b4480de231",
+      "authorized_delta": "Verify the explicit copy chain preserves the original database and only admits the current schema.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_recovery_storage_references.py": {
+      "id": "files:community:tests/test_recovery_storage_references.py",
+      "authority": "M01/R07/K09/K15",
+      "baseline_blob": "8963be8a96d9e4c1acafe7facf6d52dec9e08b72",
+      "candidate_blob": "e7ff49f57fe551db688f04fa27d0bc7675de717f",
+      "authorized_delta": "Restore and rebase attachment references without changing the source home or verified backup.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_seed_demo.py": {
+      "id": "files:community:tests/test_seed_demo.py",
+      "authority": "M11/M12",
+      "baseline_blob": "ae346baa5c7c54f2cfb57dc96de533c07ce652ad",
+      "candidate_blob": "688b5533e2c716483faefbf861884df521bea5be",
+      "authorized_delta": "Verify that starter graph setup survives a restart or cancelled seed commit.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-storage-side.xml"
+      ]
+    },
+    "tests/test_storage_upgrade_v043.py": {
+      "id": "files:community:tests/test_storage_upgrade_v043.py",
+      "authority": "M01/M08/R07/K15",
+      "baseline_blob": "b7658efc1c909fc5db235725a1ca263a5794dc50",
+      "candidate_blob": "2e5165dc93c883b3a9ec8e940701e1d05670ea33",
+      "authorized_delta": "Keep the frozen SQLite 405-to-406 conversion and require the explicit later upgrades.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    },
+    "tests/test_verification_storage_upgrade.py": {
+      "id": "files:community:tests/test_verification_storage_upgrade.py",
+      "authority": "M01/K15",
+      "baseline_blob": "eac0b7b9dcaea43658f055e2edce77c2bb968c7a",
+      "candidate_blob": "f236f6710a7951e6bf286f55f800c3bca1c58a1b",
+      "authorized_delta": "Run the preserved replay and denial cases on a verified copy of the current SQLite format.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/startup-storage-file-deltas/pending-plumbing-tests.xml"
+      ]
+    }
+  }
+}

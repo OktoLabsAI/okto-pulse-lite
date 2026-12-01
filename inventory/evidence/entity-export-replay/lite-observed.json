@@ -1,0 +1,104 @@
+{
+  "runs": [
+    {
+      "entity": "story",
+      "width": 1440,
+      "format": "markdown",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": null,
+      "downloadStatus": 200,
+      "filename": "story_Export-audit-Story_current.md",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    },
+    {
+      "entity": "spec",
+      "width": 1440,
+      "format": "html",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": true,
+      "downloadStatus": 200,
+      "filename": "spec_Export-audit-Spec_current.html",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    },
+    {
+      "entity": "story",
+      "width": 390,
+      "format": "markdown",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": null,
+      "downloadStatus": 200,
+      "filename": "story_Export-audit-Story_current.md",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    },
+    {
+      "entity": "spec",
+      "width": 390,
+      "format": "html",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": true,
+      "downloadStatus": 200,
+      "filename": "spec_Export-audit-Spec_current.html",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    }
+  ],
+  "subject_state_unchanged": true,
+  "preflight": {
+    "story": {
+      "complete": true,
+      "formats": [
+        "html",
+        "markdown"
+      ]
+    },
+    "spec": {
+      "complete": true,
+      "formats": [
+        "html",
+        "markdown"
+      ]
+    }
+  },
+  "provenance": {
+    "artifacts": {
+      "lite": {
+        "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+      }
+    },
+    "installed_package_members": 1485,
+    "original_stores_used": false,
+    "edition": "lite"
+  }
+}

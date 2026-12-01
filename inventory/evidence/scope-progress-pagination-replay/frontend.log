@@ -1,0 +1,129 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend
+
+ ✓ src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx (19 tests) 3699ms
+   ✓ loads once when Details opens and caches the same page across close/reopen  762ms
+   ✓ names the different implementation prerequisites that affect the same test scenario  571ms
+   ✓ separates task-wide and unknown impacts and does not invent associations from messages  417ms
+stderr | src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > shows the matrix coverage state and lets an authorized Draft editor skip it
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+
+ ✓ src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx (38 tests) 5364ms
+   ✓ selects several tasks directly from the Spec entry without opening evidence Details  1021ms
+   ✓ restarts pagination when a newer generation replaces a page mid-read  536ms
+   ✓ retries an expired page cursor from the first page without mixing obligation rows  539ms
+   ✓ does not replace a newer visible generation with a regressive response  537ms
+ ✓ src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx (20 tests) 2612ms
+   ✓ shows the three user groups with one compact read and leaves all technical readers unopened  437ms
+   ✓ mounts Details on demand, pauses it when hidden and retains its draft  316ms
+   ✓ selects tasks once for a single human save and retains the accepted form across summary refresh  647ms
+stderr | src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx > focuses the diagnosis heading, loads another page without changing metrics, and returns focus on hide
+Warning: An update to DeliveryReadinessPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at DeliveryReadinessPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx:21:35)
+
+stderr | src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx > focuses the diagnosis heading, loads another page without changing metrics, and returns focus on hide
+Warning: An update to DeliveryReadinessPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at DeliveryReadinessPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx:21:35)
+
+ ✓ src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx (12 tests) 1869ms
+   ✓ P09 appends complete detail pages once without losing their native references  488ms
+   ✓ focuses the diagnosis heading, loads another page without changing metrics, and returns focus on hide  318ms
+ ✓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx (42 tests) 7541ms
+     ✓ replaces repeated agent-mediated notices with contextual Help links  603ms
+     ✓ renders accepted projections in the existing modal design without investigation controls  309ms
+     ✓ records human Evidence revocation separately from the immutable attestation  334ms
+     ✓ requires target base review when the selected source receipt changes  302ms
+     ✓ requires explicit review after a typed target conflict, preserving intent for retry  371ms
+     ✓ ignores an old target mutation response after switching Cards  303ms
+     ✓ records and clears a human waiver through the exact Card-scoped contracts  435ms
+     ✓ appends a closed overlap acknowledgement and reuses the dependency flow  325ms
+     ✓ removes already-open human mutation forms immediately when authority is lost  1408ms
+ ✓ src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx (34 tests) 12142ms
+   ✓ shows the verdict, canonical percentages and assigned matrix before the two overview actions  798ms
+   ✓ keeps an independently verified requirement green and attributes the failed version and repair to its own row  300ms
+   ✓ pages the assigned matrix on demand and returns to the first page on modal refresh  2049ms
+   ✓ does not mix pages from different assessments or keep green percentages after that conflict  1029ms
+   ✓ waits for the refreshed overview before reading checks and makes only one diagnostic request per refresh  1063ms
+   ✓ fails closed on transport loss and retries only when requested  1206ms
+   ✓ does not replace a human draft when a refreshed projection changes its version  1134ms
+   ✓ keeps the same draft, focus and text selection when Details is toggled  304ms
+   ✓ preserves the draft and Details after a failed refresh, then recovers only on explicit modal refresh  2410ms
+ ✓ src/components/code-traceability/__tests__/CardProgressPanel.test.tsx (20 tests) 2132ms
+   ✓ opens progress guidance for a read-only user without submitting or loading the ledger  372ms
+ ✓ src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx (10 tests) 2396ms
+   ✓ loads only on access and saves a human choice with no mandatory note or proof fields  515ms
+   ✓ selects several tasks and sends one atomic command  387ms
+   ✓ keeps note and choice after a conflict and requires review before retry  367ms
+ ✓ src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx (22 tests) 1672ms
+   ✓ U01: normal cover and Delivery retain independent metrics with one canonical task verdict  415ms
+ ✓ src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx (11 tests) 1113ms
+ ✓ src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx (11 tests) 1393ms
+ ✓ src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx (8 tests) 830ms
+   ✓ limits the edition slider to whole existing editions and shows the selection  324ms
+ ✓ src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx (4 tests) 724ms
+   ✓ submits human text once with no receipt, proof, metrics or impact inputs  369ms
+ ✓ src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx (2 tests) 643ms
+   ✓ loads history only when Details opens, including for a read-only user  482ms
+ ✓ src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx (8 tests) 537ms
+ ✓ src/components/code-traceability/__tests__/CardResumePanel.test.tsx (5 tests) 635ms
+ ✓ src/components/code-traceability/__tests__/CardProgressHistory.test.tsx (4 tests) 438ms
+   ✓ loads older pages and full text without accumulating the whole history  336ms
+ ✓ src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx (4 tests) 780ms
+   ✓ shows a 'Blocked' scope gate and its effective configuration  351ms
+ ✓ src/components/code-traceability/__tests__/readinessNavigation.test.tsx (33 tests) 512ms
+   ✓ focuses and expands the exact native row when it arrives, without editing or touching another modal  361ms
+ ✓ src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx (5 tests) 496ms
+ ✓ src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx (5 tests) 404ms
+ ✓ src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx (1 test) 390ms
+   ✓ keeps completion pending even when raw technical metrics are all 100%  386ms
+ ✓ src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx (2 tests) 380ms
+   ✓ preserves exception scope and revocation without presenting it as proof  337ms
+ ✓ src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx (3 tests) 229ms
+ ✓ src/components/code-traceability/__tests__/sourceContextPresentation.test.ts (6 tests) 9ms
+ ✓ src/components/code-traceability/__tests__/readinessPolling.test.tsx (4 tests) 44ms
+
+ Test Files  26 passed (26)
+      Tests  333 passed (333)
+   Start at  09:00:07
+   Duration  40.53s (transform 4.41s, setup 9.78s, import 26.35s, tests 48.99s, environment 63.07s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/frontend.xml

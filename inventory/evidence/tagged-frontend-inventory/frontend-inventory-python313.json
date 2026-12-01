@@ -1,0 +1,18 @@
+{
+  "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "community_git_tree": "57b9a204414dbbaf015e63895bf7bdad27fb12ef",
+  "frontend_git_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+  "extractor": {
+    "modules": 772,
+    "ui_surfaces": 3762,
+    "test_declarations": 2614,
+    "baseline_capture_bindings": 154
+  },
+  "counts": {
+    "ui_components.csv": 3762,
+    "frontend_tests.csv": 2614,
+    "frontend_api_calls.csv": 302,
+    "frontend-api-reference-candidates.json": 25,
+    "frontend-api-by-module.json": 725
+  }
+}

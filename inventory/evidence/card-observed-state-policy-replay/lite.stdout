@@ -1,0 +1,7 @@
+lite edited.before_patch allowed
+lite control.before_patch allowed
+lite committed.before_patch allowed
+lite edited.reopened code_investigation_unavailable: The target resolution receipt is not current and compatible.
+lite control.reopened allowed
+lite committed.reopened allowed
+lite edited.recovered allowed

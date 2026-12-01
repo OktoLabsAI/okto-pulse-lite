@@ -1,15 +1,740 @@
 # R5 acceptance report
 
 This report tracks completion against [PLAN.md](PLAN.md). Evidence applies to
-the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md). The R5
-implementation and final acceptance run are in progress.
+the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
-[acceptance-cases.csv](inventory/acceptance-cases.csv) lists the 68 initial
-requirements and the 24 additional cases from the
-[R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md). A checkpoint
-result covers the behavior and build
-identified in its evidence. The release requires the final candidate run and
-the additional preservation cases.
+**Current acceptance is 89 of 92.**
+
+| Criterion | Verified evidence | Remaining for acceptance |
+| --- | --- | --- |
+| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
+| A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) · [Current keyboard tests](inventory/r5-accessibility-file-deltas.json) |
+| A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the two partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
+
+Corrections to the inherited REST and keyboard behavior are
+`UNDECIDED_BLOCKING` under DEFAULT KEEP. The current REST census found
+the same four gaps across the 425 tagged application routes.
+
+**A02 passes.** The pinned inventory includes 290 tools, 425 application
+REST registrations, 3,762 UI declarations, 4,327 domain declarations,
+78 tagged status transitions, 63 gate contracts and 58 typed Board
+Settings fields. The audit regenerated the frozen tables and reconciled
+all 1,166 gate candidates. Each of the 526 JSX renderers has a record.
+Direct captures cover 146. Another 346 link to a captured entrypoint.
+Three bootstrap declarations link to the installed Board replay and
+31 link to isolated component checks. A03 tracks individual behavior
+and the remaining REST failures.
+[A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
+
+**A04 passes.** The strict audit checked 5,338 tagged files. All 820
+changes beyond the recorded namespace rewrites map to approved MODIFY
+entries. The index links 182 strict reviews and 638 scoped reviews.
+
+The last five reviews cover the CI workflow, the Spec REST adapter,
+the native MCP server and KG tools, and the native services. The
+four runtime files match the qualified wheel. Nine focused replays
+recorded 393 passing cases on D:. Six Core tests joined to a Community
+run failed at authentication setup and passed in the isolated Core
+replay. The local CI review checked the pinned Grafx prerequisite and
+the preserved build commands. GitHub had registered no CI run for
+the [draft pull request](https://github.com/OktoLabsAI/okto-pulse-lite/pull/1)
+when this review was recorded.
+[A04 file index](inventory/a04-file-review-index.csv) ·
+[Final file evidence](inventory/r5-final-runtime-file-deltas.json) ·
+[CI source prerequisite replay](inventory/evidence/current-pinned-file-delta/ci-grafx-test-source.json).
+
+The installed operations review covers nine files and 111 cases on D:.
+All eight cases for the installed recovery suite passed. The hard-kill
+case used a fresh disposable campaign with the required directory name
+and verified same-run adoption, exactly-once crash charging, and
+completion. The standalone installed tests also verified concurrent
+SQLite initialization, crash recovery, preservation of incompatible
+store bytes and sidecars, and deterministic graph projection parity.
+[Installed operations evidence](inventory/r5-installed-operations-file-deltas.json).
+
+The retained frontend review covers 15 changed runtime components.
+The evidence links 572 passing Vitest cases to original authoring,
+Board settings, Code Traceability, Agent management, Help, the Knowledge
+Graph and lineage. Four suites passed unchanged in isolation after the
+combined run failed in those suites. Chromium also exercised the
+installed Board and Knowledge Graph entrypoints.
+[Retained frontend runtime evidence](inventory/r5-retained-ui-runtime-file-deltas.json).
+
+The browser and frontend test review covers 14 changed files.
+Thirty Chromium cases and three credential-scan cases passed on D:.
+The installed package served the matching wheel asset on a disposable
+store, and the Sigma canvas matched the pinned light and dark images.
+The readiness cases ran against the existing browser fixture.
+The native empty-Board case passed in isolation after its first run
+timed out in the graph's busy retry state.
+[Browser and frontend test evidence](inventory/r5-browser-file-deltas.json).
+
+The retained REST and Code Traceability review covers seven packaged
+runtime files and six inherited test files. All 89 cases passed on D:.
+The replays cover Board-scoped agent authentication, durable
+attestation and Decision evidence, exact replay, and read-only recovery
+links for delivery conflicts.
+[Retained REST transport evidence](inventory/r5-retained-transport-file-deltas.json).
+
+The policy and lifecycle review covers ten packaged runtime files and
+five inherited test files. All 162 cases passed in the focused replays
+on D:. The cases cover guideline binding history and legacy thresholds,
+the authorized lifecycle edges, native validation gates, and durable
+checklist results. The two Core receipt cases passed in their own process
+after a combined run failed during test authentication setup.
+[Policy and lifecycle evidence](inventory/r5-policy-lifecycle-file-deltas.json).
+
+The Knowledge Graph and operations review covers 11 packaged runtime
+files, 14 inherited test files, and the manual KG tick script. On D:,
+193 focused cases passed across reader admission, query deadlines,
+independent health probes, retained knowledge routes, and native tick
+admission with isolated data stores.
+[Knowledge Graph and operations evidence](inventory/r5-knowledge-operations-file-deltas.json).
+
+The delivery and verification review covers 13 packaged runtime files
+and 18 inherited test files. All 261 focused cases passed again with the
+installed package, dependencies, caches, and temporary data on D:. The tests
+cover current evidence after a scenario changes, direct Bug regression
+links, native readiness and completion gates, and exact retries of
+quality assessments that materialize questions.
+[Delivery and verification evidence](inventory/r5-delivery-currentness-file-deltas.json).
+
+The resource and lineage review covers 11 packaged runtime files and
+10 inherited test files. The two focused runs passed all 172 cases.
+They exercised persisted `precedes` edges, concurrent dependency edits,
+resource inheritance, and versioned Mermaid. Stored Core results also
+cover REST copy profiles, execution-source states, and planning policies.
+[Resource and lineage evidence](inventory/r5-resource-lineage-file-deltas.json).
+
+The startup and storage review covers eight runtime files and 18 test
+files. All 278 cases passed across the two focused Pytest runs. The final
+wheel initialized and restarted on disposable stores, refused an unmarked
+store, and served the restored full backup with 19 MCP tools and eight
+resources. The SQLite backup and the graph and upload data in the full
+backup were verified during the replay.
+[Startup and storage evidence](inventory/r5-startup-storage-file-deltas.json).
+
+The Core test review matched 54 files and all 1,047 collected cases.
+One case failed on Python 3.13 because the interpreter rendered the
+same validation gate AST differently. The corrected test hashes the
+structure directly. Its fingerprint matches on Python 3.11 through
+3.14, and both tests in the corrected file passed. The replay also
+matched all 14 replaced test selectors to passing cases.
+[Core test evidence](inventory/r5-core-behavioral-test-file-deltas.json).
+
+The frontend runtime review matched 25 changed source files to their
+tagged and release blobs. The focused Vitest replays passed all 498 cases
+across 29 suites, with specific case results linked to the files they
+exercise. Prior installed observations are linked to the matching source
+files and retain their original wheel provenance.
+[Frontend runtime evidence](inventory/r5-frontend-runtime-file-deltas.json).
+
+The frontend review matched the remaining 27 changed unit-test files.
+All 552 Vitest cases passed. The recorded file reviews cover keyboard
+navigation, Board settings, validation and guide updates. The audit
+binds seven renamed cases to the tagged title, current title and passing
+execution. The remaining frontend differences include application and
+browser-test sources.
+[Frontend test evidence](inventory/r5-frontend-test-file-deltas.json).
+
+The lifecycle and reviewer review matched 20 paths and
+289 passing Pytest cases. It covered shared command transactions,
+the supported lifecycle transitions, reviewer attribution, and the retained
+structural gates. Eleven source modules match the final wheel.
+[Lifecycle and reviewer evidence](inventory/r5-lifecycle-review-file-deltas.json).
+
+The Mermaid and credential review matched 10 paths. The suites
+passed 184 Pytest and 27 Vitest cases, covering versioned Mermaid
+source and validation, local authentication, and scoped Board grants. The
+whole-file review remains open for the existing diagram editor keyboard
+and fullscreen changes and the separate progress-store registration.
+[Mermaid and credential evidence](inventory/r5-mermaid-credential-file-deltas.json).
+
+The Delivery test now checks the exact follow-up links for each transport
+and requires exact equality of the shared payload. Seven Pytest and four
+Playwright cases passed across the source and wheel replays. The native
+readiness generation advanced, both progress measures stayed at 42%,
+and the gate stayed blocked. The installed SPA served the exact wheel
+entry point and stored one new association on the copied database.
+[Native Delivery evidence](inventory/r5-native-delivery-test-file-deltas.json).
+
+The graph and planning review matched 24 paths. 376 Pytest cases passed.
+The runs exercised architecture classification and candidate reads, Decision
+history, filtered graph queries and recovery. Fourteen runtime modules
+match the final wheel.
+[Graph and planning evidence](inventory/r5-graph-planning-file-deltas.json).
+
+The retained MCP destination review matched 18 files. It replayed
+Amendment coverage, Board template history, knowledge graph filters,
+and Readiness admission and response budgets. The current runs passed
+146 Pytest and 108 Vitest cases. 9 runtime files match the final wheel.
+[Retained route evidence](inventory/r5-mcp-retained-route-file-deltas.json).
+
+The retained Pytest review linked 30 changed files to 445 passing
+cases and verified the preserved test declarations. The Board reviewer
+review matched nine native guides to the final wheel. The Board settings
+and reviewer attribution runs passed 87 Vitest and 89 Pytest cases.
+The isolated replays resolved the failures seen when Core and Community
+shared one Pytest process. The archived summaries include both runs.
+[Retained Pytest evidence](inventory/r5-retained-fixture-deltas.json) · [Packaged guides and Board review evidence](inventory/r5-readiness-and-packaged-guides-qualification.json).
+
+The Delivery and validation review matched 40 inherited paths and
+one added Readiness module. The current suites passed 289 Core,
+321 Community and 144 frontend cases. Thirteen runtime
+and documentation files also match the qualified wheel.
+[File scope index](inventory/a04-file-review-index.csv) · [Delivery and validation evidence](inventory/r5-delivery-validation-file-deltas.json).
+
+The A1-13 file review matched 17 before-and-after Git pairs.
+All 53 frontend and 116 Community cases passed, along with the
+TypeScript check. The installed packages completed 38 HTTP checks.
+Lite returned typed HTTP 400 responses to all eight metric authoring
+requests. Text revisions, the native confidence control, dry-run
+and revision history worked across restart. The Community control
+authored and exported a metric and previewed a threshold of 76.
+Current source tests also exercised historical Lite metrics and adoption.
+[Guideline file and installed contract evidence](inventory/r5-guideline-metric-file-deltas.json).
+
+The remaining 35 file deltas under M01/K17 now have exact Git receipts.
+All 489 selected Core cases and 30 Community cases passed. The paired
+Readiness benchmark returned five summaries and three reads per mode
+in each edition. Both editions reproduced the same duplicate Card ID
+error with three Cards per Spec. The isolated Lite stress fixture
+completed 12 service reads with zero errors and parity across two scopes.
+A04 remains partial for the other authority groups.
+[Retained package evidence](inventory/r5-retained-package-deltas.json).
+
+All 33 declarations without a source application path are KEEP and share
+the same Git blobs in Community and Lite. In the paired local production
+builds, 26 belong to modules outside the build graph. The other seven
+belong to five modules with identical rendering measurements. Two of
+those modules emit code for sibling exports. All 79 rebuilt Lite assets
+match the qualified wheel. The Community comparison uses a rebuild of
+the tag, with 46 matching packaged assets. The paired component checks
+passed 167 cases in Community and 168 in Lite.
+[Build and component evidence](inventory/r5-unlinked-jsx-renderers.json).
+
+The current frontend passed 1,612 Vitest cases across 130 files. The
+qualified Lite wheel also passed eight Chromium cases for Delivery and
+Onboarding. Delivery used intercepted API responses. Onboarding used
+the installed application and browser storage. The review matches the
+tag and current Git blobs for 41 files. All 15 changed test files and
+22 of 26 production files have fresh test links. Four production files
+use retained installed observations. The inherited keyboard issues
+remain open.
+[Accessibility source and case evidence](inventory/r5-accessibility-file-deltas.json).
+
+**A16 passes.** The user can edit the retained gate settings, read them
+back after restart, and observe their native decisions. The audit
+reconciled 63 gate contracts, 58 persisted Board Settings paths, 45 typed
+gate controls and six separately stored gate configurations. The final
+first-start replay reopened both installed editions. In each, the Spec
+with three saved architecture classifications started and wrote one
+status history entry. The control with one pending candidate returned
+HTTP 409 and left its Spec and Cards intact.
+[A16 gate effect index](inventory/r5-a16-gate-policy-coverage.json) ·
+[Installed architecture start evidence](inventory/r5-architecture-first-start-gate-verification.json).
+
+The integrated audit with replay artifact verification passed at
+`1555bd47`. It validated all 33,587 matrix and inventory identities and
+their links to 435 evidence paths. The audit checked Task impact reports
+and native delivery selection, the architecture boundary editor, the
+installed Lineage keyboard captures, the guidance and clipboard replays,
+and the cited REST, MCP and storage evidence. It also reproduced the
+archived pinned-file audit from Git, checked both installed writer
+results against the pinned test sources and wheel archives, and reconciled
+the four Spec editor saves with their readbacks after restart. The replay
+checked the complete directed endpoint matrix and the paired materialized
+graph observations, including the HTTP 503 cognitive inventory responses.
+The local replay of the default CI inventory command passed at `9ac050ab`
+with the same 33,587 identities and verified all 60 projection cases in
+each installed edition from the archived JUnit transcripts.
+The acceptance status above also reflects functional cases that still
+need separate evidence.
+[Integrated inventory audit](inventory/r5-integrated-inventory-verification.json).
+
+The latest 28 November 2026 filesystem check found `D:/tmp` absent.
+The R5 JSON reports still contain 3,411 unique SHA-256 references to
+that location across 242 reports. The architecture closeout rerun
+replaced its missing logs and JUnit files with verified copies committed
+under `inventory/evidence/architecture-closeout`. The consistency
+snapshot records inventory and evidence-link consistency. The stage
+creation comparison now has fresh captures and browser observations in
+the repository. Its two tagged wheels were rebuilt with the original
+SHA-256 values and the replay used the current qualified Lite wheel.
+Fresh New Story accessibility observations, package checks and JUnit
+results are now stored in the repository too. The replay rebuilt both
+historical Story packages from their recorded source commits and
+preserved the previous archive digests for earlier evidence references.
+The keyboard import replay in Excalidraw also has fresh captures,
+observations and test results in the repository. Both native imports
+retained their diagram metadata and JSON payload after restart. The
+strict inventory verification passes the recovered Story and Excalidraw
+sections.
+
+The installed tagged and Lite CLIs replayed all nine SQLite copy
+migrations from the pinned 0.4.2 schema. Six rejection checks preserved
+their source and output paths. The qualified Lite wheel also verified a
+full backup of 1,789 files and restarted with the restored copy. The
+SQLite verifier checked eight archived databases against 1,043 tagged
+schema definitions and 15 authorized additions. The archive contains
+disposable databases, native migration receipts and the backup manifest.
+[Migration evidence](inventory/r5-installed-storage-migration-chain.json) ·
+[Schema and backup evidence](inventory/r5-sqlite-schema-object-inventory.json).
+
+The Grafx replay opened read-only copies of 11 catalogs from the tagged,
+initialized, installed and restored fixtures. All 123 physical
+definitions matched the pinned catalog. The restored fixture comes
+from the verified backup run described above. The TypeScript navigation
+extractor ran again and found no differences across 1,005 checked
+declarations.
+[Grafx schema replay](inventory/r5-grafx-schema-object-inventory.json).
+
+Installed Community and Lite passed 32 navigation scenarios across the
+two viewports. Both left KG Health visible at the Board URL after closing
+the Cognitive Action Center. Both fixture databases passed integrity
+checks and retained their recorded Boards and domain counts. A62 remains
+partial for the inherited behavior.
+[Installed navigation evidence](inventory/r5-installed-navigation-verification.json).
+
+Python 3.12 and 3.13 regenerated the same five tagged frontend
+inventories. Three controls rejected an omitted declaration, a changed
+API call, and an omitted API module. A shell replay of the CI step
+confirmed that a failed inventory command stops the step. The shell
+replay stubbed the build and test commands.
+[Tagged frontend evidence](inventory/r5-tagged-frontend-inventory-replay.json).
+
+The qualified Lite wheel served all 79 manifest assets over HTTP in a
+disposable installation. The verifier compared the served bytes with the
+wheel and all 80 packaged frontend files with the reviewed Git tree.
+[Installed asset evidence](inventory/r5-current-generated-frontend-review.json).
+
+The historical Task Validation wheel from `c8bc8195` and Lineage wheel
+from `16946546` were rebuilt with their original SHA-256 digests. Their
+1,409 non-frontend members match byte for byte. The reconstruction used
+the qualified backend payload and the committed frontend trees.
+[Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json).
+
+The same threshold tests reproduced the three missing accessible field
+names with the preceding form blob. All 87 tests in the current Board
+Settings and Global Default suites passed. The focused JUnit evidence
+is stored in the repository.
+[Threshold source replay](inventory/r5-task-threshold-labels-verification.json).
+
+The reconstructed Task Validation wheel served the recorded frontend
+assets and exposed all three named inputs. Keyboard saves changed Board
+Min Confidence from 74 to 75 and Global Default Max Drift from 39 to 40.
+Native REST confirmed the changes, preserved the preceding template
+version and retained the unrelated Board settings. The mobile browser
+showed both saved values.
+[Installed threshold evidence](inventory/r5-task-threshold-labels-verification.json).
+
+The historical Lineage and Task Validation frontend replays covered the
+same 309 test files. The full commands ran from the checkout root, so
+six files in each run used the wrong working directory for source
+reads. Those six files passed all 63 cases when rerun from `frontend/`
+with the same revision overrides. The verifier replaces only those
+failed file results and checks their collected case identities. It
+qualifies 3,188 Lineage cases and 3,191 Task Validation cases. The only
+additions are the three threshold accessibility tests.
+[Historical full-suite evidence](inventory/r5-task-threshold-labels-verification.json).
+
+The exact historical Task Validation wheel also passed the installed
+restart and recovery sequence. The environment was provisioned offline
+from the lockfile. The local runtime served 19 MCP tools and eight
+resources without Node on its runtime path. The restore verified all
+1,789 files, both Board graphs and the synthetic upload through the three
+startup and shutdown cycles. The strict Task Validation check now
+validates the frontend, browser and recovery evidence together.
+[Historical installation and recovery evidence](inventory/r5-task-threshold-labels-verification.json).
+
+The paired KG route replay replaced the missing server and browser
+records. Both wheels completed the six view and viewport cases through
+keyboard navigation. Four screenshot pairs match pixel for pixel.
+The Diagnostics captures record the displayed scheduler and graph
+health states.
+[KG route comparison](inventory/r5-kg-route-comparison.json).
+
+The installed dialog and Analytics replay exercised 14 Community and
+Lite pairs. Ten pairs matched pixel for pixel. Flow Health differed in
+its recorded timestamps, Board policy identifiers and approved mobile
+date layout. Mobile Onboarding differed behind the overlay and desktop
+KG Effectiveness showed different graph diagnostics. Both disposable
+fixtures passed SQLite integrity checks and retained the same domain
+counts. [Paired dialog and Analytics captures](inventory/r5-retained-dialog-analytics-captures.json).
+
+Both installed editions opened and collapsed the expanded Kanban column
+with Enter and rendered the same 11 card titles. The desktop Community
+capture showed a card progress update status and the mobile crops
+differed by six pixels. Both Guideline editors closed with Escape. The
+retained permission component suite passed 28 cases. The disposable
+databases passed integrity checks and retained all 11 fixture cards.
+[Standalone editor evidence](inventory/r5-standalone-editor-comparison.json).
+
+The installed Spec dialog replay covered six desktop and mobile pairs.
+Both editions reached the planning readiness state. Lite returned keyboard
+focus to the cancellation and Excalidraw launchers and to Close spec
+after dismissing planning validation. Both fixtures retained their Specs
+and validation records. [Spec dialog capture record](inventory/r5-installed-spec-dialogs.json).
+
+The installed first-access Terms and Guideline replay captured six pairs.
+Both editions enabled Terms acceptance after scrolling, and their
+disposable homes contained zero acceptance files after shutdown. Both
+Guideline dialogs displayed the active v1.0.0 revision, disabled saving
+the existing configuration, and retained the same stored binding.
+
+For a new Board Guideline, the impact dialog focused Close on entry
+and lost focus during the automatic preview on both editions and at
+both widths. One Tab reentered the dialog, where Shift+Tab and Tab
+wrapped in both directions. After Escape, Lite restored focus to the
+launcher. Community required seven Tabs on mobile and eleven on desktop
+to reach it. Preview and cancellation preserved the empty Board binding.
+Enter adopted the exact previewed revision once in each of the four
+cases. The two tagged preview screenshots are linked to the impact
+dialog declaration.
+[Terms and Guideline capture record](inventory/r5-terms-guideline-configuration.json).
+
+The four Spec verification editor comparisons now have their original
+server and browser evidence stored in Git. All seven archived files
+match their recorded hashes. Both Decision editor pairs matched pixel
+for pixel. The Scenario method preview left the stored method unchanged.
+The installed save replay then wrote a Decision verification plan and
+set the Scenario verification method to `inspection` on desktop and
+mobile. Each edition returned HTTP 200 for both writes and advanced
+each disposable Spec from revision 1 to 3. All four Specs returned the
+same obligation, inspection condition, scope and method after restart.
+[Spec verification editors](inventory/r5-spec-verification-editors.json).
+
+The installed Global Discovery replay exercised four pairs of node
+dialogs with controlled GET responses for the graph, search, node and
+source. Lite opened the result with Enter and Community used the result
+row. Escape preserved the search term. The disposable databases passed
+integrity checks and retained their recorded Boards and domain counts.
+[Global Discovery evidence](inventory/r5-installed-node-detail-modal.json).
+
+The governance gate review reran the nine regression suites on the
+qualified source revision using disposable stores. All 153 cases
+passed, including all seven cases in the graph runtime suite.
+[Governance gate review](inventory/r5-governance-gate-candidate-review.json).
+
+The same checkout replay passed 237 Code Traceability and cognitive
+evidence cases and 112 readiness projection cases. The Core and
+Community suites used isolated test homes. The raw JUnit files and
+terminal records are archived in Git.
+[Evidence gates](inventory/r5-evidence-cognitive-gate-candidate-review.json) ·
+[Projection gates](inventory/r5-projection-gate-candidate-review.json).
+
+The qualified checkout also passed 418 validation cases, 251 graph
+recovery cases, 64 Resource Gate cases, and 58 cases for the final
+candidate review. Each report binds the new terminal results to the
+original suite declarations.
+[Validation](inventory/r5-validation-gate-candidate-review.json) ·
+[Graph recovery](inventory/r5-kg-recovery-gate-candidate-review.json) ·
+[Resource Gate](inventory/r5-resource-gate-candidate-review.json) ·
+[Final gate review](inventory/r5-gate-candidate-final-review.json).
+
+The Delivery Readiness suites passed 254 cases. Across the eight
+gate reviews, 1,547 case executions passed and their terminal
+records are archived in Git.
+[Delivery Readiness](inventory/r5-delivery-readiness-candidate-review.json).
+
+The permission dispatch, cognitive providers, and readiness scope probes
+each reproduced five expected results against both the reviewed source
+and the installed wheel. The verifier checked the imported module bytes
+against the reviewed Git revisions. Full strict verification reached the
+27 native readiness scenarios and stopped at their missing historical
+JUnit file, `projection-readiness-census-79851dac/core.xml`.
+The new replay collected all 27 native scenario selectors and verified
+passing results for each. It preserves the first 23 successes and all
+four retries. SC19 and SC20 passed through the native runner with a
+90-second browser budget while keeping the assertions intact. SC25 and
+SC27 passed with the locked `psutil` test dependency in an isolated
+overlay.
+[Native scenario replay](inventory/r5-projection-gate-candidate-review.json).
+
+An earlier full strict run verified this native replay and the current
+test source rechecks. It then stopped at the missing historical failure
+log `D:/tmp/r5r74/community-01.log`.
+[Historical failure replay](inventory/r5-current-historical-failure-replay.json).
+
+New runs on the recorded historical Git revision reproduced all case
+identities and outcomes for Community 01, Core 01 and the separate Code
+Traceability end-to-end selection. The completed replay supplies evidence
+for all 18 historical run references. Across 439 distinct case executions,
+434 passed, three failed, one was skipped, and one reported a setup error.
+Six case identities previously recorded as nonpassing passed during the
+rechecks. One isolated Card frontend execution covers two references to the
+same selector. The verifier checks the full set of case identities, the
+listed changes to passing outcomes, terminal exits, and artifact digests.
+The report retains the historical paths and digests.
+
+The Core 06 replay used Python 3.12 for the existing AST source formatter
+used by the Spec validation hash guard. The historical and qualified Git
+revisions generated the same method hash within each interpreter version.
+The ten Spec takedown variants, including TS8, passed in one grouped run
+on the qualified Lite source. The historical mixed TS8 record remains in
+the manifest.
+[Archived historical replays](inventory/r5-current-historical-failure-replay.json).
+
+The pre-fix KG Health replay reproduced the missing digest mismatch when
+the graph probe exceeded its budget. The parity timeout control passed.
+On the qualified Lite source, all 13 focused tests and all 56 Core
+boundary tests passed, including Spec takedown TS8. The qualified wheel
+reproduced the historical smoke observations with 19 MCP tools, eight
+resources, 463 OpenAPI operations and a passing SQLite integrity check.
+The pinned-file audit passed for all 5,338 files. Git stores the JUnit
+results, server observations and audit. The report retains the original
+hash of the unavailable historical wheel alongside the qualified replay.
+[KG Health archive](inventory/r5-kg-health-parity-probe-verification.json).
+
+The qualified Lite source passed all 388 standard cases across the five
+changed-test groups. A collection replay on the frozen Git commit verified
+all 347 retained standard selectors and the installed Delivery opt-in
+selector. Git stores the fresh source results and collection. The historical
+KG diagnostic and installed Delivery artifacts are checked independently.
+The installed Delivery replay passed both browser cases on the qualified
+wheel and preserved all four prior evidence records. It used the synthetic
+native Delivery fixture from the browser regression run and verified the
+fixture digest after replay.
+
+The paired KG Health case passed on pinned Core and qualified Lite. A
+controlled graph-metrics deadline suppressed an evaluated digest mismatch
+on the historical commit. The same control on the qualified source exposed
+the mismatch and cleared it after reconciliation. A separate control
+expired the native Global Discovery route and kept digest parity
+unevaluated. With a single expiry, the historical source read the
+mismatch on a later probe and cleared it after reconciliation. The
+original `kg-health-recheck.xml` reference remains in the manifest. The
+strict check now validates the fresh paired and controlled evidence.
+[Changed test replay](inventory/r5-current-changed-test-verification.json).
+
+The installed declaration review passed all 21 Core and 19 Community
+regressions for the 69 reconciled declarations. The replay used the exact
+historical wheel digest and the six test files from the recorded Git
+commit. The isolated Core harness pointed both edition bindings at the
+installed wheel so it initialized the Community tables and triggers.
+The proof checks the 1,489 installed members and the recorded import
+origins. [Installed declaration replay](inventory/r5-current-declaration-review-reconciliation.json).
+
+The exact tagged and Lite installations replayed all four Requirement
+Lint REST routes. The tagged packages refused Review and accepted
+Approved. Lite accepted Review and Approved. Each alias returned the
+same preflight and replayed the same receipt. The installed Board test
+also verified ten gate decisions and validation-cycle projections in
+each edition across two restarts. The previous Spec edition's receipt
+remained readable, and a submission using its old fence returned 409.
+The disposable databases passed SQLite integrity checks.
+[REST admission](inventory/r5-requirement-lint-rest-admission.json) ·
+[Board and edition replay](inventory/r5-requirement-lint-edition-restart.json).
+
+The controlled KG Analytics replay used the reconstructed historical
+Lite wheel with its original digest. Both installed editions matched all
+24 controlled responses and six pagination requests. The three archived
+JSON files reproduce their original SHA-256 values.
+[Analytics evidence](inventory/r5-analytics-transport-replay.json).
+
+The installed Analytics file review now has a fresh capture from the
+exact historical wheel. It verified all 11 metrics, the Board and agent
+access rules, the UTC boundaries, and matching requirement and Decision
+rows for the operator and the assigned agent. The recovered frontend
+proof selects the same 20 Analytics and Scope Progress suites and all
+114 passing cases from the archived release run. The historical file
+guard also rejected all five changes before their reviews were recorded.
+[Installed Analytics file review](inventory/r5-analytics-file-review.json).
+
+The installed Knowledge and Q&A replay matched all 72 responses across
+the tagged packages and the reconstructed historical Lite wheel. It
+covered 15 operations across Ideations, Refinements and Specs. Both
+disposable stores passed SQLite integrity checks and returned the same
+18 populated reads after restart. The strict check verifies the literal
+request paths and the content hashes from each edition. The new synthetic
+records have their own response fingerprints, and the historical
+fingerprints remain recorded.
+[Installed Knowledge and Q&A replay](inventory/r5-stage-rest-knowledge-qa-replay.json).
+
+The installed Stage mutation replay matched 71 responses across the two
+editions and repeated 17 reads after restart. After turning off the
+legacy same-author setting, the tagged packages refused all three
+same-author answers and Lite retained them under R02. Nine focused source
+tests passed with the historical Lite wheel. The archive retains the
+original evidence references and records the new synthetic fixtures.
+[Installed Stage mutation replay](inventory/r5-stage-qa-mutation-history-replay.json).
+
+A diagnostic run examined 81 verification sections and found 50 that
+referred to missing files. The Story Intake replay now covers all 70
+cases across 15 operations on both historical installations. Each
+fixture repeated nine unchanged reads after restart and passed SQLite
+integrity checks. Both editions preserved native offset and UUID ordering
+with tied timestamps. The replay records the historical dispatcher's
+shutdown deadline misses and its subsequent settlement. The 55 Core
+tests and 85 Community tests passed against the historical Lite wheel.
+[Installed Story Intake replay](inventory/r5-story-intake-rest-replay.json).
+
+The Spec preset correction wheel and the pinned file audit reproduce
+their original SHA-256 digests. Comparing both original wheels verified
+that the permission declaration and wheel record account for the entire
+1,490-member package delta. The installed regression reproduced both
+manifest mismatches on the earlier wheel and passed all three cases on
+the corrected wheel.
+[Historical wheel verification](inventory/evidence/historical-wheels/rebuild.json) ·
+[Spec preset manifest evidence](inventory/r5-spec-preset-manifest-verification.json).
+
+The installed REST witness replay passed all 13 selected tests and
+recorded the expected response statuses for 25 operations. The 312-case
+replay recovered the original suite selections and test observer digest.
+One static Code Traceability case needed the pinned CLI source file in
+the disposable checkout and passed when repeated with all six inputs.
+Both editions matched across 33 Preset cases, including the five reads
+after restart and the imported preset timestamp refresh. Both original
+Spec Preset wheels returned equivalent responses across all three routes
+and identical OpenAPI documents with 463 operations. The source and
+installed Spec Preset suites passed 28 and 25 cases, respectively.
+[Installed REST witnesses](inventory/r5-rest-regression-and-preset-evidence.json).
+
+Both installed editions reproduced all 55 historical Card and Spec REST
+response fingerprints across 17 operations. Eleven responses remained
+identical when read again after restart, and both disposable SQLite
+stores passed integrity checks. The original 102 installed tests and 12
+source tests passed. The six historical scripts retain their original
+SHA-256 digests in Git.
+[Card and Spec replay](inventory/r5-card-spec-native-rest-replay.json).
+
+Both historical editions reproduced the 50 Agent and Board administration
+response fingerprints. The Lite replay verified credential issuance and
+rotation with redacted payloads. The cold Board deletion replay matched
+the historical regression and preserved the surviving grant and share.
+The recovery used two fixture copies. It moved the retry time forward on
+one copy to verify deferral and used the original due time on the other
+copy to verify completion after explicit initialization and restart.
+All 65 installed tests and the source checkout origin test passed. The
+seven original runner digests are verified in Git.
+[Agent and Board administration replay](inventory/r5-agent-board-admin-rest-replay.json).
+
+The installed wheel replayed Spec completion on two disposable Boards
+with the same unfinished criterion and scenario. The Blocking policy
+refused completion through REST and MCP after restart. Advisory allowed
+completion through MCP. After changing the Blocking Board to Advisory and
+restarting, REST completed the previously refused Spec with the same
+progress facts. This adds direct evidence for the A16 Spec delivery gate.
+[Spec delivery policy replay](inventory/r5-spec-delivery-policy-restart.json).
+
+The predecessor admission case passed separately using the exact
+historical Community wheel and a fresh Core 0.4.2 build from the recorded
+commit. All 930 Core package members matched the source export. The fresh
+build has its own wheel digest.
+[Predecessor admission replay](inventory/evidence/gate-reviews/projection/predecessor-admission/replay.json).
+
+The retained test source replay passed all 65 variants across 52
+declarations at the recorded commit. The strict source check matched the
+collected selectors, test blobs and JUnit results in the archive.
+[Retained test source replay](inventory/r5-current-test-blob-recheck.json).
+
+The qualified Lite wheel passed all 213 bound gate cases across 74
+selectors and 63 gate contracts. The Core fixtures resolved both
+packages from the isolated installation and used disposable databases.
+The three Board Settings frontend suites passed 137 cases. Their current
+JUnit reports and test inputs are linked in the inventory. A16 remains
+partial for the wider persisted policy decisions.
+[Gate replay](inventory/r5-gate-test-execution.json) ·
+[Board policy coverage](inventory/r5-a16-gate-policy-coverage.json).
+[Dialog and Analytics comparison](inventory/r5-retained-dialog-analytics-captures.json).
+
+The installed Metrics opt-in and Board menu panel comparison added four
+tagged screenshots for one renderer. Both editions ran the keyboard
+dismissal and the settings refresh on desktop and mobile. Consent stayed
+Off, and the four visual pairs differed only in the Lite Close focus
+outline. The screenshot inventory now binds 129 declarations to 364
+tagged captures.
+[Installed Metrics panel evidence](inventory/r5-metrics-panel-visual-pair.json).
+
+The qualified Lite wheel also replayed all 58 typed Board Settings paths
+across a restart. REST and MCP agreed on the policy effects for all 13
+tracked planning components. Partial edits preserved unrelated values
+and the control Board. The installed service rejected a stale Flow
+Health revision and both invalid setting values. A16 remains partial
+across the wider gate set.
+[Installed Board policy evidence](inventory/r5-a16-gate-policy-coverage.json).
+
+The [acceptance register](inventory/acceptance-cases.csv) covers the 68
+initial requirements and the 24 cases from the
+[R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).
+Each checkpoint identifies the tested behavior and build.
+
+The tagged and Lite expanded Kanban columns matched pixel for pixel in
+desktop and mobile runs. The paired Guideline editor captures verify
+draft text and keyboard dismissal. Tagged Presets captures document the
+R04 menu change. The standalone adapter left Share out of both menus.
+The census now binds 118 reviewed UI declarations to 340 tagged captures.
+[Standalone editor and menu evidence](inventory/r5-standalone-editor-comparison.json).
+
+The installed comparison added desktop and mobile captures for Spec
+cancellation, planning validation and Excalidraw import. The forms opened
+and closed without altering the disposable Specs or their validation
+records. The census now binds 121 reviewed UI declarations to 346 tagged
+captures.
+[Installed Spec dialog comparison](inventory/r5-installed-spec-dialogs.json).
+
+The Terms of Use and Board guideline configuration captures cover both
+viewports. The Terms scroll gate enabled the acceptance button while the
+test sessions stayed unaccepted. Closing the guideline dialog preserved
+the adopted revision and binding. The UI inventory now links 123
+reviewed declarations to 352 tagged captures.
+[Installed Terms and guideline comparison](inventory/r5-terms-guideline-configuration.json).
+
+The expanded Kanban captures now bind the tagged pagination wrapper.
+The Global Discovery replay adds four pairs for the node detail dialog
+and source lookup, using controlled read responses in the installed
+editions. The UI inventory now links 126 declarations to 356 tagged
+captures.
+[Installed node details](inventory/r5-installed-node-detail-modal.json) ·
+[Expanded Kanban](inventory/r5-standalone-editor-comparison.json).
+
+The installed Spec comparison added four pairs for decision verification
+and scenario methods. The decision editor matched exactly at both
+viewports. Both installations offered the same method options and
+preserved the stored Draft Spec. The UI inventory now links 128
+declarations to 360 tagged captures.
+[Spec verification editor comparison](inventory/r5-spec-verification-editors.json).
+
+The tagged Community and R5 both route a new report for an in-progress
+Bug linked to a Spec to the Delivery tab. The human submission form and
+the legacy impact, Learning and evidence selection editors have identical
+Git blobs in Community `v0.4.3` and R5 `299b8423`. The R5 tests passed
+all 23 cases for those four components. The CardModal run passed 92 of 95
+cases, and the three failed Spec-context refresh cases all passed in a
+serial retest with a 30-second test timeout.
+
+Both installed packages rejected creation of a Task without a Spec with
+HTTP 400. Bug creation also requires an origin Task linked to a Spec.
+The isolated stores contained no legacy unlinked cards, so the installed
+comparison did not reach those editors in the legacy report. The tagged
+and Lite fixture stores ran separately and the six source fixture
+database hashes stayed unchanged. Existing installed evidence covers
+the successful linked report and audit readback.
+[Installed human delivery report](inventory/r5-installed-human-delivery-verification.json).
+
+The installed Community and Lite packages retained their Board impact
+evidence settings after two restarts. Required mode returned HTTP 409
+for a missing declaration and the schema returned 422 for an invalid
+path. Both refusals preserved the Card. A valid declaration persisted
+with the execution report. Advisory mode admitted the report and wrote
+one warning to the activity log. The off-mode control admitted the
+report without a warning. Restoring required mode blocked a fresh Card
+again. The fixture seeded execution status in isolated databases before
+the first restart. All policy changes and observed moves used native REST.
+The tagged installation files matched their installed RECORD checksums.
+The previous installed comparison checked those same packages against
+the tagged wheels before the archives disappeared from the build folder.
+[Impact evidence restart comparison](inventory/r5-impact-evidence-paired-restart.json).
+
+The gate matrix records separate closeout contracts for active architecture
+findings and unresolved propagation. The five selected Core tests passed
+again against the R5 source and a fresh installation of the rebuilt wheel.
+The rebuilt wheel in `dist` matched the qualified SHA-256. The cases cover
+continued refusal after acknowledgement, successful closeout after a
+clean findings run and the unresolved propagation refusal when mandatory
+resources are present. The checked-in runner selects the original case
+identities and writes new logs and JUnit files to an isolated output path.
+[Architecture closeout evidence](inventory/r5-architecture-closeout-gate-verification.json).
 
 The pinned replay matched 21 inventory artifacts, including the full Git
 file census and the 77 gate and setting rows. The HTTP inventory now binds
@@ -1739,6 +2464,38 @@ listed and removed dependencies on a disposable Board. Its OpenAPI changed
 only the optional fields in two schemas across 375 paths and 801 schemas.
 [Spec dependency evidence](inventory/r5-spec-dependency-rest.json).
 
+The installed Spec-start replay authored three dependent Specs across two
+disposable Boards. REST and MCP agreed on the unfinished prerequisite.
+Both mutation paths refused the start and preserved the Spec version and
+edition. The same blocked decisions survived the first server restart.
+
+In the previous wheel, removing a dependency advanced the Spec to version
+7 and left its semantic policy head at version 6. The transition preview
+returned HTTP 409. The corrected writer records the new semantic revision
+with the existing editor attribution in the dependency transaction.
+
+The replay removed the two prerequisites on the edited Board through REST.
+After the second restart, one Spec started through REST and one through
+`pulse_transition`. The control Board's Spec stayed in Review. A read-only
+SQLite check confirmed the two started editions, both removal receipts and
+one successful MCP transition receipt. All 129 focused tests passed.
+A16 remains partial across the other gates.
+[Installed Spec-start dependency replay](inventory/r5-installed-spec-dependency-gate-verification.json).
+
+The installed wheel returned HTTP 409 with `test_scenario_identity_conflict`
+when a Spec creation repeated an ID in the submitted list, another Spec in
+the same Board already owned the ID, or a bulk update attempted to claim that
+ID. `pulse_spec_save` returned a non-retryable `CONFLICT` with the same
+reason in all three cases. Creation accepted the same ID on another Board.
+
+A corrected MCP submission reused the rejected request ID, and an exact retry
+replayed its response. After restart, a read-only SQLite check found two
+Specs on the first Board, one on the second and one committed MCP receipt.
+All 41 focused tests passed across separate Core and Lite runs. Two Core
+status tests lost their configured authentication provider in the mixed run
+and passed in isolation on both wheels.
+[Installed scenario identity verification](inventory/r5-spec-scenario-identity-conflict-verification.json).
+
 Board-assigned agents can read Card prerequisites, dependents and advance
 readiness together through the native projection. The installed wheel
 verified Board assignment, blocker titles, inaccessible subjects and the two
@@ -2040,6 +2797,15 @@ history entries retained their own thresholds and decision reasons. The
 Approved case also passed on both pinned tags. The Lite selection passed 69
 source cases and two isolated wheel cases. Both launches recorded a
 separate 422 response for the fresh Board's unconfigured checklist binding.
+
+Fresh v0.4.3 and Lite runs also changed each of the five bounds individually.
+Each strict Board reported exactly one violation after restart. The
+inclusive control accepted the same scores. Restoring equality and
+restarting again moved all five previously rejected Specs per edition
+to Validated without changing their validation edition or previous scores.
+The prior records changed only in the fields that identify the current
+assessment. The Specs followed the native Review or Approved lifecycle,
+including decomposition and Requirement Lint on disposable stores.
 [Spec Validation threshold evidence](inventory/r5-spec-validation-thresholds-verification.json).
 
 Board Config saved the three Task Validation thresholds from Chromium on
@@ -2145,6 +2911,15 @@ frontend tests passed, including 16 REST and MCP resource-promotion cases.
 Board activation returned HTTP 200 on both launches. The test Boards used
 the unconfigured checklist state, which returned its usual HTTP 422.
 Aggregate A16 remains partial across the other policies.
+
+Current Lite and v0.4.3 Community repeated native validation using four
+disposable Boards each. After restarting, enabling resource derivation
+for Architecture or selecting Architecture refused validation with the
+native missing architecture error. Requiring resource allocation separately
+refused the same uncovered mockup. The control Spec validated. The three
+refusals preserved the original Specs and wrote no assessments. Restoring
+each setting and restarting admitted those same Specs with their mockups
+intact. Lite also returned the Board policy reason when a check was Off.
 [Board resource coverage verification](inventory/r5-resource-coverage-board-verification.json).
 
 The installed Board Config saved each of its seven coverage overrides
@@ -2269,6 +3044,17 @@ the existing evidence for individual gate decisions. The installed suites
 passed 65 Core cases and 31 delivery, decision review and public MCP cases.
 A16 remains partial across the full set of effective gate decisions.
 [Board Settings runtime evidence](inventory/r5-board-settings-runtime-verification.json).
+
+The current installed wheel replayed all 58 saved settings after restart.
+The REST and public MCP planning decisions matched the prior run after
+aligning the generated fixture IDs and timestamps. The replay restored the
+Task allocation gate, then satisfied it with a persisted requirement link.
+It also verified the Architecture decision after a recorded
+`not_applicable` declaration. The form comparison retained 32 tagged
+rows, confirmed the authorized self-answering removal and verified both
+Bug regression controls. Five injected contract or control changes were
+rejected, and all 114 focused frontend cases passed. A16 remains partial.
+[Current Board Settings replay](inventory/r5-board-settings-runtime-verification.json).
 
 Chromium saved Require for the execution report impact policy and reopened
 the same selection after a fresh server start. A report without impact
@@ -2446,6 +3232,13 @@ case and the REST/MCP completion case. The subsequent run passed 120 cases
 across the nine affected modules. Aggregate A16 remains partial.
 [Public guide and Card-start evidence](inventory/r5-board-traceability-mode-verification.json#public_receipt_gate_transport_verification).
 
+Fresh installed runs reproduced the three receipt-admission decisions,
+both Refinement attestation outcomes, both Task-start policy changes and
+four receipt-content write outcomes after restart. The two three-case
+source suites passed. The rebuilt startup wheel matched its original
+archive digest.
+[Traceability policy restart evidence](inventory/r5-board-traceability-mode-verification.json).
+
 Five further Code Traceability selectors match the tagged JSX and typed
 fields. The form tests change the attestor policy, evidence receipt
 requirement, overlap handling, source state and receipt content, verify
@@ -2456,7 +3249,7 @@ Installed Board Settings persistence after restart is verified separately.
 Aggregate A16 remains partial.
 [Additional Code Traceability controls](inventory/r5-board-traceability-mode-verification.json#advanced_policy_controls_verification).
 
-The observed-state policy now has a separate runtime check with one
+The observed-state policy has a separate runtime check with one
 technical receipt for a dirty worktree. The Board allowed the same Task
 under `allow_dirty_attestation` and blocked it under
 `require_committed_attestation`. Native evaluation reported
@@ -2466,6 +3259,19 @@ start with `code_investigation_unavailable`. The Task stayed in
 `in_progress`. Both receipt variants and six retained graph cases passed.
 Aggregate A16 remains partial.
 [Observed workspace state policy evidence](inventory/r5-board-traceability-mode-verification.json#observed_state_gate_verification).
+
+The installed Community and Lite replay verified the saved workspace
+policy across two restarts per edition. After the first restart, the
+strict Board rejected a Task with a dirty workspace receipt and kept it
+in Not Started. The permissive Board accepted the same kind of receipt.
+A third Board under the strict policy accepted a committed receipt.
+Restoring the permissive policy and restarting again admitted the
+original Task. Each Task wrote one transition to In Progress, and all
+receipt rows remained unchanged.
+The fresh installations repeated the same REST decisions and verified
+the recorded receipt rows across two restarts per edition. On Lite,
+the public MCP preview matched the native refusal.
+[Installed workspace policy replay](inventory/r5-card-observed-state-restart.json).
 
 The Board overlap policy was checked with two Cards targeting the same
 file. `off` and `warn` allowed the second Card to start. With
@@ -3114,6 +3920,72 @@ remains pending.
 [Run provenance](inventory/r5-retained-pytest-execution.json),
 [declaration results](inventory/r5-retained-pytest-results.csv) and
 [index generator](scripts/index_retained_pytest_results.py).
+
+### Current source recheck for retained Python tests
+
+The recheck passed 180 Core and 119 Community parameter variants across
+183 pinned declarations in 16 files. Four startup selectors already had
+authorized M12 replacements. The first Community collection reported
+those selectors as absent. All four replacement tests passed separately.
+
+Across the two retained Pytest indexes, 13,204 declarations now have a
+passing observation on the current Git test file, up from 13,021.
+Another 1,169 have passing observations only on older test files, 290
+have observations without an all-passing result, and 100 have no
+observation in these indexes. Frozen standard, opt-in, standalone and
+runtime qualification have their own evidence.
+
+Replaying the test-file comparison moved 18 older rechecks to historical
+references. The verifier checks the recorded comparison commits and the
+current Git blobs. A03 and A68 remain partial, and A92 remains pending.
+[Recheck results and provenance](inventory/r5-retained-pytest-rechecks.json).
+[Current test-source census](inventory/r5-current-inventory-consistency.json).
+
+The next four recheck groups covered graph recovery and health, workflow
+queues, code traceability, Core transport boundaries, and Community
+projection and read paths. All 630 variants passed across 499 declarations
+in 18 files. The current-source count rose from 13,204 to 13,703.
+
+The first transport run failed because another test had created a more
+recent Spec on the shared Board. The assertion treated that row as the
+fixture Spec. The test now requires the fixture ID and checks its fields
+and edition. The same 193 transport variants passed on replay. The
+original failed run remains recorded with its JUnit and log hashes.
+[Grouped source recheck and replay](inventory/r5-retained-pytest-rechecks.json).
+
+The remaining Core recheck passed 907 variants across 632 pinned
+declarations. It covered 631 selectors with passing observations only on
+older source, plus one additional declaration in the edited port test file.
+The subprocess isolation test now derives the import root from the relocated
+Core module and keeps the original forbidden-import assertions. The Windows
+runner was guarded against re-execution in spawned children, and the scheduler
+test passed with the Lite distribution metadata available. Superseded
+observations retain their original run attribution and JUnit totals.
+
+The Core index now has 9,927 declarations with an all-passing observation
+on the current test-file blob. Its one remaining historical-only selector
+has an authorized M03/R02 replacement for Spec Q&A with the stored allow
+flag. That replacement passed a separate source recheck.
+[Core recheck, superseded observations and replacement](inventory/r5-retained-pytest-rechecks.json).
+
+The remaining Community recheck passed all 105 variants across 38 pinned
+declarations. The first run passed 100 variants and recorded five setup
+errors that required an explicit Grafx wheel. The installed replay supplied
+the wheel pinned by `uv.lock`, verified its hash and the fresh Lite
+installation, and passed all seven selected variants over the installed
+runtime and its release harness. The recovery check verified the 19 public
+MCP tools and their schemas, and the separate resource check verified all
+eight resources against the frozen manifest. The index retains the setup
+errors and all 18 older Community recheck observations.
+
+The two retained Pytest indexes now contain all-passing observations on
+the current test files for 14,373 declarations. One historical-only
+selector has the authorized Spec Q&A replacement described above. Another
+289 declarations lack an all-passing observation in these two indexes and
+100 have no observation here. Other qualification reports have separate
+evidence. A03 and A68 remain partial, and A92 remains pending.
+[Community recheck and installed provenance](inventory/r5-retained-pytest-rechecks.json).
+[Current test-source census](inventory/r5-current-inventory-consistency.json).
 
 Three source rechecks passed all 377 collected cases across 247 previously
 unlinked declarations. They exercised Spec dependencies and coverage, scenario
@@ -4531,6 +5403,15 @@ including after restart. All 58 saved Board Settings paths were read back.
 The current candidate passed 87 Core cases, 23 validation transport cases
 and 20 Spec Validation panel cases. A16 remains partial while the audit
 covers the remaining gates and their operator-facing explanations.
+
+The current Lite and v0.4.3 Community installations each tested six
+independent structural settings after restart. Business, technical,
+contract, integration, observability and Task requirement-link coverage
+each refused the validation with the same message shown by the native
+preview. Refusals preserved the Specs and Tasks and wrote no assessments.
+The control validated immediately. Restoring each bypass and restarting
+admitted the same six Specs. Lite reports the disabled Task-link check as
+Off. The tag reports it as Passed, and both admit the same write.
 [Board policy effects](inventory/r5-board-gate-effect-verification.json).
 
 ### Gate explanations and Task link remediation
@@ -4637,3 +5518,5229 @@ the Draft cleared that blocker while retaining Task resource coverage.
 All 152 retained native tests passed. A02 and A16 remain partial for
 the broader inventory and operator-facing gate explanations.
 [Installed planning gate census](inventory/r5-installed-planning-gate-census.json).
+
+### Spec planning resource status explanations
+
+Architecture and resource allocation now explain which Board policy led to
+Off. A saved Architecture N/A mark appears as Not applicable when Board
+policy requires the check. The panel also shows the native inapplicable
+Policy Compliance result. The assigned agent retains the existing Policy
+Compliance read boundary.
+
+The installed replay verified the new decisions through REST and authenticated
+`pulse_next` and read back the 58 Board settings paths after restart. The
+operator enabled Architecture propagation and resource task coverage in the
+installed Board panel. Reopening the same Spec preserved the Architecture
+mark and showed the uncovered mockup as Required in resource allocation at
+1,440 and 390 px. Both Board edits read back after restart. The native suite
+passed 152 tests and the frontend suite passed 79. The checklist response
+was `checklist_board_binding_missing` for the fixture Board without a
+binding, which the client handles as its unbound state. A16 remains partial.
+[Installed verification](inventory/r5-spec-planning-resource-status-verification.json).
+
+### Bug regression settings
+
+Board Config and Global Default now expose the native regression switch and
+minimum Bug severity. The installed Board form persisted each field through
+its own PATCH. Raising the minimum to Critical allowed a Major Bug to start
+and kept the Critical Bug blocked. Disabling the gate then allowed the
+Critical Bug to start. The control Board kept its Major threshold and its
+equivalent Bug returned HTTP 409 before and after restart.
+
+The mobile Global Default editor saved the staged values in one version.
+After restart, a new Board inherited those values and both existing Boards
+retained their own policies. The first mobile attempt resumed after the
+operator dismissed the guided tour and reopened Board Settings. All 131
+focused frontend tests and 11 native regression tests passed. The installed
+catalog exposed 19 tools and eight resources. A16 remains partial for the
+broader gate inventory and editor coverage.
+[Installed verification](inventory/r5-bug-regression-settings-ui-verification.json).
+
+### Board Settings and Guided Help
+
+The preceding wheel let the Board tour intercept the Global Default tab at
+390 px. The installed correction paused the guide while Board Settings was
+active. Global Default accepted a pointer click at 390 and 1,440 px. Reverse
+Tab stayed in the dialog and Escape restored focus to the menu button. The
+guide then showed the same step with its saved progress intact.
+
+The Evidence Gate banner also opened Board Config with the guide paused.
+Escape restored focus to the banner. The replay cleared the temporary
+setting through the same Board form. Two regression tests failed before the
+correction and all 79 focused cases passed afterward. The full frontend
+suite passed all 3,142 tests in 308 files. A62 remains partial for the
+rest of the interface.
+[Installed browser verification](inventory/r5-board-tour-pause-verification.json).
+
+### Frontend module preservation
+
+The TypeScript replay compared 906 KEEP declarations and the top-level
+statements of four changed modules whose module entry is KEEP. Those four
+modules are App, GuidedHelpProvider, GuidedHelpPopover and the Guided Help
+types. The comparison checks imports, declarations outside the approved
+delta and statement order against the pinned Community tag.
+
+Three negative controls rejected a removed import, an added top-level
+statement and a duplicate declaration with an approved name. All 30,579
+matrix entries now have an evidence link. A03 remains partial pending
+functional qualification of the complete inventory.
+[Declaration and module evidence](inventory/r5-ui-declaration-source-evidence.json).
+
+### Spec coverage exception precedence
+
+The installed control counted one Spec exception when its Board-wide
+bypass already disabled both coverage checks. The corrected wheel reports
+zero on that Board and one on the otherwise identical control Board. After
+restart, clearing the Board-wide bypass restores the single Spec exception
+and keeps the original exception recorded. Both checks share that exception.
+
+REST and authenticated `pulse_next` returned the same coverage gate states
+and reasons. The fixture agent's read policy withholds Policy Compliance,
+which leaves its aggregate exception count unavailable. The regression failed
+on the preceding R5 source. All 73 Core and 78 transport cases passed
+with the correction. A16 remains partial across the wider gate inventory.
+[Installed exception precedence evidence](inventory/r5-planning-exception-precedence-verification.json).
+
+### Assigned Board validation cycle through MCP
+
+The public MCP host now includes the native Policy Compliance and waiver
+reads for a credential assigned to the Board. The installed `pulse_next`
+validation summary matched REST. It reported one effective exception with
+the Spec override alone and zero after the Board override took effect. The
+same result survived restart.
+
+The authenticated credential received `NOT_FOUND` for an unassigned Board
+and for the assigned Board immediately after revocation. The public catalog
+listed 19 tools and eight resources. The 60 focused tests exercised
+transport parity, Policy Compliance redaction for limited actors and native
+historical waiver handling. A16 still requires qualification across the
+remaining gates.
+[Installed verification](inventory/r5-mcp-planning-board-read-verification.json).
+
+### SDLC transition registry census
+
+The pinned Core defines 78 transitions across six entities, with 51 edges
+using one of 18 named registry gates. The installed Lite registry matches
+the complete metadata and relative order of those transitions. The six Lite
+additions match their authorized templates, including the original gate
+preconditions for Review and reopen paths. The gate matrix links the state
+transition entry to this census.
+
+Four negative controls rejected a missing subtype-specific edge, a weakened
+completion gate, a missing dependency precondition and an unapproved
+direct start. The 77 Core and seven transport cases passed. A02 remains
+partial for inventory coverage outside the SDLC registry.
+[Registry census](inventory/r5-sdlc-transition-census.json) ·
+[Installed and test verification](inventory/r5-sdlc-transition-verification.json).
+
+The installed REST replay queried every explicit lifecycle status. Each
+edition accepted 34 status reads and returned HTTP 400 for three malformed
+requests and the legacy Card `started` enum. The tagged response exposed
+73 transitions and the Lite response exposed 79, including the six
+authorized additions. The audit matched the order, gate labels,
+preconditions and Policy Compliance responses against the respective
+registries. Four subtype-specific Card transitions and the internal
+rejection transition are outside the status-only projection. Both fixture
+Boards stayed empty and passed SQLite integrity checks.
+
+A second installed replay used explicit Card IDs to exercise those five
+contracts on both editions. Each accepted four moves and refused six.
+Normal Tasks could return to planning. Tests and Bugs could use that
+return after the native Started migration, and current Tests and Bugs
+without the migration record were denied. Test rework from Validation
+completed. Rejected Tasks and Bugs without a sealed cause remained
+blocked, and the direct move to Rejected stayed unavailable in the
+preview and mutation routes. The ten Cards were prepared in disposable
+stores, including their policy records. Each refusal preserved the exact
+Card and wrote no move history.
+
+The REST inventory links the preview and six mutation entrypoints to
+their source use cases, public transition IDs and classified gates.
+[REST inventory](inventory/api_routes.csv) ·
+[Installed and test verification](inventory/r5-sdlc-transition-verification.json).
+
+The gate matrix now indexes each of the 18 labels used by 51 pinned SDLC
+transitions and four approved Lite additions. Each row includes the original
+preconditions, reason codes, side effects and visibility. Eight linked Board
+defaults match the pinned OpenAPI schema. The registry and enums extracted
+from the current wheel match the independently replayed transition census.
+The matrix verifier rejects a missing label, an omitted completion condition,
+an invented `none` gate and a changed Board default. A16 remains partial for
+runtime policy qualification beyond this registry census.
+[Gate matrix replay](inventory/r5-sdlc-transition-verification.json).
+
+### Operational gates outside the SDLC registry
+
+The gate matrix now has separate entries for Ideation ambiguity, Refinement
+ambiguity, missing references, impact evidence, critical context and
+delivery evidence. Each entry links its pinned Core declaration, Board
+defaults, settings controls and test evidence.
+
+The wheel archive and installed Python matched all 14 compared source
+declarations. The two authorized delivery dispatches use Lite progress
+while preserving the native fallback. The other 12 declarations matched
+after namespace relocation. Three negative controls rejected changes to
+the ambiguity threshold, reference refusal and Card delivery scope.
+The 70 Core and 14 transport tests passed. A02 and A16 remain partial
+across the remaining inventory and policy scenarios.
+[Operational gate verification](inventory/r5-operational-gate-verification.json).
+
+### Current replay of historical failures
+
+The replay at d74155d4 covers all 275 pinned declarations with a recorded
+failure or setup error and no passing result in the consolidated recheck
+index. Of 262 retained selectors, 260 passed after the documented rechecks.
+All 16 replacement selectors passed across 13 authorized test changes.
+The first eight groups produced 393 passes, five failures, one setup error
+and one skip across 400 variants.
+
+Four Community cases passed after adding the nested Python dependencies
+and using a disposable checkout for the frontend test. SC24 passed with
+the historical Community wheel and the matching Core 0.4.2 wheel rebuilt
+offline from the recorded Git commit. Both wheel hashes matched their
+earlier qualification. The old two-wheel metadata test remained skipped.
+Its M01/R07 replacement verified the installed Lite console entrypoint,
+the shared contents of the Core and Community packages, and the absence
+of separate Pulse distributions and asyncpg requirements.
+
+TS8 passed in isolation and failed in each grouped run. The two failures
+occurred at different digest creation steps. Two diagnostic runs with
+worker logging enabled passed all 12 test variants. The report retains both
+failures and the isolated pass. Three additional Community
+Code Traceability end-to-end cases passed as a separate run. These
+rechecks used the locked pytest stack for the targeted Core and
+Code Traceability runs. The initial groups and Community fixture rechecks
+used pytest 9.2.0 and pytest-asyncio 1.5.0.
+
+The selection, JUnit and logs are recorded with hashes. A68 remains partial
+and A92 remains pending for qualification of the complete candidate.
+[Current test evidence](inventory/r5-current-historical-failure-replay.json).
+
+The audit at `b07de027` checked the 18 sets of JUnit results and logs
+against the Git test blobs and added 256 exact passing declarations
+beyond the two retained indexes. All three exact archive passes on older
+test files had current-source passes in the retained index, including
+the replay of the consolidated list instruction test. The comparison
+uses the passing archive classification and exact parameter variants.
+The earlier TS8 archive records both passing and failing outcomes.
+[Reconciled evidence](inventory/r5-current-inventory-consistency.json).
+
+Three declarations with evidence in the frozen standard suite were
+rechecked on the current checkout. Both README ownership and source-map
+checks passed. The two native WAL variants preserved the corrupt data and
+refused rebootstrap. The retained index preserves the older skipped WAL
+observation and records all four current variants as passed.
+[Exact selector rechecks](inventory/r5-retained-pytest-rechecks.json).
+
+Two grouped runs on the current TS8 test source used the locked
+pytest and pytest-asyncio versions. The first passed nine cases and
+failed TS8 when the digest worker acknowledged zero events. The
+disposable SQLite outbox retained the consolidation event with one
+retry and a Grafx database-open error. The second group passed all
+ten cases with an observer that only reads the outbox after a failed
+assertion. Both runs remain in the evidence.
+
+Two further grouped runs recorded native exceptions at the pool-open
+boundary and passed all ten cases each. Each run observed 18 retryable
+Grafx index-open errors during TS8. Those observations show that this
+error also occurs during successful runs.
+
+A subsequent worker-boundary trace captured `OSError 24` while reading
+the Global Discovery backend binding. The test fixture now closes cached
+Grafx participants between independent cases, after the previous case's
+health probes have drained. The ten selected variants passed in two
+grouped runs with the locked test stack. The instrumented run started
+each case with zero cached participants and observed a peak of eleven
+after a case. The tagged Community composition uses uncapped participant
+residency. Long-lived Windows process behavior under handle pressure
+still needs qualification.
+[Current TS8 group results](inventory/r5-current-historical-failure-replay.json).
+
+The retained indexes now record 14,383 all-passing declarations on the
+current test files. The historical failure archive adds 251 distinct
+exact-source passes. The frozen qualification verifier accounted for all
+23,801 standard variants and the nonstandard verifier accounted for all
+111 declarations outside standard collection, including the recorded
+helper and authorized replacements. A03, A68 and A92 remain open for
+the wider candidate audit.
+[Inventory and source coverage](inventory/r5-current-inventory-consistency.json).
+[Nonstandard verification](inventory/r5-nonstandard-test-declarations.json).
+
+### Mockup Design System gate
+
+The gate matrix now links the Board's Design System mode to the six pinned
+Core declarations that resolve the effective Design System and enforce its
+identity, version and evidence when a mockup is created, edited or
+propagated. All six matched the current source, wheel and installed modules
+after namespace relocation. A negative control changed the default from
+Off to Blocking and the comparison rejected it.
+
+The 20 Core and two transport tests passed. They cover the advisory audit,
+blocking refusal before persistence, retained mockups and destination-Board
+rules. The gate entry also links the earlier installed proof that the
+configured mode and blocking behavior survived restart.
+[Gate verification](inventory/r5-operational-gate-verification.json).
+
+### Task validation thresholds and scenario evidence
+
+The gate matrix records the four Board settings and matching Spec overrides
+for Task validation. The field-by-field resolver returned the same result
+for all 65,536 combinations tested against the pinned Core and the installed
+Lite wheel. The earlier installed replay also tested outcomes at the exact
+threshold and confirmed that different Board policies survived restart.
+
+The current paired REST replay changed one limit per Board. Each edition
+rejected the same scores with exactly one violation for confidence,
+completeness or drift. The inclusive control reached Done. After restoring
+the limits and restarting again, three fresh Tasks reached Done with the
+same scores and the prior rejection records kept their original limits.
+Repeated validation requests returned the existing assessments. The Tasks
+were prepared in Validation on disposable stores, and no additional
+completion gate fired in this replay.
+[Installed Task validation](inventory/r5-task-validation-thresholds-verification.json).
+
+The scenario evidence gate covers writes for automated, failed and passed
+scenarios. The focused replay passed 106 Core and eight Community tests,
+including the Board bypass audit and its effect on verified delivery evidence.
+The source audit rejected two simulated regressions in the Task comparison
+and the scenario bypass. A16 remains partial across the wider gate inventory.
+[Gate verification](inventory/r5-operational-gate-verification.json).
+
+### Test Card scenario limit
+
+The gate matrix binds the Board's scenario limit to five pinned Core
+declarations. All five matched the installed wheel after namespace
+relocation. The comparison rejected a change that would refuse the exact
+limit.
+
+The previous wheel returned the native reason code for over-limit Card and
+relation writes. The corrected wheel also returns the requested scenario
+count, the Board limit and the remediation. REST and MCP returned the same
+counts on creation, edit and linking. All six refusals preserved both sides
+of the link. The limit of one survived restart, the control Board retained
+three, and raising the first Board's limit to two allowed the link.
+
+The two regression cases failed on the previous wheel and passed in the
+ten-case installed suite. All 28 focused Core tests passed.
+[Scenario limit evidence](inventory/r5-scenario-limit-board-verification.json).
+
+### Community import-boundary oracle
+
+The first Community group at 5ff971bc found that the Architecture table
+recorded 1,614 public imports while the executable boundary audit counted
+1,615. The extra import is a public Core contract used by the Lite MCP
+planning read. The audit recorded zero private reach-ins.
+
+The Architecture table and its reviewed Git blob now match the audit.
+All 27 focused documentation and boundary cases passed with the corrected
+table. The frozen qualification run retains its original failed result.
+[Boundary recheck](inventory/r5-current-boundary-oracle-recheck.json).
+
+### Installed cross-surface replay
+
+On the wheel used for the frozen qualification run, the frontend audit found
+all 736 original paths and matched 906 retained declarations. The REST audit
+found 425 original registrations and 39 additions with recorded authority.
+The installed OpenAPI hash matched the previous installed audit. All 290
+native MCP names had a published destination or a formal removal, and the
+Lite endpoint exposed 19 tools and eight resources.
+
+The installed storage audit preserved all 1,043 SQLite objects from v408.
+It verified every copy upgrade through v411 and checked 1,662 files against
+the backup manifest after restore. The CLI refused to serve the v408
+fixture, and the database copy was byte-identical after refusal. The audit
+used disposable Board, Spec and Card data.
+
+The three Code Traceability opt-in cases, the complete graph pipeline and
+the 1,000-iteration release stress test passed. The stress test's JUnit is
+retained. A later reporting step found more than one evidence file, so
+individual execution counts per fault mode are absent from this replay.
+Installed recovery is still being retested after correcting the isolated
+checkout's line endings and moving the fixture environment outside the
+source workspace. A68 remains partial and A92 remains pending.
+[Replay evidence](inventory/r5-release-cross-surface-replay.json).
+
+### Installed release and Delivery replay
+
+The release artifact test passed with the frozen Lite wheel and verified
+Grafx 0.0.8 in a fresh isolated environment installed offline. It checked
+wheel member identity, SQLite recovery after a crash and under concurrent
+initialization, five knowledge graph artifact families, init and restart,
+the authenticated project read, the Board graph, full backup restore and
+the public catalog of 19 tools and eight resources.
+
+Chromium ran the Delivery journey on the installed SPA. The JavaScript
+served by the runtime matched the wheel. The journey preserved four prior
+evidence records and added exactly one human test record under `local-user`.
+The disposable source fixture was byte-identical after the run. The browser
+case used a deterministic embedding stub.
+
+The PostgreSQL opt-in test passed against a disposable PostgreSQL 16.16
+container. It checked `REPEATABLE READ` before the first dependency query.
+The container was removed after the test.
+
+The standard suite snapshot recorded 3,432 Core passes and one skip in 11
+of 52 groups, and 618 Community passes and one failure in two of 26 groups.
+The Community failure was the import-count assertion with a passing recheck
+on the corrected documentation. A68 remains partial and A92 remains pending
+while the remaining groups and external installed recovery are qualified.
+[Release and browser evidence](inventory/r5-release-opt-in-replay.json).
+
+### Opt-in execution evidence
+
+The audit verified all 16 marked selectors in the frozen collection against
+their JUnit identities and hashes. Fifteen passed on their original runs.
+The failed installed recovery case reached the fixture path assertion and
+passed in isolation with the required path marker and the same Lite and
+Grafx wheels. The browser case also matched its nested Chromium result.
+
+The fresh stress run recorded 1,000 iterations, 200 in each of the five
+pinned modes. It recorded zero corruption, unexpected WAL truncation,
+orphaned locks and purges without quarantine. The retained report was
+recovered after the capture wrapper searched one directory too shallow.
+The verifier rejected four negative controls covering the JUnit hash,
+selector identity, duplicate results and stress mode names.
+[Verified marked tests](inventory/r5-opt-in-marked-qualification.json).
+
+The standalone two-basis My Board journey remains open for R5. Its
+completed historical journal describes a split Core and Community build.
+The configured historical process has ended. The R5 replay requires the
+unified wheel and an isolated fixture for the same journey.
+
+The installed R5 server exercised the two-basis verification sequence on a
+generated Board, one shared scenario and four implementation obligations.
+All 12 REST checkpoints matched the global and per-Card projections. A
+failure on the second basis preserved the first basis. New passing results
+restored credit only after association. Reset cleared current credit and
+advanced the scenario generation. Both fresh associations retained their
+credit after restart. SQLite readback confirmed six native acceptances,
+five test associations and both original implementation records. Four
+installed backend and 113 focused frontend cases passed.
+[Installed two-basis Delivery replay](inventory/r5-installed-two-basis-delivery.json).
+
+Chromium opened the disposable Board from My Boards after restart and
+matched both Task matrices against the persisted Delivery results. Each
+matrix rendered the current requirement and criterion titles with separate
+Implementation and Verification columns. The served JavaScript matched the
+wheel. Board graph activation returned HTTP 503 on the fixture, and the
+first capture shows the Graph information notice.
+[Task matrix captures and readback](inventory/r5-installed-two-basis-delivery.json).
+
+On a separate copy of the two-basis fixture, Chromium submitted both native
+human forms from the Task's Delivery tab. Each form exposed the description
+and optional remaining work. Both writes returned HTTP 201 and generated
+an audit receipt for the local human actor. The receipt hashes matched the
+submitted content and intent. Exact replays returned the original receipts.
+The update kept the Task in execution, and the delivery report moved it to
+Validation using the existing technical assessment. Both receipts were
+read back after restart. The prior Delivery records and verification
+acceptances were unchanged. Two backend and 38 frontend tests passed.
+[Installed human forms and receipts](inventory/r5-installed-human-delivery-verification.json).
+
+### Frozen test collection census
+
+The frozen pytest collection contains 23,817 variants across Core and
+Community, including 16 marked opt-ins. Matching the relocated file, class
+and test name accounts for 14,652 of the 14,763 pinned declarations. The
+111 exceptions include 58 standalone acceptance methods, one installed
+My Board journey, three native digest methods, the historical binary
+scenario, the logging filename helper and 47 matrix-classified test changes.
+The census links every exception to its existing evidence. The release
+qualification report records the standalone acceptance and digest outcomes.
+
+All 30,591 preservation index entries have evidence links. A03 remains
+partial pending behavioral verification of the applicable entries. The
+collection census records selectors and planned runs. Passing outcomes
+remain in the separate test reports.
+[Collection census](inventory/r5-current-pytest-collection-census.json).
+
+### Installed Board Settings and planning policies
+
+The installed replay saved and read back all 58 pinned Board Settings paths
+after restart. The control Board retained its own settings. REST and the
+assigned agent's `pulse_next` agreed on all 17 planning components, including
+Policy Compliance, before and after restart. The replay exercised Board
+overrides, resource propagation, an explicit Architecture exception and the
+Task link remediation.
+
+The first attempt used the older redaction expectation for the assigned
+credential. The verifier now checks the full current projection. A16 remains
+partial across the wider gate inventory.
+[Installed policy replay](inventory/r5-current-board-policy-runtime-replay.json).
+
+### Installed recovery after an interrupted build
+
+The external installed recovery run passed seven of eight cases, including
+Grafx materialization, resource reads over HTTP and both unusable worker
+inputs. The hard-kill case stopped at its test-only directory guard before
+signaling the process. The same selector passed on the same wheels with the
+required path marker in an external disposable fixture. It verified that the
+restarted worker adopted the interrupted build, charged the attempt and
+completed recovery. All eight distinct cases now have passing results.
+[Recovery evidence](inventory/r5-release-opt-in-replay.json).
+
+The frozen Community suite's fourth group flagged a missing paired Core
+path in the Card status scenario. SC18 passed after pointing the runner to
+the relocated Core in the same candidate checkout. The native digest
+population and acknowledgement methods also passed, including all 16
+fault variants and eight commit-fence cases. The combined digest method
+passed all 35 cases across five stages, including nine operational log
+checks. The remaining standard suite groups are still running.
+[Scenario and digest evidence](inventory/r5-release-opt-in-replay.json).
+
+### Agents keyboard navigation
+
+The control test opened Agents from the Header and found no named dialog.
+The corrected modal uses the shared focus trap and returns focus to the
+Header menu after Escape. All 60 focused frontend tests passed, including
+the credential and Board Access cases. The complete frontend run passed
+all 3,143 tests across 308 files.
+
+Chromium exercised the exact installed wheel at 1,440 and 390 px. It opened
+Agents with Enter, checked the initial focus and both Tab boundaries,
+opened Board Access and returned to the Header on Escape. Every served
+frontend manifest entry was checked, and all 27 diagram modules still
+matched the pinned definitions after import rebinding. The wheel comparison
+found 29 renamed build assets and byte-identical backend members. A62
+remains partial for the rest of the interface.
+[Agents keyboard evidence](inventory/r5-agents-keyboard-verification.json).
+
+### Native graph relationship contract
+
+The installed wheel matched the pinned Core's 11 node types, 16 relationship
+names and 85 directed endpoint pairs. The runtime comparison checked 2,448
+resolver cases, including missing hints and unknown relationship names.
+`precedes` retained the four Entity and Bug combinations. The cognitive
+`depends_on` relation retained its separate Decision-to-Decision endpoints.
+All 60 focused tests passed across dependency persistence and projection,
+physical Grafx layouts, related-context filters and native Spec relation
+parity.
+
+The installed Community and Lite replay passed the same 60 cases in each
+edition across five test modules. The JUnit results cover Card dependency
+ownership and removal, physical relationship layouts, related-context
+filters, native FR/TR link projection, and queue reconciliation after
+rebuild and replay. The test runs completed with optional timeout marker
+and JUnit metadata warnings.
+
+The tagged and current Lite adapters mapped all 85 directed Core pairs
+to their exact physical Grafx Board tables. Both agreed with their
+bootstrap manifests and the archived catalog. Each edition exercised
+2,057 directed calls, rejecting 1,972 undeclared combinations. The
+report links every logical relationship to its physical inventory IDs.
+The adapter probe opened no stores. The separate catalog replay still
+covers the tagged, initialized, installed and restored fixtures.
+
+The current source audit replayed 1,280 pinned Python declarations and
+found zero unreviewed KEEP changes in its scope. The only stale comparison
+entry was the Git blob and line for the already classified Spec planning
+reader. A02 and A04 remain partial for their wider acceptance scopes.
+[Graph contract evidence](inventory/r5-current-graph-domain-contract.json) ·
+[Declaration comparison](inventory/r5-pinned-declaration-results.csv).
+
+### Packaging, POSIX permissions and planning rechecks
+
+The F14 wheel build failed in the frozen Core run. Capturing the build
+subprocess stderr identified a Python standard-library mismatch. Both the
+dependency ownership test and the clean Core-only
+import test passed with CPython 3.12.12 specified for the offline build.
+The rebuilt wheel matched all 1,482 source members of the frozen package.
+
+The local key suite passed all seven cases in a disposable Linux container,
+including the POSIX permission case skipped on Windows. The container ran
+the current source from a read-only checkout with networking disabled.
+
+The pinned planning census wrapper passed on replay after its Community
+child had timed out in the broader run. Its two child reports contain 73
+Core passes and 129 Community passes.
+[Qualification rechecks](inventory/r5-release-opt-in-replay.json).
+
+### Complete replay of the pinned acceptance methods
+
+The run at `5ff971bc` executed all 58 pinned acceptance methods across 88
+child runs. Fifty-seven methods passed on the first run. The planning
+census passed on the matched replay with the same selectors and launcher.
+All 58 methods have passing evidence at that revision. The standard suite
+reconciliation appears below. The full release acceptance remains open.
+[Pinned acceptance reconciliation](inventory/r5-release-opt-in-replay.json).
+
+### Installed Help Guide keyboard navigation
+
+The previous wheel failed to wrap focus in Help from both the Header and
+the Board's Checklist entry at 1,440 and 390 px. In the corrected wheel,
+focus wrapped among visible controls, Escape restored the opener, and the mobile topic
+selector could open Board Settings by keyboard. The guide now shows the
+native default of three scenarios per Test Card. The two wheels matched
+byte for byte across backend package members.
+
+Three regression assertions failed before the correction and all 85
+focused tests passed after it. The first full run recorded seven five-second
+timeouts. The full replay passed all 3,145 tests in 308 files with five
+workers and a 20-second timeout. Chromium used the installed wheel. The
+HTTP probe checked all 79 manifest entries and the source comparison
+verified 27 diagram modules. A62 remains partial for the rest of the
+interface.
+[Help keyboard verification](inventory/r5-help-keyboard-verification.json).
+
+### Installed New Card keyboard and scenario-limit verification
+
+The previous installed wheel focused the Title field, left its visible
+label unassociated, lost focus outside the dialog and refused a fourth
+scenario on a Board configured to allow four. Chromium reproduced these
+behaviors at 1,440 and 390 px. The corrected form associated the visible
+labels, restored focus to Add card on Escape or submit, and accepted up
+to each Board's limit. The eight keyboard submissions each returned
+201 and the stored Task, Test Card or Bug fields were read back through
+REST. The focused regression also lowered the limit with the form
+still open and confirmed that submission waited for the selection to
+be adjusted.
+
+The first installed replay reached a Task write, then the test driver
+failed on a relative readback URL. A second run timed out after Board
+navigation. The successful replay used an absolute URL and waited for
+the selected Board and its seeded Task to appear before opening the
+dialog.
+
+Three assertions failed against the previous form and all 28 focused
+tests passed after the correction. The full frontend suite passed 3,148
+tests in 308 files. The wheel comparison checked all non-frontend
+payload members for byte equality. The HTTP replay covered 79 manifest
+assets and verified 27 diagram modules. A16 and A62 remain partial for
+their wider acceptance scopes.
+[New Card verification](inventory/r5-card-creation-keyboard-verification.json).
+
+### Knowledge Graph Help and Global Discovery transport guidance
+
+The previous wheel advertised more than 25 MCP tools in the Knowledge
+Graph Help and identified a native operation as the Global Discovery MCP
+equivalent. The current wheel documents the available Lite tools and
+retained REST paths. At both viewport sizes, Chromium used the native
+REST search route and ran the saved Board blockers query. A controlled
+Working-layer row exercised the populated result panel.
+
+Both wheels returned the same 19 tools, eight resources, and six
+documented REST operations in the installed protocol checks. The
+package replay verified 79 served assets. The 1,406 non-frontend
+payload entries matched the previous wheel. The declaration audit
+found no changes among 917 retained frontend declarations in 60 files.
+
+Five assertions failed on the previous frontend. The first candidate
+test run hit a five-second timeout in a separate Resource Gate Help
+case. All 27 focused tests passed with the 20-second timeout. The
+browser reused the previous server after its startup took longer
+than the driver allowed. A separate transport check confirmed the
+candidate after the browser returned its results and closing the
+test browser timed out.
+The full frontend suite passed 3,149 tests in 308 files.
+The wheel replay passed 10 MCP Card, Task link and host tests.
+It loaded all three adapter modules changed after the standard suite's
+frozen revision from the wheel installation.
+[Knowledge Graph guidance evidence](inventory/r5-knowledge-mcp-guidance-verification.json).
+
+### Standard test collection and terminal reports
+
+The frozen Core and Community standard plans contain 23,801 cases in
+78 groups. All 78 groups have terminal reports. The audit checked every
+collected test identity against the JUnit results and verified the JUnit
+and log hashes.
+Core group 028 recorded a failure and a teardown error for one identity
+while the disk was full. The reconciliation preserves both observations
+and counts the identity once as an error.
+
+All 52 Core groups are terminal. The standard outcomes record 15,819
+direct passes. The follow-up audit verified six passing replays, five
+Community writer-adapter counterparts and nine authorized unified-wheel
+replacements. These cover all 15,839 frozen Core cases. The 26 Community
+groups recorded 7,949 direct passes and 13 case-specific passing replays,
+covering all 7,962 cases. The verifier rejects changed JUnit hashes and
+unrelated passing selectors.
+With a replay removed, it identifies the exact unresolved case.
+[Standard follow-up reconciliation](inventory/r5-standard-followup-reconciliation.json).
+
+Community group 018 reported 317 passes and one Test Card projection
+failure. The native materialization health probe reached its deadline
+and deferred the graph write. The exact case passed in isolation using
+the same frozen checkout, wheel and test environment.
+[Test Card projection replay](inventory/r5-card-children-native-parity-recheck.json).
+
+Community group 019 recorded 315 passes and five outbox-wrapper failures.
+The standard launcher omitted `OKTO_PULSE_CORE_REPO`, which those wrappers
+require before they run their scenarios. Adding the pinned v0.4.3 Core
+checkout allowed all five exact selectors to pass on the frozen candidate.
+The original failures and the five passing replays stay linked to their
+respective JUnit reports.
+[Paired Core outbox replay](inventory/r5-outbox-paired-core-recheck.json).
+
+Community group 020 passed all 314 standard selectors on its first run.
+The collection excluded the separately qualified offline installation case.
+[Group 020 terminal evidence](inventory/r5-current-standard-qualification.json).
+
+Community groups 021 through 026 passed all 1,711 standard selectors on their
+first runs. The audit matched every selected identity and the original JUnit
+and log hashes.
+[Terminal evidence for groups 021 through 026](inventory/r5-current-standard-qualification.json).
+
+The Core 028 replay matched all 303 selected case identities and
+recorded 301 passes and two Health failures. The two assertions also
+failed in a focused run. Tracing the native probes showed the test
+could receive an unevaluated read or a previously cached observation.
+The test now waits for an evaluated probe completed during the lookup.
+All seven native parity tests passed, including the two failure cases.
+The native 0.3-second probe deadline is preserved.
+Core 041 reported 300 passes and eight skips in the legacy split-wheel
+and offline wheelhouse cases. Each skip now links to its authorized M01/R07
+replacement on the current Lite wheel. A fresh Python 3.12 environment
+installed 122 hash-pinned dependency wheels with the index and cache
+disabled, then ran the Lite CLI, restart and restored-backup checks.
+The isolated Core imports passed with the Lite runtime fenced. The
+auditor accepted the built metadata and blocked a copy with `asyncpg`
+reintroduced. The frozen outcomes remain visible.
+[Current offline qualification](inventory/r5-unified-offline-install-verification.json).
+
+The historical qualification wheel was removed during build cleanup.
+Rebuilding its recorded commit produced a different archive digest.
+The eight M01/R07 packaging counterparts and AF41 were verified against
+the separately authenticated current Lite wheel. A clean Python 3.13
+installation used 122 hash-pinned dependency wheels with cache and index
+disabled. The installed runtime passed restart and backup restoration,
+and the ownership gate audited the manifest, lock, source, ledger and
+wheel. The follow-up register preserves the previous artifact references.
+[Current offline replay and provenance](inventory/r5-unified-offline-install-verification.json).
+
+The replay of Community group 014 matched all 315 case identities. It
+recorded 313 passes and two failures, one in the Health test's elapsed
+time assertion and one at the native history rollback deadline. The
+summary uses these replay outcomes and retains the original 288 passes,
+23 errors and four failures. Both replay failures have verified passing
+follow-ups. A group replay
+with a missing, unexpected or duplicate identity or an interrupted run
+leaves the original outcomes in the summary.
+
+The snapshot separates skipped cases from passes. Focused packaging,
+POSIX and documentation rechecks remain linked to their original
+evidence. A68 remains partial.
+[Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
+
+The follow-up register links 29 original nonpassing cases to their verified
+results without changing the frozen JUnit outcomes. Five Core filesystem
+cases have passing counterparts in the pinned Community adapter suite.
+All five adapter counterpart selectors passed again on the current checkout.
+[Writer adapter recheck](inventory/r5-retained-writer-adapter-verification.json).
+The current unified wheel passed the AF41 ownership ledger and the offline
+F14 install. The first AF41 invocation selected the legacy split-package
+profile through explicit arguments. The replay used Lite detection and
+checked the manifest, lock, source, ledger and wheel with zero findings.
+The register also records the focused results for both Community 014
+replay failures. All five Health tests passed. The rollback test
+restored the original commit history and cursor with the same 120-second
+restore budget. The focused results preserve the failures observed
+during the full-group replay.
+Core 043's rollback scenario passed with the two legacy v0.4.2 packages.
+Community 017's dependency check passed with the declared Grafx source
+checkout. Both rechecks executed the original frozen selectors.
+[Standard case follow-ups](inventory/r5-standard-case-followups.json).
+
+### Execution evidence for pinned Python tests
+
+The execution audit matches 14,763 pinned test declarations against the
+frozen collection by module, class and test name. It checks every standard
+variant at each matching selector against terminal JUnit results or a
+verified case-specific follow-up. All standard variants are covered for
+10,163 Core declarations and 4,474 Community declarations. Another 111
+declarations have no matching selector in this collection, and 15
+declarations have only opt-in variants. The standalone and opt-in reports
+provide separate execution evidence.
+
+The ledger records which test files changed after the frozen run. The
+summary also records the three changed backend modules, so the results can
+be used alongside the focused installed-wheel replay. A03 and A68 remain
+partial.
+[Execution audit](inventory/r5-pinned-pytest-execution.json) and
+[per-declaration results](inventory/r5-pinned-pytest-execution.csv).
+
+### Pinned Python declarations outside standard pytest
+
+The supplemental audit resolves all 111 declarations outside the standard
+collection. It verifies the passing child reports for 58 standalone
+acceptance methods, all stages of three Digest unittests, and the installed
+historical R6.4 journey. It binds 48
+declarations to separately observed counterparts within the change matrix.
+The remaining resolved declaration is the portable log filename helper.
+Both source versions explicitly exclude it from pytest discovery, and the
+same helper passed its filesystem portability test. The 15 declarations
+collected only under opt-in markers account for all 16 marked cases.
+[Supplemental execution reconciliation](inventory/r5-nonstandard-test-declarations.json)
+and [reviewed source counterparts](inventory/r5-pinned-outside-standard-review.json).
+
+The original completed R6.4 journey used separate Core and Community wheels.
+Its source plans and exact A/B Git blobs match the recorded build. The
+archived QA database contains the original A/B targets,
+executions, and implementation records. The current Lite wheel refused
+its format 408 copy because two delete triggers differed from the
+registered schema. A separate QA copy aligned those trigger definitions
+and passed each explicit upgrade to format 411. The fingerprints of all
+168 original tables and the archived database hash stayed unchanged.
+The installed Lite replay ran all 11 checkpoints through REST and the native
+Task delivery UI on a disposable copy. It verified the original edition 3
+Spec, A/B Target, execution and contribution bindings, six fresh demonstration
+results, five exact associations, and both human forms with native receipts.
+The intentionally failed B observation affected only its business rule.
+Scenario reset invalidated both bases, and fresh associations restored them.
+All 47 earlier ledger records remained unchanged. The test verified the
+unified wheel and its served frontend assets and rechecked the original store
+and archive hashes after the run.
+A03 and A68 remain partial for the wider preservation audit.
+[Historical A/B evidence](inventory/r5-historical-r6-fixture-evidence.json),
+[Lite two-basis replay](inventory/r5-installed-two-basis-delivery.json) and
+[Lite human forms](inventory/r5-installed-human-delivery-verification.json).
+
+### Current release artifact across UI, REST, MCP and storage
+
+The audit matched all 1,486 installed wheel members byte for byte.
+The frontend retains all 736 original source paths and 917 unchanged
+declarations in changed modules. The full frontend replay reported
+3,149 passes. The three backend members changed after the frozen
+standard run have 10 focused installed-wheel passes.
+
+All 425 original REST registrations remained present. The 464 application
+registrations and OpenAPI contract matched the frozen wheel, as did the
+crosswalk for 290 native MCP tools. The live smoke confirmed 19 public
+tools, eight resources and an authenticated Project read on the current
+wheel after restart and after a full restore.
+
+The same run verified 1,681 backup files. Its SQLite replay preserved
+all 1,043 tagged schema objects through three copy upgrades and found
+the 15 classified additions. Startup declined the disposable v408 store
+without changing its database or file list. The audit used disposable
+homes throughout. A92 remains pending for the full functional audit.
+[Release cross-surface replay](inventory/r5-release-cross-surface-replay.json).
+
+### Tagged Sigma canvas inventory
+
+Four rendered Sigma surfaces now link directly to their tagged source
+declarations and capture checksums. The bindings cover the populated
+canvas, the hover tooltip, the quick preview and the node detail panel.
+The tagged UI inventory now binds 60 declarations to 41 captures.
+A02 remains partial across the remaining inventory.
+[Tagged UI capture catalog](inventory/ui-baseline-captures.json).
+
+### Architecture transport delegation recheck
+
+Core group 036 exposed a module-wide assertion that matched a helper in
+the pinned MCP server. The pinned architecture handlers already called
+the shared architecture use cases. The adapted test keeps the three
+service-catalog checks and verifies the named handlers in the retained
+native MCP, REST and Lite MCP paths. The rest of the test module and
+the application paths used for architecture were preserved.
+
+The recheck passed all 54 selected Core tests and both Community tests.
+The Community cases round-tripped architecture and mockup data through
+the retained transports, including edits, stored revisions, diagram
+payloads, propagation and readback.
+[Architecture delegation evidence](inventory/r5-architecture-delegation-replay.json).
+
+### Knowledge Graph node details keyboard navigation
+
+Two regressions reproduced the focus remaining behind the node dialog
+and Back sitting outside its Tab cycle. The focused frontend replay
+passed all 48 tests after the correction. Chromium at widths of 1,440
+and 390 px verified focus on open, forward and reverse Tab, Back to
+the preceding node and return to Show more on Escape. The browser
+used reproducible synthetic graph nodes in the graph list view.
+
+The packaged frontend rebuilt successfully. All 1,406 other wheel
+members covered by the comparison are byte-identical, and the source
+audit verified 919 retained declarations and 27 diagram modules.
+The full frontend run passed all 3,151 cases. Installed OpenAPI
+registrations and the MCP crosswalk matched the preceding wheel.
+A62 remains partial for the wider interface.
+[Node details verification](inventory/r5-kg-detail-keyboard-verification.json).
+
+### Global Discovery result navigation
+
+The installed search has a named query field and a focusable title in
+each semantic result row. At 1440 × 1000 and 390 × 844, Tab reached the
+title with a visible focus indicator. Enter and Space opened one node
+dialog per activation, and Escape returned focus to the title. Both
+installed builds opened the node through a click on its row. The
+result and node details used controlled responses. A separate query
+reached the real Global Discovery REST endpoint in both builds and
+returned HTTP 200. The component test opened a result in its own board
+and kept the query. All 27 focused tests and all 3,151 frontend tests
+passed.
+
+The wheel audit verified the 80 packaged frontend files, all 79 served
+assets and 27 diagram modules. The 1,406 package members outside the
+frontend and wheel record matched the preceding wheel byte for byte.
+The installed registry replay checked 464 REST registrations and 19
+public MCP tools. The tagged Graph Controls and Refresh capture
+bindings bring the reviewed census to 62 declarations across 42
+screenshots. A02 and A62 remain partial.
+[Search verification](inventory/r5-global-search-keyboard-verification.json) ·
+[Tagged capture bindings](inventory/ui-baseline-captures.json).
+
+### Persisted graph query deadlines
+
+The installed Grafx Analytics route ran the same read on two disposable
+Boards. After editing one Board to 100 ms, it returned the tagged
+`graph_query_timeout` problem under a controlled 250 ms elapsed clock.
+The control Board kept its 1,200 ms budget and completed the query.
+Requesting 30 seconds could not widen either Board's limit. Requesting
+100 ms on the control Board produced the same timeout. Both settings
+and outcomes persisted across restart. Restoring the edited Board's
+longer budget restored the successful read. A zero budget returned 422
+and preserved the valid value.
+
+The shipped route and error mapping matched the pinned Community
+declarations. Ten focused transport tests passed using the installed
+packages. A16 remains partial for the wider gate inventory.
+[Installed graph deadline verification](inventory/r5-kg-query-timeout-verification.json).
+
+### Bug Learning and guideline transition gates
+
+The gate matrix now binds Bug Learning closeout and guideline compliance
+to their original declarations, configuration controls, and tests. The
+current wheel contains all eight compared declarations. Both evaluators
+match the pinned source after namespace relocation. The installed
+registry has all 13 original guideline-gated edges and the two authorized
+additions for Refinement and Spec review. The source audit rejected
+changes that would require Learning in Advisory mode or bypass guideline
+enforcement on mutation.
+
+Ten installed Bug closeout tests covered Advisory and Blocking modes,
+atomic writes, and no partial closeout on rejection. Two source preview
+tests verified that the required Learning input is shown without a write.
+The installed guideline runs passed 18 evaluator cases and 31 cases
+covering Spec readiness, allowed-transition preview, and REST and native
+MCP mutations. The installed Spec replay used the repository's async
+fixture configuration. The wider inventory and gate acceptances remain
+partial.
+[Operational gate verification](inventory/r5-operational-gate-verification.json).
+
+### Knowledge Graph Help keyboard and mobile layout
+
+Chromium at 1440 × 1000 and 390 × 844 exercised the graph toolbar,
+the empty-state help button, and the question-mark shortcut. The titled
+dialog takes focus, disables the graph's controls, and contains the Tab
+cycle. Closing help restores the opener. The next Escape closes the
+graph. Topic selection works by keyboard on both layouts. The mobile
+reading area measured 99% of the dialog width, up from 36% in the
+preceding wheel. The preceding build's dialog source matches the
+Community tag. Both builds ran on disposable Boards.
+
+All 18 focused tests passed, and the full frontend suite passed all
+3,152 cases. The installed wheel matched the 80 packaged frontend
+files and served all 79 assets. The registry replay
+preserved 464 REST registrations and 19 public MCP tools. A62 remains
+partial for the wider interface.
+[Knowledge Graph Help verification](inventory/r5-graph-help-keyboard-verification.json).
+
+### Graph controls resize and persistence
+
+Chromium reached the separator by Tab at 1440 × 1000. The divider
+exposed its preferred width and its relationship to the controls panel.
+Arrow keys changed the rendered width, Home and End enforced the 180
+and 520 px limits, and Enter restored the default 256 px. Reloading
+the installed app restored the keyboard-selected width. Both builds
+supported pointer resizing and double-click reset.
+
+At 390 × 844, collapse and expand transferred focus to the visible
+control and preserved the desktop width preference. A focused component
+case also verified persistence when the last mouse move and release
+arrived together. All 18 focused tests and all 3,153 frontend tests
+passed. The wheel matched 80 packaged frontend files and served 79 assets.
+The 464 REST registrations and 19 public MCP tools matched the preceding
+wheel. A62 remains partial for the wider interface.
+[Graph controls verification](inventory/r5-graph-sidebar-keyboard-verification.json).
+
+### Vitest cases on the pinned tag and wheel 68b0bb61
+
+The pinned Community tag passed 3,105 Vitest cases in 305 files. The
+frontend in wheel `68b0bb61` passed 3,153 cases in 308 files, including all 305 pinned
+Vitest files. The runs used the same lockfile. The comparison checks the Git
+trees, JUnit results, terminal summaries, and current package hash.
+
+There are 3,065 occurrences with the same file and full test title. Of
+these, 2,396 belong to byte-identical test files and 669 belong to changed
+test files. The comparison counts repeated titles by occurrence and does
+not use equal titles in changed files as proof of equivalent assertions.
+Source review of 40 titles found 11 passing counterparts and 27 changes
+covered by the approved matrix. Two original behaviors need focused
+verification. These are the guideline editor's write guard for a malformed
+metric target and the Agents modal's reveal-once buffer when My Agents
+refreshes while the modal is open. The inventory also lists 25 pinned
+files outside Vitest for separate browser and exploratory qualification.
+A03, A04, A61 and A68 remain partial.
+[Vitest comparison](inventory/r5-current-frontend-test-reconciliation.json)
+and [reviewed source and assertions](inventory/r5-current-frontend-case-review.json).
+
+### Guideline revision guard and the Agent list refresh
+
+The pre-fix editor enabled the revision button after a title edit on a
+loaded revision that contained an unsupported metric target. The corrected
+editor still displays the historical target and blocks the write, reports
+the reason, and keeps text revisions available for supported history.
+
+The Agents test also exercises returning read authority while the modal
+stays open. The credential stays hidden during denial. After the second
+list request returns, the modal still offers the previously revealed key
+and uses it in the copied configuration.
+
+All 51 focused cases and all 3,155 Vitest cases passed on the new checkout.
+The Agents test ran under its original tag title. The Guideline test ran
+under the updated editor group. The current comparison finds 3,066
+same-title occurrences and reviews the remaining 39 original titles against
+12 passing counterparts and 27 authorized changes. It still lists 25
+original browser and exploratory files outside Vitest.
+[Current Vitest comparison](inventory/r5-frontend-regression-fidelity-reconciliation.json).
+
+The new wheel retains all 1,406 non-frontend payload members byte for byte.
+The install verified 1,486 wheel members, and its app served all 79 manifest
+entries. The diagram check matched 27 modules after resolving generated
+chunk names. The installed smoke confirmed 19 public MCP tools, eight
+resources, and an authenticated Project read after restart and backup restore.
+Full feature acceptance remains open.
+[Test and package evidence](inventory/r5-frontend-regression-fidelity-verification.json).
+
+### Canvas cases outside Vitest on the current tree
+
+All nine cases in the five Canvas files passed. Seven ran with the standalone
+Vite fixtures. The two Delivery cases require the native REST fixture and
+passed through its Python integration on a disposable SQLite database. That
+integration also checked the saved association, idempotent replay and agreement
+between native REST and MCP after the write.
+[Canvas test evidence](inventory/r5-native-delivery-canvas-verification.json).
+
+### Reconciliation of all tagged browser files outside Vitest
+
+Playwright collected all 25 original files using the same lockfile on both
+trees. The tag declares 52 cases and Lite declares 55. The per-case ledger
+maps 39 cases by file and full title and reviews the other 13 original
+titles against their source and browser counterparts. The first Lite run
+exposed a stale Knowledge Graph Help locator. The Help dialog was visible
+in the page, and both tests passed after using its accessible dialog name.
+
+The current replay passed 52 cases across the installed wheel, visual
+snapshots and standalone fixtures. The three imported Archives and
+Historical Context cases still fail and point to controls and routes absent
+from the executable tag. Their original failures and the tagged source
+checks are recorded. The scoped replay on the tag used the standalone test
+fixtures with no API backend. It recorded five passes and eight failures,
+including the same three imported cases. The installed Delivery case verified the actual wheel
+entry point, retained earlier evidence, and persisted one new association
+on a disposable copy. The browser record supplies the JUnit and terminal
+logs for each group. The wider preservation audit remains open.
+[Browser declarations and execution evidence](inventory/r5-pinned-browser-declarations.json).
+
+The current consistency verifier checked all 30,617 matrix identities and
+matched 844 PNG captures to the UI report. It independently replays the
+matrix and checks the classifications in all 433 REST registrations and
+3,762 UI declarations. The UI inventory now carries the approved
+justifications for 232 modified declarations. The old export failed the
+new check at the first mismatched declaration. Regeneration preserved every
+source path, symbol, API reference and baseline capture binding.
+[Current inventory consistency](inventory/r5-current-inventory-consistency.json).
+
+### Board settings and gate decisions on the current wheel
+
+The current installed wheel preserved all 58 tagged Board Settings schema
+paths after restart on a disposable home. The replay exercised seven
+coverage overrides and seven further planning policy edits. The scoped
+decisions agreed between REST and `pulse_next`, and the control Board
+retained its settings. The test rejected invalid policy values and an
+outdated Flow Health edit. Restoring the Task-link policy reintroduced the
+blocker until the test added the missing link through MCP.
+
+The current source passed 108 Checklist and Spec validation backend cases
+and 36 cases for Board Settings, Spec Checklist, Help and the REST client.
+[Installed Board Settings replay](inventory/r5-board-settings-runtime-verification.json) ·
+[Checklist regression reports](inventory/r5-checklist-gate-board-settings-verification.json).
+
+The installed Checklist replay started with the tagged Advisory default.
+Native REST edits selected Blocking, Advisory and Off in turn. Only Blocking
+required a receipt, and the other modes returned their respective native
+reasons. A stale edit returned HTTP 409 and left both binding histories
+intact. After restart, the three admitted Spec editions still used their
+original bindings, and a fresh Spec used the persisted Off mode. A read-only
+query of the disposable SQLite store matched all four edition snapshots and
+the edited and control Board histories. A16 remains partial for the other
+gate families.
+
+The paired installed replay exercised the native admission state in each
+edition. Community freezes the Checklist binding at Approved and Lite
+freezes it at Review under M03, M04, M08, R01 and A1-06. Both rejected
+an attempt to start the frozen Blocking Checklist against the Board's
+current Off binding with HTTP 409. A ten-item passing receipt satisfied
+the Blocking gate in each edition. After restart, the receipt remained
+current, the three admitted Specs retained their respective bindings,
+and a fresh Spec inherited Off. Read-only SQLite checks found four
+binding snapshots, one execution, one receipt and ten item results in
+each disposable store.
+[Installed Checklist mode and persistence evidence](inventory/r5-checklist-gate-board-settings-verification.json).
+
+### Task Validation inheritance on the installed wheel
+
+The current wheel returned the same effective Task Validation policy and
+field sources through Card REST and authenticated MCP context in 15 paired
+reads. Two Tasks on the edited Spec kept its explicit `false` and zero
+overrides while inheriting the Board's changed completeness threshold. A
+Task on a second Spec inherited all four Board values. The edited policy
+survived restart. Setting the overrides to `null` restored Board inheritance
+on both Tasks. All writes used the public REST API in a disposable home.
+
+The resolver is byte-identical to the pinned Core source. Fifteen Core,
+six Community and 152 frontend cases passed. The source audit reviewed
+all 5,338 pinned files with zero unresolved KEEP or distribution moves.
+[Threshold and inheritance evidence](inventory/r5-task-validation-thresholds-verification.json).
+
+A second installed replay prepared an in-progress Spec on a copy of the
+disposable fixture. Both linked Tasks started through REST. With Task
+Validation required, completion returned HTTP 409 and identified the missing
+scenario. Disabling the Board switch allowed the same request to finish the
+first Task. Restoring the switch returned the same blocker for the second
+Task, which stayed in progress. The disposable source database hash matched
+before and after the copy. A16 remains partial for the wider gate inventory.
+
+### Test Card coverage and delivery policy
+
+The installed replay used matching Test Cards on two disposable Boards.
+With Advisory delivery and Test coverage enabled, REST and MCP refused
+Done while the linked scenario was still unrun. Skipping Test coverage
+made the completion gate advisory. Changing delivery to Blocking restored
+the requirement and both transports refused Done again. The refusals
+left the Card unchanged.
+
+After restarting with Advisory delivery and the saved coverage bypass,
+REST and MCP completed separate Test Cards on the edited Board. Both
+scenarios remained unrun with zero completed validation. The control
+Board kept its original settings and still rejected Done. The preview
+and guide agreed on the Done edge and the scoped progress decision.
+The guide's three suggested actions stayed the same across those policy edits.
+The fixture prepared two disposable Specs in progress before testing
+Card admission. Twelve installed Python cases, three pinned Core cases
+and 43 frontend cases passed. A16 remains partial for the wider gate
+inventory.
+
+The current installed replay started two Specs through native REST and
+kept Test coverage required on both Boards. The three unrun Test Cards
+showed the same blocker in REST and `pulse_next`. The REST scenario
+endpoint refused an unauthenticated result for each declared verification
+method. Two explicit `pulse_report_progress` results raised their Cards'
+validation from zero to 100% and cleared the blocking coverage gate.
+After restart, one Card completed through REST and the other through MCP.
+The untouched control remained in progress with the same blocker. A read-only
+SQLite check confirmed both declared results and preserved the authored
+scenarios' Ready status.
+
+[Installed Test Card coverage verification](inventory/r5-test-card-coverage-policy-verification.json).
+
+### Done in the Lite progress guide
+
+The previous Test Card replay found an admitted Done transition below the
+three suggested actions. The current installed guide recommends Done first
+when native admission and current scope allow it. Reporting the unrun
+scenario remains visible. A Blocking policy and the unchanged control
+Board kept the same recommendations and rejected completion.
+
+After restart the edited Board kept the recommendation and both transports
+completed separate Test Cards. Both scenarios remained unrun with zero
+completed validation. The new ordering test failed on the previous wheel
+and all 45 focused cases passed on the current one. The wheel comparison
+found one changed payload member, the progress guide module.
+[Installed recommendation evidence](inventory/r5-pulse-next-done-priority-verification.json).
+
+### Keyboard navigation in the installed Diagram Canvas
+
+Chromium opened a native Excalidraw import from Spec Resources on the
+installed wheel at 1440 × 960 and 390 × 844. Shift+Enter opened element
+details, Tab and Shift+Tab stayed inside the dialog, and closing it returned
+focus to the selected shape. Escape closed details, then fullscreen, then
+the parent Spec. Delete inside details left the underlying diagram intact.
+The keyboard sequence issued no content writes and both native REST reads returned identical
+architecture designs.
+
+All three tagged canvas cases, three supplemental cases and 3,155 frontend
+unit tests passed. The wheel served the 79 declared frontend files and
+retained byte equality for 1,406 members outside the frontend. A62 remains
+partial for the wider accessibility surface.
+[Keyboard and package verification](inventory/r5-architecture-keyboard-verification.json).
+
+### Tagged and installed legacy architecture canvas
+
+The paired Chromium run matched the imported Excalidraw payload across the
+tag and installed Lite. It captured six states per edition and checked
+that both REST designs were unchanged after navigation. The tagged
+fullscreen button required keyboard activation at 390 px. The installed
+regression reproduced the clipped button on the previous Lite wheel and
+passed pointer entry, entity details and exit at 390 and 320 px on the
+corrected wheel. The expanded desktop layout retained three columns.
+
+The UI inventory now binds 64 tagged declarations, including
+the architecture workspace and editor. The installed wheel verified
+1,486 members and served 79 frontend files.
+The wheel retained byte equality for 1,406 members outside the frontend.
+All 3,155 frontend tests passed with the established 15-second timeout.
+The initial five-second run timed out in two tests, and both passed on
+focused replay.
+Six canvas browser cases also passed. A02 and A62 remain partial for
+the rest of their respective surfaces.
+[Legacy architecture evidence](inventory/r5-architecture-legacy-pair-verification.json).
+
+### Native ambiguity policy in the installed progress guide
+
+On the previous installed wheel, Ideation and Refinement completion returned
+an aggregate transition gate. The current `pulse_next` also identifies the
+native ambiguity gate and reports its Board limit, effective state and reason.
+
+The installed replay used two disposable Boards with equivalent subjects and
+a score of 4. A maximum of 3 blocked both native transitions. A maximum of
+4 allowed both and exposed the matching ready state in REST and MCP. Turning
+the first Board's gates off persisted across restart and allowed completion
+on the original assessment edition. The second Board retained its settings.
+The replay also verified the missing-assessment outcome.
+
+All 42 native cases and 18 transport cases passed. The installed listener
+listed 19 tools and eight resources. The crosswalk and REST registration
+checks covered 290 pinned names and 464 registrations. A16 remains partial
+across the wider gate inventory.
+[Public ambiguity gate evidence](inventory/r5-public-ambiguity-gate-verification.json).
+
+### Current installed artifact and frontend CI evidence
+
+The default CI declaration and packaged diagram comparisons rejected stale
+evidence on the current frontend. The refreshed records match both Git
+blobs, all 920 checked KEEP declarations and the 27 packaged diagram
+modules. The original comparisons passed against committed evidence. The
+installed app served all 79 Lite frontend files.
+
+The same installed artifact kept all 425 baseline REST registrations. Its
+served OpenAPI matched the measured registry, and all eight framework
+routes responded. The MCP listener listed 19 tools and eight resources,
+and the crosswalk resolved all 290 pinned names.
+
+The storage replay booted from a full backup with 1,681 verified files.
+The disposable SQLite copy upgrades retained 1,043 baseline objects and
+refused to start directly from format 408. The fixture checksum stayed the
+same. The aggregate behavioral qualification under A92 remains open.
+[Current artifact verification](inventory/r5-release-cross-surface-current.json).
+
+### A61 completed on the current frontend
+
+All 736 pinned frontend source paths are present. The source review matched
+920 KEEP declarations in changed files. The 22 absent declaration names or
+export aliases each have an approved delta and a reviewed counterpart or
+effect.
+
+The pinned Vitest run had 3,105 passing cases. The exact Lite frontend
+had 3,155 passes. The reconciliation matches 3,066 occurrences by file
+and title. It reviews the 39 remaining original titles as 12 passing
+counterparts and 27 authorized changes. Every pinned Vitest file appears
+in the Lite results.
+
+The current replay covers all 25 original browser files outside Vitest.
+It passed 52 retained cases and all three supplemental diagram keyboard
+cases. The three imported Archives and Historical Context cases still
+reproduce the failures recorded on the pinned tag. Their controls and
+routes are absent from the original product. The current Delivery case
+verified the served wheel, associated authentic proof and preserved
+earlier evidence. The harness waits for the fixture's first native
+projection before Coverage takes its initial snapshot.
+
+A61 passes. A62 and the aggregate behavioral qualification under A92
+remain open.
+[Current frontend preservation audit](inventory/r5-current-frontend-preservation.json).
+
+### Tagged REST handler inventory
+
+All 425 application registrations now link to the exact handler source in
+the Community tag across 46 modules. The checker matched 410 decorators
+and reconstructed 15 Quality and Validation Cycle factory registrations.
+Each entry identifies its documented or explicitly registered success
+status. It also traces calls to 176 local helpers, alongside the existing
+route dependencies and OpenAPI schemas. The hidden Delivery requeue retains
+its registered HTTP 202 status.
+
+Python 3.11 and 3.13 generated byte-identical handler catalogs. The
+verification rejected a changed decorator method, a changed generated
+handler name and a missing successful response. CI replays the bindings as
+part of the 30,612-entry inventory check. A02 remains partial across the
+wider inventory.
+[Source and verification evidence](inventory/r5-baseline-rest-handler-bindings-verification.json).
+
+### Current CI and installed wheel verification
+
+The CI comparisons against the v0.4.3 Community tag cover 920 KEEP
+declarations and 27 packaged diagram modules. The evidence now points to
+the current Architecture component blobs and embedded frontend tree.
+All 79 manifest assets matched the installed HTTP responses. The full
+Vitest run passed 3,155 cases on the same frontend source and bundle trees.
+
+The installed wheel exposed 464 REST registrations and 19 public MCP tools.
+The MCP crosswalk accounts for the 290 tools in the pinned Core registry.
+The live probe matched the registered OpenAPI schema and verified eight
+framework responses, eight MCP resources and all 38 tool schema directions.
+Twelve installed Python cases and 35 retained Core source cases covered the
+reviewed backend and test changes. Chromium verified the installed Delivery
+flow with a disposable database copy and preserved four prior evidence records.
+
+A04 and A68 remain partial, and A92 remains open for aggregate acceptance.
+[CI and installed wheel evidence](inventory/r5-current-ci-and-installed-candidate-verification.json).
+
+### Current installed storage replay
+
+The installed wheel verified a full backup of 1,681 files and restarted
+successfully from the restored home. A separate offline restore matched
+all 937 recovered files byte for byte, including the upload and both the
+Board and Global Discovery Grafx catalogs. A second restore to the same
+destination was refused.
+
+SQLite retained all 1,043 baseline schema objects. The public `upgrade-copy`
+command preserved the populated fixture through formats 408, 409, 410 and
+411, with the source checksum intact at each step. The installed runtime
+refused to start from the unsupported baseline copy. All 87 focused storage
+tests passed using the installed package. All databases used for this
+replay were disposable fixtures. A92 remains open for the wider audit.
+[Installed storage replay evidence](inventory/r5-current-installed-storage-replay.json).
+
+### Current Board policies and Decision planning
+
+The installed wheel read back all 58 tagged Board Settings paths after
+restart. The replay compared REST and `pulse_next` through seven coverage
+override edits and seven further planning policy edits. The control Board
+retained its original settings.
+
+Two additional disposable Boards each had an active Decision with no
+verification plan. Both transports reported the same blocking result.
+Saving the legacy `skip_decisions_coverage_global` switch left that result
+in place. Adding a scoped inspection plan through `pulse_decision_save`
+cleared the gate on the edited Board. The control Board remained blocked
+after restart, and the decision reads left both Specs intact.
+
+The tagged Decision planner and admission predicate matched after the Core
+import relocation. Fifteen installed Community tests and four Core source
+cases passed, including promotion refusal and rollback with Spec validation
+enabled and disabled. A16 remains partial across the wider gate inventory.
+[Decision planning policy evidence](inventory/r5-current-decision-planning-policy-verification.json).
+
+### REST recovery from evidence conflicts
+
+Decision review and Delivery evidence conflicts now return a `GET` action
+scoped to the affected Board and Spec. Both regression cases previously
+returned retired MCP tool names. On the installed wheel both follow-up
+requests returned HTTP 200 and matched the retained native projections.
+The rejected writes left the stored review and Delivery records intact.
+
+All 74 focused installed cases passed. The wheel comparison found one
+changed runtime module. The installed registry still exposed 464 REST
+registrations and 19 public MCP tools, and its OpenAPI schema matched the
+previous wheel. A92 remains open for wider behavioral acceptance.
+[REST recovery evidence](inventory/r5-evidence-error-rest-remediation-verification.json).
+
+### Typed Delivery closeout recovery
+
+Card and Spec completion refusals return an authenticated REST readiness
+action for the assessed scope. The Card action includes its Card filter.
+Both actions returned HTTP 200 with `Cache-Control: no-store` after the
+native worker published readiness in the disposable fixture. A rejected
+atomic report returned the existing Card detail path with its gate details
+and created no Delivery record. The native Core error envelope retained
+the original diagnostic and MCP action.
+
+All 56 focused tests passed on the installed wheel. The replay also
+reproduced a separate readiness read failure before projection publication.
+[Typed delivery recovery evidence](inventory/r5-typed-delivery-closeout-rest-recovery-verification.json).
+
+### Readiness retry actions and requeue conflicts
+
+The installed REST response for pending readiness kept HTTP 503 and the
+native pending reason. Its `GET` action preserved the Card, verification
+phase and page size and returned HTTP 200 after the worker published the
+projection. An expired snapshot returned HTTP 409 and offered a fresh page
+with the same filters. Invalid summary and projection queries recovered
+through their respective REST reads.
+
+Both requeue routes returned HTTP 409 for a stale revision and pointed to
+the current projection. Following that action kept the terminal job and
+its requested revision intact. All 50 focused installed tests passed.
+The OpenAPI schema and the 19 public MCP tools matched the prior package.
+A92 remains open.
+[Installed readiness recovery evidence](inventory/r5-readiness-rest-retry-verification.json).
+
+### Card resume follow-up actions
+
+The installed REST resume response now points to five kinds of retained
+REST reads and the public `pulse_read` Card gate context. The ledger and
+progress links returned HTTP 200 and `Cache-Control: no-store`. The
+related Test Card ledger kept the Test Card identity from the verification
+plan. The paired REST and native read preserved the same resume data
+outside the follow-up entries.
+
+A multibyte resume response stayed within 128 KiB. Its progress cursor
+returned the remaining checkpoint without skipping any of the 21 records.
+All 26 installed tests passed. A92 remains open.
+[Installed Card resume evidence](inventory/r5-rest-card-resume-follow-up-verification.json).
+
+### Readiness diagnostic actions in REST and the UI
+
+The successful REST readiness summary and issue detail now expose the
+retained REST operations for the five action kinds that had native MCP
+references. The projection retains action IDs, permissions, dependencies,
+states and known inputs. The UI shows the method, path and evidence body
+reference in the action context and copied diagnosis. The readiness page
+budget includes the projected action size before choosing its cursor.
+
+The wheel passed 59 focused Python tests and the installed Delivery case
+in Chromium. Forty Core source tests passed with the native renderer.
+The full frontend run passed 3,151 of 3,156 cases initially. The five
+timeouts passed when their files ran with one worker and the same
+five-second timeout. All 79 frontend manifest responses matched the wheel.
+The package retained 19 public MCP tools and eight resources. A92 remains
+open for aggregate acceptance.
+[Readiness action verification](inventory/r5-readiness-rest-action-projection-verification.json).
+
+### Keyboard navigation for Integration and Observability requirements
+
+Chromium reached the installed Spec disclosures with Tab and toggled them
+with Enter and Space at desktop and mobile widths. The controls kept
+visible focus, exposed their expanded state and left Edit and Remove as
+separate tab stops. The REST readback confirmed the original Spec revision
+and both requirement records. The first replay reached all keyboard
+assertions and received a 404 on the test's readback URL. Both browser
+cases passed after correcting that URL and reusing the same wheel.
+
+All 112 focused frontend cases passed. The wheel served 79 manifest
+assets and retained 1,408 byte-identical non-frontend members. The
+installed MCP registry still exposes 19 public tools and eight resources.
+A62 remains partial and A92 remains pending.
+[Requirement keyboard verification](inventory/r5-operational-requirement-keyboard-verification.json).
+
+### Keyboard disclosures across six Spec sections
+
+The installed Chromium replay covered Integration, Observability, Business
+Rules, Contracts, Decisions and Test Scenarios at 1,440 × 1,000 and
+390 × 844. Tab reached native disclosure buttons with visible focus.
+Enter and Space toggled each row and its expanded state. The existing
+authoring buttons received focus separately. REST readback confirmed
+the same Spec version and all six fixture records after navigation.
+
+The four regression assertions failed before the correction. All 707
+selected frontend tests in 43 files and both installed browser cases
+passed on the candidate. The wheel preserved 1,408 non-frontend members
+byte for byte and served 79 manifest assets. The MCP registry exposed
+19 tools and eight resources. A62 remains partial for other interface
+areas and A92 remains pending.
+[Structured Spec keyboard verification](inventory/r5-structured-spec-keyboard-verification.json).
+
+### Current release preservation replay across UI, REST, MCP and storage
+
+The installed wheel matched all 1,488 package members. Compared with the
+earlier cross-surface replay, eight backend members differed and each mapped
+to an authorized matrix row. The frontend still includes all 736 tagged
+source paths. All 3,161 Vitest cases passed in 308 files. Against the 3,105
+passing cases from the tag, 3,066 matched by file and title. The remaining
+39 matched 27 authorized changes and 12 passing counterparts. Titles in
+changed files establish identity at this granularity.
+
+The replay also passed 87 installed Community cases covering Delivery and
+Readiness changes, 69 focused Core cases against the checkout and two
+Chromium cases against the wheel. The retained Core runner requires source
+imports. The package served all 79 manifest assets and matched the current
+REST contract, preserving all 425 tagged application registrations within
+464 installed registrations. The crosswalk covered all 290 pinned names,
+and the live catalog returned 19 public tools and eight resources.
+
+The runtime verified all 1,681 files of the full backup and restarted from
+the restored home. SQLite preserved all 1,043 tagged schema objects and
+matched the 15 registered additions. Each public copy upgrade preserved
+the input checksum and the populated fixture rows. The runtime refused the
+unsupported copy without changing its database or file list.
+
+A02, A03, A04 and A68 remain partial. The replay adds current artifact
+evidence to A92, which remains pending for the full functional audit.
+[Current release preservation replay](inventory/r5-current-release-preservation-replay.json).
+
+### Production bundle source modules
+
+The Vite comparison found 369 shared application modules between the
+pinned Community rebuild and the Lite wheel. The eight Community-only
+modules in this comparison belong to permission presets (R04) and retain
+their pinned source blobs. The matrix now has 30,615 entries. It links
+the module comparison to the relevant source files and authorized deltas.
+
+The final Lite outputs reproduced all 79 bundle assets in the installed
+wheel. The Community source rebuild reproduced 46 of 78 tagged assets
+by path and SHA-256. The 384 passing focused Vitest tests and the static
+module comparison add evidence for A02, A03, A04, A61, A68 and A92.
+The remaining functional checks keep the open acceptance statuses in place.
+[Bundle comparison and focused test evidence](inventory/r5-ui-bundle-module-verification.json).
+
+### Task decomposition policy origin
+
+The previous wheel discarded the legacy Board decomposition policy on
+an unrelated typed settings edit. On the Board-only fixture this brought
+back the approval requirement. The corrected wheel retained the stored
+policy and reported Off with the Board policy reason after the edit and
+restart. A Spec-only exception reported its own reason, the Board policy
+took precedence when both applied, and the control continued to require
+approval. Installed REST and `pulse_next` agreed in every case.
+
+The current wheel replay verified all 58 typed Board Settings paths after
+restart and served 79 verified frontend assets. The focused backend and
+frontend suites passed 149 and 42 tests. A16 still covers the remaining
+effective gate decisions, and A92 stays pending for the full functional audit.
+[Policy origin and installed replay](inventory/r5-decomposition-policy-origin-verification.json).
+
+### Legacy Spec evaluation threshold after Board edits
+
+The previous wheel dropped the Board's stored qualitative threshold when
+saving a typed Board settings edit or a Flow Health policy. The native
+start preview then accepted a current review scored 90 on both Boards.
+
+The corrected wheel preserved the stored thresholds of 95 and 96 after
+both writes, restart and Flow Health restore. The start preview and MCP
+guide agreed. REST and MCP refused both starts, leaving the Spec editions
+and revisions unchanged and recording no MCP mutation receipts. The
+control Board with a threshold of 85 allowed its Spec to start. Flow Health
+still rejected a stale policy revision and advanced its revision on restore.
+All 44 focused tests passed. The wider A16 gate qualification remains open.
+[Installed threshold persistence evidence](inventory/r5-legacy-qualitative-threshold-verification.json).
+
+### Flow Health with compact SQLite settings
+
+The previous wheel rejected Flow Health save and restore with HTTP 409
+even though both requests supplied the current policy revision. The
+disposable Board document contained compact JSON with the same settings.
+The corrected wheel saved revision 2 and restored defaults at revision 3.
+It still refused a stale revision 1. After restart, REST and MCP agreed
+that a review scored 90 remained below the stored Spec threshold of 95.
+The refused start left the Spec and MCP receipt table unchanged for that request.
+
+Seven isolated tests exercised the installed adapter. They include equivalent
+JSON, SQL and JSON nulls, and a competing write between the comparison and
+the fence under both SQLite transaction modes. Four cases failed on the
+previous wheel. All 80 focused checkout tests also passed.
+[Installed compact settings evidence](inventory/r5-compact-board-settings-verification.json).
+
+### Installed OpenAPI wire contracts
+
+The installed wheel published all 424 OpenAPI operations from the tagged
+Community snapshot and 39 classified additions. Resolving references
+and comparing requests, responses and security objects yielded 390
+equal contracts and 34 changed contracts. Five existing route entries
+now identify the authorized delta explicitly. Four Board routes inherit
+the Lite defaults for same-agent answering and reviewer separation. The
+lineage response adds `corrects` alongside `precedes` and the other
+baseline relation values.
+
+The installed check exercised Board Settings create, list, read and edit,
+the checklist path converter, and both lineage relations after restart.
+The 110 focused tests passed. The wire census covers the OpenAPI surface.
+Full per-route behavior and cross-surface preservation remain open under
+A02, A03, A04, A68 and A92.
+[Wire comparison and installed REST checks](inventory/r5-current-rest-wire-contracts.json).
+
+### Board creation keyboard navigation
+
+The previous wheel focused the Name input, but the dialog had no accessible
+name and the fields were missing label associations. Tab could leave the dialog and Escape could
+leave focus outside the opening control. The corrected wheel names the
+dialog and fields, wraps Tab in both directions and restores focus to the
+Header menu or sidebar launcher when it closes.
+
+Chromium created one Board entirely by keyboard at 1440 px and 390 px,
+then read back its name and description through the installed REST API.
+The component suite also checked the fallback when the first-Board
+launcher is removed. All 66 focused tests passed. A62 remains partial
+across the wider UI.
+[Installed Board creation keyboard verification](inventory/r5-board-creation-keyboard-verification.json).
+
+### Board sidebar keyboard navigation
+
+At 1440 px and 390 px the previous wheel let Tab reach Board controls
+behind a sidebar with zero width. In the corrected wheel the collapsed
+sidebar is inert and its Header button reports the expanded state. On
+reopening, the installed Chromium run selected another Board with Enter
+and confirmed that the current marker moved to the newly selected Board.
+The 57 focused tests passed. A62 remains partial across the wider UI.
+The default fixture Board returned HTTP 503 on graph activation in both
+wheels. The second fixture Board returned 200 in both wheels. The
+following replay isolates graph activation and verifies recovery.
+[Installed sidebar keyboard verification](inventory/r5-sidebar-keyboard-verification.json).
+
+### Board graph activation during temporary contention
+
+All seven direct activation requests against the previous installed wheel
+returned HTTP 200. During rapid Board switching and a browser reload,
+Chromium captured a retryable `board_runtime_busy` response with
+`Retry-After: 1` on the second Board. The default Board reached ready.
+
+Both wheels then opened the default Board by keyboard while a test
+launcher held its real graph storage window for seven seconds. The
+previous wheel received three HTTP 503 responses and asked the operator
+to refresh. The corrected wheel made a fourth request, received HTTP 200
+and reached ready after 10.3 seconds without a refresh. The Board stayed
+visible in both runs. The API returned the original typed busy response
+while the existing reader probe was blocked.
+
+In a separate rapid-switch and reload replay with the full frontend suite
+running in parallel, the corrected wheel exhausted its four automatic
+attempts for the default Board. The server reported writer admission and
+reader contention. Keyboard switching still worked at 1440 and 390 px.
+After the suite finished, a new isolated run reached ready before the
+manual refresh, and that refresh also returned HTTP 200. Automatic
+recovery during longer contention remains open.
+
+The full frontend suite passed all 3,171 cases across 308 files. All 47
+focused backend cases passed. The two wheels had identical non-frontend
+payloads. The installed candidate served all 79 verified frontend assets.
+Its live MCP registry exposed
+the exact 19 public tools and eight resources from the Lite contracts,
+and an authenticated project read passed. A62 and A68 remain partial,
+and A92 remains pending.
+[Installed graph activation evidence](inventory/r5-board-activation-retry-verification.json).
+
+### Prepared graph readers during another Board's startup
+
+In the previous wheel, opening a native reader for one Board held a pool
+lock and caused the prepared Board's first activation to return HTTP 503
+after 1,025 ms. Its second request selected a different prepared reader
+and succeeded while the first pool was still busy.
+
+The corrected wheel returned HTTP 200 for both requests while the other
+Board's native open was held, in 35 ms and 23 ms. The prepared Board
+acquired no writer. The other Board completed its fenced checkpoint,
+flush and fsync after the fixture released the pool. With no alternate
+prepared reader, the existing observation deadline still applies.
+
+All 184 focused backend cases passed. The installed Chromium replay
+switched Boards by keyboard at 1440 and 390 px. Each captured activation
+reached ready, and all 80 files in the frontend bundle matched the previous
+wheel byte for byte. Cold initialization and contention without an
+alternate prepared reader remain outside this replay's recovery claim.
+[Prepared reader evidence](inventory/r5-cross-board-reader-admission-verification.json).
+
+### Guideline enforcement across Ideation evaluations
+
+The installed release replay started two Ideations with equivalent content
+and Blocking bindings. Editing one Board to Advisory advanced the binding
+revision. Both already-open evaluations kept their original Blocking
+scope after the edit and after a restart.
+
+Two new Ideations captured the different current Board policies. The
+missing-assessment blocker applied to both. After recording the same
+current score of 60 against a threshold of 70, REST and MCP agreed that
+the Advisory policy allowed the transition and the Blocking policy
+refused it. At restart the decisions held. The Advisory Ideation moved to
+Done through REST. The control Ideation rejected both a REST move and
+`pulse_transition` with the native Policy Compliance reason, preserving
+its version and status. The comparison used explicit not-applicable
+decisions for Architecture and Mockup and kept the historical metric
+definition intact.
+
+All 18 installed Community, 18 Core source and 21 frontend guideline
+configuration cases passed. A16 remains partial across the other gates.
+[Guideline binding policy verification](inventory/r5-guideline-binding-policy-verification.json).
+
+### Keyboard access to Discovery activity and versions
+
+The installed Chromium replay used native REST edits and completion
+transitions to create Ideation and Refinement history and snapshots. At
+1,440 × 960 and 390 × 844, Tab reached each disclosure with visible focus.
+Enter opened the diff or snapshot, Space closed it, and Escape restored
+focus to the detail opener. REST readback confirmed the same snapshots,
+versions and lifecycle states. Some narrow Activity headings still
+truncate summaries. The expanded content is readable.
+
+All 91 focused Vitest cases passed. The first browser run found the
+controls in the accessibility tree and failed on the test locator's
+scope. The replay passed with the corrected locator and the same wheel.
+The wheel served all 79 frontend assets and retained 1,408 identical
+non-frontend members, 19 public MCP tools and eight resources. A62
+remains partial and A92 remains pending.
+[Discovery history keyboard verification](inventory/r5-discovery-history-keyboard-verification.json).
+
+### Activity headings at narrow panel widths
+
+The previous installed wheel clipped the Ideation summary at 390 × 844.
+The shared Activity heading now wraps the action, summary and metadata
+according to the space in its panel. The installed replay exercised
+Ideation, Refinement, Spec and Card at 320 × 768, 390 × 844 and 1,440 × 960.
+All four preserved visible focus, keyboard disclosure and before/after
+values. REST readback preserved entity versions and Discovery snapshots.
+
+All 241 focused Vitest cases and the installed Chromium case passed.
+The wheel served all 79 frontend assets and retained 1,408 byte-identical
+non-frontend members, 19 public MCP tools and eight resources. Both
+disposable databases contained the same misencoded arrow in Ideation
+transition summaries. The pinned Core tag contains the same literal in
+the Story and Ideation history writers. A62 remains partial and A92
+remains pending.
+[Activity heading width verification](inventory/r5-activity-heading-width-verification.json).
+
+### MCP input schema definition reuse
+
+The Project, Resource, Requirement and Card save schemas share local
+definitions across validation branches. Expanding the new references
+reproduces each previous input schema. All 19 output schemas and all 290
+baseline crosswalk entries retain their prior contents.
+
+Both installed wheels returned 19 tools and eight resources and matched
+all 38 published schemas to their own package. The same authenticated MCP
+fixtures verified a Board policy edit and replay, Requirement and Task
+creation and edits, and Knowledge creation and copy by content reference.
+Each wheel rejected four invalid payloads at the schema boundary. All 12
+focused tests passed, and regeneration matched all 40 contract files.
+
+The measured tool names, descriptions and input schemas dropped from
+52,685 to 48,027 tokens (8.8%). The two wheels served separate
+disposable homes. A68 remains partial and A92 remains pending.
+[Installed schema verification](inventory/r5-mcp-input-schema-sharing-verification.json).
+
+### Policy Compliance in Refinement and Spec Review
+
+On the previous installed wheel, changing a Board binding from Blocking
+to Advisory changed the policy of a Refinement already in Review. The two
+focused admission cases also rejected semantic assessments for Refinement
+and Spec in Review.
+
+The corrected wheel froze the policy when each subject entered Review.
+Editing a binding left the original Review subjects on Blocking. New
+subjects used their current Board policies. Both modes required a current
+assessment. A score of 60 against a threshold of 70 permitted transitions
+under Advisory and blocked them under Blocking. REST allowed transitions,
+`pulse_read` and `pulse_next` agreed on the Policy Compliance verdict.
+
+After restart, the Advisory Refinement moved directly to Done and the
+Advisory Spec moved directly to Validated through the native REST moves.
+REST and `pulse_transition` refused both Blocking transitions and preserved
+their versions and editions. The Spec fixture supplied an approved
+decomposition evaluation and used the configured direct-move path with
+the separate Spec Validation requirement disabled and Checklist set to Off.
+Historical metric definitions remained readable. The two wheels used
+disposable stores. All 55 focused cases passed. A16 remains partial and
+A92 remains pending.
+[Installed Review policy verification](inventory/r5-guideline-review-admission-verification.json).
+
+### Native Spec Validation with Policy Compliance and a Blocking Checklist
+
+The previous installed Lite MCP listener reported the Checklist gate code
+and dropped its specific cause. The corrected listener returned the same
+missing-receipt cause and enforcement mode as REST. Its remediation opened
+the current Spec validation cycle through `pulse_next`.
+
+The installed replay used four Specs in Review across two disposable
+Boards. Spec Validation was enabled, and each Spec passed all ten items
+of the Blocking Checklist and recorded current Requirement Lint evidence.
+REST and MCP returned the same planning manifest, submission fence and
+gate verdicts. The test also verified atomic refusals for a missing
+Checklist receipt, a missing semantic assessment and a stale validation
+head.
+
+A semantic score of 60 against a minimum of 70 allowed positive native
+validation under Advisory. Under Blocking, the same positive submissions
+failed before recording validation or decomposition. Negative opinions
+were accepted as failed reviews and left the Specs in Review. Both
+transports replayed the stored conclusions after restart and refused
+changed bodies under the same keys. Read-only SQLite inspection found
+four native validation receipts and two Lite MCP mutation receipts,
+corresponding to the four accepted requests. All 97 focused cases passed.
+
+The Boards seeded with the historical metric had no graph catalogs.
+Their background Policy Constraint projection reported unavailable graph
+capability. The replay covers native validation and relational storage.
+A16 remains partial and A92 remains pending.
+
+The current paired installations saved `require_spec_validation` off and
+reopened the same edited Board. Native assessment returned 409 with
+`gate_disabled`, and a direct move reached Validated with an empty
+assessment history. The control Board refused the direct move and
+required a native assessment. After restoring the edited Board and
+restarting, another Spec on that Board required the same assessment.
+Every refusal preserved the Spec state. Restoring the policy also
+preserved the earlier direct promotion's empty assessment history.
+[Installed native validation evidence](inventory/r5-native-spec-validation-policy-verification.json).
+
+The gate generator reproduced all 116 committed records by ID and field
+values from the pinned tags. It now includes both previously recorded
+Decision planning policy evidence links.
+
+### Native gate contracts in the tagged source
+
+The nine gate constants in Core now link to their native decision paths,
+applicable settings, original UI declarations and named tests. The matrix
+records typed Board defaults, the stored qualitative threshold fallback of
+70, the Advisory checklist template default, and the two controls required
+to activate cognitive readiness blocking.
+
+The frozen checkout generator and a replay from the two Git commits agreed
+on the nine records. The other 107 rows retained their values. The audit
+rejected the old constant-only rows, an unbound gate name, a missing UI
+declaration and a missing tagged test. The focused checkout runs passed
+102 Core and 12 Lite cases. A02 and A16 remain open for the wider inventory
+and runtime qualification.
+[Tagged gate binding evidence](inventory/r5-native-gate-bindings-verification.json).
+
+### Spec Validation manifest scope, concurrent writes and replay access
+
+Both installed wheels rejected a manifest read from another Spec on the
+same Board even though the two Specs had the same edition, version and
+validation head. Recording lint on the sibling preserved the target's
+manifest. Recording lint on the target or changing its Board's confidence
+threshold made the original manifest stale without changing the Spec
+submission fence. REST and MCP refused those submissions and preserved
+both validation and decomposition history.
+
+Each wheel also received simultaneous native REST and Lite MCP validation
+requests with identical planning inputs and distinct request keys. MCP
+committed in both observed races. REST returned a manifest conflict. The
+winner stored exactly one validation, one decomposition and one native
+receipt. After restart, the exact retry returned the same conclusion
+without appending a second result. SQLite confirmed one matching Lite
+mutation receipt for each race.
+
+The previous Lite exact-retry path returned saved decomposition identifiers
+without checking current evaluation read access. The corrected wheel
+shares the native read-authorization rule. The installed regression
+withheld the result from both exact retry and native recovery whenever
+the corresponding read permission was missing. It also withheld an
+earlier conclusion that referenced an existing evaluation submitted
+outside the original validation request. Restoring read access recovered
+the original response. All 26 focused source cases and the installed
+authorization regression passed. A68 remains partial and A92 remains
+pending.
+[Installed manifest and replay evidence](inventory/r5-spec-validation-race-and-replay-verification.json).
+
+### Current R5 acceptance status
+
+The first-run terms dialog now focuses its scrollable text and keeps Tab
+navigation inside the dialog. Twelve focused tests passed. Chromium
+verified that Escape keeps the dialog open, End scrolls to the bottom and
+enables acceptance, and Tab and Shift+Tab cycle through the dialog.
+The updated Core authentication-port review matches the source that passed
+all 11 focused tests. The pinned file check found zero stale reviews across
+5,338 files. The Lite MCP catalog has 19 public tools and eight resources.
+[Terms regression](frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx).
+[Pinned file audit](inventory/r5-pinned-file-delta.json).
+
+The wheel passed integrity checks against 1,484 source members and
+1,488 installed members. The installed app served all 79 frontend
+manifest entries. The diagram comparator verified 27 renderer modules
+after resolving their regenerated import paths.
+[Installed frontend evidence](inventory/r5-packaged-diagram-resources.json).
+
+The acceptance register has 86 passing criteria, five partial criteria and
+one pending criterion.
+
+| Criterion | Evidence still required |
+| --- | --- |
+| A02 | Complete domain and gate semantics and connect the UI declarations to rendered flows. |
+| A03 | Link behavioral evidence to every remaining inventory entry. |
+| A04 | Review the remaining semantic differences against the matrix authorizations. |
+| A16 | Exercise the remaining gate decisions after changing and persisting their settings. |
+| A62 | Verify keyboard navigation and focus across the remaining UI flows. |
+| A92 | Reconcile the final UI, REST, MCP and storage differences with the matrix and prove there were no collateral removals. |
+
+[Acceptance register](inventory/acceptance-cases.csv).
+
+### Saved attestor policy and Refinement Review evidence
+
+The gate matrix now identifies the Code Investigation attestor admission
+rule, its original Board control, Core declarations and retained
+Community replay test. Removing the agent's Board assignment refused the
+same Core request under the saved allowlist policy. The granular-permission
+policy let the pre-authorized Core command return the existing request.
+The REST transport still required Board membership and SQLite held one
+request throughout.
+
+A Draft-to-Review audit previously caused a current Code Evidence receipt
+to be reported missing. The corrected resolver accepts the exact
+projection audit while checking the contiguous source digests.
+An uncited receipt produces the materiality blocker. Citing the current
+receipt lets the MCP transition finish and preserves the evidence and
+receipt in the completed snapshot. The source regression passed 80 cases.
+Both focused cases passed on the installed wheel. The wider A16 gate
+qualification remains open.
+[Board policies and installed regression](inventory/r5-board-traceability-mode-verification.json).
+
+### Pinned domain Enum declarations
+
+The two upstream tags declare 368 module-level standard-library Enum
+classes and two Enum factories. The domain inventory now classifies
+all 370. The 101 added rows are KEEP. Whole-file comparisons cover
+71 of those rows and declaration comparisons cover the other 30.
+
+The R5 comparison preserved 369 declarations. The cognitive pending
+audit retains every original member and adds the authorized REST update
+value. Eight focused graph vocabulary and REST cases passed. The census
+rejected a missing declaration and an altered member record. A02 remains
+partial for the remaining domain, gate and UI inventory evidence.
+[Tagged source and runtime results](inventory/r5-baseline-inventory-replay-verification.json).
+
+### Nested derivation and cancellation dialogs
+
+Chromium opened the existing Create Refinement, Create Spec Draft and
+cancellation reason dialogs from saved Ideation and Refinement details.
+All three previously let Tab leave the dialog and lost the opener on
+dismissal. At 1,440 and 390 pixels, the installed candidate moved focus
+inside each dialog, wrapped Tab in both directions and restored focus
+when Escape dismissed the child. The parent stayed open. Native reads
+confirmed that the Spec collection and draft Refinement were unchanged.
+
+The focused frontend suite passed 43 cases. The installed wheel served
+all 79 frontend manifest entries. The wheel comparison located the
+payload delta in the frontend bundle. The two UI declarations now point
+to the rendered flows in the preservation inventory. A02 and A62 remain
+partial.
+[Browser results and source bindings](inventory/r5-stage-keyboard-navigation-verification.json).
+
+### Same-wheel frontend, REST, MCP and storage verification
+
+The installed R5 wheel served 79 frontend manifest entries. Its
+source comparison covered the 736 tagged frontend paths. The full
+current Vitest suite passed 3,175 cases in 309 files.
+Its results matched 3,065 pinned passing test titles in the same
+files. The original-only title reviews accounted for the remaining
+pinned cases.
+
+The wheel registered 464 application HTTP operations, including the
+425 pinned operations and 39 classified additions. All eight
+framework GET and HEAD endpoints responded. The served OpenAPI
+fingerprint matched the installed declaration comparison. MCP listed
+290 native tool definitions internally and 19 public tools. All eight
+public guide bodies matched the packaged manifest and the corresponding
+`pulse_read` responses.
+
+The same package restarted and opened the restored copy of the
+disposable Board. SQLite retained all 1,043 pinned schema objects.
+The copy upgrade verified formats 408 through 411 and a direct start
+on the v408 fixture refused before modifying it.
+
+A68 and A92 require further behavioral coverage for the remaining
+inventory entries.
+[Same-wheel comparison and test artifacts](inventory/r5-release-cross-surface-replay.json).
+
+### Paired Analytics HTTP replay
+
+The two tagged distributions and the same R5 wheel served the
+30 original Analytics GET routes with equivalent synthetic Boards.
+Thirty-four of 38 cases matched, including success, error and CSV
+responses. Funnel counts, date filtering, paginated Spec search and
+drilldowns resolved the seeded Ideation, Specs and Task. The overview
+CSV neutralized the synthetic formula-like Board name in both editions.
+
+Flow Health returned the same policy after saving and restoring it.
+Both editions rejected the stale revision with 409 and advanced the
+version on restore. The inventory now links behavioral evidence to 28
+operations, including the two policy writers.
+
+The initial four Knowledge Graph comparisons sampled different
+operational states. After restart and Board runtime activation, the Lite
+report reached zero active items while the tagged report stayed at three
+across 12 samples. The exports also differed in queue ages and a probe's
+availability.
+[Paired HTTP observations](inventory/r5-analytics-transport-replay.json).
+
+### Controlled Knowledge Graph analytics replay
+
+The installed tags and the same Lite wheel served the four Knowledge
+Graph analytics routes through their normal ASGI application. Each
+edition used a disposable SQLite home, the same clock and health
+evidence, and no lifespan workers. Across empty, active and completed
+queues, all 24 JSON, CSV and error responses matched. The active queue
+reported age percentiles of 3 and 3.9 hours, and the technical dead
+letter remained visible after the active items completed.
+
+Six further requests exercised the real cognitive ledger and cursor.
+Each JSON alias returned the 501 filtered Specs across two pages.
+Both CSV aliases exported all 501, including the second page, after
+the request supplied a limit of one. The four routes now have controlled
+behavioral evidence, bringing the Analytics total to 32 operations.
+The live recovery replay below compares the workers after the earlier
+claim expires. Probe timing still varies across live requests.
+[Controlled replay and artifacts](inventory/r5-analytics-transport-replay.json).
+
+### Live Knowledge Graph worker recovery
+
+The first tagged sample ended before its outstanding consolidation
+claim expired. This replay restarted copies of the two disposable homes
+after expiry. The tagged worker cleared the three consolidation items.
+Both editions acknowledged all three Global Discovery outbox events,
+reported empty consolidation queues and recorded zero consolidation
+dead letters. The four installed Analytics routes returned HTTP 200
+after the queues drained. Native probe availability still varied
+between requests.
+
+Eight worker, persistence and Analytics source files matched the tags
+after package relocation. The 57 focused worker tests passed again from
+the recorded source checkout. A fresh paired run from native Analytics
+fixtures captured one actual claim and two pending items per edition.
+Both CLIs restarted the copies after expiry, drained the queue and
+acknowledged four consolidation events without dead letters. All four
+Analytics routes returned HTTP 200 in each edition. The copied homes
+preserved the two input database fingerprints.
+[Recovery observations, source comparisons and tests](inventory/r5-kg-worker-recovery-replay.json).
+
+### Code Traceability policies after restart
+
+The installed wheel used the same synthetic Task, implementation
+target and technical receipt in three trials. Each policy was saved
+through Board Settings and read back after restarting the process.
+With a 300-second freshness limit, the REST preview and public
+`pulse_next` reported an expired receipt. With corroboration required,
+they instead reported insufficient trust. Both blocked trials also
+refused the actual REST and public MCP transitions and preserved
+the stored Task state.
+
+Requiring the resolved target allowed the native REST move after
+restart, with the receipt still outside the 300-second window.
+The control Board stayed unchanged. An invalid 59-second setting
+returned 422 and preserved the last valid policy. The three focused
+source regressions passed. Wider A16 gate coverage remains partial.
+[Installed REST and MCP observations](inventory/r5-board-traceability-mode-verification.json).
+
+### Tagged Pydantic domain declarations
+
+The two pinned tags contain 813 module-level Pydantic and settings
+classes and 15 model declarations generated by a factory. The domain
+inventory added 337 entries. After package relocation, 811 original
+declarations matched exactly. The other 17 matched the matrix's
+16 authorized changes and one removal.
+
+All 15 factory-generated OpenAPI schemas matched on the installed
+wheel. The Guideline request DTO for authoring custom metrics was removed
+under A1-13. Both installed input models rejected the removed fields
+and accepted the retained payloads. The three historical metrics
+schemas remained equal. The exact wheel replay regenerated both original
+artifacts and verified all 819 installed OpenAPI schemas against the
+recorded document.
+
+A02 remains partial for the other domain, gate and UI inventory checks.
+[Source declarations and installed schemas](inventory/r5-pydantic-domain-verification.json).
+
+### Onboarding and Metrics keyboard navigation
+
+The preceding wheel let focus leave both Metrics dialogs and lost the
+return target on dismissal. In the corrected installed wheel, Chromium
+at 1,440 and 390 pixels confirmed that both dialogs receive focus and
+wrap Tab and Shift+Tab. Declining the initial prompt returns focus to
+the Board, and Escape returns focus from the menu-launched panel to the
+application menu button.
+
+Both viewports retained the four onboarding slides and their keyboard
+navigation. Recorded requests showed zero metrics settings writes, and
+the installed API confirmed that consent stayed off. All 78 focused
+tests passed, all 79 frontend manifest entries were served, and the
+wheel payload changes were confined to frontend files. A62 stays
+partial for the remaining interface flows.
+[Installed keyboard replay and source bindings](inventory/r5-startup-metrics-keyboard-verification.json).
+
+### Preservation report for the current installed wheel
+
+The same wheel supplied the frontend, REST, MCP and SQLite replay.
+The complete frontend suite passed 3,177 tests in 309 files. It retained
+all 305 test files run on the pinned Community tag. Forty baseline
+test titles have reviewed counterparts or authorized changes. The
+source comparison found no removed frontend paths, and the package
+served all 79 frontend assets.
+
+All 425 original REST registrations remain alongside the 39 additions.
+The resolved wire comparison matched 390 of the 424 original OpenAPI
+operations, and each of the 34 changed contracts has matrix authority.
+The MCP replay confirmed 290 native tools, 19 public tools, and eight
+guides readable through both `resources/read` and `pulse_read`.
+
+Disposable SQLite copies advanced from format 408 through 411 with all
+1,043 baseline objects intact. The installed app started again after
+restoring its full backup and verified all 1,681 files. The preceding
+wheel and the current wheel have 1,408 identical members outside the
+frontend and package RECORD.
+
+A68 passes with the preservation report, terminal logs and links for all
+31,057 matrix entries. Behavioral qualification of all inventory entries
+and the wider no-removal audit remain open under A03 and A92.
+[Current wheel, log digests and preservation comparisons](inventory/r5-current-wheel-preservation.json).
+
+### Refinement evidence policy after restart
+
+Two Boards saved different evidence policies for otherwise identical
+brownfield Refinements in Review. After restart, the `preferred` policy
+allowed completion and the native REST move persisted Done. The
+`required` policy returned `code_evidence_attestation_required` in the
+REST preview and public MCP, refused the transition on both paths, and
+kept the Refinement in Review at the same version. The control Board
+kept its settings. This adds one persisted gate setting to the A16
+evidence.
+
+The paired current Lite and v0.4.3 Community replay saved all three
+attestation modes. After restart, `none` and `preferred` admitted the
+uncited Refinements. With `required`, the preview and mutation refused
+the uncited Refinement without changing its revision or creating a
+snapshot. A cited Refinement on that Board completed and froze its
+evidence and receipt in the snapshot. Restoring `preferred` and
+restarting admitted the same previously refused Refinement. Each
+Refinement used the native lifecycle for its edition.
+[Refinement policy replay](inventory/r5-board-traceability-mode-verification.json).
+
+### Pinned standard-library dataclasses
+
+The two tags declare 1,726 module-level dataclasses. The domain
+inventory adds 1,039 entries and identifies 687 existing entries as
+dataclasses. The current whole-file comparison covers 1,355 unchanged
+declarations. Another 360 match after package relocation, and the
+remaining 11 match approved changes in the matrix.
+
+The installed wheel retained the original Board governance import, the
+three fields of its settings record and the defaults used by existing
+native command callers. The archived rerun passed 172 Core and 205
+Community cases at the recorded source commit. Its negative census
+checks rejected missing and unapproved declarations. This completes the
+dataclass comparison within A02.
+The remaining domain, gate and rendered UI inventory checks stay open.
+[Dataclass source, runtime and regression evidence](inventory/r5-dataclass-domain-verification.json).
+
+### Task start and receipt content policies after restart
+
+The installed wheel replay used disposable Boards and the same Task
+and evidence for each policy comparison. After restart,
+`require_committed_attestation` refused a start backed by a worktree
+receipt, and `block_parallel` refused a start while an overlapping Task
+was active. REST and MCP returned the same reason in each trial and
+preserved the Task in Not Started.
+
+After another restart, `allow_dirty_attestation` and `warn` admitted the
+same Tasks through public MCP. REST read both back in In Progress.
+The overlapping peer stayed active, and the receipt identities and
+current target resolution links remained unchanged.
+
+Changing `safe_excerpt` to `metadata_only` refused a replay, a fresh
+submission, and a supersession containing the excerpt after restart.
+The metadata-only submission succeeded and the previous excerpt was
+still readable. All three focused source regressions passed. This
+extends A16 with three persisted policy comparisons. The wider gate
+audit remains open.
+[Installed policy decisions and test logs](inventory/r5-board-traceability-mode-verification.json).
+
+### Ideation, Refinement and Spec creation dialogs
+
+The preceding wheel focused Title when the three creation forms opened.
+Tab and Shift+Tab could leave the forms, and Escape lost the opener.
+The corrected installed wheel names each dialog and its existing fields,
+preserves initial Title focus, wraps both Tab directions, and returns
+focus on Escape. Chromium verified all six cases at 1,440 and 390 pixels.
+
+The Refinement decision list and Spec requirement list acquired named
+inputs and actions. Adding a draft item with Enter and then removing
+it returns focus to that list input. The empty Create buttons stayed
+disabled. The browser emitted zero create requests and the installed
+REST readback matched all three stage collections before and after.
+
+All 31 focused frontend tests passed. The wheel served all 79 manifest
+entries and retained the same payload outside the frontend and package
+RECORD. A62 remains partial for the rest of the interface.
+[Installed browser results and matrix bindings](inventory/r5-stage-creation-keyboard-verification.json).
+
+### Current wheel and changed test files
+
+The installed wheel from `a5f6b1ea` retains all 425 original REST
+registrations and adds 39. The resolved OpenAPI comparison matches 390
+original operations exactly and reconciles 34 authorized changes. MCP
+exposes 19 public tools and eight resources. The SQLite v408-to-v411
+copy and restore replay preserved 1,043 original schema objects.
+[Installed wheel and preservation results](inventory/r5-current-wheel-preservation.json).
+
+The full frontend run passed 3,176 cases directly. Two CardModal cases
+exceeded the five-second limit. Both passed in an isolated replay of all
+95 cases in that file with the same limit, bringing verified coverage
+to 3,178 cases across 309 files.
+[Frontend run and isolated replay](inventory/r5-current-wheel-preservation.json#frontend).
+
+The 28 Python test files changed since frozen qualification ran 388
+standard cases, including all 347 frozen cases and 41 additional cases.
+The initial run passed 387. The KG health case failed in the group after
+reconciliation and in isolation before reconciliation. The routed trace
+recorded `graph_health_deadline_exceeded` before a later probe passed both
+assertions. The correction passed all 56 cases in the original group.
+The current source passed all 13 focused cases, including the one that
+had failed. The audit now accounts for all 388 standard cases across the
+initial run and follow-ups.
+[Current KG health recheck](inventory/r5-kg-health-parity-probe-verification.json).
+
+The installed Delivery replay used an existing disposable fixture. Both
+browser cases passed, preserved four prior records, and recorded one new
+manual evidence item. The browser also verified keyboard access to six
+Spec sections.
+[Changed Python tests and installed browser results](inventory/r5-current-changed-test-verification.json).
+
+### Pending Code Evidence coverage after restart
+
+An authenticated attestor recorded one Code Evidence item in the
+installed app. Completing the Refinement froze the item, and a new
+Spec inherited it without a link or disposition. REST and public MCP
+reported the same blocking decision.
+
+The saved Board-wide exception and the saved Spec exception each
+disabled the gate after restart. The original item remained pending
+with zero coverage. Restoring strict coverage brought back the same
+blocker. The control Board retained its settings throughout.
+
+REST and public MCP also agreed on the Draft-to-Review transition
+preview. The strict REST write returned HTTP 409 and kept the Spec in
+Draft. The write returned HTTP 200 with the Spec exception and moved it
+to Review with the inherited evidence still pending. The operator
+settings passed 12 targeted Python cases and three frontend cases.
+This adds three matrix bindings to the A16 evidence. The full gate
+audit remains open.
+The fresh installed replay reproduced all four policy observations and both Draft-to-Review decisions. All 12 source tests and three frontend tests passed.
+[Installed policy and transition replay](inventory/r5-code-evidence-skip-restart-verification.json).
+
+### Code Evidence remediation on Lite transports
+
+The preceding installed wheel refused Draft-to-Review with the native
+`code_evidence_disposition_required` reason and referred REST callers
+to `okto_pulse_link_code_evidence`, which the public catalog omits.
+Public MCP returned the same reason without an action.
+
+The corrected wheel preserves the refusal reason and evidence facts.
+The REST conflict, its nested blocker, and the public MCP transition
+identify the Code Evidence Matrix and the retained REST actions.
+On the same inherited evidence, the advertised POST linked the item
+to a requirement. Removing that link restored the initial pending
+count, and the advertised PUT recorded a final disposition. Both
+actions reached full coverage with the strict policy still in force.
+Public MCP then moved the Spec to Review.
+
+Both wheels exposed the same 19 public tools. The corrected archive
+contains one new adapter module and three changed modules, with no
+members removed and all 80 embedded frontend members byte-identical.
+The pinned-file comparison found no new unreviewed source deltas.
+All 42 focused Python cases passed.
+Fresh installations of both pinned wheels reproduced the comparison
+from identical disposable database copies. Both REST actions led to an
+accepted transition, and all 42 focused tests passed again.
+[Installed comparison and test results](inventory/r5-code-evidence-remediation-verification.json).
+
+### Design System dialog and form focus
+
+At 1,440 and 390 pixels, the preceding package lost focus when the
+Design System panel opened, when Tab crossed its boundary, and when
+the panel closed. The corrected dialog announces its name, puts focus
+on Close, wraps Tab in both directions, and returns focus to the Header
+menu on Escape.
+
+The Global Catalog and Board Design System views retain their
+keyboard-operated creation and edit forms. Each form names its fields
+and focuses Title on opening. Cancel returns focus to the action that
+opened the form. Both empty creation buttons remained disabled.
+
+The installed paired replay emitted zero writes. Four native REST
+reads per test home confirmed unchanged catalog and Board records.
+All 73 focused frontend tests passed. The installed wheels served
+79 frontend files each, matched all 463 OpenAPI operations and
+retained the same 1,409 members outside the frontend and package
+RECORD. The pinned comparison verified all 27 diagram modules in the
+corrected package. A62 remains partial for the remaining flows.
+The two pinned installations reproduced the keyboard results and all
+four REST readbacks at each installation. All 73 tests passed again.
+[Installed keyboard and package verification](inventory/r5-design-system-keyboard-verification.json).
+
+### Pinned Python typing contracts
+
+The two pinned source trees declare 280 module-level Protocols, 31
+explicit type aliases, 12 TypedDicts and one named tuple. The domain
+inventory added 254 entries and refined 70 existing classifications.
+It now covers 4,327 domain entries within the 32,350-entry matrix.
+
+After package relocation, 322 declarations matched exactly. The
+other two matched the authorized keyword-only parameters
+`existing_only` for graph reads and `native_knowledge` for Spec
+creation. Both default to `False` in the installed runtime. The
+installed and tagged samples matched on dictionary fields and
+required keys, status values and the named tuple fields.
+
+The source replays verified 50 distinct passing cases. A mixed run
+recorded 17 missing-authentication errors in the Core suite. All 20
+Core cases passed in a separate process. Both outcomes were reproduced
+and archived, along with the original runtime probe and test selections.
+A02 remains partial for the remaining inventory scope.
+[Typing inventory, installed signatures and test results](inventory/r5-typing-domain-verification.json).
+
+### Stage Knowledge and Q&A over REST
+
+The installed Lite wheel matched the pinned pair across 72 requests on
+15 operations. The requests exercise populated and empty collections,
+Knowledge detail, creation, and 404 responses for missing or mismatched
+parents. Separate temporary stores preserved all 18 populated reads
+within each edition after restart. A03 and A92 remain open.
+[Paired stage REST replay](inventory/r5-stage-rest-knowledge-qa-replay.json).
+
+### Full context for critical actions
+
+With the Spec context reader unavailable, the installed MCP transition
+blocked Draft-to-Review on both Boards and preserved both Specs. Editing
+the setting on one Board let its REST transition proceed. After restart,
+the same MCP request advanced on the edited Board and still failed on the
+control Board. Restoring the setting restored the denial. Once the reader
+recovered, the same request advanced and the audit included the native
+context fingerprint.
+
+The fresh replay used two temporary Boards and a synthetic reader
+failure on the exact installed wheel. It reproduced the audited
+denials and the same-request recovery. All 19 targeted Python tests
+passed again. This qualifies the full-context gate for A16. The wider
+gate audit remains open.
+[Installed policy and audit replay](inventory/r5-critical-context-policy-restart.json).
+
+### Digest parity when graph metrics time out
+
+The previous candidate could mark digest parity as available while
+omitting a verified mismatch when the separate graph metrics probe timed
+out. Health now evaluates the parity probe's own completed Board and Global
+Discovery reads. A failure in the parity probe itself still reports
+unavailable. The probe deadlines and read-only boundary remain in force.
+
+The deterministic regression reproduced the omission before the fix.
+All 13 focused cases passed with the fix, including reconciliation and
+cause precedence. The original 56-case qualification group passed on
+replay. The installed package preserved all members, with changes
+limited to the Health service and its RECORD entry. The fresh install
+served the SPA, returned HTTP 200 on KG Health, and exposed 463 OpenAPI
+operations, 19 public MCP tools and eight resources.
+[Regression and installed package evidence](inventory/r5-kg-health-parity-probe-verification.json).
+
+### Board collections, lookups and column windows
+
+The pinned pair and installed Lite matched across 59 requests on eight
+native GET routes. Board lists returned 25 records and then two, with
+stable totals and no duplicates. The replay covered search, archives,
+parent and Board scope, Card-to-Spec filters, column continuation and
+typed errors. The fresh installed comparison matched all 59 normalized
+responses and 13 unchanged restart reads in each edition.
+
+The fixtures lived in separate temporary SQLite homes. The REST
+inventory had 174 native operations with only contract evidence at this
+stage, down from 182 before this replay. A03 and A92 remain open.
+[Paired Board pagination and lookup replay](inventory/r5-board-stage-pagination-replay.json).
+
+### Stage Q&A writes, deletion and revision history
+
+The installed Lite and the pinned pair matched in 71 cases across 22
+native operations. Choice and text replies were recorded on the correct
+subject. An invalid option returned HTTP 422. Writes using a different
+parent returned HTTP 404 and preserved the actual record. Successful
+deletion removed the selected question or Knowledge entry while its
+sibling survived. Changed Ideation and Refinement titles appeared in
+versioned history. Both editions repeated 17 readbacks after restart.
+
+With the stored legacy switch set to false, the pinned pair returned
+HTTP 403 for a same-author reply on each of the three stages. Lite saved
+all three replies with the author's identity, as required by R02.
+Nine targeted source tests passed. Seven more native operations have
+behavioral evidence, leaving 167 with only a contract comparison.
+[Paired stage mutation and history replay](inventory/r5-stage-qa-mutation-history-replay.json).
+
+### Keyboard access to planning validation
+
+The preceding installed form opened without a dialog name and let Tab
+leave the form. At 1,440 and 390 pixels, the corrected form announces
+its name and Spec edition, puts visible focus on Close, and wraps Tab
+in both directions. Cancel restores the Validate launcher. Escape
+returns focus to Close spec when a transition refresh removes Validate.
+
+Neither browser replay wrote to the Spec or submitted a validation.
+The before and after REST responses matched within each installation.
+All 30 frontend cases passed. The corrected wheel served its 79
+manifest assets, retained 1,409 non-frontend members byte-for-byte,
+and matched all 463 OpenAPI operations. A62 remains partial.
+Fresh installations reproduced both viewport results and unchanged REST
+readbacks. The four screenshots and 30 passing tests are archived.
+[Installed keyboard and package results](inventory/r5-spec-validation-keyboard-verification.json).
+
+### Topics and Stories through Ideation conversion
+
+The tagged pair and the installed Lite wheel matched in 70 cases across
+all 15 native Topic and Story operations. The replay covered Board scope,
+Topic merge and safe deletion, paginated search, lifecycle transitions,
+archive and restore, linking in both directions, and conversion into new
+and existing Ideations. A cross-Board bulk link left the valid Story
+unchanged. Each edition repeated nine readbacks after restart.
+
+In the first run, several updates landed in the same second. Each edition
+ordered ties by descending generated ID and kept the correct offset window.
+The paired comparison used separate timestamps to compare the exact order
+of equivalent Stories. All 85 targeted tests passed. Ten more native
+operations have behavioral evidence, leaving 157 with only contract evidence.
+[Paired Topic and Story replay](inventory/r5-story-intake-rest-replay.json).
+
+### Installed REST regressions and preset catalog round trip
+
+The current wheel passed 312 test executions. Test assertions and observed
+HTTP responses give 25 pinned operations behavioral evidence across
+checklists, Spec structure and links, quality assessments, Guidelines,
+and waiver reads. The guideline export and import preserved stored legacy
+metrics, rejected incoming metric definitions, and kept dry runs free of
+writes. Adapter-only tests remain outside these route links.
+
+The two installed editions answered 33 requests across all eight preset
+routes. Custom creation, inheritance, update, export, confirmed replacement,
+and deletion agreed on retained fields. Both editions kept the valid first
+item absent when a mixed import returned HTTP 500 for a non-boolean
+permission value. On restart, both editions refreshed the imported preset's
+`updated_at` and retained its data and the other four readbacks.
+
+The replay checked the six new lifecycle permission values separately.
+The installed Spec preset reported `false` for `done_to_in_progress` and
+`review_to_in_progress`, while both introduction manifests listed Spec.
+This replay left 124 REST operations with only contract evidence.
+[Installed REST assertions and paired preset replay](inventory/r5-rest-regression-and-preset-evidence.json).
+
+### Spec lifecycle permission manifests
+
+The two introduction manifests now agree with the transition catalog.
+Full Control is the built-in preset with these two grants, and custom
+grants still require the corresponding historical authority. The regression
+reproduced both mismatches before the change. The corrected code passed
+28 source tests and 25 tests in the installed package.
+
+The installed preset list, preset export and board permission projection
+matched the preceding wheel after normalizing fixture IDs and timestamps.
+All 463 OpenAPI operations and effective grants matched. The rebuilt
+package changed only the permission module and its RECORD entry.
+
+The audit checked 5,338 pinned files and refreshed 25 bindings in the
+1,853-declaration comparison. This resolves the two manifest discrepancies
+under A04. The wider A04 review remains open, and 123 REST operations still
+have only contract evidence.
+[Manifest, installed package and REST verification](inventory/r5-spec-preset-manifest-verification.json).
+
+### Card collaboration, dependencies, Knowledge and Spec structure
+
+The installed Lite wheel and pinned pair matched across 55 cases on
+17 native REST operations. Both rejected cyclic and cross-Board dependency
+writes, kept the sibling dependency after removal, and saved the latest
+choice response and the Card's Q&A answer. The Knowledge reference produced
+the same Markdown attachment and a sibling Card could not download it.
+
+The Spec structure batch replay kept the authored revision. A stale
+batch returned HTTP 409. The Card structure projection included its
+directly referenced file and the enclosing folder. Both editions
+repeated 11 persisted reads after restart in separate temporary homes.
+
+The installed suite passed 102 tests. The retained SQLite route tests
+also passed 12 cases, including append-only validation history, grouped
+seen markers and bidirectional scenario unlink. The new links give
+20 more native operations behavioral evidence. The inventory has 103
+operations with only contract evidence. A03 and A92 remain open.
+[Installed and pinned REST results](inventory/r5-card-spec-native-rest-replay.json).
+
+### Agent administration, Board sharing and cold Board deletion
+
+The two installed editions matched in 50 cases across 16 REST operations.
+The replay covered agent editing and deletion, Board grants and overrides,
+credential rotation, Board creation and listing, and sharing with role
+updates and revocation. Cross-Board share writes were refused. The surviving
+grant and share were readable after restart. The new Board defaults differed
+only as authorized by R02. Both editions performed the same legacy Card
+transition flag refresh when restarting. Lite refused the previous credential
+with HTTP 401 and accepted its replacement. The capture stores a redaction
+marker for issued credentials. All 65 installed tests and the source
+checkout's import-origin check passed.
+
+On a fresh Lite home started with `serve` auto-init, deleting a disposable
+Board removed its SQLite row and returned HTTP 500 with one erasure job
+pending. The tagged pair used its normal `init` sequence and returned
+HTTP 204 with no pending job. Lite's Global Discovery binding was absent
+when the strict erasure phase started. Explicit `init` created the binding.
+After the retry became due, the worker completed the existing job and the
+surviving Board, agent grant and share were readable.
+
+The administration replay qualified 16 additional operations and left 87
+operations with only contract evidence at that revision.
+[Agent administration and cold erasure replay](inventory/r5-agent-board-admin-rest-replay.json).
+
+### Cold Board deletion fixed in the installed wheel
+
+First `serve` now uses the same fenced Global Discovery initializer as
+`init` and clears the starter graph bootstrap intent only after both graph
+stores are ready. The new Lite wheel and tagged pair returned HTTP 204 with
+an empty body, then HTTP 404 with the same error body before and after
+restart. Read-only SQLite checks found no residual Board or erasure job.
+The survivor and the Global Discovery binding persisted through restart.
+The installed bootstrap, seed and routing selection passed 45 tests.
+The installed smoke passed backup and restore and confirmed the public
+catalog of 19 MCP tools and eight resources.
+
+The repeat used the original wheel digests and reproduced both historical
+deletion captures byte for byte. The original run logged one stale outbox
+execution update in each edition. The repeat logged one in the tagged
+edition and zero in Lite. The deletion and restart checks passed in both
+editions. The fix qualifies Board deletion under
+KEEP and brings the count of native REST operations with only contract
+evidence to 86. A03, A04 and A92 remain open.
+[Installed and tagged Board deletion replay](inventory/r5-cold-board-delete-fix.json).
+
+### Catalog exchange, Checklist and Resource Gate, and local Metrics
+
+The installed Lite wheel and the two pinned packages matched in 56 cases
+across 22 retained HTTP operations. Design System export preserved the
+authored tokens after a dry run and a committed version update. The default
+Board template import preserved its checklist mode. Setting its default
+guideline appended a version with the selected immutable revision and kept
+the earlier version in export history. The same export, guideline and local
+Metrics state were readable after restart.
+
+Both editions rejected a stale checklist revision with HTTP 409 and
+reopened the blocking mode after restart. The same pending Spec was denied
+in blocking mode and allowed after the board changed to advisory. The
+Resource Gate denied coverage for a Spec with an uncovered mockup while the
+Board requirement was enabled and allowed the same Spec with the setting
+disabled. Both responses retained the mockup obligation.
+
+The local Metrics replay covered disabled consent, incomplete opt-in,
+event admission, export and purge. All 95 selected installed tests passed,
+including the telemetry tests with their repository fixtures. The responses
+matched after checking the two authorized R02 settings defaults and
+normalizing fixture clocks, identifiers, ports and paths. A fresh replay
+recreated the recorded checklist revision and mockup in disposable stores.
+Both editions reproduced all 56 normalized response digests and the
+installed tests passed again. The repository now holds the captures and
+JUnit results. The inventory
+has 64 retained operations with only contract evidence. A03, A16 and A92
+remain open.
+[Paired catalog, gate and local Metrics replay](inventory/r5-catalog-gate-rest-replay.json).
+
+### Lineage, Discovery and graph exploration on the installed runtimes
+
+The installed editions matched in 58 cases across 12 HTTP operations.
+Bounded lineage returned the same two paginated predecessors. The visual
+graph preserved all three directed `precedes` edges through a branch and
+merge. Both editions matched all 19 restart reads. Discovery returned the
+same intent catalog and scoped selector options. Its history retained the
+last 50 entries for the requested Board and user, and saved searches
+remained scoped to their Board.
+
+Native graph analytics returned the same weak components, acyclic order
+and reachable downstream Specs. After the servers stopped, the runner
+enabled temporal tracking and lexical indexing in each disposable Board
+graph. Both installed servers then read the retained revision, returned
+its title change in the diff, and ranked the same fixture results. The
+original paths and primary stores were outside those test homes. Both
+editions returned HTTP 500 for an unsupported readiness node type and for
+historical content without temporal tracking.
+
+All 66 retained graph tests passed. The separate installed Lite MCP
+correction test passed and verified the authorized `corrects` relation.
+The repeat of all 67 installed tests passed on the same wheel and the
+repository now holds the JUnit results and pinned test selection.
+The earlier automatic projection probe returned HTTP 503 in all 24 attempts
+per edition. After the runner enabled temporal tracking and lexical
+indexing in the disposable graphs, eight native requests returned HTTP 200
+in each edition. Four paired responses differed in their snapshot sequence
+values. A subsequent replay waited for the commit catalog and then for the
+complete topology of four nodes and three edges. All 58 paired cases and
+19 restart reads verified. The initial commit history remained a prefix
+of the later read. The verifier checked predecessor order and page
+boundaries against the actual Spec IDs before comparing the fixture labels.
+The repository holds the paired captures and readiness measurements.
+The inventory has 52 retained operations with only contract evidence.
+A03, A04 and A92 remain open.
+[Paired graph exploration and Discovery replay](inventory/r5-exploration-rest-replay.json).
+
+### Installed stage snapshots, validation audits and entity reports
+
+The wheel and the tagged packages matched in 67 cases across 18 HTTP
+operations. The replay completed an Ideation through Review, Approved and
+Evaluating, then created a Refinement with its inherited context. It read
+the immutable Research Decision head, stage snapshots, current assessments
+and technical audits for Ideation, Refinement and Spec. The Approved
+Refinement rejected a stale override write. The accepted override kept
+the exact audit ID, reason and edition after completion and restart.
+
+The Resource Gate prevented the same Ideation from leaving Evaluating
+in both editions. Lite returned HTTP 409 and named the missing architecture
+and mockup. The tagged server returned HTTP 500 for the same refusal.
+The matrix authorizes this transport delta under M08/A1-06.
+
+Both editions checked the entity-report fingerprint before download. An
+authored title change invalidated the old fingerprint. The active Markdown
+and HTML reports matched after normalizing their generation clock and
+fixture identifiers. Workspace tokens advanced through the Spec assessment
+workflow and remained stable after restart. The explicit fixture policy change
+advanced the tagged Board revision once because its R02 default differed.
+
+All 12 restart responses matched their captures in the same edition. All
+186 selected installed tests passed. A new run on the same wheel passed
+all 186 tests again. The repository holds the JUnit results, test selection
+and the eight original runner hashes. The fresh paired REST replay verified
+all 67 cases, including both export formats. Both rendered record dates
+matched the authored REST record before clock normalization. The Resource
+Gate reproduced both authorized status codes and preserved the Ideation's
+state. The inventory has 34 native operations
+with only contract evidence. A03, A04, A16 and A92 remain open.
+[Paired stage validation and report export replay](inventory/r5-stage-validation-rest-replay.json).
+
+### Installed Spec planning, regression links and architecture authoring
+
+The installed editions matched in 45 cases across 11 HTTP operations.
+The single-node Spec write kept its structure revision, returned its
+original receipt on replay and rejected a stale write. The Test Card
+requirement decision moved from required to optional and back to required.
+The retry appended no third history record, and the older note remained
+available through the record-specific read. The Bug kept its second test
+link after the first was removed twice.
+
+Coverage retained five delivery rows and the same structural totals after
+restart. The graph detail grew from 28 to 33 items in both editions while
+the freshness indicator changed from incomplete to unknown. The
+full-projection checkpoint remained unavailable in both editions. The paginated Decision
+impact reads retained the same four confirmed paths. The replay checks the
+returned page order within each edition before comparing normalized targets.
+
+Both editions kept Card architecture read-only and allowed an existing
+Excalidraw canvas to be edited and compared by version. Under A1-10, Lite
+accepted a new Mermaid diagram on a Spec where the tagged server required
+Excalidraw. Lite rejected invalid Mermaid syntax with HTTP 422 and returned
+the current and earlier sources intact after restart.
+
+All 76 selected installed tests passed again on the recorded wheel. The
+fresh Mermaid replay verified the authorized difference and both Lite
+revisions after restart. The fresh paired REST replay verified all 45
+cases. Before activation, coverage returned five delivery rows while
+the graph was unavailable. The activated graph was observed at 28 and
+33 items with the same delivery rows and structural summary. The final
+33 items and four confirmed Decision impact targets persisted across a
+restart. Six planning responses were compared at that settled state.
+The inventory has 23 native
+operations with only contract evidence. A03, A04 and A92 remain open.
+[Paired planning and architecture replay](inventory/r5-planning-authoring-rest-replay.json).
+
+### Installed Code Traceability mutations and reads
+
+Two isolated installed services qualified seven REST operations, with 21 paired
+REST cases and five stable reads per package after restart. Both cleared a
+Code Evidence disposition with the current Spec version, rejected stale and
+repeated clears, preserved the implementation target, and retained Evidence
+and receipt revocations across restart. Repeating either revocation returned
+the original record. The receipt list preserved the original accepted row,
+and the detail returned revoked currentness. The Spec projection continued
+to label the receipt head as current in both editions.
+
+The pinned local REST principal refused receipt submissions with HTTP 403.
+The tagged MCP accepted the agent, created one receipt per Spec or Card,
+and replayed each submission. Lite REST achieved the same receipt facts and
+rejected a human principal and an invalid challenge. Assigned keys read the
+list and projection. An unassigned key received HTTP 404 on Lite for both
+reads. The tagged receipt list returned an empty HTTP 200 from the local
+principal. This credential delta is covered by M02/M14/A1-01/A1-02.
+
+The implementation-target execution REST route returned HTTP 403 with
+`code_investigation_actor_kind_required` for an assigned agent key in both
+packages. The repeated installed suite passed all 111 tests. Two focused
+dispatch probes returned HTTP 200 from the execution route in the saved
+Board Settings fixtures for the REST and MCP cases. The 21 paired cases,
+five restart reads per edition, and installed test artifacts are archived.
+Sixteen pinned REST operations still only have
+contract evidence. A03 and A04 remain partial, and A92 remains pending.
+[Code Traceability replay](inventory/r5-code-traceability-rest-replay.json).
+
+### Installed cognitive readiness and candidate decisions
+
+Twenty-eight paired REST cases qualified four KEEP operations. Both installed
+editions paginated candidate decisions, filtered by source and status, and
+isolated each Board's records. Dismissal, no action required, linking an
+existing formal decision, and promotion retained their audit references.
+Promotion created one formal decision in the selected Spec. An unrelated
+candidate remained proposed, and another Board remained unaffected. The
+promoted source's badge cleared while its ledger status changed to
+consolidated. Readiness metrics moved one pending source into terminal
+history. Seven readbacks were identical after restart in each edition.
+A fresh replay reproduced all 28 normalized responses and seven
+restart reads per edition. The paired wheel members matched the
+installed packages byte for byte, and all 48 selected Lite tests
+passed again.
+
+The cognitive-effectiveness inventory returned HTTP 503 with
+kg_metric_unavailable on two disposable Boards in both editions. Health
+reported unavailable parity on the first Board and incomplete graph metrics
+on the second. At this stage, the positive inventory path and eleven
+other native REST operations still lacked qualifying behavior evidence.
+A03 and A04 remain partial, and A92 remains pending.
+[Cognitive REST replay](inventory/r5-cognitive-rest-replay.json).
+
+### Installed semantic guideline exceptions and waiver history
+
+Twenty paired REST cases qualified four KEEP operations in the installed
+tagged and Lite packages. Both returned active and revoked guideline
+exceptions with Board scoping, status filtering and stable pagination.
+Both approved, rejected and revoked optional waivers with revision
+checks and idempotent retries. The waiver audit chain retained separate
+requester and reviewer identities. The fresh paired run reproduced all
+20 normalized responses and all ten persisted reads per package after
+restart. All 47 selected tests passed again on the installed Lite wheel.
+
+Three positive paths remain unqualified. Creating and revoking a semantic
+guideline exception each returned HTTP 409 because the use cases generated
+36-character event identifiers while the installed SQLite check required
+64 characters. Waiver revalidation returned HTTP 500 because the REST
+adapter passed evidence_refs to a command that does not accept it. Both
+packages exhibited these faults. The failed writes preserved the prior
+exception and waiver records. Eight native REST operations still lack
+qualifying behavioral evidence. A03 and A04 remain partial, and A92 remains
+pending.
+[Semantic exception replay](inventory/r5-semantic-exceptions-rest-replay.json).
+
+### Installed human progress and Code Evidence rebase preview
+
+Fourteen paired cases qualified two KEEP operations. Both packages
+stored a human progress declaration and its correction as separate
+audited records. Retrying returned the first receipt. The route rejected
+stale, foreign and forged requests and refused a delivery report without
+technical proof. The Card stayed in progress, with two human records and
+two audit events after restart.
+
+The rebase preview bound the original and target Refinement snapshots,
+validated its digest and found one additional Code Evidence item. It
+showed the proposed delivery context change from brownfield to hybrid.
+A wrong digest was rejected. Applying the valid preview returned HTTP 500
+in both packages. The SQLite adapter's signature lacks eight context
+parameters required by the Core port. The Spec stayed tied to its
+original version and snapshot. The fresh paired run reproduced all 14
+normalized responses and all four persisted reads per package after
+restart. All 26 selected tests passed again on the installed Lite wheel.
+
+Six native REST operations still lack qualifying positive behavior.
+A03 and A04 remain partial, and A92 remains pending.
+[Human delivery and rebase replay](inventory/r5-human-delivery-rebase-rest-replay.json).
+
+### Spec cancellation dialog keyboard ownership
+
+The installed Lite package previously exposed both the Spec workspace and
+its cancellation confirmation as modal at the same time. The corrected
+workspace exposes the cancellation dialog as modal while it is open and
+restores its own modal state on dismissal. Chromium verified visible focus
+in the reason field, both Tab directions, Escape and Keep spec at 1440×900
+and 390×844. Both dismissal paths returned focus to the launcher and cleared
+the draft reason. The browser issued no Spec writes and the Spec readback
+stayed identical.
+
+All 140 targeted frontend tests passed. The installed wheel served 79
+verified assets and its OpenAPI matched all 463 operations. The 1407
+non-frontend members matched byte for byte, apart from the separately
+checked RECORD and two packaging metadata fields generated by Hatchling.
+A62 remains partial for the remaining interface.
+Fresh installations of tagged Community and both Lite packages reproduced
+the recorded keyboard outcomes. The 12 browser captures, unchanged Draft
+Spec readback and 140 passing frontend tests are archived.
+[Spec cancellation keyboard verification](inventory/r5-spec-cancellation-keyboard-verification.json).
+
+### Cognitive readiness rollout on installed packages
+
+The Lite and pinned Community packages agreed in seven isolated tests of the
+native completion gate. An expired cognitive skip blocked only when both
+the global rollout and the Board blocking policy were enabled. Active items
+remained subject to the independent consolidation gate. The cognitive ledger
+stayed unchanged after each evaluation.
+
+The installed REST preview and move returned the corresponding blockers
+for an expired skip and pending consolidation in both packages. The cards
+stayed in progress without a new conclusion. The other REST fixture cases
+reached separate delivery, resource or scope gates. Both Board PATCH
+responses omitted the rollout policy and neither stored the submitted
+value. The test set the policy in disposable databases to exercise it.
+A16 remains partial.
+[Cognitive readiness rollout verification](inventory/r5-cognitive-readiness-rollout-verification.json).
+
+
+### Installed cognitive effectiveness inventory
+
+Both installed packages returned HTTP 200 for an unmaterialized legacy
+Board whose Health census confirmed zero operational sources. The empty
+inventory reported zero totals. With two durable cognitive ledger entries,
+the inventory reported one observed candidate and one no-action closeout.
+Artifact filtering, candidate-log field visibility, all three layers and
+invalid inputs behaved identically. Ten normalized responses matched in
+both packages before and after restart. All four fresh captures matched
+the original normalized digest. The ledger stayed unchanged.
+
+The activated control Board returned HTTP 503 in both packages because
+Health reported unavailable graph metrics. Its ordinary graph stats and
+Cypher reads returned HTTP 200. The evidence qualifies the inventory route
+for the covered ledger path. Positive inventory of a materialized graph
+remains unverified. Five native REST operations lacked a qualifying
+positive replay at this stage. A03 and A04 remain partial, and A92 remains
+pending.
+[Cognitive effectiveness inventory replay](inventory/r5-cognitive-inventory-rest-replay.json).
+
+
+### Implementation target execution receipt admission
+
+The stock REST route rejected all three credential conditions in each
+installed edition before and after restart. Requests with no key, an
+unknown key or an assigned agent key all returned HTTP 403. Both local
+authentication providers resolve a human principal for this dependency,
+and the route requires an agent principal. The denied calls wrote no
+execution record or audit event.
+
+The tagged MCP tool accepted a fresh attestation for the target revision
+and returned the same receipt on replay. One row and its matching audit
+event survived restart. The Lite MCP catalog retained 19 tools and omitted
+this formal receipt writer under R03. Both installed Lite integration
+cases reached the retained HTTP handler and persisted a receipt with an
+agent principal supplied by the test fixture. A fresh run pinned to the
+same editions reproduced the six denials per edition, the persisted
+tagged MCP receipt and both installed Lite handler cases. The stock
+REST build at this stage lacked a positive replay. A03 and A04 remain
+partial, and A92 remains pending.
+[Target execution credential replay](inventory/r5-target-execution-credential-replay.json).
+
+
+### Board settings, contextual Help and About keyboard navigation
+
+Chromium replayed the Header menu and its dialogs in the tagged and Lite
+packages at 1440×900 and 390×844. Both packages let users open contextual
+Help from Board Config and Global Default, dismiss it with Escape, and
+return focus to the invoking control. Board settings stayed unchanged in
+the REST readbacks. Browser writes were limited to runtime activation.
+
+The Lite menu had an accessible name. Board settings and About placed and
+contained visible focus and returned it to the menu on dismissal. Board
+settings exposed labelled tab panels. Arrow keys, Home and End moved
+focus, while Enter or Space selected the tab. The archived rerun kept
+these checkpoints at both sizes and captured Global Default after it
+loaded. Help on Board Config took 66 tab presses in the fresh fixture
+and 61 in the earlier fixture. All 72 focused frontend tests passed,
+including the added native disclosure check. A62 remains partial across
+the wider interface.
+[Installed Board settings keyboard replay](inventory/r5-board-settings-help-keyboard-verification.json).
+
+
+### Current strict audit of packaged frontend files
+
+The current strict check failed on 32 stale generated frontend review
+bindings. The reviewed archive matches all 80 tracked frontend files,
+including the contract manifest. Installed HTTP evidence covers its 79
+manifest entries. The diagram comparison verified 27 pinned modules
+after resolving generated import names.
+
+The refresh corrected the two changed entry-point hashes and associated
+all 32 reviews with the current frontend tree. The strict check passed
+across 5,338 pinned files, with 167 verified reviews, zero stale reviews
+and zero unreviewed KEEP or namespace changes. The 1,853 declaration
+comparisons matched the committed results. This resolves the stale package
+review check. The wider A02, A04 and A92 release criteria remain open.
+[Current pinned file comparison](inventory/r5-pinned-file-delta.json).
+
+
+### Installed Bug Learning policy after restart
+
+The tagged and Lite installations agreed in five decisions on two
+disposable Boards. Both initially refused Bug closeout without a Learning,
+and an invalid policy edit returned 422. Changing one Board to Advisory
+through REST persisted across restart and allowed that Bug to reach Done
+with one conclusion. The unchanged Blocking policy still refused the
+control Bug. Setting the separate cognitive consolidation skip on that
+control did not bypass the Learning requirement.
+
+Lite `pulse_next` projected the same request-local precondition as the
+native transition preview in every case. On the blocked writes, the
+Bug stayed in Validation without a new conclusion. The replay used
+legacy Bugs without a Spec link to isolate Learning from independent Spec
+delivery gates. It tested the requirement and optionality through REST.
+The wider A16 acceptance remains partial.
+[Installed Bug Learning policy replay](inventory/r5-bug-learning-board-restart-verification.json).
+
+
+### Current installed release preservation replay
+
+The archived frontend rerun passed 3,105 tests in 305 tagged files and
+3,182 tests in 309 Lite files. The original isolated runs recorded
+collection failures for a missing Guideline fixture and for the
+generated Mermaid preview. Those 11 suites passed after the inputs
+were restored. The test replay accounts for all 40 original case titles
+that changed, with 28 authorized differences and 12 passing counterparts.
+All 736 original frontend paths remain present. The 1,001 retained
+declarations checked by the syntax comparison match their tagged
+definitions. The two Spec modal evidence records now reference the current
+source and test blobs.
+
+The installed app retained all 425 tagged application registrations,
+including the readiness requeue outside OpenAPI. The 424 public tagged
+operations remain present. The resolved OpenAPI comparison classified
+all 34 changed operations against the matrix and found no removals.
+The authenticated MCP replay read all eight guides directly and through
+`pulse_read` and confirmed the 19 public tools.
+
+A clean installation, restart, full backup and restore-copy passed.
+The restored copy validated 1,789 files. The SQLite comparison preserved
+1,043 tagged schema objects through three copy upgrades. The 97-table
+Board and 11-table Global Discovery Grafx catalogs matched across the
+pinned, initialized, served and restored test homes. The graph comparison
+worked on copies. The earlier Code Evidence replay stays tied to the
+wheel that ran it via its committed preservation record. The wider
+A02, A03, A04, A16, A62 and A92 criteria remain
+open.
+[Current installed wheel replay](inventory/r5-current-wheel-preservation.json).
+
+### Preservation across the two latest audited wheels
+
+The installed wheel from `d83efa3e` differs from the preceding audited
+product in six matrix-authorized frontend files covering Story form
+accessibility and Excalidraw import focus. The two wheels have 1,407
+identical payload files outside the frontend. Generated distribution
+metadata changed its format and build tool version, and the record was
+regenerated for the new bundle.
+
+The current wheel reproduced the previous canonical OpenAPI document with
+463 operations and eight framework documentation responses. It exposed 19
+MCP tools, returned identical content via both read paths for eight guides
+and served 79 frontend assets matching the wheel. Initialization, restart,
+backup and restoration passed in isolated homes.
+
+The archived wheel was recovered with its original SHA-256. The strict
+replay reproduced the live HTTP and MCP captures and both source audits
+byte for byte. A fresh install rebuilt and restored the 1,789-file backup.
+The historical frontend run needed an isolated recheck for one focus test
+that timed out. The fresh run passed all 3,184 cases in 309 files in one
+run, retaining all 3,182 prior cases and passing both new focus tests.
+
+The previous audit supplies the tagged SQLite and Grafx catalog comparisons.
+A04 and A92 remain open for the outstanding functional comparisons with the
+tagged releases.
+[Current wheel delta evidence](inventory/r5-current-release-delta-audit.json).
+
+### Installed Design System gate after restart
+
+The tagged application and the current Lite wheel matched in nine mockup
+writes across two disposable Boards. The edited Board remained pinned to
+Design System revision 1 after the catalog advanced to revision 2.
+Both editions kept the Off and Advisory outcomes and preserved one
+advisory audit tied to the original mockup.
+
+After restart, Blocking rejected a missing binding, a wrong identity,
+the unpinned catalog revision and an edit without evidence. Each refusal
+preserved the Spec revision and mockup list. An edit with evidence for
+the pinned revision persisted, and the Off control Board still admitted
+an unbound mockup. The wider A16 criterion remains partial.
+[Installed gate replay](inventory/r5-design-system-gate-restart-parity.json).
+
+
+### Tagged UI declaration captures
+
+Fourteen additional tagged declarations now have reviewed primary captures
+from the dependency and reference views, revision history and Board
+settings. The inventory records distinct views for existing declarations,
+including desktop and mobile About and the reverse dependency direction.
+The paired creation form captures show all five forms at both widths.
+The browser opened and dismissed them without writing entities. The screenshots
+are linked to the original declaration and checked against the tagged
+evidence and capture hash. A02 remains partial for the rest of the
+rendered inventory.
+[Tagged declaration captures](inventory/ui-baseline-captures.json) ·
+[Creation form comparison](inventory/r5-stage-creation-visual-pair.json).
+
+
+### New Story form accessibility
+
+Chromium found one named control in the previous installed Story creation
+dialog. The new wheel exposes all eight names, the three required states
+and the existing Status explanation. Tab and Shift+Tab stayed inside the
+dialog and Escape returned focus to New Story in both editions.
+
+At 1440 and 390 pixels, the corrected form created one Story with the
+named controls and keyboard submission. Native REST read back the topic,
+draft status and all entered content. All 19 Stories panel cases passed.
+The rebuilt wheel served its 79 manifest entries, and 27 diagram modules
+matched the pinned comparison after resolving generated imports.
+The wider A62 acceptance remains partial.
+[Installed Story form evidence](inventory/r5-story-form-accessibility-verification.json).
+
+
+### Board policy coverage on the installed wheel
+
+The replay wrote and read back all 58 typed Board Settings paths after
+restart in a disposable home. Partial edits preserved unrelated values.
+On the same Spec fixtures, REST and pulse_next agreed across 17 planning
+components. Board edits changed the decisions of 13 components, including
+coverage, Task links, validation, lint, architecture, resource coverage
+and Code Evidence. The edited and control Boards kept their respective
+decisions after restart. The three Board settings frontend suites passed
+134 cases.
+
+The coverage record maps all 59 gate contracts to their configuration and
+existing evidence. It records the supplementary cognitive readiness gate
+under its own earlier rollout replay. The stored cognitive policy still
+requires that rollout and is outside the typed Board Settings API in both
+editions. A16 remains partial for the decisions outside this live replay.
+[Board policy coverage and native observations](inventory/r5-a16-gate-policy-coverage.json).
+
+### Refinement cognitive closeout after restart
+
+The tagged and current Lite installations matched in five native REST cases
+per edition. Pending consolidation blocked the Approved to Done transition
+on both disposable Boards. After restarting, the Board with the saved
+consolidation skip allowed the transition and wrote one Refinement snapshot.
+The control Board remained blocked. Restoring the original setting blocked
+a second pending Refinement on the edited Board.
+
+The transition preview agreed with every write. Blocked writes preserved the
+Refinement and created no snapshot. Pending ledger bytes matched throughout,
+including after the successful closeout. This qualifies the Board setting
+and the retained Refinement gate for A16. Wider gate verification remains
+open.
+The fresh tagged and Lite installations repeated all five decisions each.
+The REST readbacks and pending ledger checks reproduced the original results.
+[Installed Refinement policy evidence](inventory/r5-refinement-cognitive-policy-restart.json).
+
+### Materialized cognitive inventory diagnostic
+
+The tagged and latest Lite installations returned the same results for
+22 native Grafx queries across 11 node types on disposable, materialized
+Boards. After those reads, KG Health reported the Board graph metrics
+available in both. The inventory still returned 503
+`kg_metric_unavailable` before and after restart.
+
+A separate diagnostic restart observed the installed digest parity
+collector receive `graph_health_deadline_exceeded` from the routed graph
+adapter in both editions. In an instrumented Lite restart, the deadline
+check raised before the Global Discovery reader acquired the Grafx lease
+for the digest parity query. In a separate run without the trace, a native
+Global search and the Board graph stats each returned 200 in both editions.
+The inventory returned 503 once before those reads and four times after
+them in each edition.
+
+The fresh replay reproduced all 22 query results, the pre-lease deadline
+stack and all five inventory denials in each edition. It used a Story
+wheel rebuilt from the recorded source commit and verified all 1,489
+installed Lite members. The rebuilt archive has its own digest. All 20
+focused cognitive and graph-health source tests passed again. That
+recorded run returned HTTP 503 for all materialized inventory reads.
+
+The current installed Community and Lite wheels were also checked with
+nonempty graphs. Both accepted all three Spec dependencies and returned
+them through relational Lineage. After restart and activation, both Grafx
+reads returned the Board root, two Spec roots and the source-to-middle
+`precedes` edge. The destination projection was still claimed in the
+consolidation queue. KG Health identified the graphs as materialized and
+reported unavailable metrics. The inventory returned HTTP 503
+`kg_metric_unavailable` in both editions. All three Spec rows stayed
+unchanged during those reads and both disposable databases passed their
+integrity checks.
+The default CI inventory check reads the committed endpoint matrix and
+the paired graph observations. It rejects an altered endpoint result or
+inventory status even when the replacement artifact checksum matches.
+
+The settled-queue replay used a materialized graph with one draft Spec
+and verified that its graph identity and empty consolidation queue
+survived restart. Lite returned HTTP 200 on two of 19 reads, both before
+restart when digest parity was available. Community returned HTTP 503
+on all 19 reads. All 15 reads after restart returned HTTP 503 in each
+edition, even with successful native Global Search, Grafx stats and
+subgraph calls. In both editions, the diagnostic immediately preceding
+the rejected inventory requests reported a failed Global Discovery
+read, unavailable Board layer metadata or an exhausted probe budget.
+Both successful Lite reads returned a read-only inventory with no
+cognitive artifacts for the draft fixture. The use case, parity builder,
+digest input collector and probe budgets match the pinned Core after
+namespace relocation.
+
+In a follow-up on the same stores, each unmodified installed edition
+returned two consecutive HTTP 200 responses after each of two restarts.
+The replay read the native subgraph and Global Search endpoints before
+requesting Health and the inventory. The four restart runs each returned
+three or four HTTP 503 responses before the two successes. The successful
+Community and Lite bodies matched after removing only the Board ID and
+generation timestamp. The Spec and graph identities stayed stable and
+the consolidation queues remained empty.
+
+A separate process-local experiment increased only the parity probe
+budget from 0.30 to 3.0 seconds. Both editions returned HTTP 200 on all
+four reads with that change. The stock comparison in the same experiment
+returned one of four successful reads in Community and two of four in
+Lite. The production configuration retains the pinned deadlines.
+[Paired inventory observations](inventory/r5-cognitive-inventory-rest-replay.json).
+
+### Excalidraw import keyboard navigation
+
+Chromium exercised the native Spec Architecture import at 1440 and 390
+pixels on the previous and rebuilt Lite wheels. The named dialog now
+receives focus, wraps Tab and Shift+Tab, and restores the launcher on
+Escape. After a confirmed import, focus goes to Refresh while the parent
+resource reload can disable the launcher again. The mobile JSON editor
+grew from 44 to 324 pixels, with Cancel and Import visible.
+
+Native REST read back both diagrams and their Excalidraw shapes after
+restart. The rebuilt wheel served all 79 manifest entries. All 38 focused
+tests passed, and the 27 packaged diagram modules matched the pinned
+comparison after resolving generated imports. The build used Hatchling
+1.33.0 and core metadata format 2.5. All non-frontend payload members
+were byte-identical. A62 remains partial across other UI flows.
+[Installed import results](inventory/r5-excalidraw-import-keyboard.json).
+
+### Bug regression threshold after restart
+
+The installed Lite replay kept the Bug regression gate enabled and changed
+one Board's minimum severity from major to critical. After restart, a major
+Bug could start on that Board. A critical Bug there and a major Bug on the
+control Board remained blocked. Restoring the major threshold blocked a
+fresh major Bug. Preview, mutation and stored card status agreed in all
+seven Lite cases.
+
+In the pinned Community package, preview read the severity enum's value.
+The move converted the enum to text such as `BugSeverity.MAJOR`, which the
+gate ranked as minor. Six moves succeeded despite a blocked preview. The
+control at the minor threshold blocked in both preview and move. The
+installed Core check reproduced the enum fallback.
+The Lite move already preserves the string-valued severity. The replay
+used disposable stores. A16 remains partial across other configurable
+gate decisions.
+The fresh replay reproduced all seven Lite and eight tagged decisions.
+Both tagged wheels matched the original checksums. The Lite wheel carries
+a different archive checksum and matches all 1,485 payload members of
+the pinned source commit and the installed bytes.
+[Board policy coverage and paired Bug observations](inventory/r5-a16-gate-policy-coverage.json).
+
+### Installed Lite-only REST destinations
+
+The current Lite CLI exercised eight added operations in 26 HTTP cases
+on a disposable home. An assigned agent read a paginated activity feed
+and marked one mention as seen. Repetition did not create another seen
+record. The requests checked missing and unassigned credentials and
+rejected a cursor reused with a different activity filter.
+
+The same package returned the architecture authoring schema, attributed
+one Spec mockup annotation to the local operator and copied the selected
+mockup and answered Q&A to a Card. Repetition did not duplicate the
+mockup. A read-only Card snapshot rejected annotation. Activity, mention
+history and summary, schema, annotation, copied mockup and Q&A comment
+matched after restart.
+
+Two current installed-package integration tests reconfirmed Board and Spec
+scope progress and bound Amendment coverage confirmation. The earlier
+live records show non-empty Board and Spec progress across restart and
+confirmation advancing Path B from `coverage_pending` to `path_b_ready`.
+The matrix now links behavioral evidence to all eleven Lite-only routes
+that previously had contract evidence alone. Four inherited Community
+routes still lack a qualifying positive replay, as listed below. A03
+remains partial.
+The strict verifier passed the archived replay and both integration
+tests against the rebuilt package from the same source commit.
+[Installed Lite REST evidence](inventory/r5-lite-added-rest-replay.json).
+
+### Entity Export tagged captures
+
+Chromium opened the native Entity Export dialog for a Story and a Spec
+at 1440 × 960 and 390 × 844 on both installed editions. Keyboard focus
+entered the named dialog and wrapped with Tab and Shift+Tab. ArrowRight
+and Enter selected Preview & manifest. Escape and the successful download
+both restored the invoking control's focus and the parent's original
+modal state.
+
+The four Story downloads contained Markdown. The four Spec downloads
+contained passive HTML and the authored Spec description. The current
+scope was sealed before each attachment request. Source entity records
+matched their pre-export reads. All 21 focused frontend tests passed.
+
+The rendered inventory links seven declarations to tagged settings and
+preview captures. Source checks verified all five original launchers.
+The browser replay covered Story and Spec. A02 and A62 remain partial
+across their wider scopes.
+[Entity Export evidence](inventory/r5-entity-export-browser-verification.json).
+
+### Installed agent guidance
+
+The Refinement and Task Submission guides now name the published Lite
+resources and copy Board-scoped `pulse_read` and `pulse_next` calls.
+Refinement shows the retained optional Code Evidence REST paths. Task
+points to `pulse_report_progress` for criteria and scenario results.
+Policy Governance Help points to the published Project Resources guide
+and local OpenAPI for policy evaluation and waivers.
+
+Four Chromium runs on the installed wheel covered both workflows at
+1440 and 390 px. Enter opened and copied each guide, and Escape
+returned focus to the invoking control. The copied instructions matched
+the live OpenAPI paths, published guides and Lite tool contracts. All
+45 focused frontend tests passed. The installed package served all 79
+frontend files, and the 27 pinned diagram modules matched after resolving
+regenerated imports. This is focused evidence for A04, A22, A62 and A92.
+[Installed agent guidance evidence](inventory/r5-installed-agent-guidance.json).
+
+### Tagged populated screens and Code Evidence
+
+All 48 archived screenshot pairs for the populated Board were verified
+from the PNGs and connected to the pinned lists, modal details, Task
+comments and Q&A. The mappings include both layouts and both themes.
+The RGB replay reproduced the original comparison in all 48 pairs.
+Twenty-four were pixel-identical. The Code Evidence and Investigation
+Receipt screenshots were verified against their original Git blobs.
+
+The catalog has 94 primary declaration bindings and 89 additional
+views. The A02 evidence added here covers 19 declarations, including
+the shared paginator, Kanban cards and columns, and receipt indicators.
+The rest of the rendered inventory remains open.
+[Rendered capture audit](inventory/r5-rendered-capture-coverage.json).
+
+### Optional Implementation Target receipts over REST
+
+The installed Lite wheel authenticates active local agent keys for the
+retained resolution and execution receipt routes. The request transaction
+checks the Board assignment. Both routes kept their OpenAPI schemas and
+Core validation. The public catalog still has 19 tools.
+
+The replay covered 20 credential and repeat cases before and after
+restart. An assigned key wrote one resolution and one execution record.
+Each had one audit event, and exact retries returned the same records.
+Requests without a key returned 403. Invalid keys returned 401, and a
+valid key without Board assignment returned 404. A different execution
+payload with the same idempotency key returned 409. The Task's lifecycle
+and subject revision stayed the same. A fresh run on the reconstructed
+wheel reproduced all 20 credential cases, both persisted receipts and
+all 48 focused tests. The installation check verified 1,489 wheel
+members. Both wheels were reconstructed at their original digests.
+
+This qualifies the missing positive execution REST path for A03. Four
+inherited REST operations still lack a qualifying positive replay.
+[Assigned-agent receipt evidence](inventory/r5-target-receipt-rest-admission.json).
+
+### Remaining A03 positive REST paths
+
+The tagged and Lite packages exposed the same four request failures.
+The replayed failures preserved the affected records. A03 remains
+partial and A92 remains pending.
+
+| Operation under `/api/v1/boards/{board_id}` | Observed failure | Evidence |
+| --- | --- | --- |
+| `POST /policy-waivers/{waiver_id}/revalidate` | HTTP 500. The handler supplies `evidence_refs`, which the command rejects. | [Installed semantic exceptions replay](inventory/r5-semantic-exceptions-rest-replay.json) |
+| `POST /semantic-guideline-skips` | HTTP 409. The write supplies a 36-character event ID to a 64-character SQLite constraint. | [Installed semantic exceptions replay](inventory/r5-semantic-exceptions-rest-replay.json) |
+| `POST /semantic-guideline-skips/{skip_id}/revoke` | HTTP 409. Revocation hits the same event ID constraint. | [Installed semantic exceptions replay](inventory/r5-semantic-exceptions-rest-replay.json) |
+| `POST /specs/{spec_id}/code-evidence/rebase` | HTTP 500 on applying a valid preview. The SQLite adapter lacks eight context parameters required by Core. | [Installed rebase replay](inventory/r5-human-delivery-rebase-rest-replay.json) |
+
+The outstanding decision is whether to authorize corrections in this
+release under DEFAULT KEEP. The intended behavior of waiver evidence,
+the exception-event ledger, and the Spec rebase context would need to be
+specified and confirmed on isolated installed stores.
+
+The cognitive inventory has a distinct, tested availability contract.
+The tagged and Lite service function, use case and REST handler match
+after namespace normalization. When graph health returns a non-null
+metric status besides `available` or `ok`, the service returns HTTP 503 with
+`kg_metric_unavailable`. The paired installed replay covers that response
+and successful reads after native warm-up and restart. All 12 focused
+RKG-01 cases passed on Lite, including the pinned assertion for the
+unavailable-metrics response.
+[Cognitive inventory replay](inventory/r5-cognitive-inventory-rest-replay.json) ·
+[RKG-01 tests](upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py).
+
+### Spec cognitive closeout after restart
+
+With delivery evidence set to advisory, the installed tagged and Lite
+packages blocked completion when the Spec itself or an active Decision
+had pending cognitive consolidation. After restarting, only the Board
+with `skip_cognitive_consolidation` enabled could complete those Specs.
+Each successful transition wrote one status history entry. The native
+ledger updated its metadata and marked the Spec linked to the pending
+Decision. All original pending source references stayed pending.
+
+The control Board still rejected both cases after a second restart.
+Restoring the edited Board's original setting blocked a fresh Spec.
+The raw REST captures and the final isolated stores confirmed seven
+rejections and two completions per edition. A16 remains partial across
+the remaining gate policies.
+Fresh installations of the pinned packages repeated all 18 native
+decisions. A ledger metadata update triggered the bytewise assertion in
+both capture phases. The final reconciliation verified the REST responses,
+pending source references and stored status history for every fixture.
+[Spec cognitive closeout evidence](inventory/r5-spec-cognitive-policy-restart.json).
+
+### Agent submission guide clipboard refusal
+
+The installed Refinement and Task guides display a selectable read-only
+workflow when Chromium denies clipboard access. The focused test
+reproduced the missing fallback before the correction. At 1440 and
+390 pixels, all four browser cases reached the fallback by keyboard,
+selected the full text, and copied the same workflow after permission
+was restored. Escape returned focus to the guide launcher.
+
+All 46 focused frontend tests passed. The installed wheel served all 79
+manifest assets, and the 27 diagram modules matched the pinned bundle
+after resolving regenerated import paths. The backend payload and live
+OpenAPI matched the preceding release candidate. This covers clipboard
+access for these two guides. A62 remains partial across the rest of the UI.
+[Installed clipboard evidence](inventory/r5-guide-clipboard-verification.json).
+
+The focused reruns rebuilt both historical guidance wheels with their
+original SHA-256 digests. They verified 45 and 46 frontend tests and four
+installed browser cases per wheel. Each installation used a disposable
+store and served 79 assets. The clipboard rerun also reproduced the
+missing fallback in the predecessor and verified keyboard selection,
+successful retry and focus restoration in the corrected package.
+[Installed guidance evidence](inventory/r5-installed-agent-guidance.json) ·
+[Clipboard rerun evidence](inventory/r5-guide-clipboard-verification.json).
+
+### Same-wheel release qualification
+
+The installed wheel from `036fbe8e` served all 79 frontend assets. The
+fresh frontend replay passed 3,185 tests in 309 files, retaining all
+3,184 cases from the preceding audit and passing the manual clipboard case.
+The pinned comparisons checked 5,338 files, 1,005 UI
+declarations and 27 packaged diagram modules. The seven source files
+changed since the preceding full release audit resolve to MODIFY entries.
+The source audits, installed registry captures, and live REST and MCP
+captures reproduced their recorded checksums.
+
+The live OpenAPI retained all 424 tagged operations. The matrix accounts
+for 34 changes to those contracts and 39 additions. The installation
+registered 464 application routes. Its 48 focused REST tests reproduced
+the previously qualified target receipt dispatch. The MCP listener
+advertised 19 public tools and all eight guides. Each guide returned the
+same content through the resource URI and its authorized tool fallback.
+
+The historical restore returned HTTP 503 on its first Board activation
+and opened both graphs on the next start. A fresh installed run of the
+same wheel restored and verified all 1,789 backup files and opened both
+graphs on its first restored start. The archived startup logs redact
+temporary test credentials. In a separate copy upgrade from version 408
+to 411, SQLite preserved all 1,043 tagged schema objects. The installed
+and restored schemas matched. All runs used disposable stores.
+
+These checks qualify the current package across the four surfaces.
+A03 still requires the four positive REST replays above. A04 and A92
+remain open for the remaining functional comparisons beyond this run.
+[Installed release qualification](inventory/r5-installed-release-qualification.json).
+
+### Cold graph activation after restoring a copy
+
+The historical backup copies reproduced HTTP 503 on the first
+activation of the starter Board in the `036fbe8e` and `d83efa3e` wheels.
+Both responses carried `board_runtime_busy` and `Retry-After: 1`.
+The runtime log reported writer contention first and a busy reader
+probe on the one-second repeat. The original release smoke had
+recorded the status alone.
+
+The installation smoke now follows the Board UI's 1, 2 and 4 second
+retry schedule for this typed response. In a fresh copy on the
+current wheel, the starter Board returned 503, 503 and 200 within the
+same server process. The peer Board returned 200 on its first request.
+Both graph reads and the saved Topic were verified. Nine focused
+checks covered retry limits and failure handling. The complete
+installed smoke passed restart, backup and restored startup.
+
+Four runs with a newly verified backup returned 200 on first activation
+in both Board orders. Holding the actual writer lock in separate
+disposable copies produced the typed 503 in both wheels. Releasing it
+allowed both Board graphs to open. The installed retry client also
+recovered after two typed 503 responses in the controlled run. The
+nine retry contract results reproduced the recorded checksum.
+[Restored graph replay](inventory/r5-restored-graph-activation-replay.json).
+
+### Tagged overview, menus and dialogs
+
+All 84 archived desktop and mobile pairs were matched to the pinned
+renderers for 21 views. They cover the five stages, Board navigation,
+the Header menu, About, Help, Agents, Board settings, Guidelines, Design
+System, Analytics and Knowledge Graph. The RGB replay reproduced every
+recorded pixel count and bounding box. Forty pairs matched pixel for
+pixel.
+
+The inventory now links these captures to 22 declarations. The Global
+Analytics dashboard, Board list and Design System import and export
+controls gained their first tagged screenshots. The Lite capture commit
+is `252d2136`. A02 remains partial across the wider inventory.
+[Overview capture audit](inventory/r5-overview-capture-coverage.json).
+
+### Spec missing-reference gate after restart
+
+The installed tagged and Lite packages exercised the same five Spec
+completion cases. With both Boards set to Blocking, the native preview
+reported `missing_links_open` and the move returned HTTP 409. After
+the edited Board's switch to Advisory persisted through restart, its
+Spec reached Done. The control Board still refused completion.
+Restoring Blocking refused a fresh Spec with the same missing reference.
+
+The diagnostic identified the missing requirement through the
+relational source in both modes. The decision and its declared
+reference survived every move attempt. Each denied move preserved
+the Spec and its history. The successful move added one status
+entry. The disposable fixtures used Advisory for the independent
+delivery evidence gate. This qualifies the missing-link Spec closeout
+path for A16.
+The fresh installations repeated all five decisions per edition. The
+archive includes each REST response and the matching installed package.
+[Spec missing-link replay](inventory/r5-spec-missing-link-policy-restart.json).
+
+### Card missing-reference gate after restart
+
+Both installed editions refused to move a legacy Card from Validation to
+Done while its Board used Blocking and the linked Test Task was missing.
+After restart, the Card on the Board edited to Advisory reached Done and
+saved one execution report and one move event. The control Board still
+refused the move. Restoring Blocking refused a fresh Card with the same
+missing reference.
+
+Both modes preserved the linked ID and reported the missing target from
+the relational source. Four refusals per edition preserved Card state
+and move history. Fixture setup used disposable stores. This covers the
+Card completion path for A16.
+The fresh installations repeated all five decisions per edition and
+confirmed that the successful move retained the execution report.
+[Card missing-link replay](inventory/r5-card-missing-link-policy-restart.json).
+
+### Lineage source paths by keyboard
+
+The installed Community tag reached “Show lineage path” with Tab and
+expanded it with Enter. The preceding Lite wheel looped around the native
+disclosure. The corrected Lite wheel reaches and expands it in both
+viewports, then Tab reaches “Back to graph” without leaving the dialog.
+All three comparison editions exposed seven `precedes` relationships and
+supported keyboard zoom and activation of the selected entity's details
+button. Canvas node selection itself still requires a pointer in the
+tested graph. This was observed in the tag and both Lite packages.
+
+All 37 focused tests passed, and the ten affected files passed all 301
+tests after preserving document order. The complete frontend run passed
+3,183 of 3,186 tests on its first pass. All three cases that exceeded the
+parallel run's five-second limit passed when run serially. Six installed
+browser runs left the five relational source tables unchanged. The
+corrected wheel served all 79 frontend assets and kept the live OpenAPI
+document. A62 remains partial.
+
+Fresh runs on the three installed editions repeated all six browser cases
+without writes to the five fixture tables. The source replay passed the 37
+focused cases and all 301 cases in the ten affected files. In the
+intermediate revision, nine of the ten historical failures reproduced.
+The CardModal case for a pending or failed Card switch passed on both
+replayed revisions. The strict audit also checked the qualified 3,186-case
+suite for the corrected revision.
+[Installed Lineage keyboard replay](inventory/r5-lineage-keyboard-verification.json).
+
+### Release qualification for the corrected Lineage wheel
+
+The wheel from `45e054c1` served 79 frontend assets and registered 464
+application routes. The live OpenAPI comparison retained all 424 pinned
+operations and classified the same 34 wire changes and 39 additions. All
+48 installed receipt tests passed. Authenticated MCP advertised 19 tools
+and returned the same eight guides through the resource URIs and tool
+fallback. Access through an unassigned Board was refused.
+
+The installed command passed initialization, restart and full restore
+without Node on the runtime PATH. Both Board graphs opened on each start.
+The restored upload matched its backup manifest. Upgrading disposable
+SQLite copies through versions 408 to 411 preserved all 1,043 baseline
+schema objects and left each source copy intact.
+
+The fresh full frontend run passed 3,186 cases across 309 files. It
+retained every previously qualified case and passed the new focus
+regression for native disclosures. The stored restore logs redact
+temporary test credentials. A92 remains pending.
+[Release qualification](inventory/r5-lineage-wheel-release-qualification.json).
+
+### Code Investigation attestor policy after restart
+
+The installed `v0.4.3` and Lite Core use cases read the saved attestor
+policy from two disposable Boards after restarting the servers. With
+both memberships removed, the Board using the allowlist rejected the
+investigation request and receipt replays with `actor_not_in_board_allowlist`.
+The Board using `granular_permission` reused both original records.
+Restoring that mode on the edited Board allowed both replays there too.
+Each Board retained exactly one request and one receipt throughout.
+
+The Lite REST transport separately refused the removed agent key on both
+Boards. The tagged REST transport refused it at the agent-kind check.
+This qualifies the saved attestor policy in the native replay path for
+A16. The wider gate acceptance remains partial.
+Fresh installations repeated six native decisions per edition and
+confirmed that the saved request and receipt rows stayed identical.
+[Installed attestor policy replay](inventory/r5-code-attestor-policy-restart.json).
+
+### Task start receipt policy after restart
+
+Both installed editions read the saved 60-second receipt window after
+restarting. The edited Board rejected a Task with an expired receipt.
+The control Board kept its 1,800-second window and allowed its Task to
+start. Restoring the longer window and requiring corroboration rejected
+the edited Board's single-attestation receipt. A 59-second setting was
+rejected and the saved policy stayed intact.
+
+On the edited Board, setting target resolution to `required` allowed
+the Task to start with the persisted resolution even after the receipt
+expired. Both editions recorded one transition per Board. In Lite,
+`pulse_next` agreed with the REST preview on both blocked starts.
+The replay used disposable stores, and A16 remains partial.
+The fresh paired installations reproduced the saved settings, both
+refusals and both successful starts in each edition. The Lite capture
+also records the two matching MCP previews.
+In a current Lite replay, both Specs reached In Progress through the
+native REST lifecycle before the Tasks exercised the target gate.
+Authenticated REST created the investigation receipts and registered
+the target resolutions. SQLite was opened read-only for verification.
+After saving a 60-second limit and restarting, the edited Board refused
+the Task start as expired, while the control Board let its Task start.
+After a second restart, the saved corroborated-trust requirement refused
+the same receipt. REST and MCP agreed on both blockers. Restoring the
+original policy allowed the edited Task to start with the same
+resolution. Each Task recorded exactly one move, and SQLite integrity
+passed on the disposable store.
+[Installed Task receipt policy replay](inventory/r5-card-target-receipt-policy-restart.json).
+
+The current installed editions also issued new receipts for exactly
+60 and 1,800 seconds from the saved Board settings. After restoring
+1,800 seconds and restarting, the short receipt expired at its original
+deadline. Replaying the original submission returned the same expired
+receipt. Code Evidence submission refused it without writing evidence.
+The uninterrupted control and a new receipt for the same Spec and source
+each admitted one evidence record. Both disposable ledgers passed
+SQLite integrity checks.
+[Installed receipt expiry evidence](inventory/r5-board-traceability-mode-verification.json).
+
+### Task execution receipt at completion after restart
+
+The installed tagged and Lite editions retained the saved blocking policy
+after restarting. Both refused to complete the edited Board's Task
+without an execution record. The advisory control Board completed its
+Task with the same missing record. Requiring corroboration also refused
+the edited Task's single-attestor result. Restoring single-attestation
+trust allowed completion with that same record.
+
+Both editions wrote one completion per Board and retained exactly one
+execution record and its audit event on the edited Board. All six Lite
+`pulse_next` decisions matched the REST previews. The tagged edition
+used native MCP to submit the execution record. Lite used the assigned
+agent's REST credential. The replay used disposable stores and leaves A16
+partial for the gate policies outside this run.
+[Installed Task completion replay](inventory/r5-card-execution-policy-restart.json).
+
+### Cognitive readiness at Task completion after restart
+
+Both installed editions completed the Tasks with a future revisit or
+no readiness obligation. An expired revisit blocked under the saved
+blocking policy with the global rollout enabled. The advisory Board
+completed a Task with an expired revisit. After restarting with the
+rollout disabled, the blocking Board completed the same previously
+refused Task and retained its saved policy.
+
+Pending consolidation blocked independently. The public Board setting
+allowed a retry after enabling the consolidation skip, while the expired
+revisit still blocked. The inherited readiness policy remains absent from
+the public settings schema and was seeded only in disposable stores.
+Both editions recorded two refusals and five completions. The cognitive
+ledgers stayed intact, and all seven Lite `pulse_next` decisions matched
+REST. A16 remains partial across the wider gate inventory.
+[Installed cognitive completion replay](inventory/r5-card-cognitive-readiness-restart.json).
+
+### Keyboard selection on the Lineage canvas
+
+The graph uses React Flow selection events to update the existing
+details panel. Tab reaches named nodes, Enter selects the Bug in
+Origin / derivation, and Space selects the Test in Dependencies. The
+installed wheel verified both paths at 1440 and 430 pixels wide, including
+Source paths, all seven `precedes` relationships, keyboard drill-down and
+focus restoration. Navigation issued no domain writes and left the five
+fixture tables unchanged.
+
+Both focused keyboard regressions failed before the fix. All 31 focused
+tests passed afterwards, and all 3,188 frontend tests passed across 309
+files. The packaged diagram comparison retained all 27 modules.
+The wheel served all 79 assets. Its live OpenAPI document and 1,405
+packaged backend members matched the preceding wheel. An authenticated
+session confirmed 19 MCP tools and checked the eight guides through both
+MCP resource URIs and the tool fallback.
+
+The historical browser run recorded four HTTP 503 responses during
+Board graph activation and continued through the existing fallback.
+The fresh run on the same wheel passed both viewport checks without
+console errors and left the five fixture tables unchanged. The strict
+audit reuses the qualified 3,188-case Lineage suite from the threshold
+comparison. The cold activation recovery has its own paired replay.
+A62 remains partial across the wider interface.
+[Lineage node keyboard evidence](inventory/r5-lineage-node-keyboard-verification.json).
+
+### Cold activation of the Lineage fixture
+
+Both installed editions returned four `board_runtime_busy` responses
+with `Retry-After: 1` when opening filesystem copies of the Lineage
+Board. The graph and Topics reads were available during that sequence.
+A Board created through REST reached ready on its first activation in
+each edition, including after restart. After restarting, the copied
+Board was ready on the first attempt in the tag and on the third in Lite.
+
+In the Lite control, the copy still contained only the original Board.
+The retry scheduled 15 seconds after the first activation began
+returned ready at 20.2 seconds. Its graph and Topics remained readable,
+and both copies of the relational fixture retained the same digest.
+The initial four-attempt window can expire before the cold copy is ready.
+
+The fresh replay recreated the canonical Board root in both editions
+and exercised the installed writer lock directly. Each edition
+preserved the root and all five relational tables. After the peer
+Board opened, the tagged copy returned one additional typed 503 and
+then reached ready. The isolated Lite probe scheduled at 15 seconds
+returned ready at 22.725 seconds on the original copied Board.
+
+The latest Lite wheel also passed the installed check from a fresh home
+through restart and full backup restoration. Both Board graphs reopened
+on all three starts. The saved Topic, authenticated MCP read and restored
+upload matched the recorded results. The full backup manifest covered
+1,789 files. A92 remains pending.
+[Installed Board activation replay](inventory/r5-lineage-board-runtime-replay.json).
+
+### Typed frontend REST consumers
+
+The TypeScript compiler checked 418 tagged and 421 Lite frontend modules
+outside the test folders. It linked calls and references to Dashboard API
+declarations. Matching the HTTP method and path template against the
+installed OpenAPI snapshots identified consumers for 260 tagged and
+261 Lite operations. The index links 258 operations used by both
+frontends to their call sites and delegated methods.
+
+The two tagged Agent PATCH operations remain registered. Their six
+tagged UI calls edited permission flags, presets or Board overrides.
+The planned R04 removal of those editors accounts for the change in
+consumers. Three classified Lite routes gained consumers for Board
+progress, Spec progress and amendment coverage confirmation.
+
+One Dashboard API method, `getPreset`, has no matching OpenAPI operation
+or typed caller in either edition.
+
+Outside the Dashboard API, the browser and authenticated clients have
+35 transport call sites that reach 65 registered operations through
+66 source call chains. Both editions have the same chains. Adding
+these clients brings the frontend index to 323 tagged and 324 Lite
+operations. Fourteen of the 15 modules match by Git blob. The
+Guidelines client uses the authorized A1-13 import envelope type and
+retains its transport calls.
+
+The CI check regenerates both sets of bindings from the pinned sources.
+
+The tagged renderer audit follows JSX, registered render slots and
+type-resolved function calls from 51 UI entrypoints. Thirty-six
+entrypoints connect 135 source consumers to 313 registered REST
+operations. The call paths include the Knowledge Graph's Discovery
+intent and selector requests and the permissions request delegated
+through `fetchWithCache`. The 17 consumers without a path in this
+graph account for the other 10 operations and include duplicate
+module-level bindings for already connected operations. The standalone
+portal adapter sets its Board-sharing slot to `null`. The other
+unconnected operations concern Architecture Candidates, saved searches,
+search history, local metrics export, purge and guided help telemetry.
+
+All 65 focused Lite frontend tests passed across Discovery, permissions
+refresh, Board sharing, Architecture Candidates, metrics settings and
+guided help telemetry. These are component and hook tests. The source
+dependency report complements the installed runtime captures.
+[Tagged UI entrypoint REST dependencies](inventory/r5-tagged-ui-rest-entrypoints.json).
+The regeneration now uses OpenAPI served by the current installed Lite wheel.
+All 463 registered Lite operations and 324 operations with frontend consumers
+match the previous inventory. The source locations were refreshed for
+`ScopeProgressPanel`. The audit also matched eight recorded browser saves
+to the inventoried Spec modal and scenario method editor calls, covering
+both editions at desktop and mobile widths. A02 remains partial for the
+other rendered views, domain relationships and gates.
+[Frontend REST consumer bindings](inventory/r5-frontend-rest-consumer-bindings.json).
+
+The audit also links sixteen archived browser requests to the classified
+REST operations and their UI declarations. Each installed edition saved
+two Architecture boundary edits, issued four Card moves for the refused
+and corrected Task reports, and read the investigation receipt twice.
+The Architecture and Card records include the exact browser request
+filters. The receipt check verifies the requested receipt ID and the
+unchanged modal source. The inherited revocation focus gap remains open
+under A62.
+[Architecture editor](inventory/r5-architecture-boundaries-browser-verification.json) ·
+[Task reports](inventory/r5-card-impact-selection-browser-verification.json) ·
+[Receipt dialog](inventory/r5-receipt-revocation-keyboard-verification.json).
+
+The baseline CSVs now carry the same typed bindings in both directions.
+`api_routes.csv` lists the confirmed frontend declaration IDs for 323 of
+424 published operations. `ui_components.csv` lists the dependent REST
+operations for the 152 declarations identified by the compiler. An
+empty list records that the typed scan established no binding. The audit
+checks both columns against the pinned source index and the tagged
+OpenAPI operation IDs. Regeneration preserved the existing inventory
+rows and fields and passed on Python 3.12 and 3.13. Both omitted-binding
+controls were rejected.
+[REST inventory](inventory/api_routes.csv) · [UI inventory](inventory/ui_components.csv).
+
+The REST CSV also links all 425 application registrations to their pinned
+handler declarations and success statuses. OpenAPI provides the statuses
+for 424 published operations. The hidden delivery readiness requeue
+declares 202 on its registration. The eight framework documentation routes
+are listed separately outside OpenAPI. The audit lists source references
+to services, use cases or the unit of work for 397 routes. Those references
+include calls through identified local helpers. It also records literal
+HTTP exception statuses for 221 registrations. Both Python versions rebuilt
+the source index from Git and rejected an omitted success status or
+service reference.
+[REST inventory](inventory/api_routes.csv) · [Pinned handlers](inventory/baseline-rest-handler-bindings.json).
+
+### Current Knowledge Graph source checks
+
+Two Core tests now have passing results on the current test source. They
+verify the Knowledge Graph health instructions for agents and preservation
+of Cypher relevance ordering. The replay recorded both selected tests,
+their Git source blob, the JUnit results and the process exit. This closes
+the two outstanding current-source checks identified in the archive of
+historical replays.
+[Retained Pytest rechecks](inventory/r5-retained-pytest-rechecks.json).
+
+### Independent Ideation and Refinement ambiguity controls
+
+The installed release refused all four moves when scores of 4 exceeded
+both Boards' initial limits of 3. Each Board then disabled a different
+gate. On reopening the server, the disabled gate allowed its move while
+the other gate still refused completion. Each Board then raised only
+its active gate's limit to 4. After the second restart, both remaining
+moves completed.
+
+The same authenticated `pulse_next` requests reported the persisted
+switches, limits and gate decisions. REST recorded six refusals and four
+completions. The run used two disposable Boards. The broader A16
+acceptance remains partial.
+[Installed ambiguity gate evidence](inventory/r5-public-ambiguity-gate-verification.json).
+
+### Task Validation from Global Default through completion
+
+The installed release applied two different Global Default versions to two
+disposable Boards. A later Board edit changed only minimum confidence.
+Creating the second Board with an explicit minimum completeness retained
+the other values from its template. The template history and both Boards'
+original template snapshots remained readable after restart.
+
+REST and authenticated MCP agreed on the resolved Task policies, including
+the Spec's explicit zero thresholds and its `require_task_validation` override.
+The Task using the Spec override completed, as did the Task on the Board
+with validation disabled. The sibling Task still following the first
+Board's required validation was blocked because it had no linked scenario.
+The replay prepared the three parent Spec statuses in disposable SQLite
+and used native REST for each Task move. A16 remains partial across the
+wider gate inventory.
+[Installed Task Validation evidence](inventory/r5-task-validation-thresholds-verification.json).
+
+### REST dependencies by frontend declaration
+
+The TypeScript replay linked each matched transport call or reference to
+its enclosing UI declaration or module record. The index covers 152 tagged
+declarations and 153 Lite declarations and ties the tagged entries to the
+pinned UI inventory.
+
+Three declarations have different operation sets. The removal of the Agent
+permission and preset editors accounts for the modal's two PATCH calls and
+its preset list call. The Card detail gained the amendment coverage
+confirmation operation. The Lite progress panel calls the Board and Spec
+scope-progress endpoints. The other declaration-level operation sets
+matched. These bindings describe source usage. A02 remains partial across
+the wider inventory.
+[Frontend declaration and REST operation bindings](inventory/r5-frontend-rest-consumer-bindings.json).
+
+### Pinned gate and Board Settings source references
+
+The source audit resolved 175 declaration-level references and 36
+module-level references for the 61 normalized gate contracts. It tied 43
+gate candidates directly to those contracts and identified test declarations
+where the references name a specific test.
+
+All 58 typed Board Settings rows now point to their exact tagged Python
+field. A fresh scan of both pinned trees reproduced 1,813 service mentions
+and 2,781 test mentions for the 52 fields covered by the original lexical
+lookup. The six nested Analytics and Flow Health fields were located through
+their schema paths. Lexical mentions record source locations. Runtime gate
+outcomes need their own evidence. A02 remains partial across the wider
+inventory.
+[Gate and Board Settings source references](inventory/r5-gate-source-references.json).
+
+### Task Validation threshold labels
+
+The shared Board Settings form now associates the three visible Task
+Validation labels with their numeric inputs. All three focused regressions
+failed before the fix. The Board Settings and Global Default suites passed
+all 87 tests after it.
+
+Chromium found Min Confidence, Min Completeness and Max Drift by their
+accessible names in both panels on the installed wheel. The Board saved
+Min Confidence after a keyboard edit. Global Default saved Max Drift in
+a new template version. Native REST confirmed both values in the
+disposable store. A62 remains partial across the wider interface.
+[Installed Task Validation form evidence](inventory/r5-task-threshold-labels-verification.json).
+
+The same wheel passed installation, restart, SQLite backup and full-home
+restore. The restored server reopened both Board graphs, returned the
+saved Topic, passed authenticated MCP reads, and recovered an upload
+matching the 1,789-file manifest. The first installation run timed out
+creating a disposable Board while the frontend suite was running. The
+isolated replay passed the same steps within the original limits.
+
+The frontend suite retained all 3,188 prior cases and added the three
+threshold tests across the same 309 files. Two cases that exceeded five
+seconds in the full run passed an exact isolated recheck with the same
+limit. This brings the verified total to 3,191.
+[Full frontend and installed recovery evidence](inventory/r5-task-threshold-labels-verification.json).
+
+### Generated frontend file-authority review
+
+The current wheel's embedded frontend matched all 80 files in the
+reviewed Git tree. The installed server returned the expected bytes
+for all 79 public frontend assets, including the entrypoint after
+runtime configuration injection.
+
+Thirty content-addressed filenames have replacements with the same
+logical chunk name. The HTML entrypoint and distribution manifest
+changed at their existing paths. These observations refresh all 32
+generated file reviews. The Python declaration audit still reports no
+unreviewed KEEP changes. A04 remains partial for its wider scope.
+[Current generated frontend review](inventory/r5-current-generated-frontend-review.json).
+
+The CI source comparison refreshed the Board Settings form blob and
+reproduced the same 1,005 KEEP declarations and 12 module signatures.
+The diagram comparison kept all 27 tagged module bodies after
+resolving generated import paths. The installed asset probe matched
+their current response hashes. The inventory now checks both reports
+against the current source and packaged frontend tree.
+[UI declaration source comparison](inventory/r5-ui-declaration-source-evidence.json)
+and [installed diagram resources](inventory/r5-packaged-diagram-resources.json).
+
+### Product file authority
+
+The current frontend, Core and Lite source trees contain 2,277 tracked
+files. Of these, 2,106 resolve to tagged destinations, 91 have explicit
+addition rows, and 80 belong to the reviewed generated frontend tree.
+The matrix now includes the 47 previously unlisted additions, including
+the embedded Mermaid build inputs, native REST destinations, migration
+fingerprints, and the eight operational MCP documents and their manifest.
+The source check binds each addition to its current Git blob and the
+commit that introduced its path. A02 and A04 remain partial across their
+wider scopes.
+[Product file authority inventory](inventory/r5-product-file-authority.json).
+
+### Pinned paths missing after a modification
+
+The CI file audit now requires a matching disappearance review when a
+pinned path classified as `MODIFY` is missing. The review binds the
+original blob and mode, the destination, the matrix authority and the
+observed absence. Generated frontend replacements also bind the current
+distribution tree.
+
+A synthetic commit based on `6940c29a` omitted only `Dockerfile`, using
+a temporary Git index. The previous check exited 0. The corrected check
+exited 1 and identified `Dockerfile`. The actual branch passed the
+comparison of 5,338 pinned files. Its 30 missing paths all have reviews
+for regenerated frontend chunks within the 167 verified file reviews.
+A04 and A92 still require the remaining behavioral evidence.
+[CI file audit](scripts/verify_lite_file_delta.py).
+
+### Exact gate test results on the current source
+
+The direct test declarations cited by 29 of the 61 gate contracts resolve
+to 41 Pytest selectors. The source replay at `6926e273` passed 69 Core
+cases and one Community case, including the collected parameter variants.
+The replay ran each suite with separate temporary database and graph
+paths. The coverage index binds the exact selectors, their tested Git
+blobs and the two terminal JUnit reports to the applicable gate rows.
+
+The other 32 rows have module-level references or separately linked
+evidence. This replay measures source tests. The broader behavioral
+coverage in A02 and A03 and the Board policy verification in A16 remain
+partial. [Gate test results](inventory/r5-gate-test-execution.json).
+
+### Exact cases for the 14 Spec planning gates
+
+The Spec planning rows now cite the six test declarations in the pinned
+Core and Community trees. On Lite source `c0cd58c1`, the expanded replay
+passed 180 cases across 47 selectors. Of these, 110 cases map to the 14
+planning gates. Each shared parameterized test assigns its cases to the
+gate the assertion exercises.
+
+The fixtures check native readiness and promotion through REST and MCP,
+rollback on rejected promotions, requirement links and Code Evidence
+integrity. Separate Architecture cases exercise a missing resource, an
+explicitly inapplicable resource and a disabled Board policy. Mockup
+coverage has its own cases. The Community replay used the existing
+wheel's version metadata to satisfy the composition check while loading
+the branch source. Each suite used disposable stores.
+
+The matrix now has exact test declarations for 43 of 61 gate contracts.
+The remaining 18 SDLC rows still cite test modules. The release-wide
+behavioral and Board policy criteria remain partial.
+[Per-gate cases](inventory/r5-gate-test-execution.json).
+
+### Exact cases for all SDLC transition gates
+
+All 18 SDLC gate rows now cite test declarations from the pinned Core
+tree. The cases exercise specific conditions such as cancellation
+reason, a pending prerequisite on resume, access to the legacy return
+path, rejected rework authority, validation, scenario evidence and the
+edition change when content is unlocked. The tests use isolated stores.
+
+The new Core replay passed 140 cases. The inventory also verifies the
+69 passing Community cases from the previous replay. Their selectors,
+product and test files, and dependency configuration are identical at
+the cited commits. The inventory rejects reused results when those
+inputs differ.
+
+All 61 normalized gates now have direct passing evidence across 71
+Pytest selectors and 209 cases. This qualifies the mapped assertions.
+The broader A02, A03 and A16 requirements still include complete
+behavioral coverage and persisted policy decisions. [Gate results](inventory/r5-gate-test-execution.json).
+
+### Parallel overlap after pausing the active Task
+
+The installed wheel evaluated a single high target overlap after four
+restarts. With the peer in progress, `off` and `warn` allowed the
+transition preview. `block_parallel` returned
+`implementation_overlap_blocking` in both REST and MCP and preserved
+the subject in Not Started.
+
+The REST move paused the peer. After another restart, the same saved
+`block_parallel` policy and overlap remained visible. The public MCP
+transition moved the subject to In Progress, and REST confirmed both
+stored states. Policy edits sent the full Code Traceability object
+used by Board Settings. The replay used a disposable store and a
+control Board that kept its settings. The archived rerun includes five
+completed server processes and four matching policy decisions. A16
+remains partial.
+[Installed overlap evidence](inventory/r5-card-overlap-policy-restart.json).
+
+### Archived Board gate replays
+
+The strict A16 verifier passed for the current evidence. It reconciled 63
+gate contracts and 58 persisted Board Settings paths. The installed
+replays also verified Task Validation switches and defaults, independent
+ambiguity controls, and scenario evidence and linking policies after
+restart. Both editions also replayed five Bug Learning policy decisions,
+including three after restart. The two installed Design System replays
+reproduced nine matching decisions per edition, including six after
+restart, while retaining the pinned revision and advisory audit.
+A16 remains partial pending behavioral coverage across the full gate
+inventory.
+
+### Investigation receipt revocation focus
+
+Installed Community `v0.4.3` and Lite both kept Tab within the receipt
+dialog and returned focus to View resolution receipt on Escape. The
+receipt remained visible at 1,440 × 900 and 390 × 844, with two successful
+reads in each edition. The copies retained the original receipt row and
+zero revocations after keyboard navigation.
+
+Both packages transferred focus to the document body on opening the
+revocation form and again on cancelling it. The receipt dialog file
+matches the tagged Git blob and remains KEEP. A62 records this inherited
+issue as `UNDECIDED_BLOCKING`. The proposed scope is focus on the reason
+field when opening the form and focus on Revoke receipt after cancellation.
+[Paired results](inventory/r5-receipt-revocation-keyboard-verification.json).
+
+### Unified runtime lock and release smoke status
+
+Offline locked exports retained all seven Core runtime packages and all
+145 Community runtime packages at the same versions, platform markers
+and distribution hashes. The Lite export adds MiniRacer for architectural
+Mermaid. JSON Schema was already present in the tagged runtime export
+and now has an explicit manifest declaration.
+
+The release smoke's summary pipeline used the runner's implicit shell.
+A local replay of the exact step returned 0 when the simulated smoke
+returned 23. With explicit Bash the pipeline still wrote the summary,
+returned 23 on failure and returned 0 on success. The publishing step
+follows this required check. The replay used local shell processes.
+[GitHub Actions shell behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell).
+
+The per-file audit binds both pinned manifests, both locks and the
+release workflow to their reviewed Git blobs. A04 still needs the
+wider semantic delta review.
+[Release configuration evidence](inventory/r5-release-config-verification.json).
+
+### Compose data isolation and installed wheel restart
+
+Compose 5.1.4 resolved the local and PyPI configurations from the pinned
+Community tag and the Lite branch using the same project name. Both Lite
+profiles mount `r5-isolation_pulse-lite-data` at `/data`, distinct from the
+Community volume `r5-isolation_okto-pulse-data`. They publish ports 8100
+and 8101 on host loopback. The Lite PyPI profile uses `0.4.3` for both the
+image tag and package build argument. Setting `PULSE_LITE_VERSION` to
+`0.4.3.post1` updated both values together.
+
+The qualified wheel started twice on the host with `DATA_DIR` and
+`KG_BASE_DIR` pointing to the same disposable directory. The fresh replay
+reached API health in 78.83 and 25.65 seconds. The SPA returned HTTP 200,
+the terms flag required acceptance, and both stops exited cleanly. The
+ownership marker and 172-table schema matched across restarts, and SQLite
+reported `quick_check=ok` twice. The archived boot logs redact temporary
+test credentials. An instrumented `build.sh` run proceeded to
+the wheel only after frontend verification passed. A simulated frontend
+verification failure exited with status 27 before the wheel step.
+
+The Compose CLI resolved all five profiles without the daemon. After
+mapping the isolated build contexts back to the recorded paths, the five
+configurations and both build traces reproduced the historical checksums.
+The installed wheel replay used host loopback and stub embeddings. The
+earlier live-container checks remain recorded separately.
+Five exact Git file reviews and the replay artifacts are linked under A04.
+See [Compose isolation replay](inventory/r5-compose-isolation-verification.json)
+and [live container verification](inventory/r5-docker-runtime-verification.json).
+
+### Pinned SPA routes and SDLC entry points
+
+The TypeScript source audit followed the root render and named imports to
+the component exports for `/`, `/analytics`, `/kg-health` and
+`/cognitive-action-center`. It matched the three overlays' visibility
+conditions and `popstate` handlers, the initial Stories tab, and the labels,
+order and rendered panels of all five SDLC tabs against Community v0.4.3.
+The inventory now includes the actual entry points on 18 module and
+export rows with stable identities. A rebuild from the tagged frontend
+reproduced all 3,762 UI declaration identities.
+
+The CI declaration audit checks these bindings. It rejected synthetic
+commits that renamed the Analytics route, hid KG Health behind a false
+condition or changed the Stories label.
+This adds source-level evidence for A02. Browser coverage of contextual
+links and keyboard navigation remains open.
+[Navigation inventory](inventory/r5-ui-navigation-inventory.json).
+
+### Installed browser navigation and Action Center close
+
+Chrome rendered the four direct URLs from both installed editions at
+1440 × 900 and 390 × 844. Enter activated all five SDLC panels, with Stories
+selected initially. Tab reached Analytics and KG Health in the Header menu.
+Browser Back and Forward restored the matching overlay, including the
+transition from KG Health into the Cognitive Action Center. Eight direct
+HTTP checks returned the SPA document. Both disposable SQLite stores
+passed integrity checks with the same board identities and domain counts
+after shutdown. The browser recorded no API 5xx responses.
+
+The tagged Header menu trigger has no accessible name. The initial
+name-based lookup timed out on the tag, and its rerun used the visible
+menu icon to locate the trigger before exercising the same keys.
+
+Closing the Action Center through its own close control after opening it
+from KG Health changed the URL to `/` while KG Health remained visible.
+Both editions behaved this way at both viewport sizes. The route entry,
+closing and `popstate` handler source blocks are identical. The finding
+remains `UNDECIDED_BLOCKING` for a change to the inherited route behavior.
+This replay adds evidence for A02, A03 and A62.
+[Installed navigation evidence](inventory/r5-installed-navigation-verification.json).
+
+### Task Validation switch and completion after restart
+
+The installed wheel reopened the same disposable Board after its Task
+Validation requirement was switched off and again after it was restored.
+The REST Card response returned the saved requirement as its effective
+validation policy.
+When enabled, native REST and `pulse_next` reported the same completion
+gate, with missing scenarios blocking and validation progress `unknown`.
+REST and public MCP each returned `scope_progress_incomplete` and preserved
+the Task. An independent control Board kept the requirement enabled.
+
+With the requirement disabled, the gate was skipped and the missing
+scenario blocker was absent. The previously refused Task completed via
+`pulse_transition`, and a second Task completed through native REST.
+Reenabling the requirement blocked an unfinished Task after restart and
+preserved both completed Tasks. The setup used an isolated store and
+prepared the parent Spec lifecycle before the transition tests. This adds
+evidence for A16, A17, A82 and A83.
+[Task Validation switch evidence](inventory/r5-task-validation-switch-restart.json).
+
+### Analytics source and transport review
+
+The audit compared 45 inherited Analytics files with the pinned tags.
+Twenty-six were byte-identical and fourteen had only the recorded
+namespace relocation. The five other changes now have exact Git reviews.
+The frontend changes wrap and label the existing date controls, and
+load recorded scope progress from Delivery Intelligence on demand.
+
+All 31 tagged bindings in the Analytics router remain. Its added
+Board metrics route returned all 11 native projections on the installed
+wheel. Requests without a valid agent key returned 401. Unassigned and
+missing Boards returned the same 404. Inclusive calendar dates and
+exclusive UTC timestamps produced the expected Task counts. The existing
+operator and agent coverage routes agreed on the seeded obligation states.
+The ordinary requirement and the unavailable Decision retained their
+tagged fields. The earlier verified Decision replay still matches the
+current serializer and router source bytes.
+
+All 114 Analytics and scope-progress frontend tests passed. The CI file
+audit now rejects an Analytics source delta without an exact file review.
+This adds A04 evidence for the scoped Analytics changes.
+[Analytics source and transport evidence](inventory/r5-analytics-file-review.json).
+
+### Installed SQLite copy upgrades from format 405
+
+The public `storage upgrade-copy` command ran the six supported Lite
+migrations from format 405 through 411. The Community 0.4.3 wheels ran
+the three inherited steps through 408. Both editions used disposable
+copies of a populated fixture built from the pinned format 405 schema.
+Each output passed SQLite integrity and foreign key checks. The Board,
+completed Spec, Task and settings rows matched the fixture, including
+the Spec version, Unicode text and a Task detail containing a NUL byte.
+
+The paired schemas and schema deltas matched through format 408. The
+receipt hashes for `global_discovery_source_revision` varied from format
+406 onward because the 405 conversion generated a nonce and timestamp
+in each run. All other retained table fingerprints matched. The three
+Lite steps added 15 schema objects and preserved all 1,043 format 408
+definitions. The CLI dispatch and exact files are linked to the recorded
+versions, schema objects and receipts.
+
+Both editions refused an occupied output, the source as output and an
+already-current input format. The input copies and the occupied file
+kept their checksums. This adds migration evidence to A02, A04, A40, A66
+and A92. [Installed migration chain](inventory/r5-installed-storage-migration-chain.json).
+
+### Tagged frontend inventory regeneration in CI
+
+The inventory replay extracted the Community 0.4.3 frontend from its
+pinned Git tree and verified the source bytes before parsing with the
+locked TypeScript toolchain. It reproduced 772 modules, 3,762 UI rows,
+2,614 test declarations and 302 REST call sites. It also matched both
+API reference maps, including the transitive references for 725 modules.
+
+The comparison rejected a missing Analytics declaration, a changed REST
+call and an omitted API-reference module. The repository workflow now
+runs this check after building with the locked dependencies, before the
+existing source, resource and frontend tests. The check produced identical
+reports under Python 3.12 and 3.13. A local shell replay confirmed that an
+inventory error stops the step before the later tests. This adds inventory
+evidence for A02 and A68.
+[Tagged frontend replay evidence](inventory/r5-tagged-frontend-inventory-replay.json).
+
+### Architecture classification at first Spec start
+
+The Gate Matrix now lists the Core 0.4.3 classification requirement for
+starting a validated Spec. The pinned Core test passed against the
+installed Lite wheel and verified the gate code, affected IDs, remediation
+and unchanged Spec state. Two REST cases covered three and 31 pending
+classifications, including blockers beyond the first page. REST refused
+the transition with a pending classification or a negative assessment,
+then accepted the same Spec after classification and a fresh passing
+assessment. Existing Cards kept their stored state.
+
+The replay passed 141 Core and 71 REST test variants across 73 selectors
+linked to 62 gate contracts. The Core fixture used the installed Community
+package to compose the full schema in a disposable store. The tests used
+the existing wheel and disposable stores. This adds evidence for A02, A03,
+A04, A68 and A81.
+[First-start verification](inventory/r5-architecture-first-start-gate-verification.json).
+
+### Scenario evidence and Test Card limits after restart
+
+The installed tagged and Lite packages returned identical results for eight
+REST decisions on two disposable Boards. After restart, the edited Board
+kept its limit of one scenario, refused a second link without changing the
+Spec or Card, and preserved existing links. The control Board kept its
+limit of three and accepted the same two-scenario link pattern. After
+restoring the limit and restarting again, the edited Board also accepted
+the link and returned it from both records.
+
+The saved evidence bypass allowed a plain scenario status write and
+recorded one audit event with zero verification acceptances. A scenario
+with a declared verification method still required authenticated evidence.
+Restoring the setting blocked a fresh evidence-free write after restart
+and preserved the earlier status. REST created all fixtures, and the final
+SQLite audit used read-only access. This adds evidence for A03, A16, A68,
+A82, A83 and A92.
+[Paired scenario policy evidence](inventory/r5-scenario-board-policies-restart.json).
+
+### Preservation audit for the current installed wheel
+
+The wheel built from `c8bc8195` served all 79 frontend files listed in its
+manifest. The rendered entry point included the expected runtime config
+script. All 3,191 frontend cases were accounted for, including the two
+passing reruns of the timed-out cases.
+
+The served REST schema retained all 424 tagged operations. The complete
+wire diff matched the prior review of 34 changes and 39 additions. The
+installed router registered 464 operations. The audit resolved all 290
+pinned MCP tool mappings. All 19 public tool schemas matched their
+committed contracts. The eight resources returned the packaged content
+through both authenticated paths, with an unassigned Board refused.
+
+The same wheel passed the disposable SQLite copy migration with every
+one of the 1,043 tagged format 408 objects preserved and 15 objects added.
+Its full backup and restore checked the manifest for 1,789 files. The
+live and registry captures reproduced their recorded checksums. In
+separate negative tests, the verifier rejected a removed REST operation
+and a changed advertised MCP schema. A92 remains pending for the wider
+behavioral preservation review. The four inherited REST failures remain
+recorded separately for A03 and A04.
+[Current installed preservation audit](inventory/r5-current-installed-preservation-audit.json).
+
+### Recheck of tests with older passing source observations
+
+The retained index identified 52 pinned declarations whose passing runs
+used earlier versions of the test files. Replaying the current Git archive
+passed 52 KG Health cases, 12 Code Traceability REST cases and one Spec
+Q&A case. The original Q&A selector no longer collects. Its passing result
+uses the replacement already authorized by M03 and R02. It exercises a
+saved Board flag and verifies both actor attributions on the answer.
+
+The other 51 declarations now have matching current-source results. The
+audit preserved superseded observations and checked each new selector and
+collected variant against its JUnit result. The replay used an isolated
+checkout and disposable test stores. This resolves the older-source
+observation gap and adds evidence for A03, A68 and A92.
+[Current test source recheck](inventory/r5-current-test-blob-recheck.json).
+
+### Physical SQLite objects in the change matrix
+
+Each physical object now has a stable matrix ID, its owning table and a
+digest of its SQL definition. The 168 tables, 300 indexes and 575 triggers
+from tagged format 408 are `KEEP`. The 15 additions are `MODIFY` rows
+with authority from their reviewed copy upgrade to formats 409–411.
+
+The audit read eight disposable database artifacts without opening a
+writer. Every tagged definition matched in the Community copy, the Lite
+migration chain, the initialized store, the manifest-verified backup and
+the restored store. All eight passed SQLite integrity and foreign key
+checks. The audit compared the SQL for each addition at its first format
+and in every later capture. This adds physical storage evidence for A02,
+A03, A04 and A92.
+[SQLite object inventory](inventory/sqlite_schema_objects.csv) ·
+[Read-only replay](inventory/r5-sqlite-schema-object-inventory.json).
+
+### Physical Grafx objects in the change matrix
+
+The Grafx inventory classifies 123 tagged objects as `KEEP`. The Board
+catalog has 12 node tables, 85 relationship tables and 11 embedding
+spaces. Global Discovery has four node tables, seven relationship tables
+and four embedding spaces. Each row includes its full catalog definition,
+including column types and the directed endpoints of relationship tables.
+The four `precedes` combinations between Entity and Bug are listed
+individually.
+
+Eleven catalogs matched the locked physical definitions and logical
+recovery schema fingerprints across the tagged, initialized, served and
+restored homes. Two Global Discovery copies needed a checkpoint before
+read-only inspection. Both checkpoints used temporary copies. This adds
+graph storage evidence for A02, A03, A04, A87 and A92.
+[Grafx object inventory](inventory/grafx_schema_objects.csv) ·
+[Installed catalog replay](inventory/r5-grafx-schema-object-inventory.json).
+
+### Spec completion test coverage and unfinished Tasks
+
+The SDLC matrix now records the Board's `skip_test_coverage_global` and
+the Spec's `skip_test_coverage` on the In Progress to Done gate. The
+matrix binds both typed `spec_completion` errors to the original Core
+method. Its syntax matches the current method after package relocation.
+
+Both installed editions returned the same six decisions. A saved Spec
+override and a saved Board bypass each allowed closeout with the test
+scenario coverage missing. An unfinished required Task still returned
+`cards_incomplete` in the Board with the bypass. The control Board kept
+returning `coverage_incomplete`. Restoring the Board setting reactivated
+that refusal after the next restart and preserved the previously completed
+Spec. Each refusal preserved the Spec and its status history.
+
+The replay used disposable fixtures and the native subject seal. A new
+run of the pinned packages repeated all six decisions in each edition.
+The REST captures and clean shutdowns from all three starts are archived.
+This adds evidence for A02, A16 and A92.
+[Installed Spec coverage replay](inventory/r5-spec-completion-coverage-restart.json).
+
+### Current source for prior Python declaration reviews
+
+The source audit reconciles all 69 declarations from the boundary,
+lifecycle and resource authority reviews with the current Git tree.
+Sixty-four keep their reviewed syntax. Four later deltas match the
+reviewed Refinement admission in Review, and one matches the reviewed
+current-read check when recovering a Spec Validation receipt. The source
+and matrix authority are now checked for every declaration in this set.
+
+On the installed wheel, 21 Core and 19 Community regression cases passed.
+The cases covered validation lifecycle and semantic policy, REST receipt
+recovery, and read access on the Lite retry. The replay used disposable
+test stores and test files extracted from Git. This adds evidence for A04
+and A92.
+[Current declaration review](inventory/r5-current-declaration-review-reconciliation.json).
+
+### Keyboard focus during scope progress pagination
+
+The progress panel now focuses its heading when the user moves to the
+next or first page. The heading stays available while the page loads.
+In the browser, Enter moved through 25, 1 and 25 Specs on the installed
+wheel. After each transition, Tab reached Refresh progress.
+
+The fresh Vitest and Playwright runs reproduced these observations. All
+333 Code Traceability tests passed. The installed wheel served all
+79 frontend assets from its manifest and retained 1,409 identical
+non-frontend members from the previous wheel, including package metadata.
+The browser used a disposable Board with 26 Specs.
+[Pagination replay](inventory/r5-scope-progress-pagination-keyboard.json).
+
+### Requirement Lint after a new Spec edition
+
+The tagged installation and the current Lite wheel matched ten gate
+decisions after two restarts in each edition. The native predicate still
+requires a receipt for the current Spec edition when the Board requires
+Spec Validation. Both accepted a submission containing one advisory
+finding and retained the result after restart. After reopening the Spec,
+the previous receipt remained readable in history and the new edition was blocked.
+Submitting the old fence returned HTTP 409. Submitting against the new
+edition recorded a separate receipt and passed the gate.
+
+The Board's Off setting persisted across the second restart. Restoring
+the setting made the new edition require its own receipt again. The
+control Board stayed Off. The tag admitted submissions in Approved.
+Lite admitted them in Review and named the Board policy when the gate
+was Off. All fixture writes used REST in disposable stores.
+[Requirement Lint replay](inventory/r5-requirement-lint-edition-restart.json).
+
+### REST admission for Requirement Lint
+
+The matrix records the M04 admission change on the two preflight routes
+and the two submission routes. The installed tag refused both operations
+in Review, and Lite admitted them in Review. Both editions still refused
+Draft. The Lite preflight also remained available in Approved.
+
+The native and alias preflights returned identical bodies within each
+edition. Submitting through the native route and retrying the same request
+through the alias returned the same receipt. The two GET schemas matched
+the tag. The existing POST schema delta covers the optional evaluated-rule
+count under M02/K17. The lifecycle change is recorded separately.
+[Installed REST admission replay](inventory/r5-requirement-lint-rest-admission.json).
+
+### Spec validation cycle in Review
+
+Four paired reads of Specs in Review returned Not Started with no
+actions in the tag and Pending with the native lint and Checklist
+actions in Lite. In the six other cases, the two editions returned
+the same cycle state and actions from their eligible stages. Once a
+current lint receipt was recorded, the lint action left the list.
+Each read preserved the stored Spec.
+
+The retained REST route records the M04 change to eligible stages.
+Its request and response schemas match the tag.
+[Spec validation cycle evidence](inventory/r5-spec-validation-cycle-review-projection.json).
+
+### Navigation extractor evidence
+
+The TypeScript replay matched the tagged SPA route and SDLC tab
+bindings. It checked 1,005 declarations and 12 whole-module signatures
+across 88 changed frontend files. The result is linked to the
+navigation extractor in the preservation inventory.
+[Navigation extractor replay](inventory/r5-ui-navigation-extractor-replay.json).
+
+### Source bindings for gate candidates
+
+All 1,166 gate candidates resolve to functions in the tagged source.
+The inventory records the matched name terms, enclosing classes and
+direct declaration bindings. It links 44 candidates to normalized
+gate contracts, 30 to REST handlers and 13 to MCP tools. MCP bindings
+account for decorated functions whose catalog source starts at the decorator.
+
+The 1,079 candidates without a direct binding remain available for
+semantic review under A02. This census records source declarations.
+The existing gate tests provide runtime evidence.
+[Gate candidate bindings](inventory/r5-gate-candidate-bindings.json).
+
+### Code Evidence receipt content and Requirement Lint enforcement
+
+The gate matrix now records the native receipt-content admission check
+for Code Evidence writes, replays and supersession. The Board's
+`metadata_only` policy rejects submitted excerpts. Under `safe_excerpt`,
+the receipt must carry the safe-excerpt capability when the submission
+includes an excerpt. The pinned test checks that refusals preserve stored
+evidence, and the Board policy replay checks that the saved mode survives
+a restart.
+
+The Core gate suite passed all 142 cases against the installed wheel.
+The inventory also binds the existing Requirement Lint contract to its
+native enforcement method and the planning service that delegates to it.
+[Operational gate source evidence](inventory/r5-operational-gate-verification.json)
+and [exact gate test evidence](inventory/r5-gate-test-execution.json).
+
+### Board settings used by Requirement Lint
+
+The matrix lists `require_spec_validation` as the Board policy for the
+Requirement Lint gate. `lint_languages` remains a typed Board preference.
+On both installed editions, the language selection survived restart
+and both preflight routes returned the same result throughout. Toggling
+Spec Validation changed the gate from Blocked to Off and back to Blocked.
+The preference and the Spec kept their stored values during those changes.
+
+Of the 45 typed Board fields linked to gate contracts, two lack literal
+mentions in the service source outside the settings schema. The tagged
+and current ambiguity resolver construct the Refinement gate switch and
+limit keys from the subject type. The installed ambiguity replay verifies
+both controls independently.
+The fresh Board controls replay verified 31 HTTP responses in each edition
+and archived the exact outcomes and both process shutdowns.
+[Board controls replay](inventory/r5-requirement-lint-board-controls.json).
+
+### Receipt policies on cited Refinement evidence
+
+Three disposable Boards each accepted an investigation receipt and
+cited its Code Evidence in a Refinement. After two restarts, each
+Board still enforced its saved restriction. REST and public MCP
+agreed on the refusal for an expired receipt, insufficient trust, or
+a worktree receipt under a committed-snapshot requirement.
+
+The refused moves preserved all three Refinements in Review at their
+original versions. Restoring each Board policy allowed the same
+evidence to pass, and REST persisted all three completions. The
+control Board retained its settings. The receipt predicates match
+the pinned Core after namespace relocation.
+The fresh installation reproduced all three refusals and successful
+completions. The evidence includes both restarts and clean shutdowns.
+[Refinement receipt policy replay](inventory/r5-refinement-receipt-policy-restart.json).
+
+### Receipt content and enforcement mode in Refinement
+
+Two Refinements cited receipts admitted under `metadata_only`.
+Switching their Boards to `safe_excerpt` in `blocking` mode caused
+REST and public MCP to refuse completion because the receipts lacked
+that capability. After two restarts, restoring `metadata_only`
+allowed the native REST move. The other Board kept `safe_excerpt`
+and used its saved `advisory` mode to complete through MCP.
+Both completed with the original evidence citations. The API returned
+HTTP 422 for an authored `off` mode and preserved the saved policy.
+
+This evidence and the earlier attestation and receipt-policy replays
+cover the six Board settings listed for the Refinement evidence gate.
+The fresh installation reproduced the REST and MCP completion paths.
+[Refinement receipt mode replay](inventory/r5-refinement-receipt-mode-restart.json).
+
+### Spec Code Evidence disposition after restart
+
+Three disposable Specs inherited one pending Evidence item each and
+initially could not move from Draft to Review. The installed replay edited
+two Boards and reopened the same store. Blocking still refused both REST
+and MCP writes on the first Board. Advisory let the second Spec move to
+Review through MCP and retained the pending item as a nonblocking
+diagnostic. The third Board's saved coverage bypass allowed the REST move.
+
+The independent planning coverage check stayed blocking under Advisory
+and switched off with the coverage bypass. All three projections retained
+their original pending item with zero disposition coverage. The pinned
+Core and Lite use the same disposition and blocker predicates.
+The fresh installation reproduced all three decisions across two
+restarts. All 48 selected source tests passed.
+[Installed Spec disposition replay](inventory/r5-spec-disposition-policy-restart.json).
+
+### Resource Gate source review
+
+The three pinned Resource Gate modules match the Lite source after package
+relocation. The review assigns a role to each of their 105 candidate
+declarations, including 94 without a direct contract or route reference.
+The roles cover Board policy, completion and coverage checks, architecture
+enforcement, lineage, persisted not-applicable markers, read projections,
+and REST integration.
+
+All 43 Core and 21 Community tests passed on the R5 source. The suites
+cover completion refusals, inherited resource state, auto-propagation,
+metadata-only reads and public Spec planning. A02 remains partial across
+the wider candidate inventory.
+[Resource Gate declarations and test results](inventory/r5-resource-gate-candidate-review.json).
+
+### Delivery Readiness source review
+
+The review assigns roles to 98 pinned declarations in the Delivery
+Readiness models, ports, services, cursor, relational reader and store.
+Five modules match directly after package relocation. In the other two,
+the six changed declarations and supporting imports implement the
+approved REST action rendering and local operator authorization changes.
+The remaining source in both modules matches the tags.
+
+All 97 Core and 157 Community regression tests passed. The suites cover
+response budgets and paging, authorization, cursor binding, generation
+integrity, worker processing, cleanup, and retry actions. A02 remains
+partial across the wider inventory.
+[Delivery Readiness declarations and test results](inventory/r5-delivery-readiness-candidate-review.json).
+
+### Gate caller and interface inventory
+
+The pinned source adds evidence for 185 candidates outside the existing
+direct bindings and module reviews. Ninety-four have a recorded call path
+from a normalized gate, a registered REST handler or a tagged MCP tool.
+Each step records its declaration and calling line. The other 91 are
+80 protocol method declarations and 11 Pydantic validators identified
+from their class bases and decorators.
+
+The call paths cover statically named calls and resolvable imports in the
+two tagged trees. They provide source evidence for A02. Seven hundred
+candidates still lack a direct binding or a source role in these reviews.
+[Gate caller and interface evidence](inventory/r5-gate-candidate-call-paths.json).
+
+### Conformance tooling and adapter declarations
+
+The source review classifies 147 additional declarations in 45 modules.
+It links 33 methods to the corresponding tagged port declarations.
+After package relocation, 122 declarations match the tags and 23
+differences link to existing matrix authority and prior evidence.
+
+The two consolidated Graph Runtime Surface Gate helpers map to
+`_core_root` and `_scan_targets` under M01/R07. Both replacements are
+called by the gate, and the scanner still emits the original path labels.
+All 148 focused tests passed, including the two graph scan cases. This
+leaves 553 candidates outside the direct bindings and source reviews.
+[Conformance and adapter evidence](inventory/r5-governance-gate-candidate-review.json).
+
+### Spec validation declaration review
+
+This review classifies 108 declarations across 22 Spec validation,
+Checklist and quality assessment modules. After package relocation,
+103 declarations match the tags. The five changed declarations match
+their matrix authority. The shared Spec check body keeps the original
+predicates and arguments, with a static method replacing the receiver.
+
+The two modules with changed declarations have the same Git blobs as the
+installed replay of the Review projection. All 212 Core and 206
+Community tests passed, covering edition fences, persisted results,
+promotion, and visibility. Five
+permission cases agreed in the checkout and the installed wheel,
+including callable permissions and denial for an invalid checker.
+The source review leaves 445 candidates outside the recorded bindings
+and reviews.
+[Spec validation declaration evidence](inventory/r5-validation-gate-candidate-review.json).
+
+### Code Evidence and cognitive gate declaration review
+
+The review classifies 78 declarations across 13 modules, including
+investigation receipts, Code Evidence lifecycle gates, and cognitive
+closeout. Seventy-seven declarations match the tags after relocation.
+The M02/M11/K15 change wraps diagnostic provider errors. The original
+reads and readiness calculation match the tag after removing that wrapper.
+
+Each of the three simulated provider failures produced the typed
+`readiness_source_unavailable` error in the checkout and installed wheel.
+The normal diagnostic read succeeded, and the completion read depended
+only on the cognitive ledger. The completion method matches the tagged
+method and the earlier installed closeout replay. All 126 Core and 111
+Community tests passed. This leaves 367 candidates outside the recorded
+bindings and source reviews.
+[Code Evidence and cognitive declarations](inventory/r5-evidence-cognitive-gate-candidate-review.json).
+
+### Readiness projection declaration review
+
+The review classifies 63 declarations across 13 modules for Spec and
+policy-resource readiness, projection publication, and storage upgrades.
+Sixty-two declarations match the tagged source after package relocation.
+The M05/M08 completion preview calls the Lite scope check after the native
+prerequisites, with the rest of the tagged method preserved.
+
+Five injected preview cases agreed in the checkout and installed wheel.
+The cases cover a native blocker, an absent scope store, an allowed Spec,
+and blockers for a Spec and Card. All 112 focused tests passed. The 46
+prior worker cases apply to identical product source, tests, and
+dependency inputs. This leaves 304 candidates outside the recorded
+bindings and source reviews.
+
+All 27 native readiness scenarios passed across the first run and the
+targeted reruns. The first run passed 21 scenarios. Five reruns passed
+with the locked pytest and pytest-asyncio versions applied to the parent
+and child processes. The predecessor scenario passed with the verified
+Community and Core 0.4.2 wheel pair.
+[Readiness projection declaration evidence](inventory/r5-projection-gate-candidate-review.json).
+
+### Knowledge Graph recovery declaration review
+
+All 74 reviewed KEEP declarations match the tags after package
+relocation. Twenty of their 22 modules match at file level after
+relocation and distribution naming. The other two modules retain their
+previously reviewed Board binding and graph-pool admission deltas.
+
+All 22 current modules match the source of the installed worker recovery
+replay. The 129 Core and 122 Community tests passed, covering queue
+admission, transaction recovery, rebuild processing, and Grafx storage.
+This leaves 230 candidates outside the recorded bindings and reviews.
+[KG recovery declaration and regression evidence](inventory/r5-kg-recovery-gate-candidate-review.json).
+
+### Complete source review of tagged gate candidates
+
+The final batch covers 230 declarations across 96 modules. After package
+relocation, 226 match the tags. The other four match the reviewed matrix
+authority for architectural diagrams, resource propagation, decision
+reviewer separation, and credential handling. All 40 Core and 18
+Community tests for those changes passed.
+
+The inventory now accounts for all 1,166 tagged candidates. There are
+89 direct bindings, 847 earlier source reviews outside those bindings,
+and 230 declarations in this batch. A02 remains partial across the wider
+UI and domain inventory.
+[Complete gate candidate source review](inventory/r5-gate-candidate-final-review.json).
+
+### Baseline desktop and mobile capture bindings
+
+The UI inventory now links 98 tagged declarations to 311 baseline PNGs.
+This review linked 109 more archived images across 41 declarations. It
+covers the five stage panels, Help and About, Card collaboration, Board
+configuration, Guidelines, Flow Health thresholds and Knowledge previews.
+The tagged inventory regenerated on Python 3.12 and 3.13. A changed
+screenshot checksum pointer was rejected. A02 remains partial for the
+remaining rendered views and domain semantics.
+[Tagged capture catalog](inventory/ui-baseline-captures.json) and
+[frontend replay](inventory/r5-tagged-frontend-inventory-replay.json).
+
+The subsequent A02 review linked 19 more tagged captures to eleven UI
+declarations. The catalog now covers 130 declarations and 383 distinct
+tagged images. The new bindings include the architecture element details,
+empty and filtered graph states, pagination, the list shown without
+WebGL, nested Spec details, lineage and mockup previews. Rechecking the
+four lineage pairs reproduced the archived pixel counts. The three
+mockup ancestry pairs have raw pixel counts in the linked report. The
+mobile lineage captures retain the documented header clipping.
+[Lineage and mockup capture recheck](inventory/r5-retained-lineage-mockup-capture-bindings.json) ·
+[Tagged capture catalog](inventory/ui-baseline-captures.json).
+
+### Tagged domain inventory classifications
+
+The independent source scan rebuilt all 4,327 domain rows from the two
+tagged Git trees. The baseline fields and stable IDs matched. The domain
+CSV now carries the final matrix dispositions of 4,273 KEEP, 53 MODIFY,
+and one REMOVE. The raw source census still records the initial KEEP
+classification for each entry.
+
+Each KEEP declaration is covered by a qualified whole file or an AST
+comparison. Replaying the declaration audit checked 1,853 domain and gate
+declarations in files with source changes. An injected KEEP label on the
+removed custom Guideline metric request was rejected. The focused
+regression run passed 325 Core and 71 Community cases across transition,
+dependency, review, scenario, readiness and knowledge workflows.
+[Domain inventory](inventory/domain.csv) and
+[source audit](inventory/r5-current-inventory-consistency.json).
+
+### KG Health and Cognitive Action Center route captures
+
+Playwright ran KG Health, its Diagnostics anchor, and Cognitive Action
+Center at 1440 × 900 and 390 × 844 in both installed editions. Selecting
+the empty My Board fixture produced matching headings in all 12 runs.
+Four screenshot pairs were identical. The desktop Diagnostics captures
+differ in the graph schema, scheduler readout and health signal count.
+Only the signal count differs in mobile Diagnostics. Board identities
+and recorded domain counts matched before and after the replay. Both
+disposable databases passed SQLite integrity checks.
+[Installed route captures and measurements](inventory/r5-kg-route-comparison.json).
+
+### Retained dialogs and Analytics full views
+
+Playwright captured 14 desktop and mobile pairs for Onboarding, Create
+Board, and the five native Analytics full views. Ten pairs matched
+pixel for pixel. The five Analytics routes rendered in both installations
+with HTTP 200 and without visible alerts. The report records the approved
+mobile Flow Health date layout and differences in timestamps, graph
+diagnostics and the blurred Board list behind mobile Onboarding.
+
+The archived graph Help capture is linked, and the existing Sigma node
+detail binding points to the sidebar renderer. The catalog now links
+332 tagged images to 114 declarations. A02 remains partial for the
+remaining modal and editor evidence.
+[Paired measurements and browser evidence](inventory/r5-retained-dialog-analytics-captures.json).
+
+### Code Evidence receipt policy restored after restart
+
+Three installed processes per edition exercised the same Board policy.
+The tagged edition used native MCP for authoring and REST for readback.
+Lite used its native REST operations. After persisting `metadata_only`,
+both rejected an excerpt replay, a fresh excerpt, and a supersession
+containing an excerpt. Both accepted a metadata-only submission on the
+original receipt and kept the earlier excerpt readable. The control Board
+continued accepting excerpts.
+
+After restoring `safe_excerpt` and restarting, both replayed the original
+request and accepted the fresh excerpt. Supersession still required a
+new receipt for the same source. It then recorded the predecessor link
+and preserved its excerpt and the metadata-only record. The focused
+source regression passed again. The repeat reproduced both original
+observation files byte for byte across six server processes. The archived
+server logs redact generated fixture credentials. A16 remains partial
+across the wider gate set.
+[Paired restart and history evidence](inventory/r5-receipt-content-paired-restart.json).
+
+### Architecture boundary editing and warning acknowledgement
+
+The tagged Community and current Lite wheels both preserved punctuation
+and row order when editing architecture boundaries at 1,440 and 390
+pixels. All four cases showed inline validation for a blank row and kept
+the focused input inside the viewport. The editor and its two passing
+source tests match the tagged Git blobs.
+
+Each case blocked a browser save until the operator acknowledged the
+coverage warning. The acknowledged save created one revision and
+survived restart. An unacknowledged REST update after restart returned
+HTTP 409 and preserved that revision. Read-only checks of the four
+disposable fixtures found separate acknowledgements for creation and
+browser save. The current finding remained active.
+
+Both tagged images are linked to the inventoried editor. The cropped
+editor is 266 pixels wide in both tagged captures and 666 and 256 pixels
+wide in the Lite desktop and mobile captures. The surrounding workspace
+uses different responsive column widths in the embedded Spec view.
+The comparisons cover this editor, its save flow, and the warning rule.
+[Installed editor and restart evidence](inventory/r5-architecture-boundaries-browser-verification.json).
+
+### Impact evidence and a selected delivery receipt
+
+Both installed editions reproduced the same four browser cases for
+existing unlinked Tasks. With impact required, the execution report was
+refused with HTTP 409 and the draft stayed open. Adding one declared file
+allowed the move to Validation with one stored report. The native create
+command still required a Spec, so the unlinked cases were prepared on
+stopped disposable copies. The paired editor PNGs matched at both widths.
+
+The linked Task opened the human Delivery report from its normal status
+action in both editions. Native REST refused a separate submission with an
+old delivery revision and left the Task unchanged. With the current
+revision, it sealed exactly one of two recorded entries and kept both
+entries available in the ledger. Each edition read all three reports back
+after restart. All 13 focused component tests passed.
+[Browser, native selection and restart evidence](inventory/r5-card-impact-selection-browser-verification.json).
+
+### Spec dependency authoring and removal
+
+The installed Community and Lite editors saved a prerequisite at desktop
+and mobile widths. Each edit advanced the source Spec from version 1 to
+2. A server restart preserved the dependency ID in both directions.
+Removal required a reason, advanced the source to version 3 and kept
+the same dependency ID and reason in history. The prerequisite Specs
+were unchanged, and both disposable databases passed SQLite integrity
+checks.
+
+Cancel restored focus to the Remove button. The confirmation returned
+focus to the dependencies heading after removal. At mobile width, Tab
+did not reach the prerequisite radio in either edition. The runner focused
+it programmatically and then selected it with Space. A62 remains partial.
+[Installed browser and restart evidence](inventory/r5-spec-dependency-dialogs-verification.json).
+
+### Installed ORM relationship navigation
+
+Both editions executed 261 SQLite navigation reads through their installed
+SQLAlchemy models. The replay used a matching owner, an unmatched owner
+and an owner linked to a distinct row for all 87 tagged relationships.
+It covered 42 collection relationships and 45 scalar relationships. A
+substituted join column for Agent Board grants failed the replay.
+
+The native schemas independently returned identical definitions for the
+276 inherited foreign keys, including column order and update and delete
+actions. Nine additional foreign keys belong to the four authorized Lite
+tables. SQLite integrity checks passed on both fresh in-memory schemas.
+[Runner, package identity and observations](inventory/r5-relational-navigation-verification.json).
+
+The physical constraint inventory reads eight archived disposable stores,
+covering both edition snapshots at format 408, upgrades through 411,
+fresh initialization, backup and restore. Every capture retains the 168
+tagged tables, including their primary-key order, 346 CHECK expressions
+and 612 indexes. The index records preserve key order, collation,
+uniqueness, partial status and the SQL hash for explicit indexes.
+Each tagged table links to its ORM declaration.
+
+The four authorized Lite tables add five CHECK expressions and nine
+indexes. Format 411 and the initialization, backup and restore captures
+have the same constraint inventory. The integrated verifier checks the
+archive and database digests and re-reads the SQLite definitions.
+[SQLite constraint inventory](inventory/r5-sqlite-constraint-inventory.json).
+
+### Spec planning editors
+
+Community 0.4.3 and Lite both saved a root project file, linked an
+acceptance criterion to a functional requirement and set that requirement's
+explicit functional qualification. Each action wrote one Spec revision.
+REST returned the same node classification and note, criterion aspect
+and required profile after restarting both installations. SQLite
+integrity checks passed on the disposable stores.
+
+The desktop runs resumed after an earlier save. The native HTTP trace
+confirmed exactly one write for each editor in every fixture. The three
+focused frontend suites passed all 71 tests.
+[Installed results and captures](inventory/r5-spec-planning-editors-verification.json).
+
+### Tagged overlay inventory
+
+The TypeScript replay found 25 explicit dialog elements, 18 additional
+overlay-named JSX renderers and the inline Header menu branch. It linked
+63 JSX calls to their renderer declarations. The inventory records the
+Git blob, location and existing captures for each declaration. It keeps
+separate calls to a shared renderer visible for review.
+
+The paired Global Discovery captures now identify the nested
+`ScopedNodeDetail` renderer that provides the dialog. The standalone
+portal adapter supplies a null Share Board slot, and the exported
+`PolicyWaiverRequestDialog` has tagged component tests and a re-export.
+Both declarations lack a resolved JSX caller in the tagged application source.
+Dynamic mounts and each visible branch remain part of the UI review.
+The source replay rejected an omitted renderer, and all 14 focused
+component tests passed.
+[Tagged overlay inventory](inventory/r5-tagged-ui-overlays.json) ·
+[Installed node detail replay](inventory/r5-installed-node-detail-modal.json) ·
+[Replay and test observations](inventory/evidence/tagged-ui-overlays/observed.json).
+
+### Board tour, derivation context and submission guide
+
+At both widths, both editions completed the Board overview tour and
+recorded both steps in browser storage. The Refinement submission
+guide copied the workflow for its edition. The test intercepted the
+Clipboard API before any platform write and matched the Community
+MCP references and the approved Lite guides and REST references.
+
+Both editions required a title, allowed excluding and restoring the
+Ideation description, and accepted Escape to cancel. The Lite context
+selector associated the title label, kept Tab inside and returned
+focus to the opener at both widths. The tagged selector left Tab and
+focus outside those controls. The current matrix records the Lite
+accessibility changes under K01 and A62.
+
+The observed Board, Ideation, Refinement and Spec records were the
+same before the browser pass and after restart. SQLite integrity
+checks and all 48 focused frontend tests passed. The browser evidence
+binds all three renderers to desktop and mobile captures.
+[Installed comparison](inventory/r5-help-context-guide-verification.json).
+
+### Guideline and policy dialogs
+
+Both installations opened the Guideline retirement form, the semantic
+waiver request and approval dialogs, and the binding skip dialog at
+1,440 and 390 pixels. Retirement, request and skip required a reason.
+In the approval dialog, a reason alone left approval disabled without
+review evidence. Each flow cancelled from the dialog.
+
+The Guideline heading had zero rendered width in both 390-pixel
+catalogs. Searching by the exact title isolated the matching Edit
+guideline action. The archived screenshots show the opened forms.
+
+The retirement, waiver and skip table rows matched before the browser
+pass and after restart. SQLite integrity checks and all 53 focused
+frontend tests passed. Four captured dialogs cover five renderer
+declarations because the waiver review uses a shared frame.
+[Installed browser and restart evidence](inventory/r5-policy-dialogs-verification.json).
+
+### Standalone overlay exports and primary navigation
+
+The source fixture rendered Share Board and the exported semantic
+waiver request directly from the pinned Community and Lite sources.
+The standalone adapter kept its Share Board slot empty, and the
+waiver export still had no JSX caller in the tagged application.
+The browser used synthetic permission and share reads. Escape closed
+Share Board, and the waiver form gated its submit on justification
+and evidence. Both forms closed with the fixture data intact.
+
+All four desktop and mobile PNG pairs matched byte for byte.
+Eight focused frontend tests passed. The overlay census now has
+direct capture bindings for all 43 identified renderers.
+
+The navigation map resolves four routes and five Board tabs to their
+tagged declarations and 18 archived desktop and mobile comparisons.
+It records the pinned default export alias for the root route and the
+actual screenshot paths for both editions for every entry.
+[Component fixture evidence](inventory/r5-unmounted-overlay-verification.json) ·
+[Navigation capture map](inventory/r5-ui-navigation-capture-map.json).
+
+### Installed Spec requirement editors
+
+Both installed editions created functional, integration, observability
+and technical requirements from the Spec at desktop and mobile widths.
+The integration requirement linked to the functional requirement. The
+observability requirement linked to both. Editing the technical
+requirement preserved its identity, and assigning its Task raised
+coverage from 0/1 to 1/1.
+
+The 24 native writes returned HTTP 200. After restart, both editions
+returned the same records, versions and links for their respective
+fixtures. SQLite integrity checks and all 163 focused frontend tests
+passed. The four editor declarations now have direct capture bindings.
+[Installed browser and restart evidence](inventory/r5-spec-requirement-editors-verification.json).
+
+### Current pinned file differences
+
+The file audit replays the two tagged Git trees against the R5 checkout.
+Its CSV identifies each of the 820 differences beyond the recorded
+namespace rewrites by matrix ID, path, authority, Git mode and blob.
+All 30 missing source paths are superseded files from the embedded
+frontend build. Each matches an existing replacement review. The
+other 638 entries without a matching file review remain visible in the
+CSV alongside the 182 matched reviews. The file review column tracks
+the dedicated file-review ledger. Behavioral evidence remains in the
+surface-specific reports.
+[File audit](inventory/r5-product-file-authority.json) ·
+[File differences](inventory/evidence/current-pinned-file-delta/deltas.csv).
+
+### F16 README and wheel verification
+
+The checkout's architecture tests reproduced a stale F16 README
+projection. The generated Core and Community import counts are now
+8,236 and 1,625. The focused F16 rerun passed with all architecture
+budgets at zero. The offline wheel rebuild retained all 1,485 package
+members byte for byte. The README update changed the embedded package
+description and its RECORD entry.
+[Executable report, test results, and wheel comparison](inventory/r5-f16-readme-wheel-verification.json).
+
+### Native REST closeout on the final wheel
+
+The integrated inventory distinguishes REST contracts and frontend call
+sites from runtime evidence. Three frontend references previously
+excluded routes from the qualification gap count. The census now
+identifies four routes with only contract or frontend references
+among 425 native application registrations.
+
+The tagged packages and final Lite wheel reproduced HTTP 409 on skip
+creation and revocation and HTTP 500 on waiver revalidation and valid
+Code Evidence rebase application. Both editions reproduced 34
+qualified neighboring cases and retained all 15 selected responses
+after restart. Read-only SQLite integrity checks passed on each
+disposable store. The four faulting operations still require
+successful behavior evidence for A03 and the final A92 acceptance.
+[Current native REST evidence](inventory/r5-current-rest-qualification-gaps.json).
+
+### Board stage loading, error and empty states
+
+Both installed editions rendered a pending list read, an error and a
+recovered empty list in Stories, Ideations, Refinements, Specs and Tasks
+at 1,440 and 390 pixels. The browser injected the HTTP 503 only for the
+active Board GET. The paginator's Try again and Kanban's Retry then
+made real HTTP requests. Those returned 200 and cleared the visible
+loading and error indicators.
+
+Twenty-six of the 30 pairs matched pixel for pixel. The other four
+showed a background Graph notification or different horizontal positions
+in the Tasks view. Both 390-pixel Stories error captures show the New
+Story label partly clipped. The
+retry button remained visible. The browser tests left stage records
+empty, and SQLite integrity checks passed after restart. All 42
+focused frontend tests passed.
+[Installed stage states](inventory/r5-board-stage-states-verification.json).
+
+### Tagged JSX renderers and Graph Help
+
+The pinned compiler program resolves 526 declarations that own JSX.
+All nine route or Board-tab screens and 43 overlay renderers have
+direct captures. The catalog records 146 primary renderer bindings
+and lists 380 declarations without a dedicated binding. It resolves
+direct JSX paths from the screens to 467 renderers. The remaining
+59 are available for review through their imports, lazy loaders,
+component slots and hosts.
+The source replay rejected a report with one renderer omitted.
+[Tagged renderer inventory](inventory/r5-tagged-ui-renderers.json).
+
+In both installations, all five Graph Help topics had identical text
+and displayed schema version 0.7.0 at both widths. Escape closed Help
+and left the Graph open. The Lite dialog received focus on opening
+and returned it to the launcher on close. In the tagged replay, focus stayed outside Help on opening and away from the launcher on close. At 390 pixels, the available text width
+increased from 125 to 349 pixels with the Lite topic selector.
+The change is recorded under M13/K10/A62.
+
+Help interactions issued zero REST mutations. The disposable Board
+records stayed empty, SQLite passed integrity checks after restart,
+and all six focused tests passed.
+[Installed Graph Help comparison](inventory/r5-tagged-graph-help-pair.json).
+
+### Investigation Receipt and Knowledge Graph node preview
+
+The capture catalog binds the archived revocation form at both widths to
+the tagged ReceiptDetailModal. The installed Knowledge Graph replay
+selected a synthetic Bug in Sigma. Both editions rendered the same
+preview text and cleared the selection when Enter activated Close.
+At 390 px the tagged minimap intercepted the Zoom out pointer target.
+Lite kept the target reachable and widened the preview title.
+Both disposable databases passed integrity checks after restart.
+Nineteen focused frontend tests passed.
+
+[Investigation Receipt](inventory/r5-receipt-revocation-keyboard-verification.json) · [Node preview](inventory/r5-node-preview-viewport-pair.json).
+
+### Frozen source inventory replay
+
+The CI audit now reads 3,179 Python files from the two tagged Git trees
+and regenerates all seven source inventories. It checks 27,565 identities,
+their source columns, the original KEEP decisions and the tag and lockfile
+metadata. The domain CSV's final classifications are checked against the
+change matrix. Python's f-string formatting differences are compared as
+parsed expressions. The report uses one compact syntax-tree format for the
+17 changed Pydantic declarations and two changed typing declarations in
+Python 3.12 and 3.13.
+
+The verifier rejected a candidate omitted from both the gate inventory and
+the source matrix. It also rejected a changed Cypher expression in the
+domain inventory. [Replay results](inventory/r5-frozen-tagged-source-replay.json).
+
+### Paired overlay viewport captures
+
+The inventory checked both edition captures at desktop and mobile
+widths for 41 tagged overlay declarations. The two other declarations
+are the Preset list and editor. Their tagged captures and the installed
+menu observations verify the R04 launch restriction.
+Entity Export saved eight successful Markdown and HTML downloads.
+Chromium verified focus restoration, and both disposable databases
+retained the Story and Spec records after restart.
+
+The source census now recognizes the tagged Stories Topic action menu
+and its equality guard. The installed replay exercised the Edit, Merge
+and Archive launchers and switched between two Topics at both widths.
+Six tagged and Lite capture pairs were pixel-identical. Escape left
+the menu open in both editions, and the mobile Topics panel clipped the
+last action before keyboard activation. Both Topics survived restart with
+the same values. All 19 focused StoriesPanel tests passed. The CI build
+step now runs both tagged JSX inventory verifications after the build.
+[Topic menu replay](inventory/r5-story-topic-menu-browser.json).
+
+### Native Spec planning conditions
+
+The 14 dedicated Spec planning rows now record their Board scope, native
+callbacks, direct branch guards and dependencies. The inventory rebuilds
+those records from the pinned Core sources and checks all 17 registered
+components, including the three linked gate contracts. A changed
+acceptance-coverage guard was rejected.
+
+The final installed wheel passed 42 Core and 68 Community cases. The
+archived JUnit output maps each case to one of the 14 dedicated gates.
+The test runner checked module origins and used disposable data.
+[Gate Matrix](GATE_MATRIX.csv) ·
+[Installed replay](inventory/r5-final-planning-gate-predicates.json).
+
+### Native SDLC transition entrypoints
+
+All 18 labeled SDLC gates now identify the tagged writer declarations
+and the preview entrypoints for public transitions. The matrix keeps the
+registry's preconditions, reason codes, Board defaults and approved Lite edges.
+The internal completion rejection binds to the task validation decision.
+The verifier rejected substituting the public Move Card command for it.
+
+On the final Lite wheel, 33 cases passed across 28 selected tests. The
+archive links the JUnit results to each gate's bound selectors and records
+the installed package hashes. The fixtures used disposable data.
+
+[Gate matrix](GATE_MATRIX.csv) ·
+[Installed replay](inventory/r5-final-sdlc-gate-entrypoints.json).
+
+### Code Traceability phase scopes
+
+The matrix records the native Board, subject and revision selectors for
+Refinement evidence, Spec evidence disposition, Card target and Card
+execution. The Card scope includes the policy version and fallback source
+revision. All 63 normalized gate contracts now have explicit scopes.
+
+The installed 0.4.3 and Lite packages each evaluated 138 status pairs.
+The two changes match the approved direct transitions for Refinement
+completion and Spec execution start. The final Lite wheel passed all
+17 native evaluator tests with disposable data.
+[Gate matrix](GATE_MATRIX.csv) ·
+[Installed comparison](inventory/r5-final-code-traceability-scopes.json).
+
+### Contextual JSX source paths
+
+The tagged JSX audit resolved ten more renderers through the Research
+Decision component alias, the React application mount, the React Flow
+Lineage node registration and the Knowledge Graph Help body registry.
+The static graph now reaches 477 of 526 renderers from the inventoried
+screens or application mount.
+
+The 49 remaining declarations have source file assignments from the
+tagged Vite rebuild. Twenty-six belong to files outside its output
+chunks. Twenty-three belong to files assigned to the output and still
+need contextual review. The verifier rejected an omitted React Flow
+registration and an incorrect output-module classification.
+[Renderer inventory](inventory/r5-tagged-ui-renderers.json) ·
+[Tagged rebuild](inventory/r5-ui-bundle-module-verification.json).
+
+### JSX values and remaining source references
+
+The pinned scan traced JSX values through selected object members, inline
+map callbacks and helper return values. This linked sixteen more
+declarations, including status icons, onboarding steps, resource state
+icons and presentation helpers. The source graph reaches 493 of 526
+renderers. Another 26 declarations belong to files outside the tagged
+rebuild's output chunks.
+
+For the seven remaining chunk-assigned declarations, the inventory
+records the resolved references. Share Board and the standalone Waiver
+Request export have barrel exports and paired source-fixture evidence.
+Delivery Evidence and Quality Gate Preview are source entrypoints with
+local child renderers. The recorded references describe the pinned
+application source and exclude test harness call sites.
+Five retained frontend test suites passed all 67 cases.
+[Renderer inventory](inventory/r5-tagged-ui-renderers.json) ·
+[Overlay source fixtures](inventory/r5-unmounted-overlay-verification.json).
+
+The source entrypoint map links all 493 reachable JSX declarations to
+51 named roots. It includes four routes, five Board tabs, 41 overlays
+and the React mount. There are 106 declarations with paths from multiple
+roots. Each path stops at the next named root so callers above a modal
+or tab do not replace its local context. Two overlay declarations remain
+outside the application paths and retain their source-fixture evidence.
+The focused verifier rejected an Analytics path assigned to the Stories
+tab and an overlay fixture added as an application entrypoint.
+The Architecture Boundaries, Entity Export and Knowledge Graph diagnostics
+suites passed 25 focused cases.
+[Tagged JSX entrypoints](inventory/r5-tagged-ui-renderers.json).
+
+[Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) · [Entity Export replay](inventory/r5-entity-export-viewport-pair.json).
+
+### Defaults and overrides for Board gates
+
+The inventory verifier checked all 58 Board setting schemas and 74
+recorded bindings across 39 gate contracts. Spec planning also checks
+which Board and entity fields control each predicate. The Architecture
+gate now records the empty list constructed by the tagged Board settings
+model when no resource types are supplied. The tagged OpenAPI property
+retains its original array schema.
+
+Seven cases per edition exercised the tagged Core and Lite models and the
+Architecture predicate. Both enabled the gate only when propagation was
+enabled and Architecture was selected. Both rejected an explicit null
+list and an empty selection with propagation enabled. The audit rejected
+a wrong default, an altered schema, a missing control and a coverage
+override assigned to the wrong predicate.
+The Spec planning parity and native Resource Gate suites passed 39 cases.
+[Gate matrix](GATE_MATRIX.csv) ·
+[Board settings replay](inventory/r5-board-settings-runtime-verification.json).
+
+### Entity Export keyboard dismissal
+
+Playwright exercised Escape from the Preview tab, Enter on Cancel, and
+Space on the close button for both Story and Spec at desktop and mobile
+widths in both installed editions. All 24 applications of those controls
+closed the export dialog and restored focus and modal ownership.
+
+The four sandboxed HTML preview cases reproduced the same inherited
+focus limitation. Two Tab presses from the Preview tab reached the
+frame. Escape left the dialog open, and 12 forward Tab presses left
+focus in the frame. The driver then focused Cancel directly and verified
+restoration. Neither edition issued a download or wrote either subject.
+The disposable stores retained the same records after restart and
+passed SQLite integrity checks. A62 remains partial.
+[Paired dismissal replay](inventory/r5-entity-export-viewport-pair.json).
+
+### Contextual controls on Tasks and in Spec Q&A
+
+The tagged JSX scan records the exact guards for the Kanban Spec filter,
+mention suggestions and the diagram connection panel. The installed
+replay covers the first two controls at 1440 and 390 pixels in both
+editions. The Kanban control focused its search field, found the Spec
+linked to a fixture Task, selected it and cleared the filter. Escape
+left the filter open in all four cases. In Spec Q&A, Escape dismissed
+the Owner suggestion and kept focus in the input. ArrowDown and Enter
+inserted the mention without submitting the question.
+
+Both disposable stores preserved the records after restart. The eight
+captures show the control in context, including the Lite Reference Gate
+banner above Spec Q&A.
+
+The Architecture connection panel was also captured in both editions at
+1440 and 390 pixels. The operator selected the connection, linked the
+Storage API interface and changed Direct to Curved. All four native PATCH
+requests returned 200, increased the design version by one and preserved
+the unrelated diagram elements. Both edits persisted after restart in
+each edition. The tagged panel extended 15 pixels beyond the right
+edge at both widths. The Lite panel fit within the viewport and the
+connection type control was visible in all four cases. A02, A04 and A62
+remain partial across the wider inventory, behavior and navigation.
+[Contextual controls replay](inventory/r5-contextual-controls-viewports.json).
+
+### Core test paths and native Code Traceability declarations
+
+The current A04 review examined 44 changed Core test files classified
+under M01/R07. Seventeen had identical Python structure after applying
+the namespace relocation and resolving equivalent Core source
+paths. The comparison kept the test assertions, decorators and
+selectors intact. Changing an assertion or pointing Lite back to the
+old checkout depth failed the focused comparison.
+
+Another test file changes a native Code Traceability catalog assertion
+from 21 to 26. The installed tagged and Lite runtimes both registered
+the same 26 native names, and both omitted the retired legacy mutation.
+The 17 path-qualified files and this targeted registration test passed
+131 Lite checkout cases. A04 remains partial for the wider file deltas.
+[Core test source review](inventory/r5-core-test-source-path-review.json).
+
+### Current pinned file inputs and REST unit-of-work fixtures
+
+The strict replay at `c839a684` covers 5,338 files from the two tags.
+It retains the same 820 rows of differences and matches 182 dedicated
+file reviews. The two updated candidate blobs in those rows are the CI
+overlay inventory checks and the generated F16 counts in the README.
+The verifier checks every replay input against the current checkout and
+rejected the older report after those inputs changed.
+
+The three Card, Ideation and Refinement files retain their pinned
+assertions after applying the namespace rewrite and the exact test
+fixture adaptation. Their client fixture wraps the session in the
+registered unit of work. All 42 retained cases passed. Both installed
+editions bound the native dependency on the same 68 routes across the
+three routers. The source verifier rejected a changed CRUD status
+assertion. A04 remains partial for the wider behavioral review.
+[Strict file comparison](inventory/r5-product-file-authority.json) ·
+[REST fixture evidence](inventory/r5-core-uow-test-fixture-review.json).
+
+### Remaining Core distribution test deltas
+
+The review accounts for all 44 Core Python test files classified
+M01/R07 with changes beyond namespace relocation and without a prior
+whole-file review. Earlier evidence qualifies 21 files. The 23 other
+files include the checkout helper and 22 executed test modules. The
+source comparison identifies 38 edited test declarations, three new
+declarations and one renamed counterpart. The renamed test exercises the
+same isolated Core import through the single Lite wheel.
+
+Pytest collected 277 variants. The initial run passed 276; the skipped
+resource token-budget case passed when rerun with the locked tokenizer
+version. The tests covered both checkout layouts, malformed source scans,
+the pinned standalone Core wheel and a fresh Lite wheel. The verifier
+checks every recorded test selector and rejects missing variants. The
+wider A04 behavioral review remains partial.
+[Core distribution test delta evidence](inventory/r5-core-distribution-test-deltas.json).
+
+### Pinned Pytest selector replacements
+
+The audit compared declarations in all 381 changed pinned Python test
+files that contain Pytest cases. The Lite source retains 3,831 selector
+names. All 47 absent names have explicit MODIFY authority and a mapped
+counterpart. The report reconciles the 18 prior mappings and records the
+other 29. The counterparts exercise the authorized changes to same-actor
+Q&A, reviewer attribution, Mermaid authoring, Spec admission, historical
+Guideline metrics and unified packaging.
+
+There are 49 counterpart selectors. Fresh execution passed 43 Core and
+37 Community variants in the Lite checkout, including the Community
+clean-wheel test. The remaining selector uses the passing isolated Core
+install from the distribution replay, with the same candidate test blob.
+The verifier checks the exact collected variant IDs and rejects a
+missing selector classified KEEP. A03 and A04 remain partial across
+the rest of the preservation review.
+[Pytest selector replacement evidence](inventory/r5-replaced-test-selectors.json).
+
+### Distribution boundary files on the installed wheels
+
+The A04 packaging review reconciles the 16 non-test M01/R07 files that
+have changes beyond namespace relocation and lacked a prior whole-file
+review. For all 15 Python files, the installed bytes matched the wheel
+members. The tagged and Lite wheel members matched their Git blobs.
+Two Lite files used CRLF line endings. The release wrapper forwarded its
+default, relative and absolute output paths and preserved a failing
+build's exit status.
+
+The installed gates accepted six valid fixtures and blocked the six
+invalid counterparts in each edition. The nine Capstone integration
+results matched. The tagged import scan covered the standalone Core
+source tree. The Lite import and singleton gates each scanned 900
+installed files. The storage-bypass checks blocked on the same 11
+fingerprints across both installed packages.
+[Distribution boundary evidence](inventory/r5-distribution-boundary-deltas.json).
+
+### Board stage keyboard activation
+
+Both installed editions completed 36 keyboard activations across the
+1440- and 390-pixel viewports. Tab and Shift+Tab reached the five Board
+views in order. Enter and Space left focus on the activated button and
+the native server returned HTTP 200 for every stage. The recorded
+workspace revision queries and runtime activation requests also
+completed. The Board identity and all five stage counts matched after
+navigation and restart.
+
+At 390 pixels in both editions, the focused Specs button's center was
+at x=401 after Enter and the focused Ideations button's center was at
+x=10 after Space. The visible horizontal interval was x=16 to x=374.
+The pinned tag and the Lite wheel have identical JSX for the five view
+buttons. The inherited clipping remains open under A62.
+[Installed keyboard evidence](inventory/r5-board-stage-keyboard-verification.json).
+
+### Community distribution test deltas
+
+The remaining 18 Community test files complete the M01/R07 review of
+78 deltas without earlier whole-file receipts. The other files are 44
+Core tests and 16 non-test files. The Community review records seven
+replaced test declarations and checks the selected variants against
+their exact Git sources and collection results.
+
+The first run passed 273 variants. The architecture inventory still
+claimed 1,615 Community-to-Core imports. The native audit returned
+1,625 public-contract imports and zero private reach-ins. Commit
+`17ddaa9f` corrected the two documented counts. The correction passed
+all four documentation tests and the refreshed strict file comparison.
+The architecture document is outside the installed Lite wheel payload.
+
+Two readiness cases failed because the test environment lacked
+`psutil`. Both passed after installing the locked version 7.2.2 in an
+isolated test directory. This accounts for 276 passing variants after
+rechecks. Two wheel cases retain passing results at the same test source
+blobs. The isolated release E2E result cites its earlier Lite wheel.
+A04 remains partial for deltas outside this packaging review.
+[Community distribution evidence](inventory/r5-community-distribution-test-deltas.json).

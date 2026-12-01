@@ -1,0 +1,3 @@
+initial strict: REST and MCP both blocked; saved off
+after restart: both completion transports passed on edited board; control blocked
+after second restart: original gate restored; both completed cards stayed done

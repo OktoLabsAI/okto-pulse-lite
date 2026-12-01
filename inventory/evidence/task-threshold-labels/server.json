@@ -1,0 +1,29 @@
+{
+  "url": "http://127.0.0.1:56212",
+  "board_id": "f99f7190-e126-4e91-a1fa-2942957af981",
+  "board_name": "Task Validation fixture",
+  "source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "dist/historical/43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "installed_package_members": 1485,
+  "identical_backend_members": 1409,
+  "served_assets": 79,
+  "initial_template": "9c430e1e-c997-4f62-92fb-4fee3e300ee7",
+  "before": {
+    "board": {
+      "require_task_validation": true,
+      "min_confidence": 74,
+      "min_completeness": 84,
+      "max_drift": 32
+    },
+    "template": {
+      "require_task_validation": true,
+      "min_confidence": 65,
+      "min_completeness": 77,
+      "max_drift": 39
+    }
+  },
+  "original_stores_used": false
+}

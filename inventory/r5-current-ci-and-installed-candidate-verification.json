@@ -1,0 +1,371 @@
+{
+  "scope": "Exact installed wheel and selected deltas since the frozen qualification. The aggregate behavioral acceptance remains open.",
+  "source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "89dbe2ecc9574416ae5171c5e366599950956b8be67a5020de03031e0a1415d6",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/done-guide-2e5daf26/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "ci": {
+    "node scripts/verify_lite_ui_declarations.mjs HEAD": {
+      "failure": "Saved source evidence referred to the previous Architecture component blobs.",
+      "before": {
+        "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/before-ui-declarations.log",
+        "sha256": "86caede8052d88736d4cdb01ba9fbf09892d227ed59f4ce36a65acd6e5a0fc04"
+      },
+      "record": "inventory/r5-ui-declaration-source-evidence.json",
+      "keep_declarations": 920,
+      "keep_files": 63,
+      "keep_modules": 5,
+      "reviewed_absences": 22,
+      "declaration_differences": 0,
+      "updated_candidate_blob_paths": [
+        "frontend/src/components/architecture/ArchitectureTab.tsx",
+        "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"
+      ]
+    },
+    "node scripts/verify_lite_frontend_resources.mjs HEAD": {
+      "failure": "Saved diagram evidence referred to the previous embedded frontend tree.",
+      "before": {
+        "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/before-frontend-resources.log",
+        "sha256": "73e00ff6a186fe9a8d78ba73ea89dd4726a1627d446065b19982be92a51fdede"
+      },
+      "record": "inventory/r5-packaged-diagram-resources.json",
+      "diagram_keep_modules": 27,
+      "baseline_manifest_entries": 78,
+      "installed_manifest_entries": 79
+    }
+  },
+  "frontend": {
+    "matching_frontend_git_trees": {
+      "frontend": "ac7bd48c103fa575309abcc3b15c4a9b57b1cb96",
+      "src/pulse_lite/frontend_dist": "0044aff22b8e0e58e97d5a2e83a67055f8ae8168"
+    },
+    "full_vitest_replay_source_commit": "741d66ae5077b90c23c06cbbe8a7e533193903c5",
+    "full_vitest_replay_evidence": "inventory/r5-architecture-legacy-pair-verification.json",
+    "full_vitest_replay": {
+      "total": 3155,
+      "passed": 3155,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "test_files": 308,
+      "junit_sha256": "6f45df39962c371f21f61df9356b903aa487cf48564dfbbfa33ab16e308217c1"
+    },
+    "actual_installed_manifest_responses": 79,
+    "http_probe": {
+      "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/live.json",
+      "sha256": "faa2e7bfb17430bb2e87e342e9421dc349dfb9f1d290fce786e1fcd5f9b869da"
+    },
+    "installed_delivery": {
+      "wheel_provenance_matches": true,
+      "served_entrypoint_matches_wheel": true,
+      "served_entrypoint_sha256": "1c3bc33c2c0d8cb4c1206cbadcc2d2e274402cc7cd9574a0e3f4d9eff2cdbcde",
+      "source_fixture_sha256_unchanged": "331425d0841e9f6653755a2b76565f680f6898b6b312e6ee54508ee60d41fed8",
+      "prior_records_preserved": 4,
+      "new_records": 1,
+      "embedding": "deterministic stub; graph semantics not under test",
+      "observation": {
+        "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/delivery-browser-tests/test_installed_spa_preserves_n0/installed-browser-result.json",
+        "sha256": "1230405217a314585c24c5236d3197d80563ed72436942e62642df0c282f7a57"
+      }
+    }
+  },
+  "rest": {
+    "registry_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/rest-registry.json",
+      "sha256": "7fd89a0183b4bbf2f6354958d511a42cf8050da7dfe56946cd718f9dc90c3cd2"
+    },
+    "baseline_route_registrations": 425,
+    "installed_route_registrations": 464,
+    "baseline_operations": 424,
+    "installed_operations": 463,
+    "removed_operations": [],
+    "security_schemes_identical": true,
+    "served_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "served_framework_http": {
+      "GET:/docs": 200,
+      "GET:/docs/oauth2-redirect": 200,
+      "GET:/openapi.json": 200,
+      "GET:/redoc": 200,
+      "HEAD:/docs": 200,
+      "HEAD:/docs/oauth2-redirect": 200,
+      "HEAD:/openapi.json": 200,
+      "HEAD:/redoc": 200
+    }
+  },
+  "mcp": {
+    "crosswalk_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/mcp-crosswalk.json",
+      "sha256": "a39236c84320eab09b1b511c70d737cd0d473b36b8f3fdf72e55d6a6e2b2ee3c"
+    },
+    "baseline_tools_crosswalked": 290,
+    "tools": [
+      "pulse_card_save",
+      "pulse_criterion_save",
+      "pulse_decision_save",
+      "pulse_discovery_save",
+      "pulse_knowledge_propose",
+      "pulse_knowledge_search",
+      "pulse_list",
+      "pulse_message_post",
+      "pulse_next",
+      "pulse_project_save",
+      "pulse_read",
+      "pulse_relation_save",
+      "pulse_report_progress",
+      "pulse_requirement_save",
+      "pulse_resource_save",
+      "pulse_retire",
+      "pulse_scenario_save",
+      "pulse_spec_save",
+      "pulse_transition"
+    ],
+    "resources": [
+      "pulse-lite://guides/bootstrap",
+      "pulse-lite://guides/discovery",
+      "pulse-lite://guides/execution",
+      "pulse-lite://guides/knowledge",
+      "pulse-lite://guides/progress",
+      "pulse-lite://guides/project-resources",
+      "pulse-lite://guides/recovery",
+      "pulse-lite://guides/specification"
+    ],
+    "authenticated_project_read": true,
+    "tool_schemas_verified": 38
+  },
+  "python": {
+    "frozen_qualification": "inventory/r5-pinned-pytest-execution.json",
+    "frozen_source_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "changed_backend_and_test_paths": {
+      "src/pulse_lite/inbound/lite_mcp_cards.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_mcp_cards.test_card_save_uses_native_cards_dependencies_and_revisions"
+        ]
+      },
+      "src/pulse_lite/inbound/lite_mcp_errors.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_task_link_transport.test_task_scenario_link_cap_keeps_native_error_details",
+          "tests.test_lite_mcp_host.test_lite_admission_saturation_uses_the_public_error_contract"
+        ]
+      },
+      "src/pulse_lite/inbound/lite_mcp_progress.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_completion.test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests.test_lite_mcp_progress.test_report_commits_the_same_guide_as_next_and_preserves_scope"
+        ]
+      },
+      "src/pulse_lite/inbound/lite_mcp_task_links.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_task_link_transport.test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+          "tests.test_lite_task_link_transport.test_task_child_links_preserve_legacy_dispatch_and_coverage[validation-locked]",
+          "tests.test_lite_task_link_transport.test_task_scenario_link_cap_keeps_native_error_details",
+          "tests.test_lite_task_link_transport.test_task_spec_link_version_permissions_and_single_receipt"
+        ]
+      },
+      "tests/test_installed_delivery_browser.py": {
+        "test_run": "installed_delivery_browser",
+        "cases": [
+          "tests.test_installed_delivery_browser.test_installed_spa_preserves_native_partial_delivery"
+        ]
+      },
+      "tests/test_lite_completion.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_completion.test_lite_completion_uses_current_scope_for_rest_and_mcp"
+        ]
+      },
+      "tests/test_lite_mcp_cards.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_mcp_cards.test_card_save_uses_native_cards_dependencies_and_revisions"
+        ]
+      },
+      "tests/test_lite_task_link_transport.py": {
+        "test_run": "installed_python",
+        "cases": [
+          "tests.test_lite_task_link_transport.test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+          "tests.test_lite_task_link_transport.test_task_child_links_preserve_legacy_dispatch_and_coverage[validation-locked]",
+          "tests.test_lite_task_link_transport.test_task_scenario_link_cap_keeps_native_error_details",
+          "tests.test_lite_task_link_transport.test_task_spec_link_version_permissions_and_single_receipt"
+        ]
+      },
+      "upstream/core/tests/test_kg_r1_imp2.py": {
+        "test_run": "retained_core_health",
+        "cases": [
+          "upstream.core.tests.test_kg_r1_imp2.test_unavailable_parity_is_preserved_as_not_evaluated",
+          "upstream.core.tests.test_kg_r1_imp2.test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts",
+          "upstream.core.tests.test_kg_r1_imp2.test_detector_finds_stale_digest_then_reconcile_clears",
+          "upstream.core.tests.test_kg_r1_imp2.test_health_surfaces_mismatch_with_fields_then_clears",
+          "upstream.core.tests.test_kg_r1_imp2.test_mismatch_does_not_override_canonical_debt",
+          "upstream.core.tests.test_kg_r1_imp2.test_query_global_layer_coherence",
+          "upstream.core.tests.test_kg_r1_imp2.test_seed_only_digest_rejected_by_pipeline"
+        ]
+      },
+      "upstream/core/tests/test_mcp_rest_parity.py": {
+        "test_run": "retained_core_transport",
+        "cases": [
+          "upstream.core.tests.test_mcp_rest_parity.TestCoverageParity.test_coverage_row_keys_match",
+          "upstream.core.tests.test_mcp_rest_parity.TestCoverageParity.test_coverage_row_has_migrated_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestFunnelParity.test_funnel_top_level_keys_match",
+          "upstream.core.tests.test_mcp_rest_parity.TestFunnelParity.test_funnel_has_rich_shape",
+          "upstream.core.tests.test_mcp_rest_parity.TestVelocityParity.test_velocity_weekly_bucket_keys_match",
+          "upstream.core.tests.test_mcp_rest_parity.TestVelocityParity.test_velocity_daily_granularity_accepted",
+          "upstream.core.tests.test_mcp_rest_parity.TestVelocityParity.test_velocity_bucket_has_migrated_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestSpecCoverageSummaryParity.test_all_expected_keys_present",
+          "upstream.core.tests.test_mcp_rest_parity.TestSpecCoverageSummaryParity.test_override_args_do_not_change_shape",
+          "upstream.core.tests.test_mcp_rest_parity.TestDecisionsHelpersParity.test_filter_shape_stable",
+          "upstream.core.tests.test_mcp_rest_parity.TestDecisionsHelpersParity.test_stats_has_fixed_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_blockers_payload_shape",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_filter_type_echoed_and_applied",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_cancelled_specs_do_not_surface_uncovered_scenarios",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_invalid_stale_hours_raises",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_task_gate_has_all_expected_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_spec_gate_has_all_expected_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_task_gate_empty_input",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_spec_gate_empty_input",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_spec_gate_aggregates_native_five_dimensions",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_task_gate_first_pass_tracked",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_classify_multi_count",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_classify_spec_multi_count",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_rest_analytics_imports_service_functions",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_mcp_server_delegates_analytics_to_use_cases",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_mcp_re_exports_decisions_helpers",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_mcp_re_exports_spec_coverage",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_architecture_rest_and_mcp_share_core_services"
+        ]
+      }
+    },
+    "test_runs": {
+      "installed_python": {
+        "runtime_origin": "Installed wheel",
+        "passed": 12,
+        "cases": [
+          "tests.test_lite_mcp_cards.test_card_save_uses_native_cards_dependencies_and_revisions",
+          "tests.test_lite_task_link_transport.test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+          "tests.test_lite_task_link_transport.test_task_child_links_preserve_legacy_dispatch_and_coverage[validation-locked]",
+          "tests.test_lite_task_link_transport.test_task_scenario_link_cap_keeps_native_error_details",
+          "tests.test_lite_task_link_transport.test_task_spec_link_version_permissions_and_single_receipt",
+          "tests.test_lite_mcp_host.test_lite_admission_saturation_uses_the_public_error_contract",
+          "tests.test_lite_mcp_host.test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "tests.test_lite_mcp_host.test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "tests.test_lite_mcp_host.test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "tests.test_lite_mcp_host.test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "tests.test_lite_completion.test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests.test_lite_mcp_progress.test_report_commits_the_same_guide_as_next_and_preserves_scope"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/python.xml",
+          "sha256": "2035c27c66160eca4cabc7137435684f26f2d8950257d46b6fb515aad1a7db96"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/python.log",
+          "sha256": "050dcd536c27490df952dd841a8f166c7469df8e941a8dd241f322e1047fbfc6"
+        }
+      },
+      "retained_core_health": {
+        "runtime_origin": "Candidate source; required by the Core conftest",
+        "passed": 7,
+        "cases": [
+          "upstream.core.tests.test_kg_r1_imp2.test_unavailable_parity_is_preserved_as_not_evaluated",
+          "upstream.core.tests.test_kg_r1_imp2.test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts",
+          "upstream.core.tests.test_kg_r1_imp2.test_detector_finds_stale_digest_then_reconcile_clears",
+          "upstream.core.tests.test_kg_r1_imp2.test_health_surfaces_mismatch_with_fields_then_clears",
+          "upstream.core.tests.test_kg_r1_imp2.test_mismatch_does_not_override_canonical_debt",
+          "upstream.core.tests.test_kg_r1_imp2.test_query_global_layer_coherence",
+          "upstream.core.tests.test_kg_r1_imp2.test_seed_only_digest_rejected_by_pipeline"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/core-health.xml",
+          "sha256": "244316bb9e8c7a96e86e7cb68cf9d487fae3f10c6acd7f661e22ba24bada5965"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/core-health.log",
+          "sha256": "978073f4a46f82f4446edb145bd5217e30a4339a9a63e0c87e83a490e78b34b8"
+        }
+      },
+      "retained_core_transport": {
+        "runtime_origin": "Candidate source; required by the Core conftest",
+        "passed": 28,
+        "cases": [
+          "upstream.core.tests.test_mcp_rest_parity.TestCoverageParity.test_coverage_row_keys_match",
+          "upstream.core.tests.test_mcp_rest_parity.TestCoverageParity.test_coverage_row_has_migrated_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestFunnelParity.test_funnel_top_level_keys_match",
+          "upstream.core.tests.test_mcp_rest_parity.TestFunnelParity.test_funnel_has_rich_shape",
+          "upstream.core.tests.test_mcp_rest_parity.TestVelocityParity.test_velocity_weekly_bucket_keys_match",
+          "upstream.core.tests.test_mcp_rest_parity.TestVelocityParity.test_velocity_daily_granularity_accepted",
+          "upstream.core.tests.test_mcp_rest_parity.TestVelocityParity.test_velocity_bucket_has_migrated_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestSpecCoverageSummaryParity.test_all_expected_keys_present",
+          "upstream.core.tests.test_mcp_rest_parity.TestSpecCoverageSummaryParity.test_override_args_do_not_change_shape",
+          "upstream.core.tests.test_mcp_rest_parity.TestDecisionsHelpersParity.test_filter_shape_stable",
+          "upstream.core.tests.test_mcp_rest_parity.TestDecisionsHelpersParity.test_stats_has_fixed_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_blockers_payload_shape",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_filter_type_echoed_and_applied",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_cancelled_specs_do_not_surface_uncovered_scenarios",
+          "upstream.core.tests.test_mcp_rest_parity.TestBlockersParity.test_invalid_stale_hours_raises",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_task_gate_has_all_expected_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_spec_gate_has_all_expected_keys",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_task_gate_empty_input",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_spec_gate_empty_input",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_spec_gate_aggregates_native_five_dimensions",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_task_gate_first_pass_tracked",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_classify_multi_count",
+          "upstream.core.tests.test_mcp_rest_parity.TestValidationGateParity.test_classify_spec_multi_count",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_rest_analytics_imports_service_functions",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_mcp_server_delegates_analytics_to_use_cases",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_mcp_re_exports_decisions_helpers",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_mcp_re_exports_spec_coverage",
+          "upstream.core.tests.test_mcp_rest_parity.TestDelegationContract.test_architecture_rest_and_mcp_share_core_services"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/core-transports.xml",
+          "sha256": "97576e589ec91cbddffc95bfb5ba328b4014b6258a351aace0a76f8d249ec4b7"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/core-transports.log",
+          "sha256": "bb03c34835c74ec3e1da361a4d211ad8160ba8619047288596ee23678cdf4d0b"
+        }
+      },
+      "installed_delivery_browser": {
+        "runtime_origin": "Chromium against installed wheel",
+        "passed": 1,
+        "cases": [
+          "tests.test_installed_delivery_browser.test_installed_spa_preserves_native_partial_delivery"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/delivery-browser.xml",
+          "sha256": "ea21493fd3e7c432f34becdb315af009731115954d2d9f0c81fdbf287a995e6b"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ci-head-f9520cb2/delivery-browser.log",
+          "sha256": "fa5d05572d202fffb87f672e224c541c12bcdcc951503e7263419c878f36567d"
+        }
+      }
+    }
+  },
+  "storage": {
+    "scope": "Exact installed wheel restarts and offline copy qualification on disposable fixtures.",
+    "direct_restore_evidence": "inventory/r5-current-installed-storage-replay.json",
+    "previous_direct_restore_evidence": "inventory/r5-release-cross-surface-current.json",
+    "source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "baseline_sqlite_objects_preserved": 1043,
+    "backup_files_verified_before_runtime_restart": 1681,
+    "explicit_backup_files_matched_after_restore": 937,
+    "explicit_restored_grafx_catalog_scopes": [
+      "board",
+      "global_discovery"
+    ],
+    "focused_storage_cases_passed": 87
+  }
+}

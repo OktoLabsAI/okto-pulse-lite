@@ -1,0 +1,108 @@
+{
+  "runs": [
+    {
+      "entity": "story",
+      "width": 1440,
+      "format": "markdown",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": null,
+      "downloadStatus": 200,
+      "filename": "story_Export-audit-Story_current.md",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    },
+    {
+      "entity": "spec",
+      "width": 1440,
+      "format": "html",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": true,
+      "downloadStatus": 200,
+      "filename": "spec_Export-audit-Spec_current.html",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    },
+    {
+      "entity": "story",
+      "width": 390,
+      "format": "markdown",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": null,
+      "downloadStatus": 200,
+      "filename": "story_Export-audit-Story_current.md",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    },
+    {
+      "entity": "spec",
+      "width": 390,
+      "format": "html",
+      "scope": "current",
+      "modalNamed": true,
+      "focusEntered": true,
+      "tabWrap": true,
+      "previewKeyboard": true,
+      "previewTitle": true,
+      "sandboxed": true,
+      "downloadStatus": 200,
+      "filename": "spec_Export-audit-Spec_current.html",
+      "closesAfterDownload": true,
+      "restoredFocus": true,
+      "restoredParentModal": true,
+      "downloadBodyVerified": true
+    }
+  ],
+  "subject_state_unchanged": true,
+  "preflight": {
+    "story": {
+      "complete": true,
+      "formats": [
+        "html",
+        "markdown"
+      ]
+    },
+    "spec": {
+      "complete": true,
+      "formats": [
+        "html",
+        "markdown"
+      ]
+    }
+  },
+  "provenance": {
+    "artifacts": {
+      "core": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "community": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      }
+    },
+    "installed_package_members": 1380,
+    "original_stores_used": false,
+    "edition": "baseline"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "edition": "lite",
+  "original_stores_used": false,
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+      },
+      "package_members": 1485
+    }
+  ],
+  "sqlite_integrity": "ok",
+  "outcomes": {
+    "missing": {
+      "decision": [
+        "blocked",
+        "blocking",
+        "failed",
+        [
+          "requirement_lint_required"
+        ]
+      ],
+      "edition": 1,
+      "receipt_selected": false
+    },
+    "disabled": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 1,
+      "receipt_selected": false
+    },
+    "findings_accepted": {
+      "decision": [
+        "ready",
+        "blocking",
+        "accepted",
+        []
+      ],
+      "edition": 1,
+      "receipt_selected": true
+    },
+    "current_after_restart": {
+      "decision": [
+        "ready",
+        "blocking",
+        "accepted",
+        []
+      ],
+      "edition": 1,
+      "receipt_selected": true
+    },
+    "old_edition_missing": {
+      "decision": [
+        "blocked",
+        "blocking",
+        "failed",
+        [
+          "requirement_lint_required"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "override_off": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "off_after_restart": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "restored_requires_current": {
+      "decision": [
+        "blocked",
+        "blocking",
+        "failed",
+        [
+          "requirement_lint_required"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "new_edition_accepted": {
+      "decision": [
+        "ready",
+        "blocking",
+        "accepted",
+        []
+      ],
+      "edition": 2,
+      "receipt_selected": true
+    },
+    "control_still_off": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 1,
+      "receipt_selected": false
+    }
+  }
+}

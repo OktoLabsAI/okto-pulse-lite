@@ -1,0 +1,2323 @@
+........FFFFFFFFFFFFFFFFF...                                             [100%]
+================================== FAILURES ===================================
+_______________ test_knowledge_lifecycle_create_get_list_delete _______________
+
+client = <starlette.testclient.TestClient object at 0x0000013091CB9BE0>
+
+    @pytest.mark.asyncio
+    async def test_knowledge_lifecycle_create_get_list_delete(client) -> None:
+        spec_id = await _seed_spec()
+
+>       created = client.post(f"{PREFIX}/specs/{spec_id}/knowledge", json=_kb_payload())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:138:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:35.028971] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:35.033154] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete remaining=0
+[TEST] [2026-11-30T10:37:35.071857] [INFO] [test] TEST_METADATA class=N/A function=test_knowledge_lifecycle_create_get_list_delete params={}
+[TEST] [2026-11-30T10:37:35.072188] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete
+[TEST] [2026-11-30T10:37:35.072504] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_knowledge_lifecycle_create_get_list_delete params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:36.628072] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete status=PASSED elapsed=1.556s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete status=PASSED elapsed=1.556s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+______________ test_spec_governance_round_trip_and_invalid_write ______________
+
+client = <starlette.testclient.TestClient object at 0x0000013092971950>
+
+    @pytest.mark.asyncio
+    async def test_spec_governance_round_trip_and_invalid_write(client) -> None:
+        spec_id = await _seed_spec()
+        metadata = valid_governance_metadata()
+        payload = {**_kb_payload(), "governance_metadata": metadata}
+
+>       created = client.post(f"{PREFIX}/specs/{spec_id}/knowledge", json=payload)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:163:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:36.632986] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:36.633459] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write remaining=0
+[TEST] [2026-11-30T10:37:36.649628] [INFO] [test] TEST_METADATA class=N/A function=test_spec_governance_round_trip_and_invalid_write params={}
+[TEST] [2026-11-30T10:37:36.649850] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write
+[TEST] [2026-11-30T10:37:36.650133] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_spec_governance_round_trip_and_invalid_write params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:37.708453] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write status=PASSED elapsed=1.059s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write status=PASSED elapsed=1.059s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+___________________ test_create_knowledge_missing_spec_404 ____________________
+
+client = <starlette.testclient.TestClient object at 0x0000013091D55A90>
+
+    @pytest.mark.asyncio
+    async def test_create_knowledge_missing_spec_404(client) -> None:
+>       resp = client.post(f"{PREFIX}/specs/{_missing()}/knowledge", json=_kb_payload())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:180:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:37.715005] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:37.715765] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404 remaining=0
+[TEST] [2026-11-30T10:37:37.731929] [INFO] [test] TEST_METADATA class=N/A function=test_create_knowledge_missing_spec_404 params={}
+[TEST] [2026-11-30T10:37:37.732162] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404
+[TEST] [2026-11-30T10:37:37.732461] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_create_knowledge_missing_spec_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:38.289596] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404 status=PASSED elapsed=0.557s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404 status=PASSED elapsed=0.557s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+______________________ test_get_knowledge_cross_spec_404 ______________________
+
+client = <starlette.testclient.TestClient object at 0x0000013091356C40>
+
+    @pytest.mark.asyncio
+    async def test_get_knowledge_cross_spec_404(client) -> None:
+        spec_id = await _seed_spec()
+        other_spec = await _seed_spec()
+>       kb_id = client.post(f"{PREFIX}/specs/{spec_id}/knowledge", json=_kb_payload()).json()["id"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:189:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:38.295315] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:38.295812] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404 remaining=0
+[TEST] [2026-11-30T10:37:38.310877] [INFO] [test] TEST_METADATA class=N/A function=test_get_knowledge_cross_spec_404 params={}
+[TEST] [2026-11-30T10:37:38.311034] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404
+[TEST] [2026-11-30T10:37:38.311282] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_get_knowledge_cross_spec_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:38.898480] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404 status=PASSED elapsed=0.587s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404 status=PASSED elapsed=0.587s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+______________________ test_delete_knowledge_missing_404 ______________________
+
+client = <starlette.testclient.TestClient object at 0x000001309133CB00>
+
+    @pytest.mark.asyncio
+    async def test_delete_knowledge_missing_404(client) -> None:
+        spec_id = await _seed_spec()
+>       resp = client.delete(f"{PREFIX}/specs/{spec_id}/knowledge/{_missing()}")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:199:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:645: in delete
+    return super().delete(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1251: in delete
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:38.904222] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:38.904847] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404 remaining=0
+[TEST] [2026-11-30T10:37:38.916155] [INFO] [test] TEST_METADATA class=N/A function=test_delete_knowledge_missing_404 params={}
+[TEST] [2026-11-30T10:37:38.916291] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404
+[TEST] [2026-11-30T10:37:38.916509] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_delete_knowledge_missing_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:39.396480] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404 status=PASSED elapsed=0.480s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404 status=PASSED elapsed=0.480s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+________________ test_list_knowledge_unknown_spec_is_not_found ________________
+
+client = <starlette.testclient.TestClient object at 0x000001308F82D490>
+
+    @pytest.mark.asyncio
+    async def test_list_knowledge_unknown_spec_is_not_found(client) -> None:
+>       resp = client.get(f"{PREFIX}/specs/{_missing()}/knowledge")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:206:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:483: in get
+    return super().get(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:39.402512] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:39.403178] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found remaining=0
+[TEST] [2026-11-30T10:37:39.419161] [INFO] [test] TEST_METADATA class=N/A function=test_list_knowledge_unknown_spec_is_not_found params={}
+[TEST] [2026-11-30T10:37:39.419373] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found
+[TEST] [2026-11-30T10:37:39.419667] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_list_knowledge_unknown_spec_is_not_found params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:39.972305] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found status=PASSED elapsed=0.553s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found status=PASSED elapsed=0.553s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+__________________ test_qa_create_list_and_missing_spec_404 ___________________
+
+client = <starlette.testclient.TestClient object at 0x000001309102CF30>
+
+    @pytest.mark.asyncio
+    async def test_qa_create_list_and_missing_spec_404(client) -> None:
+        spec_id = await _seed_spec()
+>       created = client.post(f"{PREFIX}/specs/{spec_id}/qa", json={"question": "why?"})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:217:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:39.978709] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:39.979365] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404 remaining=0
+[TEST] [2026-11-30T10:37:39.996817] [INFO] [test] TEST_METADATA class=N/A function=test_qa_create_list_and_missing_spec_404 params={}
+[TEST] [2026-11-30T10:37:39.997092] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404
+[TEST] [2026-11-30T10:37:39.997498] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_qa_create_list_and_missing_spec_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:40.548144] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404 status=PASSED elapsed=0.551s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404 status=PASSED elapsed=0.551s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+_______________ test_answer_self_answer_200_retains_attribution _______________
+
+client = <starlette.testclient.TestClient object at 0x0000013091D959D0>
+
+    @pytest.mark.asyncio
+    async def test_answer_self_answer_200_retains_attribution(client) -> None:
+        """The Lite policy lets the same actor ask and answer a Spec question."""
+        spec_id = await _seed_spec()
+>       qa_id = client.post(f"{PREFIX}/specs/{spec_id}/qa", json={"question": "self?"}).json()["id"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:234:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:40.552437] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:40.552967] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution remaining=0
+[TEST] [2026-11-30T10:37:40.565872] [INFO] [test] TEST_METADATA class=N/A function=test_answer_self_answer_200_retains_attribution params={}
+[TEST] [2026-11-30T10:37:40.566040] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution
+[TEST] [2026-11-30T10:37:40.566322] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_answer_self_answer_200_retains_attribution params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:41.172555] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution status=PASSED elapsed=0.606s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution status=PASSED elapsed=0.606s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+___________________ test_answer_success_when_asker_differs ____________________
+
+client = <starlette.testclient.TestClient object at 0x0000013091308F50>
+
+    @pytest.mark.asyncio
+    async def test_answer_success_when_asker_differs(client) -> None:
+        spec_id = await _seed_spec()
+        qa_id = await _seed_question(spec_id, asked_by=OTHER)
+>       resp = client.post(
+            f"{PREFIX}/specs/{spec_id}/qa/{qa_id}/answer", json={"answer": "the answer"}
+        )
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:246:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:41.178905] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:41.179607] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs remaining=0
+[TEST] [2026-11-30T10:37:41.195992] [INFO] [test] TEST_METADATA class=N/A function=test_answer_success_when_asker_differs params={}
+[TEST] [2026-11-30T10:37:41.196237] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs
+[TEST] [2026-11-30T10:37:41.196559] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_answer_success_when_asker_differs params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:41.744742] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs status=PASSED elapsed=0.548s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs status=PASSED elapsed=0.548s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+_________________________ test_answer_missing_qa_404 __________________________
+
+client = <starlette.testclient.TestClient object at 0x00000130915F9950>
+
+    @pytest.mark.asyncio
+    async def test_answer_missing_qa_404(client) -> None:
+        spec_id = await _seed_spec()
+>       resp = client.post(
+            f"{PREFIX}/specs/{spec_id}/qa/{_missing()}/answer", json={"answer": "x"}
+        )
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:258:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:41.750622] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:41.751308] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404 remaining=0
+[TEST] [2026-11-30T10:37:41.768598] [INFO] [test] TEST_METADATA class=N/A function=test_answer_missing_qa_404 params={}
+[TEST] [2026-11-30T10:37:41.768806] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404
+[TEST] [2026-11-30T10:37:41.769074] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_answer_missing_qa_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:42.805092] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404 status=PASSED elapsed=1.036s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404 status=PASSED elapsed=1.036s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+____________________ test_delete_question_and_missing_404 _____________________
+
+client = <starlette.testclient.TestClient object at 0x0000013091138500>
+
+    @pytest.mark.asyncio
+    async def test_delete_question_and_missing_404(client) -> None:
+        spec_id = await _seed_spec()
+>       qa_id = client.post(f"{PREFIX}/specs/{spec_id}/qa", json={"question": "del?"}).json()["id"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:268:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:42.811272] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:42.811840] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404 remaining=0
+[TEST] [2026-11-30T10:37:42.827998] [INFO] [test] TEST_METADATA class=N/A function=test_delete_question_and_missing_404 params={}
+[TEST] [2026-11-30T10:37:42.828258] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404
+[TEST] [2026-11-30T10:37:42.828672] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_delete_question_and_missing_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:43.408626] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404 status=PASSED elapsed=0.580s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404 status=PASSED elapsed=0.580s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+_______________ test_foreign_spec_qa_fails_closed_without_audit _______________
+
+client = <starlette.testclient.TestClient object at 0x0000013090CB89B0>
+
+    @pytest.mark.asyncio
+    async def test_foreign_spec_qa_fails_closed_without_audit(client) -> None:
+        from sqlalchemy import func, select
+        from sqlalchemy_test_models import ActivityLog, Spec, SpecQAItem
+
+        spec_id = await _seed_spec(owner=OTHER)
+        qa_id = await _seed_question(spec_id, asked_by=OTHER)
+        async with get_session_factory()() as db:
+            spec = await db.get(Spec, spec_id)
+            board_id = spec.board_id
+
+        async def _state() -> tuple[list[tuple], int]:
+            async with get_session_factory()() as db:
+                items = list(
+                    await db.scalars(
+                        select(SpecQAItem)
+                        .where(SpecQAItem.spec_id == spec_id)
+                        .order_by(SpecQAItem.id)
+                    )
+                )
+                activity = await db.scalar(
+                    select(func.count())
+                    .select_from(ActivityLog)
+                    .where(ActivityLog.board_id == board_id)
+                )
+                return [
+                    (
+                        item.id,
+                        item.answer,
+                        tuple(item.selected or []),
+                        item.answered_by,
+                        item.answered_at,
+                    )
+                    for item in items
+                ], activity
+
+        before = await _state()
+>       listed = client.get(f"{PREFIX}/specs/{spec_id}/qa")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:315:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:483: in get
+    return super().get(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:43.415603] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:43.416358] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit remaining=0
+[TEST] [2026-11-30T10:37:43.432301] [INFO] [test] TEST_METADATA class=N/A function=test_foreign_spec_qa_fails_closed_without_audit params={}
+[TEST] [2026-11-30T10:37:43.432501] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit
+[TEST] [2026-11-30T10:37:43.432760] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_foreign_spec_qa_fails_closed_without_audit params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:43.933145] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit status=PASSED elapsed=0.501s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit status=PASSED elapsed=0.501s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+_______ test_spec_qa_wrong_parent_same_board_fails_closed_without_audit _______
+
+client = <starlette.testclient.TestClient object at 0x0000013091305550>
+
+    @pytest.mark.asyncio
+    async def test_spec_qa_wrong_parent_same_board_fails_closed_without_audit(
+        client,
+    ) -> None:
+        from sqlalchemy import func, select
+        from sqlalchemy_test_models import ActivityLog, Spec, SpecQAItem
+        from core.models.schemas import SpecCreate
+        from core.services import SpecService
+
+        requested_spec_id = await _seed_spec()
+        async with get_session_factory()() as db:
+            requested_spec = await db.get(Spec, requested_spec_id)
+            other_spec = await SpecService(db).create_spec(
+                requested_spec.board_id,
+                USER,
+                SpecCreate(
+                    title=f"qa-other-parent-{uuid.uuid4().hex[:6]}",
+                    delivery_context="brownfield",
+                ),
+            )
+            await db.commit()
+            board_id = requested_spec.board_id
+            other_spec_id = other_spec.id
+        qa_id = await _seed_question(other_spec_id, asked_by=OTHER)
+
+        async def _state() -> tuple:
+            async with get_session_factory()() as db:
+                qa = await db.get(SpecQAItem, qa_id)
+                activity_count = await db.scalar(
+                    select(func.count())
+                    .select_from(ActivityLog)
+                    .where(ActivityLog.board_id == board_id)
+                )
+                return (
+                    qa is not None,
+                    qa.answer if qa else None,
+                    tuple(qa.selected or []) if qa else (),
+                    qa.answered_by if qa else None,
+                    qa.answered_at if qa else None,
+                    activity_count,
+                )
+
+        before = await _state()
+>       answered = client.post(
+            f"{PREFIX}/specs/{requested_spec_id}/qa/{qa_id}/answer",
+            json={"answer": "must not persist"},
+        )
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:379:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:43.938540] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:43.939102] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit remaining=0
+[TEST] [2026-11-30T10:37:43.954834] [INFO] [test] TEST_METADATA class=N/A function=test_spec_qa_wrong_parent_same_board_fails_closed_without_audit params={}
+[TEST] [2026-11-30T10:37:43.955086] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit
+[TEST] [2026-11-30T10:37:43.955439] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_spec_qa_wrong_parent_same_board_fails_closed_without_audit params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:44.576564] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit status=PASSED elapsed=0.621s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit status=PASSED elapsed=0.621s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+___________________ test_submit_evaluation_missing_spec_404 ___________________
+
+client = <starlette.testclient.TestClient object at 0x00000130915AC830>
+
+    @pytest.mark.asyncio
+    async def test_submit_evaluation_missing_spec_404(client) -> None:
+>       resp = client.post(f"{PREFIX}/specs/{_missing()}/evaluations", json=_eval_payload())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:399:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:44.582892] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:44.583750] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404 remaining=0
+[TEST] [2026-11-30T10:37:44.603125] [INFO] [test] TEST_METADATA class=N/A function=test_submit_evaluation_missing_spec_404 params={}
+[TEST] [2026-11-30T10:37:44.603436] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404
+[TEST] [2026-11-30T10:37:44.603925] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_submit_evaluation_missing_spec_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:45.227738] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404 status=PASSED elapsed=0.624s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404 status=PASSED elapsed=0.624s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+__________________ test_submit_evaluation_not_validated_409 ___________________
+
+client = <starlette.testclient.TestClient object at 0x00000130916BA6D0>
+
+    @pytest.mark.asyncio
+    async def test_submit_evaluation_not_validated_409(client) -> None:
+        # A freshly-created spec is in draft, not 'validated' \u2192 the service ValueError
+        # propagates and the adapter maps it to 409 (legacy contract).
+        spec_id = await _seed_spec()
+>       resp = client.post(f"{PREFIX}/specs/{spec_id}/evaluations", json=_eval_payload())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:409:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:556: in post
+    return super().post(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:45.234815] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:45.235650] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409 remaining=0
+[TEST] [2026-11-30T10:37:45.254739] [INFO] [test] TEST_METADATA class=N/A function=test_submit_evaluation_not_validated_409 params={}
+[TEST] [2026-11-30T10:37:45.255021] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409
+[TEST] [2026-11-30T10:37:45.255417] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_submit_evaluation_not_validated_409 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:45.936019] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409 status=PASSED elapsed=0.681s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409 status=PASSED elapsed=0.681s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+__________________ test_list_evaluations_200_and_missing_404 __________________
+
+client = <starlette.testclient.TestClient object at 0x000001308FC0B690>
+
+    @pytest.mark.asyncio
+    async def test_list_evaluations_200_and_missing_404(client) -> None:
+        spec_id = await _seed_spec()
+>       ok = client.get(f"{PREFIX}/specs/{spec_id}/evaluations")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:417:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:483: in get
+    return super().get(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:45.942756] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:45.943485] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404 remaining=0
+[TEST] [2026-11-30T10:37:45.960906] [INFO] [test] TEST_METADATA class=N/A function=test_list_evaluations_200_and_missing_404 params={}
+[TEST] [2026-11-30T10:37:45.961217] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404
+[TEST] [2026-11-30T10:37:45.961706] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404 remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_list_evaluations_200_and_missing_404 params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:46.634039] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404 status=PASSED elapsed=0.673s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404 status=PASSED elapsed=0.673s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404 remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+_________ test_foreign_spec_knowledge_and_evaluations_are_fail_closed _________
+
+client = <starlette.testclient.TestClient object at 0x000001308F814E50>
+
+    @pytest.mark.asyncio
+    async def test_foreign_spec_knowledge_and_evaluations_are_fail_closed(client) -> None:
+        from sqlalchemy import func, select
+        from sqlalchemy_test_models import ActivityLog, Spec, SpecKnowledgeBase
+
+        spec_id = await _seed_spec(owner=OTHER)
+        kb_id = f"kb-foreign-{uuid.uuid4().hex[:8]}"
+        async with get_session_factory()() as db:
+            spec = await db.get(Spec, spec_id)
+            spec.evaluations = [
+                {
+                    "id": "eval_foreign",
+                    "evaluator_id": OTHER,
+                    "overall_score": 90,
+                    "recommendation": "approve",
+                    "stale": False,
+                }
+            ]
+            db.add(
+                SpecKnowledgeBase(
+                    id=kb_id,
+                    spec_id=spec_id,
+                    title="foreign",
+                    content="private",
+                    mime_type="text/markdown",
+                    created_by=OTHER,
+                )
+            )
+            await db.commit()
+            board_id = spec.board_id
+
+        async def _state() -> tuple[list, list, int]:
+            async with get_session_factory()() as db:
+                spec = await db.get(Spec, spec_id)
+                kb_ids = list(
+                    await db.scalars(
+                        select(SpecKnowledgeBase.id).where(
+                            SpecKnowledgeBase.spec_id == spec_id
+                        )
+                    )
+                )
+                activity = await db.scalar(
+                    select(func.count())
+                    .select_from(ActivityLog)
+                    .where(ActivityLog.board_id == board_id)
+                )
+                return list(spec.evaluations or []), kb_ids, activity
+
+        before = await _state()
+        responses = (
+>           client.get(f"{PREFIX}/specs/{spec_id}/knowledge"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            client.get(f"{PREFIX}/specs/{spec_id}/knowledge/{kb_id}"),
+            client.post(f"{PREFIX}/specs/{spec_id}/knowledge", json=_kb_payload()),
+            client.delete(f"{PREFIX}/specs/{spec_id}/knowledge/{kb_id}"),
+            client.get(f"{PREFIX}/specs/{spec_id}/evaluations"),
+            client.post(f"{PREFIX}/specs/{spec_id}/evaluations", json=_eval_payload()),
+        )
+
+upstream\core\tests\test_r01a_specs_knowledge_qa_eval_uow.py:476:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:483: in get
+    return super().get(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:455: in request
+    return super().request(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:670: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:690: in app
+    await route.handle(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\routing.py:280: in handle
+    await self.app(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:649: in solve_dependencies
+    solved_result = await solve_dependencies(
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\dependencies\utils.py:678: in solve_dependencies
+    solved = await call(**solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\pulse_lite\api\auth_deps.py:77: in get_current_principal
+    principal = await get_auth_provider().authenticate(credential)
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_auth_provider() -> AuthenticationPort:
+        """Return the registered port or fail closed before processing work."""
+        from core.composition import (
+            current_runtime_composition,
+        )
+
+        composition = current_runtime_composition()
+        if composition is not None and composition.auth_provider is not None:
+            return composition.auth_provider
+        provider = resolve_runtime_value(_RUNTIME_KEY)
+        if provider is None:
+>           raise RuntimeError(
+                "AuthenticationPort not configured. Call configure_auth() from the "
+                "edition composition root first."
+            )
+E           RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.
+
+src\core\infra\auth.py:42: RuntimeError
+---------------------------- Captured stdout setup ----------------------------
+[TEST] [2026-11-30T10:37:46.640566] [DEBUG] [test] ISOLATION: singletons reset (session_mgr, embedding_cache)
+[TEST] [2026-11-30T10:37:46.641275] [DEBUG] [test.kg.health_probe_isolation] KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed remaining=0
+[TEST] [2026-11-30T10:37:46.658412] [INFO] [test] TEST_METADATA class=N/A function=test_foreign_spec_knowledge_and_evaluations_are_fail_closed params={}
+[TEST] [2026-11-30T10:37:46.658691] [INFO] [test] TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed
+[TEST] [2026-11-30T10:37:46.659083] [DEBUG] [test] TIMEOUT set to 120.0s for this test
+----------------------------- Captured log setup ------------------------------
+DEBUG    test:conftest.py:1892 ISOLATION: singletons reset (session_mgr, embedding_cache)
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_setup nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed remaining=0
+INFO     test:conftest.py:1769 TEST_METADATA class=N/A function=test_foreign_spec_knowledge_and_evaluations_are_fail_closed params={}
+INFO     test:test_logging.py:251 TEST_START id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed
+DEBUG    test:conftest.py:1860 TIMEOUT set to 120.0s for this test
+-------------------------- Captured stdout teardown ---------------------------
+[TEST] [2026-11-30T10:37:47.785881] [INFO] [test] TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed status=PASSED elapsed=1.127s
+---------------------------- Captured log teardown ----------------------------
+INFO     test:test_logging.py:262 TEST_END id=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed status=PASSED elapsed=1.127s
+DEBUG    test.kg.health_probe_isolation:conftest.py:1829 KG_HEALTH_PROBE_DRAIN phase=before_registry_teardown nodeid=upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed remaining=0
+DEBUG    test:conftest.py:1900 ISOLATION: singletons reset after teardown
+============================== warnings summary ===============================
+..\..\..\..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404
+FAILED upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed
+17 failed, 11 passed, 1 warning in 49.37s

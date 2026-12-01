@@ -1,0 +1,118 @@
+{
+  "scope": "Refresh the generated F16 ownership counts and compare the rebuilt wheel with the previously qualified payload.",
+  "authority": "M01/M12/M14/R07",
+  "matrix_id": "files:community:README.md",
+  "product_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "readme": {
+    "before_commit": "9ef65d8a600fa08fc79ab90873d393b15aa40f34",
+    "before_blob": "913f2db3041940263162f5dbc8921ba239b6cb6f",
+    "after_blob": "a2bca759b6774d22c0bdf160eeeebe1e95bcd12e",
+    "core_import_rows": {
+      "before": 8233,
+      "after": 8236
+    },
+    "community_import_rows": {
+      "before": 1615,
+      "after": 1625
+    },
+    "generated_projection": {
+      "path": "inventory/evidence/f16-readme-wheel/generated-f16.md",
+      "sha256": "35ec0e6922c721b43aa512de6ad36c39736bbc82afcd0ea9d20e7edced193e12"
+    }
+  },
+  "tests": {
+    "checkout_focused_before": {
+      "passed": 44,
+      "failed": [
+        "test_f16_real_core_community_closure_is_terminal"
+      ],
+      "deselected": 1,
+      "artifacts": {
+        "log": {
+          "path": "inventory/evidence/f16-readme-wheel/lite.log",
+          "sha256": "b67805e86f201de6d0124dbac0c919b7d8115f710e50a660e24c3e883d047391"
+        },
+        "xml": {
+          "path": "inventory/evidence/f16-readme-wheel/lite.xml",
+          "sha256": "624f5adb2fdc0c9375a7fe8e5170936d27da9971b6480317a027342f915c36d8"
+        },
+        "exit": {
+          "path": "inventory/evidence/f16-readme-wheel/lite.exit",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        }
+      }
+    },
+    "checkout_f16_after": {
+      "passed": 1,
+      "failed": [],
+      "deselected": 0,
+      "artifacts": {
+        "log": {
+          "path": "inventory/evidence/f16-readme-wheel/f16.log",
+          "sha256": "2e8d196049c8211db8d21667be32dc064891c9828bbc8fda9c3f98c886a94fb4"
+        },
+        "xml": {
+          "path": "inventory/evidence/f16-readme-wheel/f16.xml",
+          "sha256": "ce3d10049d207fd9f34390cb8b9e50ec864ae33202a03b3ed52ca562c464c724"
+        },
+        "exit": {
+          "path": "inventory/evidence/f16-readme-wheel/f16.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "checkout_inherited_core": {
+      "passed": 174,
+      "failed": [],
+      "deselected": 0,
+      "artifacts": {
+        "log": {
+          "path": "inventory/evidence/f16-readme-wheel/core.log",
+          "sha256": "c4905b96321171aeef818b075db68ee465561e943be21e922da661e853c38dc7"
+        },
+        "xml": {
+          "path": "inventory/evidence/f16-readme-wheel/core.xml",
+          "sha256": "796b42d594cf2bc64d3f116c54ab1a0a6f9359f894db6f2a2e336f8774958eb4"
+        },
+        "exit": {
+          "path": "inventory/evidence/f16-readme-wheel/core.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    }
+  },
+  "wheel": {
+    "scope": "Rebuild the Lite wheel after the F16 README correction and compare the package against the previously qualified wheel and source.",
+    "before_wheel_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "after_wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "package_members": 1485,
+    "identical_payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "changed_archive_members": [
+      "okto_pulse_lite-0.4.3.dist-info/METADATA",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "changed_metadata_headers": [],
+    "metadata_readme_matches_git_before_and_checkout_after": true,
+    "runner": {
+      "path": "inventory/evidence/f16-readme-wheel/compare-f16-wheel.py",
+      "sha256": "c6b3b5868c484ce07f4203d072ab7e2e3ab16a5289846a04bd903c3296b0a50d"
+    },
+    "build_log": {
+      "path": "inventory/evidence/f16-readme-wheel/wheel.log",
+      "sha256": "753a1e704b7d77a38bd1a75e9b3486cf17ac5bc0e15808fafedc4675df44fd33"
+    },
+    "build_exit": {
+      "path": "inventory/evidence/f16-readme-wheel/wheel.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "comparison": {
+      "path": "inventory/evidence/f16-readme-wheel/wheel-comparison.json",
+      "sha256": "0147b94e7cba6a47ef5b1884460997dd4ed8f5e992e63cd4d0504e29312e5b4d"
+    },
+    "installation": {
+      "path": "inventory/evidence/f16-readme-wheel/wheel-install.json",
+      "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+    }
+  },
+  "original_stores_used": false
+}

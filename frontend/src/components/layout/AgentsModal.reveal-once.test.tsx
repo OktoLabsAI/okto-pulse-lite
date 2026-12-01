@@ -253,6 +253,37 @@ describe('AgentsModal reveal-once credentials', () => {
     );
   });
 
+  it('keeps the reveal-once buffer through refetch while the modal stays open', async () => {
+    const original = agent('agent-1', 'Claude Agent');
+    const refreshed = { ...original, name: 'Refreshed Agent' };
+    apiMock.listMyAgents.mockResolvedValueOnce([original]).mockResolvedValueOnce([refreshed]);
+    apiMock.regenerateAgentKey.mockResolvedValue({
+      agent: original,
+      reveal_once_secret: 'dash_rotated_secret',
+    });
+    const props = { isOpen: true, onClose: vi.fn() };
+    const { rerender } = render(<AgentsModal {...props} />);
+
+    await screen.findByText(original.name);
+    fireEvent.click(screen.getByTitle('Regenerate key'));
+    await screen.findByText('dash_rotated_secret');
+
+    permissionState.denied.add('agent.entity.read');
+    rerender(<AgentsModal {...props} />);
+    expect(screen.queryByText('dash_rotated_secret')).not.toBeInTheDocument();
+    expect(apiMock.listMyAgents).toHaveBeenCalledTimes(1);
+
+    permissionState.denied.delete('agent.entity.read');
+    rerender(<AgentsModal {...props} />);
+    await screen.findByText(refreshed.name);
+    expect(apiMock.listMyAgents).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('dash_rotated_secret')).toBeInTheDocument();
+    fireEvent.click(screen.getByTitle('claude_desktop_config.json'));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
+      expect.stringContaining('api_key=dash_rotated_secret'),
+    );
+  });
+
   it('grants or revokes board access without editing a legacy preset or ceiling', async () => {
     const existing = {
       ...agent('agent-board', 'Board Agent'),

@@ -9,12 +9,14 @@
  * keep working.
  */
 
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronRight, Network, X } from 'lucide-react';
 import { MarkdownContent } from '@/components/shared/MarkdownContent';
 import { KG_HELP_SECTIONS } from './KGHelpContent';
 import { SCHEMA_VERSION } from '@/constants/kg';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { trapDialogTab } from '@/hooks/useDialogFocusTrap';
 
 interface KGHelpModalProps {
   onClose: () => void;
@@ -27,29 +29,53 @@ export function KGHelpModal({ onClose, initialSectionId }: KGHelpModalProps) {
     KG_HELP_SECTIONS.find((s) => s.id === initialSectionId)?.id ??
     KG_HELP_SECTIONS[0].id;
   const [activeSection, setActiveSection] = useState(defaultSection);
-  useEscapeToClose(onClose);
+  const titleId = useId();
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEscapeToClose(onClose, { priority: 12 });
+
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    const parent = anchorRef.current?.closest<HTMLElement>('[role="dialog"]');
+    const originalInert = parent?.inert ?? false;
+    dialogRef.current?.focus();
+    if (parent) parent.inert = true;
+    return () => {
+      if (parent) parent.inert = originalInert;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
+  }, []);
 
   const current =
     KG_HELP_SECTIONS.find((s) => s.id === activeSection) ?? KG_HELP_SECTIONS[0];
 
-  return (
+  const overlay = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40"
       onClick={onClose}
       data-testid="kg-help-modal-overlay"
     >
       <div
-        className="relative w-[90vw] max-w-5xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 flex overflow-hidden"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="relative w-[90vw] max-w-5xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col overflow-hidden sm:flex-row"
         style={{ height: '85vh' }}
+        onKeyDown={(event) => {
+          trapDialogTab(event);
+          if (event.key === '?' || event.key.toLowerCase() === 'r') event.stopPropagation();
+        }}
         onClick={(e) => e.stopPropagation()}
         data-testid="kg-help-modal"
       >
         {/* Left sidebar — section index, same pattern as HelpPanel */}
-        <nav className="w-56 shrink-0 border-r border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex flex-col">
+        <nav aria-label="Help topics" className="flex shrink-0 flex-col border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/50 sm:w-56 sm:border-b-0 sm:border-r">
           <div className="px-4 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2.5">
             <Network size={20} className="text-blue-500" />
             <div>
-              <h2 className="text-sm font-bold text-gray-800 dark:text-gray-200">
+              <h2 id={titleId} className="text-sm font-bold text-gray-800 dark:text-gray-200">
                 Knowledge Graph Help
               </h2>
               <p className="text-[10px] text-gray-400 mt-0.5">
@@ -57,11 +83,25 @@ export function KGHelpModal({ onClose, initialSectionId }: KGHelpModalProps) {
               </p>
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto py-2">
+          <label className="block px-4 py-2 text-xs text-gray-600 dark:text-gray-300 sm:hidden">
+            Help topic
+            <select
+              className="mt-1 w-full rounded border border-gray-300 bg-white p-2 text-sm dark:border-gray-600 dark:bg-gray-900"
+              value={activeSection}
+              onChange={(event) => setActiveSection(event.target.value)}
+            >
+              {KG_HELP_SECTIONS.map((section) => (
+                <option key={section.id} value={section.id}>{section.title}</option>
+              ))}
+            </select>
+          </label>
+          <div className="hidden flex-1 overflow-y-auto py-2 sm:block">
             {KG_HELP_SECTIONS.map((section) => (
               <button
                 key={section.id}
+                type="button"
                 onClick={() => setActiveSection(section.id)}
+                aria-current={activeSection === section.id ? true : undefined}
                 data-testid={`kg-help-nav-${section.id}`}
                 className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2.5 transition-colors ${
                   activeSection === section.id
@@ -80,22 +120,23 @@ export function KGHelpModal({ onClose, initialSectionId }: KGHelpModalProps) {
         </nav>
 
         {/* Content area */}
-        <div className="flex-1 flex flex-col min-w-0">
-          <div className="flex items-center justify-between px-6 py-3 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 dark:border-gray-700 sm:px-6">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-semibold text-gray-800 dark:text-gray-200">
               {current.icon}
               {current.title}
             </h3>
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              className="shrink-0 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
               aria-label="Close help"
             >
               <X size={18} />
             </button>
           </div>
           <div
-            className="flex-1 overflow-y-auto px-6 py-4"
+            className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6"
             data-testid={`kg-help-content-${current.id}`}
           >
             {current.body.kind === 'markdown' ? (
@@ -107,5 +148,12 @@ export function KGHelpModal({ onClose, initialSectionId }: KGHelpModalProps) {
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <>
+      <span hidden ref={anchorRef} />
+      {createPortal(overlay, document.body)}
+    </>
   );
 }

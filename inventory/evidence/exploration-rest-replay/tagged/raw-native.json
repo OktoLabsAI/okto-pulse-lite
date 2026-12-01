@@ -1,0 +1,561 @@
+{
+  "native.commits": {
+    "method": "GET",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/commits",
+    "status": 200,
+    "body": {
+      "entries": [
+        {
+          "commit": "50e6292bafb84fa99e775f3650f4cec2:0000000000000194",
+          "kind": "data",
+          "observed_at": "2026-11-30T05:49:41.371698+00:00",
+          "ordered_at": "2026-11-30T05:49:41.371698+00:00",
+          "clock_adjusted": false,
+          "metadata": {
+            "actor": null,
+            "origin": "okto-pulse.community",
+            "reason": "update_node",
+            "correlation_id": null,
+            "attributes": {
+              "board_id": "0f9d4fef-fbf7-4ac4-bb16-17bd8ca792f4"
+            }
+          }
+        }
+      ],
+      "snapshot": "50e6292bafb84fa99e775f3650f4cec2:00000000000001a2",
+      "tracked_after": "50e6292bafb84fa99e775f3650f4cec2:00000000000000d6",
+      "has_more": true,
+      "next_after": "50e6292bafb84fa99e775f3650f4cec2:0000000000000194"
+    }
+  },
+  "native.as_of.initial": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/as-of",
+    "status": 200,
+    "body": {
+      "at": "50e6292bafb84fa99e775f3650f4cec2:0000000000000185",
+      "nodes": [
+        {
+          "type": "Decision",
+          "lineage": "2:1",
+          "properties": {
+            "id": "cedar-witness",
+            "title": "Cedar initial",
+            "content": "Cedar native search fixture",
+            "context": "Planning",
+            "justification": "Controlled reader verification",
+            "source_artifact_ref": "fixture:cedar-witness",
+            "graph_layer": "canonical",
+            "maturity_status": "active",
+            "source_session_id": "r5-replay",
+            "created_at": "2026-10-10T00:00:00+00:00",
+            "created_by_agent": "fixture",
+            "source_confidence": 0.9,
+            "relevance_score": 0.8,
+            "pre_cancellation_relevance_score": null,
+            "query_hits": 0,
+            "last_queried_at": null,
+            "last_recomputed_at": null,
+            "priority_boost": 0.0,
+            "superseded_by": null,
+            "superseded_at": null,
+            "revocation_reason": "",
+            "human_curated": false,
+            "generation": 0,
+            "source_span_start": null,
+            "source_span_end": null,
+            "source_span_quote": null,
+            "extraction_model_id": null,
+            "extraction_prompt_hash": null,
+            "source_content_hash": null,
+            "attestation_count": 1,
+            "last_attested_at": null,
+            "kind_of": "semantic",
+            "severity": null,
+            "source_status": null,
+            "source_created_at": null,
+            "source_updated_at": null,
+            "resolved_at": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          },
+          "since": "50e6292bafb84fa99e775f3650f4cec2:0000000000000169",
+          "id": "cedar-witness"
+        },
+        {
+          "type": "Decision",
+          "lineage": "2:2",
+          "properties": {
+            "id": "cedar-peer",
+            "title": "Cedar comparison",
+            "content": "Cedar native search fixture",
+            "context": "Planning",
+            "justification": "Controlled reader verification",
+            "source_artifact_ref": "fixture:cedar-peer",
+            "graph_layer": "canonical",
+            "maturity_status": "active",
+            "source_session_id": "r5-replay",
+            "created_at": "2026-10-10T00:00:00+00:00",
+            "created_by_agent": "fixture",
+            "source_confidence": 0.9,
+            "relevance_score": 0.8,
+            "pre_cancellation_relevance_score": null,
+            "query_hits": 0,
+            "last_queried_at": null,
+            "last_recomputed_at": null,
+            "priority_boost": 0.0,
+            "superseded_by": null,
+            "superseded_at": null,
+            "revocation_reason": "",
+            "human_curated": false,
+            "generation": 0,
+            "source_span_start": null,
+            "source_span_end": null,
+            "source_span_quote": null,
+            "extraction_model_id": null,
+            "extraction_prompt_hash": null,
+            "source_content_hash": null,
+            "attestation_count": 1,
+            "last_attested_at": null,
+            "kind_of": "semantic",
+            "severity": null,
+            "source_status": null,
+            "source_created_at": null,
+            "source_updated_at": null,
+            "resolved_at": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          },
+          "since": "50e6292bafb84fa99e775f3650f4cec2:000000000000017b",
+          "id": "cedar-peer"
+        }
+      ],
+      "edges": [
+        {
+          "type": "supersedes",
+          "lineage": "13:1",
+          "properties": {
+            "confidence": 0.91,
+            "created_by_session_id": "r5-replay",
+            "created_at": "2026-10-10T00:00:00+00:00",
+            "layer": "deterministic",
+            "rule_id": "r5-replay",
+            "created_by": "fixture",
+            "fallback_reason": ""
+          },
+          "since": "50e6292bafb84fa99e775f3650f4cec2:0000000000000185",
+          "source": {
+            "type": "Decision",
+            "id": "cedar-witness"
+          },
+          "target": {
+            "type": "Decision",
+            "id": "cedar-peer"
+          }
+        }
+      ],
+      "omitted_properties": [
+        "embedding"
+      ],
+      "complete": true
+    }
+  },
+  "native.as_of.revised": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/as-of",
+    "status": 200,
+    "body": {
+      "at": "50e6292bafb84fa99e775f3650f4cec2:0000000000000194",
+      "nodes": [
+        {
+          "type": "Decision",
+          "lineage": "2:1",
+          "properties": {
+            "id": "cedar-witness",
+            "title": "Cedar revised",
+            "content": "Cedar native search fixture",
+            "context": "Planning",
+            "justification": "Controlled reader verification",
+            "source_artifact_ref": "fixture:cedar-witness",
+            "graph_layer": "canonical",
+            "maturity_status": "active",
+            "source_session_id": "r5-replay",
+            "created_at": "2026-10-10T00:00:00+00:00",
+            "created_by_agent": "fixture",
+            "source_confidence": 0.9,
+            "relevance_score": 0.8,
+            "pre_cancellation_relevance_score": null,
+            "query_hits": 0,
+            "last_queried_at": null,
+            "last_recomputed_at": null,
+            "priority_boost": 0.0,
+            "superseded_by": null,
+            "superseded_at": null,
+            "revocation_reason": "",
+            "human_curated": false,
+            "generation": 0,
+            "source_span_start": null,
+            "source_span_end": null,
+            "source_span_quote": null,
+            "extraction_model_id": null,
+            "extraction_prompt_hash": null,
+            "source_content_hash": null,
+            "attestation_count": 1,
+            "last_attested_at": null,
+            "kind_of": "semantic",
+            "severity": null,
+            "source_status": null,
+            "source_created_at": null,
+            "source_updated_at": null,
+            "resolved_at": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          },
+          "since": "50e6292bafb84fa99e775f3650f4cec2:0000000000000194",
+          "id": "cedar-witness"
+        },
+        {
+          "type": "Decision",
+          "lineage": "2:2",
+          "properties": {
+            "id": "cedar-peer",
+            "title": "Cedar comparison",
+            "content": "Cedar native search fixture",
+            "context": "Planning",
+            "justification": "Controlled reader verification",
+            "source_artifact_ref": "fixture:cedar-peer",
+            "graph_layer": "canonical",
+            "maturity_status": "active",
+            "source_session_id": "r5-replay",
+            "created_at": "2026-10-10T00:00:00+00:00",
+            "created_by_agent": "fixture",
+            "source_confidence": 0.9,
+            "relevance_score": 0.8,
+            "pre_cancellation_relevance_score": null,
+            "query_hits": 0,
+            "last_queried_at": null,
+            "last_recomputed_at": null,
+            "priority_boost": 0.0,
+            "superseded_by": null,
+            "superseded_at": null,
+            "revocation_reason": "",
+            "human_curated": false,
+            "generation": 0,
+            "source_span_start": null,
+            "source_span_end": null,
+            "source_span_quote": null,
+            "extraction_model_id": null,
+            "extraction_prompt_hash": null,
+            "source_content_hash": null,
+            "attestation_count": 1,
+            "last_attested_at": null,
+            "kind_of": "semantic",
+            "severity": null,
+            "source_status": null,
+            "source_created_at": null,
+            "source_updated_at": null,
+            "resolved_at": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          },
+          "since": "50e6292bafb84fa99e775f3650f4cec2:000000000000017b",
+          "id": "cedar-peer"
+        }
+      ],
+      "edges": [
+        {
+          "type": "supersedes",
+          "lineage": "13:1",
+          "properties": {
+            "confidence": 0.91,
+            "created_by_session_id": "r5-replay",
+            "created_at": "2026-10-10T00:00:00+00:00",
+            "layer": "deterministic",
+            "rule_id": "r5-replay",
+            "created_by": "fixture",
+            "fallback_reason": ""
+          },
+          "since": "50e6292bafb84fa99e775f3650f4cec2:0000000000000185",
+          "source": {
+            "type": "Decision",
+            "id": "cedar-witness"
+          },
+          "target": {
+            "type": "Decision",
+            "id": "cedar-peer"
+          }
+        }
+      ],
+      "omitted_properties": [
+        "embedding"
+      ],
+      "complete": true
+    }
+  },
+  "native.diff": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/diff",
+    "status": 200,
+    "body": {
+      "before": "50e6292bafb84fa99e775f3650f4cec2:0000000000000185",
+      "after": "50e6292bafb84fa99e775f3650f4cec2:0000000000000194",
+      "complete": true,
+      "omitted_properties": [
+        "embedding"
+      ],
+      "schema_changes": [],
+      "changes": [
+        {
+          "type": "Decision",
+          "kind": "node",
+          "lineage": "2:1",
+          "before_entity": {
+            "type": "Decision",
+            "lineage": "2:1",
+            "properties": {
+              "id": "cedar-witness",
+              "title": "Cedar initial",
+              "content": "Cedar native search fixture",
+              "context": "Planning",
+              "justification": "Controlled reader verification",
+              "source_artifact_ref": "fixture:cedar-witness",
+              "graph_layer": "canonical",
+              "maturity_status": "active",
+              "source_session_id": "r5-replay",
+              "created_at": "2026-10-10T00:00:00+00:00",
+              "created_by_agent": "fixture",
+              "source_confidence": 0.9,
+              "relevance_score": 0.8,
+              "pre_cancellation_relevance_score": null,
+              "query_hits": 0,
+              "last_queried_at": null,
+              "last_recomputed_at": null,
+              "priority_boost": 0.0,
+              "superseded_by": null,
+              "superseded_at": null,
+              "revocation_reason": "",
+              "human_curated": false,
+              "generation": 0,
+              "source_span_start": null,
+              "source_span_end": null,
+              "source_span_quote": null,
+              "extraction_model_id": null,
+              "extraction_prompt_hash": null,
+              "source_content_hash": null,
+              "attestation_count": 1,
+              "last_attested_at": null,
+              "kind_of": "semantic",
+              "severity": null,
+              "source_status": null,
+              "source_created_at": null,
+              "source_updated_at": null,
+              "resolved_at": null,
+              "investigation_receipt_id": null,
+              "source_ref": null,
+              "attestor_actor_id": null,
+              "declared_revision": null,
+              "workspace_state_id": null,
+              "code_path": null,
+              "symbol_qualified_name": null,
+              "symbol_kind": null,
+              "selector_kind": null,
+              "selector_fingerprint": null,
+              "resolution_state": null
+            },
+            "since": "50e6292bafb84fa99e775f3650f4cec2:0000000000000169",
+            "id": "cedar-witness"
+          },
+          "after_entity": {
+            "type": "Decision",
+            "lineage": "2:1",
+            "properties": {
+              "id": "cedar-witness",
+              "title": "Cedar revised",
+              "content": "Cedar native search fixture",
+              "context": "Planning",
+              "justification": "Controlled reader verification",
+              "source_artifact_ref": "fixture:cedar-witness",
+              "graph_layer": "canonical",
+              "maturity_status": "active",
+              "source_session_id": "r5-replay",
+              "created_at": "2026-10-10T00:00:00+00:00",
+              "created_by_agent": "fixture",
+              "source_confidence": 0.9,
+              "relevance_score": 0.8,
+              "pre_cancellation_relevance_score": null,
+              "query_hits": 0,
+              "last_queried_at": null,
+              "last_recomputed_at": null,
+              "priority_boost": 0.0,
+              "superseded_by": null,
+              "superseded_at": null,
+              "revocation_reason": "",
+              "human_curated": false,
+              "generation": 0,
+              "source_span_start": null,
+              "source_span_end": null,
+              "source_span_quote": null,
+              "extraction_model_id": null,
+              "extraction_prompt_hash": null,
+              "source_content_hash": null,
+              "attestation_count": 1,
+              "last_attested_at": null,
+              "kind_of": "semantic",
+              "severity": null,
+              "source_status": null,
+              "source_created_at": null,
+              "source_updated_at": null,
+              "resolved_at": null,
+              "investigation_receipt_id": null,
+              "source_ref": null,
+              "attestor_actor_id": null,
+              "declared_revision": null,
+              "workspace_state_id": null,
+              "code_path": null,
+              "symbol_qualified_name": null,
+              "symbol_kind": null,
+              "selector_kind": null,
+              "selector_fingerprint": null,
+              "resolution_state": null
+            },
+            "since": "50e6292bafb84fa99e775f3650f4cec2:0000000000000194",
+            "id": "cedar-witness"
+          },
+          "operation": "updated",
+          "properties": [
+            {
+              "name": "title",
+              "before_present": true,
+              "after_present": true,
+              "before": "Cedar initial",
+              "after": "Cedar revised"
+            }
+          ],
+          "labels_added": [],
+          "labels_removed": []
+        }
+      ]
+    }
+  },
+  "native.readiness": {
+    "method": "GET",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search/readiness/Decision",
+    "status": 200,
+    "body": {
+      "supported": true,
+      "ready": true,
+      "node_type": "Decision",
+      "modes": [
+        "text",
+        "hybrid"
+      ]
+    }
+  },
+  "native.search.cedar": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search",
+    "status": 200,
+    "body": {
+      "hits": [
+        {
+          "node_id": "cedar-witness",
+          "node_type": "Decision",
+          "title": "Cedar revised",
+          "score": 0.5469646703818639,
+          "lexical_score": 0.5469646703818639,
+          "vector_score": null
+        },
+        {
+          "node_id": "cedar-peer",
+          "node_type": "Decision",
+          "title": "Cedar comparison",
+          "score": 0.5469646703818639,
+          "lexical_score": 0.5469646703818639,
+          "vector_score": null
+        }
+      ],
+      "mode": "text",
+      "ranking": "bm25",
+      "snapshot": "418",
+      "lexical_regime": "exact_index",
+      "vector_regime": "disabled",
+      "filter_rows_scanned": 2,
+      "complete": true
+    }
+  },
+  "native.search.revised": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search",
+    "status": 200,
+    "body": {
+      "hits": [
+        {
+          "node_id": "cedar-witness",
+          "node_type": "Decision",
+          "title": "Cedar revised",
+          "score": 1.3862943611198906,
+          "lexical_score": 1.3862943611198906,
+          "vector_score": null
+        }
+      ],
+      "mode": "text",
+      "ranking": "bm25",
+      "snapshot": "418",
+      "lexical_regime": "exact_index",
+      "vector_regime": "disabled",
+      "filter_rows_scanned": 2,
+      "complete": true
+    }
+  },
+  "native.search.none": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search",
+    "status": 200,
+    "body": {
+      "hits": [],
+      "mode": "text",
+      "ranking": "bm25",
+      "snapshot": "418",
+      "lexical_regime": "exact_index",
+      "vector_regime": "disabled",
+      "filter_rows_scanned": 2,
+      "complete": true
+    }
+  }
+}

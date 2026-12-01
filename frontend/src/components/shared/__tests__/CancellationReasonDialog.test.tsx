@@ -1,8 +1,48 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { CancellationDetails, CancellationReasonDialog } from '../CancellationReasonDialog';
 
 describe('CancellationReasonDialog', () => {
+  it('keeps Tab on the active dialog and returns focus on Escape', async () => {
+    const onConfirm = vi.fn();
+    function Fixture() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Cancel spec</button>
+          <CancellationReasonDialog open={open} entityLabel="spec" onConfirm={onConfirm} onCancel={() => setOpen(false)} />
+          <button type="button">Other action</button>
+        </>
+      );
+    }
+    render(<Fixture />);
+    const opener = screen.getByRole('button', { name: 'Cancel spec' });
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = screen.getByRole('dialog', { name: 'Cancellation reason required' });
+    const reason = screen.getByTestId('cancellation-reason-input');
+    const keep = screen.getByRole('button', { name: 'Keep spec' });
+    const confirm = screen.getByRole('button', { name: 'Confirm Cancellation' });
+    await waitFor(() => expect(reason).toHaveFocus());
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(reason).toHaveAccessibleName('Cancellation reason');
+    expect(confirm).toBeDisabled();
+
+    fireEvent.keyDown(reason, { key: 'Tab', shiftKey: true });
+    expect(keep).toHaveFocus();
+    fireEvent.keyDown(keep, { key: 'Tab' });
+    expect(reason).toHaveFocus();
+
+    fireEvent.change(reason, { target: { value: 'No longer needed' } });
+    fireEvent.keyDown(reason, { key: 'Tab', shiftKey: true });
+    expect(confirm).toHaveFocus();
+    fireEvent.keyDown(confirm, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
   it('renders nothing when closed', () => {
     const { container } = render(
       <CancellationReasonDialog open={false} entityLabel="spec" onConfirm={vi.fn()} onCancel={vi.fn()} />,

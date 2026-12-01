@@ -1,0 +1,88 @@
+{
+  "scope": "Native first-start diagnosis and admission with a current Spec edition. Installed Core test and native REST fixtures under the Lite wheel.",
+  "gate_id": "gate_contract:spec_architecture_classification",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "original_stores_used": false,
+  "installed_members": {
+    "core/services/main.py": {
+      "sha256": "74a9f5267853afd17941b033a933fd714cb7af9013833057b2dd70f75f1392a6",
+      "symbol": "SpecService.require_execution_contract_ready"
+    },
+    "core/services/architecture_classification.py": {
+      "sha256": "ffe52f22f8803fc68468b90419301e71c53895e96817a4390af43e3cc3d04823",
+      "symbol": "ArchitectureClassificationService.review"
+    }
+  },
+  "passing_variants": {
+    "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation": [
+      "test_pending_architecture_blocks_actual_start_without_workflow_mutation[31]",
+      "test_pending_architecture_blocks_actual_start_without_workflow_mutation[3]"
+    ],
+    "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission": [
+      "test_start_gate_returns_ids_and_remediation_without_changing_admission"
+    ]
+  },
+  "installed_harness": {
+    "runner": "scripts/replay_lite_gate_matrix.py",
+    "core_conftest": {
+      "path": "inventory/evidence/gate-matrix/core-installed-conftest.py",
+      "sha256": "02c58a43b0cf570de8ae7c46cf71de8fe54952d66b358493dc76c25c95847b20"
+    },
+    "fixture_adjustment": "Resolve the Core and Community fixture modules from the isolated site-packages directory. Keep the pinned test declarations.",
+    "core_log": {
+      "path": "inventory/evidence/gate-matrix/core-pytest.log",
+      "sha256": "dc2bf44af36c509469e04bd4dc1e8375a768e545e2ca6a4af38d3f4685649766"
+    },
+    "community_log": {
+      "path": "inventory/evidence/gate-matrix/community-pytest.log",
+      "sha256": "90dfdae333790a7cdc9b1bc6f22519403ae143ace8c1c2293d6232c6090a70ce"
+    }
+  },
+  "restarted_architecture_classifications": {
+    "scope": "Native REST creates the Spec lifecycle, execution plan, architecture candidates and classification writes in disposable stores on both editions. After restarting, the same classified Spec starts. The matched control keeps its pending candidate and refuses first start without touching the Spec or its Cards.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/architecture-start-classifications-restart/architecture-start.py",
+      "sha256": "38b8cbee08cc7cc7f1851c52a7375841b36e63433302859860a2a7e2997ae9a7"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/architecture-start-classifications-restart/tagged/observed.json.gz",
+          "sha256": "c688a23e345bc6593b57ebad40af416c386ebf28ce39a73f52ac7f5be231375b"
+        },
+        "terminal": {
+          "path": "inventory/evidence/architecture-start-classifications-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/architecture-start-classifications-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/architecture-start-classifications-restart/lite/observed.json.gz",
+          "sha256": "a2ee22df1d2e17e84e2a179bf11a63e07fdadfc108612dfdf564aac5f97c0438"
+        },
+        "terminal": {
+          "path": "inventory/evidence/architecture-start-classifications-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/architecture-start-classifications-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

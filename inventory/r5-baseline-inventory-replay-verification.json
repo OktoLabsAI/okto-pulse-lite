@@ -157,5 +157,69 @@
     },
     "full_report_sha256": "ce1f4a10eb1f2f72f13795347ae8fd1a2b65a8b9d9313873f4bf9061ba14f56c"
   },
-  "remaining_scope": "The replay verifies the generated declaration and registration sets. Captures cover the reviewed rendered declarations. Domain and gate candidates still require semantic coverage review, and functional preservation has its own acceptance evidence."
+  "remaining_scope": "The replay verifies the generated declaration and registration sets. Captures cover the reviewed rendered declarations. Domain and gate candidates still require semantic coverage review, and functional preservation has its own acceptance evidence.",
+  "domain_enum_replay": {
+    "candidate_runtime_commit": "529e05a82ec6374f94b8a4a7a089c1d1ad8d91b8",
+    "scope": "Module-level class declarations inheriting from standard-library Enum types and assignments using their factories. Replay from both pinned Git trees and compare with the R5 declarations.",
+    "results": {
+      "class_declarations": 368,
+      "factory_declarations": 2,
+      "preserved": 369,
+      "approved_rest_audit_addition": 1
+    },
+    "new_domain_inventory_rows": 101,
+    "new_keep_rows_with_whole_file_proof": 71,
+    "new_keep_rows_with_exact_declaration_proof": 30,
+    "domain_rows_after_replay": 2697,
+    "approved_delta": {
+      "id": "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface",
+      "authority": "M02/M11/R08",
+      "additional_member": {
+        "REST_UPDATE": "rest_update"
+      }
+    },
+    "inventory_artifacts": [
+      {
+        "path": "inventory/domain.csv",
+        "sha256": "81b93fb54baa5ee30693f24da854a1b398408f79540875900753e28cbd9373bb"
+      },
+      {
+        "path": "inventory/SOURCE_CHANGE_MATRIX.csv",
+        "sha256": "3ed21faf819624cf8ad2d667b1385f5e423ec9b1d94954a6e0a9faf322ad517a"
+      },
+      {
+        "path": "inventory/source-census.json",
+        "sha256": "a0e277f7f5313f15f990d60b5593a42723d990236348f061ffcbfdd397990698"
+      },
+      {
+        "path": "inventory/r5-pinned-declaration-results.csv",
+        "sha256": "ad22b7c6b6c7188cc3e2b919236658bac4336f67e3ca84bf15bbe1fd673e1aad"
+      }
+    ],
+    "negative_controls": {
+      "rejected": [
+        "unindexed pinned enum",
+        "changed pinned member declarations"
+      ],
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/domain-enums-529e05a8/enum-negative-controls.log",
+        "sha256": "3eab341b1fca364c396ef7764cb5156d00173162b097b99e0feb16491f92f808"
+      }
+    },
+    "targeted_runtime": {
+      "passed": 8,
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_query_contract_v1": 7,
+        "tests.test_kg_agent_workflows_rest": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/domain-enums-529e05a8/enum-behavior.xml",
+        "sha256": "f845f19a6b5da5d5e5d8fa21c533f9c5b59072e81accf01a377ac7d9de51a744"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/domain-enums-529e05a8/enum-behavior.log",
+        "sha256": "ef38e4f4dcdc01903d533c8e30294ac9dcd9709d1bf0e72e7e35585c419582aa"
+      }
+    }
+  }
 }

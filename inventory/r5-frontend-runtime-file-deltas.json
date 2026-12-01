@@ -1,0 +1,658 @@
+{
+  "scope": "Review of the tagged and final Git blobs for 25 changed frontend runtime files. Source inspection covers all changed hunks of each listed file. The direct Vitest replay covers the listed behavioral witnesses. Prior installed observations are linked only where the reviewed file is identical. These observations describe their historical wheel and do not qualify the final release browser as a whole.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "replays": [
+    {
+      "runner": "vitest",
+      "passed": 419,
+      "files": {
+        "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": "18fa56fe63c9e817cc58ecc23526ed59f0f83392",
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": "4b80bf7ea08ca9129431e84fc8f538f8c67ab307",
+        "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx": "02b0945651332667d50749d4acb038341d59181f",
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "27ba361578183a2e22e043dd7985d2a2166c39f8",
+        "frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx": "cd2b2ea2e88f5f6a24f09e35d955d4bb9099135f",
+        "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": "34e3a053711e7b2166293eef34624c425ab668ae",
+        "frontend/src/components/guided-help/__tests__/registry.rejected.test.ts": "e614583cd77d352c7631929a049a790676218b0e",
+        "frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": "9fadf7256c9bd665ffc7ec6a429b507b5ca78151",
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": "9f2997dbbe08d4481fc002ae8a20fcd5d20f3878",
+        "frontend/src/components/knowledge/EmptyState.test.tsx": "f978f8ed301c277899c4fb8bb1198b4c8a27d54c",
+        "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": "84222c1fcc4cdc4738268085c72ae7c2701dcae0",
+        "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": "45c7f63c7c4ad040647bf5d85599d101430fe479",
+        "frontend/src/components/layout/Header.board-settings.test.tsx": "6291d74aaa73c0d96cd9be2bb667c418b682866e",
+        "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": "037ba26979c0dfe9b9df60a8952ea99445555316",
+        "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": "4921194a7090a13ed9473662c04f6e7701ffab1c",
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": "c401538911b8cf943e5bf8fe68cb1eeb23722d44",
+        "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": "2556fb060d223d3ff9a2a20389b70bed56e68cfd",
+        "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": "919b2334cc57fbcc0b1641505120a874acd64a47",
+        "frontend/src/components/specs/SpecCoveragePanel.test.tsx": "8114b0d5757ce97b728a44af8a48358bcb7142c3",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": "f53d4b0dbbaac0572311af910de6c7243c129dfe",
+        "frontend/src/components/traceability/LineagePathsPanel.test.tsx": "6473341c20de6c3608e3c6383b412b7df59b2e63",
+        "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": "a54fb6bf3c4d1c014029cdca1eb9300fe2340eef",
+        "frontend/src/services/__tests__/api.codeTraceability.test.ts": "ab890e2ed6b846a807d3a9b7d1c30dc94ba28bae",
+        "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": "4ce1d0dd55872f1b4164fc5dec815a373481184a"
+      },
+      "junit": {
+        "path": "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml",
+        "sha256": "a8c30596eef690378167d0a003584358dceda4953be05feebbf16d051d72603c"
+      },
+      "raw_junit_sha256": "c5d5be552f7599f2e0e3cc6865de88794b156c6ef63b7300a448729fe7725a37"
+    },
+    {
+      "runner": "vitest",
+      "passed": 79,
+      "files": {
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": "04f704529c714311a13aefcad3e9b8c89e46513a",
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": "9f18ca958cae6f38f2fec31469a41963c59d4d8b",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": "1e7e8feb941856bada1d74cd3ce67ec0dbc2b935",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": "a36ba51be694992f10323cac9aadb6210bfadb7b",
+        "frontend/src/components/shared/__tests__/ActivityHistoryList.test.tsx": "7723f417667c160970a52bd4b0e4781332a694d7"
+      },
+      "junit": {
+        "path": "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-extra.xml",
+        "sha256": "2d0d4c0d3a0795c2e0651f2c8dc6c65ba44d21c21683312c36feb2322174b547"
+      },
+      "raw_junit_sha256": "077456530e0b960c3a38d3737e6a11e37c44d5cc22a02baf3d352ce3f3455c25"
+    }
+  ],
+  "file_observations": {
+    "activity-heading-width": {
+      "artifact": {
+        "path": "inventory/r5-activity-heading-width-verification.json",
+        "sha256_lf": "7fdcb86cc7b084ddc47529effd844f781671e571bcd73e8b91ef2a57a3df54ca"
+      },
+      "source_commit": "6589e0206da00527ff9edcb6c1e4adbe49d4a8c7",
+      "source_commit_field": "source_commit"
+    },
+    "board-activation-retry": {
+      "artifact": {
+        "path": "inventory/r5-board-activation-retry-verification.json",
+        "sha256_lf": "a3636000e4fbaca24a692feb76def978d9520f642c7d9aecc70cf5b48b64341e"
+      },
+      "source_commit": "db5e408fa94f68735bd9a77eef866cb7e302e12f",
+      "source_commit_field": "source_commit"
+    },
+    "board-creation-keyboard": {
+      "artifact": {
+        "path": "inventory/r5-board-creation-keyboard-verification.json",
+        "sha256_lf": "3b372e60d57a61d9156892071f9176e260b7c81b1fd43f866c932120ad821e22"
+      },
+      "source_commit": "0b7e6421f5116c7a761c0fbc26c0d674541b1e51",
+      "source_commit_field": "source_commit"
+    },
+    "board-tour-pause": {
+      "artifact": {
+        "path": "inventory/r5-board-tour-pause-verification.json",
+        "sha256_lf": "ae83018679ed8458f4607d32f2ac8584be8b3eae6742428686b59e87d46c372b"
+      },
+      "source_commit": "d086ec86913b445943b3f6adf79f05352e824a71",
+      "source_commit_field": "candidate.source_commit"
+    },
+    "decomposition-policy-origin": {
+      "artifact": {
+        "path": "inventory/r5-decomposition-policy-origin-verification.json",
+        "sha256_lf": "53aa67fb223f8de3dcd710845c02717183f2b531dd14379b3cef44f0d70dfb34"
+      },
+      "source_commit": "525b2379fefdb9caa845ba4cd9a0af32e0db7aea",
+      "source_commit_field": "source_commit"
+    },
+    "discovery-history-keyboard": {
+      "artifact": {
+        "path": "inventory/r5-discovery-history-keyboard-verification.json",
+        "sha256_lf": "912356227c18d9282f116a73b6bc164182d33d07bd1d7163e87bf130197dfc19"
+      },
+      "source_commit": "f8b40250f7fee1eb1d2113c6049e2dfd888e53f8",
+      "source_commit_field": "source_commit"
+    },
+    "guidelines-layout": {
+      "artifact": {
+        "path": "inventory/r5-guidelines-layout-verification.json",
+        "sha256_lf": "d4520dadfc8c1891ad9706dba1f9a7bdc6d15510c6d998b7645db1691598613a"
+      },
+      "source_commit": "7ade8811c9cb738248d46f6043db61cae9da4215",
+      "source_commit_field": "current_product_commit"
+    },
+    "kg-detail-keyboard": {
+      "artifact": {
+        "path": "inventory/r5-kg-detail-keyboard-verification.json",
+        "sha256_lf": "143c040a965dea22f7e64ac9edeae4f851e7d4a8a862bba30ced92d2f0065594"
+      },
+      "source_commit": "8313343a2516f6a96c2aba80d29dd2f5718e78ca",
+      "source_commit_field": "product_commit"
+    },
+    "mobile-knowledge-controls": {
+      "artifact": {
+        "path": "inventory/r5-mobile-knowledge-controls-verification.json",
+        "sha256_lf": "ff11ca7871c1fd4ffebd0fc2fea8dede571fe3cfd59fae03bf4740574289f494"
+      },
+      "source_commit": "94e25810680247ca6ab0996104ef10944568efd1",
+      "source_commit_field": "product_commit"
+    },
+    "native-spec-validation-policy": {
+      "artifact": {
+        "path": "inventory/r5-native-spec-validation-policy-verification.json",
+        "sha256_lf": "fc296426c2d46978127cdd9b9ca7067cce95c8fbed5159aaacc0ab3e20438691"
+      },
+      "source_commit": "f456813fda8ab836bbf4713b171d79502da7a918",
+      "source_commit_field": "candidate_commit"
+    },
+    "sidebar-keyboard": {
+      "artifact": {
+        "path": "inventory/r5-sidebar-keyboard-verification.json",
+        "sha256_lf": "e4a241ca390df16c0b07d8368c318104fd0090c34d2a96531a41086b7a98a86a"
+      },
+      "source_commit": "3a483dd23a1e5bcbbd47b67e0bf9eb4d65bfbf95",
+      "source_commit_field": "source_commit"
+    },
+    "startup-metrics-keyboard": {
+      "artifact": {
+        "path": "inventory/r5-startup-metrics-keyboard-verification.json",
+        "sha256_lf": "44487ea0c5b33b7fc9228346799dcbd8f45dedff356339de9c29691557c1f138"
+      },
+      "source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+      "source_commit_field": "corrected_source_commit"
+    }
+  },
+  "packaged_sources": {},
+  "installed_replay_references": [],
+  "files": {
+    "frontend/src/App.tsx": {
+      "id": "files:community:frontend/src/App.tsx",
+      "authority": "K01/K06/K10/A62",
+      "baseline_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
+      "candidate_blob": "88f2092490ba9d1016671af212c1e2ccfd6925c5",
+      "authorized_delta": "Pause the active guided tour while the Board settings dialog takes focus. Restore keyboard focus after onboarding and the initial metrics prompt.",
+      "verified_behavior": "Wires the existing Board Settings dialog to tour pause and routes focus back to the launcher or Board content after startup overlays. Stage and navigation markup remain in place.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-extra.xml",
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": [
+          "GuidedHelpProvider > pauses a requested tour without losing the step or moving restored focus on resume"
+        ],
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": [
+          "OnboardingModal — TS-8 (focus trap) > moves focus to the board when dismissed without an opener"
+        ],
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": [
+          "MetricsSettingsPanel > names the dialog, wraps keyboard focus and restores the menu opener"
+        ]
+      },
+      "file_observations": [
+        "startup-metrics-keyboard"
+      ]
+    },
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
+      "id": "files:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx",
+      "authority": "K13/A62",
+      "baseline_blob": "4f5f918b337ddabc3f094b437e7b8609794271a9",
+      "candidate_blob": "7a4a966e0347c407878d51a84d682c222bb3d9a6",
+      "authorized_delta": "Name the native Excalidraw import dialog and keep its controls keyboard accessible at desktop and mobile widths.",
+      "verified_behavior": "Names the existing dialog and arranges its import columns vertically on narrow screens. The file parsing, validation warnings, blocking errors and import callback remain in place.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": [
+          "ExcalidrawImportDialog > blocks Import button and shows suggested_fixes when validation rejects payload",
+          "ExcalidrawImportDialog > moves focus into the named dialog and returns it after Escape",
+          "ExcalidrawImportDialog > parses JSON and calls onImport with title and payload"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
+      "id": "files:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx",
+      "authority": "M03/M08/R02/K01/K06/A1-07/A16/A62",
+      "baseline_blob": "fca6b387e8dfb4e2b58cd03474b0e7e9686e1763",
+      "candidate_blob": "691c4a883fba7b651e3f24f3bbb612042c9e4859",
+      "authorized_delta": "Use current authorship defaults, carry the stored Bug regression policy into the shared form, and allow actions to wrap.",
+      "verified_behavior": "The first template uses Lite authorship defaults. Normalization retains the Bug regression policy and minimum severity, and the existing template actions can wrap.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": [
+          "DefaultBoardConfigPanel > uses Lite authorship defaults when saving the first template",
+          "DefaultBoardConfigPanel > versions the reviewer attribution setting in Global Default",
+          "DefaultBoardConfigPanel > versions the stored Bug regression policy and severity together in Global Default"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx": {
+      "id": "files:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx",
+      "authority": "M05/M08/R05",
+      "baseline_blob": "25963f5c2f461e01c64b098ac26388b1f772dbc1",
+      "candidate_blob": "eb47bba64ac1411ccb382b0e2b2cf92d5ae6cd82",
+      "authorized_delta": "Keep the delivery report and offer a native transition using recorded progress.",
+      "verified_behavior": "Offers the scoped recorded-progress transition within the existing delivery form. Success closes and refreshes that form. Busy and failure feedback are shown while formal submissions remain available.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": [
+          "human delivery from Card status > can use the recorded progress for a native transition from the delivery form"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {
+      "id": "files:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx",
+      "authority": "K01/K10/A62",
+      "baseline_blob": "c6c04e37399c8336e1539186fe24507fe7fdabae",
+      "candidate_blob": "0183240184174cdd2863aca1ede6281d58f3d7b8",
+      "authorized_delta": "Hide the paused popover and preserve the dialog opener's restored keyboard focus on resume.",
+      "verified_behavior": "Suspends the existing dialog while retaining its step. The active dialog keeps its original controls and focus trap, and resuming preserves the opener focus.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": [
+          "GuidedHelpProvider > pauses a requested tour without losing the step or moving restored focus on resume"
+        ],
+        "frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx": [
+          "GuidedHelpPopover > traps focus inside the dialog and calls navigation actions"
+        ]
+      },
+      "file_observations": [
+        "board-tour-pause"
+      ]
+    },
+    "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {
+      "id": "files:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx",
+      "authority": "K01/K10/A62",
+      "baseline_blob": "142a2e17334ce94d2b3a44c029ca1a0e652ad55c",
+      "candidate_blob": "77db0e464156f29dd2cb11787581f5880d1808c6",
+      "authorized_delta": "Suspend interaction and tracking during a pause. Retain the requested tour step for resumption.",
+      "verified_behavior": "Pauses interaction and requested-step bookkeeping for Board Settings while retaining the resolved step for resume. Existing overlay suppression is still exercised.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": [
+          "GuidedHelpProvider > pauses a requested tour without losing the step or moving restored focus on resume",
+          "GuidedHelpProvider > suppresses the active step while overlays are open and resumes after they close"
+        ]
+      },
+      "file_observations": [
+        "board-tour-pause"
+      ]
+    },
+    "frontend/src/components/guided-help/registry.ts": {
+      "id": "files:community:frontend/src/components/guided-help/registry.ts",
+      "authority": "M04/M13/R02",
+      "baseline_blob": "da33baf3adbc1984f3c4e1de55db40979c0b6674",
+      "candidate_blob": "4775f000c20ad514dc1c736b3ee855a48e99b400",
+      "authorized_delta": "Describe execution evidence and self-review under the Board policy in the Tasks tour.",
+      "verified_behavior": "The single changed Tasks prompt describes permitted self-review under the Board policy. Validation and the subsequent rework step remain in the same sequence.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/guided-help/__tests__/registry.rejected.test.ts": [
+          "tasks Rejected guided help > introduces the rework queue after the validation step"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/guided-help/types.ts": {
+      "id": "files:community:frontend/src/components/guided-help/types.ts",
+      "authority": "K01/K10/A62",
+      "baseline_blob": "c0eb05c99d104757af1f20a9be616d84b45e5fe9",
+      "candidate_blob": "1cddb79c13ca752be0324da328641a86363fe203",
+      "authorized_delta": "Type the optional tour pause and hidden popover states.",
+      "verified_behavior": "Optional pause and hidden props carry the board-settings suspension. Existing consumers can omit them and retain the original defaults.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": [
+          "GuidedHelpProvider > pauses a requested tour without losing the step or moving restored focus on resume"
+        ]
+      },
+      "file_observations": [
+        "board-tour-pause"
+      ]
+    },
+    "frontend/src/components/guidelines/GuidelinesPanel.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/GuidelinesPanel.tsx",
+      "authority": "A1-13/K01/A60/A62",
+      "baseline_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
+      "candidate_blob": "d5e7ccde7f54bf068c556b0cf3c1a3e08a18baea",
+      "authorized_delta": "Omit metric authoring and pass stored thresholds to the read-only dialog. Keep the existing Guidelines controls reachable on narrow screens.",
+      "verified_behavior": "Removes the shortcut dedicated to authoring semantic metrics from the impact dialog. The original catalog, revision, binding and import/export operations remain available. Narrow-width controls keep view and search navigation reachable.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-extra.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": [
+          "GuidelinesPanel immutable catalog and defaults > expands board rows from the keyboard and reviews inline bindings at the validated latest head",
+          "GuidelinesPanel immutable catalog and defaults > shows explicit edit and manage actions for a global guideline already on the board",
+          "GuidelinesPanel immutable catalog and defaults > uses prominent board actions and confirms removal before unlinking"
+        ],
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": [
+          "GuidelinesPanel immutable policy import/export > exports guideline-export/v3 semantic metrics without a legacy envelope",
+          "GuidelinesPanel immutable policy import/export > imports a metric-free policy with revision authority alone"
+        ]
+      },
+      "file_observations": [
+        "guidelines-layout"
+      ]
+    },
+    "frontend/src/components/knowledge/EmptyState.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/EmptyState.tsx",
+      "authority": "K01/K09/A60/A62",
+      "baseline_blob": "47b63544b7aebe077e437a5656fe22e7b5daf055",
+      "candidate_blob": "646ee376606e1e4ec29ac55e392db9f4e7eabfc0",
+      "authorized_delta": "Keep the original empty graph guidance and action reachable on narrow screens.",
+      "verified_behavior": "The original graph guidance and Help action remain available. A narrower layout changes only spacing and vertical fit.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/knowledge/EmptyState.test.tsx": [
+          "Empty graph after maintenance retirement > offers product guidance and help without starting jobs or polling historical progress"
+        ]
+      },
+      "file_observations": [
+        "mobile-knowledge-controls"
+      ]
+    },
+    "frontend/src/components/knowledge/GlobalSearchView.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/GlobalSearchView.tsx",
+      "authority": "M02/R08/K17/A62",
+      "baseline_blob": "ebe8e6d34c465321aa4bbced360b5ffddbc0ccc3",
+      "candidate_blob": "884009e242347cbf3a49b5b7780b44af560a069c",
+      "authorized_delta": "Describe Global Discovery's retained REST operation and distinguish it from canonical MCP knowledge search. Keep application operation provenance and provide keyboard access to the result details.",
+      "verified_behavior": "Preserves native Global Discovery execution and result scope. Adds a named search field and focusable result action, and explains the REST operation and current MCP knowledge search.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": [
+          "GlobalSearchView typed Discovery params > executes Board Card blockers without Sprint input and opens the Card",
+          "GlobalSearchView typed Discovery params > opens a search result in its own board and preserves the search input"
+        ]
+      },
+      "file_observations": [
+        "discovery-history-keyboard"
+      ]
+    },
+    "frontend/src/components/knowledge/KGHelpModal.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/KGHelpModal.tsx",
+      "authority": "M13/K10/A62",
+      "baseline_blob": "9563df47d55538b3d5c694316168ea4c0c46922d",
+      "candidate_blob": "f2696d83c4d0f9f6ef4e2f34f92ef268b4d97879",
+      "authorized_delta": "Keep all graph help topics and the schema label, make the dialog usable on narrow screens and keep focus in the active help layer.",
+      "verified_behavior": "Preserves the same Knowledge Graph help topics and schema label through a narrow-screen selector. The active help dialog contains focus and preserves the underlying graph layer for return.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": [
+          "KGHelpModal schema contract > keeps the graph inactive until its help dialog closes and returns focus",
+          "KGHelpModal schema contract > shows the coordinated 0.7.0 graph schema version"
+        ]
+      },
+      "file_observations": [
+        "discovery-history-keyboard"
+      ]
+    },
+    "frontend/src/components/knowledge/NodeDetailModal.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/NodeDetailModal.tsx",
+      "authority": "K01/K09/K14/A62",
+      "baseline_blob": "f413d9f46d8d5ade10a6f23d0c67fad61c579e62",
+      "candidate_blob": "8ee1b1be12f2ad38fe5a378d45f34ce49eeac62a",
+      "authorized_delta": "Keep keyboard focus within node details and restore the opener when the dialog closes.",
+      "verified_behavior": "The existing details query and node identity are retained. Keyboard focus is contained within details and returned to its opener. The details layer handles Escape ahead of its underlying Graph preview.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": [
+          "ModalStackRenderer graph-node keyboard navigation > focuses node details on open and returns focus to the opener on Escape",
+          "ModalStackRenderer graph-node keyboard navigation > includes Back in the drill-down focus order and opens the previous node"
+        ]
+      },
+      "file_observations": [
+        "kg-detail-keyboard"
+      ]
+    },
+    "frontend/src/components/layout/CreateBoardModal.tsx": {
+      "id": "files:community:frontend/src/components/layout/CreateBoardModal.tsx",
+      "authority": "K01/K06/A62",
+      "baseline_blob": "91719a8f623c56f9774fcc53b17ca8e781ed4ff1",
+      "candidate_blob": "6abc658b847f6dba014ba330209a39526855dcd4",
+      "authorized_delta": "Name the retained Board creation dialog and fields. Wrap Tab and restore focus to the opener or the persistent Board launcher.",
+      "verified_behavior": "Names the retained dialog and both fields, contains Tab focus, and restores the original or persistent Board launcher. Existing create and error handling paths remain.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": [
+          "CreateBoardModal keyboard navigation > names the dialog and fields, wraps Tab and returns focus on Escape",
+          "CreateBoardModal keyboard navigation > restores focus to New board if creating the first Board removes its opener",
+          "CreateBoardModal sidebar freshness (AC4) > calls addBoard with the returned board on successful submit"
+        ]
+      },
+      "file_observations": [
+        "board-creation-keyboard"
+      ]
+    },
+    "frontend/src/components/layout/Sidebar.tsx": {
+      "id": "files:community:frontend/src/components/layout/Sidebar.tsx",
+      "authority": "K01/K06/A62",
+      "baseline_blob": "438654a4863aca74bb70116e3df3b691ae80a6c1",
+      "candidate_blob": "885b7bb1616fcee88e4e34ed90700e8fe2f2b862",
+      "authorized_delta": "Name Board navigation and identify the current Board. Exclude collapsed controls from keyboard navigation and keep a focus return target when creating the first Board removes the empty-state launcher.",
+      "verified_behavior": "Current Board semantics and the labelled navigation retain the same Board buttons. A collapsed sidebar is inert, and its persistent create button can receive focus after the empty state disappears.",
+      "replays": [],
+      "case_witnesses": {},
+      "file_observations": [
+        "sidebar-keyboard"
+      ]
+    },
+    "frontend/src/components/modals/ModalStackRenderer.tsx": {
+      "id": "files:community:frontend/src/components/modals/ModalStackRenderer.tsx",
+      "authority": "K01/K09/K14/A62",
+      "baseline_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+      "candidate_blob": "9a44efe6ef6307b8a8cc7c0fb2fd3de033e136ab",
+      "authorized_delta": "Keep the existing Back action in the node details dialog's keyboard order.",
+      "verified_behavior": "Renders the existing Back control inside Node Details when that layer is active so the same drill-down action is reachable using the dialog keyboard order.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": [
+          "ModalStackRenderer Spec tab routing > keeps a Discovery board across nested modals and Back without changing the active board",
+          "ModalStackRenderer graph-node keyboard navigation > includes Back in the drill-down focus order and opens the previous node"
+        ]
+      },
+      "file_observations": [
+        "kg-detail-keyboard"
+      ]
+    },
+    "frontend/src/components/quality/QualityPanel.tsx": {
+      "id": "files:community:frontend/src/components/quality/QualityPanel.tsx",
+      "authority": "K06/M03/M04/M08/R01/A1-06/A16",
+      "baseline_blob": "da7a0039e4cf9b177e124c92ad86a38026dece4a",
+      "candidate_blob": "e525d5877d4ec5019830a267a9e0b6ed20aed9fc",
+      "authorized_delta": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate. Show the disabled ambiguity gate in the authorized assessment panel using its own Board policy.",
+      "verified_behavior": "Refinement ambiguity assessment is available in Review and Approved. The Board-policy disabled notice is scoped to ambiguity and leaves the assessment and gate diagnostics in place.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": [
+          "QualityPanel > keeps the current result consistent with the server summary: 'Ambiguity gate is disabled'",
+          "QualityPanel > records a governed assessment in review with score, finding and question",
+          "QualityPanel > renders Gate preview only for assessments backed by a real gate"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/shared/ActivityHistoryList.tsx": {
+      "id": "files:community:frontend/src/components/shared/ActivityHistoryList.tsx",
+      "authority": "K01/A60/A62",
+      "baseline_blob": "9928563c7bb5d60b5230dd22701b67008f283312",
+      "candidate_blob": "c835d9886d21cd71e16f6466c2e89c4fc2a18c85",
+      "authorized_delta": "Share the Activity heading layout across Discovery, Spec and Card. Wrap labels and metadata in narrow panels and make keyboard focus visible.",
+      "verified_behavior": "The shared row header wraps long summary and provenance fields while retaining actor, revision, timestamp and disclosure interactions. Existing before/after values and history callbacks are unchanged in the comparison.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-extra.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/shared/__tests__/ActivityHistoryList.test.tsx": [
+          "ActivityHistoryList > accepts a technical-revision formatter without changing the default",
+          "ActivityHistoryList > renders actor, version and local date and expands Before and After separately"
+        ]
+      },
+      "file_observations": [
+        "activity-heading-width"
+      ]
+    },
+    "frontend/src/components/shared/MissingLinkNotice.tsx": {
+      "id": "files:community:frontend/src/components/shared/MissingLinkNotice.tsx",
+      "authority": "M08/K17/A16",
+      "baseline_blob": "12250aeacc8aab6db28f3017d157502b2743641e",
+      "candidate_blob": "c162c9db9675b2e9e7b6ad88738dc80af0710000",
+      "authorized_delta": "Show the current native reference gate even with no unresolved references or with blocking disabled.",
+      "verified_behavior": "Keeps the native reference gate visible for passed, advisory, blocked and unavailable results with source, scope and revision. Findings and counts remain, and denied details stay hidden.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": [
+          "MissingLinkNotice > does not mistake unavailability for zero or expose denied details",
+          "MissingLinkNotice > preserves the full count when details are bounded",
+          "MissingLinkNotice > shows the exact references and keeps the gate visible through policy and finding changes"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/specs/SpecCoveragePanel.tsx": {
+      "id": "files:community:frontend/src/components/specs/SpecCoveragePanel.tsx",
+      "authority": "M05/A1-05",
+      "baseline_blob": "c0aa6d8f26af254fcd0ce60ff7f5a67aeae8f61d",
+      "candidate_blob": "6fddbc62a3adc903670f31b5f1829b747beadbdf",
+      "authorized_delta": "Show current criterion and scenario progress next to the native delivery proof.",
+      "verified_behavior": "Shows a separate current scope progress panel in the authorized Implementation view. The persisted delivery proof and exception navigation are still rendered in that view.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/specs/SpecCoveragePanel.test.tsx": [
+          "retains the detailed Implementation view and exact exception navigation only when authorized"
+        ],
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": [
+          "keeps focus in the panel when navigating between progress pages"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/specs/SpecPlanningSummary.tsx": {
+      "id": "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx",
+      "authority": "M08/K06/A16/A1-06",
+      "baseline_blob": "6f1e86c8c7ec08ecd02a03a46627c0a24fb81851",
+      "candidate_blob": "8f00b4d47ef6ff6c3b1e34a0772604f8e7008325",
+      "authorized_delta": "Distinguish checks disabled by Board policy from native inapplicability in Spec planning diagnostics. Explain whether a Board policy or a Spec exception disables Task decomposition.",
+      "verified_behavior": "Uses the native result to distinguish a disabled check from inapplicability and presents typed Board and Spec exception explanations while retaining remediation actions.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": [
+          "Planning readiness explanations > shows Architecture (architecture) with its explanation",
+          "Planning readiness explanations > shows Resource allocation (resource_coverage) with its explanation"
+        ]
+      },
+      "file_observations": [
+        "decomposition-policy-origin"
+      ]
+    },
+    "frontend/src/components/traceability/lineageQueryTypes.ts": {
+      "id": "files:community:frontend/src/components/traceability/lineageQueryTypes.ts",
+      "authority": "M07",
+      "baseline_blob": "7c859e34a5cc4bdd9e3c90cddd37935eb47d687d",
+      "candidate_blob": "27f000b08ba3eac358dbf49078cfc67909c38b38",
+      "authorized_delta": "Expose the native corrects relation in source lineage paths.",
+      "verified_behavior": "Adds corrects to the typed source-path edge union. The eight tagged relationship values and incoming/outgoing directions remain available.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/traceability/LineagePathsPanel.test.tsx": [
+          "separates partial amendment association from whole-Spec supersedence",
+          "shows a corrective Bug and the declared source of its link"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/hooks/useBoardRuntimeActivation.ts": {
+      "id": "files:community:frontend/src/hooks/useBoardRuntimeActivation.ts",
+      "authority": "K01/M11/A62",
+      "baseline_blob": "5c2aa01aca4e1c230d13a1e390e4dab1e201fb59",
+      "candidate_blob": "9ca42b5391ab4d83839ac626a495fb45646384c1",
+      "authorized_delta": "Allow the explicit Board switch to outlast temporary graph contention with a bounded backoff for typed busy responses.",
+      "verified_behavior": "The explicit Board activation retries only typed busy responses at one, two, and four seconds. Deduplication, cancellation and the distinct unavailable path remain in place.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": [
+          "cancels the busy delay and clears progress when the selected Board changes",
+          "does not activate on render or rerender; explicit same-board actions share one request",
+          "exhausts typed busy after four attempts and reports it separately from unavailable",
+          "recovers when a busy graph outlasts the first two retries"
+        ]
+      },
+      "file_observations": [
+        "board-activation-retry"
+      ]
+    },
+    "frontend/src/services/api.ts": {
+      "id": "files:community:frontend/src/services/api.ts",
+      "authority": "M02/M05/M07/R08/K17/A1-05/A1-12",
+      "baseline_blob": "9aefdef9c9524c7461b643f6928661d5de4db19c",
+      "candidate_blob": "7ff0e5b0b6336ce36e36d40ff6199211be29de33",
+      "authorized_delta": "Expose recorded progress, submit bound amendment coverage, and report the actual outcome of guideline unlink requests.",
+      "verified_behavior": "Adds paginated scoped progress queries and the bound amendment-coverage mutation. The unchanged Guideline unlink URL now surfaces request errors and still accepts an empty success response.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": [
+          "accepts the empty successful guideline unlink response",
+          "propagates a guideline unlink conflict to the panel"
+        ],
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": [
+          "keeps focus in the panel when navigating between progress pages"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/types/index.ts": {
+      "id": "files:community:frontend/src/types/index.ts",
+      "authority": "M03/M04/M08/R01/A1-06/K06/A1-07/A16",
+      "baseline_blob": "704f9df37151581b1a76ad163c828fcb4e2a990e",
+      "candidate_blob": "c1a393846daf5a9aa18faf2243627eecffec7f7a",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path. Type both native Bug regression settings for the shared Board form.",
+      "verified_behavior": "Adds Review to the retained Approved assessment statuses and types the two optional Bug regression settings. The native validation and defaults tests exercise the affected data.",
+      "replays": [
+        "inventory/evidence/frontend-runtime-file-deltas/frontend-runtime-focused.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": [
+          "QualityPanel > records a governed assessment in review with score, finding and question"
+        ],
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": [
+          "DefaultBoardConfigPanel > versions the stored Bug regression policy and severity together in Global Default"
+        ]
+      },
+      "file_observations": [
+        "native-spec-validation-policy"
+      ]
+    }
+  }
+}

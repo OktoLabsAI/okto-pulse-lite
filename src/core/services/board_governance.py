@@ -86,16 +86,11 @@ class BoardGovernanceService:
             CodeTraceabilitySettings.model_validate(patch_raw["code_traceability"])
         persisted = cls.normalize_settings(current_raw)
         normalized = cls.normalize_settings({**persisted, **patch_raw})
-        # The lifecycle already consumes this persisted switch, but the public
-        # BoardSettings authoring contract does not expose it. An unrelated
-        # settings edit must not silently turn blocking into advisory. Preserve
-        # the exact existing value; an unsupported patch gains no authority to
-        # create, replace or erase it. Typed human-only authorship is a separate
-        # F6/KG contract, not an accidental side effect of normalization.
-        if "cognitive_readiness_policy" in current_raw:
-            normalized["cognitive_readiness_policy"] = current_raw[
-                "cognitive_readiness_policy"
-            ]
+        # Keep legacy switches that the lifecycle reads from storage. The typed
+        # Board Settings patch authorizes changes only to its declared fields.
+        for key in ("cognitive_readiness_policy", "auto_validate", "validation_threshold_global"):
+            if key in current_raw:
+                normalized[key] = current_raw[key]
         return normalized
 
     async def resolve(self, board_id: str) -> BoardGovernanceSettings:

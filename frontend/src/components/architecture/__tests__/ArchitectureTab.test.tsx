@@ -260,6 +260,22 @@ describe('ArchitectureTab', () => {
     expect(apiMock.importExcalidrawArchitectureDiagram).toHaveBeenCalledTimes(1);
   }, 15000);
 
+  it('moves focus to Refresh when a confirmed import closes', async () => {
+    const imported = { ...design, version: 2 };
+    apiMock.importExcalidrawArchitectureDiagram.mockResolvedValue(imported);
+    render(<ArchitectureTab parentType="ideation" parentId="ideation-1" />);
+    await screen.findByDisplayValue(design.title);
+    const launcher = screen.getByRole('button', { name: 'Import Excalidraw' });
+    launcher.focus();
+    fireEvent.click(launcher);
+    const dialog = screen.getByRole('dialog', { name: 'Import Excalidraw' });
+    apiMock.getArchitectureDesign.mockResolvedValue(imported);
+    apiMock.listArchitectureDesigns.mockResolvedValue([{ ...summary, version: 2 }]);
+    fireEvent.click(screen.getByRole('button', { name: /^Import$/ }));
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Refresh' })).toHaveFocus();
+  });
+
   it('discards late creation results after a parent identity change', async () => {
     let resolveCreate!: (value: ArchitectureDesign) => void;
     apiMock.createArchitectureDesign.mockImplementationOnce(() => new Promise(resolve => { resolveCreate = resolve; }));

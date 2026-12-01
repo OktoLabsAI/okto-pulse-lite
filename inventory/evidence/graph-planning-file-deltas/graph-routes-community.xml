@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="graph-routes-community">
+    <testcase classname="tests.test_skb_b14_kg_health" name="test_b14_health_isolates_board_handler_and_delivery_buckets" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_rest_takedown_matches_native_mcp_and_scopes_both_selectors" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_rest_grounding_matches_native_explicit_and_inferred_entities" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_transition_write_is_append_only_exact_replay_or_conflict" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_reconcile_intent_uses_the_controlled_delete_timestamp" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_reconcile_intent_requeues_drained_work_with_original_timestamp" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_transfer_redrives_and_outcomes_preserve_complete_timeline" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_schema_contract_and_query_not_found" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_periodic_slo_evaluation_emits_only_on_strict_breach[at_threshold]" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_periodic_slo_evaluation_emits_only_on_strict_breach[above_threshold]" />
+    <testcase classname="tests.test_card9_takedown_telemetry" name="test_empty_window_is_explicitly_insufficient_not_healthy" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_jsonld_export_rest_matches_native_pages_and_provenance" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_jsonld_export_rest_returns_no_partial_document_for_unreadable_graph" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_related_context_rest_preserves_native_filters" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_natural_query_preserves_source_time_and_layer" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_global_query_preserves_native_scope_and_layers" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_cypher_preserves_projection_and_read_only_bounds" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_reflective_rest_matches_native_graph_loop" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_readiness_rest_matches_native_for_tracked_and_untracked_refs" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_rest_matches_native_validation_and_persists_one_item" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_page_rest_matches_native_and_keeps_ledger_read_only" />
+  </testsuite>
+</testsuites>

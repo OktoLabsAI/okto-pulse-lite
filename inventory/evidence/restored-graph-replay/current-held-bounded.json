@@ -1,0 +1,55 @@
+{
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "case": "current-held-bounded",
+  "activated_in_order": [
+    "e218da8f-182b-4ad9-ab4b-de9980e62b70",
+    "98f06f63-9db0-5ea7-ae5e-ee8dab5d0e67"
+  ],
+  "boards": {
+    "e218da8f-182b-4ad9-ab4b-de9980e62b70": {
+      "graph": {
+        "status": 200,
+        "retry_after": null,
+        "body": {
+          "nodes": [],
+          "edges": []
+        },
+        "seconds": 1.774
+      },
+      "automatic_attempt_statuses": [
+        503,
+        503,
+        200
+      ]
+    },
+    "98f06f63-9db0-5ea7-ae5e-ee8dab5d0e67": {
+      "graph": {
+        "status": 200,
+        "retry_after": null,
+        "body": {
+          "nodes": [],
+          "edges": []
+        },
+        "seconds": 1.677
+      },
+      "automatic_attempt_statuses": [
+        200
+      ]
+    }
+  },
+  "restored_database_before_boot_sha256": "406d243c75560a61d49ca2665ea0e439f2f0b1d5fad092c745351571545f59b8",
+  "backup_manifest_sha256": "3c7d8985bc71864b618e4a5dce73a0ed34aadd638f5443ff3b5f36310b3afb81",
+  "backup_manifest_preserved": true,
+  "verified_installed_members": 1485,
+  "diagnostics": [
+    "INFO:     board_runtime.activation_busy board=e218da8f-182b-4ad9-ab4b-de9980e62b70 phase=acquire_writer",
+    "INFO:     board_runtime.activation_busy board=e218da8f-182b-4ad9-ab4b-de9980e62b70 phase=acquire_writer"
+  ],
+  "restored_topics": [
+    "Local operator smoke"
+  ],
+  "original_stores_used": false
+}

@@ -1,0 +1,777 @@
+{
+  "scope": "The 54 pending Core test files. Every case collected under 'not e2e and not stress' is accounted for. The joined replay uses the 1,045 passing cases in the 53 unchanged test files and both passing cases from the focused retry of the one corrected file.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "11e32619a38700c7fa5324baaed5514dc07f504a",
+  "collection": {
+    "path": "inventory/evidence/core-behavioral-test-file-deltas/collection.txt",
+    "sha256": "d77acc69516a6a0bf1c2b37d210ff8793856d08a072a02fe55a0822923b6e353"
+  },
+  "raw_observations": {
+    "initial_commit": "d7c3e59e6308ce3362f1c907df4136f175f032e4",
+    "marker_expression": "not e2e and not stress",
+    "initial_junit_sha256": "5c1911b252060052da23896795afe64fb74f889e88364cf9ce2daffeea685bb5",
+    "initial_collection_sha256": "d75283aa8e8c2883559deccb069d1ceb43a4130646a93f8df2ab684cbb0fcdc0",
+    "initial_passed": 1046,
+    "initial_failed": 1,
+    "focused_junit_sha256": "42b01af55437daed5253af3450f80e9562ab94ebb80f58bb8fd0dd96640901f5",
+    "focused_passed": 2
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "passed": 1047,
+      "junit": {
+        "path": "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "sha256": "d605a7e739d2db4cf184f3fe9870e4eb0c3809ab476816197569340b6e8a7e44"
+      },
+      "files": {
+        "upstream/core/tests/test_activity_log_cursor_pagination.py": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+        "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07",
+        "upstream/core/tests/test_board_governance_settings.py": "4116da2691d3f4a090c46bb591f15ce21fb65db1",
+        "upstream/core/tests/test_bug01_a2_confirm_consumability.py": "924c3a9beef2cac27114f6a908aab8283636e1f7",
+        "upstream/core/tests/test_bug_evaluate_s2.py": "6d7b5ac2744ec9d0e74d9a0f8389fc5c405050d0",
+        "upstream/core/tests/test_bug_flow_doc_reconciliation.py": "784624117fb1b0704230de1db62ecfad5cab5f46",
+        "upstream/core/tests/test_card_resequence.py": "1a2026231aedbca3dc2808bf6d383bfe97786917",
+        "upstream/core/tests/test_card_resequence_contract.py": "90853b297f494cf12d93064a04d37ea3dfcc9da5",
+        "upstream/core/tests/test_code_traceability_application.py": "14d6040e1589d641204e51dff9990fe4f7efa342",
+        "upstream/core/tests/test_code_traceability_events_kg.py": "b8175bb479a6bfc9fcf155a13502ec1eadddd6de",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py": "7e7e7a3c0bb3a72b7c15941d8fbdd4a6f2f5be53",
+        "upstream/core/tests/test_cognitive_policy_preservation.py": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+        "upstream/core/tests/test_e2e043_kg_boundaries.py": "4783d66a40cc81a6d47f1126b8af253a310a7259",
+        "upstream/core/tests/test_evidence_v2_gate_integration.py": "8c6996927525e1523a0f5abc121f2e1c4ba1f53d",
+        "upstream/core/tests/test_evidence_v2_mcp_boundary.py": "b9d9b584a7f38a16cabba5eeae80a3ab730dc94e",
+        "upstream/core/tests/test_flow_health_settings.py": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+        "upstream/core/tests/test_kg_decision_history_semantic.py": "5010f75564ce417e5e13e71e36bc548c8e5b53bf",
+        "upstream/core/tests/test_kg_global_discovery.py": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+        "upstream/core/tests/test_kg_graph_export.py": "788bec49a01a157ede26a5e9cb32f5a5a562d95a",
+        "upstream/core/tests/test_kg_mcp_acl_safe_write.py": "f5668a4018a4afc113b94772c1ead8bd32019882",
+        "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5",
+        "upstream/core/tests/test_mcp_context_projection.py": "e697bf69979a52040507e0d42049ddcdafbb656c",
+        "upstream/core/tests/test_mcp_current_validation_context.py": "303fb6ce496168851b1e8c91f478a80487a8290d",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py": "e3422dd6a20eaf34c530547c69bdeb8c911560ed",
+        "upstream/core/tests/test_mcp_mutation_granular_permissions.py": "a46280f8dc1e2f846f233db7e6ff7445911242fb",
+        "upstream/core/tests/test_native_projection_preparation.py": "0a1040dca8ae359ad2b4645aa709b49b63598b43",
+        "upstream/core/tests/test_open_qa_count_badges.py": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+        "upstream/core/tests/test_r01a_agents_crud_uow.py": "e9e9eb2f95c35f6a41a40adc04488d4f408fc660",
+        "upstream/core/tests/test_r01a_mcp_card_uow.py": "a763ba53554f52ca0805013cad54a7493625bb33",
+        "upstream/core/tests/test_r01a_mcp_consolidation_uow.py": "eccf236d4c1d5ef1ae969332a084f7d448583d95",
+        "upstream/core/tests/test_r01a_mcp_ideation_uow.py": "96692598d5da4aa059b835b890f1cef70d001f99",
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+        "upstream/core/tests/test_r01a_mcp_spec_uow.py": "fe941a04a7aea75c7dd2f2cfcc776b48dfbd4f7f",
+        "upstream/core/tests/test_r01a_spec_crud_uow.py": "1ea4a3a927c116df90fea527b738cb7156bbebf4",
+        "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+        "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+        "upstream/core/tests/test_r5_imp2_skip_overrides.py": "5106bb8481cdf4fd07dcaadbf4e5c60ee44528fc",
+        "upstream/core/tests/test_r5_impl3_qa_role_separation.py": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+        "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py": "288419612ec9a7953938cfee2febc786fd974e36",
+        "upstream/core/tests/test_rkg05_health_readiness.py": "4791c7ba5d176f4001784a4d0ceb0fe503ac28ff",
+        "upstream/core/tests/test_rkg07_replay_regression.py": "dda93b794f232a7d272686e416546c20687c03bf",
+        "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+        "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
+        "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py": "b2fb069833e671b15665f2c006422dd4a14738c2",
+        "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py": "734c5ab1bc761a3d2156d6fe4b6c443e61c2aaa7",
+        "upstream/core/tests/test_spec_coverage_cancelled_filter.py": "9cbe9379ab047aba6feaf4aaff93b2bf865474a6",
+        "upstream/core/tests/test_spec_evaluation_rest_parity.py": "27defda078bac0eb894ba7d3ca5fdb0ce40dd902",
+        "upstream/core/tests/test_spec_planning_readiness.py": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+        "upstream/core/tests/test_story_refinement_rest_regressions.py": "0861241a96e07e2c404d5db331c660de3a59e694",
+        "upstream/core/tests/test_task_rejected_lifecycle_core.py": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+        "upstream/core/tests/test_task_requirement_link_gate.py": "3edeaf8a49d646dbc6bb228a40a19ff9d59a0cb6",
+        "upstream/core/tests/test_test_scenario_lifecycle.py": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695",
+        "upstream/core/tests/test_transition_core_authorization.py": "d373102c8e808cbafa718e23af2f0434ccecc16b",
+        "upstream/core/tests/test_validation_gates_unchanged.py": "677f26a2a186804ff26853580f4a063923f6761c"
+      }
+    }
+  ],
+  "packaged_sources": {},
+  "installed_replay_references": [],
+  "behavior_observations": [
+    {
+      "path": "inventory/evidence/core-behavioral-test-file-deltas/gate-ast-retest.xml",
+      "sha256": "378326492c59c1b8d196e08b04b98e180d6ec502d9dd421531f64bb258a65108"
+    }
+  ],
+  "test_failure_observations": [
+    {
+      "source_path": "upstream/core/tests/test_validation_gates_unchanged.py",
+      "source_commit": "d7c3e59e6308ce3362f1c907df4136f175f032e4",
+      "source_blob": "2de9858bd6c413d8d828c7bc99a87d633df4585c",
+      "test_class": "TestValidationGatesUnchanged",
+      "case": "test_versioned_baseline_hashes_are_unchanged",
+      "junit": {
+        "path": "inventory/evidence/core-behavioral-test-file-deltas/gate-ast-failure.xml",
+        "sha256": "596b2add42df315794bc90612ed8067087b0458eaed3802c8d0281b0c5fba755"
+      },
+      "resolved_by": "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+    }
+  ],
+  "files": {
+    "upstream/core/tests/test_activity_log_cursor_pagination.py": {
+      "id": "files:core:tests/test_activity_log_cursor_pagination.py",
+      "authority": "M02/M14/R08/K15/K17",
+      "baseline_blob": "094ccd1dd51c7db89eafbe148f2ad9c95f52f520",
+      "candidate_blob": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+      "authorized_delta": "Compare Board activity REST filtering, cursor order and scope with native activity reads.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_board_governance_critical_context_wiring.py": {
+      "id": "files:core:tests/test_board_governance_critical_context_wiring.py",
+      "authority": "M03/M08/A1-06",
+      "baseline_blob": "b8dd3a591ce7669776a90b833ec7181a043d85b8",
+      "candidate_blob": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07",
+      "authorized_delta": "Exercise Card start and authorized Spec evaluation through the retained full-context guard, including a denied evaluation.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_board_governance_settings.py": {
+      "id": "files:core:tests/test_board_governance_settings.py",
+      "authority": "M04/R01/R02",
+      "baseline_blob": "cd8f4e54db7e9b8f75e8c3644ef69f8c9270f248",
+      "candidate_blob": "4116da2691d3f4a090c46bb591f15ce21fb65db1",
+      "authorized_delta": "Verify repeat authorship and preserve the historical setting and audit of effective board changes.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_bug01_a2_confirm_consumability.py": {
+      "id": "files:core:tests/test_bug01_a2_confirm_consumability.py",
+      "authority": "M01/A1-07",
+      "baseline_blob": "9b10ddca647e3951ae39a00f352805e4007b97fd",
+      "candidate_blob": "924c3a9beef2cac27114f6a908aab8283636e1f7",
+      "authorized_delta": "Use a real criterion identity so the preserved test reaches the native regression consumability gate.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_bug_evaluate_s2.py": {
+      "id": "files:core:tests/test_bug_evaluate_s2.py",
+      "authority": "M02/M11/M14/R08/K17",
+      "baseline_blob": "db3509f76d9bf37c3d8b85808d392017aa0c2686",
+      "candidate_blob": "6d7b5ac2744ec9d0e74d9a0f8389fc5c405050d0",
+      "authorized_delta": "Compare the native Bug evaluation verdict, expected Board scope and omitted or null evidence.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_bug_flow_doc_reconciliation.py": {
+      "id": "files:core:tests/test_bug_flow_doc_reconciliation.py",
+      "authority": "M01/M02/M07/R07/R08/K17",
+      "baseline_blob": "c41aa3a7fd93bbe77f56a2150e8edca0ea1862d0",
+      "candidate_blob": "784624117fb1b0704230de1db62ecfad5cab5f46",
+      "authorized_delta": "Resolve native resources from the installed Core root and verify the closed REST confirmation contract.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [
+        "test_baseline:core:tests/test_bug_flow_doc_reconciliation.py#test_bug03_no_rest_twin_of_confirm_coverage"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_card_resequence.py": {
+      "id": "files:core:tests/test_card_resequence.py",
+      "authority": "M01/K15",
+      "baseline_blob": "9664233302610793cae8457641f66981c35108bd",
+      "candidate_blob": "1a2026231aedbca3dc2808bf6d383bfe97786917",
+      "authorized_delta": "Exercise public Card moves in the canonical active column while retaining legacy row coverage.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_card_resequence_contract.py": {
+      "id": "files:core:tests/test_card_resequence_contract.py",
+      "authority": "M01/K15",
+      "baseline_blob": "4cba35d97d352c4d6f190664d699e9719b3883d6",
+      "candidate_blob": "90853b297f494cf12d93064a04d37ea3dfcc9da5",
+      "authorized_delta": "Exercise public Card moves in the canonical active column while retaining legacy row coverage.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_code_traceability_application.py": {
+      "id": "files:core:tests/test_code_traceability_application.py",
+      "authority": "M01/K17/A1-01",
+      "baseline_blob": "0916f1875bb449e23908b46c00cefc2964ccf521",
+      "candidate_blob": "14d6040e1589d641204e51dff9990fe4f7efa342",
+      "authorized_delta": "Resolve the actual Core source and preserve the original source-acquisition checks.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_code_traceability_events_kg.py": {
+      "id": "files:core:tests/test_code_traceability_events_kg.py",
+      "authority": "M01/K17/A1-01",
+      "baseline_blob": "aac5f3556ec8b48ba900a982f74859b124339e15",
+      "candidate_blob": "b8175bb479a6bfc9fcf155a13502ec1eadddd6de",
+      "authorized_delta": "Check the unmodified 64-name event registry from the pinned Core tag.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py": {
+      "id": "files:core:tests/test_cognitive_action_center_rest_s3_3.py",
+      "authority": "M02/M11/R08/K17",
+      "baseline_blob": "76754db32919db99156664fcf2b5b9c1a09aacae",
+      "candidate_blob": "7e7e7a3c0bb3a72b7c15941d8fbdd4a6f2f5be53",
+      "authorized_delta": "Verify skip and reopen on the selected generation, debt protection, native MCP mutation refusals and filtered verdicts.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_cognitive_policy_preservation.py": {
+      "id": "files:core:tests/test_cognitive_policy_preservation.py",
+      "authority": "K06/A16",
+      "baseline_blob": "9d17603d3990f771eadd6eaac385128e687d639b",
+      "candidate_blob": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+      "authorized_delta": "Verify that typed edits preserve existing legacy decomposition policy without authorizing a new patch field.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_e2e043_kg_boundaries.py": {
+      "id": "files:core:tests/test_e2e043_kg_boundaries.py",
+      "authority": "M01/M02/M11/R08/K15/K17",
+      "baseline_blob": "5181988ca281503ae7f012c4eb18157482fccc0e",
+      "candidate_blob": "4783d66a40cc81a6d47f1126b8af253a310a7259",
+      "authorized_delta": "Verify the original guarded commit contract through the shared module and transport adapters.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_evidence_v2_gate_integration.py": {
+      "id": "files:core:tests/test_evidence_v2_gate_integration.py",
+      "authority": "M01/M05/M08/K15/A1-05/A1-07",
+      "baseline_blob": "8263e1c805125d7a4fd9ce6e3433dfb260386468",
+      "candidate_blob": "8c6996927525e1523a0f5abc121f2e1c4ba1f53d",
+      "authorized_delta": "Publish authenticated scenario results and verify that failed Test Card execution follows the delivery policy without adding validation credit.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py": {
+      "id": "files:core:tests/test_evidence_v2_mcp_boundary.py",
+      "authority": "M01/R07/K15",
+      "baseline_blob": "19c6638b21a3bc327154cace50c182edf6f95e2f",
+      "candidate_blob": "b9d9b584a7f38a16cabba5eeae80a3ab730dc94e",
+      "authorized_delta": "Compose the native verification reservation and actor attribution in retained transport tests.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_flow_health_settings.py": {
+      "id": "files:core:tests/test_flow_health_settings.py",
+      "authority": "K06/K15/A16",
+      "baseline_blob": "0cc8639ef9e2ae2f2e3c0ec9ee7b1dbffea30ed7",
+      "candidate_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+      "authorized_delta": "Verify that the revisioned Flow Health save preserves stored legacy lifecycle settings.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_kg_decision_history_semantic.py": {
+      "id": "files:core:tests/test_kg_decision_history_semantic.py",
+      "authority": "M02/M11/R08/K17",
+      "baseline_blob": "46248e5aa50382706baa2288e85dd4965f62ea5f",
+      "candidate_blob": "5010f75564ce417e5e13e71e36bc548c8e5b53bf",
+      "authorized_delta": "Verify that the native semantic cache distinguishes similarity and confidence filters.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_kg_global_discovery.py": {
+      "id": "files:core:tests/test_kg_global_discovery.py",
+      "authority": "M01/M11/A39/A68",
+      "baseline_blob": "e0e73bc7ce3fff31889632041bd230911a79d664",
+      "candidate_blob": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+      "authorized_delta": "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_kg_graph_export.py": {
+      "id": "files:core:tests/test_kg_graph_export.py",
+      "authority": "M02/M11/R08/K17",
+      "baseline_blob": "b3629d6e3917c7ac95a9249ef683c1d6281767bd",
+      "candidate_blob": "788bec49a01a157ede26a5e9cb32f5a5a562d95a",
+      "authorized_delta": "Verify the native export contract and the assigned-agent REST destination.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_kg_mcp_acl_safe_write.py": {
+      "id": "files:core:tests/test_kg_mcp_acl_safe_write.py",
+      "authority": "M01/M02/M11/R08/K15/K17",
+      "baseline_blob": "d10c11161d4a50fdfd3a5464d723c5de5ee9df88",
+      "candidate_blob": "f5668a4018a4afc113b94772c1ead8bd32019882",
+      "authorized_delta": "Verify the original guarded commit contract through the shared module and transport adapters.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_kg_r1_imp2.py": {
+      "id": "files:core:tests/test_kg_r1_imp2.py",
+      "authority": "M01/K09/A68",
+      "baseline_blob": "3fbe4850eceaff96d8d8a5b286f1c9554b9fe551",
+      "candidate_blob": "581e25ec08cec02cee751b145d15cca41c2aead5",
+      "authorized_delta": "Wait for a fresh evaluated Health probe before asserting native mismatch, reconciliation and cause precedence.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_mcp_context_projection.py": {
+      "id": "files:core:tests/test_mcp_context_projection.py",
+      "authority": "M01/M02/M09/K17",
+      "baseline_blob": "85e5ed52e8fc80bdc9802768eadf0c45eb83b133",
+      "candidate_blob": "e697bf69979a52040507e0d42049ddcdafbb656c",
+      "authorized_delta": "Exercise the same context contracts after resolving projection fixture dependencies from the shared module.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_mcp_current_validation_context.py": {
+      "id": "files:core:tests/test_mcp_current_validation_context.py",
+      "authority": "M01/M02/M09/K17",
+      "baseline_blob": "3576be8c311c7a0ab3439f1b43ad08f0eb7150af",
+      "candidate_blob": "303fb6ce496168851b1e8c91f478a80487a8290d",
+      "authorized_delta": "Exercise the unchanged validation policy projection through the shared context module.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py": {
+      "id": "files:core:tests/test_mcp_mockups_copy_lists_board_scope.py",
+      "authority": "M02/R08/K09/K17/A1-09",
+      "baseline_blob": "745613c343c68f858cea2b8a2e92423f02a48437",
+      "candidate_blob": "e3422dd6a20eaf34c530547c69bdeb8c911560ed",
+      "authorized_delta": "Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries. Register the test Resource Gate adapter with each seeded scope for mixed Core and Lite runs.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_mcp_mutation_granular_permissions.py": {
+      "id": "files:core:tests/test_mcp_mutation_granular_permissions.py",
+      "authority": "M01/A03/A68",
+      "baseline_blob": "77e628f85305925f517148056d98e1967f7241ae",
+      "candidate_blob": "a46280f8dc1e2f846f233db7e6ff7445911242fb",
+      "authorized_delta": "Supply the pinned planning manifest and idempotency key for the existing permission precheck.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_native_projection_preparation.py": {
+      "id": "files:core:tests/test_native_projection_preparation.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "156abe39b6a6aeb6d9a5c8cf32cec49162cb0d8b",
+      "candidate_blob": "0a1040dca8ae359ad2b4645aa709b49b63598b43",
+      "authorized_delta": "Supply complete empty architecture inputs to the focused native source projection tests.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_open_qa_count_badges.py": {
+      "id": "files:core:tests/test_open_qa_count_badges.py",
+      "authority": "M01/K05/K15",
+      "baseline_blob": "22174f6ee1487e790b4975a7dfb7288b5ae02a9c",
+      "candidate_blob": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+      "authorized_delta": "Check that the pinned propagation preserves the open question and both answered rows with their answer timestamps.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_agents_crud_uow.py": {
+      "id": "files:core:tests/test_r01a_agents_crud_uow.py",
+      "authority": "M14/R04/R08/K17",
+      "baseline_blob": "a568536a48793c66f0c0bfacab88a685be9780c0",
+      "candidate_blob": "e9e9eb2f95c35f6a41a40adc04488d4f408fc660",
+      "authorized_delta": "Verify profile edits and clear, Board ownership and assigned agents through the local REST routes.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_mcp_card_uow.py": {
+      "id": "files:core:tests/test_r01a_mcp_card_uow.py",
+      "authority": "M01/M02/M08/K15/K17",
+      "baseline_blob": "924f1fdccb212687c3d82f393c27109914bbcef4",
+      "candidate_blob": "a763ba53554f52ca0805013cad54a7493625bb33",
+      "authorized_delta": "Compose the full Knowledge read and a requirement-linked Card to verify subject version and persisted delivery selection.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_mcp_consolidation_uow.py": {
+      "id": "files:core:tests/test_r01a_mcp_consolidation_uow.py",
+      "authority": "M01/M02/M11/M14/R08/K15/K17",
+      "baseline_blob": "40aeef16ab6b46adc369aeddb01ea8ee704a8d90",
+      "candidate_blob": "eccf236d4c1d5ef1ae969332a084f7d448583d95",
+      "authorized_delta": "Verify guarded consolidation, native field bindings, active key authentication and safe request errors over the shared transports.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_mcp_ideation_uow.py": {
+      "id": "files:core:tests/test_r01a_mcp_ideation_uow.py",
+      "authority": "M03/R02/K12",
+      "baseline_blob": "1f206dd69099e9ce226f10b913ec66ee78b23dc7",
+      "candidate_blob": "96692598d5da4aa059b835b890f1cef70d001f99",
+      "authorized_delta": "Verify same-agent Ideation answers, retained option validation and both audit actors.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_mcp_refinement_uow.py": {
+      "id": "files:core:tests/test_r01a_mcp_refinement_uow.py",
+      "authority": "M01/M03/R02/K12",
+      "baseline_blob": "583e62755f4ca718027c9aa628cfd9090936cd6e",
+      "candidate_blob": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+      "authorized_delta": "Verify same-agent Refinement answers, option validation, both audit actors and the shared context projection.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_mcp_spec_uow.py": {
+      "id": "files:core:tests/test_r01a_mcp_spec_uow.py",
+      "authority": "K12/K15",
+      "baseline_blob": "2d77b9cc785946b6c925b097bf71b381bbfeb8fd",
+      "candidate_blob": "fe941a04a7aea75c7dd2f2cfcc776b48dfbd4f7f",
+      "authorized_delta": "Supply native Spec edition and evaluation deletion permission for history and valid planning inputs for the cross-board write rejection.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_spec_crud_uow.py": {
+      "id": "files:core:tests/test_r01a_spec_crud_uow.py",
+      "authority": "M01/M02/R07/R08/K17",
+      "baseline_blob": "7bf9335d0f4eefd6af317d9ddd275f36f8d2f08a",
+      "candidate_blob": "1ea4a3a927c116df90fea527b738cb7156bbebf4",
+      "authorized_delta": "Verify Spec-child hard removal, the scenario Card cascade and Rejected handoff through the registered REST unit of work.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": {
+      "id": "files:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py",
+      "authority": "M03/R02/K12",
+      "baseline_blob": "50bc9f4f8d8880fe4fa7ec12f66aa4a4934212fb",
+      "candidate_blob": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+      "authorized_delta": "Verify the authorized same-actor Spec answer while preserving both attribution fields.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [
+        "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_self_answer_403_with_reason"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": {
+      "id": "files:core:tests/test_r01a_specs_structured_validation_uow.py",
+      "authority": "M01/A03/A68",
+      "baseline_blob": "6eb678990966b4c9a3776e974664a90eed45a2aa",
+      "candidate_blob": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+      "authorized_delta": "Send a valid pinned validation request to verify missing and foreign Spec lookups and the absence of audit writes.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r5_imp2_skip_overrides.py": {
+      "id": "files:core:tests/test_r5_imp2_skip_overrides.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "a468f8bac2562f83438900b8727769aa2fefd977",
+      "candidate_blob": "5106bb8481cdf4fd07dcaadbf4e5c60ee44528fc",
+      "authorized_delta": "Seed cognitive records with the native persisted item serializer.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py": {
+      "id": "files:core:tests/test_r5_impl3_qa_role_separation.py",
+      "authority": "M03/R02/K15",
+      "baseline_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+      "candidate_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+      "authorized_delta": "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac11_all_active_handlers_reject_same_principal",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_qa_service_flag_off_same_principal_accepted",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_ideation_qa_service_flag_on_same_principal_rejected",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_qa_service_flag_on_same_principal_rejected",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_refinement_qa_service_flag_on_same_principal_rejected",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_spec_qa_service_flag_on_same_principal_rejected",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_fr8_error_message_contains_remediation",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_mcp_card_qa_answer_returns_typed_self_answering_denial",
+        "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_rest_card_qa_answer_returns_typed_self_answering_denial"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py": {
+      "id": "files:core:tests/test_rkg04_connectivity_dlq_reprocess.py",
+      "authority": "M01/M11/A39/A68",
+      "baseline_blob": "1b562fa8ed78931aac8a97b74266e1f8f0662ac7",
+      "candidate_blob": "288419612ec9a7953938cfee2febc786fd974e36",
+      "authorized_delta": "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_rkg05_health_readiness.py": {
+      "id": "files:core:tests/test_rkg05_health_readiness.py",
+      "authority": "M02/M11/R08/K17",
+      "baseline_blob": "27089f739ea626f06084431685f7eaf32b2f2dec",
+      "candidate_blob": "4791c7ba5d176f4001784a4d0ceb0fe503ac28ff",
+      "authorized_delta": "Compare REST and MCP health and readiness profiles over the same Board observation.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_rkg07_replay_regression.py": {
+      "id": "files:core:tests/test_rkg07_replay_regression.py",
+      "authority": "M01/M11/A39/A68",
+      "baseline_blob": "a44111795b71dc1414d25898d148d65107a20dce",
+      "candidate_blob": "dda93b794f232a7d272686e416546c20687c03bf",
+      "authorized_delta": "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_scenario_type_rest_contract.py": {
+      "id": "files:core:tests/test_scenario_type_rest_contract.py",
+      "authority": "M02/K15/K17",
+      "baseline_blob": "6715f21e7dfbbcd74dc4685192efa4c96b7f046d",
+      "candidate_blob": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+      "authorized_delta": "Verify an explicit Draft repair persists a valid legacy scenario type through the existing REST route.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_scenario_verification_method.py": {
+      "id": "files:core:tests/test_scenario_verification_method.py",
+      "authority": "M08/K15/K17",
+      "baseline_blob": "204aa190d603d33d885852f033456942e1ff9228",
+      "candidate_blob": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
+      "authorized_delta": "Verify implicit Draft repair fences the raw scenario collection under the Spec lock.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py": {
+      "id": "files:core:tests/test_skb_b12_guideline_import_export_use_case.py",
+      "authority": "M01/A1-12/A1-13",
+      "baseline_blob": "59cb05f206c2ed1570359c3bd7c2baacfeb158ad",
+      "candidate_blob": "b2fb069833e671b15665f2c006422dd4a14738c2",
+      "authorized_delta": "Verify context-only imports, transaction rollback, and read-only historical metric definitions.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [
+        "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_metric_import_requires_author_capability_before_adapter_access"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py": {
+      "id": "files:core:tests/test_skb_b13_policy_governance_use_cases.py",
+      "authority": "A1-13/K07",
+      "baseline_blob": "4afb6b4f5fcf69e9b067c6839b50f6cc3f8e7fef",
+      "candidate_blob": "734c5ab1bc761a3d2156d6fe4b6c443e61c2aaa7",
+      "authorized_delta": "Verify import and export authorization and the custom metric import denial before persistence access.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py": {
+      "id": "files:core:tests/test_spec_coverage_cancelled_filter.py",
+      "authority": "M07/R06/K05/A1-06",
+      "baseline_blob": "bc44782d3a5116b136db6a8ce5422ed2519df83e",
+      "candidate_blob": "9cbe9379ab047aba6feaf4aaff93b2bf865474a6",
+      "authorized_delta": "Verify Spec linkage through active Tasks, Tests and Bugs and exclusion of archived or cancelled Cards.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [
+        "test_baseline:core:tests/test_spec_coverage_cancelled_filter.py#test_execution_readiness_uses_only_effective_test_cards"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_spec_evaluation_rest_parity.py": {
+      "id": "files:core:tests/test_spec_evaluation_rest_parity.py",
+      "authority": "M01/M03/K12",
+      "baseline_blob": "c0d7dd153cab946c0bab444366a1957e056d861c",
+      "candidate_blob": "27defda078bac0eb894ba7d3ca5fdb0ce40dd902",
+      "authorized_delta": "Read the installed Core writer and verify the native Review admission with Draft rejection.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_spec_planning_readiness.py": {
+      "id": "files:core:tests/test_spec_planning_readiness.py",
+      "authority": "M03/M08/R01/K06/A16/A1-06",
+      "baseline_blob": "47ea21c1a3c05137ce31997350525309145de38a",
+      "candidate_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+      "authorized_delta": "Check readiness, effective decomposition exceptions, coverage policy explanations and retained Code Evidence integrity. Verify that clearing the Board-wide Task-link override restores the native blocker.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_story_refinement_rest_regressions.py": {
+      "id": "files:core:tests/test_story_refinement_rest_regressions.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "22168a1978d3ff759d4d647a9f155a0e2b301e9b",
+      "candidate_blob": "0861241a96e07e2c404d5db331c660de3a59e694",
+      "authorized_delta": "Exercise reversible Topic archive with linked Stories and both Story conversion branches.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_task_rejected_lifecycle_core.py": {
+      "id": "files:core:tests/test_task_rejected_lifecycle_core.py",
+      "authority": "M01/M07/A03/A68",
+      "baseline_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+      "candidate_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+      "authorized_delta": "Supply the optional Bug origin in the fixture and verify the pinned Card creation status and pre-write rejection.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py": {
+      "id": "files:core:tests/test_task_requirement_link_gate.py",
+      "authority": "M08/K05/R07",
+      "baseline_blob": "b114760fb96d510fc58dc2035401bccddc537ff6",
+      "candidate_blob": "3edeaf8a49d646dbc6bb228a40a19ff9d59a0cb6",
+      "authorized_delta": "Exercise the existing requirement-link and Board scope rules on the canonical Card start transition.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py": {
+      "id": "files:core:tests/test_test_scenario_lifecycle.py",
+      "authority": "M01/M05/M08/K15/A1-05/A1-07",
+      "baseline_blob": "ec6151d558ee85e831cea1836c70f01841d56da8",
+      "candidate_blob": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695",
+      "authorized_delta": "Exercise native scenario publication and scoped Lite progress with authenticated evidence.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_transition_core_authorization.py": {
+      "id": "files:core:tests/test_transition_core_authorization.py",
+      "authority": "M01/A03/A68",
+      "baseline_blob": "281aa5cdf744dbf213b09ab2f4f0f5c25697abe7",
+      "candidate_blob": "d373102c8e808cbafa718e23af2f0434ccecc16b",
+      "authorized_delta": "Verify both pinned permissions for scenario evidence and reject either missing permission before the writer.",
+      "review": "Compared all source hunks after namespace relocation and matched every current test declaration and collected variant to the passing replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "upstream/core/tests/test_validation_gates_unchanged.py": {
+      "id": "files:core:tests/test_validation_gates_unchanged.py",
+      "authority": "M03/M04/M08/R01/R07/A1-06",
+      "baseline_blob": "7d831b9a7713f41a4c3695a4200c4da08974fd10",
+      "candidate_blob": "677f26a2a186804ff26853580f4a063923f6761c",
+      "authorized_delta": "Pin the relocated Spec validation gate with its authorized Review and Approved sources.",
+      "review": "Core v0.4.3 to the reviewed gate changes only source admission, its explanation, and relocated imports. The previously accepted and release gate ASTs match. Use AST fields instead of interpreter-specific unparse output, retaining a digest mismatch when grammar changes. The fingerprint matches in Python 3.11 through 3.14.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    }
+  }
+}

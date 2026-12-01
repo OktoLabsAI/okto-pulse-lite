@@ -1,0 +1,216 @@
+{
+  "input_commit": "a50de1bc20c1b9ffab96371b3a9b5a2bc11d0e68",
+  "previous_product_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "current_product_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+  },
+  "current_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+  },
+  "source_delta": {
+    "frontend/src/components/architecture/ArchitectureTab.tsx": {
+      "previous_blob": "3487d6fadec863b9525946e40ab2303358d195c4",
+      "current_blob": "43152882cd3550a773e5d0d7c1eb4c591ac175c9",
+      "authority": "A1-10/K13/A62"
+    },
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
+      "previous_blob": "4f5f918b337ddabc3f094b437e7b8609794271a9",
+      "current_blob": "7a4a966e0347c407878d51a84d682c222bb3d9a6",
+      "authority": "K13/A62"
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
+      "previous_blob": "ef4a5baae847d2974a3f2fa700fb070427e95f33",
+      "current_blob": "0f472c3c2630d3866427162a624a272316294b09",
+      "authority": "K13/A62"
+    },
+    "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {
+      "previous_blob": "dbf41e23e0074ffd206b2a39e3d92ef3ac5afa3d",
+      "current_blob": "18fa56fe63c9e817cc58ecc23526ed59f0f83392",
+      "authority": "K13/A62"
+    },
+    "frontend/src/components/stories/StoryModal.tsx": {
+      "previous_blob": "988b2b0fbd66655c843a78d54d0de8e4ad8e5cca",
+      "current_blob": "4566967d6777a60b1f4da3536d597389ab0ad22f",
+      "authority": "K01/A62"
+    },
+    "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {
+      "previous_blob": "82ea50e6d9cc502d81842125364dc12fd89e2101",
+      "current_blob": "66d89bb60a70c73c61507e3bdc1b559f1253ee80",
+      "authority": "K01/A62"
+    }
+  },
+  "backend_payload": {
+    "identical_non_frontend_payload_members": 1407,
+    "packaged_frontend_files": 80,
+    "generated_metadata_headers": {
+      "METADATA": [
+        "Metadata-Version: 2.4",
+        "Metadata-Version: 2.5"
+      ],
+      "WHEEL": [
+        "Generator: hatchling 1.29.0",
+        "Generator: hatchling 1.33.0"
+      ]
+    }
+  },
+  "rest": {
+    "canonical_openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "openapi_operations": 463,
+    "framework_http": {
+      "GET:/docs": 200,
+      "HEAD:/docs": 200,
+      "GET:/docs/oauth2-redirect": 200,
+      "HEAD:/docs/oauth2-redirect": 200,
+      "GET:/openapi.json": 200,
+      "HEAD:/openapi.json": 200,
+      "GET:/redoc": 200,
+      "HEAD:/redoc": 200
+    }
+  },
+  "mcp": {
+    "tool_count": 19,
+    "guide_count": 8,
+    "both_guide_paths_match": true,
+    "unassigned_board_refused": true
+  },
+  "frontend": {
+    "files": 309,
+    "previous_passed_cases": 3182,
+    "passed_cases": 3184,
+    "previous_cases_missing": [],
+    "new_cases": [
+      {
+        "file": "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+        "title": "ArchitectureTab > moves focus to Refresh when a confirmed import closes",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx",
+        "title": "ExcalidrawImportDialog > moves focus into the named dialog and returns it after Escape",
+        "occurrences": 1
+      }
+    ],
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend.xml",
+      "sha256": "b074e97ec344f16ffb15c68efd4ad89178990edf83be92bcd190de2a23231f3a"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend.log",
+      "sha256": "f50d7004102675d54f399b91d30ba6dc97951cc1dbee3884781b6a9e6a6d8be3"
+    },
+    "timeouts": {
+      "direct_passes": 3183,
+      "timeouts": [
+        {
+          "file": "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+          "title": "ArchitectureTab > moves focus to Refresh when a confirmed import closes",
+          "occurrences": 1
+        }
+      ],
+      "isolated_passes": 32
+    },
+    "isolated_replay": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend-isolated.xml",
+        "sha256": "a9f0fbf6f3954f45c629d29268b508a25894b6a3c10610bc0a143e07bba77503"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend-isolated.log",
+        "sha256": "7e5d3f7877080aa1b7cd753ae5610f8dd6afa9fab423c3a3c7b0c2e1030e3165"
+      }
+    },
+    "replay": {
+      "source_commit": "a50de1bc20c1b9ffab96371b3a9b5a2bc11d0e68",
+      "git_inputs": {
+        "frontend": "f71627c2871b64b8e2c2fb56408564ecb343c176",
+        "frontend/package-lock.json": "d77a73a0f13914af3a161487244675e37493724a",
+        "tests/fixtures/guideline_revision_editor_contract.json": "aa8338f6971801e9365e0ec45e3e69fc86f239db"
+      },
+      "junit": {
+        "path": "inventory/evidence/current-release-delta-replay/frontend.xml.gz",
+        "sha256": "a177dc1c898fefc9739dee50f7c684018d34655a078b4f8ea8a5434d5a88598e"
+      },
+      "log": {
+        "path": "inventory/evidence/current-release-delta-replay/frontend.log",
+        "sha256": "de972922ac0eaa92d9dd0c5f3a4cbafebea78b2ec043a0be712797c57ecd0af3"
+      },
+      "terminal": {
+        "path": "inventory/evidence/current-release-delta-replay/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "served_assets": 79,
+  "diagram_modules": 27,
+  "backup_source_files": 1789,
+  "storage_smoke": {
+    "init": true,
+    "restart": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true
+  },
+  "artifacts": {
+    "live": {
+      "path": "inventory/evidence/current-release-delta-replay/live.json",
+      "sha256": "ce874db96ccf1bdce86794fbe260dd16ddb0b6eb752c1fc6e78bbdaade487d0b"
+    },
+    "served_openapi": {
+      "path": "inventory/evidence/current-release-delta-replay/served-openapi.json",
+      "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
+    },
+    "smoke": {
+      "path": "inventory/evidence/current-release-delta-replay/smoke.json",
+      "sha256": "3ac453ea75b3369cc4b3c36dc953c5628f3ec8b7a0ab2d7b4c39ec9a38752ba0"
+    },
+    "pinned_source": {
+      "path": "inventory/evidence/current-release-delta-replay/file-delta.json",
+      "sha256": "2ec5e3c5ef29edbc785c03cbb7b8e50cf3b0750fa86210b676adf90278f5ab33"
+    },
+    "ui_declarations": {
+      "path": "inventory/evidence/current-release-delta-replay/ui-declarations.json",
+      "sha256": "4b78ce50009d73532485f61e7a4f557f22a19dd47f485d58b91760932e126803"
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/current-release-delta-replay/live.py",
+      "sha256": "52a7b25e8cc799c4beaab4fd862c48c003c7e092c84ea0b7a88eab78f360095e"
+    },
+    {
+      "path": "scripts/smoke_lite_wheel.py",
+      "git_commit": "a50de1bc20c1b9ffab96371b3a9b5a2bc11d0e68",
+      "sha256": "da4ea3dff8c06ac0be15e9ef6f2370fea57eb6d9b8518ef03bdfe4d43bf9ea8f"
+    }
+  ],
+  "terminals": {
+    "live": {
+      "path": "inventory/evidence/current-release-delta-replay/live.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "smoke": {
+      "path": "inventory/evidence/current-release-delta-replay/smoke.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "frontend": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "frontend-isolated": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/frontend-isolated.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "scope": {
+    "replayed": "Current installed wheel, frontend unit suite, served REST and MCP, isolated storage smoke.",
+    "historical": "The preceding audit retains the tagged domain and data comparisons tied to its archived wheel."
+  },
+  "historical_smoke": {
+    "path": "D:/tmp/r5qa-5ff971bc/release-current-a50de1bc/smoke.json",
+    "sha256": "c6f35cbb6a47aba39e17c26f2d952b942bb4eb8c7acedc22c499d221c6a4c16b"
+  }
+}

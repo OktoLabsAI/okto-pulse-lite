@@ -1,0 +1,114 @@
+{
+  "source_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "installed": [
+    {
+      "wheel_sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "tests/test_lite_validation_transport.py",
+      "tests/test_research_decision_ledger_route.py",
+      "tests/test_lite_mcp_specs.py",
+      "tests/test_code_traceability_transport_parity.py",
+      "tests/test_code_traceability_rest.py",
+      "tests/test_project_structure_community_persistence.py",
+      "tests/test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite",
+      "tests/test_lite_task_link_transport.py",
+      "tests/test_card_rejected_rest_contract.py",
+      "tests/test_spec_coverage_transport.py"
+    ],
+    "retained_relations": [
+      "upstream/core/tests/test_r01a_cards_lifecycle_uow.py",
+      "upstream/core/tests/test_r01a_specs_card_scenario_linking_uow.py"
+    ],
+    "retained_seen": [
+      "upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py"
+    ]
+  },
+  "filters": {
+    "retained_relations": "delete_validation or unlink_card or unlink_task",
+    "retained_seen": "seen"
+  },
+  "inputs": {
+    "tests/test_card_rejected_rest_contract.py": {
+      "git_blob": "93c86da5afacb8672d4e1017547575f1679e6c67",
+      "sha256_lf": "efa782016d6f140d7ad12a8b80146efeb01ed7a7a9d630e18a6f5bee1ea76ac1"
+    },
+    "tests/test_code_traceability_rest.py": {
+      "git_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b"
+    },
+    "tests/test_code_traceability_transport_parity.py": {
+      "git_blob": "83bf00931caf96b6b7e2beffd9bac3ae2037423a",
+      "sha256_lf": "60cc869173a3a19a3d72e79a5a10e0f48de39864032dd554869706b77fcf1f98"
+    },
+    "tests/test_lite_mcp_specs.py": {
+      "git_blob": "c223e7f37393307b68a61618a6ff12b15d6dc21b",
+      "sha256_lf": "5d29595d423e95b96b4ce686428b7b19858efd416bec81d25fa03ba45b8ab4d3"
+    },
+    "tests/test_lite_task_link_transport.py": {
+      "git_blob": "8b94742436661858deb942a701530e3ab251f6b3",
+      "sha256_lf": "54e07ed7077d03f29c776d9585735d003f3ab1f37ed8bdaddc5de2bcbb96e8c2"
+    },
+    "tests/test_lite_validation_transport.py": {
+      "git_blob": "3dd7e1a742e637b634713490e009a222b0019c8b",
+      "sha256_lf": "a6d80a3d16c69ba18968f8ac281f5ad7602db3d67940fbbfee678abbb55776f3"
+    },
+    "tests/test_project_structure_community_persistence.py": {
+      "git_blob": "a797ae5858166a13f6f7c7903132bfc467812b8f",
+      "sha256_lf": "150966d983f290e8fb1e2c3c7bc30f66dfe78974b2e4cdb0adc2994f4fb01100"
+    },
+    "tests/test_research_decision_ledger_route.py": {
+      "git_blob": "d0328f1e6d4f2e5f100dd14be246bc117d23e1b9",
+      "sha256_lf": "6351bde3c4476eade635073d0532341f8ef857784c3433c3d617569b48320870"
+    },
+    "tests/test_spec_coverage_transport.py": {
+      "git_blob": "c7d4600f1e6c213c49951ff6028b6c4fee44bf15",
+      "sha256_lf": "95eaa1a8b23bb5798370e0d0fdb3c75a6e102ad015766fba9e8d6a65cacb5014"
+    },
+    "tests/test_sqlalchemy_checklist.py": {
+      "git_blob": "0d89e08779f779126229538619fa1140805b931f",
+      "sha256_lf": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+    },
+    "upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py": {
+      "git_blob": "f3f4c93c1200258316c4c7a091b35247aae3d04a",
+      "sha256_lf": "9acc4e3926bc1fd10f0e2c8cb5ffc6ccc004d097c7274b207bdbc20ba07f04f7"
+    },
+    "upstream/core/tests/test_r01a_cards_lifecycle_uow.py": {
+      "git_blob": "e31bee6d4b7ef20034c65e49d39be34bd62a3cb0",
+      "sha256_lf": "4435ff998482d408381837e8d4258c8ee84560b2e1ab2d5c572f0f83422599a7"
+    },
+    "upstream/core/tests/test_r01a_specs_card_scenario_linking_uow.py": {
+      "git_blob": "fd4c072d3277f5c4f4a2188f8bbe0ba448598fc1",
+      "sha256_lf": "c3e41e6eb8a9ec66ebc3bb13a7cd8d6bf85d8a0bdfdbb5f65ceae08145af4bf3"
+    }
+  },
+  "supplemental_sources": {
+    "src/pulse_lite/adapters/relational_application.py": {
+      "git_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+      "sha256_lf": "f3df6817524875a13e823317159855e683ab37dd6f773b86cd49833a2af0dc9e"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_code_traceability.py": {
+      "git_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+      "sha256_lf": "d1dd00502af4d9100d87e3c39d620b2d0402336a98b7a5aaf888308783a4ff64"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_code_traceability_event_effects.py": {
+      "git_blob": "7c6c246ea38425bf6e6179c61c70d810f1300916",
+      "sha256_lf": "7a6499d9cf5a2cc590a3a47972763e9cb6eecacb1b5408e6315c3c0c17114396"
+    },
+    "src/pulse_lite/api/code_traceability.py": {
+      "git_blob": "5eed273ffdd33188419586d81eafd86957ef17a4",
+      "sha256_lf": "63280c8cf66438d82e53a6d74542cd4c98831ca5897cc8f8871af1ba046b4d47"
+    },
+    "src/pulse_lite/cli.py": {
+      "git_blob": "5bb92b8301855220adecb863254f2c79415d3b78",
+      "sha256_lf": "b8a260d56b9e0b2e0b42dd602c8d3ad59dc7df09d955be1d9c56728d17290556"
+    },
+    "src/pulse_lite/commands/code_traceability_diagnostics.py": {
+      "git_blob": "5195c9239d9bae95e49b324ebc22a0cc040db62f",
+      "sha256_lf": "129a6dbe72b309ea9123a5993e07c832939ea7013785dccc62eea5b946354ee4"
+    }
+  }
+}

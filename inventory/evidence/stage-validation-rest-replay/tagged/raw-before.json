@@ -1,0 +1,399 @@
+{
+  "fixture.board": {
+    "method": "POST",
+    "route": "/api/v1/boards",
+    "status": 201,
+    "body": {
+      "id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "name": "Installed stage preservation",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": false,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "enforce",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T05:47:12",
+      "updated_at": "2026-11-30T05:47:12",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "ideation.create.primary": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/ideations",
+    "status": 201,
+    "body": {
+      "id": "3c0f009f-2011-43d2-972c-64aa6eebec22",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Durable validation design",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:33",
+      "updated_at": "2026-11-30T05:47:33",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "3c0f009f-2011-43d2-972c-64aa6eebec22",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "ideation.create.blocked": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/ideations",
+    "status": 201,
+    "body": {
+      "id": "2aa32cc0-4bbb-4bec-bbb4-1ff4c5fcad8e",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Resource gate transition control",
+      "description": "Fixture for installed validation.",
+      "problem_statement": "A deterministic local comparison needs an authored problem.",
+      "proposed_approach": "Compare immutable observations after restart.",
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:33",
+      "updated_at": "2026-11-30T05:47:33",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "2aa32cc0-4bbb-4bec-bbb4-1ff4c5fcad8e",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "fixture.spec": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/specs",
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "spec_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "title": "Requirement lint audit fixture",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "text": "Render the authored status.",
+          "id": "fr_d61d1808",
+          "status": "active"
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:47:33",
+      "updated_at": "2026-11-30T05:47:33",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "4b84738ee55e05b2d171cadcae481461b772b5260c511a5fca0414f1f678604a",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "76da7423d2eefebe7c9bf99d60b89ba14e1facaa0e191b170baf970bbbf85a9e",
+      "scenario_snapshot": "f00da2c73eaeac1c16d8d46072e7e3c3d09df2d647bd175ddb8568d4ae89367e"
+    }
+  },
+  "refinement.create.before_done": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/refinements",
+    "status": 400,
+    "body": {
+      "detail": "Refinements can only be created from a 'done' ideation"
+    }
+  },
+  "ideation.quality.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/quality-assessments/current",
+    "status": 404,
+    "body": {
+      "detail": {
+        "outcome": "error",
+        "error": "not_found",
+        "code": "not_found",
+        "error_code": "not_found",
+        "message": "assessment_current_not_found",
+        "category": "not_found",
+        "retryable": false,
+        "next_action": "verify_reference",
+        "details": {
+          "reason_code": "assessment_current_not_found"
+        }
+      }
+    }
+  },
+  "refinement.create.inherited": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/refinements",
+    "status": 400,
+    "body": {
+      "detail": "Refinements can only be created from a 'done' ideation"
+    }
+  },
+  "workspace.before": {
+    "method": "POST",
+    "route": "/api/v1/workspace-revisions/query",
+    "status": 200,
+    "body": {
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "authority": {
+        "incarnation": "d0d03408c257c4979a46a55e18a8ca16",
+        "revision": 3
+      },
+      "subjects": [
+        {
+          "subject_type": "spec",
+          "subject_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+          "token": {
+            "incarnation": "294eef145bc40938e64bed178be3645f",
+            "revision": 2
+          }
+        },
+        {
+          "subject_type": "spec",
+          "subject_id": "8ddb72da-dff6-4086-b7ae-66f53d00288d",
+          "token": null
+        },
+        {
+          "subject_type": "spec_collection",
+          "subject_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+          "token": {
+            "incarnation": "186694270ea94cf8cd7b84868e1ec725",
+            "revision": 3
+          }
+        }
+      ]
+    }
+  },
+  "workspace.no_impersonation": {
+    "method": "POST",
+    "route": "/api/v1/workspace-revisions/query",
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "actor_id"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "owner"
+        }
+      ]
+    }
+  },
+  "fixture.spec.lint_preflight": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/requirement-lint/preflight",
+    "status": 409,
+    "body": {
+      "detail": {
+        "outcome": "error",
+        "error": "requirement_lint_subject_not_approved",
+        "code": "requirement_lint_subject_not_approved",
+        "error_code": "requirement_lint_subject_not_approved",
+        "message": "requirement_lint_subject_not_approved",
+        "category": "conflict",
+        "retryable": true,
+        "next_action": "refresh_and_retry",
+        "details": {
+          "reason_code": "requirement_lint_subject_not_approved"
+        }
+      }
+    }
+  }
+}

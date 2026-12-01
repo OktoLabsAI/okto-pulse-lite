@@ -1,0 +1,24 @@
+FF.                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_spec_transition_manifest_matches_published_catalog[reopen] _______
+test_lite_preset_introduction_grants.py:29: in test_spec_transition_manifest_matches_published_catalog
+    assert (leaf in manifest.grants_for(name)) is effective.has(leaf), name
+E   AssertionError: Spec
+E   assert ('spec.move.done_to_in_progress' in ('spec.move.done_to_in_progress',)) is False
+E    +  where ('spec.move.done_to_in_progress',) = grants_for('Spec')
+E    +    where grants_for = PermissionIntroductionManifest(version='LITE-SPEC-REOPEN/v1', leaves=('spec.move.done_to_in_progress',), preset_grants....move.done_to_in_progress',))), historical_authorities=(('spec.move.done_to_in_progress', 'spec.move.done_to_draft'),)).grants_for
+E    +  and   False = has('spec.move.done_to_in_progress')
+E    +    where has = <core.domain.permissions.PermissionSet object at 0x0000025A2B8F1130>.has
+_______ test_spec_transition_manifest_matches_published_catalog[start] ________
+test_lite_preset_introduction_grants.py:29: in test_spec_transition_manifest_matches_published_catalog
+    assert (leaf in manifest.grants_for(name)) is effective.has(leaf), name
+E   AssertionError: Spec
+E   assert ('spec.move.review_to_in_progress' in ('spec.move.review_to_in_progress',)) is False
+E    +  where ('spec.move.review_to_in_progress',) = grants_for('Spec')
+E    +    where grants_for = PermissionIntroductionManifest(version='LITE-SPEC-START/v1', leaves=('spec.move.review_to_in_progress',), preset_grant..._in_progress',))), historical_authorities=(('spec.move.review_to_in_progress', 'spec.move.validated_to_in_progress'),)).grants_for
+E    +  and   False = has('spec.move.review_to_in_progress')
+E    +    where has = <core.domain.permissions.PermissionSet object at 0x0000025A2B807200>.has
+=========================== short test summary info ===========================
+FAILED test_lite_preset_introduction_grants.py::test_spec_transition_manifest_matches_published_catalog[reopen]
+FAILED test_lite_preset_introduction_grants.py::test_spec_transition_manifest_matches_published_catalog[start]
+2 failed, 1 passed in 1.07s

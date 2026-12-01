@@ -5,10 +5,12 @@ from __future__ import annotations
 import copy
 from contextlib import asynccontextmanager
 from contextvars import ContextVar, Token
+import json
+from sqlite3 import SQLITE_BUSY_SNAPSHOT
 from typing import Any, AsyncIterator, Mapping
 from weakref import WeakKeyDictionary, WeakSet
 
-from sqlalchemy import and_, event, false, func, or_, select, true, update
+from sqlalchemy import Text, and_, cast, event, false, func, or_, select, true, update
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import selectinload
 
@@ -1120,17 +1122,36 @@ class CommunitySqlAlchemyApplicationPersistence:
         record_id: str,
         expected_values: Mapping[str, object],
     ) -> bool:
-        """Acquire a write fence only while authoritative scalar facts match."""
+        """Acquire a write fence only while the expected facts match."""
 
         model = _model(entity)
         scope = _realm_scope(context, entity)
         predicates = [model.id == record_id]
         if scope is not None:
             predicates.append(_realm_predicate(entity, scope))
+        sqlite_board_settings = (
+            entity == "board"
+            and isinstance(expected_values.get("settings"), dict)
+            and context.get_bind().dialect.name == "sqlite"
+        )
         for field_name, expected in expected_values.items():
             if field_name not in model.__table__.columns:
                 raise ValueError(f"unsupported_application_fence_field:{field_name}")
-            predicates.append(_application_attribute(model, field_name) == expected)
+            column = _application_attribute(model, field_name)
+            if field_name == "settings" and sqlite_board_settings:
+                # Compare the decoded values, then fence the exact text observed
+                # so a competing write cannot invalidate that comparison.
+                raw_settings = cast(column, Text)
+                snapshot = (await context.execute(select(raw_settings).where(*predicates))).one_or_none()
+                if snapshot is None:
+                    return False
+                raw, = snapshot
+                stored = None if raw is None else json.loads(raw)
+                if json.dumps({} if stored is None else stored, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                    return False
+                predicates.append(raw_settings == raw)
+            else:
+                predicates.append(column == expected)
         fence_values = {
             column.key: _application_attribute(model, column.key)
             for column in model.__table__.columns
@@ -1144,6 +1165,8 @@ class CommunitySqlAlchemyApplicationPersistence:
                 .execution_options(synchronize_session=False)
             )
         except OperationalError as exc:
+            if sqlite_board_settings and getattr(exc.orig, "sqlite_errorcode", None) == SQLITE_BUSY_SNAPSHOT:
+                return False
             if is_knowledge_creation_race_error(
                 exc,
                 target_type=entity,

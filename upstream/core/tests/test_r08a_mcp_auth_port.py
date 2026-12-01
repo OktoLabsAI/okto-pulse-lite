@@ -43,8 +43,8 @@ from core.ports import (
     mcp_credential_from_sources,
 )
 
-CORE_SRC = Path(_port_mod.__file__).parents[4]  # .../okto_labs_pulse_core/src
 PORT_PY = Path(_port_mod.__file__)
+CORE_SRC = PORT_PY.resolve().parents[2]
 GATE_PY = (
     Path(_port_mod.__file__).parents[1]
     / "application" / "boundary" / "mcp_credential_usage_gate.py"

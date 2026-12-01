@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="89" failures="0" errors="0" time="1.7507788">
+    <testsuite name="src/components/board/__tests__/BoardSettingsForm.test.tsx" timestamp="2026-11-30T08:03:06.906Z" hostname="Alienware_m15" tests="40" failures="0" errors="0" skipped="39" time="0.5399611">
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — missing reference policy &gt; defaults to advisory without writing and saves only the human selection" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; shows the legacy default without writing and follows Board/template changes" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout " time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 0" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 30001" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 1.5" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug Learning policy &gt; reads omission as advisory without writing a default" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug Learning policy &gt; patches only the selected policy and follows the current Board/template" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug regression policy &gt; uses the native defaults and sends only the changed setting" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — coverage overrides &gt; configures the Board-wide Code Evidence Matrix skip independently" time="0.5368342">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; shows a legacy enforce setting as a warning and offers both advisory modes" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; patches reviewer_separation_mode when a policy is selected" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; uses the creation default and refuses an unknown policy" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; renders the five supported languages with none selected by default" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; selecting a language patches lint_languages with the added code" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; deselecting a language removes only that code, preserving order" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; renders the five canonical thresholds without the legacy completeness threshold" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_confidence on blur" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_clarity on blur" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_assertiveness on blur" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_decidability on blur" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-max_spec_ambiguity on blur" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; defaults to off and offers the three modes" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; selecting a mode patches impact_evidence_mode" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; the shortcut toggle flips between require and off" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; refuses invalid Impact Evidence policy &quot;banana&quot; without editing" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; refuses invalid Impact Evidence policy null without editing" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; renders the permanent source-blind disclosure without repository controls" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; offers only Advisory and Blocking, with Advisory as the safe default" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible policy null without a write" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible policy {&quot;mode&quot;:&quot;off&quot;} without a write" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; explains the current-coverage requirement in Blocking mode" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits receipt resolution, freshness in minutes and minimum trust" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Accepted attestor policy and preserves the other saved policy values" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Evidence receipt requirement and preserves the other saved policy values" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Implementation overlap policy and preserves the other saved policy values" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Observed source state policy and preserves the other saved policy values" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Receipt content retention and preserves the other saved policy values" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible Delivery Evidence null without a write" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible Delivery Evidence &quot;off&quot; without a write" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/specs/__tests__/SpecModal.activity.test.tsx" timestamp="2026-11-30T08:03:06.925Z" hostname="Alienware_m15" tests="49" failures="0" errors="0" skipped="47" time="1.2108177">
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps native Activity without offering imported historical context" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; contains keyboard focus and returns it to the control that opened the Spec" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; edits the scenario method through the scoped writer without replacing the scenario list" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for review" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for validated" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for in_progress" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for done" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for archived" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for spec.tests.edit" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; keeps method authorship read-only for spec.interact_in.draft" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; shows Details and its Task Validation Gate as read-only information" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; loads and expands the shared Before/After history renderer" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; opens Knowledge through the bounded Workspace without eager listing" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; uses the consolidated top-level order without Spec Versions" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not expose or request Sprints even with old pagination preferences" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; notifies the board list exactly once after asking and answering Q&amp;A" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; persists the same-version Draft-only Code Evidence coverage skip from its own tab" time="0.8056204">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; opens directly on the Code Evidence Matrix and supplies human obligation titles" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; passes the effective Board-wide Code Evidence coverage skip to the matrix" time="0.4008188">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not expose Code Evidence coverage editing outside Draft" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not expose Code Evidence coverage editing on an archived Draft Spec" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; shows cancellation audit in Details without a Cancellation tab" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; groups origin and derived cards under References" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; refuses an unsupported stored scenario type without rewriting or submitting it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; blocks a tampered new scenario with an absent type before the request" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; materializes integration explicitly for the normal create flow" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; appends a draft scenario to an executing Spec using the current snapshot" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; requires review of the authored scenario base after a method edit refreshes the Spec" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; preserves a scenario draft until the native write confirms and prevents duplicate submission" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; preserves a scenario draft and reports a definite native rejection inline" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; reloads after a native version conflict without losing the draft or silently adopting the new base" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; removes the scenario draft when its conflict reload is denied" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; requires explicit review after a same-version scenario snapshot conflict" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not author a scenario from a projection without its snapshot" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not replace another Spec with a late scenario write response" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; reconciles a committed create after a lost response without submitting twice" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; retries only the exact original scenario request after an unchanged authoritative read" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; retains an uncertain operation across read failure and refuses retry over a changed base" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; retains a method draft when another scenario refresh removes its subject" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; reconciles a removal after a lost response without another write" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; clears the scenario draft when the writer loses authority" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not repeat a confirmed link when its protected read fails" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; does not repeat a confirmed unlink when its protected read fails" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; surfaces a rejected coverage change without claiming it was saved" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; rejects a foreign scenario reload before updating the modal" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; subscribes Tests and preserves its dirty form on a same-version external snapshot change" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; preserves an external report draft when the watcher removes its scenario" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; removes Tests drafts when its revision subscription loses access" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModal.activity.test.tsx" name="SpecModal Activity tab &gt; recovers a failed watcher read without remounting the scenario draft" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

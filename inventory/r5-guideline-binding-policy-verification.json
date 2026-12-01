@@ -1,0 +1,214 @@
+{
+  "scope": "Effective guideline binding mode and retained independent resource and semantic evidence gates for Ideation completion.",
+  "authority": [
+    "K07",
+    "M08",
+    "A16",
+    "A17",
+    "A81",
+    "A89"
+  ],
+  "tested_commit": "5f12ffbc50b58a2d06c50626e4626a0330596eaf",
+  "wheel_source_commit": "35be5a5e6b5a87f2dfe709572c526dc99d6af13f",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "d28e3b34b0a2ebaf9e486fb13fe59546c782242140f70999e555f9e3d6b71688",
+    "wheel_sha256": "e7c598b1403e7379abc018314df3bfb7682a96b0cdbbbb372592819ebf611b04",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "baseline_advisory_predicate": {
+    "test_path": "tests/test_skb3_semantic_policy_transition_gate.py",
+    "test_name": "test_advisory_failed_score_never_blocks_but_missing_receipt_does",
+    "git_blob": "03263dfecce124838efc8ff060ae01a7668e6603"
+  },
+  "baseline_ideation_binding_scope": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "path": "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+    "git_blob": "2ffbd50d74a74394c11156f5ce986e7e7004c6ac"
+  },
+  "live": {
+    "script": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/edition-scope/verify.py",
+      "sha256": "9044117f0d44b937ee1b9079cafa673d5f243295c92827823504ba04035207f4"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/edition-scope/run.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "observations": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/edition-scope/result.json",
+      "sha256": "09daba342f5f061f71d039b0bc5426313b603744748a6fea26bc68c66c850f7a"
+    },
+    "same_authored_fields_and_legacy_metric": true,
+    "modes_before": [
+      "blocking",
+      "blocking"
+    ],
+    "new_ideation_modes_after": [
+      "advisory",
+      "blocking"
+    ],
+    "already_open_evaluation_scopes_preserved": true,
+    "same_score": 60,
+    "same_minimum_threshold": 70,
+    "binding_revision_advanced": 2,
+    "resource_gate_preconditions": [
+      "architecture_not_applicable",
+      "mockup_not_applicable"
+    ],
+    "shared_fixture_settings": {
+      "require_ideation_ambiguity_gate": false,
+      "skip_cognitive_consolidation": true
+    },
+    "after_restart": {
+      "edited": {
+        "allowed": true,
+        "state": "policy_compliance_advisory_only",
+        "has_transition_blocker": false,
+        "reason_codes": [
+          "policy_compliance_advisory_only"
+        ],
+        "applicable_metric_count": 1,
+        "failed_metric_count": 1,
+        "applicable_blocking_metric_count": 0,
+        "binding": {
+          "binding_id": "392e1d4f-0bea-5dfe-886e-9353ffb7e2aa",
+          "guideline_id": "32f88944-c608-435f-8528-b1b0bcaf7f7f",
+          "enforcement": "advisory",
+          "assessment_available": true,
+          "applicable_metric_count": 1,
+          "receipt_id": "d2e3f0d08a3004f09e23fa1283c426b85a6abc841dcd2017ab7c22b7982797be"
+        },
+        "next": {
+          "lifecycle": "evaluating",
+          "transition_revision": 3498631082826745,
+          "next_actions": [
+            "transition:done"
+          ]
+        },
+        "projected_gate": {
+          "id": "ideation.done.ideation_done",
+          "result": "pass"
+        }
+      },
+      "control": {
+        "allowed": false,
+        "state": "policy_compliance_blocked",
+        "has_transition_blocker": true,
+        "reason_codes": [
+          "policy_compliance_blocked"
+        ],
+        "applicable_metric_count": 1,
+        "failed_metric_count": 1,
+        "applicable_blocking_metric_count": 1,
+        "binding": {
+          "binding_id": "962c373e-4afb-52b3-80d1-a6a23fd40a43",
+          "guideline_id": "2e8accf2-778f-4c72-814e-800a78acd8c6",
+          "enforcement": "blocking",
+          "assessment_available": true,
+          "applicable_metric_count": 1,
+          "receipt_id": "df80a8907a81ad0e26cd34ca524bfd14ac45db9274087517a2b88c84c3dfee0f"
+        },
+        "next": {
+          "lifecycle": "evaluating",
+          "transition_revision": 54172926187369,
+          "next_actions": [
+            "resolve_gate"
+          ]
+        },
+        "projected_gate": {
+          "id": "ideation.done.ideation_done",
+          "result": "fail"
+        }
+      }
+    },
+    "edited_closeout": {
+      "status": "done",
+      "version": 3
+    },
+    "control_rest": {
+      "status": 409,
+      "code": "policy_compliance_blocked"
+    },
+    "control_mcp": {
+      "code": "POLICY_BLOCKED",
+      "native_reason": "policy_compliance_blocked"
+    }
+  },
+  "fixture_preflight": [
+    {
+      "observed": "Both enforced modes require a current assessment when a historical metric applies.",
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/run.log",
+        "sha256": "0fcbc602c6aa17a744083b97a4653aea0ac55aee8d30b7f9b82f78bc33708218"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/run.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      }
+    },
+    {
+      "observed": "The Advisory decision allowed the recorded failing score. The resource gate independently blocked missing Architecture and Mockup.",
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/policy-assessment/run.log",
+        "sha256": "682886b0032049d5c69fe453e1be9e0cfcd5d3fcbfb7dad36b51b9baeb3cae06"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/policy-assessment/run.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      }
+    },
+    {
+      "observed": "The Board adoption persisted while the already opened Ideation kept the binding captured for its edition.",
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/complete-fixture/run.log",
+        "sha256": "4c41d65dc25e8e09641500ff29f58b4522ad39a74b67d8f16dfde9ad59b3cc27"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/complete-fixture/run.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      }
+    }
+  ],
+  "tests": {
+    "installed_community": {
+      "passed": 18,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/python.xml",
+        "sha256": "448fb97939aa2290c82e76583a3812862619ff69f0688c24cd1b627db7bb2ae6"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/python.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "source_core": {
+      "passed": 18,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/core-src.xml",
+        "sha256": "e3426e4d8ec9abfe6074f292e1a21284b51c5a91e7c8dfc7f637de432d21a0f9"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/core-src.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "frontend_guideline_configuration": {
+      "passed": 21,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/frontend.xml",
+        "sha256": "7bf045bdd2e5504d764859d77aa4eb54b50e6cfbfe6ee86714bbc89f0a56d2d7"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-policy-5f12ffbc/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "original_user_databases_opened": false,
+  "acceptance": "A16 remains partial across the wider gate inventory. A92 remains pending."
+}

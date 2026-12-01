@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="gate-ast-failure">
+    <testcase classname="upstream.core.tests.test_validation_gates_unchanged.TestValidationGatesUnchanged" name="test_versioned_baseline_hashes_are_unchanged">
+      <failure message="AssertionError: Validation gate(s) changed. Review the semantic gate tests and update EXPECTED_HASHES only for an intentional change.&#10;assert {'submit_spec...236760d63de2'} == {'submit_spec...f307d5403774'}&#10;  &#10;  Differing items:&#10;  {'submit_spec_validation': 'b9f29b7758b966b125551a665d8c3712c3406a38bf25d61f222d236760d63de2'} != {'submit_spec_validation': '0c41955fd02e00196a975e4061938fb7bd0641d2b437690c1703f307d5403774'}&#10;  Use -v to get more diff" />
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,78 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+      },
+      "package_members": 1485
+    }
+  ],
+  "original_stores_used": false,
+  "before": {
+    "edited": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "control": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    }
+  },
+  "after_restart": {
+    "edited": {
+      "preview_blocked": false,
+      "reason": null,
+      "move_http": 200,
+      "status": "done",
+      "status_history": 1,
+      "mode": "advisory",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "control": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    }
+  },
+  "restored": {
+    "preview_blocked": true,
+    "reason": "missing_links_open",
+    "move_http": 409,
+    "status": "validation",
+    "status_history": 0,
+    "mode": "blocking",
+    "authority": "relational_source",
+    "findings": 1,
+    "source_ref_preserved": true
+  },
+  "settings": {
+    "initial": "blocking",
+    "edited_after_restart": "advisory",
+    "control_after_restart": "blocking",
+    "restored": "blocking",
+    "unrelated_preserved": true
+  }
+}

@@ -726,18 +726,12 @@ class TestDelegationContract:
         assert hasattr(mcp_mod, "_spec_coverage")
 
     def test_architecture_rest_and_mcp_share_core_services(self):
-        # REST architecture.py was strangled (R01A FU5-S1) onto the
-        # ``architecture_crud`` use cases, which hold the repository / diagram-store
-        # / propagation-service delegation. The delegation contract moved from the
-        # HTTP adapter to the application (use case) layer — assert it there, not in
-        # api/architecture.py (mirrors the analytics delegation fix above). The MCP
-        # architecture tools are not yet migrated, so they still reference the
-        # typed UoW service catalog in mcp/server.py.
         from core.application.use_cases import architecture_crud
-        from core.mcp import server as mcp_mod
+        from core.mcp import server as legacy_mcp
+        from pulse_lite.api import architecture as rest
+        from pulse_lite.inbound import lite_mcp_resources as lite_mcp
 
         uc_src = inspect.getsource(architecture_crud)
-        mcp_src = inspect.getsource(mcp_mod)
         for capability in (
             "uow.services.architecture_designs",
             "uow.services.architecture_diagrams",
@@ -746,4 +740,23 @@ class TestDelegationContract:
             assert capability in uc_src, (
                 f"architecture use case missing catalog capability: {capability}"
             )
-        assert "services.architecture_designs" in mcp_src
+
+        handlers = (
+            ("CreateArchitectureUseCase", legacy_mcp.okto_pulse_add_architecture_design.fn,
+             rest._create_architecture, lite_mcp._save_diagram),
+            ("GetArchitectureDesignUseCase", legacy_mcp.okto_pulse_get_architecture_design.fn,
+             rest.get_architecture_design, lite_mcp._load_resource),
+            ("UpdateArchitectureDesignUseCase", legacy_mcp.okto_pulse_update_architecture_design.fn,
+             rest.update_architecture_design, lite_mcp._save_diagram),
+            ("ListArchitectureUseCase", legacy_mcp.okto_pulse_list_architecture_designs.fn,
+             rest._list_architecture),
+            ("GetArchitectureDiagramPayloadUseCase", legacy_mcp.okto_pulse_dump_architecture_diagram.fn,
+             rest.get_architecture_diagram_payload),
+            ("ArchitecturePropagationReportUseCase", legacy_mcp.okto_pulse_list_architecture_propagation_report.fn,
+             rest.architecture_propagation_report),
+        )
+        for use_case, *entrypoints in handlers:
+            for handler in entrypoints:
+                assert f"{use_case}().execute(" in inspect.getsource(handler), (
+                    f"{handler.__module__}.{handler.__name__} must delegate to {use_case}"
+                )

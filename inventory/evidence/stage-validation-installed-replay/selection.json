@@ -1,0 +1,55 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed-tests": [
+      "test_validation_cycle_routes_authorization.py",
+      "test_sqlalchemy_validation_cycle.py",
+      "test_sqlalchemy_quality_assessment.py",
+      "test_quality_assessment_routes_contract.py",
+      "test_research_decision_ledger_route.py",
+      "test_sqlalchemy_research_decision_ledger.py",
+      "test_refinement_ambiguity_gate_route.py",
+      "test_lite_lifecycle_transition_transport.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_validation_cycle_routes_authorization.py": {
+      "git_blob": "e9c448a2b817a122927e4f91df07706b27281c03",
+      "sha256_lf": "a7dcdbf25cd3d99ca194edb919ec0f1aa044e07345bdb52940037fb61ba9e872"
+    },
+    "tests/test_sqlalchemy_validation_cycle.py": {
+      "git_blob": "94f32c38d5a5fdcbddaf1b171added782c70a678",
+      "sha256_lf": "3ca27abe3125c20b2c8adb25554118af69385c01859e66bc4631ddbbb48ee327"
+    },
+    "tests/test_sqlalchemy_quality_assessment.py": {
+      "git_blob": "f8600abe8c11711508b9941ee14f781c217dd44e",
+      "sha256_lf": "5dd3f019af3810dff164f9f9b869052a0f91fa1e5bbc553c0196312eb5d68eeb"
+    },
+    "tests/test_quality_assessment_routes_contract.py": {
+      "git_blob": "b6021837df279e51ffe324bef5457f31db2efe16",
+      "sha256_lf": "9256ed6713a7e54e5922f191c78fcb24212ff892a7fdd62fa27be5c28aacc359"
+    },
+    "tests/test_research_decision_ledger_route.py": {
+      "git_blob": "d0328f1e6d4f2e5f100dd14be246bc117d23e1b9",
+      "sha256_lf": "6351bde3c4476eade635073d0532341f8ef857784c3433c3d617569b48320870"
+    },
+    "tests/test_sqlalchemy_research_decision_ledger.py": {
+      "git_blob": "233d8ca6864b342bc633bd7eeb07414962b480f7",
+      "sha256_lf": "cf0f6440ed0b7e9548df51edb6754628b3d66894ff4b1bba9be9da9cc6f69c25"
+    },
+    "tests/test_refinement_ambiguity_gate_route.py": {
+      "git_blob": "47e2d882ca77016c27f04976e7b14d1b7cb8519d",
+      "sha256_lf": "261127080a9c8ef8920e9830e563f8e2a5915a1934b5c6428d1f6477c518d9db"
+    },
+    "tests/test_lite_lifecycle_transition_transport.py": {
+      "git_blob": "8f8f2fb1a9049b258c55105738661c73e5c55da8",
+      "sha256_lf": "383db199e3eefddcdb16611a8387c4c8f68f9f0a83531d97b30a20ad4d5fdfaa"
+    }
+  }
+}

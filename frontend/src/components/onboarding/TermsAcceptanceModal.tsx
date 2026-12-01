@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollText, Check } from 'lucide-react';
 import { TERMS_BODY, TERMS_VERSION } from '@/constants/terms';
 import { MarkdownContent } from '@/components/shared/MarkdownContent';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 
 interface TermsAcceptanceModalProps {
@@ -20,6 +21,7 @@ const SCROLL_TOLERANCE_PX = 24;
 export function TermsAcceptanceModal({ onAccept }: TermsAcceptanceModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrolledToEnd, setScrolledToEnd] = useState(false);
+  const focusTrap = useDialogFocusTrap(true, '[data-dialog-initial-focus]');
 
   // This is the one intentionally non-dismissible dialog. Register a guarded
   // top layer so Escape cannot leak to, and close, any modal behind it.
@@ -42,9 +44,12 @@ export function TermsAcceptanceModal({ onAccept }: TermsAcceptanceModalProps) {
 
   return (
     <div
+      ref={focusTrap.dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="terms-modal-title"
+      tabIndex={-1}
+      onKeyDown={focusTrap.onKeyDown}
       data-testid="terms-acceptance-modal"
       className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
     >
@@ -62,9 +67,13 @@ export function TermsAcceptanceModal({ onAccept }: TermsAcceptanceModalProps) {
         </div>
         <div
           ref={scrollRef}
+          role="region"
+          aria-label="Terms text"
+          tabIndex={0}
           onScroll={handleScroll}
+          data-dialog-initial-focus
           data-testid="terms-modal-scroll"
-          className="flex-1 overflow-y-auto px-6 py-4 prose prose-sm dark:prose-invert max-w-none"
+          className="flex-1 overflow-y-auto px-6 py-4 prose prose-sm dark:prose-invert max-w-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-500"
         >
           <MarkdownContent content={TERMS_BODY} />
         </div>

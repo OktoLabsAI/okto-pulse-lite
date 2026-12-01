@@ -1,0 +1,135 @@
+[
+  {
+    "responses": {
+      "board": {
+        "status": 503,
+        "entries": 0
+      },
+      "peer": {
+        "status": 503,
+        "entries": 0
+      }
+    },
+    "queue": {
+      "pending": 4
+    },
+    "committed_audits": 0
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 503,
+        "entries": 0
+      },
+      "peer": {
+        "status": 503,
+        "entries": 0
+      }
+    },
+    "queue": {
+      "pending": 4
+    },
+    "committed_audits": 0
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 503,
+        "entries": 0
+      },
+      "peer": {
+        "status": 503,
+        "entries": 0
+      }
+    },
+    "queue": {
+      "pending": 4
+    },
+    "committed_audits": 0
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 503,
+        "entries": 0
+      },
+      "peer": {
+        "status": 503,
+        "entries": 0
+      }
+    },
+    "queue": {
+      "claimed": 2,
+      "pending": 2
+    },
+    "committed_audits": 0
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 200,
+        "entries": 1
+      },
+      "peer": {
+        "status": 503,
+        "entries": 0
+      }
+    },
+    "queue": {
+      "claimed": 1,
+      "pending": 2
+    },
+    "committed_audits": 1
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 200,
+        "entries": 1
+      },
+      "peer": {
+        "status": 200,
+        "entries": 1
+      }
+    },
+    "queue": {
+      "claimed": 1,
+      "pending": 2
+    },
+    "committed_audits": 1
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 200,
+        "entries": 1
+      },
+      "peer": {
+        "status": 200,
+        "entries": 1
+      }
+    },
+    "queue": {
+      "claimed": 1,
+      "pending": 2
+    },
+    "committed_audits": 1
+  },
+  {
+    "responses": {
+      "board": {
+        "status": 200,
+        "entries": 3
+      },
+      "peer": {
+        "status": 200,
+        "entries": 1
+      }
+    },
+    "queue": {
+      "claimed": 1,
+      "pending": 1
+    },
+    "committed_audits": 2
+  }
+]

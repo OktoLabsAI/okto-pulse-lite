@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="remaining-mcp-rest">
+    <testcase classname="tests.test_agent_self_profile_rest" name="test_agent_self_profile_preserves_native_fields_and_authentication" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_jsonld_export_rest_matches_native_pages_and_provenance" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_jsonld_export_rest_returns_no_partial_document_for_unreadable_graph" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_related_context_rest_preserves_native_filters" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_natural_query_preserves_source_time_and_layer" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_global_query_preserves_native_scope_and_layers" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_cypher_preserves_projection_and_read_only_bounds" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_reflective_rest_matches_native_graph_loop" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_readiness_rest_matches_native_for_tracked_and_untracked_refs" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_rest_matches_native_validation_and_persists_one_item" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_page_rest_matches_native_and_keeps_ledger_read_only" />
+    <testcase classname="tests.test_lite_mcp_host" name="test_lite_admission_saturation_uses_the_public_error_contract" />
+    <testcase classname="tests.test_lite_mcp_host" name="test_lite_protocol_validates_scope_schema_and_guide_fallback" />
+    <testcase classname="tests.test_lite_mcp_host" name="test_lite_streamable_http_uses_request_credentials_and_scoped_uow" />
+    <testcase classname="tests.test_lite_mcp_host" name="test_lite_spec_child_pages_keep_order_and_reject_stale_cursors" />
+    <testcase classname="tests.test_lite_mcp_host" name="test_lite_resource_list_uses_the_workspace_resolver_and_revision" />
+    <testcase classname="tests.test_mcp_installed_inventory_smoke" name="test_live_catalog_initialize_tools_list_and_manifest_agree" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_release_handoff_is_private_and_consumed_exactly_once" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_release_handoff_refuses_overwrite_without_removing_existing_file" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_publication_race_preserves_destination_and_complete_pending_secret" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_consumer_cannot_see_or_steal_unpublished_pending_handoff" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_concurrent_consumers_deliver_credential_to_exactly_one" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_release_handoff_consumes_and_rejects_invalid_payload" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_release_handoff_requires_absolute_path" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_init_preflight_rejects_existing_handoff_before_database_init" />
+    <testcase classname="tests.test_release_credential_handoff" name="test_release_workflow_uses_tmpfs_handoff_instead_of_database_recovery" />
+  </testsuite>
+</testsuites>

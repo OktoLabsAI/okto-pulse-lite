@@ -1,0 +1,422 @@
+{
+  "scope": "Installed Pulse Lite storage qualification on disposable fixtures. The REST, MCP and frontend witnesses for the same wheel remain in the current candidate verification.",
+  "candidate_wheel_source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238",
+  "audited_git_head": "c2f0e57193beb75b5bfa25452596d384344436c6",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "89dbe2ecc9574416ae5171c5e366599950956b8be67a5020de03031e0a1415d6",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/done-guide-2e5daf26/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "user_databases_opened": false,
+  "runtime_backup_and_restart": {
+    "smoke": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "2394fe5b-86ad-5dfc-89dd-198aaebd798e",
+          "3043272f-ebed-4482-97d7-9f116ca26302"
+        ],
+        "html_sha256": "b5ca575a59240cddad93d79444c0f30ed057b2cc655f8c4466a1483d984ab373",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "2394fe5b-86ad-5dfc-89dd-198aaebd798e",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "89dbe2ecc9574416ae5171c5e366599950956b8be67a5020de03031e0a1415d6",
+        "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+        "installed_member_count": 1486
+      }
+    },
+    "manifest": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/smoke/backups/complete/manifest.json",
+      "sha256": "a699007305a639655e48e1de875c7bea9a9c31fb6999544ccab19ce30f7b19f8"
+    },
+    "observations": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/smoke.json",
+      "sha256": "a151a7600a6e5f2a80ff71c0416c1d3701d4faf078f1de4602206f8ce439ee33"
+    }
+  },
+  "sqlite": {
+    "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "scope": "SQLite schema and verified copy upgrades using disposable test artifacts.",
+    "databases": {
+      "baseline": {
+        "version": 408,
+        "schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "database_sha256": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea"
+      },
+      "installed": {
+        "version": 411,
+        "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "database_sha256": "e767eb85ba8fc87459ee2a01739ddaee32b795f8c37bc77422b7878a71cdc4b2"
+      },
+      "restored": {
+        "version": 411,
+        "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "database_sha256": "4c604b6b209a2320cd290cd5aa5f0ccd6ff4a8653c3460f20379a1c989a253cd"
+      }
+    },
+    "baseline_objects_preserved": 1043,
+    "installed_objects": 1058,
+    "removed_or_changed_baseline_objects": 0,
+    "baseline_startup_refusal": {
+      "exit_code": 2,
+      "reason": "STORE_INCOMPATIBLE",
+      "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+      "home_paths_before_and_after": [
+        "data",
+        "data/pulse.db"
+      ]
+    },
+    "steps": [
+      {
+        "source_version": 408,
+        "target_version": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ],
+        "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+        "unchanged_schema_objects": 1043,
+        "preserved_tables": 168,
+        "preserved_tables_sha256": "a315a635d1d3e3e63fed19a585d6641f599b0dcde8a28ba9d7f8e86c77639afa",
+        "source_database_unchanged": true,
+        "added_objects": [
+          {
+            "kind": "index",
+            "name": "ix_lite_progress_board",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "index",
+            "name": "ix_lite_progress_card",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "table",
+            "name": "lite_mutation_receipts",
+            "table": "lite_mutation_receipts"
+          },
+          {
+            "kind": "table",
+            "name": "lite_progress_results",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_mutation_receipt_delete",
+            "table": "lite_mutation_receipts"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_mutation_receipt_update",
+            "table": "lite_mutation_receipts"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_progress_scope_insert",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_progress_scope_update",
+            "table": "lite_progress_results"
+          }
+        ]
+      },
+      {
+        "source_version": 409,
+        "target_version": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ],
+        "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+        "unchanged_schema_objects": 1051,
+        "preserved_tables": 170,
+        "preserved_tables_sha256": "0b9b89ff301eed22f7a14cefbc842560cdfc2a35f7b6a7c88601b6535eb9c47d",
+        "source_database_unchanged": true,
+        "added_objects": [
+          {
+            "kind": "index",
+            "name": "ix_lite_corrective_origin",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "index",
+            "name": "ix_lite_corrective_spec",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "index",
+            "name": "ux_lite_corrective_bug_active",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "table",
+            "name": "lite_corrective_links",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_corrective_history_update",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_corrective_scope_insert",
+            "table": "lite_corrective_links"
+          }
+        ]
+      },
+      {
+        "source_version": 410,
+        "target_version": 411,
+        "authority": [
+          "M05",
+          "M08",
+          "M12",
+          "A1-07"
+        ],
+        "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "unchanged_schema_objects": 1057,
+        "preserved_tables": 171,
+        "preserved_tables_sha256": "46b41276b31c6de539b547a2c135330183350540aa4955971588dbbea5d8dc47",
+        "source_database_unchanged": true,
+        "added_objects": [
+          {
+            "kind": "table",
+            "name": "lite_card_progress_revisions",
+            "table": "lite_card_progress_revisions"
+          }
+        ]
+      }
+    ],
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "wheel_source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238"
+  },
+  "explicit_public_copy_upgrades": {
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "fixture": "D:/tmp/r5qa-5ff971bc/storage-current/fixture-v408.db",
+    "fixture_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+    "verified_populated_rows": {
+      "boards": 1,
+      "specs": 1,
+      "cards": 1,
+      "global_discovery_source_revision": 1
+    },
+    "steps": [
+      {
+        "from": 408,
+        "to": 409,
+        "previous_file_unchanged": true,
+        "verified_existing_tables": 168,
+        "preservation_sha256": "a315a635d1d3e3e63fed19a585d6641f599b0dcde8a28ba9d7f8e86c77639afa",
+        "output_sha256": "cd03261f41178517bb83aaa976ca4fe903396d6f1fae2334b249bb361cde764e",
+        "changed_installation": false
+      },
+      {
+        "from": 409,
+        "to": 410,
+        "previous_file_unchanged": true,
+        "verified_existing_tables": 170,
+        "preservation_sha256": "0b9b89ff301eed22f7a14cefbc842560cdfc2a35f7b6a7c88601b6535eb9c47d",
+        "output_sha256": "7125ef28b98919fb82dc19a1df445cbc97034f059ef24224ce76adfdae314875",
+        "changed_installation": false
+      },
+      {
+        "from": 410,
+        "to": 411,
+        "previous_file_unchanged": true,
+        "verified_existing_tables": 171,
+        "preservation_sha256": "46b41276b31c6de539b547a2c135330183350540aa4955971588dbbea5d8dc47",
+        "output_sha256": "4cf1f2111d028a874201b65b659563bb95a4329b5a1e3385f3894b494b3bdf0f",
+        "changed_installation": false
+      }
+    ]
+  },
+  "grafx": {
+    "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "wheel_source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "grafx_version": "0.0.8",
+    "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
+    "homes": {
+      "baseline": {
+        "board": {
+          "catalogs_checked": 2,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "installed": {
+        "board": {
+          "catalogs_checked": 2,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        }
+      },
+      "initialized": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "restored": {
+        "board": {
+          "catalogs_checked": 2,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        }
+      }
+    },
+    "tagged_fixture": "Community v0.4.3 Grafx test home from the tagged Architecture comparison",
+    "previous_baseline_definition_authority": "inventory/r5-a92-installed-storage.json"
+  },
+  "explicit_offline_recovery_before_restart": {
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "backup_manifest_sha256": "fa59f2d6032e9bbd40aecea0c3143ba1773f9c0ddfc09f1c0733c4e98bbc0a55",
+    "source_files_verified_in_snapshot_and_restored_home": 937,
+    "existing_home_refused_exit": 2,
+    "source_sqlite_sha256_before_and_after": "794b19986a52d2d255b211e9601c47f0a1765118a39fd58d1e2e52eacfe0483b",
+    "restored_sqlite_sha256": "c2c1b151766bb16a1aab6183feb37a07446d94f70f6bb3bb52f6e0f15372717f",
+    "catalogs": {
+      "board": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 1,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    },
+    "upload_sha256": "e1f8a87901ed906bf8f82fd8c240d443a161973821c50535d0a60c42c938d14c",
+    "manifest": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/explicit-backup/qualified/manifest.json",
+      "sha256": "fa59f2d6032e9bbd40aecea0c3143ba1773f9c0ddfc09f1c0733c4e98bbc0a55"
+    }
+  },
+  "focused_storage_pytest": {
+    "runtime": "The test process resolves core and pulse_lite from the wheel installation.",
+    "passed": 87,
+    "files": {
+      "tests.test_amendment_storage_upgrade": 7,
+      "tests.test_cli_storage_guidance": 4,
+      "tests.test_storage_recovery_snapshot": 23,
+      "tests.test_storage_upgrade_v043": 11,
+      "tests.test_verification_storage_upgrade": 42
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/focused.xml",
+      "sha256": "26cd36d5bb958d09f66f5d3daf7ab37934abecc28fde5596184cceaaceba89bb"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/focused.log",
+      "sha256": "a8cf4e01eafb1755b61bb8c03bf67d9b12048a152985dfb14e31eefaebc0cdc3"
+    }
+  },
+  "evidence": {
+    "sqlite.json": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/sqlite.json",
+      "sha256": "b40fb6c89a4f19e077ee3f1935589e08388e9cb1664fb836fb372d6484af5661"
+    },
+    "grafx.json": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/grafx.json",
+      "sha256": "292c3476d41836ce671567156ff07c483adb852b1c0f5d33f9299d353cddbaf1"
+    },
+    "cli-upgrade.json": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/cli-upgrade.json",
+      "sha256": "52c1c5ac2a6434dad79f9cefb0fc00cde72fc3c3e6f09d62a08ddcad2b28f518"
+    },
+    "cli-upgrade.py": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/cli-upgrade.py",
+      "sha256": "37e8bcfb74bc80807d8dbd26dcbec3d53d514ce24426298f2239587d091e5050"
+    },
+    "explicit-backup.json": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/explicit-backup.json",
+      "sha256": "dcd65f07202d07240a7409a32fcd1d8c972dd12b7fc722221431db5aac84acb7"
+    },
+    "explicit.py": {
+      "path": "D:/tmp/r5qa-5ff971bc/storage-c2f0e571/explicit.py",
+      "sha256": "53b98c1cace797e6de2e33a7c46b5ffd3479956abf0220c5626b78f25f9626af"
+    }
+  },
+  "aggregate_acceptance": "A92 remains open for the wider preservation audit."
+}

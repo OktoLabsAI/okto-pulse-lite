@@ -1,0 +1,548 @@
+{
+  "acceptance": [
+    "A04",
+    "A62",
+    "A68"
+  ],
+  "status": "partial",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "authority": "K01/A62",
+  "scope": "Files changed under the exact K01/A62 authority in the current pinned file comparison.",
+  "file_counts": {
+    "total": 41,
+    "test_sources": 15,
+    "production_sources": 26,
+    "production_with_fresh_test_suites": 22
+  },
+  "vitest": {
+    "files": 130,
+    "passed": 1612,
+    "failed": 0,
+    "junit_sha256": "b215905935a829cd308fb195898e3cbb2634f03d43489629ea17dabf571d4d01"
+  },
+  "installed_chromium": {
+    "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "chromium_version": "147.0.7727.15",
+    "fresh_home": true,
+    "files": 2,
+    "passed": 8,
+    "failed": 0,
+    "junit_sha256": "7b73d06fba690dbffd6a09762ded62d2627cdd4265db50e13eff38801d784704",
+    "fixture": "Delivery routes are intercepted by the test. Onboarding uses the real loopback app and local browser storage. Tests use the packaged frontend."
+  },
+  "archive": {
+    "path": "inventory/evidence/accessibility-file-deltas/junit-cases.json.gz",
+    "sha256": "b83ad8263869bed374d2f24411c29c92b1c34d0c7ecab015ad105d594bb7d6a2",
+    "description": "Case names, source blob and passing outcome extracted from both complete JUnit runs."
+  },
+  "limitations": [
+    "Fresh test links identify applicable assertions at the suite level.",
+    "Retained observations include earlier installations and carry their individual editions, fixture scope and provenance in the referenced evidence.",
+    "The separate inherited accessibility issues remain open, including mobile overflow of focused Board tabs."
+  ],
+  "files": [
+    {
+      "id": "files:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx",
+      "candidate_path": "frontend/src/components/code-traceability/DeliveryReadinessView.tsx",
+      "baseline_blob": "38481bffe8781bfebe27ff12438a538035c5ca9b",
+      "candidate_blob": "74e01f8ef076f35c54e51b3a3f2c921f398fc1f0",
+      "authorized_delta": "Keep the Kanban Delivery opener mounted and outside the tab order while its modal is open.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/delivery-readiness.spec.ts"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx",
+      "candidate_path": "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx",
+      "baseline_blob": "64ca5803c63cca2130750f76ee564857de331e0a",
+      "candidate_blob": "675a16894d97f3eb337bbf5720a8e70fcd61491f",
+      "authorized_delta": "Group each delivery metric in its definition and make the overflowing requirement matrix keyboard-scrollable.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/delivery-readiness.spec.ts"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts",
+      "candidate_path": "frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts",
+      "baseline_blob": "d60014c5340009a2b3d8603ae441fa447de9b97b",
+      "candidate_blob": "9f5a1f9e3cfa8b9f9b17bdb8e2da1cd3d5363130",
+      "authorized_delta": "Pause the Board projection while the Card modal is open without dropping its authorized focus return target.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/delivery-readiness.spec.ts",
+        "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/ideations/CreateIdeationModal.tsx",
+      "candidate_path": "frontend/src/components/ideations/CreateIdeationModal.tsx",
+      "baseline_blob": "2ab3b667f3f2472dabac9d6bba50714b840de66b",
+      "candidate_blob": "146c088a62363a070585dc5942cc6b93e37b7c50",
+      "authorized_delta": "Name the existing Ideation form and inputs, contain Tab, and return focus on dismissal.",
+      "fresh_test_suites": [],
+      "retained_installed_observations": [
+        "inventory/r5-stage-creation-visual-pair.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/ideations/IdeationsPanel.tsx",
+      "candidate_path": "frontend/src/components/ideations/IdeationsPanel.tsx",
+      "baseline_blob": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+      "candidate_blob": "318fe8433984cdd92a24fba2812e3e901468bdee",
+      "authorized_delta": "Open the retained detail from a native title button and make the title focus visible.",
+      "fresh_test_suites": [],
+      "retained_installed_observations": [
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-board-stage-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx",
+      "candidate_path": "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx",
+      "baseline_blob": "2c6db51683a0070f1dfdf0c5362b5b65fd29f42a",
+      "candidate_blob": "728afa3d1ef603153f29c7462dbf2b139a981baa",
+      "authorized_delta": "Verify the native detail dialog's name, initial focus and focus restoration. Verify disclosures in Activity and Versions.",
+      "fresh_test_suites": [
+        "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/kanban/KanbanBoard.tsx",
+      "candidate_path": "frontend/src/components/kanban/KanbanBoard.tsx",
+      "baseline_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
+      "candidate_blob": "4311cb1d1ee061f162740c53eb418a6104f42b40",
+      "authorized_delta": "Keep open-state focus management separate from authorization for Board delivery readiness reads. Enable keyboard drag through the same Board drop handler and reset the drag on cancellation.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/delivery-readiness.spec.ts",
+        "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-task-keyboard-navigation-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/kanban/KanbanCard.tsx",
+      "candidate_path": "frontend/src/components/kanban/KanbanCard.tsx",
+      "baseline_blob": "cfc37132375eb16957deaa4024375430a888bb54",
+      "candidate_blob": "ff4ba91168dc86bb360e8167fd59f926c174aa24",
+      "authorized_delta": "Expose separate native controls for opening the Card and starting the retained drag action.",
+      "fresh_test_suites": [
+        "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-task-keyboard-navigation-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx",
+      "candidate_path": "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx",
+      "baseline_blob": "a8f27f8d2836db92a54d155433f67f527ba426be",
+      "candidate_blob": "a60b80ca39877692789c8665ca572f900316d315",
+      "authorized_delta": "Check distinct drag and open controls, including archived cards.",
+      "fresh_test_suites": [
+        "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx",
+      "candidate_path": "frontend/src/components/layout/MetricsSettingsPanel.test.tsx",
+      "baseline_blob": "948124aa49fec7597c30fb09023379b4df47f919",
+      "candidate_blob": "1e7e8feb941856bada1d74cd3ce67ec0dbc2b935",
+      "authorized_delta": "Verify dialog names, keyboard focus and dismissal without updating metrics consent.",
+      "fresh_test_suites": [
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/layout/MetricsSettingsPanel.tsx",
+      "candidate_path": "frontend/src/components/layout/MetricsSettingsPanel.tsx",
+      "baseline_blob": "1bbf386bca2b5896ad19ee1532c04205a3ff11b7",
+      "candidate_blob": "bf48dcb1ebee0d331141a9ad190aaae6a9be6f92",
+      "authorized_delta": "Name the metrics dialog and switch, contain keyboard navigation, and return focus on dismissal.",
+      "fresh_test_suites": [
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-startup-metrics-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/onboarding/OnboardingModal.tsx",
+      "candidate_path": "frontend/src/components/onboarding/OnboardingModal.tsx",
+      "baseline_blob": "01c9ed705c3e7cee8afd49b8bc741505052a68b1",
+      "candidate_blob": "99e338a6216e9946e55b425dfb9cc053bd8b6542",
+      "authorized_delta": "Reuse the shared focus trap and restore focus when dismissing onboarding.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/onboarding.spec.ts",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-startup-metrics-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx",
+      "candidate_path": "frontend/src/components/onboarding/TermsAcceptanceModal.tsx",
+      "baseline_blob": "0a097991d7a4ba8fb4b6cc57ff8996377bee029a",
+      "candidate_blob": "7f3b8f024b37ba7ceda152ed91f7734cdfc0a35c",
+      "authorized_delta": "Focus the scrollable terms and contain keyboard focus while preserving read-to-end acceptance.",
+      "fresh_test_suites": [
+        "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-startup-metrics-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
+      "candidate_path": "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
+      "baseline_blob": "f33463ae2a25835fd499d0a23a3bf24b71d62cbc",
+      "candidate_blob": "a36ba51be694992f10323cac9aadb6210bfadb7b",
+      "authorized_delta": "Verify focus return to the Board when onboarding opens without a triggering control.",
+      "fresh_test_suites": [
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx",
+      "candidate_path": "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx",
+      "baseline_blob": "1eba385b31b115da945f1049fdf05c3606587f6f",
+      "candidate_blob": "f6832921cf214cc1b39ae367e15174e488d82480",
+      "authorized_delta": "Verify initial focus on the terms and keyboard cycling around the guarded acceptance action.",
+      "fresh_test_suites": [
+        "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "candidate_path": "frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "baseline_blob": "cded1986bd5a75666bb22ca8c1e0d144a164bd34",
+      "candidate_blob": "4dbb42687ffcdcdd4f9ceac5f10d91a6c8b7a3e5",
+      "authorized_delta": "Name the existing Refinement form and list actions, contain Tab, and restore focus after deletion or dismissal.",
+      "fresh_test_suites": [],
+      "retained_installed_observations": [
+        "inventory/r5-stage-creation-visual-pair.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/refinements/RefinementsPanel.tsx",
+      "candidate_path": "frontend/src/components/refinements/RefinementsPanel.tsx",
+      "baseline_blob": "726faab6c41f4646b246b7881cda3b5b945b905d",
+      "candidate_blob": "56229c2912300184ad5c4328a67899c31befadb3",
+      "authorized_delta": "Open the retained detail from a native title button and make the title focus visible.",
+      "fresh_test_suites": [],
+      "retained_installed_observations": [
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-board-stage-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx",
+      "candidate_path": "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx",
+      "baseline_blob": "059c5e01b690d0dc9250c53a525bd94cdd4e89c2",
+      "candidate_blob": "2556fb060d223d3ff9a2a20389b70bed56e68cfd",
+      "authorized_delta": "Verify the native detail dialog's name, initial focus and focus restoration. Verify disclosures in Activity and Versions.",
+      "fresh_test_suites": [
+        "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/shared/AccessibleTabs.tsx",
+      "candidate_path": "frontend/src/components/shared/AccessibleTabs.tsx",
+      "baseline_blob": "d02a2aff81cc26c2b3306059e65dc388fd18f173",
+      "candidate_blob": "96e4bbb1ef8417f2bafeac221b3cef634195ab86",
+      "authorized_delta": "Reuse manual keyboard activation and labelled panels for Board settings, preserving the existing tab styles and other consumers.",
+      "fresh_test_suites": [
+        "frontend/src/components/shared/__tests__/AccessibleTabs.test.tsx",
+        "frontend/src/components/layout/Header.board-settings.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-board-settings-help-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/shared/CancellationReasonDialog.tsx",
+      "candidate_path": "frontend/src/components/shared/CancellationReasonDialog.tsx",
+      "baseline_blob": "b0f58702008d2e673b6be7e36069f94ade255275",
+      "candidate_blob": "9c865e1941a0431978ceace0720ef9f1744edf32",
+      "authorized_delta": "Keep keyboard navigation in the cancellation confirmation and restore the triggering control on dismissal.",
+      "fresh_test_suites": [
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-spec-cancellation-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/shared/ContextSelector.tsx",
+      "candidate_path": "frontend/src/components/shared/ContextSelector.tsx",
+      "baseline_blob": "95bab482cbc2381ac02ebb3097e9b8b4c0a945c9",
+      "candidate_blob": "5eaecb827787d2577622a0536070b1d480ebeb4b",
+      "authorized_delta": "Name the title field and contain keyboard navigation in existing refinement and Spec derivation dialogs.",
+      "fresh_test_suites": [
+        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-stage-keyboard-navigation-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx",
+      "candidate_path": "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx",
+      "baseline_blob": "4502e261c0d77de9ed24741b0ae70ada6879831b",
+      "candidate_blob": "051d8e6c72c3966972b37b4e77fa9e2ec6776027",
+      "authorized_delta": "Verify the cancellation confirmation's focus, keyboard cycle and dismissal without changing its reason validation.",
+      "fresh_test_suites": [
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/ContractsTab.tsx",
+      "candidate_path": "frontend/src/components/specs/ContractsTab.tsx",
+      "baseline_blob": "ad7d48ac0e5e1838abfe37161e2166bbb49982de",
+      "candidate_blob": "36a5caf84cfe8c0c289201114472a94f88406378",
+      "authorized_delta": "Expose a native Contract disclosure and preserve separate edit and remove actions and native reference navigation.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx",
+        "frontend/src/components/specs/__tests__/ContractsTab.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/CreateSpecModal.tsx",
+      "candidate_path": "frontend/src/components/specs/CreateSpecModal.tsx",
+      "baseline_blob": "9ca2709099785a3645e99fefe8b9fe7e1fe52b35",
+      "candidate_blob": "3879f4b384d7bb397ce00c2ab0b0946dff25dd16",
+      "authorized_delta": "Name the existing Spec form and list actions, contain Tab, and restore focus after deletion or dismissal.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-stage-creation-visual-pair.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/DecisionsTab.tsx",
+      "candidate_path": "frontend/src/components/specs/DecisionsTab.tsx",
+      "baseline_blob": "c39c22dc924ddc21729438941327e594787b268c",
+      "candidate_blob": "4b92f45cab81721693d1a28e9cb906165efc20d2",
+      "authorized_delta": "Expose a native Decision disclosure and preserve separate edit and revoke actions, review status and native reference navigation.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx",
+        "frontend/src/components/specs/__tests__/DecisionsTab.badge.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx",
+      "candidate_path": "frontend/src/components/specs/IntegrationRequirementsTab.tsx",
+      "baseline_blob": "80100686ec8b5bda962361727bbcb8ee210e587b",
+      "candidate_blob": "0c78d3a95c10654005c79157e1cbd89c941f7f14",
+      "authorized_delta": "Expose a native keyboard disclosure for Integration Requirements and preserve separate authoring actions and native reference navigation.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx",
+      "candidate_path": "frontend/src/components/specs/ObservabilityRequirementsTab.tsx",
+      "baseline_blob": "08b0cd731bfd0aabec10bcc23c79ccdce3b2cbc1",
+      "candidate_blob": "62bfa6f44ce243d0bb11349939ffd3a3c07c2ede",
+      "authorized_delta": "Expose a native keyboard disclosure for Observability Requirements and preserve separate authoring actions and native reference navigation.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/RulesTab.tsx",
+      "candidate_path": "frontend/src/components/specs/RulesTab.tsx",
+      "baseline_blob": "461937b675c70f03dad61dadf4b4e29a29ffc52e",
+      "candidate_blob": "f55a4dcbb081f62ad18fd91b90544f0194e71490",
+      "authorized_delta": "Expose a native Business Rule disclosure and preserve separate edit and remove actions and native reference navigation.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/SpecsPanel.tsx",
+      "candidate_path": "frontend/src/components/specs/SpecsPanel.tsx",
+      "baseline_blob": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+      "candidate_blob": "8eec82afefe04fea60fe6199d16f450170af827a",
+      "authorized_delta": "Open the retained Spec detail from an accessible title button and show the existing Spec actions when they receive keyboard focus.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-board-stage-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx",
+      "candidate_path": "frontend/src/components/specs/SubmitSpecValidationModal.tsx",
+      "baseline_blob": "86f00805e74baf3259be89140a16240a66b8241b",
+      "candidate_blob": "561bb9f56e6aa3693a4e59c2de81d9eb2a1c7917",
+      "authorized_delta": "Name the retained planning validation dialog, contain keyboard focus and restore the launcher or a stable Spec control.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-spec-validation-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx",
+      "candidate_path": "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx",
+      "baseline_blob": "cf9a86a2a1c54031a5ed32b5ee5ec9c2b9799482",
+      "candidate_blob": "89a04468f063fdb4ea4da36bc97f8c8cb84c8233",
+      "authorized_delta": "Check Spec creation focus after list deletion and Escape without submitting the draft.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx",
+      "candidate_path": "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx",
+      "baseline_blob": "538a129f2d2abb9b4a13b43276ddcce03c004efd",
+      "candidate_blob": "1be76db65bfcdd6e3f54fd9db8b5546f144a210c",
+      "authorized_delta": "Verify native disclosures in five structured requirement sections, separate authoring actions and preserved readiness selectors.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx",
+      "candidate_path": "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx",
+      "baseline_blob": "452cd24b40936775a9c7800783ed15339f247c73",
+      "candidate_blob": "0a5d3826cf7b9ebfb52af9192ee02a60ba4a8273",
+      "authorized_delta": "Verify the native validation dialog's accessible name, focus cycling and dismissal when the launcher is replaced.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx",
+      "candidate_path": "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx",
+      "baseline_blob": "61d9de14fa9e2aaf4a4ebb0870588e5cc89d7e54",
+      "candidate_blob": "93f99445f37a232801e11e686cbc5254a30b4db5",
+      "authorized_delta": "Verify that the Spec title is a native button within the existing heading.",
+      "fresh_test_suites": [
+        "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/components/stories/StoriesPanel.tsx",
+      "candidate_path": "frontend/src/components/stories/StoriesPanel.tsx",
+      "baseline_blob": "150b982b7f96bd3120757453049320897e95dc16",
+      "candidate_blob": "43692aa90f9e9f47fee1739d82cceb883b52ad00",
+      "authorized_delta": "Open the retained detail from a native title button and make the title focus visible.",
+      "fresh_test_suites": [
+        "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-board-stage-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/stories/StoryModal.tsx",
+      "candidate_path": "frontend/src/components/stories/StoryModal.tsx",
+      "baseline_blob": "1fa61250f9ca731790a1ff34eeb913be034b1868",
+      "candidate_blob": "4566967d6777a60b1f4da3536d597389ab0ad22f",
+      "authorized_delta": "Name the Story dialog and creation fields and preserve focus during opening, navigation and dismissal.",
+      "fresh_test_suites": [
+        "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-stage-keyboard-navigation-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/src/components/stories/__tests__/StoriesPanel.test.tsx",
+      "candidate_path": "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx",
+      "baseline_blob": "c42a430232cfea651b785bc44d2fd0298aee6377",
+      "candidate_blob": "66d89bb60a70c73c61507e3bdc1b559f1253ee80",
+      "authorized_delta": "Verify the native detail dialog's name, initial focus and focus restoration. Verify the New Story control labels and required fields.",
+      "fresh_test_suites": [
+        "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx",
+      "candidate_path": "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx",
+      "baseline_blob": "8e2218a9877aacd01b92a0cfefd3df04c99a5cf4",
+      "candidate_blob": "6cd1aca4876a3d56e9711764a1e15e55f8bbcd34",
+      "authorized_delta": "Verify intentional initial focus, wrapping past hidden controls and restoration to the opener.",
+      "fresh_test_suites": [
+        "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/src/hooks/useDialogFocusTrap.ts",
+      "candidate_path": "frontend/src/hooks/useDialogFocusTrap.ts",
+      "baseline_blob": "9d26fbdbf42e5cdfdc2762e00fd99e202eab28ee",
+      "candidate_blob": "fec921e7974f80f3a0df9509ca657e38e8516bca",
+      "authorized_delta": "Preserve deliberate focus and wrap Tab among visible controls. Allow a dialog to choose its fallback when the captured opener is gone.",
+      "fresh_test_suites": [
+        "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx",
+        "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+      ],
+      "retained_installed_observations": [
+        "inventory/r5-startup-metrics-keyboard-verification.json"
+      ]
+    },
+    {
+      "id": "files:community:frontend/tests/e2e/delivery-readiness.spec.ts",
+      "candidate_path": "frontend/tests/e2e/delivery-readiness.spec.ts",
+      "baseline_blob": "91b47d725192b56d4efdb0767b90ad1423c94bc5",
+      "candidate_blob": "3393de696d544767deddccbe5f6122929cc3d3d2",
+      "authorized_delta": "Exercise persisted readiness, native evidence navigation and accessibility through the current Kanban and Coverage flows.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/delivery-readiness.spec.ts"
+      ],
+      "retained_installed_observations": []
+    },
+    {
+      "id": "files:community:frontend/tests/e2e/onboarding.spec.ts",
+      "candidate_path": "frontend/tests/e2e/onboarding.spec.ts",
+      "baseline_blob": "9ee0d82fa2d9e12461690c5e03bf764f8a0eee78",
+      "candidate_blob": "80130d56889f3fe3067ebee605625668744e14cd",
+      "authorized_delta": "Assert the accessible welcome heading, live announcement and all four onboarding slides before dismissal.",
+      "fresh_test_suites": [
+        "frontend/tests/e2e/onboarding.spec.ts"
+      ],
+      "retained_installed_observations": []
+    }
+  ]
+}

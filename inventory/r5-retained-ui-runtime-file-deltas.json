@@ -1,0 +1,419 @@
+{
+  "scope": "Tagged-to-release review for retained authoring, Board, Knowledge Graph and lineage components.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+  "raw_observations": {
+    "frontend-panels-unit": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "junit_sha256": "bdd44e536ed5475e881bb8645c129650eee446bb790d2bc577918326bfbe2879",
+      "collected": 231,
+      "raw_failures": 0,
+      "verified_cases_used": 222
+    },
+    "frontend-lifecycle-unit": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "junit_sha256": "889804354cd7ad30cba070c4131cc25f4bdcbc1b05420e127e6754fac5adabd8",
+      "collected": 350,
+      "raw_failures": 14,
+      "verified_cases_used": 101
+    },
+    "frontend-lifecycle-isolated": {
+      "test_source": "9888dc94768211140b8cca05be35357a89ecb9bf",
+      "junit_sha256": "c39adb725230ecc2562a5a43e3cc7903e78b33c15a0a7707f8753a46645e13a1",
+      "collected": 249,
+      "raw_failures": 0,
+      "verified_cases_used": 249
+    }
+  },
+  "replay_note": "The four suites that did not finish cleanly in the combined run passed unchanged in isolation, with the original per-test deadlines.",
+  "file_observations": {
+    "installed_board_and_graph": {
+      "artifact": {
+        "path": "inventory/r5-browser-file-deltas.json",
+        "sha256_lf": "6d2a963fa2c89d4984cc78bd67ded94922431372c9424190f59471403c4052b0"
+      },
+      "source_commit_field": "product_source",
+      "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df"
+    }
+  },
+  "replays": [
+    {
+      "runner": "vitest",
+      "junit": {
+        "path": "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml",
+        "sha256": "b705cf260c2918e8b79f431d6433d0cf7023b8ee380c5b5078c4cb69357d580b"
+      },
+      "passed": 222,
+      "files": {
+        "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": "438f23ac11068034f5c56660df2aeda5f657ab45",
+        "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": "0f472c3c2630d3866427162a624a272316294b09",
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "1e104b5f5b29c823d53edca9d312d90b00adf793",
+        "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": "12d13fd6f2e54aa1afeb94736a6de40be92679a9",
+        "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": "2fe0fe7911d31691d3d82c6079b7dac3cce4eaf4",
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": "2fabb789051bb9f20e3f9ab9a63f6243ad8a424d",
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": "e10f128386a31019883ab152c3734fdb9e342387",
+        "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": "68b1a95a9f0a317a1dad6aa72095d8d1c8c1dc93",
+        "frontend/src/components/layout/Header.board-settings.test.tsx": "6291d74aaa73c0d96cd9be2bb667c418b682866e"
+      }
+    },
+    {
+      "runner": "vitest",
+      "junit": {
+        "path": "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-unit.xml",
+        "sha256": "277e1ba065cb118c0e9e78e459311109ae8425a946d9ac4b3076ef495f3ca3c0"
+      },
+      "passed": 101,
+      "files": {
+        "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": "70e49cd34e52779a26d9c1bf3eca58ca64f6cc88",
+        "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": "728afa3d1ef603153f29c7462dbf2b139a981baa",
+        "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": "b662b07fc481686e18af8fc12408a83e75c3ef51",
+        "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": "829ada8d72e73d21fafea9d393582adc8c9758a7",
+        "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": "8239346ece6ee3bbaa11b197276520a6fcfd0fd7",
+        "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": "2556fb060d223d3ff9a2a20389b70bed56e68cfd",
+        "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": "9ac7eada67715a2e81302c14a32cfa7e612de66f"
+      }
+    },
+    {
+      "runner": "vitest",
+      "junit": {
+        "path": "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-isolated.xml",
+        "sha256": "81fbee8003f68f55267e98a5eec246372e39fec42c21a67b967e5339d20271bf"
+      },
+      "passed": 249,
+      "files": {
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": "9f2997dbbe08d4481fc002ae8a20fcd5d20f3878",
+        "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": "6e516ec7b6bc2e135850448a578b069c0422c1d3",
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": "678db9cad08698c2a15a6155bb70a41c5c7c7101",
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": "214474728534d359312688007646190097086d89"
+      }
+    }
+  ],
+  "packaged_sources": {},
+  "installed_replay_references": [],
+  "files": {
+    "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
+      "id": "files:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+      "authority": "A1-10",
+      "baseline_blob": "d15e1d19b2652331b2619b03e907b589275a3bfc",
+      "candidate_blob": "0859bcba280e1c11d0677cb4c819698d59ddf9fe",
+      "authorized_delta": "Add a sandboxed Mermaid preview and keep exact source editing alongside the original visual editor.",
+      "review": "The existing visual editor keeps element dragging, selection, details, deletion and legacy raw formats. When the diagram is Mermaid it exposes source editing and the sandboxed preview, and the element detail dialog uses the shared focus management.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": [
+          "ArchitectureDiagramEditor > keeps non-Excalidraw raw payload edits in the original format",
+          "ArchitectureDiagramEditor > moves visual elements with pointer drag",
+          "ArchitectureDiagramEditor > renders Mermaid in a sandboxed frame and surfaces a preview error",
+          "ArchitectureDiagramEditor > renders diagram elements on the visual canvas"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/architecture/ArchitectureTab.tsx": {
+      "id": "files:community:frontend/src/components/architecture/ArchitectureTab.tsx",
+      "authority": "A1-10/K13/A62",
+      "baseline_blob": "a2e2d692c4aa25a6a750187a5363fb859451c986",
+      "candidate_blob": "43152882cd3550a773e5d0d7c1eb4c591ac175c9",
+      "authorized_delta": "Preserve Excalidraw canvas, creation and imports alongside new Mermaid source. Restore focus after import readback.",
+      "review": "New diagram authoring offers Mermaid source and maintains Excalidraw on its own format and import path. Card and Refinement snapshots retain their existing synchronization and resource links, with focus restored after import.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": [
+          "ArchitectureTab > adds catalog components as entities linked to the selected diagram",
+          "ArchitectureTab > moves focus to Refresh when a confirmed import closes",
+          "ArchitectureTab > renders card architecture as a read-only snapshot with copy refresh",
+          "ArchitectureTab > retains an uncommitted entity form across an external revision"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/board/BoardSettingsForm.tsx": {
+      "id": "files:community:frontend/src/components/board/BoardSettingsForm.tsx",
+      "authority": "M03/M05/M08/R01/R02/R06/K01/K06/A1-06/A1-07/A16/A62",
+      "baseline_blob": "d5df7b8e99cd330f8f740310a8b4f2d189992146",
+      "candidate_blob": "7527e86cf7b344bf8ba4b9975f26bdfdac13dc14",
+      "authorized_delta": "Describe progress validation and Refinement ambiguity. Expose the Bug regression policy and minimum severity. Associate the Task Validation thresholds with their visible labels.",
+      "review": "Controls load scoped native Board settings and send narrowly edited values, including the Bug regression severity and quantitative Task criteria. The retained optional Code Traceability modes preserve neighboring policy values.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": [
+          "BoardSettingsForm — Bug regression policy > uses the native defaults and sends only the changed setting",
+          "BoardSettingsForm — Task Validation threshold labels > announces Max Drift and saves its value from the keyboard",
+          "BoardSettingsForm — agent-mediated Code Traceability > edits Accepted attestor policy and preserves the other saved policy values",
+          "BoardSettingsForm — agent-mediated Code Traceability > edits Receipt content retention and preserves the other saved policy values",
+          "BoardSettingsForm — agent-mediated Code Traceability > offers only Advisory and Blocking, with Advisory as the safe default"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/board/DesignSystemPanel.tsx": {
+      "id": "files:community:frontend/src/components/board/DesignSystemPanel.tsx",
+      "authority": "K01/A1-14/A60/A62",
+      "baseline_blob": "60d4610df284200c9e6ddc9ccc759f75f2213da0",
+      "candidate_blob": "ba7a125693c14bc19f06776f1fa63fd3797dae2b",
+      "authorized_delta": "Preserve mixed payload editing and keep native Design System search and actions reachable on narrow screens. Label the dialog and retain keyboard focus within it, including the global and Board forms.",
+      "review": "The retained catalog, explicit Board binding and default fallback continue to edit structured tokens and rules with prose. The dialog labels and focus restoration apply to the existing create and edit forms.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": [
+          "DesignSystemPanel > keeps catalog, board-link, and default-config reads independent and blocks denied actions",
+          "DesignSystemPanel > keeps structured tokens and rules while editing a payload with prose",
+          "DesignSystemPanel > names the dialog and restores keyboard focus after cancelling a form and closing the panel",
+          "DesignSystemPanel > renders the default fallback as \"default\" (not \"linked\") and keeps it reversible to Use"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx": {
+      "id": "files:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx",
+      "authority": "M02/M13/R03/R08/A1-01",
+      "baseline_blob": "cedc2ac46f2afc114f833d022a1647a7519e128d",
+      "candidate_blob": "9c17b53b40b223a95aa065f8def91fe6910239c5",
+      "authorized_delta": "Point Refinement and Task guidance to the Lite guides and callable tools. Document optional native Code Evidence through REST and remove the formal receipt requirement from the Lite instructions.",
+      "review": "The existing nested dialog describes the applicable Lite workflow and retained REST attestation paths. Clipboard denial exposes the exact selectable workflow, and focus returns to the originating control.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": [
+          "Code Traceability passive Community surfaces > opens Submission guide on Refinement and Task and copies an agent-mediated workflow",
+          "Code Traceability passive Community surfaces > owns Escape, traps focus and restores the nested modal opener",
+          "Code Traceability passive Community surfaces > provides the exact workflow for manual copying when clipboard access is denied"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/help/HelpPanel.tsx": {
+      "id": "files:community:frontend/src/components/help/HelpPanel.tsx",
+      "authority": "M02/M13/M14/R04/R08/A1-13/A62",
+      "baseline_blob": "ed907ad643468517680c8659579988169407c2fc",
+      "candidate_blob": "d4e03d02a0bbbc15e85a1e9be7b857e1f5b82873",
+      "authorized_delta": "Document Lite operations, retained Knowledge Graph REST routes, local credentials, Board assignment, guideline metrics and the native scenario default. Keep keyboard focus in Help and restore the opener.",
+      "review": "The Help dialog preserves contextual navigation and visible mobile topic selection. It documents the active Lite MCP catalog and retained phases and gates, including optional review, without directing callers to retired setup or maintenance actions.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": [
+          "Pulse Lite Help > describes the optional review and Test Card paths alongside the remaining gates",
+          "Pulse Lite Help > explains local startup and the public MCP catalog",
+          "Pulse Lite Help > wraps keyboard focus using the visible mobile topic selector"
+        ],
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": [
+          "HelpPanel Policy Governance guide > deep-links to the canonical contract and exposes its governance markers",
+          "HelpPanel Policy Governance guide > stacks above an opener dialog and restores accessibility, focus, and Escape ownership"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/ideations/IdeationModal.tsx": {
+      "id": "files:community:frontend/src/components/ideations/IdeationModal.tsx",
+      "authority": "K06/M08/A1-06/A16/K01/A60/A62",
+      "baseline_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
+      "candidate_blob": "a5e7341e2211c4c4153bd883a8edc4f0745eafa9",
+      "authorized_delta": "Show the disabled ambiguity gate in the authorized assessment panel using its own Board policy. Give the loaded detail a dialog name and manage keyboard focus. Expose keyboard controls for historical changes and saved versions. Wrap Activity summaries and metadata in narrow panels.",
+      "review": "The existing detail, activity and resources remain available. The current Board controls ambiguity settings and scope, focus is managed at the dialog boundary, and activity with changed values becomes a keyboard-accessible disclosure.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": [
+          "IdeationModal report export > exposes changed activity as a focusable disclosure and leaves informational rows static",
+          "IdeationModal report export > focuses the named detail dialog and restores the opener on dismissal",
+          "IdeationModal report export > opens Knowledge through Resources without eager legacy listing",
+          "IdeationModal report export > refreshes Resource Gate and resource counts after Architecture mutations"
+        ],
+        "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": [
+          "IdeationModal Max ambiguity gate panel > keeps the governed gate and human skip visible without quality.read",
+          "IdeationModal Max ambiguity gate panel > shows the disabled board gate alongside quality without an override control"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/kanban/CardModal.tsx": {
+      "id": "files:community:frontend/src/components/kanban/CardModal.tsx",
+      "authority": "M02/M05/M07/M08/R02/R05/R08/K01/K17/A1-05/A16/A62",
+      "baseline_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+      "candidate_blob": "280f09b38e622d9a56f0f70cbdf3971d549c41c2",
+      "authorized_delta": "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision. Name the Card dialog and manage keyboard focus.",
+      "review": "The Card dialog retains its resource and validation views and uses native thresholds and transition authority. The closeout payload accepts its declared progress and the UI keeps amendment coverage, conclusion, revisions and focus scoped to the active Card.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-isolated.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": [
+          "CardModal > fails closed and excludes a policy-blocked transition from the lifecycle selector",
+          "CardModal > focuses the named card dialog on opening and returns focus on Escape",
+          "CardModal > preserves an unsaved title when an external revision changes the saved value",
+          "CardModal > propagates external revisions and visibility through Resources to Knowledge",
+          "CardModal > shows the active board thresholds in the task-validation form"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/kanban/CreateCardModal.tsx": {
+      "id": "files:community:frontend/src/components/kanban/CreateCardModal.tsx",
+      "authority": "K01/K06/M08/A16/A62",
+      "baseline_blob": "5d872e438c41b352ccaba2068c51c8f021e38b40",
+      "candidate_blob": "20d5dbe49a38e7b29fcfdc8eeaae95b802fbb93c",
+      "authorized_delta": "Apply the current Board scenario limit in the retained creation form and expose labels, selection and keyboard focus.",
+      "review": "The Board-specific scenario cap is checked again before submit. Draft planning and type-specific authoring preserve native selection and Knowledge propagation, with a named form and dialog focus handling.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": [
+          "CreateCardModal selective Knowledge integration > keeps Done Specs for bug/regression work and clears the parent on switching to normal work",
+          "CreateCardModal selective Knowledge integration > restores focus to the opener after wrapping Tab inside the dialog",
+          "CreateCardModal selective Knowledge integration > uses the current Board scenario limit and rechecks it before submitting",
+          "CreateCardModal selective Knowledge integration > uses the effective inventory, including inherited provenance, and sends its stable root"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx",
+      "authority": "K01/K09/A60/A62",
+      "baseline_blob": "793d4078aeeb960d1efcbbabadb59657b5ab7590",
+      "candidate_blob": "0278c6c9601784210b4325fdea66fb0d7837ebbf",
+      "authorized_delta": "Stack the graph and controls on narrow screens, transfer focus when the controls toggle, and provide keyboard resizing with the same stored width as dragging.",
+      "review": "The retained graph adds keyboard resizing and persistent collapse or width for its existing controls. Focus follows the visible toggle and the existing independent diagnostics remain available.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": [
+          "GraphVisibilityMismatchState > renders source-aware diagnostics when health has nodes but graph is empty",
+          "KnowledgeGraphPage — independent diagnostics > resizes and resets the graph controls from the keyboard and retains the chosen width"
+        ]
+      },
+      "file_observations": [
+        "installed_board_and_graph"
+      ]
+    },
+    "frontend/src/components/layout/AgentsModal.tsx": {
+      "id": "files:community:frontend/src/components/layout/AgentsModal.tsx",
+      "authority": "M14/R04/A62",
+      "baseline_blob": "c6a62c74b129cbfd1fc9f13c1b8f8acae2a0c09a",
+      "candidate_blob": "262fc92a4170e4aaf7dbc64931a9d3a8884b39ad",
+      "authorized_delta": "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors. Name the retained dialog and preserve keyboard focus and return through the Header menu.",
+      "review": "Local Agent creation, rotation, assignment and read gates remain available through the existing dialog. Legacy role editing is omitted from the Lite surface and the ephemeral credentials clear when the dialog closes.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": [
+          "AgentsModal reveal-once credentials > clears revealed keys on close and does not rehydrate them after reopen",
+          "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling",
+          "AgentsModal reveal-once credentials > uses the native Agent contract and reveals only newly created keys"
+        ],
+        "frontend/src/components/layout/Header.board-settings.test.tsx": [
+          "Header Board settings resource automation > keeps focus inside Agents and returns it to the Header menu after Escape"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/layout/Header.tsx": {
+      "id": "files:community:frontend/src/components/layout/Header.tsx",
+      "authority": "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
+      "baseline_blob": "3c16bbc9d8fadfc56bc6df52f37af8a3b3a01fbf",
+      "candidate_blob": "5fc91e7674c186f81a8848ecae36d4a51da682fb",
+      "authorized_delta": "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item. Return focus to the menu button when New Dashboard opens the Board creation dialog. Use the menu button as the focus return target for Metrics and Design System. Expose the sidebar disclosure state and focus its button on collapse.",
+      "review": "The original Header menus and Board, About, Help, Agents and Knowledge Graph entrypoints retain their destinations. Board settings are coordinated between their entrypoints, honor scoped authority and restore focus. Lite omits the retired role and runtime-tuning controls.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-panels-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/layout/Header.board-settings.test.tsx": [
+          "Header Board settings resource automation > keeps Board and Metrics in the menu without runtime tuning",
+          "Header Board settings resource automation > keeps keyboard focus inside About and returns it to the Header menu",
+          "Header Board settings resource automation > keeps keyboard focus inside Knowledge Graph and returns it to the Header menu",
+          "Header Board settings resource automation > navigates Board settings tabs with arrows before loading the selected panel",
+          "Header Board settings resource automation > preserves historical self-answering settings when another policy changes",
+          "Header Board settings resource automation > returns focus from Help to the Header menu that opened it",
+          "Header Board settings resource automation > synchronizes Board dialog state for the menu, keyboard and banner entry point"
+        ]
+      },
+      "file_observations": [
+        "installed_board_and_graph"
+      ]
+    },
+    "frontend/src/components/refinements/RefinementModal.tsx": {
+      "id": "files:community:frontend/src/components/refinements/RefinementModal.tsx",
+      "authority": "K06/M08/A1-06/A16/K01/A60/A62",
+      "baseline_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
+      "candidate_blob": "d7a0653bfb0caed1493f4407fb5d07d175c37fdd",
+      "authorized_delta": "Show the disabled ambiguity gate in the authorized assessment panel using its own Board policy. Give the loaded detail a dialog name and manage keyboard focus. Expose keyboard controls for historical changes and saved versions. Wrap Activity summaries and metadata in narrow panels.",
+      "review": "The retained lifecycle and Validation views use the scoped Board gate and keep the informational activity rows separate from keyboard-selectable changes. Named detail dialog focus is restored on dismissal.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": [
+          "RefinementModal handleMove error surfacing (AC1) > exposes changed activity as a focusable disclosure and leaves informational rows static",
+          "RefinementModal handleMove error surfacing (AC1) > focuses the named detail dialog and restores the opener on dismissal"
+        ],
+        "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": [
+          "RefinementModal ambiguity gate > exposes the agreed top-level information architecture in order",
+          "RefinementModal ambiguity gate > hides Validation only when neither Quality read nor the board gate applies",
+          "RefinementModal ambiguity gate > keeps Validation available for a required board gate without Quality read permission"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/specs/SpecModal.tsx": {
+      "id": "files:community:frontend/src/components/specs/SpecModal.tsx",
+      "authority": "M08/R01/K01/A1-06/A16/A62",
+      "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+      "candidate_blob": "f8e87cc92ead4860fc28ec9282404f3dda8934cd",
+      "authorized_delta": "Open native validation directly in Review, retain the start and reference gate explanations and Scenario actions, and restore focus across Spec and validation dialogs.",
+      "review": "The retained Spec dialog keeps resource, dependency, scenario and validation projections. The Review stage can enter the native validation form, a blocked start is explained from the scoped gate, and focus and draft state survive the existing dialog and snapshot paths.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-isolated.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": [
+          "SpecModal Activity tab > contains keyboard focus and returns it to the control that opened the Spec",
+          "SpecModal Activity tab > subscribes Tests and preserves its dirty form on a same-version external snapshot change"
+        ],
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": [
+          "SpecModal Dependencies workspace > keeps separate direction filters and pages incoming relationships lazily",
+          "SpecModal Dependencies workspace > refreshes a prerequisite change without a source version bump and preserves filters"
+        ],
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": [
+          "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in review",
+          "SpecModal validation navigation > refreshes Resources without replacing hidden drafts and saves mockups on the reviewed snapshot",
+          "SpecModal validation navigation > withholds Validate on a blocked policy edge while preserving recovery"
+        ]
+      },
+      "file_observations": []
+    },
+    "frontend/src/components/traceability/LineageGraphModal.tsx": {
+      "id": "files:community:frontend/src/components/traceability/LineageGraphModal.tsx",
+      "authority": "K03/K13/A1-11/A13/A27/A62",
+      "baseline_blob": "26e0a7682811093039f9ac135e80863736c28bac",
+      "candidate_blob": "bd0b9fa805c850e90c83f3d581fb7924217fc5a6",
+      "authorized_delta": "Keep nested graph links reachable and give the existing controls and legends space on narrow viewports in both dialog layouts.",
+      "review": "React Flow keeps the existing measured interactive graph, lineage and Bug regression links. Keyboard selection uses the same focused node handler, and opening a nested detail preserves modal stack and focus ownership.",
+      "replays": [
+        "inventory/evidence/retained-ui-runtime-file-deltas/frontend-lifecycle-unit.xml"
+      ],
+      "case_witnesses": {
+        "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": [
+          "LineageGraphModal > renders bug regression test links in the lineage graph",
+          "LineageGraphModal > selects a focused lineage node from a React Flow selection event for Enter"
+        ]
+      },
+      "file_observations": []
+    }
+  }
+}

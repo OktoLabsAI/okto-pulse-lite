@@ -1,0 +1,623 @@
+{
+  "cases": {
+    "dependencies.work": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "id": "e5d3697b-5d73-4111-9b10-53990bbe23e2",
+        "name": "REST dependencies work main",
+        "description": null,
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "default_config_snapshot": null,
+        "created_at": "2026-11-30T04:40:56",
+        "updated_at": "2026-11-30T04:40:56",
+        "cards": [],
+        "agents": [],
+        "counts": null
+      }
+    },
+    "dependencies.foreign": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "id": "e262f8bd-6871-4565-be46-c1a177c822a0",
+        "name": "REST dependencies foreign main",
+        "description": null,
+        "owner_id": "local-user",
+        "realm_id": "local",
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "preferred",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": true,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "default_config_snapshot": null,
+        "created_at": "2026-11-30T04:41:16",
+        "updated_at": "2026-11-30T04:41:16",
+        "cards": [],
+        "agents": [],
+        "counts": null
+      }
+    },
+    "dependencies.spec-current": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "missing_link_context": null,
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "e5d3697b-5d73-4111-9b10-53990bbe23e2",
+          "spec_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+        "board_id": "e5d3697b-5d73-4111-9b10-53990bbe23e2",
+        "title": "Fixture Spec",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": null,
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:41:38",
+        "updated_at": "2026-11-30T04:41:38",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "6529989cece2a56f7261ea742c0c1d42f74bb278ae15305a8ae5e6763d1bec5f",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "f9ce5ebb677e8ef6da72df114770989b0d8e9cc57e2e9d33f58f0d70eabbaa7c",
+        "scenario_snapshot": "89bbd522800849fb10318ef4850934aebfaa6932ebb28ea76aa3601cccb68d7e"
+      }
+    },
+    "dependencies.current": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "e5d3697b-5d73-4111-9b10-53990bbe23e2",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "7373e0c3-88f2-5c1c-8eb4-45de52f16db4",
+          "priority": "none",
+          "spec_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+          "status": "not_started",
+          "title": "Fixture current"
+        },
+        "operation_id": "kbop_ed9abd0d948748e6939d98654c90a773",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "dependencies.upstream": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "e5d3697b-5d73-4111-9b10-53990bbe23e2",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e",
+          "priority": "none",
+          "spec_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+          "status": "not_started",
+          "title": "Fixture upstream"
+        },
+        "operation_id": "kbop_8c2a10f7a2c9414f869b759c4bf0c394",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "dependencies.extra": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "e5d3697b-5d73-4111-9b10-53990bbe23e2",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "220215a4-76e8-5143-a69e-9194a5111b29",
+          "priority": "none",
+          "spec_id": "bf6d7316-8e5b-4a8f-9368-29124387941c",
+          "status": "not_started",
+          "title": "Fixture extra"
+        },
+        "operation_id": "kbop_a531898ace8a4f608494af791f7496e1",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "dependencies.spec-foreign-card": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "missing_link_context": null,
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "e262f8bd-6871-4565-be46-c1a177c822a0",
+          "spec_id": "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf",
+        "board_id": "e262f8bd-6871-4565-be46-c1a177c822a0",
+        "title": "Fixture Spec",
+        "description": null,
+        "context": null,
+        "functional_requirements": [],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": null,
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T04:41:38",
+        "updated_at": "2026-11-30T04:41:38",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": null,
+        "source_refinement_snapshot_id": null,
+        "source_refinement_version": null,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf",
+          "source_spec_version": 1
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "spec",
+          "subject_id": "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf",
+          "subject_version": 1,
+          "delivery_context": "greenfield",
+          "delivery_context_provenance": {
+            "value": "greenfield",
+            "source_spec_id": "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf",
+            "source_spec_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "7a7714c4ff00496aa8129533dbc3501552695358df2ca41186bd1dcaf1891f82",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "f8c0b394f03e1c7081a0f84e05535f09271fb747b7282383e1aa52839eea3168",
+        "scenario_snapshot": "89ba75ebc067f7094ed48b634b741242c71e25b25d7f59f0e71a9f7144e733f3"
+      }
+    },
+    "dependencies.foreign-card": {
+      "method": "POST",
+      "route": null,
+      "status": 201,
+      "body": {
+        "contract_version": 2,
+        "card": {
+          "board_id": "e262f8bd-6871-4565-be46-c1a177c822a0",
+          "card_type": "normal",
+          "description": null,
+          "details": null,
+          "id": "48dbc69d-6246-5608-b056-93d601e78e41",
+          "priority": "none",
+          "spec_id": "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf",
+          "status": "not_started",
+          "title": "Fixture foreign-card"
+        },
+        "operation_id": "kbop_7cc5528e33834e62a9cc99b0f6039d3a",
+        "revision": 1,
+        "replayed": false,
+        "selection_state": "omitted",
+        "assignments": []
+      }
+    },
+    "dependencies.add.current": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 201,
+      "body": {
+        "id": "62fea718-8204-4f93-8ca8-1d27a445acba",
+        "card_id": "7373e0c3-88f2-5c1c-8eb4-45de52f16db4",
+        "depends_on_id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e"
+      }
+    },
+    "dependencies.add.idempotent": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 201,
+      "body": {
+        "id": "62fea718-8204-4f93-8ca8-1d27a445acba",
+        "card_id": "7373e0c3-88f2-5c1c-8eb4-45de52f16db4",
+        "depends_on_id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e"
+      }
+    },
+    "dependencies.add.extra": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 201,
+      "body": {
+        "id": "9aeec17b-f588-423d-bc11-dfe58a0154f4",
+        "card_id": "220215a4-76e8-5143-a69e-9194a5111b29",
+        "depends_on_id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e"
+      }
+    },
+    "dependencies.add.reverse_cycle": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 409,
+      "body": {
+        "detail": {
+          "code": "dependency_cycle_detected",
+          "message": "Adding this dependency would create a cycle.",
+          "remediation": "remove_or_reverse_a_conflicting_dependency",
+          "facts": {
+            "card_id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e",
+            "depends_on_id": "7373e0c3-88f2-5c1c-8eb4-45de52f16db4"
+          }
+        }
+      }
+    },
+    "dependencies.add.self": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 409,
+      "body": {
+        "detail": {
+          "code": "dependency_self_reference",
+          "message": "A card cannot depend on itself.",
+          "remediation": "choose_a_different_dependency",
+          "facts": {
+            "card_id": "7373e0c3-88f2-5c1c-8eb4-45de52f16db4",
+            "depends_on_id": "7373e0c3-88f2-5c1c-8eb4-45de52f16db4"
+          }
+        }
+      }
+    },
+    "dependencies.add.cross_board": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "body": {
+        "detail": "Card not found"
+      }
+    },
+    "dependencies.add.missing": {
+      "method": "POST",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "body": {
+        "detail": "Card not found"
+      }
+    },
+    "dependencies.list.before": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "body": [
+        {
+          "id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e",
+          "title": "Fixture upstream",
+          "status": "not_started"
+        }
+      ]
+    },
+    "dependencies.delete.current": {
+      "method": "DELETE",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 204,
+      "body": null
+    },
+    "dependencies.delete.absent": {
+      "method": "DELETE",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "body": {
+        "detail": "Dependency not found"
+      }
+    },
+    "dependencies.delete.cross": {
+      "method": "DELETE",
+      "route": "/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "body": {
+        "detail": "Dependency not found"
+      }
+    },
+    "dependencies.list.after": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "body": []
+    },
+    "dependencies.list.peer": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "body": [
+        {
+          "id": "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e",
+          "title": "Fixture upstream",
+          "status": "not_started"
+        }
+      ]
+    }
+  },
+  "ids": {
+    "e5d3697b-5d73-4111-9b10-53990bbe23e2": "dependencies:work",
+    "e262f8bd-6871-4565-be46-c1a177c822a0": "dependencies:foreign",
+    "bf6d7316-8e5b-4a8f-9368-29124387941c": "dependencies:spec-current",
+    "7373e0c3-88f2-5c1c-8eb4-45de52f16db4": "dependencies:current",
+    "d00e13a5-2b96-523e-bfd1-48e2d8c46f3e": "dependencies:upstream",
+    "220215a4-76e8-5143-a69e-9194a5111b29": "dependencies:extra",
+    "6c700ecd-fc40-43a9-bc7c-a22657f2ebcf": "dependencies:spec-foreign-card",
+    "48dbc69d-6246-5608-b056-93d601e78e41": "dependencies:foreign-card",
+    "62fea718-8204-4f93-8ca8-1d27a445acba": "dependencies:primary-edge",
+    "9aeec17b-f588-423d-bc11-dfe58a0154f4": "dependencies:peer-edge"
+  },
+  "readbacks": {
+    "dependencies.list.after": [
+      "/cards/7373e0c3-88f2-5c1c-8eb4-45de52f16db4/dependencies",
+      "/api/v1/cards/{card_id}/dependencies",
+      200
+    ],
+    "dependencies.list.peer": [
+      "/cards/220215a4-76e8-5143-a69e-9194a5111b29/dependencies",
+      "/api/v1/cards/{card_id}/dependencies",
+      200
+    ]
+  },
+  "outcome": "passed"
+}

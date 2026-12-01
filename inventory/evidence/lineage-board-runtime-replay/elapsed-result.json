@@ -1,0 +1,46 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+      },
+      "package_members": 1485
+    }
+  ],
+  "original_stores_used": false,
+  "before_sha256": "f598e568e9c9b6f9e2387b9c09917d6b63dfa2555979fd65913ab15b4128a3b9",
+  "probes": [
+    {
+      "scheduled_seconds": 15,
+      "elapsed_seconds": 22.725,
+      "status": 200
+    }
+  ],
+  "initial": [
+    {
+      "status": 503,
+      "code": "board_runtime_busy",
+      "retry_after": "1"
+    },
+    {
+      "status": 503,
+      "code": "board_runtime_busy",
+      "retry_after": "1"
+    },
+    {
+      "status": 503,
+      "code": "board_runtime_busy",
+      "retry_after": "1"
+    },
+    {
+      "status": 503,
+      "code": "board_runtime_busy",
+      "retry_after": "1"
+    }
+  ],
+  "graph": 200,
+  "topics": 200,
+  "after_sha256": "f598e568e9c9b6f9e2387b9c09917d6b63dfa2555979fd65913ab15b4128a3b9",
+  "source_after_sha256": "f598e568e9c9b6f9e2387b9c09917d6b63dfa2555979fd65913ab15b4128a3b9"
+}

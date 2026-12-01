@@ -93,6 +93,17 @@ def test_installed_spa_preserves_native_partial_delivery(tmp_path):
                 with urllib.request.urlopen(origin + asset, timeout=10) as response:
                     javascript = response.read()
                 assert javascript == archive.read("pulse_lite/frontend_dist" + asset)
+            # Coverage takes one snapshot when opened. Let the restored fixture's
+            # first native generation finish before asserting its browser metrics.
+            readiness_url = origin + "/api/v1/boards/board/specs/spec/delivery-readiness-projection?unit_limit=250"
+            deadline = time.monotonic() + 90
+            while True:
+                with urllib.request.urlopen(readiness_url, timeout=10) as response:
+                    projection = json.load(response)["projection"]
+                if projection["freshness"] == "current":
+                    break
+                assert process.poll() is None and time.monotonic() < deadline, projection
+                time.sleep(0.25)
             browser_env = dict(env, CI="1", PULSE_INSTALLED_DELIVERY_TEST="1", E2E_BASE_URL=origin,
                                PLAYWRIGHT_JUNIT_OUTPUT_FILE=str(tmp_path / "browser.xml"))
             result = subprocess.run(

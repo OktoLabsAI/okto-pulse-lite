@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="73" failures="0" errors="0" time="16.5468401">
+    <testsuite name="src/components/layout/Header.board-settings.test.tsx" timestamp="2026-11-30T08:16:30.381Z" hostname="Alienware_m15" tests="50" failures="0" errors="0" skipped="0" time="14.6136031">
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps the collapsed Board sidebar out of navigation and returns focus to its control" time="0.6223322">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; reads the Bug regression policy from the current Board and patches only the edited field" time="0.5971572">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; synchronizes Board dialog state for the menu, keyboard and banner entry point" time="1.0114076">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows Grafx attribution in About independently of graph loading" time="0.3055491">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows Grafx attribution in Knowledge Graph independently of graph loading" time="0.2454403">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; announces the menu state and returns keyboard focus after dismissal" time="0.5108186">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps keyboard focus inside Board and returns it to the Header menu" time="1.5604407">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps keyboard focus inside About and returns it to the Header menu" time="0.3666751">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps keyboard focus inside Knowledge Graph and returns it to the Header menu" time="0.371432">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; returns focus from Help to the Header menu that opened it" time="0.3823981">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps focus inside Agents and returns it to the Header menu after Escape" time="0.5367287">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows the Guidelines entry for an authorized revision reader" time="0.0586979">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows the Guidelines entry for an authorized revision creator" time="0.0636132">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; shows the Guidelines entry for an authorized waiver reader" time="0.0569436">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;loading&apos;" time="0.0652692">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;permission error&apos;" time="0.0600554">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;owner review&apos;" time="0.0590466">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the Guidelines entry while authority is &apos;explicit deny&apos;" time="0.0641054">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; does not read board guidelines when revision-read authority is denied" time="0.0434753">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; enabling automation with no selected types sends all resource types" time="0.0499153">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; loads saved closeout and graph query policies and patches only the changed control" time="1.2421046">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; opens board settings in the standard modal shell" time="0.3071975">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; separates board config and global defaults into dedicated tabs" time="0.7391094">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; navigates Board settings tabs with arrows before loading the selected panel" time="1.1270845">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; opens the requested Help section through the typed contextual event" time="0.0735585">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; opens contextual checklist help without discarding an unsaved mode" time="1.1494408">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; does not send an invalid payload when removing the last active resource type" time="0.0252186">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists selected resource types while automation is active" time="0.0287039">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the board-level cognitive closeout skip without changing other settings" time="0.0270327">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; renders Agent Governance controls inside the board settings modal" time="0.6776743">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the independent reviewer policy through the board update flow" time="0.0225235">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; preserves historical self-answering settings when another policy changes" time="0.0244167">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists full-context critical action enforcement without blocking an empty board warning" time="0.0435605">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the ideation ambiguity gate toggle through the existing board update flow" time="0.0239352">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; renders the ideation ambiguity threshold as five discrete buttons and persists selection" time="0.0285566">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; renders and persists the Design System mockup gate mode" time="0.0211258">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; refuses incompatible Code Traceability response null" time="0.0334597">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; refuses incompatible Code Traceability response {&quot;mode&quot;:&quot;off&quot;}" time="0.0428931">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; preserves stored Blocking policy" time="0.0622129">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the Board-wide Code Evidence Matrix coverage skip" time="0.8397649">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists ideation ambiguity threshold 1 without using free-text input" time="0.02497">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; hides the ideation ambiguity threshold selector until the gate is enabled" time="0.018969">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; persists the refinement ambiguity policy and its bounded 1..5 threshold" time="0.031504">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps the refinement threshold hidden until its policy is enabled" time="0.0207966">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; ignores retired runtime handoff for graphdb even with the old permission" time="0.0018703">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; ignores retired runtime handoff for eventqueue even with the old permission" time="0.0013783">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; ignores retired runtime handoff for decaytick even with the old permission" time="0.0013701">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; keeps Board and Metrics in the menu without runtime tuning" time="0.1436165">
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; does not update board settings without board.admin.edit" time="0.0253479">
+            <system-err>
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/candidate-source/frontend/src/components/layout/Header.tsx:62:19)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/layout/Header.board-settings.test.tsx" name="Header Board settings resource automation &gt; disables board admin and agent menu actions when their exact leaves are denied" time="0.7674708">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/__tests__/useDialogFocusTrap.test.tsx" timestamp="2026-11-30T08:16:30.392Z" hostname="Alienware_m15" tests="2" failures="0" errors="0" skipped="0" time="0.2745488">
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; preserves focus deliberately set inside the dialog before the initial frame" time="0.1565445">
+        </testcase>
+        <testcase classname="src/hooks/__tests__/useDialogFocusTrap.test.tsx" name="useDialogFocusTrap &gt; sets initial focus, wraps Tab in both directions, and restores the opener" time="0.1153042">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/board/__tests__/DesignSystemPanel.test.tsx" timestamp="2026-11-30T08:16:30.393Z" hostname="Alienware_m15" tests="21" failures="0" errors="0" skipped="0" time="1.6586882">
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; names the dialog and restores keyboard focus after cancelling a form and closing the panel" time="0.8971248">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; renders global catalog, board inline, and effective from REAL api data" time="0.0346399">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; keeps structured tokens and rules while editing a payload with prose" time="0.0625065">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; keeps catalog, board-link, and default-config reads independent and blocks denied actions" time="0.2326846">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; sets an existing default with set_design_system alone but requires create to clear it" time="0.0349019">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; creates a global Design System with assistant context content" time="0.0458076">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; creates an inline Design System bound to the board" time="0.0446375">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; updates an existing Design System content payload" time="0.0403976">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; hydrates a summary item only when opening it for editing" time="0.0265255">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; links a non-effective global Design System to the board" time="0.0187669">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; counts an explicit global board link in the Board Design System tab badge" time="0.0072031">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; does not count the default fallback as a board-associated Design System" time="0.0050542">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; does not double-count an inline Design System when it is the explicit board link" time="0.0048699">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; sets a global Design System as default through the active template" time="0.0195547">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; creates an active template before setting a default when none exists" time="0.0389143">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; shows help examples for contextualizing assistant output" time="0.0185472">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; lets you stop using (unlink) the selected Design System from its catalog row" time="0.0275235">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; renders the default fallback as &quot;default&quot; (not &quot;linked&quot;) and keeps it reversible to Use" time="0.0319984">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; unsets the default Design System through a new template version (no clear endpoint)" time="0.0200659">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; deletes a Design System from the catalog after confirmation" time="0.0174649">
+        </testcase>
+        <testcase classname="src/components/board/__tests__/DesignSystemPanel.test.tsx" name="DesignSystemPanel &gt; does not delete when the confirmation is dismissed" time="0.0257702">
+        </testcase>
+    </testsuite>
+</testsuites>

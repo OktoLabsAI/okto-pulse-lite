@@ -13,27 +13,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
         },
         "resource_type": {
           "const": "knowledge"
@@ -51,36 +31,7 @@
           "maxLength": 262144
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            },
-            "governance_metadata": {}
-          },
-          "additionalProperties": false,
-          "required": [
-            "title"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -102,27 +53,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
         },
         "resource_type": {
           "const": "knowledge"
@@ -134,89 +65,10 @@
           "pattern": "\\S"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "ideation",
-                    "refinement",
-                    "spec"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "knowledge"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            },
-            "governance_metadata": {}
-          },
-          "additionalProperties": false,
-          "required": [
-            "title"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -238,27 +90,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
         },
         "resource_type": {
           "const": "knowledge"
@@ -279,34 +111,7 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            },
-            "governance_metadata": {}
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteKnowledgeResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -329,27 +134,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
         },
         "resource_type": {
           "const": "knowledge"
@@ -376,34 +161,7 @@
           "maxLength": 262144
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            },
-            "governance_metadata": {}
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteKnowledgeResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -426,27 +184,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
         },
         "resource_type": {
           "const": "knowledge"
@@ -467,87 +205,10 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "ideation",
-                    "refinement",
-                    "spec"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "knowledge"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteKnowledgeResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            },
-            "governance_metadata": {}
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteKnowledgeResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -570,27 +231,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceScope"
         },
         "resource_type": {
           "const": "diagram"
@@ -609,63 +250,7 @@
           "maxItems": 25
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "entities": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureEntity"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Entities"
-            },
-            "interfaces": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureInterface"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Interfaces"
-            },
-            "architecture_warning_acknowledgement": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "global_description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "title",
-            "global_description"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -687,27 +272,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceScope"
         },
         "resource_type": {
           "const": "diagram"
@@ -719,116 +284,10 @@
           "pattern": "\\S"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "ideation",
-                    "refinement",
-                    "spec"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "diagram"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "entities": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureEntity"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Entities"
-            },
-            "interfaces": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureInterface"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Interfaces"
-            },
-            "architecture_warning_acknowledgement": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "global_description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "title",
-            "global_description"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -850,27 +309,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceScope"
         },
         "resource_type": {
           "const": "diagram"
@@ -891,71 +330,7 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "entities": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureEntity"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Entities"
-            },
-            "interfaces": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureInterface"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Interfaces"
-            },
-            "change_summary": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Change Summary"
-            },
-            "architecture_warning_acknowledgement": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "global_description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            }
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteDiagramResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -978,27 +353,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceScope"
         },
         "resource_type": {
           "const": "diagram"
@@ -1026,71 +381,7 @@
           "maxItems": 25
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "entities": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureEntity"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Entities"
-            },
-            "interfaces": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureInterface"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Interfaces"
-            },
-            "change_summary": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Change Summary"
-            },
-            "architecture_warning_acknowledgement": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "global_description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            }
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteDiagramResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -1113,27 +404,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceScope"
         },
         "resource_type": {
           "const": "diagram"
@@ -1154,124 +425,10 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "ideation",
-                    "refinement",
-                    "spec"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "diagram"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteDiagramResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "entities": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureEntity"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Entities"
-            },
-            "interfaces": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ArchitectureInterface"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Interfaces"
-            },
-            "change_summary": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Change Summary"
-            },
-            "architecture_warning_acknowledgement": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "global_description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            }
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteDiagramResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -1294,28 +451,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "story",
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceScope"
         },
         "resource_type": {
           "const": "mockup"
@@ -1331,39 +467,7 @@
           "maxLength": 262144
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "screen_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_ref": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_version": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "design_system_evidence": {}
-          },
-          "additionalProperties": false,
-          "required": [
-            "title"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -1385,28 +489,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "story",
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceScope"
         },
         "resource_type": {
           "const": "mockup"
@@ -1418,93 +501,10 @@
           "pattern": "\\S"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "story",
-                    "ideation",
-                    "refinement",
-                    "spec"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "mockup"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "screen_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_ref": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_version": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "design_system_evidence": {}
-          },
-          "additionalProperties": false,
-          "required": [
-            "title"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -1526,28 +526,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "story",
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceScope"
         },
         "resource_type": {
           "const": "mockup"
@@ -1568,37 +547,7 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "screen_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_ref": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_version": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "design_system_evidence": {}
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteMockupResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -1621,28 +570,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "story",
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceScope"
         },
         "resource_type": {
           "const": "mockup"
@@ -1667,37 +595,7 @@
           "maxLength": 262144
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "screen_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_ref": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_version": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "design_system_evidence": {}
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteMockupResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -1720,28 +618,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "story",
-                "ideation",
-                "refinement",
-                "spec"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceScope"
         },
         "resource_type": {
           "const": "mockup"
@@ -1762,91 +639,10 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "story",
-                    "ideation",
-                    "refinement",
-                    "spec"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "mockup"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteMockupResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S",
-              "maxLength": 500
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "screen_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_ref": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "design_system_version": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "design_system_evidence": {}
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+          "$ref": "#/$defs/LiteMockupResourceEditPatch"
         }
       },
       "additionalProperties": false,
@@ -1869,28 +665,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "card",
-                "task",
-                "test",
-                "bug"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteAttachmentResourceScope"
         },
         "resource_type": {
           "const": "attachment"
@@ -1907,25 +682,7 @@
           "maxLength": 1398104
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "filename": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "filename",
-            "mime_type"
-          ]
+          "$ref": "#/$defs/LiteAttachmentResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -1947,28 +704,7 @@
           "maxLength": 36
         },
         "scope_ref": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "card",
-                "task",
-                "test",
-                "bug"
-              ]
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "id"
-          ]
+          "$ref": "#/$defs/LiteAttachmentResourceScope"
         },
         "resource_type": {
           "const": "attachment"
@@ -1980,79 +716,10 @@
           "pattern": "\\S"
         },
         "content_ref": {
-          "type": "object",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 36
-            },
-            "scope_ref": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "card",
-                    "task",
-                    "test",
-                    "bug"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "type",
-                "id"
-              ]
-            },
-            "type": {
-              "const": "attachment"
-            },
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "board_id",
-            "scope_ref",
-            "type",
-            "id",
-            "revision"
-          ]
+          "$ref": "#/$defs/LiteAttachmentResourceContentRef"
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "filename": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "mime_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255,
-              "pattern": "^[\\w.+-]+/[\\w.+-]+$"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "filename",
-            "mime_type"
-          ]
+          "$ref": "#/$defs/LiteAttachmentResourceCreatePatch"
         }
       },
       "additionalProperties": false,
@@ -2475,6 +1142,509 @@
       "type": "object",
       "title": "ArchitectureWarningAcknowledgementRequest",
       "description": "Explicit authoring acknowledgement for warning-bearing architecture saves."
+    },
+    "LiteAttachmentResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteAttachmentResourceScope"
+        },
+        "type": {
+          "const": "attachment"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteAttachmentResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "mime_type"
+      ]
+    },
+    "LiteAttachmentResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "card",
+            "task",
+            "test",
+            "bug"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteDiagramResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "type": {
+          "const": "diagram"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteDiagramResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entities"
+        },
+        "interfaces": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interfaces"
+        },
+        "architecture_warning_acknowledgement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "global_description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "global_description"
+      ]
+    },
+    "LiteDiagramResourceEditPatch": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entities"
+        },
+        "interfaces": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interfaces"
+        },
+        "change_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change Summary"
+        },
+        "architecture_warning_acknowledgement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "global_description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "LiteDiagramResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteKnowledgeResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "type": {
+          "const": "knowledge"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteKnowledgeResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+        },
+        "governance_metadata": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
+    },
+    "LiteKnowledgeResourceEditPatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+        },
+        "governance_metadata": {}
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "LiteKnowledgeResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteMockupResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "type": {
+          "const": "mockup"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteMockupResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "screen_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "design_system_evidence": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
+    },
+    "LiteMockupResourceEditPatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "screen_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "design_system_evidence": {}
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "LiteMockupResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "story",
+            "ideation",
+            "refinement",
+            "spec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
     }
   }
 }

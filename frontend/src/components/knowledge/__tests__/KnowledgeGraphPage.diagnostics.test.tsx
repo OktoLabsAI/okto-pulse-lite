@@ -151,6 +151,8 @@ const metadata: GraphMetadata = {
 beforeEach(() => {
   vi.restoreAllMocks();
   permissionHas.mockImplementation(() => true);
+  window.localStorage.removeItem('kg-sidebar-width');
+  window.localStorage.removeItem('kg-sidebar-collapsed');
 });
 
 afterEach(() => cleanup());
@@ -181,6 +183,56 @@ describe('GraphVisibilityMismatchState', () => {
 });
 
 describe('KnowledgeGraphPage — independent diagnostics', () => {
+  it('resizes and resets the graph controls from the keyboard and retains the chosen width', async () => {
+    vi.spyOn(kgApi, 'getSubgraph').mockResolvedValue({
+      nodes: [], edges: [], metadata: { edge_read_status: 'ok' }, next_cursor: null,
+    });
+    vi.spyOn(kgApi, 'getStats').mockResolvedValue({
+      schema_version: '1.0', node_counts_by_type: {}, edge_counts_by_type: {},
+      avg_confidence: 0, pending_queue_count: 0,
+    });
+    vi.spyOn(kgHealthApi, 'getKGHealth').mockResolvedValue({ ...health, total_nodes: 0 });
+
+    const view = render(<KnowledgeGraphPage boardId="board-123" />);
+    const options = { name: 'Resize controls panel' };
+    const divider = await screen.findByRole('separator', options);
+    const sidebar = screen.getByTestId('kg-sidebar');
+    expect(divider.tabIndex).toBe(0);
+    expect(divider).toHaveAttribute('aria-controls', sidebar.id);
+    expect(divider).toHaveAttribute('aria-valuenow', '256');
+    expect(fireEvent.keyDown(divider, { key: 'ArrowLeft', altKey: true })).toBe(true);
+    expect(divider).toHaveAttribute('aria-valuenow', '256');
+    fireEvent.keyDown(divider, { key: 'ArrowRight' });
+    expect(divider).toHaveAttribute('aria-valuenow', '272');
+    fireEvent.keyDown(divider, { key: 'Home' });
+    fireEvent.keyDown(divider, { key: 'ArrowLeft' });
+    expect(divider).toHaveAttribute('aria-valuenow', '180');
+    fireEvent.keyDown(divider, { key: 'End' });
+    fireEvent.keyDown(divider, { key: 'ArrowRight' });
+    expect(divider).toHaveAttribute('aria-valuenow', '520');
+    fireEvent.keyDown(divider, { key: 'Enter' });
+    expect(divider).toHaveAttribute('aria-valuenow', '256');
+
+    act(() => {
+      fireEvent.mouseDown(divider, { clientX: 256 });
+      fireEvent.mouseMove(window, { clientX: 312 });
+      fireEvent.mouseUp(window);
+    });
+    expect(divider).toHaveAttribute('aria-valuenow', '312');
+    expect(window.localStorage.getItem('kg-sidebar-width')).toBe('312');
+
+    view.unmount();
+    render(<KnowledgeGraphPage boardId="board-123" />);
+    const restored = await screen.findByRole('separator', options);
+    expect(restored).toHaveAttribute('aria-valuenow', '312');
+    fireEvent.doubleClick(restored);
+    expect(restored).toHaveAttribute('aria-valuenow', '256');
+    expect(window.localStorage.getItem('kg-sidebar-width')).toBe('256');
+    fireEvent.click(screen.getByRole('button', { name: 'Hide controls panel' }));
+    expect(screen.queryByRole('separator', options)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show controls panel' })).toHaveFocus();
+  });
+
   it.each([null, 140])('does not infer a graph total from unavailable Health (%s)', (count) => {
     expect(resolveGraphTotalNodeCount(null, { ...health, metric_status: 'unavailable', total_nodes: count })).toBeUndefined();
   });

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="gate-ast-retest">
+    <testcase classname="upstream.core.tests.test_validation_gates_unchanged.TestValidationGatesUnchanged" name="test_submit_spec_validation_has_marker_strings" />
+    <testcase classname="upstream.core.tests.test_validation_gates_unchanged.TestValidationGatesUnchanged" name="test_versioned_baseline_hashes_are_unchanged" />
+  </testsuite>
+</testsuites>

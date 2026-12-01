@@ -1,0 +1,14 @@
+[
+  "tests/test_code_traceability_rest.py::test_code_traceability_community_modules_have_no_source_acquisition",
+  "tests/test_code_traceability_rest.py::test_cursor_decode_uses_fixed_signature_boundary",
+  "tests/test_code_traceability_rest.py::test_cursor_is_signed_and_bound_to_board_and_filters",
+  "tests/test_code_traceability_rest.py::test_projection_route_accepts_full_gate_and_executes_use_case",
+  "tests/test_code_traceability_rest.py::test_projection_route_maps_detail_gate_contract_error_to_409",
+  "tests/test_code_traceability_rest.py::test_rest_error_envelope_matches_typed_core_contract",
+  "tests/test_code_traceability_rest.py::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-investigation-receipt]",
+  "tests/test_code_traceability_rest.py::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence]",
+  "tests/test_code_traceability_rest.py::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence-supersession]",
+  "tests/test_code_traceability_rest.py::test_rest_v2_openapi_contracts_are_closed_and_version_visible",
+  "tests/test_code_traceability_rest.py::test_routes_are_board_scoped_and_overlap_ack_is_card_scoped",
+  "tests/test_code_traceability_rest.py::test_transport_bodies_exclude_every_path_owned_identifier"
+]

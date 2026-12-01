@@ -99,8 +99,18 @@ async def test_native_resource_readiness_matches_public_promotions(
         )
         component = next(item for item in summary.components if item.key == key)
         assert component.state == ('blocked' if blocked else 'ready'), component
-        if resource == 'architecture_off' or (resource == 'uncovered_mockup' and not quality_enabled):
-            assert component.mode == 'off', component
+        if resource == 'architecture_off':
+            assert (component.mode, component.native_result, component.reason_codes) == (
+                'off', 'off', ('architecture_not_required_by_board_policy',),
+            )
+        if resource == 'architecture_na':
+            assert (component.mode, component.applicable, component.native_result, component.reason_codes) == (
+                'blocking', False, 'not_applicable', ('architecture_marked_not_applicable',),
+            )
+        if resource == 'uncovered_mockup' and not quality_enabled:
+            assert (component.mode, component.native_result, component.reason_codes) == (
+                'off', 'off', ('spec_validation_disabled_by_board_policy',),
+            )
         payload = {**_validation_payload(), 'expected_spec_version': spec.version,
                    'expected_planning_manifest': await current_manifest(db, spec_id),
                    'idempotency_key': 'resource-parity-conclusion'}

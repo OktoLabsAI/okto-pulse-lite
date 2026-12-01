@@ -1209,13 +1209,13 @@ LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     ),
 )
 
+# The transition catalog grants these two edges to Full Control among built-in
+# presets. Custom grants still require the corresponding historical authority.
 _LITE_SPEC_REOPEN_TRANSITIONS = ("spec.move.done_to_in_progress",)
 LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     version="LITE-SPEC-REOPEN/v1",
     leaves=_LITE_SPEC_REOPEN_TRANSITIONS,
-    preset_grants=_explicit_preset_grants(_LITE_SPEC_REOPEN_TRANSITIONS, {
-        "Spec": _LITE_SPEC_REOPEN_TRANSITIONS,
-    }),
+    preset_grants=_explicit_preset_grants(_LITE_SPEC_REOPEN_TRANSITIONS, {}),
     historical_authorities=(
         ("spec.move.done_to_in_progress", "spec.move.done_to_draft"),
     ),
@@ -1225,9 +1225,7 @@ _LITE_SPEC_START_TRANSITIONS = ("spec.move.review_to_in_progress",)
 LITE_SPEC_START_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     version="LITE-SPEC-START/v1",
     leaves=_LITE_SPEC_START_TRANSITIONS,
-    preset_grants=_explicit_preset_grants(_LITE_SPEC_START_TRANSITIONS, {
-        "Spec": _LITE_SPEC_START_TRANSITIONS,
-    }),
+    preset_grants=_explicit_preset_grants(_LITE_SPEC_START_TRANSITIONS, {}),
     historical_authorities=(
         ("spec.move.review_to_in_progress", "spec.move.validated_to_in_progress"),
     ),

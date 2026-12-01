@@ -1,0 +1,42 @@
+{
+  "source_commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+  "suites": {
+    "core": [
+      "upstream/core/tests/test_r01a_stories_uow.py",
+      "upstream/core/tests/test_stories_service.py",
+      "upstream/core/tests/test_story_topic_permissions.py",
+      "upstream/core/tests/test_story_refinement_rest_regressions.py"
+    ],
+    "community": [
+      "tests/test_c10_topic_group_counts.py",
+      "tests/test_c5_list_routes_pagination.py"
+    ]
+  },
+  "inputs": {
+    "upstream/core/tests/test_r01a_stories_uow.py": {
+      "git_blob": "d6db98bfb9cc9ba17f69615554ccc3dc579155a3",
+      "sha256_lf": "b8f5d5a325a1f025dfd55cede417db08a2e449ffe31f3e43eca1be541bbd5389"
+    },
+    "upstream/core/tests/test_stories_service.py": {
+      "git_blob": "2c1efef495673c81eb7cd9b7303ee6d75af8fcfc",
+      "sha256_lf": "c8d9e9ee0df41b5df9ca7e2608a7f5b899aac769020b690b024733f8ee919e40"
+    },
+    "upstream/core/tests/test_story_topic_permissions.py": {
+      "git_blob": "7ff14888bb47da137301734059db7f67a9ccf371",
+      "sha256_lf": "3d245a6e6f324a67f2548d6d987665231c240f14b27cf8d7f4c6c7aec39fd255"
+    },
+    "upstream/core/tests/test_story_refinement_rest_regressions.py": {
+      "git_blob": "0861241a96e07e2c404d5db331c660de3a59e694",
+      "sha256_lf": "eaf2e1258fb0713820532286808a8684e0db43d9eed7eef5a43c99a0b58b08d3"
+    },
+    "tests/test_c10_topic_group_counts.py": {
+      "git_blob": "8600e717d2fa585d6e0f15296d5a4eb2a730844b",
+      "sha256_lf": "5ef9584fe6e694cce15e10e5b948e6f3540b5060b5e3d0b0859bbf8afca3478a"
+    },
+    "tests/test_c5_list_routes_pagination.py": {
+      "git_blob": "9d9523df432ded85946656f428055e8939a95cd0",
+      "sha256_lf": "69709aa7ba8cd4f4390260a216a5947cd226d60876ac9eadb7a273553c5522ba"
+    }
+  },
+  "installed_harness_sha256_lf": "02c58a43b0cf570de8ae7c46cf71de8fe54952d66b358493dc76c25c95847b20"
+}

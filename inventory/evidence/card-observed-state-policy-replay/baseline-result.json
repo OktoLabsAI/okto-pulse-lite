@@ -1,0 +1,297 @@
+{
+  "wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "members": 948
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "members": 432
+    }
+  },
+  "original_stores_used": false,
+  "fixtures": {
+    "edited": {
+      "board": "f78294cc-033a-45bc-b07e-76934ff32fab",
+      "card": "e0fa167d-0ec9-5352-b48e-815d49618219",
+      "target": "implementation_target_e76619689c204450ac28590a6de63cfc",
+      "receipt": "code_receipt_bad26c28ce434a1ab4f5b08b90e88e5a",
+      "received_at": "2026-11-30T09:24:22.889086Z",
+      "resolution": "target_resolution_d64e667863584aa595e41081317c3e87"
+    },
+    "control": {
+      "board": "d2215a45-c99d-43b0-8a9b-ac8740e2d3e8",
+      "card": "8b0b26b3-97a1-589e-8cf0-0eb5e356ddda",
+      "target": "implementation_target_e6d75020a7374026b090beb7aa5c0ef5",
+      "receipt": "code_receipt_f6c0d858ff1d4ef0baa47a4b3d23f021",
+      "received_at": "2026-11-30T09:24:50.832352Z",
+      "resolution": "target_resolution_67f321ed1b2b46a89640f64533459881"
+    },
+    "committed": {
+      "board": "451f7faa-ff5f-430b-8a20-fff91d34993b",
+      "card": "15d5b730-fd01-52a5-a1cf-0c6be6f17136",
+      "target": "implementation_target_f444a5cd63fa48eab95fa4ff25160e6d",
+      "receipt": "code_receipt_bdd0ff2caec547a6bd2fb69607bf2565",
+      "received_at": "2026-11-30T09:25:10.102949Z",
+      "resolution": "target_resolution_8025af77c77545789595c1e8ced5cb1c"
+    }
+  },
+  "stored_initial": {
+    "edited": {
+      "analytics": {
+        "version": 1,
+        "flow_health": {
+          "version": 1,
+          "general_stale_hours": 72,
+          "rejected_stale_hours": 96,
+          "overrides": {}
+        }
+      },
+      "max_scenarios_per_card": 3,
+      "skip_test_coverage_global": false,
+      "skip_rules_coverage_global": false,
+      "skip_trs_coverage_global": false,
+      "skip_code_evidence_coverage_global": false,
+      "skip_contract_coverage_global": false,
+      "skip_ir_coverage_global": false,
+      "skip_or_coverage_global": false,
+      "skip_task_requirement_link_gate_global": true,
+      "skip_decisions_coverage_global": false,
+      "skip_cognitive_consolidation": false,
+      "bug_learning_closeout": "advisory",
+      "missing_link_gate": "advisory",
+      "kg_query_timeout_ms": 15000,
+      "allow_agent_self_answering": false,
+      "require_full_context_for_critical_actions": true,
+      "reviewer_separation_mode": "enforce",
+      "lint_languages": [],
+      "impact_evidence_mode": "off",
+      "design_system_gate_mode": "off",
+      "code_traceability": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "required_current_receipt",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "delivery_evidence_gate": "blocking",
+      "require_task_validation": true,
+      "min_confidence": 70,
+      "min_completeness": 80,
+      "max_drift": 50,
+      "require_spec_validation": true,
+      "min_spec_confidence": 70,
+      "min_spec_clarity": 80,
+      "min_spec_assertiveness": 80,
+      "min_spec_decidability": 80,
+      "max_spec_ambiguity": 30,
+      "require_ideation_ambiguity_gate": false,
+      "max_ideation_ambiguity": 3,
+      "require_refinement_ambiguity_gate": false,
+      "max_refinement_ambiguity": 3,
+      "require_spec_resource_task_coverage": true,
+      "auto_derive_spec_resources_enabled": false,
+      "auto_derive_spec_resource_types": [],
+      "require_test_task_for_bug": true,
+      "bug_test_gate_min_severity": "minor",
+      "skip_test_evidence_global": false
+    },
+    "control": {
+      "analytics": {
+        "version": 1,
+        "flow_health": {
+          "version": 1,
+          "general_stale_hours": 72,
+          "rejected_stale_hours": 96,
+          "overrides": {}
+        }
+      },
+      "max_scenarios_per_card": 3,
+      "skip_test_coverage_global": false,
+      "skip_rules_coverage_global": false,
+      "skip_trs_coverage_global": false,
+      "skip_code_evidence_coverage_global": false,
+      "skip_contract_coverage_global": false,
+      "skip_ir_coverage_global": false,
+      "skip_or_coverage_global": false,
+      "skip_task_requirement_link_gate_global": true,
+      "skip_decisions_coverage_global": false,
+      "skip_cognitive_consolidation": false,
+      "bug_learning_closeout": "advisory",
+      "missing_link_gate": "advisory",
+      "kg_query_timeout_ms": 15000,
+      "allow_agent_self_answering": false,
+      "require_full_context_for_critical_actions": true,
+      "reviewer_separation_mode": "enforce",
+      "lint_languages": [],
+      "impact_evidence_mode": "off",
+      "design_system_gate_mode": "off",
+      "code_traceability": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "required_current_receipt",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "delivery_evidence_gate": "blocking",
+      "require_task_validation": true,
+      "min_confidence": 70,
+      "min_completeness": 80,
+      "max_drift": 50,
+      "require_spec_validation": true,
+      "min_spec_confidence": 70,
+      "min_spec_clarity": 80,
+      "min_spec_assertiveness": 80,
+      "min_spec_decidability": 80,
+      "max_spec_ambiguity": 30,
+      "require_ideation_ambiguity_gate": false,
+      "max_ideation_ambiguity": 3,
+      "require_refinement_ambiguity_gate": false,
+      "max_refinement_ambiguity": 3,
+      "require_spec_resource_task_coverage": true,
+      "auto_derive_spec_resources_enabled": false,
+      "auto_derive_spec_resource_types": [],
+      "require_test_task_for_bug": true,
+      "bug_test_gate_min_severity": "minor",
+      "skip_test_evidence_global": false
+    },
+    "committed": {
+      "analytics": {
+        "version": 1,
+        "flow_health": {
+          "version": 1,
+          "general_stale_hours": 72,
+          "rejected_stale_hours": 96,
+          "overrides": {}
+        }
+      },
+      "max_scenarios_per_card": 3,
+      "skip_test_coverage_global": false,
+      "skip_rules_coverage_global": false,
+      "skip_trs_coverage_global": false,
+      "skip_code_evidence_coverage_global": false,
+      "skip_contract_coverage_global": false,
+      "skip_ir_coverage_global": false,
+      "skip_or_coverage_global": false,
+      "skip_task_requirement_link_gate_global": true,
+      "skip_decisions_coverage_global": false,
+      "skip_cognitive_consolidation": false,
+      "bug_learning_closeout": "advisory",
+      "missing_link_gate": "advisory",
+      "kg_query_timeout_ms": 15000,
+      "allow_agent_self_answering": false,
+      "require_full_context_for_critical_actions": true,
+      "reviewer_separation_mode": "enforce",
+      "lint_languages": [],
+      "impact_evidence_mode": "off",
+      "design_system_gate_mode": "off",
+      "code_traceability": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "required_current_receipt",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "delivery_evidence_gate": "blocking",
+      "require_task_validation": true,
+      "min_confidence": 70,
+      "min_completeness": 80,
+      "max_drift": 50,
+      "require_spec_validation": true,
+      "min_spec_confidence": 70,
+      "min_spec_clarity": 80,
+      "min_spec_assertiveness": 80,
+      "min_spec_decidability": 80,
+      "max_spec_ambiguity": 30,
+      "require_ideation_ambiguity_gate": false,
+      "max_ideation_ambiguity": 3,
+      "require_refinement_ambiguity_gate": false,
+      "max_refinement_ambiguity": 3,
+      "require_spec_resource_task_coverage": true,
+      "auto_derive_spec_resources_enabled": false,
+      "auto_derive_spec_resource_types": [],
+      "require_test_task_for_bug": true,
+      "bug_test_gate_min_severity": "minor",
+      "skip_test_evidence_global": false
+    }
+  },
+  "initial_receipts": {
+    "edited": {
+      "receipt_id": "code_receipt_bad26c28ce434a1ab4f5b08b90e88e5a",
+      "resolution_id": "target_resolution_d64e667863584aa595e41081317c3e87",
+      "row_sha256": "429ec8efe5341942d8afc2166b7522e038f11e59be76128395042c0c5acd30af"
+    },
+    "control": {
+      "receipt_id": "code_receipt_f6c0d858ff1d4ef0baa47a4b3d23f021",
+      "resolution_id": "target_resolution_67f321ed1b2b46a89640f64533459881",
+      "row_sha256": "419f22b7cdcf026016ddbb1cf1e6ee226e03c918a7e7b10c1b9d27c4330c71e3"
+    },
+    "committed": {
+      "receipt_id": "code_receipt_bdd0ff2caec547a6bd2fb69607bf2565",
+      "resolution_id": "target_resolution_8025af77c77545789595c1e8ced5cb1c",
+      "row_sha256": "0f03dede7f8c44d5ac08b68cea6a62ec00924548dc7975f6fccf11d5d2e8ba1f"
+    }
+  },
+  "strict_after_restart": {
+    "edited": {
+      "policy": "require_committed_attestation",
+      "reason": "code_investigation_unavailable",
+      "move_http": 409,
+      "status": "not_started",
+      "history": 0
+    },
+    "control": {
+      "policy": "allow_dirty_attestation",
+      "reason": null,
+      "move_http": 200,
+      "status": "in_progress",
+      "history": 1
+    },
+    "committed": {
+      "policy": "require_committed_attestation",
+      "reason": null,
+      "move_http": 200,
+      "status": "in_progress",
+      "history": 1
+    }
+  },
+  "after_restoration_and_restart": {
+    "policy": "allow_dirty_attestation",
+    "reason": null,
+    "move_http": 200,
+    "status": "in_progress",
+    "history": 1
+  },
+  "final": {
+    "edited": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    },
+    "control": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    },
+    "committed": {
+      "moves": 1,
+      "resolutions": 1,
+      "receipts": 1
+    }
+  },
+  "receipt_storage_unchanged": true
+}

@@ -1,0 +1,33 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "marker_expression": "not e2e and not stress",
+  "selectors": [
+    "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc17_rejected_transition_and_refresh",
+    "tests/test_completion_authenticated_delivery.py::test_signed_test_closeout_separates_product_proof_from_projection",
+    "tests/test_delivery_batch.py::test_native_rest_mcp_batch_replay_and_entry_errors",
+    "tests/test_delivery_contributions.py::test_mixed_declarations_persist_and_gate_matches_rollup",
+    "tests/test_delivery_progress.py::test_dirty_progress_durable_replay_no_credit_or_version_change",
+    "tests/test_delivery_progress.py::test_rest_and_mcp_share_progress_writer_and_replay",
+    "tests/test_delivery_readiness_authorization.py::test_authority_batch_query_count_is_independent_of_card_count",
+    "tests/test_delivery_readiness_rejections.py::test_selected_test_preserves_unresolved_or_ambiguous_scenario",
+    "tests/test_delivery_selection.py::test_known_scope_change_preserves_history_and_keeps_rollup_readable",
+    "tests/test_delivery_selection.py::test_real_card_report_and_delivery_store_share_manifest_and_gate",
+    "tests/test_execution_contract_integration.py::test_scopes_persist_and_signed_test_completes_shared_rollup",
+    "tests/test_f01_community_orm_ownership.py::test_community_metadata_matches_complete_current_schema_contract",
+    "tests/test_f09_graph_adapters.py::test_f09_community_owns_graph_ddl_pool_and_concrete_search_adapter",
+    "tests/test_frontend_release_version.py::test_about_version_is_injected_from_authoritative_pyproject",
+    "tests/test_global_discovery_recovery_lifespan.py::test_combined_lifespan_orders_recovery_before_graph_and_database_close",
+    "tests/test_global_discovery_recovery_runtime_composition.py::test_source_revision_installs_the_exact_closed_trigger_manifest",
+    "tests/test_governed_artifact_deletion_persistence.py::test_deletion_tombstone_participates_in_schema_and_revision_manifests",
+    "tests/test_grafx_projection_active_set.py::test_the_provider_under_test_is_this_worktree",
+    "tests/test_hnd2_credential_surface_gate.py::test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces",
+    "tests/test_hnd2_credential_surface_gate.py::test_hnd2_init_requires_primary_delivery_without_recovering_returned_key",
+    "tests/test_issue_84_88_regressions.py::test_acceptance_uses_settings_data_home",
+    "tests/test_kg_events_adapter.py::test_local_reader_does_not_reach_into_core_database_infrastructure",
+    "tests/test_kg_events_hub_wiring.py::test_combined_lifespan_registers_and_shutdowns_kg_events_hub",
+    "tests/test_kgd01_wal_only_recovery.py::test_s6_static_no_new_destructive_main_call_sites"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "test_source_commit": "252bd1a6912e6c577f394d6e170017dbae89fcd3",
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "installed_members_checked": 1489,
+  "test_blobs": {
+    "tests/test_lite_completion.py": "0db8225ccb657fe36aa332e2c63ef1467db188d7",
+    "tests/test_lite_review_policy.py": "e9b557698f5e245716ba4bce64c3d7e038af8da6",
+    "tests/test_lite_validation_transport.py": "3dd7e1a742e637b634713490e009a222b0019c8b",
+    "tests/test_skb31_semantic_guideline_v2_transport.py": "6f105f8fc7ab26fa6f0c28b860e7082759202135",
+    "upstream/core/tests/test_quality_assessment_lifecycle.py": "2567b3dfa195b2ba4ae0c01b2860ee86905a275e",
+    "upstream/core/tests/test_spec_validation_composition.py": "78eb5d3525aecf8daf7f1a4b581fd70035232b1a"
+  },
+  "original_stores_used": false,
+  "core_conftest_before_sha256": "47d101f16e4a68bf863d2bc028fb6a36ebabc0f3c4c940d7e700963bc138eedd",
+  "core_conftest_after_sha256": "0aed2adc42990319c9bfa4d21b064117d664299a6be56af8ea7026c2dcab5664",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0"
+}

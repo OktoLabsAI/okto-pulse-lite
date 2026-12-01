@@ -1,0 +1,13 @@
+{
+  "review": "delivery",
+  "group": "community",
+  "selectors": [
+    "tests/test_delivery_readiness_authorization.py",
+    "tests/test_delivery_readiness_cursor.py",
+    "tests/test_lite_readiness_rest_actions.py",
+    "tests/test_readiness_gc.py",
+    "tests/test_readiness_projection_access.py",
+    "tests/test_readiness_projection_worker.py",
+    "tests/test_readiness_requeue_route.py"
+  ]
+}

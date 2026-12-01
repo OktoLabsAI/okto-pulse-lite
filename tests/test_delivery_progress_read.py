@@ -91,6 +91,7 @@ async def test_rest_mcp_read_parity_and_no_cache(db, monkeypatch, view):
     from contextlib import asynccontextmanager
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
+    from fastapi import FastAPI
     import httpx
     from test_code_traceability_rest import _projection_rest_app
     from pulse_lite.api import code_traceability as api
@@ -107,12 +108,36 @@ async def test_rest_mcp_read_parity_and_no_cache(db, monkeypatch, view):
     uow = SimpleNamespace(services=SimpleNamespace(delivery_evidence=store))
     rest = _projection_rest_app(uow)
     rest.dependency_overrides[api.require_principal] = lambda: Principal(subject="reader", realm_id="local", actor_kind="agent")
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=rest), base_url="http://test") as client:
-        response = await client.get(f"/boards/b/specs/s/delivery-evidence?card_id=c&view={view}")
+    application = FastAPI()
+    application.mount("/api/v1", rest)
+    evidence_path = "/api/v1/boards/b/specs/s/delivery-evidence"
+    reads = 0
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=application), base_url="http://test") as client:
+        response = await client.get(evidence_path, params={"card_id": "c", "view": view})
         assert response.status_code == 200, response.text
         assert response.headers["cache-control"] == "no-store"
-        invalid = await client.get("/boards/b/specs/s/delivery-evidence?cursor=wrong")
+        invalid = await client.get(evidence_path, params={"cursor": "wrong"})
         assert invalid.status_code == 422
+        if view == "resume":
+            follow_up = response.json()["follow_up"]
+            assert follow_up == {
+                "targets": {"method": "GET", "path": "/api/v1/boards/b/implementation-targets?card_id=c&lifecycle_status=active&limit=50"},
+                "test_card_ledgers": [],
+                "ledger": {"method": "GET", "path": evidence_path + "?card_id=c&view=ledger"},
+                "progress": {"method": "GET", "path": evidence_path + "?card_id=c&view=progress"},
+                "spec_rollup": {"method": "GET", "path": evidence_path},
+                "transition_gates": {"tool": "pulse_read", "arguments": {
+                    "board_id": "b", "target_type": "card", "target_id": "c", "profile": "context",
+                    "context": {"profile": "full", "context_scope": "gate"},
+                }},
+            }
+            assert len(response.content) <= response.json()["response_limit_bytes"]
+            for key in ("ledger", "progress"):
+                target = follow_up[key]
+                follow_response = await client.request(target["method"], target["path"])
+                assert follow_response.status_code == 200, follow_response.text
+                assert follow_response.headers["cache-control"] == "no-store"
+                reads += 1
 
     @asynccontextmanager
     async def scope(**kwargs):
@@ -126,6 +151,10 @@ async def test_rest_mcp_read_parity_and_no_cache(db, monkeypatch, view):
     tool = await catalog.get_tool("okto_pulse_get_delivery_evidence")
     result = await tool.fn(board_id="b", spec_id="s", card_id="c", view=view)
     assert not result.is_error, result
-    assert result.payload == response.json()
-    assert authorize.await_count == 2
+    if view == "resume":
+        assert result.payload["follow_up"]["transition_gates"]["tool"] == "okto_pulse_get_task_context"
+        assert {**result.payload, "follow_up": follow_up} == response.json()
+    else:
+        assert result.payload == response.json()
+    assert authorize.await_count == 2 + reads
     assert all(call.args[1].operation == "code_traceability.evidence.read" for call in authorize.await_args_list)

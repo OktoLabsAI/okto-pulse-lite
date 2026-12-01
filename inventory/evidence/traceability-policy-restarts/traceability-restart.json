@@ -1,0 +1,72 @@
+{
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+    "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "installed_member_count": 1488
+  },
+  "receipt_observed_at": "2026-11-30T07:35:10.642226+00:00",
+  "cases": {
+    "expired": {
+      "policy_read_back_after_restart": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "required_current_receipt",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 300,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "rest_blocked_reason": "code_investigation_receipt_expired: The target resolution receipt is not current and compatible.",
+      "public_mcp_gate": "fail",
+      "public_mcp_reason": "code_investigation_receipt_expired",
+      "move_http": 409,
+      "stored_status": "not_started",
+      "observed_at": "2026-11-30T07:42:33.050532+00:00"
+    },
+    "insufficient_trust": {
+      "policy_read_back_after_restart": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "required_current_receipt",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "corroborated",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "rest_blocked_reason": "code_investigation_trust_insufficient: The target resolution receipt is not current and compatible.",
+      "public_mcp_gate": "fail",
+      "public_mcp_reason": "code_investigation_trust_insufficient",
+      "move_http": 409,
+      "stored_status": "not_started",
+      "observed_at": "2026-11-30T07:43:03.311439+00:00"
+    },
+    "target_required": {
+      "policy_read_back_after_restart": {
+        "mode": "blocking",
+        "evidence_attestation": "preferred",
+        "target_resolution": "required",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 300,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "rest_blocked_reason": null,
+      "public_mcp_gate": "pass",
+      "public_mcp_reason": null,
+      "move_http": 200,
+      "stored_status": "in_progress",
+      "observed_at": "2026-11-30T07:43:38.337571+00:00"
+    }
+  },
+  "invalid_write_http": 422,
+  "control_board_unchanged": true
+}

@@ -8,7 +8,7 @@ from core.domain.realm import RealmScope
 from core.mcp import server as legacy_mcp
 from core.services.analytics_service import spec_coverage_summary
 from core.services.main import spec_is_content_locked
-from pulse_lite.adapters.sqlalchemy_models import Card, LiteMutationReceiptRow, Spec
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, LiteMutationReceiptRow, Spec
 
 from spec_validation_fixtures import native_validation
 from test_lite_mcp_spec_children import _draft_spec
@@ -157,6 +157,46 @@ async def test_task_child_links_preserve_legacy_dispatch_and_coverage(validation
                     spec_id != "rest" or kind in _REST_CHILD_PATH
                 )
                 assert (getattr(spec, field)[0].get("linked_task_ids") or []) == ([card.id] if written else [])
+
+
+@pytest.mark.asyncio
+async def test_task_scenario_link_cap_keeps_native_error_details(validation_transports):
+    mcp, rest, actor, factory, _ = validation_transports
+    await _seed(factory, actor, "cap", "cap-test")
+    async with factory.begin() as session:
+        session.info["realm_scope"] = RealmScope.local()
+        board = await session.get(Board, actor.board_id)
+        board.settings = {**(board.settings or {}), "max_scenarios_per_card": 1}
+        spec = await session.get(Spec, "cap")
+        spec.test_scenarios = [*spec.test_scenarios, {"id": "ts_other", "title": "Another scenario"}]
+
+    route = "/api/v1/specs/cap/scenarios/{}/link-task/cap-test"
+    linked = await rest.post(route.format("ts_link_cap"))
+    assert linked.status_code == 200, linked.text
+    async with factory() as session:
+        session.info["realm_scope"] = RealmScope.local()
+        spec = await session.get(Spec, "cap")
+        card = await session.get(Card, "cap-test")
+        request = _request("cap", spec.version, spec.edition, card.id, card.policy_version, "test_scenario", "ts_other")
+
+    refused = await rest.post(route.format("ts_other"))
+    assert refused.status_code == 409, refused.text
+    detail = refused.json()["detail"]
+    assert detail["facts"] == {"provided_count": 2, "max_scenarios_per_card": 1}
+    reply = await mcp.call_tool_mcp("pulse_relation_save", request)
+    assert reply.isError, reply.content
+    assert reply.structuredContent["error"] == {
+        "code": "POLICY_BLOCKED",
+        "message": detail["message"],
+        "details": {"reason": detail["code"], "facts": detail["facts"], "remediation": detail["remediation"]},
+        "retryable": False,
+    }
+    async with factory() as session:
+        session.info["realm_scope"] = RealmScope.local()
+        spec = await session.get(Spec, "cap")
+        card = await session.get(Card, "cap-test")
+        assert card.test_scenario_ids == ["ts_link_cap"]
+        assert not spec.test_scenarios[1].get("linked_task_ids")
 
 
 @pytest.mark.asyncio

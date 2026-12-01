@@ -1,0 +1,44 @@
+{
+  "edition": "lite",
+  "before": {
+    "board": [
+      "d914eb2a-95bd-41b7-9db1-4b43b559619b",
+      "Keyboard stage audit"
+    ],
+    "stage_counts": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0
+    }
+  },
+  "after": {
+    "board": [
+      "d914eb2a-95bd-41b7-9db1-4b43b559619b",
+      "Keyboard stage audit"
+    ],
+    "stage_counts": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0
+    }
+  },
+  "restart": {
+    "board": [
+      "d914eb2a-95bd-41b7-9db1-4b43b559619b",
+      "Keyboard stage audit"
+    ],
+    "stage_counts": {
+      "stories": 0,
+      "ideations": 0,
+      "refinements": 0,
+      "specs": 0,
+      "cards": 0
+    }
+  },
+  "original_stores_used": false,
+  "sqlite_integrity": "ok"
+}

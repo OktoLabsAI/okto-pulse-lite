@@ -1,0 +1,7 @@
+lite edited.initial allowed
+lite control.initial allowed
+lite edited.missing target_execution_disposition_required: Every active target needs a current agent execution receipt.
+lite control.advisory allowed
+lite edited.untrusted code_investigation_trust_insufficient: Every active target needs a current agent execution receipt.
+lite edited.qualified allowed
+lite persisted Card completion gate qualified

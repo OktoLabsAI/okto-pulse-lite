@@ -3,6 +3,7 @@ from sqlalchemy import update
 
 import test_multicard_delivery_integration as multi
 from pulse_lite.adapters.sqlalchemy_models import Card
+from pulse_lite.api.code_traceability import _project_resume_follow_up
 from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 base_ledger = multi.base_ledger
@@ -36,6 +37,10 @@ async def test_related_signed_tests_respect_split_contributions_and_inherited_ru
     assert not next(row for row in auth_context['obligations']['items'] if row['ref'] == 'br:br')['test_satisfied']
     assert auth_context['follow_up']['test_card_ledgers'][0]['card_id'] == 'test'
     assert auth_context['follow_up']['targets']['card_id'] == 'authorization'
+    _project_resume_follow_up(auth_context)
+    assert auth_context['follow_up']['test_card_ledgers'] == [{
+        'method': 'GET', 'path': f'/api/v1/boards/{multi.BOARD}/specs/{multi.SPEC}/delivery-evidence?card_id=test&view=ledger',
+    }]
 
 
 @pytest.mark.asyncio

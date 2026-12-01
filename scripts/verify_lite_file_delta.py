@@ -25,11 +25,19 @@ SOURCE_PROOF_FIELDS = (
     "id", "candidate_path", "authority", "observed", "baseline_blob", "candidate_blob",
     "baseline_mode", "candidate_mode",
 )
+FILE_DELTA_FIELDS = (*SOURCE_PROOF_FIELDS, "disposition", "matching_file_review")
 SOURCE_SURFACES = {"files", "architecture", "domain", "gate_candidates", "resource_candidates", "ui_components"}
 
 
 def source_preservation_scope(row: dict) -> bool:
     return row["disposition"] == "KEEP" or (row["disposition"] == "MODIFY" and row["authority"] == "M01")
+
+
+def analytics_preservation_scope(path: str) -> bool:
+    if path.startswith("frontend/src/components/analytics/"):
+        return "/__tests__/" not in path and not any(tag in path for tag in (".test.", ".spec."))
+    name = path.rsplit("/", 1)[-1]
+    return path.startswith(("src/core/", "src/pulse_lite/api/")) and "analytics" in name and name.endswith(".py")
 
 
 def source_evidence_ids(rows: Iterable[dict], qualified_files: set[str]) -> set[str]:
@@ -87,7 +95,12 @@ def committed_csv(commit: str, path: str) -> list[dict]:
     return list(csv.DictReader(StringIO(git("show", f"{commit}:{path}").decode())))
 
 
-def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
+def verify(
+    candidate: str,
+    *,
+    source_proofs: list[dict] | None = None,
+    file_deltas: list[dict] | None = None,
+) -> dict:
     commit = git("rev-parse", "--verify", "--end-of-options", f"{candidate}^{{commit}}").decode().strip()
     original = {edition: tree_files(baseline) for edition, (_, baseline, _) in BASELINES.items()}
     current = tree_files(commit)
@@ -116,6 +129,9 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
     outcomes: dict[str, Counter] = {}
     remaining = []
     m01_followup = []
+    missing_modify = []
+    analytics_outcomes: Counter = Counter()
+    analytics_unreviewed = []
     verified_reviews = []
     stale_reviews = set(reviewed)
     for row, target, old, new in comparisons:
@@ -161,10 +177,22 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
                     and all(file_review.get(key) == value for key, value in expected.items())):
                 verified_reviews.append(row["id"])
                 stale_reviews.remove(row["id"])
+        unreviewed = file_review is None or row["id"] in stale_reviews
+        if analytics_preservation_scope(target):
+            analytics_outcomes[change] += 1
+            if disposition == "MODIFY" and change not in {"identical", "recorded_namespace_rewrite"} and unreviewed:
+                analytics_unreviewed.append(record)
+        if new is None and disposition == "MODIFY" and unreviewed:
+            missing_modify.append(record)
         if change not in {"identical", "recorded_namespace_rewrite"}:
+            if file_deltas is not None:
+                file_deltas.append({
+                    **record, **modes, "disposition": disposition,
+                    "matching_file_review": "false" if unreviewed else "true",
+                })
             if disposition == "KEEP":
                 remaining.append(record)
-            elif row["authority"] == "M01" and (file_review is None or row["id"] in stale_reviews):
+            elif row["authority"] == "M01" and unreviewed:
                 m01_followup.append(record)
 
     return {
@@ -174,6 +202,9 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
         "pinned_file_outcomes": {key: dict(value) for key, value in outcomes.items()},
         "keep_files_requiring_review": remaining,
         "m01_files_requiring_review_beyond_namespace_rewrite": m01_followup,
+        "modified_files_missing_without_review": missing_modify,
+        "analytics_file_outcomes": dict(analytics_outcomes),
+        "analytics_files_requiring_review": analytics_unreviewed,
         "verified_file_review_ids": verified_reviews,
         "stale_file_review_ids": sorted(stale_reviews),
         "scope": (
@@ -184,17 +215,34 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
     }
 
 
+def audit_summary(result: dict) -> dict:
+    return {
+        "pinned_files": result["pinned_git_files"],
+        "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
+        "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
+        "modified_files_missing_without_review": len(result["modified_files_missing_without_review"]),
+        "analytics_files_checked": sum(result["analytics_file_outcomes"].values()),
+        "analytics_files_requiring_review": len(result["analytics_files_requiring_review"]),
+        "verified_file_reviews": len(result["verified_file_review_ids"]),
+        "stale_file_reviews": len(result["stale_file_review_ids"]),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--source-proofs-output", type=Path, help="Write the verified file source results as CSV.")
+    parser.add_argument("--file-deltas-output", type=Path, help="List file deltas beyond recorded namespace rewrites.")
     parser.add_argument(
-        "--check", action="store_true", help="Fail on unreviewed KEEP or namespace changes and stale file reviews.",
+        "--check", action="store_true", help="Fail on unreviewed preservation changes and stale file reviews.",
     )
     args = parser.parse_args()
     source_proofs = [] if args.check or args.source_proofs_output else None
-    result = verify(args.candidate, source_proofs=source_proofs)
+    file_deltas = [] if args.file_deltas_output else None
+    result = verify(args.candidate, source_proofs=source_proofs, file_deltas=file_deltas)
+    if file_deltas is not None:
+        write_csv(args.file_deltas_output, " ".join(FILE_DELTA_FIELDS), sorted(file_deltas, key=lambda row: row["id"]))
     if source_proofs is not None:
         source_proofs.sort(key=lambda row: row["id"])
         if args.source_proofs_output:
@@ -205,18 +253,23 @@ def main() -> None:
                 raise SystemExit("The committed source results differ from the pinned-file verification.")
     if args.output:
         write_json(args.output, result)
-    print(json.dumps({
-        "pinned_files": result["pinned_git_files"],
-        "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
-        "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
-        "verified_file_reviews": len(result["verified_file_review_ids"]),
-        "stale_file_reviews": len(result["stale_file_review_ids"]),
-    }))
+    print(json.dumps(audit_summary(result)))
     if args.check and any(result[key] for key in (
         "keep_files_requiring_review",
         "m01_files_requiring_review_beyond_namespace_rewrite",
+        "modified_files_missing_without_review",
+        "analytics_files_requiring_review",
         "stale_file_review_ids",
     )):
+        missing_paths = [row["candidate_path"] for row in result["modified_files_missing_without_review"]]
+        if missing_paths:
+            raise SystemExit(
+                "Pinned MODIFY files are missing without a matching disappearance review:\n"
+                + "\n".join(missing_paths)
+            )
+        analytics_paths = [row["candidate_path"] for row in result["analytics_files_requiring_review"]]
+        if analytics_paths:
+            raise SystemExit("Analytics files changed without a matching review:\n" + "\n".join(analytics_paths))
         raise SystemExit("The pinned file audit found unreviewed changes or stale evidence.")
 
 

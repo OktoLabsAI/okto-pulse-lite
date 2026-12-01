@@ -1,0 +1,56 @@
+{
+  "scope": "Refinement completion against one saved receipt-content or mode change at a time, using cited evidence and two restarts in an isolated installation.",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "inventory/evidence/refinement-receipt-modes-replay/historical/replay.py",
+      "sha256": "c30cb5aac499d7e164f63fba605cc90773ec66962e20abcf448b5bd1d6aca3df"
+    },
+    {
+      "path": "inventory/evidence/refinement-receipt-controls-replay/historical/replay.py",
+      "sha256": "49a2c1e71f4ff6f7f3437ecea3b12842c4f7c01e90da80c22ac9a6714c08e21a"
+    }
+  ],
+  "observed": {
+    "path": "inventory/evidence/refinement-receipt-modes-replay/observed.json",
+    "sha256": "61c325cc0afa3da7051b2c4b9a7c85c7731f899ebb0af09930ce130ba7bcbdb6"
+  },
+  "log": {
+    "path": "inventory/evidence/refinement-receipt-modes-replay/runner.stdout",
+    "sha256": "6ff6ec7abb9dd78993aa90dac40b72545be36f98be7daa98f080a3faf3955bbf"
+  },
+  "terminal": {
+    "path": "inventory/evidence/refinement-receipt-modes-replay/runner.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "server_logs": [
+    {
+      "path": "inventory/evidence/refinement-receipt-modes-replay/serve-1.stdout",
+      "sha256": "26caa56d2afe9cb911a20557830034441a58900a4b8efc7f97887f1b68894f4b"
+    },
+    {
+      "path": "inventory/evidence/refinement-receipt-modes-replay/serve-2.stdout",
+      "sha256": "d1b4d46f7a8ae26cd54063d3690bfbe821ce412f21c913bdcceace11bf5a8d3b"
+    },
+    {
+      "path": "inventory/evidence/refinement-receipt-modes-replay/serve-3.stdout",
+      "sha256": "f89edb6b7b98fe3b30569e97d83bc2087d767e72f7a845e676961dea95cc5cbc"
+    }
+  ],
+  "archive_path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "local_runners": [
+    {
+      "path": "inventory/evidence/refinement-receipt-modes-replay/local/replay.py",
+      "sha256": "c5d58f8b3254dd5e553c79420ff3d3c7492727b74c81abfa5e70820fec2cc6c9"
+    },
+    {
+      "path": "inventory/evidence/refinement-receipt-controls-replay/local/replay.py",
+      "sha256": "a55ba5a0714c23d02fa8bd4d90e956feb4d92c298287d4db7d2d28077ae3ce2a"
+    }
+  ]
+}

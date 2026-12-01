@@ -252,6 +252,21 @@ async def _seal_pinpoint_snapshots(
     return sealed
 
 
+async def require_spec_validation_receipt_read(
+    uow: PulseUnitOfWork,
+    *,
+    actor: ActorContext,
+    board_id: str,
+    has_decomposition: bool,
+) -> None:
+    """Reauthorize the material already recorded in a validation receipt."""
+    permissions = ("spec.entity.read", "spec.validation.read")
+    if has_decomposition:
+        permissions += ("spec.evaluations.read",)
+    for permission in permissions:
+        await require_authorization(actor, PermissionRequirement(permission), uow=uow, board_id=board_id)
+
+
 class SubmitSpecValidationUseCase:
     """Submit a spec validation gate record without any transport dependency."""
 
@@ -278,15 +293,10 @@ class SubmitSpecValidationUseCase:
         request_digest = canonical_sha256(authored_data)
         receipt = await uow.spec_validation_receipts.get(scope)
         if receipt is not None:
-            # A replay reads an old operation, not a new evaluation or transition.
-            # Reauthorize its contents using this request's current identity.
-            for permission in (
-                "spec.entity.read", "spec.validation.read",
-                *(("spec.evaluations.read",) if receipt.result.decomposition_ids else ()),
-            ):
-                await require_authorization(
-                    actor, PermissionRequirement(permission), uow=uow, board_id=spec.board_id,
-                )
+            await require_spec_validation_receipt_read(
+                uow, actor=actor, board_id=spec.board_id,
+                has_decomposition=bool(receipt.result.decomposition_ids),
+            )
             if receipt.request_digest != request_digest:
                 raise SpecValidationIdempotencyConflict("Idempotency key already used with different input.")
             return SubmitSpecValidationResult(payload=receipt.result.model_dump(mode="json"))

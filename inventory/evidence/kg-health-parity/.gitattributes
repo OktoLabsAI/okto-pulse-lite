@@ -1,0 +1,4 @@
+fresh-wheel.json -text whitespace=cr-at-eol
+replay/** text eol=lf
+replay/**/*.log whitespace=-blank-at-eol
+replay/**/*.xml whitespace=-blank-at-eol

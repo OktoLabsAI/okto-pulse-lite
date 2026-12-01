@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, implementation/pulse-lite-r5]
   pull_request:
     branches: [main]
 
@@ -28,6 +28,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check out the pinned Grafx test sources
+        uses: actions/checkout@v7
+        with:
+          repository: OktoLabsAI/okto-grafx
+          ref: 96bb4c42eb856a872981da9b75a8f98e6360b565
+          path: .ci/okto-grafx
+          persist-credentials: false
+
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -35,6 +43,7 @@ jobs:
       - name: Run the selected suite from the monorepo
         env:
           SUITE: ${{ matrix.suite }}
+          OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
         run: |
           python -m pip install uv
           uv run --locked --extra dev python -m pytest -x -v --tb=short -m 'not e2e and not stress' "$SUITE"
@@ -48,6 +57,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -59,15 +69,18 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
-      - name: Check the baseline inventory and preservation matrix
-        run: python -B scripts/verify_lite_inventory.py
-
-      - name: Check committed files against the pinned upstream tags
+      - name: Fetch the pinned upstream tags
         run: |
           git fetch --no-tags --depth=1 https://github.com/OktoLabsAI/okto-pulse-core.git \
             refs/tags/v0.4.3:refs/tags/upstream/core/v0.4.3
           git fetch --no-tags --depth=1 https://github.com/OktoLabsAI/okto-pulse.git \
             refs/tags/v0.4.3:refs/tags/upstream/community/v0.4.3
+
+      - name: Check the baseline inventory and preservation matrix
+        run: python -B scripts/verify_lite_inventory.py
+
+      - name: Check committed files against the pinned upstream tags
+        run: |
           python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
           python -B scripts/audit_lite_declarations.py --candidate HEAD --check
 
@@ -75,8 +88,12 @@ jobs:
         run: |
           python -m pip install uv
           bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"
+          python -B scripts/verify_lite_frontend_inventory.py
+          node scripts/verify_lite_ui_overlays.mjs --verify
+          node scripts/verify_lite_ui_overlays.mjs --verify-renderers
           node scripts/verify_lite_ui_declarations.mjs HEAD
           node scripts/verify_lite_frontend_resources.mjs HEAD
+          node scripts/verify_lite_frontend_rest_consumers.mjs
           npm --prefix frontend test
 
       - name: Install and exercise the wheel outside the checkout

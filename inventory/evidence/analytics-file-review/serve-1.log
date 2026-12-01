@@ -1,0 +1,94 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-analytics-review-576db188\installed-v3\home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Pulse Lite...
+  App:  http://127.0.0.1:64037  (API + Frontend)
+  MCP:  http://127.0.0.1:64038/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [40528]
+INFO:     Waiting for application startup.
+INFO:     Started server process [40528]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:64038 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+
+============================================================
+  Okto Pulse Community — First Boot Setup
+============================================================
+  Board created: My Board (ff6391b0-3b31-45c8-b89a-40188f4c0b7d)
+  Agent created: Local Agent
+  API Key: [fixture-key-redacted]
+  MCP URL: http://localhost:64038/mcp?api_key=[fixture-key-redacted]
+============================================================
+
+  Global Discovery: materialized
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:64037 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"1c645288cc414142b308b67456483afd","elapsed_ms":414.274,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7eed7dd5b1281e92385bbd91a4227489fec1317a5e8977a282395b30279991a8","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"1c645288cc414142b308b67456483afd","claimed_count":0,"elapsed_ms":7.001,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7eed7dd5b1281e92385bbd91a4227489fec1317a5e8977a282395b30279991a8","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"1c645288cc414142b308b67456483afd","elapsed_ms":9.917,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"7eed7dd5b1281e92385bbd91a4227489fec1317a5e8977a282395b30279991a8","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:64037/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:64037
+INFO:     MCP Server initialized successfully - http://127.0.0.1:64038/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"1c645288cc414142b308b67456483afd","elapsed_ms":21.485,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7eed7dd5b1281e92385bbd91a4227489fec1317a5e8977a282395b30279991a8","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"1c645288cc414142b308b67456483afd","elapsed_ms":467.354,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"7eed7dd5b1281e92385bbd91a4227489fec1317a5e8977a282395b30279991a8","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:64111 - "GET /health HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"0fac7bbdfadb486b9cd910fc7758a613","elapsed_ms":30.173,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"786c888f5d60fc6d42fb7a5731e81336d69a9493c689d1e7642782cfb1049a30","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"0fac7bbdfadb486b9cd910fc7758a613","claimed_count":0,"elapsed_ms":12.293,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"786c888f5d60fc6d42fb7a5731e81336d69a9493c689d1e7642782cfb1049a30","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"0fac7bbdfadb486b9cd910fc7758a613","elapsed_ms":17.876,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"786c888f5d60fc6d42fb7a5731e81336d69a9493c689d1e7642782cfb1049a30","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     127.0.0.1:64113 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     outbox.operation {"batch_id":"0fac7bbdfadb486b9cd910fc7758a613","elapsed_ms":40.25,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"786c888f5d60fc6d42fb7a5731e81336d69a9493c689d1e7642782cfb1049a30","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"0fac7bbdfadb486b9cd910fc7758a613","elapsed_ms":118.291,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"786c888f5d60fc6d42fb7a5731e81336d69a9493c689d1e7642782cfb1049a30","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     outbox.operation {"batch_id":"296929a7171b4f77a642cab1834255bf","elapsed_ms":29.461,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e902105058bd8821766d519106cd74f9c8215a7978b8ef97714ba9b4dc6addaf","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"296929a7171b4f77a642cab1834255bf","claimed_count":0,"elapsed_ms":5.105,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e902105058bd8821766d519106cd74f9c8215a7978b8ef97714ba9b4dc6addaf","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     127.0.0.1:64132 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"296929a7171b4f77a642cab1834255bf","elapsed_ms":17.595,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"e902105058bd8821766d519106cd74f9c8215a7978b8ef97714ba9b4dc6addaf","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"296929a7171b4f77a642cab1834255bf","elapsed_ms":28.455,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e902105058bd8821766d519106cd74f9c8215a7978b8ef97714ba9b4dc6addaf","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"296929a7171b4f77a642cab1834255bf","elapsed_ms":93.246,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"e902105058bd8821766d519106cd74f9c8215a7978b8ef97714ba9b4dc6addaf","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:64158 - "POST /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/specs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64159 - "POST /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/cards HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64160 - "POST /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/cards HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64161 - "POST /api/v1/agents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64162 - "POST /api/v1/agents/693e517e-fa3b-481a-9e20-d9bc4c99ead9/boards/a69a80ae-4edd-4531-9abd-b82d3512091f HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64163 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64164 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64165 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=quality HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64166 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=velocity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64167 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=coverage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64170 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=agents HTTP/1.1" 200 OK
+INFO:     kg.health.read_side_mutation_guard board=a69a80ae-4edd-4531-9abd-b82d3512091f outcome=unavailable changed=0
+kg.rebuild_sources.legacy_unknown board=a69a80ae-4edd-4531-9abd-b82d3512091f count=1 breakdown=[{"artifact_type":"decision","count":1,"reason_code":"unknown_artifact_type"}]
+INFO:     kg.health.materialization_classified board=a69a80ae-4edd-4531-9abd-b82d3512091f classification=materialized state=materialized metric_status=unavailable
+INFO:     127.0.0.1:64171 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=board_kg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64172 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=canonical_coverage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64173 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=flow_health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64174 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=spec_readiness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64175 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=policy_resource_readiness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64176 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=overview HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64177 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=overview HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64178 - "GET /api/v1/boards/2e512e15-59d7-4db5-bae3-56c2b908f2d4/analytics/metrics?metric_type=overview HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64179 - "GET /api/v1/boards/00000000-0000-4000-8000-000000000099/analytics/metrics?metric_type=overview HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64180 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=unknown HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64181 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=canonical_coverage&from_date=2000-01-03&to_date=2000-01-01 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64182 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel&from_date=2026-11-30&to_date=2026-11-30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64183 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel&from_date=2026-11-29&to_date=2026-11-30T00%3A00%3A00Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64184 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/metrics?metric_type=funnel&from_date=not-a-date&to_date=not-a-date HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64185 - "GET /api/v1/boards/a69a80ae-4edd-4531-9abd-b82d3512091f/analytics/coverage/canonical HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) — starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40528]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 3, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 6433}
+INFO:     KG graphs closed on shutdown (boards_closed=3 boards_failed=0 duration_ms=6433)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40528]

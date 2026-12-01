@@ -114,5 +114,201 @@
     "Board Settings runtime evidence: missing": "rejected",
     "Board Settings runtime evidence contains duplicate paths": "rejected",
     "Missing gate coverage links for board_setting:skip_decisions_coverage_global": "rejected"
+  },
+  "current_candidate_replay": {
+    "scope": "Latest installed wheel against fresh Board Settings and planning fixtures; source form compared to the pinned Community tag.",
+    "candidate_commit": "298674ee9c61d12d03d862557b4f983c0c510a35",
+    "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "5f49ad6cd9cb5e6f7f708c283463581683115e0761c70ac6204b63611432c78c",
+      "wheel_sha256": "68b0bb6177c1a1f0df01e6f4afa151ebd0c2e4636e3074917781c6c0217c6451",
+      "installed_member_count": 1486
+    },
+    "runtime_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-board-gates-68b0/board-settings-runtime.json",
+      "sha256": "80a5546e1f64d08f8c979b5a44f18456d7fac9b9ffd90a59a6021b8ed9e43390"
+    },
+    "runtime_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/current-board-gates-68b0/live/serve-1.log",
+        "sha256": "956d6a27a489c14829cac295abe83fa83015b7f60f0589b43be089ed6df8e1f5"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/current-board-gates-68b0/live/serve-2.log",
+        "sha256": "10721fb2fe6674a29997cb7d24073378dc1e67c989ffd83c8036e7dc5a379b87"
+      }
+    ],
+    "prior_policy_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/board-settings-runtime-authority-replay/evidence.json",
+      "sha256": "7cef5aa9111e9e9b9e2b051e99200aede3a6c39757a5890add4f9c15713b2a79"
+    },
+    "matched_prior_runtime_observations": true,
+    "fixture_id_count": 5,
+    "fixture_value_differences": {
+      "board_id": 44,
+      "spec_id": 22,
+      "source_entity_id": 146,
+      "owner_id": 44,
+      "entity_id": 44,
+      "id": 5,
+      "created_at": 3,
+      "resource_id": 1,
+      "unique_resource_id": 1
+    },
+    "paths_verified_after_restart": 58,
+    "planning_policy_components": {
+      "skip_test_coverage_global": [
+        "acceptance_coverage",
+        "test_card_coverage"
+      ],
+      "skip_rules_coverage_global": [
+        "business_coverage"
+      ],
+      "skip_trs_coverage_global": [
+        "technical_coverage"
+      ],
+      "skip_contract_coverage_global": [
+        "contract_coverage"
+      ],
+      "skip_ir_coverage_global": [
+        "integration_coverage"
+      ],
+      "skip_or_coverage_global": [
+        "observability_coverage"
+      ],
+      "skip_task_requirement_link_gate_global": [
+        "task_requirement_links"
+      ]
+    },
+    "extended_policy_edits": [
+      "require_architecture",
+      "disable_resource_coverage",
+      "reenable_resource_coverage",
+      "derive_mockups_only",
+      "disable_resource_automation",
+      "disable_spec_validation",
+      "skip_code_evidence"
+    ],
+    "rest_mcp_preview_matched": true,
+    "architecture_not_applicable_recheck": true,
+    "task_allocation_remediation_recheck": true,
+    "form_source_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-board-gates-68b0/settings-form-source.json",
+      "sha256": "5fee48e03c3e19a5bb7d0c5511f46a91f94c95b33b204842019c550b0c096eee"
+    },
+    "form": {
+      "form": "frontend/src/components/board/BoardSettingsForm.tsx",
+      "exact_interfaces": [
+        "CodeTraceabilitySettings"
+      ],
+      "interfaces_with_authorized_additions": [
+        "BoardSettings"
+      ],
+      "baseline_setting_rows": 33,
+      "lite_setting_rows": 34,
+      "retained_setting_rows": 32,
+      "approved_removed_control": {
+        "label": "Allow agent self-answering",
+        "field": "allow_agent_self_answering",
+        "authority": "M03/R02"
+      },
+      "approved_added_controls": [
+        {
+          "label": "Require Bug regression coverage",
+          "field": "require_test_task_for_bug",
+          "type": "boolean",
+          "authority": "M08/R06/A16"
+        },
+        {
+          "label": "Minimum Bug severity",
+          "field": "bug_test_gate_min_severity",
+          "type": "string",
+          "authority": "M08/R06/A16"
+        }
+      ]
+    },
+    "source_negative_controls": {
+      "edited_retained_type": "rejected",
+      "implicit_extra_field": "rejected",
+      "incorrect_bug_type": "rejected",
+      "lost_bug_control": "rejected",
+      "lost_retained_control": "rejected"
+    },
+    "source_negative_controls_artifact": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-board-gates-68b0/settings-form-negative-controls.json",
+      "sha256": "095a8695a5be7f0298880602a27adfb39e0114aa4d0aca0e3a62e279268df172"
+    },
+    "frontend": {
+      "tests": 114,
+      "failures": 0,
+      "suites": {
+        "src/components/layout/Header.board-settings.test.tsx": 49,
+        "src/components/board/__tests__/BoardSettingsForm.test.tsx": 40,
+        "src/components/board/__tests__/ChecklistBindingSettings.test.tsx": 5,
+        "src/components/specs/__tests__/SpecValidationSummary.test.tsx": 20
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-board-gates-68b0/board-gate-ui.xml",
+        "sha256": "0319f886a497e0d0d96491828ada30bbeeddf2e09b5a7bd6e32fa7740d37fbd3"
+      }
+    }
+  },
+  "latest_installed_release_replay": {
+    "source_commit": "3f357f11125cc9c567730ba65463f905d758ab4b",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+    },
+    "runtime_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-report.json",
+      "sha256": "a5631105d8f882de093cb53816b48718dcb69974124d84961114d8cc153c5c71"
+    },
+    "terminal_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-run.log",
+      "sha256": "2461972c1ef3975f77914e2676dec7eb3a0798a29020e5cf11df00e0e02cf99b"
+    },
+    "startup_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-home/serve-1.log",
+        "sha256": "873aaec17759afdb65d8ad0bf2411a5346646cf57db20674f6f100740588004a"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-home/serve-2.log",
+        "sha256": "6cf763c7f969bee9d6487c9a57d33a12728e565da5c099c4143f98f81d37bdda"
+      }
+    ],
+    "settings_paths_verified_after_restart": 58,
+    "coverage_override_edits": [
+      "skip_test_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_trs_coverage_global",
+      "skip_contract_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global",
+      "skip_task_requirement_link_gate_global"
+    ],
+    "extended_planning_edits": [
+      "require_architecture",
+      "disable_resource_coverage",
+      "reenable_resource_coverage",
+      "derive_mockups_only",
+      "disable_resource_automation",
+      "disable_spec_validation",
+      "skip_code_evidence"
+    ],
+    "rest_and_mcp_planning_agreed": true,
+    "task_link_remediation_accepted": true,
+    "matched_prior_settings_and_contract_fields": [
+      "paths_verified_after_restart",
+      "planning_policy_components",
+      "planning_decision_fields",
+      "partial_edit_preserved_other_fields",
+      "control_board_unchanged",
+      "rejected_flow_health_revision",
+      "rejected_invalid_values"
+    ]
   }
 }

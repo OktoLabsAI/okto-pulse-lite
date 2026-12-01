@@ -85,8 +85,10 @@ describe('HelpPanel Policy Governance guide', () => {
       /Agents cannot create it through MCP/i,
     );
     expect(
-      screen.getByText('okto-pulse://reference/policy-compliance'),
+      screen.getByText('pulse-lite://guides/project-resources'),
     ).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(/OpenAPI documentation at \/docs/i);
+    expect(dialog).not.toHaveTextContent('okto-pulse://reference/policy-compliance');
   });
 
   it('opens semantic metric history and board-configuration guidance', () => {

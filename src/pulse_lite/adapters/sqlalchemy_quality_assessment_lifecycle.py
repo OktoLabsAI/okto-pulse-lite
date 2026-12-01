@@ -311,7 +311,7 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
 
         validation_statuses = {
             AssessmentSubjectType.IDEATION: {"evaluating"},
-            AssessmentSubjectType.REFINEMENT: {"approved"},
+            AssessmentSubjectType.REFINEMENT: {"review", "approved"},
             AssessmentSubjectType.SPEC: SPEC_VALIDATION_SOURCE_STATES,
         }[subject.subject_type]
         if transition.after.status in validation_statuses:

@@ -1,0 +1,137 @@
+{
+  "cases": {
+    "restart.rest.no_key": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "restart.rest.unrecognized_key": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "restart.rest.assigned_key": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "restart.card": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "id": "d1438bd0-0f8c-5eb2-ba35-24816ca86e07",
+        "board_id": "ce944c5e-1b8c-4624-98a8-6b6c4025667a",
+        "spec_id": "41b5cba8-76b3-40e5-baea-39711b437863",
+        "scenario_reference_context": {
+          "contract_version": "card-scenario-reference-context/v1",
+          "status": "available",
+          "source_fingerprint": "20ea29a579398a5e4079c2ffcbf5a3f0484be6034b283a6539c165a7b65755ce",
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "validation_config": {
+          "required": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "title": "Disposable target execution",
+        "description": null,
+        "details": null,
+        "status": "not_started",
+        "subject_version": 1,
+        "priority": "none",
+        "position": 0,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T06:34:15",
+        "updated_at": "2026-11-30T06:34:15",
+        "due_date": null,
+        "labels": null,
+        "test_scenario_ids": null,
+        "screen_mockups": null,
+        "knowledge_bases": [],
+        "conclusions": null,
+        "architecture_designs": [],
+        "attachments": [],
+        "qa_items": [],
+        "comments": [],
+        "card_type": "normal",
+        "origin_task_id": null,
+        "severity": null,
+        "expected_behavior": null,
+        "observed_behavior": null,
+        "steps_to_reproduce": null,
+        "action_plan": null,
+        "linked_test_task_ids": null,
+        "skip_task_requirement_link_gate": false,
+        "validations": null,
+        "rejection_records": [],
+        "current_rejection_kind": null,
+        "current_rejection_id": null,
+        "current_rejection_code": null,
+        "current_rejection_summary": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null
+      }
+    }
+  },
+  "checks": {
+    "persisted": {
+      "rows": [],
+      "events": []
+    },
+    "card": {
+      "id": "d1438bd0-0f8c-5eb2-ba35-24816ca86e07",
+      "status": "not_started",
+      "subject_version": 1,
+      "conclusions": null
+    }
+  },
+  "identities": {}
+}

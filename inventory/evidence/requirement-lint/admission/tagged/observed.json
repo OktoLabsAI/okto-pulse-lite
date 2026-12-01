@@ -1,0 +1,21 @@
+{
+  "edition": "tagged",
+  "original_stores_used": false,
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "package_members": 948
+    },
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      },
+      "package_members": 432
+    }
+  ],
+  "sqlite_integrity": "ok"
+}

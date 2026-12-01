@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="19" failures="0" errors="0" time="9.6216419">
+    <testsuite name="src/components/stories/__tests__/StoriesPanel.test.tsx" timestamp="2026-11-28T23:33:00.269Z" hostname="Alienware_m15" tests="19" failures="0" errors="0" skipped="0" time="9.6216419">
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; keeps the saved Story header until a status save resolves: success" time="1.1707768">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; keeps the saved Story header until a status save resolves: failure" time="0.7766114">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; shows Converted as a persisted result without a manual status selector" time="0.1289912">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; renders Stories before Ideation work with Topic grouping and modal mockups tab" time="0.4974995">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; exposes the saved Story title as a button and returns focus on Escape" time="0.4024516">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; opens existing Story details in read mode before inline editing description" time="0.119095">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; adds standard Story modal header actions for lineage, report export, and expand" time="0.0762049">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; links Stories to editable Ideations through a searchable selector" time="0.9705643">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; does not offer another Ideation link for an already linked Story" time="0.8232458">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; uses the standard list/grid view toggle without a local refresh button" time="0.2813766">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; issues exactly one paginated request when advancing a page" time="0.2720499">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; resets persisted pagination when a newly created Topic becomes selected" time="0.3015172">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; resets persisted pagination when deleting the selected Topic" time="0.8948427">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; debounces server search and cancels intermediate request intents" time="0.3477616">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; keeps the selected Topic when the global refresh key changes" time="0.2890946">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; surfaces backend Topic uniqueness errors from the Topic form" time="0.1030165">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; edits Topic metadata and blocks deletion while Stories are associated" time="0.7396061">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; merges a Topic into another active Topic with explicit confirmation" time="1.3909759">
+        </testcase>
+        <testcase classname="src/components/stories/__tests__/StoriesPanel.test.tsx" name="StoriesPanel &gt; hides Topic actions when granular Topic policies are unavailable" time="0.030329">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -423,8 +423,10 @@ export function StoryModal({
   const renderMetadataControls = () => (
     <>
       <div>
-        <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Topic *</label>
+        <label htmlFor={`${headingId}-topic`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Topic *</label>
         <select
+          id={`${headingId}-topic`}
+          aria-required="true"
           value={topicId}
           onChange={(event) => setTopicId(event.target.value)}
           className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
@@ -435,9 +437,9 @@ export function StoryModal({
         </select>
       </div>
       <div>
-        <label htmlFor="story-status" className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Status</label>
+        <label htmlFor={`${headingId}-status`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Status</label>
         {persistedStatus === 'converted' ? <p>Converted</p> : <select
-          id="story-status"
+          id={`${headingId}-status`} aria-describedby={`${headingId}-status-help`}
           value={status}
           disabled={saving}
           onChange={(event) => setStatus(event.target.value as StoryStatus)}
@@ -447,7 +449,7 @@ export function StoryModal({
             <option key={item} value={item}>{STORY_STATUS_LABELS[item]}</option>
           ))}
         </select>}
-        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Converted is set when an ideation is linked through the conversion workflow.</p>
+        <p id={`${headingId}-status-help`} className="mt-1 text-xs text-gray-500 dark:text-gray-400">Converted is set when an ideation is linked through the conversion workflow.</p>
       </div>
     </>
   );
@@ -542,8 +544,10 @@ export function StoryModal({
       )}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Title *</label>
+          <label htmlFor={`${headingId}-title`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Title *</label>
           <input
+            id={`${headingId}-title`}
+            aria-required="true"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
@@ -551,8 +555,9 @@ export function StoryModal({
         </div>
         {renderMetadataControls()}
         <div>
-          <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Actor</label>
+          <label htmlFor={`${headingId}-actor`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Actor</label>
           <input
+            id={`${headingId}-actor`}
             value={actor}
             onChange={(event) => setActor(event.target.value)}
             placeholder="As a..."
@@ -560,8 +565,9 @@ export function StoryModal({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Goal</label>
+          <label htmlFor={`${headingId}-goal`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Goal</label>
           <input
+            id={`${headingId}-goal`}
             value={goal}
             onChange={(event) => setGoal(event.target.value)}
             placeholder="I want..."
@@ -569,8 +575,9 @@ export function StoryModal({
           />
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Benefit</label>
+          <label htmlFor={`${headingId}-benefit`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Benefit</label>
           <input
+            id={`${headingId}-benefit`}
             value={benefit}
             onChange={(event) => setBenefit(event.target.value)}
             placeholder="So that..."
@@ -578,8 +585,10 @@ export function StoryModal({
           />
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Description *</label>
+          <label htmlFor={`${headingId}-description`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Description *</label>
           <textarea
+            id={`${headingId}-description`}
+            aria-required="true"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             rows={5}
@@ -587,8 +596,9 @@ export function StoryModal({
           />
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Labels</label>
+          <label htmlFor={`${headingId}-labels`} className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Labels</label>
           <input
+            id={`${headingId}-labels`}
             value={labels}
             onChange={(event) => setLabels(event.target.value)}
             placeholder="ux, onboarding"

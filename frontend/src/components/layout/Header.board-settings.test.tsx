@@ -1,7 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Header } from './Header';
+import { AgentsModal } from './AgentsModal';
+import { Sidebar } from './Sidebar';
 import { openContextualHelp } from '@/components/help';
 import type { Board, BoardSettings, CodeTraceabilitySettings } from '@/types';
 
@@ -19,6 +22,8 @@ const apiMock = vi.hoisted(() => ({
   getChecklistBinding: vi.fn(),
   listChecklistTemplates: vi.fn(),
   updateChecklistBinding: vi.fn(),
+  listMyAgents: vi.fn(),
+  listAgentsForBoard: vi.fn(),
 }));
 
 const boardState = vi.hoisted(() => ({
@@ -68,6 +73,8 @@ vi.mock('@/services/api', () => ({
 
 vi.mock('@/store/dashboard', () => ({
   useCurrentBoard: () => boardState.currentBoard,
+  useBoards: () => boardState.currentBoard ? [boardState.currentBoard] : [],
+  useSharedBoards: () => [],
 }));
 
 vi.mock('@/adapters', () => ({
@@ -248,6 +255,78 @@ describe('Header Board settings resource automation', () => {
     );
   });
 
+  it('keeps the collapsed Board sidebar out of navigation and returns focus to its control', () => {
+    const selectBoard = vi.fn();
+    function BoardNavigation() {
+      const [open, setOpen] = useState(true);
+      return <>
+        <Header sidebarOpen={open} onToggleSidebar={() => setOpen((value) => !value)} />
+        <Sidebar isOpen={open} onSelectBoard={selectBoard} onCreateBoard={vi.fn()} />
+      </>;
+    }
+    render(<BoardNavigation />);
+
+    const toggle = screen.getByRole('button', { name: 'Hide sidebar' });
+    const navigation = screen.getByRole('navigation', { name: 'Board navigation' });
+    const sidebar = screen.getByRole('complementary');
+    const board = within(navigation).getByRole('button', { name: 'Board One' });
+    expect(toggle).toHaveAttribute('aria-controls', sidebar.id);
+    expect(sidebar.id).not.toBe('');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(sidebar).not.toHaveAttribute('inert');
+    expect(board).toHaveAttribute('aria-current', 'true');
+
+    board.focus();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(sidebar).toHaveAttribute('inert');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show sidebar' }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(sidebar).not.toHaveAttribute('inert');
+    fireEvent.click(board);
+    expect(selectBoard).toHaveBeenCalledWith('board-1');
+  });
+
+  it('reads the Bug regression policy from the current Board and patches only the edited field', async () => {
+    boardState.currentBoard = boardWith({ require_test_task_for_bug: true, bug_test_gate_min_severity: 'critical' });
+    renderOpenHeader();
+    const severity = screen.getByRole('combobox', { name: 'Minimum Bug severity for regression coverage' });
+    expect(severity).toHaveValue('critical');
+    expect(apiMock.updateBoard).not.toHaveBeenCalled();
+
+    fireEvent.change(severity, { target: { value: 'major' } });
+    fireEvent.click(screen.getByRole('switch', { name: 'Require Bug regression coverage' }));
+    await waitFor(() => expect(apiMock.updateBoard.mock.calls).toEqual([
+      ['board-1', { settings: { bug_test_gate_min_severity: 'major' } }],
+      ['board-1', { settings: { require_test_task_for_bug: false } }],
+    ]));
+  });
+
+  it('synchronizes Board dialog state for the menu, keyboard and banner entry point', () => {
+    const changes = vi.fn();
+    function ControlledHeader() {
+      const [open, setOpen] = useState(false);
+      return <Header boardSettingsOpen={open} onBoardSettingsOpenChange={(next) => {
+        changes(next);
+        setOpen(next);
+      }} />;
+    }
+    render(<ControlledHeader />);
+    openHeaderMenu();
+    fireEvent.click(screen.getByRole('button', { name: 'Board' }));
+    const close = screen.getByRole('button', { name: 'Close board settings' });
+    expect(changes.mock.calls).toEqual([[true]]);
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(screen.queryByTestId('board-settings-modal')).not.toBeInTheDocument();
+
+    act(() => window.dispatchEvent(new CustomEvent('okto:open-board-settings')));
+    expect(screen.getByRole('tab', { name: 'Board Config' })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Close board settings' }));
+    expect(changes.mock.calls).toEqual([[true], [false], [true], [false]]);
+  });
+
   it.each(['About', 'Knowledge Graph'])(
     'shows Grafx attribution in %s independently of graph loading',
     (entry) => {
@@ -318,6 +397,45 @@ describe('Header Board settings resource automation', () => {
     expect(help).toHaveFocus();
     fireEvent.keyDown(help, { key: 'Escape' });
     expect(help).not.toBeInTheDocument();
+    expect(menu).toHaveFocus();
+  });
+
+  it('keeps focus inside Agents and returns it to the Header menu after Escape', async () => {
+    grant('agent.entity.read', 'agent.entity.create', 'agent.board_access.read');
+    apiMock.listMyAgents.mockResolvedValue([]);
+    apiMock.listAgentsForBoard.mockResolvedValue([]);
+
+    function HeaderAndAgents() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Header onOpenAgents={() => setOpen(true)} />
+          <AgentsModal isOpen={open} onClose={() => setOpen(false)} />
+        </>
+      );
+    }
+
+    render(<HeaderAndAgents />);
+    const menu = screen.getByRole('button', { name: 'Board and application menu' });
+    fireEvent.click(menu);
+    const agents = screen.getByRole('button', { name: 'Agents' });
+    agents.focus();
+    fireEvent.click(agents);
+
+    const dialog = screen.getByRole('dialog', { name: 'Agents' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    const close = within(dialog).getByRole('button', { name: 'Close Agents' });
+    const newAgent = within(dialog).getByRole('button', { name: 'New Agent' });
+    await waitFor(() => expect(close).toHaveFocus());
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(newAgent).toHaveFocus();
+    fireEvent.keyDown(newAgent, { key: 'Tab' });
+    expect(close).toHaveFocus();
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Board Access' }));
+    await within(dialog).findByText('No agents with access to this board');
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
     expect(menu).toHaveFocus();
   });
 

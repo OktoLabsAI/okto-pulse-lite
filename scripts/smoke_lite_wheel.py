@@ -13,7 +13,7 @@ import socket
 import sqlite3
 import subprocess
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
 from compare_lite_transplant_runtime import mcp, origin
@@ -82,6 +82,29 @@ def smoke_live(api_origin: str, mcp_origin: str, version: str, key: str) -> dict
     }
 
 
+def activate_board_graph(opener, url: str, board_id: str) -> None:
+    activation = Request(f"{url}/api/v1/boards/{board_id}/runtime/activate", method="POST")
+    # Match the Board UI's bounded retry schedule for explicit pre-work contention.
+    for delay in (1, 2, 4, None):
+        try:
+            with opener.open(activation, timeout=30) as response:
+                assert json.load(response) == {"board_id": board_id, "state": "ready"}
+            return
+        except HTTPError as error:
+            with error:
+                if error.code != 503 or delay is None or error.headers.get("Retry-After") != "1":
+                    raise
+                try:
+                    payload = json.load(error)
+                except ValueError:
+                    raise error from None
+                detail = payload.get("detail") if isinstance(payload, dict) else None
+                if (not isinstance(detail, dict) or detail.get("code") != "board_runtime_busy"
+                        or detail.get("retryable") is not True):
+                    raise
+        time.sleep(delay)
+
+
 def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     scripts = python.parent
     executable = scripts / ("pulse-lite.exe" if os.name == "nt" else "pulse-lite")
@@ -119,9 +142,7 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     starter_board_id: str | None = None
 
     def require_ready_graph(url: str, board_id: str) -> None:
-        activation = Request(f"{url}/api/v1/boards/{board_id}/runtime/activate", method="POST")
-        with opener.open(activation, timeout=30) as response:
-            assert json.load(response) == {"board_id": board_id, "state": "ready"}
+        activate_board_graph(opener, url, board_id)
         with opener.open(f"{url}/api/v1/kg/boards/{board_id}/graph", timeout=20) as response:
             graph = json.load(response)
             assert graph["nodes"] == [] and graph["edges"] == []
@@ -155,6 +176,31 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     starter_board_id, = board_ids
                 assert starter_board_id in board_ids
                 require_ready_graph(url, starter_board_id)
+                assert (selected_home / "global" / "graph_backend_binding.json").is_file()
+                if attempt == 1:
+                    create_board = Request(
+                        url + "/api/v1/boards", b'{"name":"Disposable cold-start Board"}',
+                        {"Content-Type": "application/json"}, method="POST",
+                    )
+                    with opener.open(create_board, timeout=30) as response:
+                        assert response.status == 201
+                        disposable_board_id = json.load(response)["id"]
+                    delete_board = Request(f"{url}/api/v1/boards/{disposable_board_id}", method="DELETE")
+                    with opener.open(delete_board, timeout=30) as response:
+                        assert response.status == 204 and response.read() == b""
+                    try:
+                        with opener.open(delete_board, timeout=30) as response:
+                            raise AssertionError(f"Deleted Board returned HTTP {response.status}")
+                    except HTTPError as error:
+                        with error:
+                            assert error.code == 404
+                            assert json.load(error) == {"detail": "Board not found"}
+                    database = selected_home / "data" / "pulse.db"
+                    with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as db:
+                        assert db.execute(
+                            "SELECT board_id FROM kg_board_erasure_jobs WHERE board_id = ?",
+                            (disposable_board_id,),
+                        ).fetchone() is None
                 if credential is None:
                     legacy_flags = {
                         "board": {"read": False, "admin": {"create": False}},
@@ -283,6 +329,7 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     assert serve(3, recovered_home) == first
     assert (recovered_home / "uploads" / local_file.name).read_bytes() == local_file.read_bytes()
     return {"version": version, "runtime": first, "restart": True, "init": True,
+            "cold_board_deletion_verified": True,
             "preserved_unmarked_store": True, "sqlite_backup_verified": True,
             "full_backup_verified": True, "full_backup_restored": True,
             "backup_source_files": len(complete["sha256"])}

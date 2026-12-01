@@ -1,0 +1,11 @@
+{
+  "review": "recovery",
+  "group": "community",
+  "selectors": [
+    "tests/test_af27_rebuild_audit_storage_adapter.py",
+    "tests/test_f06_community_rebuild_effects.py",
+    "tests/test_global_discovery_recovery_worker_failures.py",
+    "tests/test_grafx_graph_transaction.py",
+    "tests/test_grafx_transaction_orchestrator.py"
+  ]
+}

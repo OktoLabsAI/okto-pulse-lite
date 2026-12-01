@@ -168,5 +168,43 @@
         "sha256": "cfa7c7d14360559aaa3d04287dbbb7e45885c1042939b41beeabfcffcaf4e378"
       }
     }
+  },
+  "independent_numeric_limits_replay": {
+    "scope": "Installed v0.4.3 Community and current Lite submit identical scores to six natively authored Specs per edition. Each strict Board changes one numeric limit, then restores equality and resubmits to the original Spec after restarting. The inclusive control accepts the first submission and keeps its history after both restarts.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-thresholds-independent-restart/spec-thresholds.py",
+      "sha256": "bf3d3a3597864e6cf992b3dcd1df4a106b93a1cfc81dc798a23d556d98293cd3"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/tagged/observed.json.gz",
+          "sha256": "5f9f4316ce1961f7b5b66b06ee5ed4e29f71f6614c09e50e267ccabc9fb57b70"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/lite/observed.json.gz",
+          "sha256": "ab8498e72a6a44a9d2528bfe7f03b71718a120152e0e0274182992fc09273b33"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

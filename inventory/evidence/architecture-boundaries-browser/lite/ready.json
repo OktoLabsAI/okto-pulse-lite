@@ -1,0 +1,42 @@
+{
+  "edition": "lite",
+  "origin": "http://127.0.0.1:60821",
+  "board": "fb14a01f-fe86-4153-9428-7f3b71b9d6f3",
+  "board_title": "My Board",
+  "subjects": {
+    "desktop": {
+      "spec": "Boundary editor desktop Spec",
+      "spec_id": "021201cb-e93c-4248-9e15-797022c49c6c",
+      "design": "Boundary editor architecture",
+      "design_id": "8406d25a-de50-44f0-ae72-5e1a0415e058",
+      "initial_version": 1,
+      "unacknowledged_create_status": 409,
+      "authoring_warning": "entity_without_diagram"
+    },
+    "mobile": {
+      "spec": "Boundary editor mobile Spec",
+      "spec_id": "be074bca-718e-4990-bc8b-c1adeb7b758c",
+      "design": "Boundary editor architecture",
+      "design_id": "49a18c38-92c2-4047-9ff7-05fb25e819c5",
+      "initial_version": 1,
+      "unacknowledged_create_status": 409,
+      "authoring_warning": "entity_without_diagram"
+    }
+  },
+  "initial_boundaries": [
+    "Inside module, read only",
+    "Keep event: ready"
+  ],
+  "expected_boundaries": [
+    "Inside module, read only",
+    "Public: read; write, only by owner"
+  ],
+  "original_stores_used": false,
+  "packages": [
+    {
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "members": 1485,
+      "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl"
+    }
+  ]
+}

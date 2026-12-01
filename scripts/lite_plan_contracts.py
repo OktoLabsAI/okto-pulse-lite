@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_VALUES
+from core.services.ambiguity_assessment import AmbiguityGateReason
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     AGENT_ACTIVITY_FIELD_EVIDENCE,
@@ -902,14 +903,15 @@ def project_save_input(models: dict) -> dict:
         "impact_receipt_id": IDENTIFIER | {"maxLength": POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH},
     }, "action", "guideline_id", "impact_digest", "impact_receipt_id")
     unlink = closed({"action": constant("unlink"), "guideline_id": guideline}, "action", "guideline_id")
+    gate_policy = closed(models["BoardSettings"]["properties"], minProperties=1)
     common = {
         "name": models["BoardCreate"]["properties"]["name"] | {"pattern": r"\S"},
         "description": nullable({"type": "string"}),
-        "gate_policy": closed(models["BoardSettings"]["properties"], minProperties=1),
+        "gate_policy": ref("LiteBoardGatePolicy"),
         "design_system": nullable(IDENTIFIER),
     }
     request_id = IDENTIFIER | {"pattern": r"\S"}
-    return {"type": "object", "oneOf": [
+    return {"type": "object", "$defs": {"LiteBoardGatePolicy": gate_policy}, "oneOf": [
         closed({"request_id": request_id, "patch": closed({
             **common, "guidelines": array(initial, minItems=1, maxItems=20, uniqueItems=True),
         }, "name")}, "request_id", "patch"),
@@ -985,26 +987,32 @@ def resource_save_input(models: dict) -> dict:
                        TEXT | {"maxLength": 4 * ((MAX_ATTACHMENT_BYTES + 2) // 3)}),
     }
     variants = []
+    definitions = {"ArchitectureDiagramSource": diagram}
     for kind, (fields, required, content) in families.items():
-        scope = resource_scope(*RESOURCE_PARENT_TYPES[kind])
+        name = f"Lite{kind.title()}Resource"
+        scope = ref(f"{name}Scope")
+        definitions[f"{name}Scope"] = resource_scope(*RESOURCE_PARENT_TYPES[kind])
+        definitions[f"{name}ContentRef"] = resource_content_ref(constant(kind), scope)
         shared = {
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "scope_ref": scope, "resource_type": constant(kind), "request_id": IDENTIFIER | {"pattern": r"\S"},
         }
-        choices_of_content = {"content": content, "content_ref": resource_content_ref(constant(kind), scope)}
+        choices_of_content = {"content": content, "content_ref": ref(f"{name}ContentRef")}
         create_fields = {key: value for key, value in fields.items() if key != "change_summary"}
+        definitions[f"{name}CreatePatch"] = closed(create_fields, *required)
         for contents_name, contents in choices_of_content.items():
             variants.append(closed({
-                **shared, contents_name: contents, "patch": closed(create_fields, *required),
+                **shared, contents_name: contents, "patch": ref(f"{name}CreatePatch"),
             }, *shared, contents_name, "patch"))
         if kind == "attachment":
             continue
         edit = {**shared, "resource_id": IDENTIFIER, "expected_revision": SHA256}
-        partial = closed(fields, minProperties=1)
+        definitions[f"{name}EditPatch"] = closed(fields, minProperties=1)
+        partial = ref(f"{name}EditPatch")
         variants.append(closed({**edit, "patch": partial}, *edit, "patch"))
         for contents_name, contents in choices_of_content.items():
             variants.append(closed({**edit, contents_name: contents, "patch": partial}, *edit, contents_name))
-    return {"type": "object", "oneOf": variants, "$defs": {"ArchitectureDiagramSource": diagram}}
+    return {"type": "object", "oneOf": variants, "$defs": definitions}
 
 
 def resource_save_output() -> dict:
@@ -1137,6 +1145,14 @@ def input_for(models: dict, tools: dict) -> dict:
     for field in ("idempotency_key", "expected_revision"):
         knowledge_selection["properties"].pop(field)
     knowledge_selection["required"].remove("idempotency_key")
+    native_card = models["CardCreate"]["properties"]
+    card_fields = {
+        "title": ("LiteCardTitle", native_card["title"]),
+        "priority": ("LiteCardPriority", native_card["priority"]),
+        "depends_on": ("LiteCardDependencies", array(IDENTIFIER, uniqueItems=True)),
+    }
+    card_definitions = {name: definition for name, definition in card_fields.values()}
+    card_definitions["LiteCardKnowledgeSelection"] = knowledge_selection
     bug_fields = ("severity", "expected_behavior", "observed_behavior", "steps_to_reproduce", "action_plan")
     for kind in ("task", "test", "bug"):
         create = dto("CardCreate")
@@ -1146,14 +1162,13 @@ def input_for(models: dict, tools: dict) -> dict:
                 schema["properties"].pop(field, None)
                 if field in schema.get("required", []):
                     schema["required"].remove(field)
-            schema["properties"]["depends_on"] = array(IDENTIFIER, uniqueItems=True)
+            for field, (name, _) in card_fields.items():
+                schema["properties"][field] = ref(name)
             if kind != "bug":
                 for field in (*bug_fields, "origin_task_id", "linked_test_task_ids"):
                     schema["properties"].pop(field, None)
-        create["properties"]["knowledge_propagation"] = knowledge_selection
+        create["properties"]["knowledge_propagation"] = ref("LiteCardKnowledgeSelection")
         patch["properties"].pop("position")
-        patch["properties"]["title"] = create["properties"]["title"]
-        patch["properties"]["priority"] = create["properties"]["priority"]
         if kind == "test":
             scenarios = array(IDENTIFIER, minItems=1)
             create["properties"]["test_scenario_ids"] = scenarios
@@ -1175,6 +1190,7 @@ def input_for(models: dict, tools: dict) -> dict:
         card_variants.extend(variants)
 
     requirement_variants = []
+    requirement_definitions = {}
     for kind, model in (
         ("functional", "LiteTextRequirement"), ("technical", "LiteTextRequirement"),
         ("business_rule", "BusinessRule"), ("api_contract", "ApiContract"),
@@ -1184,8 +1200,12 @@ def input_for(models: dict, tools: dict) -> dict:
         required = [key for key in models[model].get("required", []) if key in fields]
         if model == "LiteTextRequirement":
             fields["text"] = TEXT | {"pattern": r"\S"}
+        definition = f"Lite{model.removeprefix('Lite')}Patch"
+        requirement_definitions[definition] = closed(fields)
+        patch = ref(definition)
         requirement_variants.extend(versioned_spec_child(
-            "requirement_id", closed(fields, *required), closed(fields, minProperties=1),
+            "requirement_id", {**patch, "required": required} if required else patch,
+            {**patch, "minProperties": 1},
             spec_id=IDENTIFIER, kind=constant(kind),
         )["oneOf"])
 
@@ -1800,12 +1820,12 @@ def input_for(models: dict, tools: dict) -> dict:
                 "expected_revision": {"type": "integer", "minimum": 1}, "patch": spec_patch,
             }, *spec_authoring, "spec_id", "expected_revision", "patch"),
         ]},
-        "pulse_requirement_save": {"oneOf": requirement_variants},
+        "pulse_requirement_save": {"oneOf": requirement_variants, "$defs": requirement_definitions},
         "pulse_criterion_save": versioned_spec_child(
             "criterion_id", criterion, closed(criterion["properties"], minProperties=1),
         ),
         "pulse_scenario_save": versioned_spec_child("scenario_id", scenario_create, scenario_patch),
-        "pulse_card_save": {"type": "object", "oneOf": card_variants},
+        "pulse_card_save": {"type": "object", "oneOf": card_variants, "$defs": card_definitions},
         "pulse_report_progress": closed({
             **board, "card_id": IDENTIFIER, **concurrent, "summary": TEXT,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
@@ -1856,6 +1876,10 @@ def lite_gate_result_schema() -> dict:
             "policy_compliance": BOOLEAN,
         },
         "relational_source": {"mode": {"enum": ["advisory", "blocking"]}},
+        "core_ambiguity_gate_v1": {
+            "maximum_score": {"type": "integer", "minimum": 1, "maximum": 5},
+            "reason_code": choices(*(reason.value for reason in AmbiguityGateReason)),
+        },
     }
     return closed({
         "id": IDENTIFIER, "enabled": BOOLEAN, "severity": choices("advisory", "blocking"),

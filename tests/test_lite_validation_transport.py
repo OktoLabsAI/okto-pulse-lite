@@ -57,7 +57,7 @@ async def validation_transports(tmp_path, monkeypatch):
     principal = await LocalAuthProvider().authenticate(None)
     current = ActorContext(
         principal.subject, "mcp", actor_kind="agent", board_id="work", realm_id="local",
-        permissions=(*_BOARD_OPERATIONS, "guidelines.assessments.read", "guidelines.waiver.read"),
+        permissions=_BOARD_OPERATIONS,
     )
     uow_factory = CommunityUnitOfWorkFactory(factory)
 
@@ -243,7 +243,8 @@ async def test_spec_validation_cycle_and_history_across_transports(validation_tr
 
     invalid = await mcp.call_tool_mcp("pulse_next", {**scope, "validation_cycle": {"limit": 101}})
     assert invalid.isError and invalid.structuredContent["error"]["code"] == "VALIDATION_ERROR"
-    actor.permissions = tuple(flag for flag in actor.permissions if flag != "spec.validation.read")
+    local_permissions = actor.permissions
+    actor.permissions = tuple(flag for flag in local_permissions if flag != "spec.validation.read")
     redacted = await mcp.call_tool_mcp("pulse_next", {
         **scope, "validation_cycle": {"include_previous": True, "include_planning": True},
     })
@@ -251,6 +252,17 @@ async def test_spec_validation_cycle_and_history_across_transports(validation_tr
     cycle_result = redacted.structuredContent["validation_cycle"]
     assert "spec_validation" not in cycle_result["visible_sections"]
     assert {"planning_manifest", "submission_fence", "current_result", "previous_results"}.isdisjoint(cycle_result)
+
+    actor.permissions = tuple(flag for flag in local_permissions if flag != "guidelines.assessments.read")
+    restricted = await mcp.call_tool_mcp("pulse_next", {
+        **scope, "validation_cycle": {"include_planning": True},
+    })
+    assert not restricted.isError, restricted.content
+    cycle_result = restricted.structuredContent["validation_cycle"]
+    assert "policy_compliance" not in cycle_result["visible_sections"]
+    policy = next(item for item in cycle_result["planning_readiness"]["components"] if item["key"] == "policy_compliance")
+    assert policy["state"] == "unavailable" and policy["reason_codes"] == ["read_access_required"]
+    assert cycle_result["validation_summary"]["exception_count"] is None
 
 
 @pytest.mark.asyncio

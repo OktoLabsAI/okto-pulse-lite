@@ -1,0 +1,20 @@
+{
+  "source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "installed": [
+    {
+      "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "execution": [
+      "test_code_traceability_rest.py::test_saved_board_code_traceability_controls_card_completion"
+    ]
+  },
+  "inputs": {
+    "tests/test_code_traceability_rest.py": {
+      "git_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b"
+    }
+  }
+}

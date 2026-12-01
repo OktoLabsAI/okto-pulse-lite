@@ -1,0 +1,13 @@
+control.direct.restarted preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+control.decision.restarted preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+edited.restored preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\complete.py", line 105, in <module>
+    reconstruct_replay()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\complete.py", line 92, in reconstruct_replay
+    result = evaluate(replay, home, "edited.restored", fixtures["edited"], allow=False, case="rollback")
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\replay.py", line 184, in evaluate
+    assert pending_preserved
+           ^^^^^^^^^^^^^^^^^
+AssertionError

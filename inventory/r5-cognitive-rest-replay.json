@@ -1,0 +1,368 @@
+{
+  "input_commit": "f566952cc95c2a233e1594d8c30af4c7a5508c2f",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "fixture": "Separate loopback installations, using one Board for decision and readiness cases and another for inventory diagnostics. Native storage APIs seed candidates and two pending items in disposable data homes. The inventory fixture sets its completed source in the disposable database. All exercised commands and reads use the installed HTTP application.",
+  "comparison": "Complete REST responses after mapping generated Board, Spec, Card, decision and audit identifiers and timestamp values. Per-edition restart comparisons and persisted ledger file checks are exact.",
+  "runners": [
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "inventory/evidence/cognitive-rest-replay/replay-historical.py",
+      "sha256": "3200146224efbc05fff8f29c5bcb0b0e2f33d12204c73933f5f5e37e520abcab"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    }
+  ],
+  "installed_tests": {
+    "passed": 48,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/installed/junit.xml",
+      "sha256": "ddb0f4296e823ef32e2e2c3645f5c57aaecce68719eaacc61338ab0963ff9660"
+    }
+  },
+  "inventory_http": 503,
+  "editions": {
+    "tagged": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/initial.json",
+        "sha256": "5962b7d076d1492ff9a6e53b7b140985e8730cd1aa8b4a047a188615c9fda82e"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/restart.json",
+        "sha256": "989705d3a9303d28afafb5cca38d88b7da37c69d0c97340fb2c371ef2c11f549"
+      },
+      "inventory": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/inventory.json",
+        "sha256": "35917a8998ee93a799abfe598f70d2feb219ffe5ea22cfae28e79b5175f6956f"
+      },
+      "seed_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/seed_state.json",
+        "sha256": "ffec51cdce396280bba2a0d1a70587cc99fd3f297dd8bbea47b5317d3e9e40dc"
+      },
+      "read_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/read_state.json",
+        "sha256": "ffec51cdce396280bba2a0d1a70587cc99fd3f297dd8bbea47b5317d3e9e40dc"
+      },
+      "final_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/final_state.json",
+        "sha256": "6d802b725f8764bdce7c66a62584fce9c35e8e7fa962af1b8167b7b14166e156"
+      },
+      "restart_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/restart_state.json",
+        "sha256": "6d802b725f8764bdce7c66a62584fce9c35e8e7fa962af1b8167b7b14166e156"
+      },
+      "health": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/baseline/health.json",
+        "sha256": "7e85afbe5c4b69efde684321186500ce60353f5d46cb12019ac61117036ec252"
+      }
+    },
+    "lite": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/initial.json",
+        "sha256": "197e2d64170440f8c5bcf4a4c483afe2fc0d8515f77600e7abd0f9a06fa3bdbe"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/restart.json",
+        "sha256": "7d4bafdf50304466065735503119dee94f2a14cdb170236533f6590bbc943fcb"
+      },
+      "inventory": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/inventory.json",
+        "sha256": "17d882269c647b1d3ca196edfe0e9f8dbb17045fe75c0f7b8da8651f40e51f5e"
+      },
+      "seed_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/seed_state.json",
+        "sha256": "a9758c1c62ba603358d4e7389c66bf714de3361a2ad7f3897de4a967d0341262"
+      },
+      "read_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/read_state.json",
+        "sha256": "a9758c1c62ba603358d4e7389c66bf714de3361a2ad7f3897de4a967d0341262"
+      },
+      "final_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/final_state.json",
+        "sha256": "78c0b7af66c484081bfe77d446284e1b794aa2ba452de8512dc44bbf69e4dafc"
+      },
+      "restart_state": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/restart_state.json",
+        "sha256": "78c0b7af66c484081bfe77d446284e1b794aa2ba452de8512dc44bbf69e4dafc"
+      },
+      "health": {
+        "path": "D:/tmp/r5qa-5ff971bc/governance-f566952c/lite/health.json",
+        "sha256": "7c4c9ad2478d24f135ef77bbf6ab1a642ee2fa1a17d4070e2ce41ea9f78fc9d8"
+      }
+    }
+  },
+  "cases": {
+    "badges.latest": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+      "status": 200,
+      "body_sha256": "a5d4f47cf30de86ca9922b5e71e108bc78a78afde2fd989225ac965f5510ab85"
+    },
+    "badges.explicit": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+      "status": 200,
+      "body_sha256": "a5d4f47cf30de86ca9922b5e71e108bc78a78afde2fd989225ac965f5510ab85"
+    },
+    "badges.invalid_batch": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+      "status": 400,
+      "body_sha256": "1b15d69d9fa8c11c38f939ee2ad289ae6ab2a97604c172fe723d3bfa29f7a03f"
+    },
+    "badges.missing_board": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+      "status": 404,
+      "body_sha256": "3a738147667cbbba89322b32533fe305238c745948aba46d90ace24349faa571"
+    },
+    "metrics.latest": {
+      "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body_sha256": "16bb7e945b7a4a52555c851658a5cf2cdcc7346dae84269acd3b74273c657147"
+    },
+    "metrics.explicit": {
+      "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body_sha256": "16bb7e945b7a4a52555c851658a5cf2cdcc7346dae84269acd3b74273c657147"
+    },
+    "metrics.missing_generation": {
+      "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body_sha256": "846326fa61bf3e7c306bfb53bd948ec72f6b79d82d3ba09191e678c3cbbb7e39"
+    },
+    "metrics.missing_board": {
+      "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 404,
+      "body_sha256": "3a738147667cbbba89322b32533fe305238c745948aba46d90ace24349faa571"
+    },
+    "candidates.all": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "582d9abdfa3a0f317134f2832ce75f1e059d4a474457d87223bd9d1d4eeabd13"
+    },
+    "candidates.first": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "4c9cba473fbf1d3e7878aac96b00e937a11bd0c5d71d82ef28673e89b95a988d"
+    },
+    "candidates.second": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "7205a4a6737866221e8e1a2b65d953f9ea4a55d23e823d0d83a9d6e061933469"
+    },
+    "candidates.source": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "6c5cb1faf6a5849a7c8e2829f67055077e3a65fea354e2bff05e21b0f671023b"
+    },
+    "candidates.invalid_status": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 400,
+      "body_sha256": "eb499d469c1ca1ac39453f314808596c053252fb1d40e2aba51c43fffdff67ea"
+    },
+    "candidates.other_board": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "a37a5c22fdc5e87f8e0af5a2357ced4f12ab7879ec1488f2bd886759acf9b185"
+    },
+    "command.missing_candidate": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 404,
+      "body_sha256": "30f79b6207e036c303cd79129ceb0efbe1da3e396826dea9419c42ff7cd05a7a"
+    },
+    "command.missing_reason": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 400,
+      "body_sha256": "db2f34c303f36e195fda678f6684af9ef301db7516c4ebed4c7b007b84d58337"
+    },
+    "command.different_spec_board": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 400,
+      "body_sha256": "593de0edabc6beae73c086384e445f0d0f63a3df922bf88475551dffbcd54f02"
+    },
+    "command.unknown_decision": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 404,
+      "body_sha256": "455b79860f191f1e5eef30349daa9ca71275417d2aeea0a1d48af1b208013d2c"
+    },
+    "command.dismiss": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body_sha256": "34cdb5ea436ad074e457d214c2d48aad57aff99d347d8db5a41aff6b5799afa9"
+    },
+    "command.repeat": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 409,
+      "body_sha256": "c4e6c239969a379943fa5646cfc67244f7d6c7f39278a04107e827a646796444"
+    },
+    "command.no_action": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body_sha256": "18da9807829190adf295e8a37213a38e800e1cb513ae8145e6df8d3b42cdf018"
+    },
+    "command.link": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body_sha256": "5b24818418702ff42dda03a7afb9919001d22a096ae5e6b1ee4ddd8e0eb8d5a2"
+    },
+    "command.promote": {
+      "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+      "status": 200,
+      "body_sha256": "f0a27afe1e571a2bd36e18e3322fc8703da145aac2e3c96f5d76429bb2806d22"
+    },
+    "final.candidates": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "8241279e7cf64328be4740aba8f79a1a32f831d035c9cc7a2da83d3103a2c1d8"
+    },
+    "final.proposed": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "6c5cb1faf6a5849a7c8e2829f67055077e3a65fea354e2bff05e21b0f671023b"
+    },
+    "final.peer": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+      "status": 200,
+      "body_sha256": "a37a5c22fdc5e87f8e0af5a2357ced4f12ab7879ec1488f2bd886759acf9b185"
+    },
+    "final.badges": {
+      "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+      "status": 200,
+      "body_sha256": "96f5f69b98f5a139e49113573577ddc4a10c99e88bbd6a80c5ae12d9707d9c3b"
+    },
+    "final.metrics": {
+      "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+      "status": 200,
+      "body_sha256": "cfbd5f266d5d4699d4467c69d8409231745bf04f7f294bbeb2f634fe5ba77555"
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/cognitive-rest-replay/drive.py",
+        "sha256": "16ca2f3cbdc2ffc291d41d8b0849f86991417744ee02dd36a6d1a2c6b1c84bec"
+      },
+      {
+        "path": "inventory/evidence/cognitive-rest-replay/replay.py",
+        "sha256": "c964513d0020d685fc3243bce4add1818800b41089d6ea51c1e9cc3c2ee5f077"
+      },
+      {
+        "path": "inventory/evidence/cognitive-rest-replay/observe.py",
+        "sha256": "e8d0e4960dae05d42a000f85a0abf5caf683ca56721a0e9f3b3edf171632a729"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "selection": {
+      "path": "inventory/evidence/cognitive-rest-replay/selection.json",
+      "sha256": "b9050f861f3724ee554b4cc518b27d8d835a61608fa4af452893ba4682db2b04"
+    },
+    "runtime": {
+      "path": "inventory/evidence/cognitive-rest-replay/runtime.json",
+      "sha256": "466c3c2c0914568b134929efa787dc2fac3e74585c213e8cdebb37cf14c5f47c"
+    },
+    "editions": {
+      "tagged": {
+        "initial": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/initial.json",
+          "sha256": "64631c77f9082d6128534dfc2b75f16c20657d4e3d612646aa3c86daa78435da"
+        },
+        "restart": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/restart.json",
+          "sha256": "4da5920ef2dfa6bf53802e1699d47a3b5be680b831bbe4020a996ea23bc564d6"
+        },
+        "inventory": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/inventory.json",
+          "sha256": "58debb929c98301b7abb516edf0479c144e8610860085efdc03e1c331fc459cf"
+        },
+        "seed_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/seed_state.json",
+          "sha256": "0683575cc1addb650f99712246d33f2eb7b1fafd72c052957964b3c3b2fade42"
+        },
+        "read_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/read_state.json",
+          "sha256": "0683575cc1addb650f99712246d33f2eb7b1fafd72c052957964b3c3b2fade42"
+        },
+        "final_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/final_state.json",
+          "sha256": "4b48105c6e6527d0f730dc0668d0704b597b02072f86bebf9d14c5105dcd89b9"
+        },
+        "restart_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/restart_state.json",
+          "sha256": "4b48105c6e6527d0f730dc0668d0704b597b02072f86bebf9d14c5105dcd89b9"
+        },
+        "health": {
+          "path": "inventory/evidence/cognitive-rest-replay/tagged/health.json",
+          "sha256": "d8099d22f71fab65dd79e1ecf1bac2ed88ab0221d500cd2d4fecd237524fb328"
+        }
+      },
+      "lite": {
+        "initial": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/initial.json",
+          "sha256": "1960cee45586daf5d59deed65b4d2b9b9807a4d70213c49b917ad216a4e0c228"
+        },
+        "restart": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/restart.json",
+          "sha256": "859bc395a288ab5d6d61c2c87019e9f3cf7bcd727a2b2d1a5d485750d5b8a2e6"
+        },
+        "inventory": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/inventory.json",
+          "sha256": "0293654b54dd88cb8aa24154064312beef4e07cef65ed3c6331954fa9c73f0e5"
+        },
+        "seed_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/seed_state.json",
+          "sha256": "e78d225085cf4aff7c721fe72245d14796cb3c39eea04e5b8c928d78a4eb898c"
+        },
+        "read_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/read_state.json",
+          "sha256": "e78d225085cf4aff7c721fe72245d14796cb3c39eea04e5b8c928d78a4eb898c"
+        },
+        "final_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/final_state.json",
+          "sha256": "368be41db0c5a39a8777828c3da6f99ba974122fc2367fceb67ee7e002d469dd"
+        },
+        "restart_state": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/restart_state.json",
+          "sha256": "368be41db0c5a39a8777828c3da6f99ba974122fc2367fceb67ee7e002d469dd"
+        },
+        "health": {
+          "path": "inventory/evidence/cognitive-rest-replay/lite/health.json",
+          "sha256": "a2d3b01d44ce67d7c305aeb67c23ec57375731fba9d8bc011a7ae2d532049c84"
+        }
+      }
+    },
+    "installed_tests": {
+      "junit": {
+        "path": "inventory/evidence/cognitive-rest-replay/junit.xml",
+        "sha256": "7ad57a0ce8efc4d2470935fee55a0cf50876dc43e9ffac5339388bb5ab9592e8"
+      },
+      "test_routes": {
+        "path": "inventory/evidence/cognitive-rest-replay/observed.json",
+        "sha256": "d0ede34604458c0611ade99139b140e01fa4ac5de93e54d53237d045fdf66bde"
+      }
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "scope": "Native Board impact evidence policy persisted and exercised on two installed editions.",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "coverage_bindings": [
+    "api_routes:community:PATCH:/api/v1/boards/{board_id}",
+    "api_routes:community:POST:/api/v1/cards/{card_id}/move",
+    "board_setting:impact_evidence_mode",
+    "gate_contract:impact_evidence"
+  ],
+  "editions": {
+    "baseline": {
+      "packages": {
+        "core": {
+          "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+          "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+          "wheel_checked_on_prior_run": true,
+          "prior_proof_sha256": "cae4c0bd64fe7e3483ebf28419afb6a501808b40679790582066ddb59779bb3e",
+          "installed_record_sha256": "2fcdd8fac7bfd37e0c2f66440bb9bc87ad8dc6f625fed31a8d105a6c2810a8ab",
+          "package_members": 948
+        },
+        "community": {
+          "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+          "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+          "wheel_checked_on_prior_run": true,
+          "prior_proof_sha256": "cae4c0bd64fe7e3483ebf28419afb6a501808b40679790582066ddb59779bb3e",
+          "installed_record_sha256": "7773d4083a6c601d3c5f3dec50985986d455a75701b92cddb60cb3b96c2ef460",
+          "package_members": 432
+        }
+      },
+      "fixture_seed": "Created natively, then seeded only execution status in the stopped isolated SQLite database.",
+      "fixture_ids": {
+        "boards": {
+          "edited": "44d7c63b-97d4-416d-a518-247f276176bb",
+          "control": "90e5882a-d33b-4f78-a907-4193d6b2357e"
+        },
+        "specs": {
+          "edited": "cae4348d-d27c-46f8-91e3-5fe0df5004b5",
+          "control": "2f1840d1-7425-457c-ad86-e597970b2bf5"
+        },
+        "cards": {
+          "required": "f3a8a322-b72b-579b-9c1a-7f34248af7ee",
+          "advisory": "029cf582-086d-53a7-943b-5e4556d37874",
+          "restored": "997cef12-1838-52b0-b567-af87fb7d53d5",
+          "off": "27f28364-d6ba-584d-bc6f-0e1d60725104"
+        }
+      },
+      "restarts": 2,
+      "observed_board_modes": {
+        "initial.required.read": "require",
+        "initial.control.read": "off",
+        "restart.required.read": "require",
+        "restart.control.read": "off",
+        "advisory.save.read": "advisory",
+        "restart.advisory.read": "advisory",
+        "restart.control_again.read": "off",
+        "restore.required.read": "require"
+      },
+      "advisory_audit": {
+        "required": 0,
+        "advisory": 1,
+        "restored": 0,
+        "off": 0
+      },
+      "cases": {
+        "required.missing": {
+          "http": 409,
+          "before_sha256": "6ba0b662932a9f2ec940740284f1756b6b4b103210860c975d6ab97cf8943f6a",
+          "after_sha256": "6ba0b662932a9f2ec940740284f1756b6b4b103210860c975d6ab97cf8943f6a",
+          "before": "in_progress",
+          "after": "in_progress",
+          "conclusions": 0,
+          "detail": {
+            "code": "impact_evidence_required",
+            "message": "This board requires declared impact evidence on the execution report before moving to Validation: include impact_evidence with at least one populated section (files, symbols, surfaces or tests).",
+            "remediation": "Select accumulated evidence with delivery_selection.reuse_impact=true or submit impact_evidence (schema_version=1): changed files (repo+path+change_kind), key symbols (name+kind+action+file), affected surfaces (kind+identifier) and authored tests. The block is a claim - the validator still diffs reality.",
+            "facts": {
+              "card_id": "f3a8a322-b72b-579b-9c1a-7f34248af7ee",
+              "impact_evidence_mode": "require",
+              "target_status": "validation"
+            }
+          }
+        },
+        "required.invalid": {
+          "http": 422,
+          "before_sha256": "6ba0b662932a9f2ec940740284f1756b6b4b103210860c975d6ab97cf8943f6a",
+          "after_sha256": "6ba0b662932a9f2ec940740284f1756b6b4b103210860c975d6ab97cf8943f6a",
+          "before": "in_progress",
+          "after": "in_progress",
+          "conclusions": 0,
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "impact_evidence",
+                "files",
+                0,
+                "path"
+              ],
+              "msg": "Value error, impact_evidence_path_invalid: '..' segments are not allowed",
+              "input": "../outside.py",
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        },
+        "required.admitted": {
+          "http": 200,
+          "before_sha256": "6ba0b662932a9f2ec940740284f1756b6b4b103210860c975d6ab97cf8943f6a",
+          "after_sha256": "eeb9c626b93e7042066b67890ed15e9bf2e26e6a45453f55921eb1727a6fbba8",
+          "before": "in_progress",
+          "after": "validation",
+          "conclusions": 1,
+          "stored_impact": {
+            "schema_version": 1,
+            "files": [
+              {
+                "repo": "community",
+                "path": "src/notes.py",
+                "change_kind": "modified",
+                "previous_path": null,
+                "note": null
+              }
+            ],
+            "symbols": [],
+            "surfaces": [],
+            "tests": [],
+            "evidence_refs": []
+          }
+        },
+        "off.admitted": {
+          "http": 200,
+          "before_sha256": "9ee64e2cde352da8a105d41e26cd0a29900287eff641ca5c4f6737d3f3473cae",
+          "after_sha256": "0a3246514b9fc0735149f29d31b191461bfac1957fc7eadd70aea77c4b555411",
+          "before": "in_progress",
+          "after": "validation",
+          "conclusions": 1,
+          "stored_impact": null
+        },
+        "advisory.admitted": {
+          "http": 200,
+          "before_sha256": "4efda165e7b637aa80acc0b7a8f2de954247785b47d7e5c8f8488d659e75ae63",
+          "after_sha256": "a4b6162ce02b45b0e095d0bd2c57e0087fd88e35cbaaba59dd99f56e7d1a5dda",
+          "before": "in_progress",
+          "after": "validation",
+          "conclusions": 1,
+          "stored_impact": null
+        },
+        "restored.missing": {
+          "http": 409,
+          "before_sha256": "90e517d7cff46365eb3553c6360da459cc8ef04d023d75658db209d306c4e599",
+          "after_sha256": "90e517d7cff46365eb3553c6360da459cc8ef04d023d75658db209d306c4e599",
+          "before": "in_progress",
+          "after": "in_progress",
+          "conclusions": 0,
+          "detail": {
+            "code": "impact_evidence_required",
+            "message": "This board requires declared impact evidence on the execution report before moving to Validation: include impact_evidence with at least one populated section (files, symbols, surfaces or tests).",
+            "remediation": "Select accumulated evidence with delivery_selection.reuse_impact=true or submit impact_evidence (schema_version=1): changed files (repo+path+change_kind), key symbols (name+kind+action+file), affected surfaces (kind+identifier) and authored tests. The block is a claim - the validator still diffs reality.",
+            "facts": {
+              "card_id": "997cef12-1838-52b0-b567-af87fb7d53d5",
+              "impact_evidence_mode": "require",
+              "target_status": "validation"
+            }
+          }
+        }
+      },
+      "local_capture_sha256": "1cdec12ef5c090f7ec075e36e789c676f6bd18300b7cb2f3ffec85065343289b"
+    },
+    "lite": {
+      "packages": {
+        "lite": {
+          "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+          "package_members": 1485
+        }
+      },
+      "fixture_seed": "Created natively, then seeded only execution status in the stopped isolated SQLite database.",
+      "fixture_ids": {
+        "boards": {
+          "edited": "fa49965b-6001-4a67-9158-92282f0b1716",
+          "control": "ae07c5a2-9e80-4514-bb5a-44adde75c891"
+        },
+        "specs": {
+          "edited": "351f0662-d2ed-4c58-bafe-6274c1205c75",
+          "control": "858142ff-5298-48ef-bf00-d712de71f82c"
+        },
+        "cards": {
+          "required": "77be13d0-ee86-59e9-90d7-472ae2a31e0e",
+          "advisory": "0313df49-60a4-537c-bf7f-ac2a2d1c4e34",
+          "restored": "cf749c80-1e1e-5a97-bb43-7bea396ff853",
+          "off": "5e6d1f2b-19f7-5193-b2f5-fb63790c88a3"
+        }
+      },
+      "restarts": 2,
+      "observed_board_modes": {
+        "initial.required.read": "require",
+        "initial.control.read": "off",
+        "restart.required.read": "require",
+        "restart.control.read": "off",
+        "advisory.save.read": "advisory",
+        "restart.advisory.read": "advisory",
+        "restart.control_again.read": "off",
+        "restore.required.read": "require"
+      },
+      "advisory_audit": {
+        "required": 0,
+        "advisory": 1,
+        "restored": 0,
+        "off": 0
+      },
+      "cases": {
+        "required.missing": {
+          "http": 409,
+          "before_sha256": "b21c91ea8d89834458a043164b458d2d70c9c6fc7c5c49967e9ae839a3804af3",
+          "after_sha256": "b21c91ea8d89834458a043164b458d2d70c9c6fc7c5c49967e9ae839a3804af3",
+          "before": "in_progress",
+          "after": "in_progress",
+          "conclusions": 0,
+          "detail": {
+            "code": "impact_evidence_required",
+            "message": "This board requires declared impact evidence on the execution report before moving to Validation: include impact_evidence with at least one populated section (files, symbols, surfaces or tests).",
+            "remediation": "Select accumulated evidence with delivery_selection.reuse_impact=true or submit impact_evidence (schema_version=1): changed files (repo+path+change_kind), key symbols (name+kind+action+file), affected surfaces (kind+identifier) and authored tests. The block is a claim - the validator still diffs reality.",
+            "facts": {
+              "card_id": "77be13d0-ee86-59e9-90d7-472ae2a31e0e",
+              "impact_evidence_mode": "require",
+              "target_status": "validation"
+            }
+          }
+        },
+        "required.invalid": {
+          "http": 422,
+          "before_sha256": "b21c91ea8d89834458a043164b458d2d70c9c6fc7c5c49967e9ae839a3804af3",
+          "after_sha256": "b21c91ea8d89834458a043164b458d2d70c9c6fc7c5c49967e9ae839a3804af3",
+          "before": "in_progress",
+          "after": "in_progress",
+          "conclusions": 0,
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "impact_evidence",
+                "files",
+                0,
+                "path"
+              ],
+              "msg": "Value error, impact_evidence_path_invalid: '..' segments are not allowed",
+              "input": "../outside.py",
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        },
+        "required.admitted": {
+          "http": 200,
+          "before_sha256": "b21c91ea8d89834458a043164b458d2d70c9c6fc7c5c49967e9ae839a3804af3",
+          "after_sha256": "4cf22d765f5934a25495ecc0394e953168a8949add6de7501d55e9b1860ed82c",
+          "before": "in_progress",
+          "after": "validation",
+          "conclusions": 1,
+          "stored_impact": {
+            "schema_version": 1,
+            "files": [
+              {
+                "repo": "community",
+                "path": "src/notes.py",
+                "change_kind": "modified",
+                "previous_path": null,
+                "note": null
+              }
+            ],
+            "symbols": [],
+            "surfaces": [],
+            "tests": [],
+            "evidence_refs": []
+          }
+        },
+        "off.admitted": {
+          "http": 200,
+          "before_sha256": "74e39470bfbf1db6444e8a0f80f151d6c1744b8d43c2bebd9823d43376341650",
+          "after_sha256": "f3bc910038bef988b82c9c8454560aab6bdb8905acb500d124eeadf5d326db38",
+          "before": "in_progress",
+          "after": "validation",
+          "conclusions": 1,
+          "stored_impact": null
+        },
+        "advisory.admitted": {
+          "http": 200,
+          "before_sha256": "c0e2e08aca607344f5e224cce3b360ef527e672afeb8f4fd90e8133a34249106",
+          "after_sha256": "0e380da8e84b916a9a677b30175c8b1e4d4df75d6f6dc7dbe7e32c70b0882ab6",
+          "before": "in_progress",
+          "after": "validation",
+          "conclusions": 1,
+          "stored_impact": null
+        },
+        "restored.missing": {
+          "http": 409,
+          "before_sha256": "221f51f35c130bdd3956de672ba352cb47a613995144bb64780c6232d9ca74c5",
+          "after_sha256": "221f51f35c130bdd3956de672ba352cb47a613995144bb64780c6232d9ca74c5",
+          "before": "in_progress",
+          "after": "in_progress",
+          "conclusions": 0,
+          "detail": {
+            "code": "impact_evidence_required",
+            "message": "This board requires declared impact evidence on the execution report before moving to Validation: include impact_evidence with at least one populated section (files, symbols, surfaces or tests).",
+            "remediation": "Select accumulated evidence with delivery_selection.reuse_impact=true or submit impact_evidence (schema_version=1): changed files (repo+path+change_kind), key symbols (name+kind+action+file), affected surfaces (kind+identifier) and authored tests. The block is a claim - the validator still diffs reality.",
+            "facts": {
+              "card_id": "cf749c80-1e1e-5a97-bb43-7bea396ff853",
+              "impact_evidence_mode": "require",
+              "target_status": "validation"
+            }
+          }
+        }
+      },
+      "local_capture_sha256": "263eb4e9eaeaf31c1c5618a6299eee7d04badf26ec6e2ec726a8d2f729787c50"
+    }
+  }
+}

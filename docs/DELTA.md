@@ -11,6 +11,10 @@ The baseline is the two pinned upstream 0.4.3 tags in
 | REST | Registered routes, request/response schemas and frontend references | [api_routes.csv](../inventory/api_routes.csv) and [baseline-openapi.json](../inventory/baseline-openapi.json). |
 | Board policy | Typed settings and gate decision contracts | [GATE_MATRIX.csv](../GATE_MATRIX.csv) and source references. |
 
+The A04 file index records each changed path, its tagged and current Git
+blobs, the change authority and the corresponding scope reviews.
+[File-level before-and-after index](../inventory/a04-file-review-index.csv).
+
 Commit `4fa92deaab6a26c95fd3f823a4c8dd4f2720eed1` imports the full Core Git
 history and copies its tree under `upstream/core`. All 5,338 input blobs
 matched at the transplant commit, including Git file modes. See
@@ -51,6 +55,11 @@ separately installed Community and Core distributions. The image keeps
 the existing health, log, scan, attestation and signature gates under the
 Lite image name. The installed paired-runtime matrix is tracked separately
 in the [acceptance report](../ACCEPTANCE_REPORT.md).
+
+The unified lock retains the tagged runtime versions, platform markers and
+distribution hashes. It adds MiniRacer for Mermaid. The required container
+smoke uses explicit Bash so the summary pipeline propagates the test exit
+status. [Offline exports and shell replay](../inventory/r5-release-config-verification.json).
 
 The installed Global Discovery recovery suite uses one Lite wheel and an
 explicit Grafx artifact. It verifies the installation against the release
@@ -272,6 +281,13 @@ regression Test Card. For direct links, completion requires a conforming pass
 recorded after Bug creation. These paths keep the underlying configuration,
 scope checks and existing Test Card flows.
 
+The Lite progress guide used to place every pending item's action before
+its available transitions. In a Test Card with waived coverage, the
+three-action limit could hide an admitted Done edge. The guide now places
+`transition:done` first when the native preview and the current scope
+allow it. Scenario results, their blocking flags and both transport
+decisions are still evaluated by the existing policy.
+
 ## Transition gate diagnostics
 
 The Card move route uses the native Code Traceability error envelope on
@@ -302,6 +318,14 @@ The disabled In Progress action in the Spec modal describes the reason
 returned by the service. When the service reports blocked dependencies, the
 existing link still opens the Dependencies tab.
 [Installed gate and restart verification](../inventory/r5-gate-policy-verification.json).
+
+Typed Board Settings edits preserve the stored qualitative threshold for
+Spec evaluation. Flow Health saves and restores preserve that threshold
+under the existing policy revision check. In SQLite, equivalent JSON
+formatting is accepted. The write fence still checks that the stored
+settings have not changed since the comparison.
+[Installed threshold persistence evidence](../inventory/r5-legacy-qualitative-threshold-verification.json).
+[Installed compact settings evidence](../inventory/r5-compact-board-settings-verification.json).
 
 ## Guideline board association
 
@@ -553,11 +577,23 @@ propagates eligible resources, verifies the current Spec version and
 uses the native scenario and mockup collection fences. The saved Spec,
 validation summary and replay receipt share the write transaction.
 
+Spec creation and bulk updates return HTTP 409 with
+`test_scenario_identity_conflict` when a test scenario ID is duplicated
+within a Board. `pulse_spec_save` returns a non-retryable `CONFLICT` with
+the same reason. A corrected MCP submission can reuse its request ID.
+[Installed scenario identity verification](../inventory/r5-spec-scenario-identity-conflict-verification.json).
+
 `pulse_card_save` uses native Card authoring, traceability links and
 optional Knowledge selection. It can replace a Card's prerequisites in
 the same transaction as its content. A `precedes` edge between Cards
 uses the same native add and remove commands. Native changes to the
 dependency graph advance the dependent Card's revision for both tools.
+
+`pulse_card_save` and `pulse_relation_save` retain the native Test Card
+scenario-limit facts and remediation in the Lite error envelope. Both
+callers resolve the current Board limit through the native Card service
+and reject the write before persisting either side of the link.
+[Scenario limit evidence](../inventory/r5-scenario-limit-board-verification.json).
 
 `pulse_relation_save` checks the Board and actor's existing request IDs
 across the native Spec dependency ledger and the Lite relation receipts.
@@ -745,6 +781,19 @@ direct writes on the source entities. The Card copy operations use the native
 propagation rules, with the copied diagram payload available through REST.
 [Transport evidence](../inventory/r5-architecture-resource-transport.json).
 
+### Layout of the imported canvas
+
+The tagged `ArchitectureTab.tsx` always allocated 260 px and 320 px to the
+side panels. In a 390 px viewport the Spec dialog clipped the fullscreen
+button. The Lite workspace uses one column below 640 px of available width,
+two below 940 px, and the original three columns at wider sizes.
+
+The legacy fullscreen wrapper in `ArchitectureDiagramEditor.tsx` inherited
+the embedded canvas dimensions. The fullscreen layout now sizes it from
+the existing 16 px insets. The native Excalidraw import returned the same
+payload in each installation and remained stable through the browser read.
+[Tagged and installed verification](../inventory/r5-architecture-legacy-pair-verification.json).
+
 ## Design System editor
 
 `DesignSystemPanel.tsx` displays a mixed payload as editable structured JSON.
@@ -862,3 +911,230 @@ deadline. Global search resolves the credential's assigned Boards and selects
 the requested layer. The Cypher route reuses the original read-only handler's
 query bounds, result projection and hit accounting.
 [Native query field parity](../inventory/r5-kg-native-query-field-parity.json).
+
+## Spec planning resource diagnostics
+
+The planning projection in REST validation cycles and `pulse_next` uses the
+existing `state`, `mode`, `applicable`, `native_result` and `reason_codes` fields.
+Architecture now reports `architecture_not_required_by_board_policy` when
+Board settings disable that check. A saved Architecture N/A mark resolves
+to `ready`, `blocking`, `applicable=false`, `not_applicable`, with the reason
+`architecture_marked_not_applicable`. The native Resource Gate supplies the
+effective resource state. This projection runs after the existing read checks.
+
+Resource allocation returns `resource_task_coverage_disabled_by_board_policy`
+or `spec_validation_disabled_by_board_policy`, according to the effective
+Board setting. The validation panel renders both reasons alongside Off and
+labels a native inapplicable Policy Compliance result as Not applicable.
+[Installed verification](../inventory/r5-spec-planning-resource-status-verification.json).
+
+## Bug regression settings
+
+Board Config exposes the saved regression flag and minimum Bug severity.
+Each edit sends only `require_test_task_for_bug` or
+`bug_test_gate_min_severity` through the existing Board patch. With the
+gate off, the selected threshold remains visible and becomes editable again
+when the operator enables the gate. Global Default stages the two fields
+in its existing draft and saves them in an immutable template version.
+
+The controls use the native defaults of enabled and Minor. The native
+predicate applies the selected severity and above to Bug execution advances.
+Eligible direct scenarios and linked Test Cards supply regression coverage.
+[Installed verification](../inventory/r5-bug-regression-settings-ui-verification.json).
+
+## Guided Help while editing Board Settings
+
+The app shares the Board dialog's open state with Guided Help. While
+the Board dialog is active, the current popover is hidden and its anchor
+tracking pauses. The provider resumes the same step when the operator
+closes the dialog. The resumed popover leaves keyboard focus on the
+control that opened Board Settings. Contextual Help keeps its own
+surface when it opens from Board Settings.
+[Installed browser verification](../inventory/r5-board-tour-pause-verification.json).
+
+## Spec coverage exception precedence
+
+The Spec validation summary counts a coverage exception when a planning
+component reports the Spec as the source of the effective bypass. A
+Board-wide bypass takes priority. When the operator clears it, the saved
+Spec exception applies again. Acceptance criteria and Test planning share
+one exception. The same count feeds the existing validation cycle projection.
+[Installed verification](../inventory/r5-planning-exception-precedence-verification.json).
+
+## Spec validation cycle for local MCP credentials
+
+The fixed local Board grant includes the native Guideline assessment and
+waiver read permissions. A Board-assigned agent can read Policy Compliance
+and the effective exception count through `pulse_next` with
+`validation_cycle.include_planning`. The existing Board membership check
+also applies to an agent's subsequent requests after its grant is revoked.
+The native projections retain per-component visibility checks for limited
+actors.
+[Installed verification](../inventory/r5-mcp-planning-board-read-verification.json).
+
+## Knowledge Graph agent guidance
+
+The Knowledge Graph Help topic listed the Core tool names for query,
+consolidation and the cognitive ledger. It now points to callable Lite MCP
+tools for canonical knowledge and proposals, and to the retained REST
+operations for native graph queries, consolidation, ledger status and health.
+
+The Global Discovery result panel now names the REST search route and
+identifies canonical knowledge search as the MCP option. Saved query results
+still include the application operation identity and parameters. The
+discovery catalog, request data, result rows, graph type filters and
+drill-down keep their existing contracts.
+
+[MCP guidance verification](../inventory/r5-knowledge-mcp-guidance-verification.json).
+
+## Decision review and Delivery evidence error remediation
+
+`src/pulse_lite/api/code_traceability.py` returns a scoped REST `GET` action
+for Decision review and Delivery evidence errors, including idempotency
+conflicts. The action uses the existing Board and Spec read route. The error
+keeps its HTTP status, code, message and domain details. Clients can follow
+`remediation.method` and `remediation.path` to read the current state before
+retrying. Failed writes retain the existing rollback behavior.
+
+Card and Spec completion refusals use the same scoped REST recovery. A
+Delivery gate refusal points to `delivery-evidence?view=readiness`, with a
+Card filter when the assessment applies to a Card. Other atomic report
+gates point to the existing Card detail read and retain the native gate
+details. The native Core error and readiness assessment are shared with
+the original transport. The Lite REST adapter supplies the recovery URL.
+
+Readiness query errors now provide a `GET` action on the corresponding
+Delivery read. The action keeps the Board, Spec, valid filters and page
+size. It starts a fresh page without the expired cursor, snapshot or
+snapshot-bound issue reference. A requeue conflict points to the current
+persisted projection so the caller can inspect it before deciding whether
+to requeue again. HTTP status, cache policy and native diagnostics keep
+their existing contract.
+
+## Card resume follow-up actions
+
+The REST representation of `delivery-evidence?view=resume` supplies scoped
+`GET` paths for active implementation targets, linked Test Card ledgers, the
+current Card ledger and progress, and the Spec rollup. Its gate action calls
+`pulse_read` with the existing Card context profile.
+
+The adapter reuses the native 128 KiB response budget after it assembles the
+public actions. Progress pages retain every item and their original cursor.
+The Core catalog continues to use its native follow-up representation.
+
+## REST readiness diagnostic actions
+
+Readiness summaries and issue details retain the native action IDs, order,
+states, dependencies, permissions and known inputs. The Lite REST
+representation maps Decision review, lifecycle inspection and evaluation
+recovery to existing `GET` routes. It maps evidence association to the
+existing Card-scoped `POST` route with `arguments.evidence` as the body.
+Forbidden, unavailable or incompletely scoped actions carry no route.
+
+The Core paginator measures the rendered REST envelope before choosing the
+page and cursor. Native clients retain the original renderer. The UI shows
+the same REST method, path and body reference in its existing action details
+and diagnostic text. The displayed actions do not submit requests.
+
+## Structured Spec disclosures
+
+The existing Integration, Observability, Business Rule, Contract, Decision
+and Test Scenario headers use native buttons with a visible keyboard focus
+outline and an expanded state. Tab reaches the disclosure before the
+separate authoring actions. Enter and Space toggle the details. Readiness
+navigation uses the same reference and disclosure selectors to expand the
+exact row.
+
+## Discovery activity and saved versions
+
+Activity entries with a diff and saved versions in Ideation and Refinement
+use native disclosure buttons. Tab reaches each control with visible focus.
+Enter and Space open or close its details, with an expanded state exposed
+to assistive technology. Entries without changes remain static.
+
+Activity headings in Ideation, Refinement, Spec and Card wrap their labels,
+summaries and metadata within the panel. Wide panels keep them on the same
+row when they fit. Narrow panels put the summary and metadata below the
+action label.
+
+## Shared MCP input definitions
+
+The Project, Resource, Requirement and Card save contracts now reference
+shared definitions within their own JSON Schema documents. Each document
+still resolves locally. Expanding the new references yields the previous
+schema, including required fields, defaults, descriptions and edit
+constraints.
+
+## Policy Compliance in Review
+
+Refinement freezes its effective guideline bindings when Draft first enters
+Review, using the existing edition-scoped lifecycle record. Refinement and
+Spec accept semantic guideline assessments in Review with the original
+subject, edition, version and binding fences. Both retain assessment
+admission in Approved.
+
+The Refinement source compatibility resolver recognizes the exact
+Draft-to-Review projection audit written by that admission. The existing
+adjacent-version and equal-content digest checks still determine whether
+an attestation applies to the reviewed version.
+
+## Checklist diagnostics on Spec transitions
+
+Lite MCP keeps the native Checklist cause, enforcement mode and stale
+reasons when a Spec move or validation submission is refused. The error
+includes the public `pulse_next` arguments for reading the affected Spec's
+validation cycle.
+
+## Spec Validation receipt read access
+
+Native recovery and exact Lite retries share one read-authorization rule
+for saved Spec Validation receipts. A conclusion that includes decomposition
+IDs requires current evaluation read access. A validation-only receipt
+requires current Spec and validation read access.
+
+## Spec cancellation modal ownership
+
+SpecModal suspends its modal announcement while the existing cancellation
+dialog is open. The parent resumes its modal state when the user dismisses
+the child. The original cancellation request, required justification,
+layout and status rules are preserved.
+[Spec cancellation keyboard verification](../inventory/r5-spec-cancellation-keyboard-verification.json).
+
+### New Story field labels
+
+A62 and K01 cover the association between visible labels and their inputs
+in the original Story dialog. The three required controls expose their
+required state. The shared Topic and Status selectors keep distinct IDs
+within each dialog, and Status references the existing conversion
+explanation. The layout and save payload use the original controls.
+
+### Agent submission and policy guidance
+
+`SubmissionGuideDialog.tsx` previously gave Refinement and Task operators
+copyable instructions for the upstream MCP catalog and its formal receipt
+workflow. M02, M13, R03 and R08 authorize the guidance to use published
+Lite resources and the 19-tool catalog. The same dialog and contextual
+launchers now copy Board-scoped reads and point to the applicable native
+REST evidence paths and Lite progress operation. `HelpPanel.tsx` directs
+Policy Governance readers to the published Project Resources guide and
+local OpenAPI.
+[Installed agent guidance evidence](../inventory/r5-installed-agent-guidance.json).
+
+### Optional target receipt authentication
+
+Under M14, the native resolution and execution receipt handlers use
+the local key provider and Board assignment check already used by
+Code Evidence. They previously received an operator principal, which
+the existing agent admission check refused. Their request schemas,
+revision checks and persistent audit events use the original Core
+contracts. The ordinary Lite progress workflow keeps receipts optional.
+[Installed REST evidence](../inventory/r5-target-receipt-rest-admission.json).
+
+### Agent guide clipboard feedback
+
+The Submission guide confirms a copy after the browser accepts it. If
+clipboard access is denied or unavailable, the guide provides the same
+workflow in a read-only field and announces the failure. Keyboard focus
+stays on Copy and can move to the field to select the text. Both variants
+use the Board-scoped workflow already defined under M02.
+[Installed clipboard evidence](../inventory/r5-guide-clipboard-verification.json).

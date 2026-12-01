@@ -1,0 +1,162 @@
+{
+  "scope": "Native scope assignments for the four tagged Code Traceability phases. Compare the installed phase selectors and run the native evaluator suite on the final Lite wheel.",
+  "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "lite_product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "normalized_gate_contracts_with_scope": 63,
+  "phase_scopes": {
+    "gate_contract:code_traceability_refinement_evidence": {
+      "revision_fallback": "if subject_version is None and subject_type is CodeTraceabilitySubjectType.CARD:\n        subject_version = getattr(subject, \"version\", None)",
+      "selectors": {
+        "board_id": "getattr(subject, \"board_id\", None)",
+        "settings": "resolve_code_traceability_settings(\n        getattr(board, \"settings\", None) if board is not None else None\n    )",
+        "subject_id": "getattr(subject, \"id\", None)",
+        "subject_version": "getattr(subject, version_field, None)",
+        "version_field": "\"policy_version\"\n        if subject_type is CodeTraceabilitySubjectType.CARD\n        else \"version\""
+      },
+      "source": "core:src/okto_pulse/core/services/main.py:462",
+      "subject_type": "refinement"
+    },
+    "gate_contract:code_traceability_spec_evidence_disposition": {
+      "revision_fallback": "if subject_version is None and subject_type is CodeTraceabilitySubjectType.CARD:\n        subject_version = getattr(subject, \"version\", None)",
+      "selectors": {
+        "board_id": "getattr(subject, \"board_id\", None)",
+        "settings": "resolve_code_traceability_settings(\n        getattr(board, \"settings\", None) if board is not None else None\n    )",
+        "subject_id": "getattr(subject, \"id\", None)",
+        "subject_version": "getattr(subject, version_field, None)",
+        "version_field": "\"policy_version\"\n        if subject_type is CodeTraceabilitySubjectType.CARD\n        else \"version\""
+      },
+      "source": "core:src/okto_pulse/core/services/main.py:462",
+      "subject_type": "spec"
+    },
+    "gate_contract:code_traceability_card_target": {
+      "revision_fallback": "if subject_version is None and subject_type is CodeTraceabilitySubjectType.CARD:\n        subject_version = getattr(subject, \"version\", None)",
+      "selectors": {
+        "board_id": "getattr(subject, \"board_id\", None)",
+        "settings": "resolve_code_traceability_settings(\n        getattr(board, \"settings\", None) if board is not None else None\n    )",
+        "subject_id": "getattr(subject, \"id\", None)",
+        "subject_version": "getattr(subject, version_field, None)",
+        "version_field": "\"policy_version\"\n        if subject_type is CodeTraceabilitySubjectType.CARD\n        else \"version\""
+      },
+      "source": "core:src/okto_pulse/core/services/main.py:462",
+      "subject_type": "card"
+    },
+    "gate_contract:code_traceability_card_execution": {
+      "revision_fallback": "if subject_version is None and subject_type is CodeTraceabilitySubjectType.CARD:\n        subject_version = getattr(subject, \"version\", None)",
+      "selectors": {
+        "board_id": "getattr(subject, \"board_id\", None)",
+        "settings": "resolve_code_traceability_settings(\n        getattr(board, \"settings\", None) if board is not None else None\n    )",
+        "subject_id": "getattr(subject, \"id\", None)",
+        "subject_version": "getattr(subject, version_field, None)",
+        "version_field": "\"policy_version\"\n        if subject_type is CodeTraceabilitySubjectType.CARD\n        else \"version\""
+      },
+      "source": "core:src/okto_pulse/core/services/main.py:462",
+      "subject_type": "card"
+    }
+  },
+  "evaluated_status_pairs_per_edition": {
+    "refinement": 25,
+    "spec": 49,
+    "card": 64
+  },
+  "selector_changes": [
+    {
+      "subject": "refinement",
+      "from": "review",
+      "to": "done",
+      "baseline": [],
+      "lite": [
+        "refinement_evidence"
+      ]
+    },
+    {
+      "subject": "spec",
+      "from": "review",
+      "to": "in_progress",
+      "baseline": [],
+      "lite": [
+        "spec_evidence_disposition"
+      ]
+    }
+  ],
+  "selector_sources": {
+    "baseline": {
+      "selector": "4518ef7497f5d6fc06c8a41d7aa42ae9b379533fc9a9f0ab33268c4788ba53d0",
+      "enums": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e",
+      "service": "9e3714ffcb8e7a380146c69b0542378193cbfc95be6484d2573b2d9bce6dd43d"
+    },
+    "lite": {
+      "selector": "c94303336351343a8d238ff266b670205be64c90879c01c6feae0b9abf680f7d",
+      "enums": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e",
+      "service": "74a9f5267853afd17941b033a933fd714cb7af9013833057b2dd70f75f1392a6"
+    }
+  },
+  "selector_artifacts": {
+    "baseline": {
+      "path": "inventory/evidence/final-code-traceability-scopes/selector-baseline.json",
+      "sha256": "1e8070cbd6378a9e2eda5dab9c0bdf8b7253a2b035e62e40555b834cd38d239e"
+    },
+    "lite": {
+      "path": "inventory/evidence/final-code-traceability-scopes/selector-lite.json",
+      "sha256": "7dae964f82c285dbb0d12bb31ed125c7ae9a2c0e160c6411b10aa9865bf47f8c"
+    }
+  },
+  "selector_runner": {
+    "path": "inventory/evidence/final-code-traceability-scopes/phase-selector.py",
+    "sha256": "b06673c12380fe8396c4a33d9fbf2183beabb88cfa7ab56e8aa70186d738b4c5"
+  },
+  "installed": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "installed_member_count": 1489
+  },
+  "test_cases": [
+    "test_ac03_dirty_w2_with_same_revision_outdates_w1_resolution_and_evidence",
+    "test_ac10_dependency_refreshes_b_after_a_advances_the_source_head",
+    "test_card_execution_requires_current_agent_result_receipt",
+    "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
+    "test_card_traceability_phase_rejects_started_destination_but_reads_legacy_source",
+    "test_code_evidence_coverage_skip_resolves_board_then_spec",
+    "test_done_card_can_reopen_to_repair_target_coverage",
+    "test_native_metadata_only_receipt_requires_applicable_materiality",
+    "test_projection_profiles_have_distinct_content_and_budgets",
+    "test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt",
+    "test_spec_code_evidence_coverage_is_deterministic_and_skippable",
+    "test_spec_code_evidence_skip_does_not_mask_incomplete_projection",
+    "test_spec_code_evidence_skip_does_not_mask_read_adapter_failure",
+    "test_spec_inheritance_includes_prior_active_evidence_from_snapshot",
+    "test_traceability_report_summary_is_core_owned_and_deduplicated",
+    "test_transition_projection_defaults_to_non_blocking_advisory",
+    "test_transition_runtime_surfaces_advisory_when_adapter_is_unavailable"
+  ],
+  "passed": 17,
+  "runner": {
+    "path": "inventory/evidence/final-code-traceability-scopes/installed.py",
+    "sha256": "0ac01dffa9eeb9f31c5606dbaa00493fedb2a5898b451c3552bbc99111c2588f"
+  },
+  "artifacts": {
+    "pytest.log": {
+      "path": "inventory/evidence/final-code-traceability-scopes/pytest.log",
+      "sha256": "77d21792954ca8d7daff0510a27096574597a9ed8fcc211a1f494ceddd58b387"
+    },
+    "junit.xml": {
+      "path": "inventory/evidence/final-code-traceability-scopes/junit.xml",
+      "sha256": "09dbbbf7bfa182421810a5c7bc3d01c8273834dc625b4d2ca3340ca4eccaf26d"
+    },
+    "exit.txt": {
+      "path": "inventory/evidence/final-code-traceability-scopes/exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "installation.json": {
+      "path": "inventory/evidence/final-code-traceability-scopes/installation.json",
+      "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+    },
+    "selection.json": {
+      "path": "inventory/evidence/final-code-traceability-scopes/selection.json",
+      "sha256": "0c8036e35a0d1b93fb6448c52026ca62115c419f542b83b597411c76931bab3c"
+    }
+  }
+}

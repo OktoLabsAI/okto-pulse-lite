@@ -263,6 +263,12 @@ Card revisions, whether the link changed and the linked Card IDs. Child
 links also return native saturation. Functional Requirement coverage
 continues to derive from linked Business Rules. Use the original request
 ID and body to retry the write.
+
+When a Test Card creation, edit or link exceeds the Board's scenario limit,
+`pulse_card_save` and `pulse_relation_save` return `POLICY_BLOCKED` with
+`max_scenarios_per_card_exceeded` in `error.details.reason`. The details
+carry `facts.provided_count`, `facts.max_scenarios_per_card` and the native
+remediation. The rejected request leaves both sides of the link intact.
 [Legacy field mappings and transport checks](inventory/r5-task-link-transport-parity.json).
 
 ## Knowledge search
@@ -357,6 +363,9 @@ previews, effective board policy, versioned guide references and paginated
 pending items. Implementation and validation use separate denominators.
 A Spec counts a shared scenario once. A Card counts the scenarios linked to
 it and the criteria it owns. A zero denominator returns `unknown`.
+The guide recommends up to three distinct next actions. When the native
+preview and current scope allow Done, `transition:done` comes first.
+Advisory work stays visible in the pending list.
 
 To report progress, pass the Card guide's `revision` as `expected_revision`
 and its `spec_revision` as `expected_spec_revision`. A scenario patch also

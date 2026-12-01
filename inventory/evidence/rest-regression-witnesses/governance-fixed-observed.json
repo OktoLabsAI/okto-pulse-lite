@@ -1,0 +1,44 @@
+{
+  "group": "governance-fixed",
+  "selectors": [
+    "tests/test_guideline_transport.py::test_guideline_rest_and_lite_share_exact_pinned_revisions",
+    "tests/test_lite_guideline_migration.py::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_guideline_transport::test_guideline_rest_and_lite_share_exact_pinned_revisions": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/guidelines",
+        "status": 201,
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+        "status": 201,
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/guidelines",
+        "status": 201,
+        "requests": 1
+      }
+    ],
+    "test_lite_guideline_migration::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/policy-waivers",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+        "status": 200,
+        "requests": 1
+      }
+    ]
+  }
+}

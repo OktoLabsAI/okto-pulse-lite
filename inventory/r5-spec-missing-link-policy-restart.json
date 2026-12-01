@@ -1,0 +1,163 @@
+{
+  "input_commit": "527d6f555267995311af3cc040f9a7663444a18d",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K15",
+    "A1-07",
+    "A16"
+  ],
+  "scope": "Current Spec closeout with an unresolved legacy Decision reference under persisted Board policy.",
+  "gate_ids": [
+    "board_setting:missing_link_gate",
+    "gate_contract:missing_link_gate"
+  ],
+  "original_stores_used": false,
+  "fixture": "Native REST creates Boards and Specs, marks unrelated resources not applicable, and keeps the independent delivery evidence gate advisory. Disposable SQLite receives the in-progress Spec and unresolved Decision reference, then the installed semantic authority adapter seals the fixture. Public REST drives the Board edits, transition preview, move and diagnostic readback.",
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/guide-clipboard-ef75b4b6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f"
+  },
+  "outcomes": {
+    "before": {
+      "edited.decision": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "in_progress",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      },
+      "control.decision": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "in_progress",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      }
+    },
+    "after_restart": {
+      "edited.decision": {
+        "preview_blocked": false,
+        "reason": null,
+        "move_http": 200,
+        "status": "done",
+        "status_history": 1,
+        "mode": "advisory",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      },
+      "control.decision": {
+        "preview_blocked": true,
+        "reason": "missing_links_open",
+        "move_http": 409,
+        "status": "in_progress",
+        "status_history": 0,
+        "mode": "blocking",
+        "authority": "relational_source",
+        "findings": 1,
+        "source_ref_preserved": true
+      }
+    },
+    "restored": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "in_progress",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "settings": {
+      "initial": "blocking",
+      "edited_after_restart": "advisory",
+      "control_after_restart": "blocking",
+      "restored": "blocking",
+      "unrelated_preserved": true
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/spec-missing-link-policy-replay/historical/replay.py",
+      "sha256": "d94eb45799338dc6786967f51fdc54c55b07d5a0f31df98824f9d36628bca71f"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged-result.json",
+        "sha256": "9d131a65cc2d8859b9cd3e03c2ef8913f2a35bad6848b45d51d3386d22e683b8"
+      },
+      "http": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged-http.json",
+        "sha256": "96e7413645774607fa41b178ea34564da48ebd34441d772b61b1971aa04ccbd7"
+      },
+      "log": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged.stdout",
+        "sha256": "7f06eb619de5f7a261f441d7fd415577f7559842949b01a62a3d4f4b0dfaf27b"
+      },
+      "terminal": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite-result.json",
+        "sha256": "afc63492bcb2dfb4179755c727fd60e400a450ed92d9639a3e227c8ce3f074e8"
+      },
+      "http": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite-http.json",
+        "sha256": "4459a510ef16a1a1756f5d52184eb3a5d00c286f706a341ce5e988b0011e108e"
+      },
+      "log": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite.stdout",
+        "sha256": "7f06eb619de5f7a261f441d7fd415577f7559842949b01a62a3d4f4b0dfaf27b"
+      },
+      "terminal": {
+        "path": "inventory/evidence/spec-missing-link-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/spec-missing-link-policy-replay/local/replay.py",
+      "sha256": "276febdc16315be8ef199508f068c9e09733570c7760b20928faa3e989124d3d"
+    }
+  ]
+}

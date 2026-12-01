@@ -3263,6 +3263,9 @@ export interface BoardSettings {
   skip_decisions_coverage_global: boolean;
   skip_cognitive_consolidation?: boolean;
   bug_learning_closeout?: 'advisory' | 'blocking';
+  /** Stored regression-coverage policy for Bugs, including eligible direct scenarios. */
+  require_test_task_for_bug?: boolean;
+  bug_test_gate_min_severity?: string;
   missing_link_gate?: 'advisory' | 'blocking';
   kg_query_timeout_ms?: number;
   allow_agent_self_answering?: boolean;

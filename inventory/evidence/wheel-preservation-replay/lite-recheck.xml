@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="108" failures="0" errors="0" time="42.6027658">
+    <testsuite name="src/services/policy-governance-api.test.ts" timestamp="2026-11-30T10:59:08.653Z" hostname="Alienware_m15" tests="8" failures="0" errors="0" skipped="0" time="0.0390871">
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; keeps keyset cursors opaque and binds them to projection and filters" time="0.0129832">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; covers semantic revision, preview, and adoption with exact binding fences" time="0.0062925">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; round-trips the v3 semantic export/import envelope without stripping null authority" time="0.0035217">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; uses the semantic assessment, finding, waiver, and human skip routes exactly" time="0.0073453">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; preserves the canonical structured error and remediation fields" time="0.0019714">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; preserves canonical remediation through the SaaS BFF envelope" time="0.0009594">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="policy-governance-api &gt; rejects invalid limits locally without decoding or sending a cursor" time="0.0022332">
+        </testcase>
+        <testcase classname="src/services/policy-governance-api.test.ts" name="closed policy UI state &gt; keeps controls disabled until both data and authority are ready" time="0.0006753">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/__tests__/PaginatedEntityPanels.test.tsx" timestamp="2026-11-30T10:59:08.658Z" hostname="Alienware_m15" tests="11" failures="0" errors="0" skipped="0" time="1.4522559">
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; archives/restores the ideation tree with archived=false and no Sprint count" time="0.1972863">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; archives/restores the ideation tree with archived=true and no Sprint count" time="0.0888218">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; archives/restores the refinement tree with archived=false and no Sprint count" time="0.0572737">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; archives/restores the refinement tree with archived=true and no Sprint count" time="0.0550003">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; archives/restores the spec tree with archived=false and no Sprint count" time="0.0582701">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; archives/restores the spec tree with archived=true and no Sprint count" time="0.0503786">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; sends ideation search and derivation filters to the server one interaction at a time" time="0.3789914">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; does not carry an ideation page into another board" time="0.0368176">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; never falls back to legacy scope ambiguity when Quality is omitted" time="0.0497195">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; uses the board-wide refinement endpoint and debounces server search" time="0.3527763">
+        </testcase>
+        <testcase classname="src/components/__tests__/PaginatedEntityPanels.test.tsx" name="paginated entity panels &gt; renders open Q&amp;A badges and omits zero counts in all non-Kanban board lists" time="0.1211518">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" timestamp="2026-11-30T10:59:08.662Z" hostname="Alienware_m15" tests="16" failures="0" errors="0" skipped="0" time="1.5500253">
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; renders diagram elements on the visual canvas" time="0.2010842">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; uses semantic dark-mode tokens for AWS elements with light legacy fills" time="0.2849953">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; renders Mermaid in a sandboxed frame and surfaces a preview error" time="0.1256747">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps non-Excalidraw raw payload edits in the original format" time="0.2709481">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; moves visual elements with pointer drag" time="0.0363206">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps all four canvas margins for coordinates -1200 without rewriting data" time="0.0254571">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps all four canvas margins for coordinates 0 without rewriting data" time="0.0220846">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps all four canvas margins for coordinates 2400 without rewriting data" time="0.0216771">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; allows dragging through zero into negative world coordinates" time="0.0223819">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; does not render diagram type tools or a connect toolbar action" time="0.018282">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; shows edge settings only for selected edges" time="0.1589252">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; clears canvas selection when the empty canvas is clicked" time="0.0664055">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; uses interface direction to render connection arrow heads" time="0.0338135">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; creates connections using explicit node border anchors" time="0.0325947">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; deletes the selected element with the delete key" time="0.0249554">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; opens detail modals for entities and connections with double click" time="0.1976318">
+            <system-err>
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/architecture/__tests__/ArchitectureTab.test.tsx" timestamp="2026-11-30T10:59:08.671Z" hostname="Alienware_m15" tests="31" failures="0" errors="0" skipped="0" time="23.7601966">
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; keeps the authored draft after an external version and requires review before saving" time="7.0019953">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; preserves a dirty selected design when the authoritative list removes it" time="1.1849941">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; recovers only the read after a confirmed save whose detail request fails" time="6.3320152">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; loads architecture once when parent passes an inline onChanged callback" time="0.128545">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; recovers a confirmed create without another POST even when its version is below the old selection" time="0.1873569">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; keeps an uncertain creation blocked until the resource list is inspected and the attempt discarded" time="0.2052806">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; recovers only the list after a confirmed delete and sends the reviewed version" time="0.0998588">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; preserves import input across an external change and imports once on the explicitly reviewed base" time="0.231869">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; discards late creation results after a parent identity change" time="0.1221267">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; retains an uncommitted entity form across an external revision" time="0.1508784">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; does not retry an unconfirmed write or infer success from matching content" time="0.1310226">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; ignores a confirmed save received after architecture access was denied" time="0.0984594">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; does not publish a late save into another parent workspace" time="0.1052099">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; does not notify onChanged for a pure read so the parent modal never remounts it" time="0.099216">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders card architecture as a read-only snapshot with copy refresh" time="1.0871095">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; refreshes a visible Card snapshot on revision without notifying a mutation" time="0.9474862">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; defers Card architecture list and effective-resource reads while hidden" time="0.0302223">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; ignores a late architecture list from another Card" time="0.0357256">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; clears a Card snapshot after a denied list refresh" time="0.0569124">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders inherited effective architecture as read-only with provenance" time="1.0408077">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; shows labeled architecture fields and parent mockup screens" time="0.1736905">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; adds catalog components as entities linked to the selected diagram" time="0.0658792">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; saves new catalog entities with an empty boundaries array" time="0.0881918">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; edits and saves boundaries as the same ordered array sent to validation" time="2.320548">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; shows backend architecture design warnings in the UI" time="0.5294169">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders structured topology warnings with an element focus action" time="0.0099487">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders entity-scoped structured topology warnings without a broken focus action" time="0.004563">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; renders current authoring warnings separately from structured critic findings" time="0.0040936">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; keeps the selected diagram payload visible after saving a new version" time="0.090944">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; requires explicit acknowledgement before saving structured architecture warnings" time="0.5442934">
+        </testcase>
+        <testcase classname="src/components/architecture/__tests__/ArchitectureTab.test.tsx" name="ArchitectureTab &gt; sends acknowledgement keys when saving reviewed structured warnings" time="0.6447244">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" timestamp="2026-11-30T10:59:08.680Z" hostname="Alienware_m15" tests="7" failures="0" errors="0" skipped="0" time="3.8394825">
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; shows native recommendation and tradeoff in preview, answer and saved view without selecting it" time="1.3053037">
+        </testcase>
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; disables the submit button while the answer is in flight and re-enables it after" time="0.6226462">
+        </testcase>
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; calls the API exactly once when the submit button is double clicked" time="0.4569702">
+        </testcase>
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; reloads the Q&amp;A list and retries once on a retryable 409 conflict" time="0.4306644">
+        </testcase>
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; surfaces the server message when the single retry also conflicts" time="0.4883726">
+        </testcase>
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; does not retry a non-retryable error and shows the server message" time="0.3842216">
+        </testcase>
+        <testcase classname="src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx" name="IdeationModal Q&amp;A answer submission &gt; keeps the text answer button single-in-flight too" time="0.1457677">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/modals/__tests__/ModalStackRenderer.test.tsx" timestamp="2026-11-30T10:59:08.683Z" hostname="Alienware_m15" tests="6" failures="0" errors="0" skipped="0" time="0.8708501">
+        <testcase classname="src/components/modals/__tests__/ModalStackRenderer.test.tsx" name="ignores a retired Sprint link without losing the current Spec or adding a modal" time="0.0684391">
+        </testcase>
+        <testcase classname="src/components/modals/__tests__/ModalStackRenderer.test.tsx" name="ModalStackRenderer Spec tab routing &gt; opens the exact referenced card and resynchronizes Back without caller store writes" time="0.0260827">
+        </testcase>
+        <testcase classname="src/components/modals/__tests__/ModalStackRenderer.test.tsx" name="ModalStackRenderer Spec tab routing &gt; keeps a Discovery board across nested modals and Back without changing the active board" time="0.0176718">
+        </testcase>
+        <testcase classname="src/components/modals/__tests__/ModalStackRenderer.test.tsx" name="ModalStackRenderer Spec tab routing &gt; ts_e352303b — routes the real single-Spec keyboard action to its Evidence Matrix tab" time="0.2480375">
+        </testcase>
+        <testcase classname="src/components/modals/__tests__/ModalStackRenderer.test.tsx" name="ModalStackRenderer graph-node keyboard navigation &gt; focuses node details on open and returns focus to the opener on Escape" time="0.1883328">
+        </testcase>
+        <testcase classname="src/components/modals/__tests__/ModalStackRenderer.test.tsx" name="ModalStackRenderer graph-node keyboard navigation &gt; includes Back in the drill-down focus order and opens the previous node" time="0.3162568">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx" timestamp="2026-11-30T10:59:08.686Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="0.4894866">
+        <testcase classname="src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx" name="RefinementEvidenceMatrixNavigation &gt; UT-UI-14 keeps Source Context before the matrix next action in DOM and visual order" time="0.0496513">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx" name="RefinementEvidenceMatrixNavigation &gt; ts_4991bedc — explains the zero-accessible-Spec variant without an arbitrary action" time="0.0163823">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx" name="RefinementEvidenceMatrixNavigation &gt; ts_e352303b — activates the only accessible Spec directly by keyboard without a selector" time="0.2202074">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx" name="RefinementEvidenceMatrixNavigation &gt; ts_4991bedc — requires keyboard-confirmed selection among provided accessible Specs" time="0.1983096">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" timestamp="2026-11-30T10:59:08.688Z" hostname="Alienware_m15" tests="7" failures="0" errors="0" skipped="0" time="4.0313751">
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; shows native recommendation and tradeoff in preview, answer and saved view without selecting it" time="1.3610356">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; disables the submit button while the answer is in flight and re-enables it after" time="0.7288379">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; calls the API exactly once when the submit button is double clicked" time="0.4519911">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; reloads the Q&amp;A list and retries once on a retryable 409 conflict" time="0.4375951">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; surfaces the server message when the single retry also conflicts" time="0.5168352">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; does not retry a non-retryable error and shows the server message" time="0.3780654">
+        </testcase>
+        <testcase classname="src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx" name="RefinementModal Q&amp;A answer submission &gt; keeps the text answer button single-in-flight too" time="0.1510704">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" timestamp="2026-11-30T10:59:08.691Z" hostname="Alienware_m15" tests="7" failures="0" errors="0" skipped="0" time="3.7250525">
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; shows native recommendation and tradeoff in preview, answer and saved view without selecting it" time="1.2912447">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; disables the submit button while the answer is in flight and re-enables it after" time="0.6259283">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; calls the API exactly once when the submit button is double clicked" time="0.422419">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; reloads the Q&amp;A list and retries once on a retryable 409 conflict" time="0.4090744">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; surfaces the server message when the single retry also conflicts" time="0.4448145">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; does not retry a non-retryable error and shows the server message" time="0.3678844">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecModalQaAnswer.test.tsx" name="SpecModal Q&amp;A answer submission &gt; keeps the text answer button single-in-flight too" time="0.1580652">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" timestamp="2026-11-30T10:59:08.694Z" hostname="Alienware_m15" tests="11" failures="0" errors="0" skipped="0" time="2.8449541">
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; defaults to parents: refinement first, ideation fallback, no standalone bucket" time="0.2155878">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; exposes the Spec title as a keyboard-operable control within the heading" time="1.0815428">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; discovers a new Spec after a collection revision without resetting grouping or filters" time="0.1303016">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; does not restore protected Specs when an old list request returns after access loss" time="0.0305631">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; groups by ideation only and leaves specs without ideation flat" time="0.074304">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; groups by refinement only and leaves specs without refinement flat" time="0.0679635">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; renders a flat list when grouping is none" time="0.0772893">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; persists the grouping mode for the board and restores it after remount" time="0.0992578">
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; scopes the saved grouping mode by board" time="0.1026948">
+            <system-err>
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; falls back to parents and clears an invalid saved grouping mode" time="0.0322856">
+            <system-err>
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/specs/__tests__/SpecsPanel.grouping.test.tsx" name="SpecsPanel grouping modes &gt; requests one new server page per paginator interaction" time="0.9281573">
+        </testcase>
+    </testsuite>
+</testsuites>

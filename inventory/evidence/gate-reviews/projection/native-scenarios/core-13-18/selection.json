@@ -1,0 +1,11 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "selectors": [
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc13_crash_replay_and_staging_visibility",
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc14_retry_fairness_and_governed_requeue",
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc15_storage_failure_and_reconciliation",
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc16_hot_read_and_transport_compatibility",
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc17_current_access_and_cross_actor_cursor",
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc18_readiness_never_authorizes_done"
+  ]
+}

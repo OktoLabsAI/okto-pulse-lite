@@ -1,0 +1,20 @@
+{
+  "wheel_provenance": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "installed_member_count": 1489
+  },
+  "served_index_sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e",
+  "served_entrypoint_matches_wheel": true,
+  "served_entrypoint_sha256": "34dfaf87295c366a41582574023e0a7a760f5689db104c6806d68a65d429c96a",
+  "fixture_sha256": "ce37d563cb61828ae9d8d884c52677cee4cfa2241d76a92e6b8e81363becacd5",
+  "browser_returncode": 0,
+  "prior_records_preserved": 4,
+  "new_records": 1,
+  "recorded_id": "card_delivery_3520b6249abc4d1498ce3aa64c632218",
+  "recorded_actor": "local-user",
+  "embedding": "deterministic stub; graph semantics not under test"
+}

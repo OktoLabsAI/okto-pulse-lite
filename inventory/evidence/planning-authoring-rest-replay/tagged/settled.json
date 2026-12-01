@@ -1,0 +1,3199 @@
+{
+  "completed": {
+    "coverage.first": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:07:39.139172+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "ac:ac_status",
+            "semantic_sha256": "8a79c47afbef4e98bc898275053974ba539905fa079351bb3f4274652216ad8b",
+            "title": "The status is visible.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          }
+        ],
+        "next_cursor": "spec-coverage-v1:781023c3e643eab54255fabcdb160d9cf8e2cbd3cc9acbc24b6ffde6a61aa653:1"
+      }
+    },
+    "coverage.next": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:07:39.623130+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "semantic_sha256": "9f72a8918e017546d24e292c5d49194ccbf4c126072b9b9890c367f391ab4acc",
+            "title": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_criteria": []
+          }
+        ],
+        "next_cursor": "spec-coverage-v1:781023c3e643eab54255fabcdb160d9cf8e2cbd3cc9acbc24b6ffde6a61aa653:2"
+      }
+    },
+    "coverage.invalid": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "literal_error",
+            "loc": [
+              "query",
+              "graph_mode"
+            ],
+            "msg": "Input should be 'summary' or 'detail'",
+            "input": "invalid",
+            "ctx": {
+              "expected": "'summary' or 'detail'"
+            }
+          }
+        ]
+      }
+    },
+    "coverage.detail": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:07:40.069263+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "ac:ac_status",
+            "semantic_sha256": "8a79c47afbef4e98bc898275053974ba539905fa079351bb3f4274652216ad8b",
+            "title": "The status is visible.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "semantic_sha256": "9f72a8918e017546d24e292c5d49194ccbf4c126072b9b9890c367f391ab4acc",
+            "title": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "decision:dec_preview",
+            "semantic_sha256": "d2ab952b5b8fcd9206c1d6615536127d5dd94faa28afe35b9ef4d2e575be19f5",
+            "title": "Choose passive status display",
+            "implementation": "not_applicable",
+            "verification": "unknown",
+            "decision_verification_status": "planning_pending",
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_first",
+            "semantic_sha256": "514253c83498db761668ed3fa1fe8287ab00e7c42636c90586a4c9a0c8d02d89",
+            "title": "Render current status.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_second",
+            "semantic_sha256": "1b13134b96a69556b015f4ce2059270c7a4328857041ecc13a23d15fe014dd8a",
+            "title": "Preserve latest access.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Bug",
+            "subject_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Criterion",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Decision",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "TestScenario",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Bug",
+            "source_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Criterion",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ac@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fdec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "relation": "supports",
+            "target_type": "TestScenario",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "rule_id": "supports/card_scenario_observed_reciprocal@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "relation": "supports",
+            "target_type": "TestScenario",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "rule_id": "supports/card_scenario_observed_reciprocal@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ts@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "tests",
+            "target_type": "Criterion",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "rule_id": "tests/ac_match@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    "coverage.missing": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "spec_not_found",
+          "message": "Spec not found or unavailable"
+        }
+      }
+    },
+    "impact.first": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "body": {
+        "view": "impact",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+        "authority": "informational",
+        "decision_status": "active",
+        "current_decision": true,
+        "data_source": "composed",
+        "scope": {
+          "spec_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+          "max_depth": 3,
+          "path_selection": "one_representative_path_per_target_prefer_confirmed_link"
+        },
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:07:40.640528+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "counts": {
+          "observed_targets": 4,
+          "confirmed_link_targets": 4,
+          "potential_targets": 0
+        },
+        "frontier_refs": [],
+        "history": [
+          {
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "title": "Choose passive status display",
+            "status": "active",
+            "supersedes_ref": null
+          }
+        ],
+        "items": [
+          {
+            "target_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "target_type": "Entity",
+            "title": "peer_task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          }
+        ],
+        "next_cursor": "decision-impact-v1:726fcf529c70481222070aa405a874f05167851246080def0b8e7e13a67ab157:1"
+      }
+    },
+    "impact.next": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "body": {
+        "view": "impact",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+        "authority": "informational",
+        "decision_status": "active",
+        "current_decision": true,
+        "data_source": "composed",
+        "scope": {
+          "spec_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+          "max_depth": 3,
+          "path_selection": "one_representative_path_per_target_prefer_confirmed_link"
+        },
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:07:42.171049+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "counts": {
+          "observed_targets": 4,
+          "confirmed_link_targets": 4,
+          "potential_targets": 0
+        },
+        "frontier_refs": [],
+        "history": [
+          {
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "title": "Choose passive status display",
+            "status": "active",
+            "supersedes_ref": null
+          }
+        ],
+        "items": [
+          {
+            "target_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "target_type": "Entity",
+            "title": "task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          }
+        ],
+        "next_cursor": "decision-impact-v1:726fcf529c70481222070aa405a874f05167851246080def0b8e7e13a67ab157:2"
+      }
+    },
+    "impact.full": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "body": {
+        "view": "impact",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+        "authority": "informational",
+        "decision_status": "active",
+        "current_decision": true,
+        "data_source": "composed",
+        "scope": {
+          "spec_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+          "max_depth": 3,
+          "path_selection": "one_representative_path_per_target_prefer_confirmed_link"
+        },
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:07:42.567355+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "counts": {
+          "observed_targets": 4,
+          "confirmed_link_targets": 4,
+          "potential_targets": 0
+        },
+        "frontier_refs": [],
+        "history": [
+          {
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "title": "Choose passive status display",
+            "status": "active",
+            "supersedes_ref": null
+          }
+        ],
+        "items": [
+          {
+            "target_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "target_type": "Entity",
+            "title": "peer_task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          },
+          {
+            "target_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "target_type": "Entity",
+            "title": "task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          },
+          {
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "target_type": "Requirement",
+            "title": "Render current status.",
+            "status": "active",
+            "reach": "direct",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          },
+          {
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "target_type": "Requirement",
+            "title": "Preserve latest access.",
+            "status": "active",
+            "reach": "direct",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    "impact.missing": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "decision_not_found",
+          "message": "Decision not found or unavailable"
+        }
+      }
+    }
+  },
+  "restart": {
+    "coverage.first": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:10:41.851485+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "ac:ac_status",
+            "semantic_sha256": "8a79c47afbef4e98bc898275053974ba539905fa079351bb3f4274652216ad8b",
+            "title": "The status is visible.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          }
+        ],
+        "next_cursor": "spec-coverage-v1:781023c3e643eab54255fabcdb160d9cf8e2cbd3cc9acbc24b6ffde6a61aa653:1"
+      }
+    },
+    "coverage.next": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:10:42.359783+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "semantic_sha256": "9f72a8918e017546d24e292c5d49194ccbf4c126072b9b9890c367f391ab4acc",
+            "title": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_criteria": []
+          }
+        ],
+        "next_cursor": "spec-coverage-v1:781023c3e643eab54255fabcdb160d9cf8e2cbd3cc9acbc24b6ffde6a61aa653:2"
+      }
+    },
+    "coverage.invalid": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "literal_error",
+            "loc": [
+              "query",
+              "graph_mode"
+            ],
+            "msg": "Input should be 'summary' or 'detail'",
+            "input": "invalid",
+            "ctx": {
+              "expected": "'summary' or 'detail'"
+            }
+          }
+        ]
+      }
+    },
+    "coverage.detail": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:10:42.942201+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "ac:ac_status",
+            "semantic_sha256": "8a79c47afbef4e98bc898275053974ba539905fa079351bb3f4274652216ad8b",
+            "title": "The status is visible.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "semantic_sha256": "9f72a8918e017546d24e292c5d49194ccbf4c126072b9b9890c367f391ab4acc",
+            "title": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "decision:dec_preview",
+            "semantic_sha256": "d2ab952b5b8fcd9206c1d6615536127d5dd94faa28afe35b9ef4d2e575be19f5",
+            "title": "Choose passive status display",
+            "implementation": "not_applicable",
+            "verification": "unknown",
+            "decision_verification_status": "planning_pending",
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_first",
+            "semantic_sha256": "514253c83498db761668ed3fa1fe8287ab00e7c42636c90586a4c9a0c8d02d89",
+            "title": "Render current status.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_second",
+            "semantic_sha256": "1b13134b96a69556b015f4ce2059270c7a4328857041ecc13a23d15fe014dd8a",
+            "title": "Preserve latest access.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Bug",
+            "subject_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Criterion",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Decision",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "TestScenario",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Bug",
+            "source_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Criterion",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ac@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fdec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "relation": "supports",
+            "target_type": "TestScenario",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "rule_id": "supports/card_scenario_observed_reciprocal@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "relation": "supports",
+            "target_type": "TestScenario",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "rule_id": "supports/card_scenario_observed_reciprocal@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ts@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "tests",
+            "target_type": "Criterion",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "rule_id": "tests/ac_match@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    "coverage.missing": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "spec_not_found",
+          "message": "Spec not found or unavailable"
+        }
+      }
+    },
+    "impact.first": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "body": {
+        "view": "impact",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+        "authority": "informational",
+        "decision_status": "active",
+        "current_decision": true,
+        "data_source": "composed",
+        "scope": {
+          "spec_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+          "max_depth": 3,
+          "path_selection": "one_representative_path_per_target_prefer_confirmed_link"
+        },
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:10:43.449082+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "counts": {
+          "observed_targets": 4,
+          "confirmed_link_targets": 4,
+          "potential_targets": 0
+        },
+        "frontier_refs": [],
+        "history": [
+          {
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "title": "Choose passive status display",
+            "status": "active",
+            "supersedes_ref": null
+          }
+        ],
+        "items": [
+          {
+            "target_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "target_type": "Entity",
+            "title": "peer_task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          }
+        ],
+        "next_cursor": "decision-impact-v1:726fcf529c70481222070aa405a874f05167851246080def0b8e7e13a67ab157:1"
+      }
+    },
+    "impact.next": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "body": {
+        "view": "impact",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+        "authority": "informational",
+        "decision_status": "active",
+        "current_decision": true,
+        "data_source": "composed",
+        "scope": {
+          "spec_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+          "max_depth": 3,
+          "path_selection": "one_representative_path_per_target_prefer_confirmed_link"
+        },
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:10:43.928115+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "counts": {
+          "observed_targets": 4,
+          "confirmed_link_targets": 4,
+          "potential_targets": 0
+        },
+        "frontier_refs": [],
+        "history": [
+          {
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "title": "Choose passive status display",
+            "status": "active",
+            "supersedes_ref": null
+          }
+        ],
+        "items": [
+          {
+            "target_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "target_type": "Entity",
+            "title": "task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          }
+        ],
+        "next_cursor": "decision-impact-v1:726fcf529c70481222070aa405a874f05167851246080def0b8e7e13a67ab157:2"
+      }
+    },
+    "impact.full": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "body": {
+        "view": "impact",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+        "authority": "informational",
+        "decision_status": "active",
+        "current_decision": true,
+        "data_source": "composed",
+        "scope": {
+          "spec_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+          "max_depth": 3,
+          "path_selection": "one_representative_path_per_target_prefer_confirmed_link"
+        },
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:10:44.657610+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "counts": {
+          "observed_targets": 4,
+          "confirmed_link_targets": 4,
+          "potential_targets": 0
+        },
+        "frontier_refs": [],
+        "history": [
+          {
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "title": "Choose passive status display",
+            "status": "active",
+            "supersedes_ref": null
+          }
+        ],
+        "items": [
+          {
+            "target_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "target_type": "Entity",
+            "title": "peer_task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          },
+          {
+            "target_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "target_type": "Entity",
+            "title": "task",
+            "status": "not_started",
+            "reach": "indirect",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              },
+              {
+                "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+                "relation": "supports",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "incoming",
+                "rule_id": "supports/card_child_fr@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          },
+          {
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "target_type": "Requirement",
+            "title": "Render current status.",
+            "status": "active",
+            "reach": "direct",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          },
+          {
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "target_type": "Requirement",
+            "title": "Preserve latest access.",
+            "status": "active",
+            "reach": "direct",
+            "certainty": "confirmed_link",
+            "interpretation": "declared_link_not_proven_change",
+            "path": [
+              {
+                "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+                "relation": "derives_from",
+                "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+                "direction": "outgoing",
+                "rule_id": "derives_from/explicit_link@v2.1",
+                "layer": "deterministic",
+                "created_by": "worker_layer1",
+                "source_confirmed": true,
+                "graph_observed": true
+              }
+            ]
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    "impact.missing": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 404,
+      "body": {
+        "detail": {
+          "code": "decision_not_found",
+          "message": "Decision not found or unavailable"
+        }
+      }
+    }
+  },
+  "readiness": {
+    "partial": {
+      "method": "GET",
+      "route": null,
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "incomplete",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:05:10.098373+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 8,
+            "missing_nodes": 3,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "ac:ac_status",
+            "semantic_sha256": "8a79c47afbef4e98bc898275053974ba539905fa079351bb3f4274652216ad8b",
+            "title": "The status is visible.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "semantic_sha256": "9f72a8918e017546d24e292c5d49194ccbf4c126072b9b9890c367f391ab4acc",
+            "title": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "decision:dec_preview",
+            "semantic_sha256": "d2ab952b5b8fcd9206c1d6615536127d5dd94faa28afe35b9ef4d2e575be19f5",
+            "title": "Choose passive status display",
+            "implementation": "not_applicable",
+            "verification": "unknown",
+            "decision_verification_status": "planning_pending",
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_first",
+            "semantic_sha256": "514253c83498db761668ed3fa1fe8287ab00e7c42636c90586a4c9a0c8d02d89",
+            "title": "Render current status.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_second",
+            "semantic_sha256": "1b13134b96a69556b015f4ce2059270c7a4328857041ecc13a23d15fe014dd8a",
+            "title": "Preserve latest access.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Bug",
+            "subject_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "observation": "not_found_in_projection"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Criterion",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Decision",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "observation": "not_found_in_projection"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "observation": "not_found_in_projection"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "TestScenario",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Criterion",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ac@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fdec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ts@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "tests",
+            "target_type": "Criterion",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "rule_id": "tests/ac_match@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    "materialized": {
+      "method": "GET",
+      "route": null,
+      "status": 200,
+      "body": {
+        "view": "coverage",
+        "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+        "authority": "informational",
+        "data_source": "composed",
+        "edition": 1,
+        "projection_freshness": {
+          "state": "unknown",
+          "graph_generation": "generation-1",
+          "source_checkpoint": "af85d990cca531bc6142071458e9db0a2c07fa9965e3ec4433e119d7f245909b",
+          "projection_checkpoint": null,
+          "checked_at": "2026-11-30T06:05:27.562339+00:00"
+        },
+        "completeness": {
+          "complete_for_scope": false,
+          "truncated": false,
+          "limitations": [
+            "full_projection_checkpoint_unavailable"
+          ]
+        },
+        "structure": {
+          "authority": "spec_coverage_summary",
+          "interpretation": "planning_links_not_delivery_proof",
+          "complete_for_scope": true,
+          "summary": {
+            "ac_coverage_pct": 100.0,
+            "ac_covered": 1,
+            "ac_total": 1,
+            "ac_uncovered_indices": [],
+            "fr_coverage_pct": 0.0,
+            "fr_covered": 0,
+            "fr_total": 2,
+            "fr_uncovered_indices": [
+              0,
+              1
+            ],
+            "scenario_task_linkage_pct": 100.0,
+            "scenarios_linked": 1,
+            "scenarios_total": 1,
+            "br_task_linkage_pct": 100.0,
+            "brs_linked": 0,
+            "brs_total": 0,
+            "contract_task_linkage_pct": 100.0,
+            "contracts_linked": 0,
+            "contracts_total": 0,
+            "tr_task_linkage_pct": 100.0,
+            "trs_linked": 0,
+            "trs_total": 0,
+            "decisions_planning_pct": 0.0,
+            "decisions_planned": 0,
+            "decisions_total": 1,
+            "decisions_pending_ids": [
+              "dec_preview"
+            ],
+            "ir_task_linkage_pct": 100.0,
+            "irs_linked": 0,
+            "irs_total": 0,
+            "irs_uncovered_ids": [],
+            "or_task_linkage_pct": 100.0,
+            "ors_linked": 0,
+            "ors_total": 0,
+            "ors_uncovered_ids": [],
+            "cards_total": 5,
+            "cards_done": 0,
+            "cards_total_raw": 5,
+            "cards_done_raw": 0,
+            "cards_total_effective": 5,
+            "cards_done_effective": 0,
+            "skip_test_coverage": false,
+            "skip_rules_coverage": false,
+            "skip_decisions_coverage": false,
+            "skip_ir_coverage": false,
+            "skip_or_coverage": false
+          },
+          "graph": {
+            "state": "observed",
+            "complete_for_scope": false,
+            "expected_nodes": 11,
+            "observed_nodes": 11,
+            "missing_nodes": 0,
+            "missing_relations": 0,
+            "truncated": false,
+            "comparison_scope": "spec_projector_and_authorized_card_identities",
+            "interpretation": "matching_observations_are_not_a_full_projection_checkpoint"
+          }
+        },
+        "delivery": {
+          "state": "available",
+          "authority": "evaluate_delivery_coverage",
+          "complete_for_scope": false,
+          "counts": {
+            "obligations": null,
+            "implementation_proven": null,
+            "verification_proven": null,
+            "observed_obligations": 5,
+            "decisions": null,
+            "decisions_verified": null
+          },
+          "blockers": [
+            "decision_verification_incomplete",
+            "delivery_contribution_allocation_invalid",
+            "delivery_effective_inventory_incomplete",
+            "delivery_implementation_missing",
+            "delivery_projection_incomplete",
+            "delivery_test_result_missing"
+          ],
+          "rejected_record_refs": [],
+          "interpretation": "admitted_proof_and_authorized_waivers_do_not_approve_other_gates"
+        },
+        "items": [
+          {
+            "kind": "delivery",
+            "obligation_ref": "ac:ac_status",
+            "semantic_sha256": "8a79c47afbef4e98bc898275053974ba539905fa079351bb3f4274652216ad8b",
+            "title": "The status is visible.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "semantic_sha256": "9f72a8918e017546d24e292c5d49194ccbf4c126072b9b9890c367f391ab4acc",
+            "title": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_card_refs": [
+              "card:03520697-189e-55c7-9f47-498a55cce39b"
+            ],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "decision:dec_preview",
+            "semantic_sha256": "d2ab952b5b8fcd9206c1d6615536127d5dd94faa28afe35b9ef4d2e575be19f5",
+            "title": "Choose passive status display",
+            "implementation": "not_applicable",
+            "verification": "unknown",
+            "decision_verification_status": "planning_pending",
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_first",
+            "semantic_sha256": "514253c83498db761668ed3fa1fe8287ab00e7c42636c90586a4c9a0c8d02d89",
+            "title": "Render current status.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "delivery",
+            "obligation_ref": "fr:fr_second",
+            "semantic_sha256": "1b13134b96a69556b015f4ce2059270c7a4328857041ecc13a23d15fe014dd8a",
+            "title": "Preserve latest access.",
+            "implementation": "unknown",
+            "verification": "unknown",
+            "decision_verification_status": null,
+            "decision_review_refs": [],
+            "implementation_record_refs": [],
+            "verification_record_refs": [],
+            "implementation_waiver_refs": [],
+            "verification_waiver_refs": [],
+            "required_card_refs": [],
+            "missing_card_refs": [],
+            "missing_criteria": []
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Bug",
+            "subject_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Criterion",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Decision",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Entity",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "Requirement",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_node",
+            "node_type": "TestScenario",
+            "subject_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "observation": "observed"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Bug",
+            "source_ref": "card:03520697-189e-55c7-9f47-498a55cce39b",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Criterion",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ac@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fdec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Decision",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:decision:dec_preview",
+            "relation": "derives_from",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "derives_from/explicit_link@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:1561aba8-e4fb-545a-98f7-5a3585aa0b96",
+            "relation": "supports",
+            "target_type": "TestScenario",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "rule_id": "supports/card_scenario_observed_reciprocal@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:bb048dd6-175e-5c5d-bedf-755f27a8cad9",
+            "relation": "supports",
+            "target_type": "TestScenario",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "rule_id": "supports/card_scenario_observed_reciprocal@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:eb0c8a99-a46f-5a15-8ffb-6845a6339286",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/card_to_spec@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Entity",
+            "source_ref": "card:ecf4c11a-6a0c-5be1-977f-76ba05ced9a8",
+            "relation": "supports",
+            "target_type": "Requirement",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "rule_id": "supports/card_child_fr@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "graph_only",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_first",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "Requirement",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:fr:fr_second",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/fr@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "belongs_to",
+            "target_type": "Entity",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e",
+            "rule_id": "belongs_to/ts@v2.0",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          },
+          {
+            "kind": "structure_relation",
+            "source_type": "TestScenario",
+            "source_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:test_scenario:ts_status",
+            "relation": "tests",
+            "target_type": "Criterion",
+            "target_ref": "spec:78fd16f9-8a60-457b-8535-2bd65ffc904e:ac:ac_status",
+            "rule_id": "tests/ac_match@v2.1",
+            "layer": "deterministic",
+            "created_by": "worker_layer1",
+            "observation": "observed_expected",
+            "authority": "structural_observation_not_delivery_proof"
+          }
+        ],
+        "next_cursor": null
+      }
+    }
+  }
+}

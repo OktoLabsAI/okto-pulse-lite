@@ -1,0 +1,22 @@
+{
+  "234eaf2c-f428-4dd3-ad77-14adefefaa7d": "board",
+  "3c0f009f-2011-43d2-972c-64aa6eebec22": "idea",
+  "2aa32cc0-4bbb-4bec-bbb4-1ff4c5fcad8e": "blocked_idea",
+  "fbc52cee-8505-464c-a5ce-5cbc839b8c0a": "spec",
+  "qar_882b7655fb374fb6ade010f8f0c7c82e": "lint_receipt",
+  "17b7cdf9-8367-4bbc-b96f-043447665c1a": "common_idea",
+  "8078d60e-78bc-40b8-8637-5c9c7a0366bc": "common_blocked_idea",
+  "497cea29-0954-44b5-81c2-b1b5d6908ce8": "export_idea",
+  "b4f79577a90f8e09dc6c6b45ff2bbf21715aa1fc0e68e020746a468ecb5c3707": "old_export_fingerprint",
+  "cf7eea87c2d919d93ad47175b88cb60c079f9a19f13a6709aaf6b76385315c67": "export_fingerprint",
+  "qar_41e9a0d6a13748d8af450e9f4f6cb79e": "ideation_receipt_first",
+  "186fe4fe-bc40-4d5e-953a-a3f848cef4fa": "ideation_snapshot",
+  "5f577a95-6b83-49af-9c9d-7f239429d34c": "refinement",
+  "eef2e23c-2212-44de-9f4d-aa547f090891": "refinement_question",
+  "rdl_32dd99899ae64594a5a80b7e532eb035": "ledger",
+  "rdle_db53fe12b95f44e99663dda4b9c139d6": "ledger_entry",
+  "b44ddb14-0478-4b02-96ce-d9b420a320a7": "quality_refinement",
+  "qar_6da73ba76e6a42029961a4b1a48103a3": "refinement_receipt_paired_final",
+  "8770119f-8c1d-44da-a26f-a8816c524997": "paired_skip_activity",
+  "a33effe6-2d56-47d2-8c8b-72bec9f364fe": "paired_refinement_snapshot"
+}

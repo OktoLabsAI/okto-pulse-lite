@@ -1,0 +1,425 @@
+{
+  "authority": [
+    "A03",
+    "A04",
+    "A61",
+    "A68",
+    "A92"
+  ],
+  "scope": "Full preservation replay of the installed wheel identified below and the pinned tags, with linked behavioral tests and remaining acceptance work.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "reviewed_checkout": "29516247d56fb0852f8641bf27e69e68b663497f",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "c219dfea48a6c609db0ce0a45878f0e298473d7c306a7a40a32630f05f95c5c5",
+    "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+    "installed_member_count": 1489,
+    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_comparison": {
+    "prior_wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+    },
+    "build_metadata_changes": {
+      "metadata_version": [
+        "2.5",
+        "2.4"
+      ],
+      "hatchling": [
+        "1.33.0",
+        "1.29.0"
+      ]
+    },
+    "identical_members_outside_frontend_and_record": 1407,
+    "identical_served_openapi": true
+  },
+  "inventory": {
+    "classified_entries": 32350,
+    "entries_with_evidence_links": 32350,
+    "baseline_files_compared": 5338,
+    "unreviewed_keep_files": 0,
+    "pinned_file_audit": {
+      "path": "inventory/evidence/wheel-preservation-replay/pinned-source-delta.json",
+      "sha256": "eaf8f20160dd7ed5319c45bc9ff9532396db71c64c7bfd12377feafe2cb1cb92"
+    },
+    "behavioral_scope": "Evidence links also include source and contract comparisons. Functional coverage across all entries remains under A03."
+  },
+  "frontend": {
+    "original_paths": 736,
+    "unchanged_paths": 606,
+    "modified_paths": 130,
+    "added_paths": 7,
+    "removed_paths": 0,
+    "retained_declarations_checked": 1001,
+    "bundle_entries_served": 79,
+    "diagram_modules_compared": 27,
+    "pinned_comparison": {
+      "path": "inventory/evidence/wheel-preservation-replay/ui-paths.json",
+      "sha256": "2e9176e55005a8f0d7a36dc6f36c144d096c41efcea798d899916046e1a5402f"
+    },
+    "declaration_reference_commit": "f453828dde62e870ece068d08f922b5308e17071",
+    "current_declarations": {
+      "path": "inventory/evidence/wheel-preservation-replay/ui-declarations.json",
+      "sha256": "876e41842aeff366ec26d12bb14d32c1d5c9bcf043c50a18f9fa376d0b83c37c"
+    },
+    "current_diagrams": {
+      "path": "inventory/evidence/wheel-preservation-replay/diagram-source.json",
+      "sha256": "0638055e3c309e068f718e73410b6696dfa9e24c8d0acdce9873ddc9c830aa82"
+    },
+    "live_bundle_assets": {
+      "path": "inventory/evidence/wheel-preservation-replay/live-bundle-assets.json",
+      "sha256": "514aeec160465319ea2a671853ad31384a75f0cc57f51c693b60cf6ed0454852"
+    },
+    "keyboard_replay": {
+      "path": "inventory/evidence/spec-cancellation-keyboard-replay/candidate-cancel.stdout",
+      "sha256": "ca65000e017c76c6e72620dd0e2225254ea8ebed155976f8193e023ba6bce856"
+    },
+    "unit_tests": {
+      "current_passes": 3182,
+      "current_files": 309,
+      "baseline_passes": 3105,
+      "baseline_files": 305,
+      "shared_cases": 3065,
+      "reviewed_baseline_cases_by_outcome": {
+        "authorized_change": 28,
+        "passing_counterpart": 12
+      },
+      "new_case_titles": 117,
+      "case_review": {
+        "path": "inventory/r5-current-frontend-case-review.json",
+        "sha256": "9f6c94c4de0661665fac607f67db355c6b2a65144cb26fd7d380e85af212a06c"
+      },
+      "case_review_overrides": {
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
+          "before": "8e22afe1e4ccf74db55d08e45531fb27e362d627",
+          "after": "214474728534d359312688007646190097086d89"
+        }
+      },
+      "baseline_evidence": {
+        "path": "D:/tmp/r5q/frontend-v043-to-current/tag.xml",
+        "sha256": "f56722f3750a8159ab170ee007663ae369832f820db69e1fdfaee0f141f4d347"
+      },
+      "current_evidence": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-audit-29516247/frontend.xml",
+        "sha256": "859a59de47df155d7540e98aee92cf20a2529c8de34859bc58022fcd78c0549b"
+      },
+      "runner": {
+        "max_workers": 3,
+        "test_timeout_ms": 20000,
+        "hook_timeout_ms": 20000
+      },
+      "collection_recheck": {
+        "baseline": {
+          "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+          "guideline_fixture_git_blob": "c9a5ea66320d14e8436c5efa595ecffcb2954857",
+          "initial": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-initial.exit",
+              "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-initial.log.gz",
+              "sha256": "e9fe70ae76597e80457a9f9f8c4fb4b89284fe3cbf6b1a37545c97cbc4a85f4d"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-initial.xml.gz",
+              "sha256": "049cee1f6131b743cd396d0f0f047fff2bb8a9a1f481b1a92958d71fa55490e0"
+            }
+          },
+          "recheck": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-recheck.exit",
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-recheck.log",
+              "sha256": "f491c1de996537270d6e0a7add683c159cedaac000f68a7fee6222648f8570bd"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/baseline-recheck.xml",
+              "sha256": "045bc3087fea7c3ea6bdc9ac240d1115014f27ae8d0f2e67d629daca87edd6ef"
+            }
+          },
+          "outcome": {
+            "direct_passes": 3097,
+            "uncollected_files": {
+              "src/services/policy-governance-api.test.ts": "guideline_revision_editor_contract.json"
+            },
+            "replay_passes": 8
+          }
+        },
+        "lite": {
+          "source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+          "lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+          "guideline_fixture_git_blob": "aa8338f6971801e9365e0ec45e3e69fc86f239db",
+          "initial": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-initial.exit",
+              "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-initial.log.gz",
+              "sha256": "367efdfde506c90199aced53392e2d3c38038cf3f22856ef0975c89cac4781c8"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-initial.xml.gz",
+              "sha256": "92bdeade0e69c29d3268a177b321dbb3d1b77ccb9a34f41901a2deae1b388a37"
+            }
+          },
+          "recheck": {
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-recheck.exit",
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-recheck.log",
+              "sha256": "561882abff1a710d49e61b3851e40f6b27d1e69fb967fcc1cf6c5b676a58be40"
+            },
+            "junit": {
+              "path": "inventory/evidence/wheel-preservation-replay/lite-recheck.xml",
+              "sha256": "fc8881be7966a50281c8a6de0b09a57777c464abad95401f943b622c8cb304fa"
+            }
+          },
+          "outcome": {
+            "direct_passes": 3074,
+            "uncollected_files": {
+              "src/services/policy-governance-api.test.ts": "guideline_revision_editor_contract.json",
+              "src/components/__tests__/PaginatedEntityPanels.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/architecture/__tests__/ArchitectureTab.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/modals/__tests__/ModalStackRenderer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/specs/__tests__/SpecModalQaAnswer.test.tsx": "mermaid-preview.generated.js?url",
+              "src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": "mermaid-preview.generated.js?url"
+            },
+            "replay_passes": 108
+          },
+          "mermaid_preview": {
+            "inputs": {
+              "frontend/scripts/build-mermaid-assets.mjs": "af54b0c12ea5a7f499b896abbf623accf19a26e8",
+              "frontend/scripts/mermaid-preview-entry.mjs": "3bdd131ffeb14905e73be89b8216a13e768620af"
+            },
+            "log": {
+              "path": "inventory/evidence/wheel-preservation-replay/preview-generator.log",
+              "sha256": "658103380aeee25411203c5f29646f5e26923d250d150b0319b7a09df9ccd0c1"
+            },
+            "terminal": {
+              "path": "inventory/evidence/wheel-preservation-replay/preview-generator.exit",
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rest": {
+    "baseline_route_registrations": 425,
+    "installed_route_registrations": 464,
+    "removed_operations": [],
+    "security_schemes_identical": true,
+    "additions": 39,
+    "schema_registration_differences": 18,
+    "resolved_wire_comparison": {
+      "baseline": 424,
+      "candidate": 463,
+      "retained": 424,
+      "wire_equal": 390,
+      "wire_changed": 34
+    },
+    "unclassified_wire_deltas": [],
+    "framework_http": {
+      "GET:/docs": 200,
+      "HEAD:/docs": 200,
+      "GET:/docs/oauth2-redirect": 200,
+      "HEAD:/docs/oauth2-redirect": 200,
+      "GET:/openapi.json": 200,
+      "HEAD:/openapi.json": 200,
+      "GET:/redoc": 200,
+      "HEAD:/redoc": 200
+    },
+    "served_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "registrations": {
+      "path": "inventory/evidence/wheel-preservation-replay/rest.json",
+      "sha256": "42835ce7181b2e288e987a66faa738c5da8b5489eb6c987e134c546d70999b67"
+    },
+    "served_openapi": {
+      "path": "inventory/evidence/wheel-preservation-replay/served-openapi.json",
+      "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
+    },
+    "complete_wire_diff": {
+      "path": "inventory/evidence/wheel-preservation-replay/rest-complete-delta.json",
+      "sha256": "cd89bf79e8bb32a85dc7d7be21bd66fc8d2ecd8421cb1195f8295852f4989ea5"
+    }
+  },
+  "mcp": {
+    "native_tool_count": 290,
+    "unchanged_native_tool_schema_count": 289,
+    "destination_counts": {
+      "FORMAL_REMOVAL": 2,
+      "REST/UI-only": 181,
+      "pulse_card_save": 2,
+      "pulse_decision_save": 1,
+      "pulse_discovery_save": 6,
+      "pulse_list": 11,
+      "pulse_message_post": 13,
+      "pulse_next": 4,
+      "pulse_project_save": 3,
+      "pulse_read": 30,
+      "pulse_relation_save": 6,
+      "pulse_report_progress": 1,
+      "pulse_requirement_save": 5,
+      "pulse_resource_save": 8,
+      "pulse_retire": 4,
+      "pulse_scenario_save": 2,
+      "pulse_spec_save": 2,
+      "pulse_transition": 9
+    },
+    "formal_removals": [
+      "okto_pulse_submit_code_investigation_receipt",
+      "okto_pulse_submit_implementation_target_execution_receipt"
+    ],
+    "public_tool_count": 19,
+    "public_resources_read_through_both_paths": 8,
+    "unassigned_board_refused": true,
+    "installed_crosswalk": {
+      "path": "inventory/evidence/wheel-preservation-replay/mcp.json",
+      "sha256": "729c02e3e6302c397fc426b6d28bbc7dd6f3f5246456fea47f442ce4bf486a52"
+    },
+    "authenticated_transport": {
+      "path": "inventory/evidence/wheel-preservation-replay/live.json",
+      "sha256": "a66268239140b7611ab967452e64f31c1b3fe02152c20a7d55a63808fe71f7c2"
+    }
+  },
+  "storage": {
+    "baseline_objects_preserved": 1043,
+    "installed_objects": 1058,
+    "removed_or_changed_objects": 0,
+    "copy_steps": [
+      [
+        408,
+        409
+      ],
+      [
+        409,
+        410
+      ],
+      [
+        410,
+        411
+      ]
+    ],
+    "preserved_tables_per_step": [
+      168,
+      170,
+      171
+    ],
+    "original_user_stores_used": false,
+    "restored_backup_files": 1789,
+    "restart_and_restore": {
+      "path": "inventory/evidence/wheel-preservation-replay/smoke.json",
+      "sha256": "f1ac5a10e338504306ba8b85a0427e57aa01861dc81205e6ab086435acf19f4d"
+    },
+    "sqlite_copy_comparison": {
+      "path": "inventory/evidence/wheel-preservation-replay/storage.json",
+      "sha256": "460a231650b930b38d89ab3d9cb9105bd299b802654f89b1c5997ead5de49397"
+    },
+    "grafx_comparison": {
+      "path": "inventory/evidence/wheel-preservation-replay/grafx.json",
+      "sha256": "e53d4601166a4e05a14cb521e303e117ee2d76ffb70bb3bee515ef0939bd8421"
+    },
+    "grafx_terminal": {
+      "path": "inventory/evidence/wheel-preservation-replay/grafx.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "grafx_log": {
+      "path": "inventory/evidence/wheel-preservation-replay/grafx.log",
+      "sha256": "37007e6352a780c17609a27d3617681218bd8f2302bcd2b3fee61cd2209a0170"
+    }
+  },
+  "terminals": {
+    "frontend": {
+      "path": "inventory/evidence/wheel-preservation-replay/lite-initial.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "ui": {
+      "path": "inventory/evidence/wheel-preservation-replay/ui.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "registry": {
+      "path": "inventory/evidence/wheel-preservation-replay/registry.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "live": {
+      "path": "inventory/evidence/wheel-preservation-replay/live.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "rest-complete-delta": {
+      "path": "inventory/evidence/wheel-preservation-replay/rest-complete-delta.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "smoke": {
+      "path": "inventory/evidence/wheel-preservation-replay/smoke.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "storage": {
+      "path": "inventory/evidence/wheel-preservation-replay/storage.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "pinned-source-delta": {
+      "path": "inventory/evidence/wheel-preservation-replay/pinned-source-delta.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "execution_logs": {
+    "frontend": {
+      "path": "inventory/evidence/wheel-preservation-replay/lite-initial.log.gz",
+      "sha256": "367efdfde506c90199aced53392e2d3c38038cf3f22856ef0975c89cac4781c8"
+    },
+    "ui": {
+      "path": "inventory/evidence/wheel-preservation-replay/ui.log",
+      "sha256": "b1f238b9cdf6bc7a009094c63da24f384a5cc8b217350c0d14a04b202ab8b840"
+    },
+    "registry": {
+      "path": "inventory/evidence/wheel-preservation-replay/registry.log",
+      "sha256": "3270479e228d2f3227769ebba179befaf77811503bc10e70efddc6b7fe6c1e5c"
+    },
+    "live": {
+      "path": "inventory/evidence/wheel-preservation-replay/live.log",
+      "sha256": "d6e5f255e984de946dbbaf3c423ede8ac90fb2c8f04d2dc2e1e80cfe12a9a842"
+    },
+    "rest-complete-delta": {
+      "path": "inventory/evidence/wheel-preservation-replay/rest-complete-delta.log",
+      "sha256": "6663bcb1f99c0c282a5845030eb1a68025c44e833263080716a5315828e63b76"
+    },
+    "smoke": {
+      "path": "inventory/evidence/wheel-preservation-replay/smoke.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage": {
+      "path": "inventory/evidence/wheel-preservation-replay/storage.log",
+      "sha256": "7e1a64bc39c3224b7bf2622b8fcf5407468547f849b51fc62524670350b09e26"
+    },
+    "pinned-source-delta": {
+      "path": "inventory/evidence/wheel-preservation-replay/pinned-source-delta.log",
+      "sha256": "66498171288948f605c5d2ea3bd169def8e4f0c755199172d9289d86b1c926a9"
+    }
+  },
+  "open_acceptance": [
+    "A02",
+    "A03",
+    "A04",
+    "A16",
+    "A62",
+    "A92"
+  ]
+}

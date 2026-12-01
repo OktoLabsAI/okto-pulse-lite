@@ -1,0 +1,9 @@
+{
+  "review": "projection",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_policy_resource_readiness.py",
+    "upstream/core/tests/test_readiness_read_models.py",
+    "upstream/core/tests/test_spec_readiness.py"
+  ]
+}

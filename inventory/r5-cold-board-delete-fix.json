@@ -1,0 +1,175 @@
+{
+  "input_commit": "a4b7eece369a34fe118c2a90bc95b2053ca263e5",
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "baseline_evidence": "inventory/r5-agent-board-admin-rest-replay.json",
+  "qualified_operation": "api_routes:community:DELETE:/api/v1/boards/{board_id}",
+  "runner": {
+    "path": "inventory/evidence/cold-board-delete-historical-runner/replay.py",
+    "sha256": "4f345b3be79223b3fc4a0c6a88e67492ed3e3c2ea6f42ab5344b459be3b5ea99"
+  },
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "observations": {
+    "tagged": {
+      "capture": {
+        "path": "inventory/evidence/cold-board-delete-replay/tagged-capture.json",
+        "sha256": "0ce3f0b78f04e0f94174ddbfd3ea099e5f7f6b29b58576b1f3cff305f66ae02c"
+      },
+      "result": {
+        "explicit_init_before_serve": true,
+        "after_delete": {
+          "status": 204,
+          "board_rows": 0,
+          "pending_jobs": 0,
+          "survivor_rows": 1,
+          "global_binding_exists": true
+        },
+        "deletions": {
+          "board.delete": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 204,
+            "body": null
+          },
+          "board.delete.missing": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          },
+          "board.delete.restart": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          }
+        },
+        "surviving_board_after_restart": true,
+        "global_binding_unchanged_after_restart": true
+      }
+    },
+    "lite": {
+      "capture": {
+        "path": "inventory/evidence/cold-board-delete-replay/lite-capture.json",
+        "sha256": "1dda6d1acb57a0019059f41d9c853207c2ed373396a7af88da6dcc5201052740"
+      },
+      "result": {
+        "explicit_init_before_serve": false,
+        "after_delete": {
+          "status": 204,
+          "board_rows": 0,
+          "pending_jobs": 0,
+          "survivor_rows": 1,
+          "global_binding_exists": true
+        },
+        "deletions": {
+          "board.delete": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 204,
+            "body": null
+          },
+          "board.delete.missing": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          },
+          "board.delete.restart": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          }
+        },
+        "surviving_board_after_restart": true,
+        "global_binding_unchanged_after_restart": true
+      }
+    }
+  },
+  "installed_tests": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/init-tests/junit.xml",
+      "sha256": "345f52bed83df6c4366eb726509884a40744d9085cd771fdc467428b313db237"
+    },
+    "passed": 45,
+    "suite": [
+      "tests/test_cli_init.py",
+      "tests/test_seed_demo.py",
+      "tests/test_routed_global_discovery.py"
+    ]
+  },
+  "shared_outbox_observation": {
+    "message": "sqlalchemy.orm.exc.StaleDataError: UPDATE statement on table 'domain_event_handler_executions' expected to update 1 row(s); 0 were matched.",
+    "capture": {
+      "path": "inventory/evidence/cold-board-delete-replay/shared-outbox-counts.json",
+      "sha256": "517ca77a34d8cb0438070bf46d9915b1120705d03e6b81185660dc7dae1e908d"
+    },
+    "occurrences": {
+      "tagged": 1,
+      "lite": 1
+    }
+  },
+  "installed_smoke": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/smoke-result.json",
+    "sha256": "f93b5b162e5276ef1fe5a74a9a8d61746b694bad480223c484759fd541da598e"
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "inventory/evidence/cold-board-delete-replay/replay.py",
+      "sha256": "17120562e1ed102673bd2851dcb2bfb5f3ee0bf110d6bed49eb92a55119119f2"
+    },
+    "installed_tests": {
+      "runner": {
+        "path": "inventory/evidence/cold-board-delete-replay/observe.py",
+        "sha256": "b43a30e39e3afe4a105c23d2a086ea5d769bde8c77b2efcbc45017a8ca5bf72f"
+      },
+      "selection": {
+        "path": "inventory/evidence/cold-board-delete-replay/startup-selection.json",
+        "sha256": "eb0320afabd466379e76eab8325e2ad9574ce08f29775ed40cb10c9b29964a1e"
+      },
+      "observed": {
+        "path": "inventory/evidence/cold-board-delete-replay/startup-observed.json",
+        "sha256": "8633110be40d9df923234bbc6e21ec2ba3b06d1d32ef55f69465ef414b0f55fd"
+      },
+      "junit": {
+        "path": "inventory/evidence/cold-board-delete-replay/startup-junit.xml",
+        "sha256": "08e5f639338bad9910c5a64884d530d16be11bb9f8fd597b8ab2e6490717a3db"
+      }
+    },
+    "outbox": {
+      "phase_one_logs": {
+        "tagged": {
+          "path": "inventory/evidence/cold-board-delete-replay/tagged-serve-1.log",
+          "sha256": "a583d255bb75af42568d2451e4ad670c523f77a8948f8cf05df8e63c8f900113"
+        },
+        "lite": {
+          "path": "inventory/evidence/cold-board-delete-replay/lite-serve-1.log",
+          "sha256": "eb034b7c95716621148fd9af87006e7df373236e324998f2ca7d74e07d8a513b"
+        }
+      },
+      "occurrences": {
+        "tagged": 1,
+        "lite": 0
+      }
+    },
+    "installed_smoke": {
+      "path": "inventory/evidence/cold-board-delete-replay/installed-smoke.json",
+      "sha256": "3074629170088b206120421e23cedec1a3e1f6d3ff9083a67516ccd235c17a64"
+    }
+  }
+}

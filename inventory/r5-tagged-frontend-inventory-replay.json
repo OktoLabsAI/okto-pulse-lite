@@ -1,0 +1,67 @@
+{
+  "scope": "Regenerate the frontend source inventories from pinned Community Git blobs and compare their source columns. The inventory and matrix reconcile classifications.",
+  "replay": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "community_git_tree": "57b9a204414dbbaf015e63895bf7bdad27fb12ef",
+    "frontend_git_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+    "extractor": {
+      "modules": 772,
+      "ui_surfaces": 3762,
+      "test_declarations": 2614,
+      "baseline_capture_bindings": 154
+    },
+    "counts": {
+      "ui_components.csv": 3762,
+      "frontend_tests.csv": 2614,
+      "frontend_api_calls.csv": 302,
+      "frontend-api-reference-candidates.json": 25,
+      "frontend-api-by-module.json": 725
+    }
+  },
+  "positive_log": {
+    "path": "inventory/evidence/tagged-frontend-inventory/frontend-inventory-python313.json",
+    "sha256": "5806b83558ccb757b3265ad0e3cad2b4d5ea55faaab71a26a1a186de687b0c3e"
+  },
+  "negative_log": {
+    "path": "inventory/evidence/tagged-frontend-inventory/inventory-negative-replay.json",
+    "sha256": "6622cf0d597f5508d637d808f16e7283ed43b6d8dffd0489d4498ba6336ec49d"
+  },
+  "negative_cases": {
+    "omitted_declaration": {
+      "artifact": "ui_components.csv",
+      "mutated_identity": "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34",
+      "diagnostic": "ui_components.csv differs from the tagged frontend at row 33. Expected 3762 data rows, found 3761."
+    },
+    "changed_call_site": {
+      "artifact": "frontend_api_calls.csv",
+      "mutated_identity": "/api/v1/metrics/local/events",
+      "diagnostic": "frontend_api_calls.csv differs from the tagged frontend at row 2. Expected 302 data rows, found 302."
+    },
+    "omitted_api_module": {
+      "artifact": "frontend-api-by-module.json",
+      "mutated_identity": "frontend/src/components/analytics/AnalyticsPage.tsx",
+      "diagnostic": "frontend-api-by-module.json differs from the tagged frontend references"
+    }
+  },
+  "source_hashes": {
+    ".github/workflows/ci.yml": "44ab0486d65b9b4dbcafb3e3c02678c0bb9640cff1b24546837813b790a2896d",
+    "scripts/lite_baseline_ui.mjs": "6090e14ec8ce4e071893d1008b71696058703fb19cece8b9e158342ec804bbc5",
+    "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
+    "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
+  },
+  "artifact_hashes": {
+    "ui_components.csv": "c8bb564f6fd7db68fd192a1c226bdf9c8eb328bfea6c7147fb8d62d71e834368",
+    "frontend_tests.csv": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c",
+    "frontend_api_calls.csv": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2",
+    "frontend-api-reference-candidates.json": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628",
+    "frontend-api-by-module.json": "6f397bd522df2e6a7e9f93c5aa2a47cf4416549d4a3b49bba562c8f4ede8c7d8"
+  },
+  "python312_log": {
+    "path": "inventory/evidence/tagged-frontend-inventory/frontend-inventory-python312.json",
+    "sha256": "5806b83558ccb757b3265ad0e3cad2b4d5ea55faaab71a26a1a186de687b0c3e"
+  },
+  "workflow_shell_replay": {
+    "path": "inventory/evidence/tagged-frontend-inventory/workflow-shell-replay.json",
+    "sha256": "5f3ef98479e37d442ac2d94db2a81440a11c72c3186e9c03e5ef24c62ec59bb1"
+  }
+}

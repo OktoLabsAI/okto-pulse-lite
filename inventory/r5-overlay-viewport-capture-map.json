@@ -1,0 +1,862 @@
+{
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Match the same archived overlay scenario at desktop and mobile widths. Each retained renderer is backed by a tagged capture binding and its Lite proof in the same report. Preset renderer source remains in the repository and the standalone entry point follows R04.",
+  "retained": {
+    "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432": {
+      "source": "legacy_architecture_pair",
+      "scenario": "fullscreen",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-1440.png",
+          "lite": {
+            "path_pointer": "/screenshots/lite/fullscreen-1440/path",
+            "sha256_pointer": "/screenshots/lite/fullscreen-1440/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-390.png",
+          "lite": {
+            "path_pointer": "/screenshots/lite/fullscreen-390/path",
+            "sha256_pointer": "/screenshots/lite/fullscreen-390/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35": {
+      "source": "paired_spec_dialogs",
+      "scenario": "excalidraw-import",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-excalidraw-import.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-excalidraw-import/lite/path",
+            "sha256_pointer": "/pairs/desktop-excalidraw-import/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-excalidraw-import.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-excalidraw-import/lite/path",
+            "sha256_pointer": "/pairs/mobile-excalidraw-import/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/code-traceability/ReceiptDetailModal.tsx#ReceiptDetailModal:ReceiptDetailModal:41": {
+      "source": "installed_receipt_revocation_pair",
+      "scenario": "revocation",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-receipt-keyboard-verified/tagged/revocation-1440.png",
+          "lite": {
+            "path_pointer": "/qualified_replay/editions/lite/screenshots/0/path",
+            "sha256_pointer": "/qualified_replay/editions/lite/screenshots/0/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-receipt-keyboard-verified/tagged/revocation-390.png",
+          "lite": {
+            "path_pointer": "/qualified_replay/editions/lite/screenshots/1/path",
+            "sha256_pointer": "/qualified_replay/editions/lite/screenshots/1/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/code-traceability/SubmissionGuideDialog.tsx#SubmissionGuideDialog:SubmissionGuideDialog:73": {
+      "source": "help_context_guide",
+      "scenario": "submission-guide",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-help-context-guide/baseline/desktop-submission-guide.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/submission-guide/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/submission-guide/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-help-context-guide/baseline/mobile-submission-guide.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/submission-guide/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/submission-guide/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/export/EntityExportDialog.tsx#EntityExportDialog:EntityExportDialog:118": {
+      "source": "installed_export_viewport_pair",
+      "scenario": "settings-story",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-1440.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/settings-story-1440.png/path",
+            "sha256_pointer": "/editions/lite/screenshots/settings-story-1440.png/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-390.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/settings-story-390.png/path",
+            "sha256_pointer": "/editions/lite/screenshots/settings-story-390.png/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#GuidedHelpPopover:GuidedHelpPopover:32": {
+      "source": "help_context_guide",
+      "scenario": "guided-help",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-help-context-guide/baseline/desktop-guided-help.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/guided-help/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/guided-help/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-help-context-guide/baseline/mobile-guided-help.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/guided-help/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/guided-help/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307": {
+      "source": "paired_terms_guideline_configuration",
+      "scenario": "guideline-configuration",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-guideline-configuration/lite/path",
+            "sha256_pointer": "/pairs/desktop-guideline-configuration/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-guideline-configuration/lite/path",
+            "sha256_pointer": "/pairs/mobile-guideline-configuration/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651": {
+      "source": "paired_standalone_editors",
+      "scenario": "guideline-editor",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png",
+          "lite": {
+            "path_pointer": "/captures/desktop-guideline-editor/lite/path",
+            "sha256_pointer": "/captures/desktop-guideline-editor/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-guideline-editor.png",
+          "lite": {
+            "path_pointer": "/captures/mobile-guideline-editor/lite/path",
+            "sha256_pointer": "/captures/mobile-guideline-editor/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#RetirementDialog::468": {
+      "source": "policy_dialogs",
+      "scenario": "guideline-retirement",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/desktop-guideline-retirement.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/guideline-retirement/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/guideline-retirement/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/mobile-guideline-retirement.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/guideline-retirement/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/guideline-retirement/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85": {
+      "source": "installed_comparison",
+      "scenario": "guidelines",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-guidelines.png",
+          "lite": {
+            "path_pointer": "/pairs/light/desktop-guidelines.png/lite/path",
+            "sha256_pointer": "/pairs/light/desktop-guidelines.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-guidelines.png",
+          "lite": {
+            "path_pointer": "/pairs/light/mobile-guidelines.png/lite/path",
+            "sha256_pointer": "/pairs/light/mobile-guidelines.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": {
+      "source": "installed_comparison",
+      "scenario": "help",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-help.png",
+          "lite": {
+            "path_pointer": "/pairs/light/desktop-help.png/lite/path",
+            "sha256_pointer": "/pairs/light/desktop-help.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-help.png",
+          "lite": {
+            "path_pointer": "/pairs/light/mobile-help.png/lite/path",
+            "sha256_pointer": "/pairs/light/mobile-help.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModal:CreateIdeationModal:18": {
+      "source": "creation_forms",
+      "scenario": "new-ideation",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png",
+          "lite": {
+            "path_pointer": "/pairs/ideation/desktop/lite/path",
+            "sha256_pointer": "/pairs/ideation/desktop/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-ideation.png",
+          "lite": {
+            "path_pointer": "/pairs/ideation/mobile/lite/path",
+            "sha256_pointer": "/pairs/ideation/mobile/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970": {
+      "source": "installed_comparison",
+      "scenario": "ideations-detail",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/desktop-ideations-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/desktop-ideations-detail.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-ideations-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/mobile-ideations-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/mobile-ideations-detail.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": {
+      "source": "installed_comparison",
+      "scenario": "tasks-detail",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/desktop-tasks-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/desktop-tasks-detail.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/mobile-tasks-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/mobile-tasks-detail.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44": {
+      "source": "creation_forms",
+      "scenario": "new-card",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png",
+          "lite": {
+            "path_pointer": "/pairs/card/desktop/lite/path",
+            "sha256_pointer": "/pairs/card/desktop/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png",
+          "lite": {
+            "path_pointer": "/pairs/card/mobile/lite/path",
+            "sha256_pointer": "/pairs/card/mobile/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25": {
+      "source": "installed_tagged_graph_help",
+      "scenario": "connection-types",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-tagged-graph-help-pair/baseline/desktop-connection-types.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/connection-types/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/connection-types/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-tagged-graph-help-pair/baseline/mobile-connection-types.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/connection-types/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/connection-types/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31": {
+      "source": "paired_installed_node_detail",
+      "scenario": "node-detail-modal",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-node-detail-modal/lite/path",
+            "sha256_pointer": "/pairs/desktop-node-detail-modal/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-node-detail-modal/lite/path",
+            "sha256_pointer": "/pairs/mobile-node-detail-modal/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35": {
+      "source": "paired_installed_node_detail",
+      "scenario": "node-detail-modal",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-node-detail-modal/lite/path",
+            "sha256_pointer": "/pairs/desktop-node-detail-modal/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-node-detail-modal/lite/path",
+            "sha256_pointer": "/pairs/mobile-node-detail-modal/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28": {
+      "source": "installed_node_preview_pair",
+      "scenario": "preview",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-node-preview-viewport-pair/baseline/desktop-preview.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-node-preview-viewport-pair/baseline/mobile-preview.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91": {
+      "source": "installed_comparison",
+      "scenario": "agents-board-access",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-agents-board-access.png",
+          "lite": {
+            "path_pointer": "/pairs/light/desktop-agents-board-access.png/lite/path",
+            "sha256_pointer": "/pairs/light/desktop-agents-board-access.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-agents-board-access.png",
+          "lite": {
+            "path_pointer": "/pairs/light/mobile-agents-board-access.png/lite/path",
+            "sha256_pointer": "/pairs/light/mobile-agents-board-access.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20": {
+      "source": "paired_retained_dialog_analytics",
+      "scenario": "create-board",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-create-board/lite/path",
+            "sha256_pointer": "/pairs/desktop-create-board/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-create-board.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-create-board/lite/path",
+            "sha256_pointer": "/pairs/mobile-create-board/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
+      "source": "installed_comparison",
+      "scenario": "about",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-about.png",
+          "lite": {
+            "path_pointer": "/pairs/light/desktop-about.png/lite/path",
+            "sha256_pointer": "/pairs/light/desktop-about.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-about.png",
+          "lite": {
+            "path_pointer": "/pairs/light/mobile-about.png/lite/path",
+            "sha256_pointer": "/pairs/light/mobile-about.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/layout/ShareBoardModal.tsx#ShareBoardModal:ShareBoardModal:20": {
+      "source": "unmounted_overlays",
+      "scenario": "share-board",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/share-board/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/share-board/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-unmounted-overlays/baseline/mobile-share-board.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/share-board/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/share-board/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75": {
+      "source": "paired_retained_dialog_analytics",
+      "scenario": "onboarding",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-onboarding/lite/path",
+            "sha256_pointer": "/pairs/desktop-onboarding/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-onboarding/lite/path",
+            "sha256_pointer": "/pairs/mobile-onboarding/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20": {
+      "source": "paired_terms_guideline_configuration",
+      "scenario": "terms-end",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-terms-end/lite/path",
+            "sha256_pointer": "/pairs/desktop-terms-end/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-terms-end/lite/path",
+            "sha256_pointer": "/pairs/mobile-terms-end/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#SkipDialog::1093": {
+      "source": "policy_dialogs",
+      "scenario": "binding-skip",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/desktop-binding-skip.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/binding-skip/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/binding-skip/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/mobile-binding-skip.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/binding-skip/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/binding-skip/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx#WaiverRequestDialog::960": {
+      "source": "policy_dialogs",
+      "scenario": "waiver-request",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-request.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/waiver-request/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/waiver-request/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-request.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/waiver-request/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/waiver-request/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#DialogFrame::283": {
+      "source": "policy_dialogs",
+      "scenario": "waiver-review",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/waiver-review/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/waiver-review/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/waiver-review/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/waiver-review/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverActionDialog:PolicyWaiverActionDialog:636": {
+      "source": "policy_dialogs",
+      "scenario": "waiver-review",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/desktop-waiver-review.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/waiver-review/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/waiver-review/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-policy-dialogs/baseline/mobile-waiver-review.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/waiver-review/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/waiver-review/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx#PolicyWaiverRequestDialog:PolicyWaiverRequestDialog:394": {
+      "source": "unmounted_overlays",
+      "scenario": "waiver-request-export",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/waiver-request-export/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/waiver-request-export/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-unmounted-overlays/baseline/mobile-waiver-request-export.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/waiver-request-export/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/waiver-request-export/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModal:CreateRefinementModal:88": {
+      "source": "creation_forms",
+      "scenario": "new-refinement",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png",
+          "lite": {
+            "path_pointer": "/pairs/refinement/desktop/lite/path",
+            "sha256_pointer": "/pairs/refinement/desktop/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-refinement.png",
+          "lite": {
+            "path_pointer": "/pairs/refinement/mobile/lite/path",
+            "sha256_pointer": "/pairs/refinement/mobile/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967": {
+      "source": "installed_comparison",
+      "scenario": "refinements-detail",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-refinements-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/desktop-refinements-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/desktop-refinements-detail.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-refinements-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/mobile-refinements-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/mobile-refinements-detail.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26": {
+      "source": "paired_spec_dialogs",
+      "scenario": "cancel-spec",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-cancel-spec.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-cancel-spec/lite/path",
+            "sha256_pointer": "/pairs/desktop-cancel-spec/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-cancel-spec.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-cancel-spec/lite/path",
+            "sha256_pointer": "/pairs/mobile-cancel-spec/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45": {
+      "source": "help_context_guide",
+      "scenario": "context-selector",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-help-context-guide/baseline/desktop-context-selector.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/context-selector/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/context-selector/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-help-context-guide/baseline/mobile-context-selector.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/context-selector/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/context-selector/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModal:CreateSpecModal:87": {
+      "source": "creation_forms",
+      "scenario": "new-spec",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png",
+          "lite": {
+            "path_pointer": "/pairs/spec/desktop/lite/path",
+            "sha256_pointer": "/pairs/spec/desktop/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-spec.png",
+          "lite": {
+            "path_pointer": "/pairs/spec/mobile/lite/path",
+            "sha256_pointer": "/pairs/spec/mobile/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#AddDependencyDialog::302": {
+      "source": "spec_dependency_dialogs",
+      "scenario": "add",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-add.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/add/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/add/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-add.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/add/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/add/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/specs/SpecDependenciesTab.tsx#RemoveDependencyDialog::540": {
+      "source": "spec_dependency_dialogs",
+      "scenario": "remove",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-spec-dependency-dialogs/baseline/desktop-remove.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop/remove/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop/remove/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-spec-dependency-dialogs/baseline/mobile-remove.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile/remove/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile/remove/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": {
+      "source": "installed_comparison",
+      "scenario": "specs-detail",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-specs-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/desktop-specs-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/desktop-specs-detail.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-specs-detail.png",
+          "lite": {
+            "path_pointer": "/populated_native_views/pairs/light/mobile-specs-detail.png/lite/path",
+            "sha256_pointer": "/populated_native_views/pairs/light/mobile-specs-detail.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133": {
+      "source": "paired_spec_dialogs",
+      "scenario": "spec-validation",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-installed-spec-dialogs/baseline/desktop-spec-validation.png",
+          "lite": {
+            "path_pointer": "/pairs/desktop-spec-validation/lite/path",
+            "sha256_pointer": "/pairs/desktop-spec-validation/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-installed-spec-dialogs/baseline/mobile-spec-validation.png",
+          "lite": {
+            "path_pointer": "/pairs/mobile-spec-validation/lite/path",
+            "sha256_pointer": "/pairs/mobile-spec-validation/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModal:StoryModal:92": {
+      "source": "creation_forms",
+      "scenario": "new-story",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-story.png",
+          "lite": {
+            "path_pointer": "/pairs/story/desktop/lite/path",
+            "sha256_pointer": "/pairs/story/desktop/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png",
+          "lite": {
+            "path_pointer": "/pairs/story/mobile/lite/path",
+            "sha256_pointer": "/pairs/story/mobile/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902": {
+      "source": "tagged_lineage_mockup_archives",
+      "scenario": "origin",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-native-lineage-baseline/origin-1440.png",
+          "lite": {
+            "path_pointer": "/groups/lineage/pairs/origin-1440.png/lite/path",
+            "sha256_pointer": "/groups/lineage/pairs/origin-1440.png/lite/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-native-lineage-baseline/origin-430.png",
+          "lite": {
+            "path_pointer": "/groups/lineage/pairs/origin-430.png/lite/path",
+            "sha256_pointer": "/groups/lineage/pairs/origin-430.png/lite/sha256"
+          }
+        }
+      }
+    },
+    "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": {
+      "source": "installed_story_topic_menu",
+      "scenario": "topic-menu",
+      "pairs": {
+        "desktop": {
+          "tagged_path": "output/playwright/r5-story-topic-menu/baseline/desktop-topic-menu.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/desktop-topic-menu.png/path",
+            "sha256_pointer": "/editions/lite/screenshots/desktop-topic-menu.png/sha256"
+          }
+        },
+        "mobile": {
+          "tagged_path": "output/playwright/r5-story-topic-menu/baseline/mobile-topic-menu.png",
+          "lite": {
+            "path_pointer": "/editions/lite/screenshots/mobile-topic-menu.png/path",
+            "sha256_pointer": "/editions/lite/screenshots/mobile-topic-menu.png/sha256"
+          }
+        }
+      }
+    }
+  },
+  "permission_presets": {
+    "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31": {
+      "source": "paired_standalone_editors",
+      "tagged_captures": {
+        "desktop": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
+        "mobile": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png"
+      }
+    },
+    "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34": {
+      "source": "paired_standalone_editors",
+      "tagged_captures": {
+        "desktop": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png",
+        "mobile": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-presets.png"
+      }
+    }
+  }
+}

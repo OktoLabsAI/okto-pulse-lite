@@ -1,0 +1,607 @@
+{
+  "scope": "Tagged-to-release review of graph execution, retained knowledge operations, health and maintenance.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+  "standard_marker": "not e2e and not stress",
+  "raw_replay_environment": "The Lite wheel, package dependencies, test data, caches and temporary paths were on D:.",
+  "raw_observations": {
+    "pending-kg-operations": {
+      "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
+      "raw_junit_sha256": "d3fab454e69563f5b067ebc57aca1f26b0e3ad7f5bb937e2972cc92e902fde0b",
+      "passed": 86
+    },
+    "pending-kg-runtime": {
+      "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
+      "raw_junit_sha256": "704a22e58aa7d2fc3da964a47e6d8423d652d08cae0843677060c050fb51c797",
+      "passed": 91
+    },
+    "kg-operations-side": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "4286937b26c4c3e14a3867cdfa8cd30ce8ed60ee1a8ee600bc7607cc39a73fc7",
+      "passed": 14
+    },
+    "kg-parity-budget": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "6892601bc3c4732a9564d7d9a3d5407d297ff7881d292ecfad3dfaf7d087dde9",
+      "passed": 2
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml",
+        "sha256": "30fbcce968e62f86cdffdd47b30e885bccc56357e60d6e5be4499c5c8b4b467b"
+      },
+      "passed": 86,
+      "files": {
+        "tests/test_c10_topic_group_counts.py": "8600e717d2fa585d6e0f15296d5a4eb2a730844b",
+        "tests/test_card9_takedown_telemetry.py": "2bd7c93c311fc46899e891c77834ecec833f5aa8",
+        "tests/test_kg_power_rest_authorization.py": "862ffedb7c0b675844b4f5ddaf7a79f0739aad23",
+        "tests/test_kg_query_policy_transports.py": "f020e88a8edb919556c8ad293e8a8cfc3c3c4987",
+        "tests/test_learning_capture_rest.py": "a212e6cd60db3e9027c790fd5f64bd289bb9bdbd",
+        "tests/test_r08a_mcp_auth_adapter.py": "2c5b323e02371190a1a6bbbc39b54fcb6dd7fb5a",
+        "tests/test_reflective_query_adapters.py": "02f54608f748e758683395687089b125ae439e9f"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml",
+        "sha256": "d74a63826bea915aa3c6a3cebda4efe4b515aefff72b078ce949c606ea27824c"
+      },
+      "passed": 91,
+      "files": {
+        "tests/test_f09_graph_adapters.py": "1b2aef49142ff0ac706e0fefef9a1228ccd45a64",
+        "tests/test_global_discovery_recovery_runtime_composition.py": "1b79d2304461fdc6ba5e5a2e9f1c0d916c21583d",
+        "tests/test_kgd01_close_guard_failclosed.py": "c112b61e2c1223747ef7f579714c22f45a2eeb35",
+        "tests/test_m4_non_public_vector_measurement_driver.py": "3bea8838610123d181e643c213aa5746e53597a4",
+        "tests/test_materialization_health_observability.py": "05f0b0c57100e64b757268049a3ef46a6ea49cf0",
+        "tests/test_recovery_materialization_observation.py": "5ce8f75c07e1f7c5551a9afd59f90eb341060738",
+        "tests/test_routed_board_graph_composition.py": "45edbc681269701f78911856c388c914f5991158"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/knowledge-operations-file-deltas/kg-operations-side.xml",
+        "sha256": "5c0a2bab086c3aba0624d00d11b5d1782c99905d4a01e5e0c08fafbdef7b0a5e"
+      },
+      "passed": 14,
+      "files": {
+        "tests/test_health_route_observation.py": "88093391466d139f10f1f9447e7af61dfbd101ae",
+        "tests/test_rest_board_scope_hardening.py": "ea29cf2762ba7d5817fc764b50e7b84c9463ae10",
+        "upstream/core/tests/test_card9_takedown_telemetry.py": "0bf32d61fa7756c1bbeb2469f79dd8f65be4851f",
+        "upstream/core/tests/test_kg_health_digest_overlay_transaction.py": "acccaadae19cb1da7ae482947541a928baa08470"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/knowledge-operations-file-deltas/kg-parity-budget.xml",
+        "sha256": "d5ac8adbde0f34eea484ccec5183a398438a2b524776c59e302692ff0b162f3b"
+      },
+      "passed": 2,
+      "files": {
+        "upstream/core/tests/test_kg_health.py": "c7e38a6d8e23d36e831bcd01dd80965378b4f246"
+      }
+    },
+    {
+      "runner": "pytest",
+      "passed": 1047,
+      "junit": {
+        "path": "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "sha256": "d605a7e739d2db4cf184f3fe9870e4eb0c3809ab476816197569340b6e8a7e44"
+      },
+      "files": {
+        "upstream/core/tests/test_activity_log_cursor_pagination.py": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+        "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07",
+        "upstream/core/tests/test_board_governance_settings.py": "4116da2691d3f4a090c46bb591f15ce21fb65db1",
+        "upstream/core/tests/test_bug01_a2_confirm_consumability.py": "924c3a9beef2cac27114f6a908aab8283636e1f7",
+        "upstream/core/tests/test_bug_evaluate_s2.py": "6d7b5ac2744ec9d0e74d9a0f8389fc5c405050d0",
+        "upstream/core/tests/test_bug_flow_doc_reconciliation.py": "784624117fb1b0704230de1db62ecfad5cab5f46",
+        "upstream/core/tests/test_card_resequence.py": "1a2026231aedbca3dc2808bf6d383bfe97786917",
+        "upstream/core/tests/test_card_resequence_contract.py": "90853b297f494cf12d93064a04d37ea3dfcc9da5",
+        "upstream/core/tests/test_code_traceability_application.py": "14d6040e1589d641204e51dff9990fe4f7efa342",
+        "upstream/core/tests/test_code_traceability_events_kg.py": "b8175bb479a6bfc9fcf155a13502ec1eadddd6de",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py": "7e7e7a3c0bb3a72b7c15941d8fbdd4a6f2f5be53",
+        "upstream/core/tests/test_cognitive_policy_preservation.py": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+        "upstream/core/tests/test_e2e043_kg_boundaries.py": "4783d66a40cc81a6d47f1126b8af253a310a7259",
+        "upstream/core/tests/test_evidence_v2_gate_integration.py": "8c6996927525e1523a0f5abc121f2e1c4ba1f53d",
+        "upstream/core/tests/test_evidence_v2_mcp_boundary.py": "b9d9b584a7f38a16cabba5eeae80a3ab730dc94e",
+        "upstream/core/tests/test_flow_health_settings.py": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+        "upstream/core/tests/test_kg_decision_history_semantic.py": "5010f75564ce417e5e13e71e36bc548c8e5b53bf",
+        "upstream/core/tests/test_kg_global_discovery.py": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+        "upstream/core/tests/test_kg_graph_export.py": "788bec49a01a157ede26a5e9cb32f5a5a562d95a",
+        "upstream/core/tests/test_kg_mcp_acl_safe_write.py": "f5668a4018a4afc113b94772c1ead8bd32019882",
+        "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5",
+        "upstream/core/tests/test_mcp_context_projection.py": "e697bf69979a52040507e0d42049ddcdafbb656c",
+        "upstream/core/tests/test_mcp_current_validation_context.py": "303fb6ce496168851b1e8c91f478a80487a8290d",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py": "e3422dd6a20eaf34c530547c69bdeb8c911560ed",
+        "upstream/core/tests/test_mcp_mutation_granular_permissions.py": "a46280f8dc1e2f846f233db7e6ff7445911242fb",
+        "upstream/core/tests/test_native_projection_preparation.py": "0a1040dca8ae359ad2b4645aa709b49b63598b43",
+        "upstream/core/tests/test_open_qa_count_badges.py": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+        "upstream/core/tests/test_r01a_agents_crud_uow.py": "e9e9eb2f95c35f6a41a40adc04488d4f408fc660",
+        "upstream/core/tests/test_r01a_mcp_card_uow.py": "a763ba53554f52ca0805013cad54a7493625bb33",
+        "upstream/core/tests/test_r01a_mcp_consolidation_uow.py": "eccf236d4c1d5ef1ae969332a084f7d448583d95",
+        "upstream/core/tests/test_r01a_mcp_ideation_uow.py": "96692598d5da4aa059b835b890f1cef70d001f99",
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+        "upstream/core/tests/test_r01a_mcp_spec_uow.py": "fe941a04a7aea75c7dd2f2cfcc776b48dfbd4f7f",
+        "upstream/core/tests/test_r01a_spec_crud_uow.py": "1ea4a3a927c116df90fea527b738cb7156bbebf4",
+        "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+        "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+        "upstream/core/tests/test_r5_imp2_skip_overrides.py": "5106bb8481cdf4fd07dcaadbf4e5c60ee44528fc",
+        "upstream/core/tests/test_r5_impl3_qa_role_separation.py": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+        "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py": "288419612ec9a7953938cfee2febc786fd974e36",
+        "upstream/core/tests/test_rkg05_health_readiness.py": "4791c7ba5d176f4001784a4d0ceb0fe503ac28ff",
+        "upstream/core/tests/test_rkg07_replay_regression.py": "dda93b794f232a7d272686e416546c20687c03bf",
+        "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+        "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
+        "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py": "b2fb069833e671b15665f2c006422dd4a14738c2",
+        "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py": "734c5ab1bc761a3d2156d6fe4b6c443e61c2aaa7",
+        "upstream/core/tests/test_spec_coverage_cancelled_filter.py": "9cbe9379ab047aba6feaf4aaff93b2bf865474a6",
+        "upstream/core/tests/test_spec_evaluation_rest_parity.py": "27defda078bac0eb894ba7d3ca5fdb0ce40dd902",
+        "upstream/core/tests/test_spec_planning_readiness.py": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+        "upstream/core/tests/test_story_refinement_rest_regressions.py": "0861241a96e07e2c404d5db331c660de3a59e694",
+        "upstream/core/tests/test_task_rejected_lifecycle_core.py": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+        "upstream/core/tests/test_task_requirement_link_gate.py": "3edeaf8a49d646dbc6bb228a40a19ff9d59a0cb6",
+        "upstream/core/tests/test_test_scenario_lifecycle.py": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695",
+        "upstream/core/tests/test_transition_core_authorization.py": "d373102c8e808cbafa718e23af2f0434ccecc16b",
+        "upstream/core/tests/test_validation_gates_unchanged.py": "677f26a2a186804ff26853580f4a063923f6761c"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml",
+        "sha256": "ad2d7d82b864a5efa98f3fcf965ecf75c01ae9d971819d50ad61923e60d2520b"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_architecture_mockup_migration.py": "25cd1d3b9f45b19f02514befdd07aad339b56e70",
+        "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+        "tests/test_lite_mcp_knowledge.py": "c1b2768e10fa394d9e38ecef8a982b6606daf4e8",
+        "tests/test_lite_mcp_resources.py": "22a478ad6ebff16ed64f80239952551c81f2191a",
+        "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "passed": 21,
+      "files": {
+        "tests/test_skb_b14_kg_health.py": "d7983074b7048c5898368ed969ac018a35f79360",
+        "tests/test_card9_takedown_telemetry.py": "2bd7c93c311fc46899e891c77834ecec833f5aa8",
+        "tests/test_kg_agent_workflows_rest.py": "1e3c7182dc78f71b62769030a8f42522dd7e50a5"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml",
+        "sha256": "d5d2c99794b5f972b82c570d91af01d538501f9ead21f8390444866ec27860eb"
+      },
+      "original_junit_sha256": "f281c4443eb2d6b2a34b6fa5372ed24c0061d4c8bbeb5f640afc7ff1c9af345d"
+    }
+  ],
+  "packaged_sources": {
+    "src/pulse_lite/adapters/grafx_database_pool.py": {
+      "wheel_member": "pulse_lite/adapters/grafx_database_pool.py",
+      "sha256_lf": "4252caa02b4f2716e9ce70e0abb473e663ba6f76f9227dc985ef8a7a137a2343"
+    },
+    "src/pulse_lite/adapters/grafx_query_execution.py": {
+      "wheel_member": "pulse_lite/adapters/grafx_query_execution.py",
+      "sha256_lf": "748723c7d9ddfaac99c48c9e82d18de9bfd2d56d77cb44adabc0747896fc0078"
+    },
+    "src/pulse_lite/adapters/health_route_observation.py": {
+      "wheel_member": "pulse_lite/adapters/health_route_observation.py",
+      "sha256_lf": "4990f9ee2dc9e643603569946ea80b6455f0275420da38464c875b668d10d403"
+    },
+    "src/pulse_lite/adapters/materialization_health_observability.py": {
+      "wheel_member": "pulse_lite/adapters/materialization_health_observability.py",
+      "sha256_lf": "c5bf6e721ea291211273d4839b82a51cc5b073ba7804e9be5627b6b8d97d7edf"
+    },
+    "src/pulse_lite/adapters/routed_board_graph_composition.py": {
+      "wheel_member": "pulse_lite/adapters/routed_board_graph_composition.py",
+      "sha256_lf": "8ddc0040c3cb51886a26a6214af4568580720371424dc7cab1343cb1eb0aa7cd"
+    },
+    "src/core/kg/interfaces/graph_query_execution.py": {
+      "wheel_member": "core/kg/interfaces/graph_query_execution.py",
+      "sha256_lf": "48a5876a46df18622ef332695a7c601514d79f7b3d11840b10c9a811ca9cc02f"
+    },
+    "src/core/kg/tier_power.py": {
+      "wheel_member": "core/kg/tier_power.py",
+      "sha256_lf": "22dffab2255e29ee107610d5ffc6f07f6db38fd125103ea7def29a809301f8b4"
+    },
+    "src/core/services/application_kg.py": {
+      "wheel_member": "core/services/application_kg.py",
+      "sha256_lf": "9936c0281bcfa8c92f2c7a0f1bd0719e7006604d14e277c5bc49d50be3007175"
+    },
+    "src/core/application/use_cases/operational_rest.py": {
+      "wheel_member": "core/application/use_cases/operational_rest.py",
+      "sha256_lf": "c58f5cf5ab07b115f39e5b4676c9350233c853737267e36eb6f4628c5c9329d6"
+    },
+    "src/pulse_lite/api/bug_cognitive_closure.py": {
+      "wheel_member": "pulse_lite/api/bug_cognitive_closure.py",
+      "sha256_lf": "4672ba21d7ec7f90cefaf350c1812d8a6dcc82faadf52ad09311a3e35af6c94f"
+    },
+    "src/core/services/kg_health_service.py": {
+      "wheel_member": "core/services/kg_health_service.py",
+      "sha256_lf": "0def51d17db0fe5559c916bf489d388ab47714e52bd02f410a357db570702a20"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "scripts/run_kg_tick_once.py": {
+      "id": "files:core:scripts/run_kg_tick_once.py",
+      "authority": "M01/M11/M12/A66",
+      "baseline_blob": "5da36c7b2682220a96cb2d85cd75d4eff73ef17c",
+      "candidate_blob": "b8f4fd0ac09662a809e52e29c20741526a43de2e",
+      "authorized_delta": "Run the native graph tick against initialized Lite storage and hold the serving lock through cleanup.",
+      "review": "The standalone tick resolves the same initialized Lite home as serve, refuses an active serve lock before opening SQLite, verifies the relational schema before mutation, and invokes the native tick in one transaction with graph and database shutdown.",
+      "cases": [
+        "tests/test_kgd01_close_guard_failclosed.py::test_manual_kg_tick_commits_one_run_to_the_initialized_home",
+        "tests/test_kgd01_close_guard_failclosed.py::test_manual_kg_tick_leaves_an_unowned_database_untouched",
+        "tests/test_kgd01_close_guard_failclosed.py::test_s10_run_kg_tick_once_refuses_live_serve_lock"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "src/core/application/use_cases/operational_rest.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/operational_rest.py",
+      "authority": "M01/M02/M11/M14/R08/K17",
+      "baseline_blob": "16c761f8a72c59f17c318c5db8954c0bd9b47401",
+      "candidate_blob": "98bb500d0ef98aad81bcac4d3ba7f765c93a993c",
+      "authorized_delta": "Bind the optional native Board selector to the Bug's actual Board and accept nullable evidence before native validation.",
+      "review": "Bug evaluation accepts the native optional evidence input and refuses an explicit board mismatch before evaluating the Bug, with the previous board-derived request still supported.",
+      "cases": [
+        "tests/test_rest_board_scope_hardening.py::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[evaluate]",
+        "tests/test_rest_board_scope_hardening.py::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[no_action]",
+        "tests/test_rest_board_scope_hardening.py::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[skip]",
+        "upstream/core/tests/test_bug_evaluate_s2.py::test_rest_bug_evaluation_matches_native_mcp_verdict"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "inventory/evidence/knowledge-operations-file-deltas/kg-operations-side.xml"
+      ]
+    },
+    "src/core/kg/interfaces/graph_query_execution.py": {
+      "id": "files:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py",
+      "authority": "M02/M11",
+      "baseline_blob": "18793a24c5f28d052b1adfcade9ea348e434b8f5",
+      "candidate_blob": "1ad3d533f78959c496d2304e2f69a043f0121109",
+      "authorized_delta": "Declare the existing-only query option used by Lite search.",
+      "review": "The query protocol represents existing-only reads through an optional boolean with the native default preserved. Prepared-reader and cold-reader cases exercise graph access through these scopes.",
+      "cases": [
+        "tests/test_routed_board_graph_composition.py::test_coverage_cold_readers_never_open_checkpoint_or_prepare",
+        "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[False]",
+        "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[True]"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "src/core/kg/tier_power.py": {
+      "id": "files:core:src/okto_pulse/core/kg/tier_power.py",
+      "authority": "M02/M11",
+      "baseline_blob": "af342d49be4e677241b1baea95ae592c603319b5",
+      "candidate_blob": "d10c845ac3c6e1ff3d033ab1a10a97c8034485a3",
+      "authorized_delta": "Read active source details for ranked hits and exact proposal citations.",
+      "review": "Lite knowledge consumers opt into live source detail enrichment and deterministic tie resolution. The enrichment uses a bounded typed lookup and applies graph layer, supersession, active-source, and code-traceability visibility filters.",
+      "cases": [
+        "tests/test_kg_agent_workflows_rest.py::test_agent_natural_query_preserves_source_time_and_layer",
+        "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources"
+      ],
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/services/application_kg.py": {
+      "id": "files:core:src/okto_pulse/core/services/application_kg.py",
+      "authority": "M01/M02/M14/R08/K17",
+      "baseline_blob": "1c341f8845ba59cf42bc43839752cfe0d1b600fc",
+      "candidate_blob": "ede688c86efbbb0ae8cdab05ac27678bbac71983",
+      "authorized_delta": "Expose the existing Board, agent and state check for an open consolidation session.",
+      "review": "The inbound consolidation boundary delegates board, owner, open state, and optional pending-commit handling to the existing session primitive. The REST replay traverses the session lifecycle and rejects another agent or board.",
+      "cases": [
+        "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_rest_consolidation_session_persists_and_hides_foreign_sessions"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml"
+      ]
+    },
+    "src/core/services/kg_health_service.py": {
+      "id": "files:core:src/okto_pulse/core/services/kg_health_service.py",
+      "authority": "M01/M11/K17",
+      "baseline_blob": "929c18d4f5e7bfd2f78434cacfd11581551b4ee8",
+      "candidate_blob": "f5543e1b6ae6b72e2982f35299639bc8fef666ef",
+      "authorized_delta": "Preserve evaluated native digest parity when the separate graph metrics probe is unavailable.",
+      "review": "The digest-layer parity result retains its own observation status when an unrelated graph-metrics call times out. A failed parity observation still suppresses the mismatch evidence.",
+      "cases": [
+        "upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[digest_layer_parity-parity_snapshot]",
+        "upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[graph_metrics-graph_snapshot]"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/kg-parity-budget.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/grafx_database_pool.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/grafx_database_pool.py",
+      "authority": "M01/M11/K17/A39",
+      "baseline_blob": "31db3eb8bf2b255a54c0eacef5f3270494d11355",
+      "candidate_blob": "31253c3948e3af1371f3a44a7d6595aa1ba4344b",
+      "authorized_delta": "Let existing-only observers skip a contended pool without opening or changing a participant.",
+      "review": "Existing, pinned readers accept a nonblocking admission request so a busy pool can be bypassed. Blocking callers keep the existing deadline and atomic participant pinning.",
+      "cases": [
+        "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[False]",
+        "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[True]",
+        "tests/test_routed_board_graph_composition.py::test_prepared_readers_pin_exact_generation_and_release_on_failure"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/grafx_query_execution.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/grafx_query_execution.py",
+      "authority": "M08/M11",
+      "baseline_blob": "d5cce1e07a18720cff3a47b7cb1374c86479b295",
+      "candidate_blob": "a88260de73c67b12cced48eecd84e76e87d65243",
+      "authorized_delta": "Keep reported query time within the configured budget despite monotonic clock rounding.",
+      "review": "Nested query scopes keep the board and existing-only policy and cap remaining time at the narrowest requested budget, including when the monotonic calculation rounds upward.",
+      "cases": [
+        "tests/test_kg_query_policy_transports.py::test_remaining_time_never_rounds_above_the_board_budget",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[12-12-analytics]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[12-12-cypher]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[12-12-search]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[30000-800-analytics]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[30000-800-cypher]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[30000-800-search]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[None-800-analytics]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[None-800-cypher]",
+        "tests/test_kg_query_policy_transports.py::test_rest_reads_persisted_board_deadline[None-800-search]"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/health_route_observation.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/health_route_observation.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "9cda40197ecebd1726b243b6a27c131e04cede5a",
+      "candidate_blob": "1102f591b406ad511bd98955e933072165d1e1b7",
+      "authorized_delta": "Cap the remaining worker budget at the existing route observation deadline after clock rounding.",
+      "review": "Route metadata still uses its scoped, request-local worker and clamps the requested timeout to the original observation cap before accessing the graph.",
+      "cases": [
+        "tests/test_health_route_observation.py::test_previous_request_cannot_supply_stale_route_metadata",
+        "tests/test_health_route_observation.py::test_repeated_route_reads_share_scope_on_worker_and_preserve_identity",
+        "tests/test_health_route_observation.py::test_rest_route_metadata_cannot_block_the_event_loop"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/kg-operations-side.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/materialization_health_observability.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/materialization_health_observability.py",
+      "authority": "M01/K09/K17",
+      "baseline_blob": "14ae51cda31e65f493f9a062dc698b066ac42a14",
+      "candidate_blob": "b54d4e9d03efdfb5bea6db065225e02b5c70a5a0",
+      "authorized_delta": "Keep the mutation guard observation timeout within its native limit when the clock does not advance.",
+      "review": "The mutation guard retains the exact 350 ms cap while honoring an earlier caller deadline and refusing late or unavailable observations.",
+      "cases": [
+        "tests/test_materialization_health_observability.py::test_mutation_guard_caps_scope_timeout_when_monotonic_clock_does_not_advance",
+        "tests/test_materialization_health_observability.py::test_mutation_guard_discards_late_stat_and_does_not_report_clean",
+        "tests/test_materialization_health_observability.py::test_mutation_guard_missing_scope_or_expired_deadline_never_calls_paths"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/routed_board_graph_composition.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/routed_board_graph_composition.py",
+      "authority": "M01/M11/K15/K17/A39",
+      "baseline_blob": "3dfcd427409b45a08de8430309bf8123b0c02cae",
+      "candidate_blob": "f65e9da55ee8a13034876cffcaf3060ca5a07d70",
+      "authorized_delta": "Prepare cold Grafx reader lanes through fenced checkpoint recovery and try alternate prepared lanes before waiting on a contended pool.",
+      "review": "Prepared reads try alternate lanes before waiting within the shared deadline. Foreground opens and explicit preparation share the same fenced cold-join checkpoint path and preserve route identity and lease cleanup.",
+      "cases": [
+        "tests/test_routed_board_graph_composition.py::test_coverage_cold_readers_never_open_checkpoint_or_prepare",
+        "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[False]",
+        "tests/test_routed_board_graph_composition.py::test_existing_reader_tries_another_lane_during_unrelated_open[True]",
+        "tests/test_routed_board_graph_composition.py::test_first_reader_join_checkpoints_transparently_when_wal_is_ahead[foreground]",
+        "tests/test_routed_board_graph_composition.py::test_first_reader_join_checkpoints_transparently_when_wal_is_ahead[lifecycle]",
+        "tests/test_routed_board_graph_composition.py::test_prepared_readers_pin_exact_generation_and_release_on_failure",
+        "tests/test_routed_board_graph_composition.py::test_routed_open_refuses_lost_ownership_before_preparing_readers[prepare_query_reader]",
+        "tests/test_routed_board_graph_composition.py::test_routed_open_refuses_lost_ownership_before_preparing_readers[prepare_query_readers]"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "src/pulse_lite/api/bug_cognitive_closure.py": {
+      "id": "files:community:src/okto_pulse/community/api/bug_cognitive_closure.py",
+      "authority": "M01/M02/M11/M14/R08/K17",
+      "baseline_blob": "274a70b39a02997bd6f47048d94a32c1d7b95a9e",
+      "candidate_blob": "f4b249dc7725f93fc8ffa64ff0fa42aa4aa12021",
+      "authorized_delta": "Bind the optional native Board selector to the Bug's actual Board and accept nullable evidence before native validation.",
+      "review": "The existing evaluate route forwards an optional board query selector and accepts omitted or explicit null evidence. Route results retain native verdict parity and the missing-Bug response for a wrong board.",
+      "cases": [
+        "tests/test_rest_board_scope_hardening.py::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[evaluate]",
+        "tests/test_rest_board_scope_hardening.py::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[no_action]",
+        "tests/test_rest_board_scope_hardening.py::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[skip]",
+        "upstream/core/tests/test_bug_evaluate_s2.py::test_rest_bug_evaluation_matches_native_mcp_verdict"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "inventory/evidence/knowledge-operations-file-deltas/kg-operations-side.xml"
+      ]
+    },
+    "tests/test_c10_topic_group_counts.py": {
+      "id": "files:community:tests/test_c10_topic_group_counts.py",
+      "authority": "M14/K05/K15",
+      "baseline_blob": "7741a800756f260e407e182f4c221b37ffa04b34",
+      "candidate_blob": "8600e717d2fa585d6e0f15296d5a4eb2a730844b",
+      "authorized_delta": "Verify native Topic create, edit, deletion and Board-contained merge while preserving Story-Ideation links.",
+      "review": "Uses the production semantic session and tests topic create, patch, in-use refusal, merge accounting, foreign-board isolation, preserved story links, and empty-topic deletion.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_card9_takedown_telemetry.py": {
+      "id": "files:community:tests/test_card9_takedown_telemetry.py",
+      "authority": "M02/M11/R08/K15/K17",
+      "baseline_blob": "06c0cb2f6fb3e5e77eb062d6f0321fcf94619bbc",
+      "candidate_blob": "2bd7c93c311fc46899e891c77834ecec833f5aa8",
+      "authorized_delta": "Compare native and REST audit timelines and entity verdicts on a disposable Board.",
+      "review": "Exercises native and REST evidence selectors, scoped and missing telemetry, read-only parity, and grounding output for supplied and inferred entities.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml",
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_f09_graph_adapters.py": {
+      "id": "files:community:tests/test_f09_graph_adapters.py",
+      "authority": "M01/R07/K17",
+      "baseline_blob": "8ad4408ebe135e6f3bed80d4f5af5cfa2c7d63b8",
+      "candidate_blob": "1b2aef49142ff0ac706e0fefef9a1228ccd45a64",
+      "authorized_delta": "Resolve the monorepo packages when checking graph backend ownership and DDL.",
+      "review": "Uses the monorepo source resolver for the same Community adapter ownership and Core boundary assertions.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "tests/test_global_discovery_recovery_runtime_composition.py": {
+      "id": "files:community:tests/test_global_discovery_recovery_runtime_composition.py",
+      "authority": "M01/K05/K17",
+      "baseline_blob": "3b3ba2a59e4ca50ba273cab62f9d7f48c72605fc",
+      "candidate_blob": "1b79d2304461fdc6ba5e5a2e9f1c0d916c21583d",
+      "authorized_delta": "Verify installed trigger SQL against the preserved v0.4.3 revision manifest.",
+      "review": "Pins the expanded Global Discovery source-revision trigger manifest and proves it includes both Task requirement-decision tables alongside the retained sources.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "tests/test_kg_power_rest_authorization.py": {
+      "id": "files:community:tests/test_kg_power_rest_authorization.py",
+      "authority": "M02/M11/M14/R08/K15/K17",
+      "baseline_blob": "210161d665ff0c7b6ee38200c85bebd2ccf90c13",
+      "candidate_blob": "862ffedb7c0b675844b4f5ddaf7a79f0739aad23",
+      "authorized_delta": "Extend retired-Board denial coverage to the retained Knowledge power reads.",
+      "review": "Extends the existing Board authorization and provider checks to decision history, constraint explanation, alternatives, and learning from Bugs.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_kg_query_policy_transports.py": {
+      "id": "files:community:tests/test_kg_query_policy_transports.py",
+      "authority": "M11/K15/K17",
+      "baseline_blob": "f0aa1e7ece806db6fc3235590f1c9ddc83296150",
+      "candidate_blob": "f020e88a8edb919556c8ad293e8a8cfc3c3c4987",
+      "authorized_delta": "Verify rounded query budgets remain within the board-scoped deadline.",
+      "review": "Retains transport deadline tests and adds an exact monotonic-rounding check for nested board query scopes.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_kgd01_close_guard_failclosed.py": {
+      "id": "files:community:tests/test_kgd01_close_guard_failclosed.py",
+      "authority": "M01/M11/M12/A66",
+      "baseline_blob": "46b5da75523426762f55e87dc5b95a6d106234c2",
+      "candidate_blob": "c112b61e2c1223747ef7f579714c22f45a2eeb35",
+      "authorized_delta": "Exercise the relocated tick command with a live lock, initialized Lite storage and an unowned database.",
+      "review": "Runs the integrated helper against isolated homes to check live-lock refusal, exactly one committed native tick, and read-only refusal of an unowned database.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "tests/test_learning_capture_rest.py": {
+      "id": "files:community:tests/test_learning_capture_rest.py",
+      "authority": "M02/M11/R08/K15/K17",
+      "baseline_blob": "7a461552364fd59aaadf2b4188b39f4812aa3d7f",
+      "candidate_blob": "a212e6cd60db3e9027c790fd5f64bd289bb9bdbd",
+      "authorized_delta": "Compare signed-source preview, standalone capture and durable history with the native MCP handlers.",
+      "review": "Verifies existing REST source projections, create and retry semantics, unavailable candidates, changed reuse targets, and paginated capture history against the native MCP services.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_m4_non_public_vector_measurement_driver.py": {
+      "id": "files:community:tests/test_m4_non_public_vector_measurement_driver.py",
+      "authority": "M01/K09/K17",
+      "baseline_blob": "0170b72bce9c48c834ad99e54424c026037ba604",
+      "candidate_blob": "3bea8838610123d181e643c213aa5746e53597a4",
+      "authorized_delta": "Verify exact dependency source origins from an independent directory without PYTHONPATH.",
+      "review": "Keeps explicit deterministic dependency resolution for the tagged Grafx checkout and replaces the separate Core checkout with the monorepo package paths.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "tests/test_materialization_health_observability.py": {
+      "id": "files:community:tests/test_materialization_health_observability.py",
+      "authority": "K09/K17",
+      "baseline_blob": "f667c1161096ec7111141475369e98467725ab26",
+      "candidate_blob": "05f0b0c57100e64b757268049a3ef46a6ea49cf0",
+      "authorized_delta": "Cover the mutation guard when consecutive monotonic readings return the same value.",
+      "review": "Adds a frozen monotonic clock case for the graph observation cap alongside the retained availability and shutdown cases.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "tests/test_r08a_mcp_auth_adapter.py": {
+      "id": "files:community:tests/test_r08a_mcp_auth_adapter.py",
+      "authority": "M14/R04/K15/K17",
+      "baseline_blob": "c51ab59c6c52a6e4ebe9d314c9f8001aa8bd74bd",
+      "candidate_blob": "2c5b323e02371190a1a6bbbc39b54fcb6dd7fb5a",
+      "authorized_delta": "Verify the local credential projection authenticates without changing key usage or returning role permissions.",
+      "review": "Checks that Lite authentication retains the native identity while omitting the permissions payload in the Lite context.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_recovery_materialization_observation.py": {
+      "id": "files:community:tests/test_recovery_materialization_observation.py",
+      "authority": "K09/K17",
+      "baseline_blob": "9b71e738a7ffaca45f52055bbd073ed94e085462",
+      "candidate_blob": "5ce8f75c07e1f7c5551a9afd59f90eb341060738",
+      "authorized_delta": "Verify the unchanged recovery deadline using the actual monotonic clock interval.",
+      "review": "Checks the same expired-request behavior against the exact deadline established from the recorded start time.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    },
+    "tests/test_reflective_query_adapters.py": {
+      "id": "files:community:tests/test_reflective_query_adapters.py",
+      "authority": "M11/K15/K17",
+      "baseline_blob": "670d4ea50e3d2b187fc39c5c927761a69c3373f0",
+      "candidate_blob": "02f54608f748e758683395687089b125ae439e9f",
+      "authorized_delta": "Exercise the declared reflective query deadline while retaining the rejected terminal result.",
+      "review": "Keeps the native terminal and verification assertions and explicitly checks a 25-second requested budget within the board policy.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml"
+      ]
+    },
+    "tests/test_routed_board_graph_composition.py": {
+      "id": "files:community:tests/test_routed_board_graph_composition.py",
+      "authority": "M01/M11/K15/K17/A39",
+      "baseline_blob": "005213ac52877c39fed79a2adf8d1fcb16576839",
+      "candidate_blob": "45edbc681269701f78911856c388c914f5991158",
+      "authorized_delta": "Verify fenced checkpoint recovery and existing-only admission during an unrelated Board open.",
+      "review": "Adds contention and fallback checks across multiple prepared lanes and verifies WAL recovery for both foreground reads and explicit reader preparation.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-runtime.xml"
+      ]
+    }
+  }
+}

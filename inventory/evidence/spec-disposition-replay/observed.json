@@ -1,0 +1,1910 @@
+{
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "original_stores_used": false,
+  "server_starts": 3,
+  "control_board_unchanged": true,
+  "cases": {
+    "blocking": {
+      "board": "bed845cd-db82-4020-af50-34652ede7657",
+      "subject": "spec-disposition-source-blocking",
+      "original": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": false,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "evidence_id": "code_evidence_43649293771a4032ad64298fad9593de",
+      "receipt_id": "code_receipt_f25c543abb704fed804ce4dcc0545f78",
+      "spec": "83af0f91-c999-452a-a2bd-e7f1e471298c",
+      "before": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "blocking",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_43649293771a4032ad64298fad9593de"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        },
+        "gate": {
+          "mode": "blocking",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": false,
+          "passed": false,
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_43649293771a4032ad64298fad9593de"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_43649293771a4032ad64298fad9593de"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "code_evidence_disposition_required"
+          ],
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "next_action": "review_planning_content"
+        },
+        "transition_revision": 3801198914343628
+      },
+      "saved": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": false,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "reopened": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "blocking",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_43649293771a4032ad64298fad9593de"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        },
+        "gate": {
+          "mode": "blocking",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": false,
+          "passed": false,
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_43649293771a4032ad64298fad9593de"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_43649293771a4032ad64298fad9593de"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "code_evidence_disposition_required"
+          ],
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "next_action": "review_planning_content"
+        },
+        "transition_revision": 3801198914343628
+      },
+      "decision": {
+        "rest_status": 409,
+        "rest_error": {
+          "code": "code_evidence_disposition_required",
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "details": {
+            "evidence_pending_ids": [
+              "code_evidence_43649293771a4032ad64298fad9593de"
+            ],
+            "evidence_disposition_coverage_pct": 0.0,
+            "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29",
+            "gate_phases": [
+              "spec_evidence_disposition"
+            ],
+            "blockers": [
+              {
+                "code": "code_evidence_disposition_required",
+                "message": "Every active inherited Evidence needs a link or final disposition.",
+                "blocking": true,
+                "details": {
+                  "evidence_pending_ids": [
+                    "code_evidence_43649293771a4032ad64298fad9593de"
+                  ],
+                  "evidence_disposition_coverage_pct": 0.0,
+                  "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+                },
+                "remediation": [
+                  {
+                    "action": "link_evidence_or_set_final_disposition",
+                    "tool": null,
+                    "ui": "Code Evidence Matrix",
+                    "rest_actions": [
+                      {
+                        "method": "POST",
+                        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+                      },
+                      {
+                        "method": "PUT",
+                        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remediation": [
+            {
+              "action": "link_evidence_or_set_final_disposition",
+              "tool": null,
+              "ui": "Code Evidence Matrix",
+              "rest_actions": [
+                {
+                  "method": "POST",
+                  "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+                },
+                {
+                  "method": "PUT",
+                  "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+                }
+              ]
+            }
+          ]
+        },
+        "mcp_error": {
+          "code": "POLICY_BLOCKED",
+          "message": "Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+          "details": {
+            "remediation": {
+              "action": "link_evidence_or_set_final_disposition",
+              "tool": null,
+              "ui": "Code Evidence Matrix",
+              "rest_actions": [
+                {
+                  "method": "POST",
+                  "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+                },
+                {
+                  "method": "PUT",
+                  "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+                }
+              ]
+            },
+            "reason": "code_evidence_disposition_required"
+          },
+          "retryable": false
+        }
+      },
+      "after": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "blocking",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_43649293771a4032ad64298fad9593de"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        },
+        "gate": {
+          "mode": "blocking",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": false,
+          "passed": false,
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_43649293771a4032ad64298fad9593de"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "7943c05a-0002-4e4c-8a59-2bfe98162f29"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_43649293771a4032ad64298fad9593de"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "code_evidence_disposition_required"
+          ],
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "next_action": "review_planning_content"
+        },
+        "transition_revision": 3801198914343628
+      }
+    },
+    "advisory": {
+      "board": "d249c9f6-cc70-4f3f-be0a-b00c6f91f478",
+      "subject": "spec-disposition-source-advisory",
+      "original": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": false,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "evidence_id": "code_evidence_e622dc9c20f74aeb8e30d59355b2785d",
+      "receipt_id": "code_receipt_d3735e19dd244c238d22f3b34d2323b2",
+      "spec": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb",
+      "before": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "26e9220a-a201-47e6-95ad-f099fd6ad8f0"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "blocking",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        },
+        "gate": {
+          "mode": "blocking",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": false,
+          "passed": false,
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "26e9220a-a201-47e6-95ad-f099fd6ad8f0"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "code_evidence_disposition_required"
+          ],
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "next_action": "review_planning_content"
+        },
+        "transition_revision": 887983648447188
+      },
+      "saved": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": false,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "reopened": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "26e9220a-a201-47e6-95ad-f099fd6ad8f0"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "advisory",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        },
+        "gate": {
+          "mode": "advisory",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": true,
+          "passed": false,
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": false,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "26e9220a-a201-47e6-95ad-f099fd6ad8f0"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "code_evidence_disposition_required"
+          ],
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "next_action": "review_planning_content"
+        },
+        "transition_revision": 887983648447188
+      },
+      "decision": {
+        "mcp": {
+          "state": "review",
+          "revision": 2973195002636604,
+          "gates": [
+            {
+              "id": "spec.done.scope_progress",
+              "enabled": true,
+              "severity": "blocking",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "origin": "lite_scope_progress",
+              "configuration": {
+                "implementation_results_required": true,
+                "criterion_links_required": true,
+                "scenario_results_required": true
+              },
+              "evaluation_reason": "Current scope has blocking progress items.",
+              "result": "fail"
+            },
+            {
+              "id": "spec.done.missing_link_gate",
+              "origin": "relational_source",
+              "configuration": {
+                "mode": "advisory"
+              },
+              "enabled": false,
+              "severity": "advisory",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "evaluation_reason": "Current declared references are resolved.",
+              "result": "skipped"
+            },
+            {
+              "id": "spec.draft.none",
+              "enabled": false,
+              "severity": "advisory",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "origin": "core_sdlc_registry_v1",
+              "configuration": {
+                "registry_gate": "none",
+                "preconditions": [],
+                "policy_compliance": false
+              },
+              "evaluation_reason": "This edge has no configured gate.",
+              "result": "skipped"
+            },
+            {
+              "id": "spec.approved.none",
+              "enabled": false,
+              "severity": "advisory",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "origin": "core_sdlc_registry_v1",
+              "configuration": {
+                "registry_gate": "none",
+                "preconditions": [],
+                "policy_compliance": false
+              },
+              "evaluation_reason": "This edge has no configured gate.",
+              "result": "skipped"
+            },
+            {
+              "id": "spec.validated.spec_validation",
+              "enabled": true,
+              "severity": "blocking",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "origin": "core_sdlc_registry_v1",
+              "configuration": {
+                "registry_gate": "spec_validation",
+                "preconditions": [
+                  "spec_validation_ready"
+                ],
+                "policy_compliance": true
+              },
+              "evaluation_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+              "result": "fail"
+            },
+            {
+              "id": "spec.in_progress.spec_evaluation",
+              "enabled": true,
+              "severity": "blocking",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "origin": "core_sdlc_registry_v1",
+              "configuration": {
+                "registry_gate": "spec_evaluation",
+                "preconditions": [
+                  "spec_evaluation_ready",
+                  "spec_dependencies_ready"
+                ],
+                "policy_compliance": false
+              },
+              "evaluation_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+              "result": "fail"
+            },
+            {
+              "id": "spec.cancelled.cancellation_reason",
+              "enabled": true,
+              "severity": "blocking",
+              "scope": {
+                "type": "spec",
+                "id": "9af0d7fe-de3f-4ac8-83a9-b106cd4283bb"
+              },
+              "revision": 2,
+              "origin": "core_sdlc_registry_v1",
+              "configuration": {
+                "registry_gate": "cancellation_reason",
+                "preconditions": [
+                  "non_empty_cancellation_reason"
+                ],
+                "policy_compliance": false
+              },
+              "evaluation_reason": "The transition preview allows this edge.",
+              "result": "pass"
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "review",
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_e622dc9c20f74aeb8e30d59355b2785d"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        }
+      }
+    },
+    "bypass": {
+      "board": "362b34de-7dc2-4de3-9bde-3d2da84ddc59",
+      "subject": "spec-disposition-source-bypass",
+      "original": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": false,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "evidence_id": "code_evidence_43d1bada18864cb6bf61fd05bb753b2d",
+      "receipt_id": "code_receipt_25379d6b31ce4b2bbbc8a129ee599ac3",
+      "spec": "cbc6c74c-9681-4a87-8a1a-acfa65c18474",
+      "before": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "7d233c12-02e1-422c-817a-48df9cbd5593"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "blocking",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_43d1bada18864cb6bf61fd05bb753b2d"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": false
+        },
+        "gate": {
+          "mode": "blocking",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": false,
+          "passed": false,
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_43d1bada18864cb6bf61fd05bb753b2d"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "7d233c12-02e1-422c-817a-48df9cbd5593"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_43d1bada18864cb6bf61fd05bb753b2d"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "code_evidence_disposition_required"
+          ],
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "next_action": "review_planning_content"
+        },
+        "transition_revision": 3221088948995079
+      },
+      "saved": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": true,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": false,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "reopened": {
+        "snapshot": {
+          "status": "draft",
+          "version": 1,
+          "edition": 1,
+          "source_refinement_snapshot_id": "7d233c12-02e1-422c-817a-48df9cbd5593"
+        },
+        "settings": {
+          "analytics": {
+            "version": 1,
+            "flow_health": {
+              "version": 1,
+              "general_stale_hours": 72,
+              "rejected_stale_hours": 96,
+              "overrides": {}
+            }
+          },
+          "max_scenarios_per_card": 3,
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false,
+          "skip_task_requirement_link_gate_global": false,
+          "skip_decisions_coverage_global": false,
+          "skip_cognitive_consolidation": false,
+          "bug_learning_closeout": "advisory",
+          "missing_link_gate": "advisory",
+          "kg_query_timeout_ms": 15000,
+          "allow_agent_self_answering": true,
+          "require_full_context_for_critical_actions": true,
+          "reviewer_separation_mode": "warn",
+          "lint_languages": [],
+          "impact_evidence_mode": "off",
+          "design_system_gate_mode": "off",
+          "code_traceability": {
+            "mode": "blocking",
+            "evidence_attestation": "required",
+            "target_resolution": "advisory",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 3600,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "metadata_only"
+          },
+          "delivery_evidence_gate": "blocking",
+          "require_task_validation": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "require_spec_validation": false,
+          "min_spec_confidence": 70,
+          "min_spec_clarity": 80,
+          "min_spec_assertiveness": 80,
+          "min_spec_decidability": 80,
+          "max_spec_ambiguity": 30,
+          "require_ideation_ambiguity_gate": false,
+          "max_ideation_ambiguity": 3,
+          "require_refinement_ambiguity_gate": false,
+          "max_refinement_ambiguity": 3,
+          "require_spec_resource_task_coverage": true,
+          "auto_derive_spec_resources_enabled": false,
+          "auto_derive_spec_resource_types": [],
+          "require_test_task_for_bug": true,
+          "bug_test_gate_min_severity": "minor",
+          "skip_test_evidence_global": false
+        },
+        "preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "public_preview": {
+          "to_status": "review",
+          "label": "Review",
+          "gate": "none",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [],
+          "capabilities": [],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "transition_not_allowed"
+          ],
+          "policy_compliance": false,
+          "policy_compliance_decision": null
+        },
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_43d1bada18864cb6bf61fd05bb753b2d"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": true
+        },
+        "gate": {
+          "mode": "blocking",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": true,
+          "passed": true,
+          "blockers": [],
+          "evidence_disposition_coverage": {
+            "total": 1,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 1,
+            "pending_ids": [
+              "code_evidence_43d1bada18864cb6bf61fd05bb753b2d"
+            ],
+            "coverage_pct": 0.0
+          },
+          "evidence_coverage_skipped": true,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "planning": {
+          "key": "code_evidence",
+          "state": "ready",
+          "mode": "off",
+          "applicable": true,
+          "native_result": "off",
+          "result_ids": [],
+          "reason_codes": [
+            "disabled_by_board_policy"
+          ],
+          "message": null,
+          "next_action": null
+        },
+        "transition_revision": 3221088948995079
+      },
+      "decision": {
+        "rest_status": 200,
+        "state": "review"
+      },
+      "after": {
+        "status": "review",
+        "coverage": {
+          "total": 1,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 1,
+          "pending_ids": [
+            "code_evidence_43d1bada18864cb6bf61fd05bb753b2d"
+          ],
+          "coverage_pct": 0.0,
+          "skipped": true
+        }
+      }
+    }
+  }
+}

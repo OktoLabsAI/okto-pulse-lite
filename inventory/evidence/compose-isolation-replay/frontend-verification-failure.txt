@@ -1,0 +1,3 @@
+/d/Projetos/Techridy/okto-pulse-lite/.worktrees/r5|npm|--prefix frontend ci
+/d/Projetos/Techridy/okto-pulse-lite/.worktrees/r5|npm|--prefix frontend run build
+/d/Projetos/Techridy/okto-pulse-lite/.worktrees/r5|npm|--prefix frontend run verify:frontend-dist

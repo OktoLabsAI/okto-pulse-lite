@@ -2,12 +2,13 @@
  * Agents Modal - Global agent management + board access control
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { X, Plus, Copy, RefreshCw, Trash2, Key, FileJson, Terminal, Shield, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useDashboardApi } from '@/services/api';
 import { useCurrentBoard } from '@/store/dashboard';
 import type { Agent, AgentSummary } from '@/types';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { usePermissions } from '@/hooks/usePermissions';
 
@@ -81,6 +82,8 @@ export function AgentsModal({ isOpen, onClose }: AgentsModalProps) {
   const [grantAgentId, setGrantAgentId] = useState('');
   const [revealedAgentKeys, setRevealedAgentKeys] = useState<Record<string, string>>({});
 
+  const titleId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(isOpen);
   useEscapeToClose(onClose, { enabled: isOpen });
 
   // Load my agents on open
@@ -235,16 +238,22 @@ export function AgentsModal({ isOpen, onClose }: AgentsModalProps) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="modal-content max-w-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         data-tour-id="agents.modal.entry"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={onKeyDown}
       >
         <div className="modal-header">
-          <h2 className="font-semibold text-lg flex items-center gap-2">
+          <h2 id={titleId} className="font-semibold text-lg flex items-center gap-2">
             <Key size={20} />
             Agents
           </h2>
-          <button onClick={onClose} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded">
+          <button type="button" aria-label="Close Agents" onClick={onClose} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded">
             <X size={20} />
           </button>
         </div>

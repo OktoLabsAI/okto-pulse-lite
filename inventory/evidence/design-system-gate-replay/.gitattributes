@@ -1,0 +1,4 @@
+* text eol=lf
+historical/** -text -diff
+*-before.json -text whitespace=cr-at-eol
+*-restart.json -text whitespace=cr-at-eol

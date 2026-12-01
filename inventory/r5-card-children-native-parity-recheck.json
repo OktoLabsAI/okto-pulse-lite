@@ -1,0 +1,39 @@
+{
+  "scope": "Isolated replay of the frozen Community group 018 Test Card family variant.",
+  "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "wheel": {
+    "path": "D:/tmp/r5-mcp-planning-read-1b31/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e"
+  },
+  "original": {
+    "edition": "community",
+    "group": "018",
+    "node": "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]",
+    "outcome": "failure",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/community/018.xml",
+      "sha256": "e71341893f26d239557f90dcd1fc18009803487b875c3bf2fbc3f4d4839fcef1"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/community/018.log",
+      "sha256": "8246a2cf85d70314c770682ab619eecea13cd8e254ccbafffa860f6713fc2c13"
+    }
+  },
+  "replay": {
+    "node": "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]",
+    "outcome": "passed",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/case.xml",
+      "sha256": "6499ed2463e5092967721a1ca9680d6e415fcb65ceeba14b6ac3b4347e1dea81"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/case.log",
+      "sha256": "6c444790687f5ff60ab3c153ca274b9f35a987c93f8097e7332346e91de27614"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/observations.json",
+      "sha256": "b60fa69a86b00ddc88022b1ffc02c900869d198ca0d504289f0b91860bbd57e9"
+    }
+  },
+  "observation": "The originals record a materialization-health probe deadline and deferred graph connectivity validation. The isolated case used the same frozen checkout, wheel, marker expression and launcher environment."
+}

@@ -1,0 +1,123 @@
+{
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "5f49ad6cd9cb5e6f7f708c283463581683115e0761c70ac6204b63611432c78c",
+    "wheel_sha256": "68b0bb6177c1a1f0df01e6f4afa151ebd0c2e4636e3074917781c6c0217c6451",
+    "installed_member_count": 1486
+  },
+  "fixture_source_sha256": "ac7456bc5ce0096b7ef5c72cdfc88acb24a094e34620bba4a52cdfa80fba61a1",
+  "fixture_source_unchanged": true,
+  "served_module_sha256": "d4306029c5ee98ebea0fd4430427612999b41416251d79cb9ef509e6c00e00af",
+  "submissions": {
+    "progress": {
+      "http_status": 201,
+      "receipt": {
+        "contract_version": "human-submission-receipt/v1",
+        "kind": "human_submission",
+        "authority": "human_declaration",
+        "origin": "human_task_submission",
+        "id": "human_receipt_8b9dd55e76314bfd8935827ef7a06bb3",
+        "submission_id": "human_submission_ea8e8bbfe7ab4b0ba712fbab0c8c03f9",
+        "board_id": "board-evidence",
+        "card_id": "task",
+        "spec_id": "spec-evidence",
+        "spec_edition": 1,
+        "actor_id": "local-user",
+        "actor_kind": "human",
+        "received_at": "2026-11-26T23:54:53.908942Z",
+        "action": "progress",
+        "before_card_version": 1,
+        "after_card_version": 1,
+        "content_sha256": "f478ea26bc35ce5ef5648aaef184dea698cc364244018d616eaad265e7b34480",
+        "intent_sha256": "6693d25aad2a03157b4e8357d25ff9d7a65e7f0e08339cfd221b09ba3cc2cd52",
+        "supersedes_submission_id": null
+      },
+      "state": "in_progress",
+      "report_link": null,
+      "exact_replay": true
+    },
+    "delivery_report": {
+      "http_status": 201,
+      "receipt": {
+        "contract_version": "human-submission-receipt/v1",
+        "kind": "human_submission",
+        "authority": "human_declaration",
+        "origin": "human_task_submission",
+        "id": "human_receipt_a2ac697e4cbe444986280641baea5110",
+        "submission_id": "human_submission_931fcb61a0ce4cebbfb260fbad1ebe3a",
+        "board_id": "board-evidence",
+        "card_id": "task",
+        "spec_id": "spec-evidence",
+        "spec_edition": 1,
+        "actor_id": "local-user",
+        "actor_kind": "human",
+        "received_at": "2026-11-26T23:54:54.620053Z",
+        "action": "delivery_report",
+        "before_card_version": 1,
+        "after_card_version": 1,
+        "content_sha256": "2a3bb138d8e68a9c65767122bda489f1deb482a042f1bc843ba5ca8ecb7b5722",
+        "intent_sha256": "4e5ab3b1374aa164bdf38b3d837669860de8e0f15329506acfa59b593dfd349c",
+        "supersedes_submission_id": null
+      },
+      "state": "validation",
+      "report_link": {
+        "index": 1,
+        "manifest_sha256": "4b57a60d21b10a8d3a30dfde2fb9cb556e42caa5075c6740194b5f92c567310b"
+      },
+      "exact_replay": true
+    }
+  },
+  "prior_records_preserved": 1,
+  "receipt_readback_after_restart": true,
+  "scope": "Browser submissions and persisted native receipts on the unified wheel, using a separate copy of the disposable two-basis fixture.",
+  "form_source": {
+    "path": "frontend/src/components/code-traceability/HumanTaskSubmissionForm.tsx",
+    "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "git_blob": "c06340f5ce32cb6fd73edb2fe23684e1604462e7"
+  },
+  "backend": {
+    "path": "D:/tmp/r5qa-5ff971bc/human-delivery-submissions/backend.xml",
+    "sha256": "bfbf1a080af4a16c57022443251bc3b24f0c837a719f84cabf7bfc9ef24ad118",
+    "passed": 2
+  },
+  "frontend": {
+    "path": "D:/tmp/r5qa-5ff971bc/human-delivery-submissions/frontend.xml",
+    "sha256": "7f7f09c2f070121022c090ac0a568e3841d8369ab192ff0c624309d40109d570",
+    "passed": 38
+  },
+  "raw_browser": {
+    "path": "D:/tmp/r5qa-5ff971bc/human-delivery-submissions/installed/browser/verify.log",
+    "sha256": "2b83bef17aae5a231f5677ed9d19fd6b0d8d7a75dd90d12ddf168b7063065b72"
+  },
+  "raw_observation": {
+    "path": "D:/tmp/r5qa-5ff971bc/human-delivery-submissions/installed/observation.json",
+    "sha256": "c709d2322b85bda5f7c64825187a29440aec162a36d6aa288a51f36c967e39fb"
+  },
+  "screenshots": [
+    {
+      "path": "output/playwright/r5-installed-human-delivery/human-update.png",
+      "width": 846,
+      "height": 354,
+      "sha256": "36a15f7e4a480e2be6058523b08299c6a34ed52ce2f80fdc298bcac117e22266"
+    },
+    {
+      "path": "output/playwright/r5-installed-human-delivery/human-report.png",
+      "width": 846,
+      "height": 354,
+      "sha256": "2835a320d9f4359643acf09eb736219724c8df833db4f3f73ab246a738f09ae9"
+    }
+  ],
+  "fixture_native_assessment": "Recorded via Card move before returning the copied Task to execution.",
+  "persisted": {
+    "human_activity_entries": 2,
+    "human_domain_events": 2,
+    "native_verification_acceptances_preserved": 7,
+    "prior_delivery_records_preserved": 7,
+    "reused_technical_records": [
+      "card_delivery_df3fd91893644adda27c9f3b377eae57"
+    ]
+  },
+  "graph_notice": "The screenshots retain the graph availability notice from the disposable fixture."
+}

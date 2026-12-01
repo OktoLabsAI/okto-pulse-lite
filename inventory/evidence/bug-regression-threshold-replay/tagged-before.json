@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "edited_major": {
+      "severity": "major",
+      "threshold": "major",
+      "gate_enabled": true,
+      "preview_code": "missing_regression_test_task",
+      "move_http": 200,
+      "move_code": null,
+      "stored_status": "in_progress",
+      "rejection_preserved_card": false
+    },
+    "edited_critical": {
+      "severity": "critical",
+      "threshold": "major",
+      "gate_enabled": true,
+      "preview_code": "missing_regression_test_task",
+      "move_http": 200,
+      "move_code": null,
+      "stored_status": "in_progress",
+      "rejection_preserved_card": false
+    },
+    "control_major": {
+      "severity": "major",
+      "threshold": "major",
+      "gate_enabled": true,
+      "preview_code": "missing_regression_test_task",
+      "move_http": 200,
+      "move_code": null,
+      "stored_status": "in_progress",
+      "rejection_preserved_card": false
+    }
+  },
+  "patch_fields": [
+    "bug_test_gate_min_severity"
+  ],
+  "unrelated_settings_unchanged": true,
+  "enabled_after_patch": true
+}

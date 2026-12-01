@@ -13,6 +13,9 @@ import re
 import subprocess
 import tomllib
 
+from lite_pydantic_inventory import ModelDeclaration, scan_pydantic_models
+from lite_typing_inventory import Declaration, scan_typing_contracts
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINES = {
@@ -95,6 +98,7 @@ def tree_files(ref: str) -> dict[str, tuple[str, str, int]]:
 
 
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+ENUM_TYPES = frozenset({"Enum", "IntEnum", "StrEnum", "Flag", "IntFlag", "ReprEnum"})
 REVIEW_TERMS = re.compile(
     r"gate|threshold|readiness|validation|attestation|receipt|separation|approval",
     re.IGNORECASE,
@@ -123,6 +127,39 @@ def class_fields(node: ast.ClassDef) -> str:
     return json.dumps(fields, ensure_ascii=False)
 
 
+def enum_declarations(module: ast.Module) -> dict[str, ast.ClassDef | ast.Assign | ast.AnnAssign]:
+    enum_names, enum_modules = set(), set()
+    for node in ast.walk(module):
+        if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "enum":
+            enum_names.update(alias.asname or alias.name for alias in node.names if alias.name in ENUM_TYPES)
+        elif isinstance(node, ast.Import):
+            enum_modules.update(alias.asname or alias.name for alias in node.names if alias.name == "enum")
+
+    def refers_to_enum(node: ast.expr) -> bool:
+        if isinstance(node, ast.Name):
+            return node.id in enum_names
+        return (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                and node.value.id in enum_modules and node.attr in ENUM_TYPES)
+
+    declarations = {}
+    for node in module.body:
+        if isinstance(node, ast.ClassDef) and any(refers_to_enum(base) for base in node.bases):
+            declarations[node.name] = node
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            if isinstance(node.value, ast.Call) and refers_to_enum(node.value.func):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                declarations.update((target.id, node) for target in targets if isinstance(target, ast.Name))
+    return declarations
+
+
+def enum_inventory_fields(node: ast.ClassDef | ast.Assign | ast.AnnAssign) -> dict:
+    if isinstance(node, ast.ClassDef):
+        return {"kind": "enum", "bases": json.dumps([expression(base) for base in node.bases]),
+                "fields": class_fields(node), "storage_table": ""}
+    return {"kind": "enum_factory", "bases": "", "storage_table": "",
+            "fields": json.dumps({"expression": expression(node.value)})}
+
+
 def declared_storage_table(node: ast.ClassDef) -> str:
     for item in node.body:
         if not isinstance(item, (ast.Assign, ast.AnnAssign)):
@@ -134,11 +171,75 @@ def declared_storage_table(node: ast.ClassDef) -> str:
     return ""
 
 
-def python_inventory(inventory: Inventory, repo: str, path: str, source: str) -> None:
+def pydantic_inventory_fields(node: ModelDeclaration) -> dict:
+    if isinstance(node, ast.ClassDef):
+        return {"kind": "pydantic_model", "bases": json.dumps([expression(base) for base in node.bases]),
+                "fields": class_fields(node), "storage_table": ""}
+    return {"kind": "pydantic_factory", "bases": "", "storage_table": "",
+            "fields": json.dumps({"expression": expression(node.value)})}
+
+
+def dataclass_declarations(module: ast.Module) -> list[ast.ClassDef]:
+    decorators = set()
+    for node in module.body:
+        if isinstance(node, ast.Import):
+            decorators.update(f"{name.asname or name.name}.dataclass" for name in node.names if name.name == "dataclasses")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "dataclasses":
+            decorators.update(name.asname or name.name for name in node.names if name.name == "dataclass")
+    return [
+        node for node in module.body if isinstance(node, ast.ClassDef)
+        and any(expression(decorator.func if isinstance(decorator, ast.Call) else decorator) in decorators
+                for decorator in node.decorator_list)
+    ]
+
+
+def dataclass_inventory_fields(node: ast.ClassDef) -> dict:
+    return {"kind": "dataclass", "bases": json.dumps([expression(base) for base in node.bases]),
+            "fields": class_fields(node), "storage_table": ""}
+
+
+def typing_domain_symbol(name: str, node: Declaration) -> str:
+    if isinstance(node, (ast.Assign, ast.AnnAssign)) and DOMAIN_TERMS.search(name):
+        # Retain the existing identity of assignments already in the census.
+        return f"{name}@{node.lineno}"
+    return name
+
+
+def typing_inventory_fields(kind: str, node: Declaration) -> dict:
+    bases = ""
+    if isinstance(node, ast.ClassDef):
+        bases = json.dumps([expression(base) for base in node.bases])
+        fields = {
+            "attributes": json.loads(class_fields(node)),
+            "class_options": [expression(keyword) for keyword in node.keywords],
+            "decorators": [expression(decorator) for decorator in node.decorator_list],
+            "methods": [{
+                "name": item.name, "signature": expression(item.args), "returns": expression(item.returns),
+                "async": isinstance(item, ast.AsyncFunctionDef),
+                "decorators": [expression(decorator) for decorator in item.decorator_list],
+            } for item in node.body if isinstance(item, FUNCTIONS)],
+        }
+    else:
+        fields = {"expression": expression(node.value)}
+        if isinstance(node, ast.AnnAssign):
+            fields["annotation"] = expression(node.annotation)
+    return {"kind": kind, "bases": bases, "fields": json.dumps(fields, ensure_ascii=False), "storage_table": ""}
+
+
+def python_inventory(
+    inventory: Inventory, repo: str, path: str, source: str, models: dict[str, ModelDeclaration] | None = None,
+    typing_contracts: dict[str, tuple[str, Declaration]] | None = None,
+) -> None:
     module = ast.parse(source, filename=path)
     parts = PurePosixPath(path).parts
     is_tests = parts[0] == "tests"
     is_product = parts[0] == "src"
+    enums = enum_declarations(module) if is_product and "enum" in source else {}
+    dataclasses = set(dataclass_declarations(module)) if is_product and "dataclass" in source else set()
+    if models is None:
+        models = {}
+    if typing_contracts is None:
+        typing_contracts = {}
     if is_product:
         imports = sorted({
             node.module or "." * node.level
@@ -167,7 +268,16 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             continue
         if isinstance(node, ast.ClassDef):
             table = declared_storage_table(node)
-            if table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
+            if enums.get(node.name) is node:
+                inventory.add("domain", repo, path, name, line=node.lineno, **enum_inventory_fields(node))
+            elif node.name in models and models[node.name].lineno == node.lineno:
+                inventory.add("domain", repo, path, name, line=node.lineno, **pydantic_inventory_fields(node))
+            elif node in dataclasses:
+                inventory.add("domain", repo, path, name, line=node.lineno, **dataclass_inventory_fields(node))
+            elif node.name in typing_contracts and typing_contracts[node.name][1].lineno == node.lineno:
+                inventory.add("domain", repo, path, name, line=node.lineno,
+                              **typing_inventory_fields(typing_contracts[node.name][0], node))
+            elif table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
                 inventory.add(
                     "domain", repo, path, name, line=node.lineno,
                     kind="class", bases=json.dumps([expression(base) for base in node.bases]),
@@ -189,7 +299,16 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             if isinstance(node, (ast.Assign, ast.AnnAssign)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]
                 for target in targets:
-                    if isinstance(target, ast.Name) and DOMAIN_TERMS.search(target.id):
+                    if not isinstance(target, ast.Name):
+                        continue
+                    if enums.get(target.id) is node:
+                        inventory.add("domain", repo, path, target.id, line=node.lineno, **enum_inventory_fields(node))
+                    elif target.id in models and models[target.id].lineno == node.lineno:
+                        inventory.add("domain", repo, path, target.id, line=node.lineno, **pydantic_inventory_fields(node))
+                    elif target.id in typing_contracts and typing_contracts[target.id][1].lineno == node.lineno:
+                        inventory.add("domain", repo, path, typing_domain_symbol(target.id, node), line=node.lineno,
+                                      **typing_inventory_fields(typing_contracts[target.id][0], node))
+                    elif DOMAIN_TERMS.search(target.id):
                         inventory.add(
                             "domain", repo, path, f"{target.id}@{node.lineno}", line=node.lineno,
                             kind="assignment", bases="", fields=json.dumps({"expression": expression(node.value)}),
@@ -204,7 +323,20 @@ RESOURCE_PATH = re.compile(
 JS_TEST = re.compile(r"\.(?:test|spec)\.[cm]?[jt]sx?$")
 
 
-def scan_tag(inventory: Inventory, repo: str, snapshot: Path) -> dict:
+def is_python_source(path: str) -> bool:
+    return path.startswith(("src/", "tests/")) and path.endswith(".py")
+
+
+def python_file_blobs() -> dict[tuple[str, str], str]:
+    return {
+        (repo, path): blob
+        for repo, (_, pin, _) in BASELINES.items()
+        for path, (_, blob, _) in tree_files(pin).items()
+        if is_python_source(path)
+    }
+
+
+def scan_tag(inventory: Inventory, repo: str, sources: dict, models: dict, typing_contracts: dict) -> dict:
     slug, expected_commit, expected_tree = BASELINES[repo]
     ref = f"refs/tags/upstream/{repo}/v0.4.3"
     commit = git("rev-parse", f"{ref}^{{commit}}").decode().strip()
@@ -219,13 +351,12 @@ def scan_tag(inventory: Inventory, repo: str, snapshot: Path) -> dict:
             inventory.add("resource_candidates", repo, path, git_blob=blob)
         if not path.startswith(("src/", "tests/", "frontend/")):
             continue
-        # The snapshots are created by git archive for runtime probes. For the
-        # source scan, also verify every analyzed byte against its Git blob.
-        if relative.suffix == ".py" and path.startswith(("src/", "tests/")):
-            raw = (snapshot / path).read_bytes()
+        if is_python_source(path):
+            raw = sources[repo, path]
             if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != blob:
-                raise ValueError(f"Snapshot bytes differ from the pinned blob: {repo}:{path}")
-            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"))
+                raise ValueError(f"Source bytes differ from the pinned blob: {repo}:{path}")
+            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"),
+                             models.get((repo, path)), typing_contracts.get((repo, path)))
         elif path.startswith("frontend/") and JS_TEST.search(path):
             inventory.add("frontend_test_files", repo, path, git_blob=blob)
 
@@ -248,17 +379,29 @@ def scan_tag(inventory: Inventory, repo: str, snapshot: Path) -> dict:
     }
 
 
+def collect_source_inventory(sources: dict[tuple[str, str], bytes]) -> tuple[Inventory, dict]:
+    inventory = Inventory()
+    product_sources = {key: raw for key, raw in sources.items() if key[1].startswith("src/")}
+    models = scan_pydantic_models(product_sources)
+    typing_contracts = scan_typing_contracts(product_sources)
+    versions = {
+        repo: scan_tag(inventory, repo, sources, models, typing_contracts)
+        for repo in BASELINES
+    }
+    return inventory, versions
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshots", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=ROOT / "inventory")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    inventory = Inventory()
-    versions = {
-        repo: scan_tag(inventory, repo, args.snapshots / slug)
-        for repo, (slug, _, _) in BASELINES.items()
+    sources = {
+        (repo, path): (args.snapshots / BASELINES[repo][0] / path).read_bytes()
+        for repo, path in python_file_blobs()
     }
+    inventory, versions = collect_source_inventory(sources)
     inventory.write(args.output)
     write_json(args.output / "baseline-identity.json", {
         "origins": versions,

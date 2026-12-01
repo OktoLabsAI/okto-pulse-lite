@@ -1,0 +1,363 @@
+{
+  "acceptance": [
+    "A02",
+    "A62",
+    "A68",
+    "A92"
+  ],
+  "corrected_source_commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+  "control_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+  "control_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+    "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_payload_delta": "Packaged frontend assets and wheel RECORD.",
+  "browser_script": {
+    "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/keyboard.js",
+    "sha256": "820a37189ba545b54f02d40e398114a13df4b4bed077340b64770fa4f41e680a"
+  },
+  "control": {
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "dialog": "Ideation",
+          "initialTitle": true,
+          "namedDialog": false,
+          "explicitModal": false,
+          "namedTitle": false,
+          "namedDescription": false,
+          "namedClose": false,
+          "emptyCreateDisabled": true,
+          "wrapsForward": false,
+          "wrapsReverse": false,
+          "returnsToOpener": false,
+          "list": null
+        },
+        {
+          "width": 1440,
+          "dialog": "Refinement",
+          "initialTitle": true,
+          "namedDialog": false,
+          "explicitModal": false,
+          "namedTitle": false,
+          "namedDescription": false,
+          "namedClose": false,
+          "emptyCreateDisabled": true,
+          "wrapsForward": false,
+          "wrapsReverse": false,
+          "returnsToOpener": false,
+          "list": {
+            "namedInput": false,
+            "namedAdd": false,
+            "namedRemove": false,
+            "removed": true,
+            "focusAfterRemoval": false
+          }
+        },
+        {
+          "width": 1440,
+          "dialog": "Spec",
+          "initialTitle": true,
+          "namedDialog": false,
+          "explicitModal": false,
+          "namedTitle": false,
+          "namedDescription": false,
+          "namedClose": false,
+          "emptyCreateDisabled": true,
+          "wrapsForward": false,
+          "wrapsReverse": false,
+          "returnsToOpener": false,
+          "list": {
+            "namedInput": false,
+            "namedAdd": false,
+            "namedRemove": false,
+            "removed": true,
+            "focusAfterRemoval": false
+          }
+        },
+        {
+          "width": 390,
+          "dialog": "Ideation",
+          "initialTitle": true,
+          "namedDialog": false,
+          "explicitModal": false,
+          "namedTitle": false,
+          "namedDescription": false,
+          "namedClose": false,
+          "emptyCreateDisabled": true,
+          "wrapsForward": false,
+          "wrapsReverse": false,
+          "returnsToOpener": false,
+          "list": null
+        },
+        {
+          "width": 390,
+          "dialog": "Refinement",
+          "initialTitle": true,
+          "namedDialog": false,
+          "explicitModal": false,
+          "namedTitle": false,
+          "namedDescription": false,
+          "namedClose": false,
+          "emptyCreateDisabled": true,
+          "wrapsForward": false,
+          "wrapsReverse": false,
+          "returnsToOpener": false,
+          "list": {
+            "namedInput": false,
+            "namedAdd": false,
+            "namedRemove": false,
+            "removed": true,
+            "focusAfterRemoval": false
+          }
+        },
+        {
+          "width": 390,
+          "dialog": "Spec",
+          "initialTitle": true,
+          "namedDialog": false,
+          "explicitModal": false,
+          "namedTitle": false,
+          "namedDescription": false,
+          "namedClose": false,
+          "emptyCreateDisabled": true,
+          "wrapsForward": false,
+          "wrapsReverse": false,
+          "returnsToOpener": false,
+          "list": {
+            "namedInput": false,
+            "namedAdd": false,
+            "namedRemove": false,
+            "removed": true,
+            "focusAfterRemoval": false
+          }
+        }
+      ],
+      "writes": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/control-browser-final.log",
+      "sha256": "e7d88e1613ef5af4dfac4edf8f6d7a7f1841f0230839c3e44338606dd8f11163"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/control/readback.json",
+      "sha256": "0e27133261d7209cd354e3a41273cd0e80d0141b20c185c800690d7b1a6e48de"
+    }
+  },
+  "corrected": {
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "dialog": "Ideation",
+          "initialTitle": true,
+          "namedDialog": true,
+          "explicitModal": true,
+          "namedTitle": true,
+          "namedDescription": true,
+          "namedClose": true,
+          "emptyCreateDisabled": true,
+          "wrapsForward": true,
+          "wrapsReverse": true,
+          "returnsToOpener": true,
+          "list": null
+        },
+        {
+          "width": 1440,
+          "dialog": "Refinement",
+          "initialTitle": true,
+          "namedDialog": true,
+          "explicitModal": true,
+          "namedTitle": true,
+          "namedDescription": true,
+          "namedClose": true,
+          "emptyCreateDisabled": true,
+          "wrapsForward": true,
+          "wrapsReverse": true,
+          "returnsToOpener": true,
+          "list": {
+            "namedInput": true,
+            "namedAdd": true,
+            "namedRemove": true,
+            "removed": true,
+            "focusAfterRemoval": true
+          }
+        },
+        {
+          "width": 1440,
+          "dialog": "Spec",
+          "initialTitle": true,
+          "namedDialog": true,
+          "explicitModal": true,
+          "namedTitle": true,
+          "namedDescription": true,
+          "namedClose": true,
+          "emptyCreateDisabled": true,
+          "wrapsForward": true,
+          "wrapsReverse": true,
+          "returnsToOpener": true,
+          "list": {
+            "namedInput": true,
+            "namedAdd": true,
+            "namedRemove": true,
+            "removed": true,
+            "focusAfterRemoval": true
+          }
+        },
+        {
+          "width": 390,
+          "dialog": "Ideation",
+          "initialTitle": true,
+          "namedDialog": true,
+          "explicitModal": true,
+          "namedTitle": true,
+          "namedDescription": true,
+          "namedClose": true,
+          "emptyCreateDisabled": true,
+          "wrapsForward": true,
+          "wrapsReverse": true,
+          "returnsToOpener": true,
+          "list": null
+        },
+        {
+          "width": 390,
+          "dialog": "Refinement",
+          "initialTitle": true,
+          "namedDialog": true,
+          "explicitModal": true,
+          "namedTitle": true,
+          "namedDescription": true,
+          "namedClose": true,
+          "emptyCreateDisabled": true,
+          "wrapsForward": true,
+          "wrapsReverse": true,
+          "returnsToOpener": true,
+          "list": {
+            "namedInput": true,
+            "namedAdd": true,
+            "namedRemove": true,
+            "removed": true,
+            "focusAfterRemoval": true
+          }
+        },
+        {
+          "width": 390,
+          "dialog": "Spec",
+          "initialTitle": true,
+          "namedDialog": true,
+          "explicitModal": true,
+          "namedTitle": true,
+          "namedDescription": true,
+          "namedClose": true,
+          "emptyCreateDisabled": true,
+          "wrapsForward": true,
+          "wrapsReverse": true,
+          "returnsToOpener": true,
+          "list": {
+            "namedInput": true,
+            "namedAdd": true,
+            "namedRemove": true,
+            "removed": true,
+            "focusAfterRemoval": true
+          }
+        }
+      ],
+      "writes": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/fixed-browser.log",
+      "sha256": "1699fb404fd6dd77fd2b1ed64c873f73a68333b61fb9a525327489f65e940dc4"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/fixed/readback.json",
+      "sha256": "0e27133261d7209cd354e3a41273cd0e80d0141b20c185c800690d7b1a6e48de"
+    }
+  },
+  "tests": {
+    "passes": 31,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/validation.xml",
+      "sha256": "481a0b41b2f7eca18f897d325a59677e4e36fc1bb755c646adc8e2435d7c3616"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/validation.log",
+      "sha256": "bbf038434576f75f9967244d7fd585777086cc82476b365909010f4310d9c016"
+    }
+  },
+  "bindings": {
+    "files:community:frontend/src/components/ideations/CreateIdeationModal.tsx": {
+      "path": "frontend/src/components/ideations/CreateIdeationModal.tsx",
+      "authority": "K01/A62"
+    },
+    "files:community:frontend/src/components/refinements/CreateRefinementModal.tsx": {
+      "path": "frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "authority": "K01/A62"
+    },
+    "files:community:frontend/src/components/specs/CreateSpecModal.tsx": {
+      "path": "frontend/src/components/specs/CreateSpecModal.tsx",
+      "authority": "K01/A62"
+    },
+    "files:community:frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx": {
+      "path": "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx",
+      "authority": "K01/A62"
+    },
+    "frontend_test_files:community:frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx": {
+      "path": "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#<module>::1": {
+      "path": "frontend/src/components/ideations/CreateIdeationModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModal:CreateIdeationModal:18": {
+      "path": "frontend/src/components/ideations/CreateIdeationModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#<module>::1": {
+      "path": "frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModal:CreateRefinementModal:88": {
+      "path": "frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#ListEditor::19": {
+      "path": "frontend/src/components/refinements/CreateRefinementModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#<module>::1": {
+      "path": "frontend/src/components/specs/CreateSpecModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModal:CreateSpecModal:87": {
+      "path": "frontend/src/components/specs/CreateSpecModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#ListEditor::18": {
+      "path": "frontend/src/components/specs/CreateSpecModal.tsx",
+      "authority": "K01/A62"
+    },
+    "ui_components:community:frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx#<module>::1": {
+      "path": "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx",
+      "authority": "K01/A62"
+    }
+  },
+  "pinned_ui_paths": {
+    "original_paths": 736,
+    "unchanged_paths": 608,
+    "modified_paths": 128,
+    "added_paths": 7,
+    "removed_paths": 0
+  },
+  "packaged_assets": "inventory/r5-packaged-diagram-resources.json"
+}

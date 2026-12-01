@@ -1,0 +1,15 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "marker_expression": "not e2e and not stress",
+  "selectors": [
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts45_targeted_intent_crash_retry_is_order_independent",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts7_three_delete_uows_converge_independent_intents",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest"
+  ]
+}

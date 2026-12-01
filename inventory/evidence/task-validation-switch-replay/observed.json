@@ -1,0 +1,127 @@
+{
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "3bdcc063739366bbddd1062da919cf8c9881b9f6195cf01f50ae919926dd7bfd",
+    "wheel_sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7",
+    "installed_member_count": 1489
+  },
+  "fixture": {
+    "edited": {
+      "board": "af564260-53b3-422f-baff-2e64cac5162f",
+      "spec": "b781864f-d496-4bc7-bb15-becf027e8fb1",
+      "cards": {
+        "mcp": "b01bd596-ed73-561f-b6b5-e50ca48984c2",
+        "rest": "827d95c7-3dd6-559b-b37b-4a1bf3a60ded",
+        "restore": "c491f495-57dc-52f2-a283-019727faedb5"
+      }
+    },
+    "control": {
+      "board": "25e3b0a8-25a2-4f55-ab3a-6081a4f82766",
+      "spec": "e1d1838e-88b7-4095-a32f-d2f56be87a24",
+      "cards": {
+        "control": "cd7664ed-6fc2-5f95-9f53-5ca2173bc200"
+      }
+    }
+  },
+  "original_stores_used": false,
+  "server_starts": 4,
+  "initial": {
+    "card": "b01bd596-ed73-561f-b6b5-e50ca48984c2",
+    "validation_required": true,
+    "status_after": "in_progress",
+    "validation_metrics": {
+      "completed": 0,
+      "total": 0,
+      "percent": "unknown"
+    },
+    "rest_blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+    "rest_mcp_progress_gate_match": true,
+    "gate_result": "fail",
+    "missing_scenarios_pending": [
+      true
+    ],
+    "rest_move": "scope_progress_incomplete",
+    "mcp_move": "scope_progress_incomplete",
+    "rejection_preserved_card": true
+  },
+  "relaxed": {
+    "mcp": {
+      "card": "b01bd596-ed73-561f-b6b5-e50ca48984c2",
+      "validation_required": false,
+      "status_after": "done",
+      "validation_metrics": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "rest_blocked_reason": null,
+      "rest_mcp_progress_gate_match": true,
+      "gate_result": "skipped",
+      "missing_scenarios_pending": [],
+      "rest_move": null,
+      "mcp_move": "done",
+      "rejection_preserved_card": null
+    },
+    "rest": {
+      "card": "827d95c7-3dd6-559b-b37b-4a1bf3a60ded",
+      "validation_required": false,
+      "status_after": "done",
+      "validation_metrics": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "rest_blocked_reason": null,
+      "rest_mcp_progress_gate_match": true,
+      "gate_result": "skipped",
+      "missing_scenarios_pending": [],
+      "rest_move": "done",
+      "mcp_move": null,
+      "rejection_preserved_card": null
+    }
+  },
+  "control": {
+    "card": "cd7664ed-6fc2-5f95-9f53-5ca2173bc200",
+    "validation_required": true,
+    "status_after": "in_progress",
+    "validation_metrics": {
+      "completed": 0,
+      "total": 0,
+      "percent": "unknown"
+    },
+    "rest_blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+    "rest_mcp_progress_gate_match": true,
+    "gate_result": "fail",
+    "missing_scenarios_pending": [
+      true
+    ],
+    "rest_move": "scope_progress_incomplete",
+    "mcp_move": "scope_progress_incomplete",
+    "rejection_preserved_card": true
+  },
+  "restored": {
+    "card": "c491f495-57dc-52f2-a283-019727faedb5",
+    "validation_required": true,
+    "status_after": "in_progress",
+    "validation_metrics": {
+      "completed": 0,
+      "total": 0,
+      "percent": "unknown"
+    },
+    "rest_blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+    "rest_mcp_progress_gate_match": true,
+    "gate_result": "fail",
+    "missing_scenarios_pending": [
+      true
+    ],
+    "rest_move": "scope_progress_incomplete",
+    "mcp_move": "scope_progress_incomplete",
+    "rejection_preserved_card": true
+  },
+  "persisted_completions": {
+    "rest": "done",
+    "mcp": "done"
+  }
+}

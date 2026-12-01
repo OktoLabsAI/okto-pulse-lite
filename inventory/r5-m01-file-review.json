@@ -38,41 +38,41 @@
       "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js"
     ],
     "generated_asset_paths": [
-      "assets/architectureDiagram-3BPJPVTR-Q98GXd98.js",
-      "assets/chunk-727SXJPM-CwZoz4_G.js",
-      "assets/chunk-AQP2D5EJ-fFaXfbGW.js",
-      "assets/classDiagram-4FO5ZUOK-DL2Q-z0w.js",
-      "assets/classDiagram-v2-Q7XG4LA2-DL2Q-z0w.js",
-      "assets/dagre-BM42HDAG-DS0huoIW.js",
-      "assets/diagram-2AECGRRQ-C0sPMXcw.js",
-      "assets/diagram-5GNKFQAL-4u1nhYqU.js",
-      "assets/diagram-LMA3HP47-DkGK82-r.js",
-      "assets/diagram-OG6HWLK6-CrF4Mm_s.js",
-      "assets/erDiagram-TEJ5UH35-CXR76UQA.js",
-      "assets/flowDiagram-I6XJVG4X-BeYpEN9S.js",
-      "assets/ganttDiagram-6RSMTGT7-BQQtqZRP.js",
-      "assets/index-Bs0cJq7y.css",
-      "assets/index-CvK6Ykch.js",
-      "assets/infoDiagram-5YYISTIA-DrWF3ZgH.js",
-      "assets/ishikawaDiagram-YF4QCWOH-CDi9QMiZ.js",
-      "assets/kanban-definition-UN3LZRKU-f8lzHCMc.js",
+      "assets/architectureDiagram-3BPJPVTR-B8hQbxUQ.js",
+      "assets/chunk-727SXJPM-DCLxPRdQ.js",
+      "assets/chunk-AQP2D5EJ-Dut6f5YY.js",
+      "assets/classDiagram-4FO5ZUOK-jRe5_t7e.js",
+      "assets/classDiagram-v2-Q7XG4LA2-jRe5_t7e.js",
+      "assets/dagre-BM42HDAG-Caa8F6Ik.js",
+      "assets/diagram-2AECGRRQ-DL_KTtya.js",
+      "assets/diagram-5GNKFQAL-C0d3EBdD.js",
+      "assets/diagram-LMA3HP47-BigdlX3K.js",
+      "assets/diagram-OG6HWLK6-B2eZB6i5.js",
+      "assets/erDiagram-TEJ5UH35-C4j2uwsc.js",
+      "assets/flowDiagram-I6XJVG4X-CBD7Si9K.js",
+      "assets/ganttDiagram-6RSMTGT7-DQ73V4aT.js",
+      "assets/index-BaL6fhKc.css",
+      "assets/index-BzCGE9KJ.js",
+      "assets/infoDiagram-5YYISTIA-C1HCWQJw.js",
+      "assets/ishikawaDiagram-YF4QCWOH-DPmKzQo6.js",
+      "assets/kanban-definition-UN3LZRKU-CE0Cg7xY.js",
       "assets/mermaid-preview.generated-Con7KBO_.js",
-      "assets/mindmap-definition-RKZ34NQL-CB8XhCQO.js",
-      "assets/pieDiagram-4H26LBE5-2Xzkg9FJ.js",
-      "assets/quadrantDiagram-W4KKPZXB-C1cEPU1S.js",
-      "assets/requirementDiagram-4Y6WPE33-CziwKDJz.js",
-      "assets/sankeyDiagram-5OEKKPKP-BRpDkoWn.js",
-      "assets/sequenceDiagram-3UESZ5HK-IWF9AdWg.js",
-      "assets/stateDiagram-AJRCARHV-BKclhEqd.js",
-      "assets/stateDiagram-v2-BHNVJYJU-DhixqXpl.js",
-      "assets/timeline-definition-PNZ67QCA-C9lWkWtD.js",
-      "assets/vennDiagram-CIIHVFJN-BCH35KQY.js",
-      "assets/wardleyDiagram-YWT4CUSO-Btt_PlKC.js",
-      "assets/xychartDiagram-2RQKCTM6-Dw6NBEGb.js"
+      "assets/mindmap-definition-RKZ34NQL-NwfiPR3s.js",
+      "assets/pieDiagram-4H26LBE5-i6Wbmzb2.js",
+      "assets/quadrantDiagram-W4KKPZXB-CYcUkfs1.js",
+      "assets/requirementDiagram-4Y6WPE33-Dik_xAc3.js",
+      "assets/sankeyDiagram-5OEKKPKP-CU57DV6G.js",
+      "assets/sequenceDiagram-3UESZ5HK-CNYVdi8x.js",
+      "assets/stateDiagram-AJRCARHV-DLGZy9oY.js",
+      "assets/stateDiagram-v2-BHNVJYJU-mqBZqjgf.js",
+      "assets/timeline-definition-PNZ67QCA-DDEAJpcu.js",
+      "assets/vennDiagram-CIIHVFJN-CLDs-eAZ.js",
+      "assets/wardleyDiagram-YWT4CUSO-lj9I3wkU.js",
+      "assets/xychartDiagram-2RQKCTM6-Bb4drKi1.js"
     ],
-    "embedded_frontend_git_tree": "c3d4a04478f70c047820f85a0890d156a56acf4f",
-    "reverified_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-    "reverification_evidence": "inventory/r5-current-embedded-frontend-verification.json"
+    "embedded_frontend_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce",
+    "reverified_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "reverification_evidence": "inventory/r5-current-generated-frontend-review.json"
   },
   "files": [
     {
@@ -312,8 +312,8 @@
       "authority": "M03/M04/M08/A1-06",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "508bd92fa08264fbdf441bf03778c6b679a67bc3",
-      "candidate_blob": "aa548ceebb2dd77565e15d0856512d97663db685",
-      "review": "Treat direct Review-to-Done as a forward Refinement move under the same source compatibility check.",
+      "candidate_blob": "8ec4c08ca3aa91e89e3cc9189bb2c95d0775f92d",
+      "review": "Preserve source compatibility on direct Review-to-Done and recognize the exact Draft-to-Review quality assessment audit introduced at Review admission. Keep the contiguous source digest checks.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -609,7 +609,7 @@
       "authority": "M01/M12/M14/R07",
       "observed": "changed",
       "baseline_blob": "117910274c627265d6ae461d046db4800695fd10",
-      "candidate_blob": "913f2db3041940263162f5dbc8921ba239b6cb6f",
+      "candidate_blob": "a2bca759b6774d22c0bdf160eeeebe1e95bcd12e",
       "review": "Document the installed Lite catalog, startup and data home. Keep the linked upstream baseline and installed F16 matrix.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
@@ -767,7 +767,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js",
@@ -779,7 +779,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js",
@@ -791,7 +791,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js",
@@ -803,7 +803,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js",
@@ -815,7 +815,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js",
@@ -827,7 +827,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js",
@@ -839,7 +839,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js",
@@ -851,7 +851,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js",
@@ -863,7 +863,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js",
@@ -875,7 +875,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js",
@@ -887,7 +887,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js",
@@ -899,7 +899,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js",
@@ -911,7 +911,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css",
@@ -923,7 +923,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js",
@@ -935,7 +935,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js",
@@ -947,7 +947,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js",
@@ -959,7 +959,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js",
@@ -971,7 +971,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js",
@@ -983,7 +983,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js",
@@ -995,7 +995,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js",
@@ -1007,7 +1007,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js",
@@ -1019,7 +1019,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js",
@@ -1031,7 +1031,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js",
@@ -1043,7 +1043,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js",
@@ -1055,7 +1055,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js",
@@ -1067,7 +1067,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js",
@@ -1079,7 +1079,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js",
@@ -1091,7 +1091,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js",
@@ -1103,7 +1103,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js",
@@ -1115,7 +1115,7 @@
       "review": "Use the regenerated embedded frontend bundle. The content-addressed artifact filename changes with the build.",
       "baseline_mode": "100644",
       "candidate_mode": null,
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/index.html",
@@ -1123,11 +1123,11 @@
       "authority": "M01/R07/A1-10/A62",
       "observed": "changed",
       "baseline_blob": "54bf6ee851207296cf26754a26e6b3b84db5bb52",
-      "candidate_blob": "b924797318d80db48640458a1ad54c040378c45d",
+      "candidate_blob": "a27a6e9860d08154ce49972edafb08aa4bf3fa92",
       "review": "Update the entry point to the rebuilt, verified embedded frontend assets.",
       "baseline_mode": "100644",
       "candidate_mode": "100644",
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json",
@@ -1135,11 +1135,11 @@
       "authority": "M01/R07/A1-10/A62",
       "observed": "changed",
       "baseline_blob": "c0b09b6b68d6ed0acf75a6c2e6c892c65e7c04a7",
-      "candidate_blob": "529323e0e901a496ff445c63b565e87777e07f6e",
+      "candidate_blob": "ca29678cdcca746273e047dfe87bc88063622de5",
       "review": "Regenerate the distribution contract from the rebuilt frontend content and exact asset digests.",
       "baseline_mode": "100644",
       "candidate_mode": "100644",
-      "generated_dist_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18"
+      "generated_dist_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
     },
     {
       "id": "files:community:tests/test_f15_sqlite_only_boundary.py",
@@ -1452,11 +1452,11 @@
     {
       "id": "files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
       "candidate_path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
-      "authority": "M08/R02",
+      "authority": "M08/R02/K01/K06/A1-07/A16/A62",
       "observed": "changed",
       "baseline_blob": "64e0781bff0de758edd770fab7f0d3e6e0e68ee5",
-      "candidate_blob": "a45ec20cca59c157aaa12c1860fee40316797b43",
-      "review": "Exercise the updated author-separation controls and Code Traceability receipt settings.",
+      "candidate_blob": "1e104b5f5b29c823d53edca9d312d90b00adf793",
+      "review": "Exercise the updated review, Code Traceability and Bug regression controls. Verify the visible names and keyboard submission of all Task Validation thresholds.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1675,8 +1675,8 @@
       "authority": "M01/K17",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "35539ea42e0124b4a13078c5ab49f246a038cc0b",
-      "candidate_blob": "31f430dd9dded6e45a9f96864b9ebed3c267ba40",
-      "review": "Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.",
+      "candidate_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "review": "Resolve the isolated subprocess import root from the relocated Core auth port. Preserve the forbidden-import assertions and the credential gate checks for both layouts and missing source.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1851,7 +1851,7 @@
       "authority": "M01/R07",
       "observed": "changed",
       "baseline_blob": "fa0b4ca1d34b06ddb270e1224cc14469f403542c",
-      "candidate_blob": "c61672c40b89934e92f3cf45a543e879ab0e189d",
+      "candidate_blob": "47468786a24a4dbd06eb170972070e5a5ff0dd2b",
       "review": "Document all relocated adapter sources and the installed Lite host alongside the executable import audit.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
@@ -1943,6 +1943,171 @@
       "review": "Give the retained native MCP fixture the exact Spec creation and editing grants and exercise the original checker.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:.github/workflows/release.yml",
+      "candidate_path": ".github/workflows/release.yml",
+      "authority": "M01/M02/M12/R07/R08",
+      "observed": "changed",
+      "baseline_blob": "2621a9729f6de78e15206336ce10ff5d012dcab9",
+      "candidate_blob": "9e80f16eea5f075a9b30a9645e4ff9119dd0cd1a",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Qualify the unified wheel and container before publishing, and propagate a failed container smoke through the summary pipeline."
+    },
+    {
+      "id": "files:community:pyproject.toml",
+      "candidate_path": "pyproject.toml",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "1c8275a118981c14bd7d27dda26e38d1e3e0af27",
+      "candidate_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain Community runtime requirements and the closure entry point, replace the standalone Core dependency and add the two explicit Lite declarations."
+    },
+    {
+      "id": "files:community:uv.lock",
+      "candidate_path": "uv.lock",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "ce2b7ffc681374a8bb2700010faa60f44823432c",
+      "candidate_blob": "3c5c943d8e65f9c0741f94661d2bd02031658e92",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain all 145 Community runtime export packages and their hashes, and add MiniRacer for architectural Mermaid."
+    },
+    {
+      "id": "files:core:pyproject.toml",
+      "candidate_path": "pyproject.toml",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "2f64be75633ea8ea6c635f3b342782de78614df7",
+      "candidate_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain each Core runtime requirement and its boundary entry point in the unified Lite distribution."
+    },
+    {
+      "id": "files:core:uv.lock",
+      "candidate_path": "uv.lock",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "51331476a68b1b2599dad47a5660c0a3d749ba05",
+      "candidate_blob": "3c5c943d8e65f9c0741f94661d2bd02031658e92",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Retain the seven Core runtime export packages with identical versions, platform markers and distribution hashes."
+    },
+    {
+      "id": "files:community:.dockerignore",
+      "candidate_path": ".dockerignore",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "1048311fbafc036c41260523557c384ee52f58db",
+      "candidate_blob": "9f6783e927fa78b53ded7d9a33dc203e8d912b89",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Use the monorepo build context, exclude local stores and SQLite sidecars, and retain the embedded frontend directory."
+    },
+    {
+      "id": "files:community:Dockerfile",
+      "candidate_path": "Dockerfile",
+      "authority": "M01/M12/R07",
+      "observed": "changed",
+      "baseline_blob": "02808cb75154b989e8d19dc26555467a01d858b5",
+      "candidate_blob": "7e7a3e8decd5b0892fe056ef2daddc48800627d5",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Build and install the unified wheel with its MCP contracts, preserve dual ports and the data mount, and allow cold initialization before health enforcement."
+    },
+    {
+      "id": "files:community:build.sh",
+      "candidate_path": "build.sh",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "1abc67447181671456381a439835d850a56fbc1e",
+      "candidate_blob": "bf8a0b7040e0aca2aa6ad7dd6b433cb3c6d522fe",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Build and verify the embedded frontend before creating the unified wheel, forwarding wheel arguments and preserving failure status."
+    },
+    {
+      "id": "files:community:docker-compose.prod.yml",
+      "candidate_path": "docker-compose.prod.yml",
+      "authority": "M01/M12/R07",
+      "observed": "changed",
+      "baseline_blob": "9c7b5e9033598a83cce8c789e5e1ff32979a4225",
+      "candidate_blob": "9e9412548e45e0a17e953059ea7d84b5d47f2377",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Select the Lite wheel and matching image version with an isolated data volume and retained loopback bindings."
+    },
+    {
+      "id": "files:community:docker-compose.yml",
+      "candidate_path": "docker-compose.yml",
+      "authority": "M01/M12",
+      "observed": "changed",
+      "baseline_blob": "3d88b620c1ef329cef7418be3bd480e625aad903",
+      "candidate_blob": "2ad411bd1e08212f8b681ab4002a39239beb3708",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Build the unified distribution from the monorepo with an isolated data volume and retained loopback bindings."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/AnalyticsPage.tsx",
+      "candidate_path": "frontend/src/components/analytics/AnalyticsPage.tsx",
+      "authority": "K01/A60/A62",
+      "observed": "changed",
+      "baseline_blob": "2311ca055f657732edcdb5309cbd2a1d3fda64f7",
+      "candidate_blob": "4183b6f3e7e7248fe09e1db571b509d2e94209b4",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Wrap the existing Analytics filters and actions for narrow viewports while preserving the view and action handlers."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/BoardDashboard.tsx",
+      "candidate_path": "frontend/src/components/analytics/BoardDashboard.tsx",
+      "authority": "M05/A1-05",
+      "observed": "changed",
+      "baseline_blob": "22075003733aa443a01001339c0cc3ec4cd8485e",
+      "candidate_blob": "3c81b5ea272027a7e6a920f3e494bf8586bb0691",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Load the recorded scope progress panel on demand inside the original Delivery Intelligence section and keep the full view action."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/DateFilter.tsx",
+      "candidate_path": "frontend/src/components/analytics/DateFilter.tsx",
+      "authority": "K01/A60/A62",
+      "observed": "changed",
+      "baseline_blob": "540560f079c8154e8bbdf23beb471de0c7e0e989",
+      "candidate_blob": "847850afbf125c884a70fb4ee9698c3a87025ad2",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Keep the date range together and name both inputs while preserving the original presets and date change handlers."
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/analytics.py",
+      "candidate_path": "src/pulse_lite/api/analytics.py",
+      "authority": "M02/M10/M14/R08/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "43816612cbf170523a7969d19f861806334c1290",
+      "candidate_blob": "d03aa3370c464b4359ee64f638e0842e0e696e48",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Expose the retained metric projections to assigned agents through the Board REST route and serialize only populated canonical response fields."
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/analytics_transport.py",
+      "candidate_path": "src/pulse_lite/api/analytics_transport.py",
+      "authority": "M10/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "2c41624500a68fff860df52101e26d0b228961bf",
+      "candidate_blob": "a79ec31a066b6ef3b930622a160e26b0cf2db6e7",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Declare the two optional Decision verification fields already produced by Core, preserving the original required fields."
     }
   ],
   "verification": {
@@ -2094,5 +2259,199 @@
     "unchanged_non_frontend_wheel_members": 1406,
     "wheel_sha256": "777ab03f18e5f32022e8753130cf9908d84e5e06fce220cee4b8423f25268661",
     "previous_wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8"
+  },
+  "current_card_creation_asset_rebuild": {
+    "report": "inventory/r5-card-creation-keyboard-verification.json",
+    "embedded_frontend_git_tree": "53bf1b9d0986b9aac81def91223aeef5c15961e8",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "e28b6068629e57b9f4fdf5b01b84f859defa26b8135c72db60a23335ef85d9b1",
+    "previous_wheel_sha256": "8edae0f0f76456bcb2f6f854afde7f7d6ac0ed603f0296c8aa14286422fbeec2"
+  },
+  "current_knowledge_mcp_asset_rebuild": {
+    "report": "inventory/r5-knowledge-mcp-guidance-verification.json",
+    "embedded_frontend_git_tree": "b9377494934edc99cf4b67b6ecec962d1bd9c390",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+    "previous_wheel_sha256": "e28b6068629e57b9f4fdf5b01b84f859defa26b8135c72db60a23335ef85d9b1"
+  },
+  "current_kg_detail_keyboard_asset_rebuild": {
+    "report": "inventory/r5-kg-detail-keyboard-verification.json",
+    "embedded_frontend_git_tree": "8494719ed172c391313875a130890b3ab8ec2846",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca",
+    "previous_wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee"
+  },
+  "current_global_search_keyboard_asset_rebuild": {
+    "report": "inventory/r5-global-search-keyboard-verification.json",
+    "embedded_frontend_git_tree": "14f470c265e33af5cc6674f4adaad8e1a79887d8",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+    "previous_wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca"
+  },
+  "current_graph_help_keyboard_asset_rebuild": {
+    "report": "inventory/r5-graph-help-keyboard-verification.json",
+    "embedded_frontend_git_tree": "6b90425649a74b180a1e9a35a548c67be3bcffe5",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "43f1d1a284c37882757e7a9054b93f1eb7ff7099118bccfe19842729c85effc4",
+    "previous_wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910"
+  },
+  "current_graph_sidebar_keyboard_asset_rebuild": {
+    "report": "inventory/r5-graph-sidebar-keyboard-verification.json",
+    "embedded_frontend_git_tree": "7898d4e429b1e026e318efaa7712e5809fd7f651",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "68b0bb6177c1a1f0df01e6f4afa151ebd0c2e4636e3074917781c6c0217c6451",
+    "previous_wheel_sha256": "43f1d1a284c37882757e7a9054b93f1eb7ff7099118bccfe19842729c85effc4"
+  },
+  "current_guideline_target_guard_asset_rebuild": {
+    "report": "inventory/r5-frontend-regression-fidelity-verification.json",
+    "embedded_frontend_git_tree": "825c91546ceb33ed7b2e43eb6e269b10f8b6167a",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904",
+    "previous_wheel_sha256": "68b0bb6177c1a1f0df01e6f4afa151ebd0c2e4636e3074917781c6c0217c6451"
+  },
+  "current_architecture_keyboard_asset_rebuild": {
+    "report": "inventory/r5-architecture-keyboard-verification.json",
+    "embedded_frontend_git_tree": "a602d540d668b6aabf332c0c4b8fe1aeead80c53",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "df39b2deb88da0b3fc3b8164f1c2e1c6a20c79179dd7be455a5d38ae5f1b8fdb",
+    "previous_wheel_sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+  },
+  "current_architecture_responsive_asset_rebuild": {
+    "report": "inventory/r5-architecture-legacy-pair-verification.json",
+    "embedded_frontend_git_tree": "0044aff22b8e0e58e97d5a2e83a67055f8ae8168",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "a4ea04f33973c143f341f21efb9f6f056d45f9fe40d0ff28e13e0e91b28b4bd1",
+    "previous_wheel_sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7"
+  },
+  "current_readiness_rest_action_asset_rebuild": {
+    "report": "inventory/r5-readiness-rest-action-projection-verification.json",
+    "embedded_frontend_git_tree": "210dfe002d17cf46ea8db068553874074c95738e",
+    "verified_reviews": 32,
+    "verified_http_payload_digests": 79,
+    "wheel_sha256": "1d73373fda4045196e78a7084b4000b8946fdfdec216a87a0c2844a2bb0f2f50",
+    "source_commit": "ad72d8ca398d5a4b55247a21cb2c157483b79c3c"
+  },
+  "current_operational_requirement_keyboard_asset_rebuild": {
+    "report": "inventory/r5-operational-requirement-keyboard-verification.json",
+    "embedded_frontend_git_tree": "ed60392fb36b0bdaa407053cb5a2eaad7b59d385",
+    "verified_reviews": 32,
+    "verified_http_payload_digests": 79,
+    "wheel_sha256": "4e9099ce1289abe7f02bae2e889c00b0682d5098bc1eb731e3e6c947a35a30e2",
+    "source_commit": "4608f96fd45c4634fc48af905c24c30c7e12346f"
+  },
+  "current_structured_spec_keyboard_asset_rebuild": {
+    "report": "inventory/r5-structured-spec-keyboard-verification.json",
+    "embedded_frontend_git_tree": "04388acd40e352d184b8e1d3c345cfb584abec78",
+    "verified_reviews": 32,
+    "verified_http_payload_digests": 79,
+    "wheel_sha256": "e7c598b1403e7379abc018314df3bfb7682a96b0cdbbbb372592819ebf611b04",
+    "source_commit": "35be5a5e6b5a87f2dfe709572c526dc99d6af13f"
+  },
+  "current_discovery_history_keyboard_asset_rebuild": {
+    "report": "inventory/r5-discovery-history-keyboard-verification.json",
+    "embedded_frontend_git_tree": "20cb99358815c771a8cb03425cffb3cfc7154eb2",
+    "verified_reviews": 32,
+    "verified_http_payload_digests": 79,
+    "wheel_sha256": "1d7d41180d83df6932d098fc90bf72b9e34d2aef6f50577e00bcbd3b5865fb78",
+    "source_commit": "f8b40250f7fee1eb1d2113c6049e2dfd888e53f8"
+  },
+  "current_activity_heading_width_asset_rebuild": {
+    "report": "inventory/r5-activity-heading-width-verification.json",
+    "embedded_frontend_git_tree": "aae1d65dabe90e3dea51a3806fa21d38d6d48a70",
+    "verified_reviews": 32,
+    "verified_http_payload_digests": 79,
+    "wheel_sha256": "57674693aa1c355df3eade71315c150c6003bb379c3c3ed39e6fcb6bc5129900",
+    "source_commit": "6589e0206da00527ff9edcb6c1e4adbe49d4a8c7"
+  },
+  "current_design_system_keyboard_asset_rebuild": {
+    "report": "inventory/r5-design-system-keyboard-verification.json",
+    "source_commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+    "generated_dist_git_tree": "91e7f37b1c6e1880b0f8eba3f535f09a1b2655c4",
+    "served_manifest_entries": 79,
+    "verified_pinned_diagram_modules": 27
+  },
+  "current_spec_validation_keyboard_rebuild": {
+    "report": "inventory/r5-spec-validation-keyboard-verification.json",
+    "source_commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+    "generated_dist_git_tree": "bd6de34d3b862e98df3674fd27fd82b93bae6a23",
+    "served_manifest_entries": 79,
+    "verified_pinned_diagram_modules": 27
+  },
+  "current_spec_cancellation_keyboard_rebuild": {
+    "report": "inventory/r5-spec-cancellation-keyboard-verification.json",
+    "source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+    "generated_dist_git_tree": "093fee07e01fb94281e81ffe722a4f134fe68933",
+    "served_manifest_entries": 79,
+    "verified_pinned_diagram_modules": 27,
+    "refreshed_reviews": 32
+  },
+  "current_story_form_accessibility_rebuild": {
+    "report": "inventory/r5-story-form-accessibility-verification.json",
+    "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+    "generated_dist_git_tree": "706342fbd626e1f85bb606a0eb8a19b8f4800ef9",
+    "served_manifest_entries": 79,
+    "verified_pinned_diagram_modules": 27,
+    "wheel_sha256": "42c2c79a35523f2b9c4ec9019783580d21dcc332c3f320036a00fbf1c425b598",
+    "verified_reviews": 32
+  },
+  "current_excalidraw_import_rebuild": {
+    "report": "inventory/r5-excalidraw-import-keyboard.json",
+    "source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+    "generated_dist_git_tree": "1f9effe150145a5ddd4f3ec24cb8691b801c7d25",
+    "served_manifest_entries": 79,
+    "verified_pinned_diagram_modules": 27,
+    "wheel_sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a",
+    "verified_reviews": 32
+  },
+  "current_agent_guidance_rebuild": {
+    "report": "inventory/r5-installed-agent-guidance.json",
+    "source_commit": "c46c9df3086b5c56a693f43a82490befa95a14ad",
+    "generated_dist_git_tree": "f279fbdb2ee222450d7df9477daf040022478e3e",
+    "verified_reviews": 32
+  },
+  "current_guide_clipboard_rebuild": {
+    "report": "inventory/r5-guide-clipboard-verification.json",
+    "source_commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+    "generated_dist_git_tree": "625f8697c5ad5741d1d97d220d1205b63ad688da",
+    "verified_reviews": 32
+  },
+  "current_lineage_keyboard_rebuild": {
+    "report": "inventory/r5-lineage-keyboard-verification.json",
+    "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+    "generated_dist_git_tree": "a60fa932cfe17d925f0f833fc2552c689d8de97c",
+    "verified_reviews": 32
+  },
+  "current_lineage_node_keyboard_rebuild": {
+    "report": "inventory/r5-lineage-node-keyboard-verification.json",
+    "source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+    "generated_dist_git_tree": "09f9364629d83c71b5e1601a05ea4eea3763de9d",
+    "verified_reviews": 32
   }
 }

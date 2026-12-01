@@ -1,0 +1,11 @@
+{
+  "00000000-0000-4000-8000-000000000078": "missing-preset",
+  "6b1a4ebc-5550-4c91-b3d8-988810c16d43": "preset-Executor",
+  "b2fb744f-f935-4a44-bd12-038a333f9581": "preset-Full Control",
+  "0a717dc6-a030-4e66-89dd-d8cf30a656ee": "preset-QA",
+  "1b01e34a-c11a-4b88-bf9c-38f9e1153ced": "preset-Reporter",
+  "0f3c2acd-9ec6-48d5-82e2-4d389527ff9d": "preset-Spec",
+  "8b7e19f0-5cf1-4426-8f50-c2816fe2be29": "preset-Validator",
+  "4e27fed3-84c3-47de-8079-c4297b17caef": "custom-parent",
+  "32da3ca1-2a92-492a-87ee-ec8e04a22c6a": "custom-child"
+}

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="pending-delivery-currentness">
+    <testcase classname="tests.test_native_br_verification_reuse" name="test_blocking_condition_reuses_one_test_card_and_authenticated_run[direct-native_schema]" />
+    <testcase classname="tests.test_native_br_verification_reuse" name="test_blocking_condition_reuses_one_test_card_and_authenticated_run[derived-native_schema]" />
+    <testcase classname="tests.test_native_mixed_verification" name="test_mixed_authenticated_report_current_credit[inspection-native_schema]" />
+    <testcase classname="tests.test_native_mixed_verification" name="test_mixed_authenticated_report_current_credit[demonstration-native_schema]" />
+    <testcase classname="tests.test_native_mixed_verification" name="test_mixed_authenticated_report_current_credit[static_analysis-native_schema]" />
+    <testcase classname="tests.test_native_verification_applicability" name="test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition[native_schema]" />
+    <testcase classname="tests.test_native_operational_partial_failure" name="test_operational_partial_failure_never_becomes_coverage[False-native_schema]" />
+    <testcase classname="tests.test_native_operational_partial_failure" name="test_operational_partial_failure_never_becomes_coverage[True-native_schema]" />
+    <testcase classname="tests.test_scenario_readiness_currentness" name="test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_mcp_same_body_writer_version_conflict_and_closed_method[manual]" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_mcp_same_body_writer_version_conflict_and_closed_method[integration]" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_edit_authority_and_board_scope_are_preserved" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_method_edit_cannot_change_non_draft_content" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation[native_schema]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_native_insert_initializes_scenario_authority_and_scope" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[semantic-bulk]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[semantic-orm]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[method-bulk]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[method-orm]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[criterion-bulk]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[criterion-orm]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[reset-bulk]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[reset-orm]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[remove_evidence-bulk]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_all_native_writers_invalidate_only_affected_scenario[remove_evidence-orm]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_new_outcomes_preserve_other_bases_including_incomplete_ready_summary" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_exact_replay_and_unused_reservation_do_not_churn_readiness" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_edit_restore_identical_semantics_never_revives_proof" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_existing_lite_declaration_remains_current_only_in_unbroken_scope" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_unrelated_scenario_criterion_and_cosmetic_edits_preserve_current_fact" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_noop_does_not_advance_generation_or_policy_epoch" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_reset_preserves_existing_policy_epoch_and_history" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_scenario_delete_recreate_retains_tombstone_and_old_receipt_is_stale" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_spec_delete_recreate_and_edition_return_cannot_restore_old_authority" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_bug_regression_uses_current_native_observation_and_preserves_corrective_scope" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_linked_criterion_removal_invalidates_even_unresolved_editing_state" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_generation_and_readiness_rollback_with_source_write" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_counter_exhaustion_rejects_entire_native_edit" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_persisted_verification_history_is_immutable[update-VerificationReservationRow]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_persisted_verification_history_is_immutable[update-VerificationAcceptanceRow]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_persisted_verification_history_is_immutable[delete-VerificationReservationRow]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_persisted_verification_history_is_immutable[delete-VerificationAcceptanceRow]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_reset_during_external_work_prevents_acceptance[True]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_reset_during_external_work_prevents_acceptance[False]" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_copied_receipt_with_changed_body_cannot_claim_publication_exception" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_readiness_failure_aborts_source_and_generation_together" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_bulk_fact_projection_is_materialized_once_per_statement" />
+    <testcase classname="tests.test_verification_currentness_invalidation" name="test_fresh_native_runtime_registers_functions_on_every_pooled_connection" />
+    <testcase classname="tests.test_verification_issuance_rest_transactions" name="test_real_rest_issuance_releases_writer_before_independent_reservation[execute-False]" />
+    <testcase classname="tests.test_verification_issuance_rest_transactions" name="test_real_rest_issuance_releases_writer_before_independent_reservation[inline-False]" />
+    <testcase classname="tests.test_verification_issuance_rest_transactions" name="test_real_rest_issuance_releases_writer_before_independent_reservation[reports-False]" />
+    <testcase classname="tests.test_verification_issuance_rest_transactions" name="test_real_rest_issuance_releases_writer_before_independent_reservation[reports-True]" />
+    <testcase classname="tests.test_verification_issuance_rest_transactions" name="test_real_rest_issuance_releases_writer_before_independent_reservation[runner-False]" />
+  </testsuite>
+</testsuites>

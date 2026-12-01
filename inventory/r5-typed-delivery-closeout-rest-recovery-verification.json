@@ -1,0 +1,144 @@
+{
+  "scope": "Typed Delivery gate failures in Card and Spec moves and atomic Delivery reporting on the installed Lite REST adapter.",
+  "source_commit": "f445c42904d15a696c54ecbf706d2c67b65a46a4",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "a1b0d69de5a27424e4294e906e34cbbef3437dc5076493eb05d30cf1653023d4",
+    "wheel_sha256": "5429140801ff71154b8abbbc117178acfe35cabf47aa013ff3a9f06df81f3147",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "changed_members_from_previous": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/api/code_traceability.py",
+      "pulse_lite/inbound/rest_adapter.py"
+    ]
+  },
+  "previous_artifact_sha256": "50c2528d4bd108b9d598eb660a0b4636461254f075acacc95ac42f6514693a6d",
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A45",
+    "A46",
+    "A92"
+  ],
+  "before": {
+    "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/before.xml",
+    "sha256": "0bd895c45e1c2e4cb2efb4617085aaedb9d62f33cc21a6c06b9e83db4c2d146a"
+  },
+  "recovery": [
+    {
+      "case": "test_existing_move_routes_and_tools_publish_compact_delivery_error[spec-native_schema]",
+      "rejected_status": 409,
+      "previous_tool": "okto_pulse_get_delivery_evidence",
+      "rest_action": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence?view=readiness"
+      },
+      "follow_up": {
+        "status": 200,
+        "cache_control": "no-store"
+      }
+    },
+    {
+      "case": "test_existing_move_routes_and_tools_publish_compact_delivery_error[card-native_schema]",
+      "rejected_status": 409,
+      "previous_tool": "okto_pulse_get_delivery_evidence",
+      "rest_action": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence?view=readiness&card_id={card_id}"
+      },
+      "follow_up": {
+        "status": 200,
+        "cache_control": "no-store"
+      }
+    },
+    {
+      "case": "test_canonical_transports_compose_and_preserve_report_gate[True-rest]",
+      "rejected_status": 409,
+      "previous_tool": "okto_pulse_get_card",
+      "rest_action": {
+        "method": "GET",
+        "path": "/api/v1/cards/{card_id}"
+      },
+      "follow_up": {
+        "retained_route_in_openapi": true,
+        "rollback_record_count": 0
+      }
+    }
+  ],
+  "retained_native_diagnostics": "Core sources are unchanged. The compact native MCP envelope and the REST readiness arguments are compared in the move tests.",
+  "installed_tests": {
+    "passed": 56,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/retest.xml",
+      "sha256": "15dacd8ab71c84e7d4014649e920ebe4e54a89865cf431a3925d64cdd03d0adc"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/retest.log",
+      "sha256": "55b802f9b2cf1df6f444aa0c3d46ee3cf098f936076eeda4543e672af1471561"
+    },
+    "counts_by_module": {
+      "tests.test_delivery_readiness_error_routes": 8,
+      "tests.test_delivery_report": 17,
+      "tests.test_delivery_readiness_closeout": 2,
+      "tests.test_lite_delivery_transport": 4,
+      "tests.test_delivery_readiness_surfaces": 22,
+      "tests.test_delivery_readiness_transactions": 3
+    },
+    "initial_passes": 54,
+    "initial_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/after.xml",
+      "sha256": "5c607f5bd6153a12a14369f63f5c14c7354cab035e502a5f47d7f14f7e0f97fd"
+    },
+    "initial_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/after.log",
+      "sha256": "95d0131bfad16297ee103b03ab34b8f4945ce7113f19c6ffe32415a805da685d"
+    },
+    "fixture_correction": "Run the native projection worker before following the REST action."
+  },
+  "registry": {
+    "rest_registrations": 464,
+    "public_mcp_tools": 19,
+    "pinned_mcp_names": 290,
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "rest_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/rest-registry.json",
+      "sha256": "829daf8d6cba22827de9670c958c7b22f6e12d9c5168cc04129c6bee36fbb46e"
+    },
+    "mcp_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/typed-closeout-1afebf25/mcp-crosswalk.json",
+      "sha256": "d4db8ff65184e6c13d2ce7cd722a5f6995dfe0344511924694e1eca2b26e7ff4"
+    }
+  },
+  "classification": {
+    "changes": [
+      "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
+      "api_routes:community:POST:/api/v1/cards/{card_id}/move",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
+      "architecture:community:src/okto_pulse/community/api/code_traceability.py",
+      "architecture:community:src/okto_pulse/community/inbound/rest_adapter.py",
+      "files:community:src/okto_pulse/community/api/code_traceability.py",
+      "files:community:src/okto_pulse/community/inbound/rest_adapter.py",
+      "files:community:tests/test_delivery_readiness_error_routes.py",
+      "files:community:tests/test_delivery_report.py",
+      "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error",
+      "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate"
+    ],
+    "modified": [
+      "files:community:tests/test_delivery_readiness_error_routes.py",
+      "files:community:tests/test_delivery_report.py",
+      "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error",
+      "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate"
+    ],
+    "lost_file_links": [
+      "files:community:tests/test_delivery_readiness_error_routes.py",
+      "files:community:tests/test_delivery_report.py"
+    ],
+    "refreshed_declaration_locations": 7
+  },
+  "user_databases_opened": false,
+  "aggregate_acceptance": "A92 remains open."
+}

@@ -3396,7 +3396,9 @@ async def get_kg_health(
     digest_layer_mismatches: list[dict[str, Any]] = []
     digest_probe_status = str(digest_inputs.get("status") or "unavailable")
     digest_probe_reason = str(digest_inputs.get("reason") or graph_probe.reason)
-    if graph_probe.status != "unavailable" and digest_probe_status == "available":
+    # The parity probe already verifies its own Board and Global Discovery reads.
+    # A timeout in the separate graph metrics probe does not invalidate them.
+    if digest_probe_status == "available":
         overlay: dict[str, str] = {}
         if digest_inputs.get("needs_overlay"):
             try:

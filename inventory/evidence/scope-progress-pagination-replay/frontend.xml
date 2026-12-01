@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="333" failures="0" errors="0" time="48.985304">
+    <testsuite name="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" timestamp="2026-11-30T12:00:47.639Z" hostname="Alienware_m15" tests="34" failures="0" errors="0" skipped="0" time="12.1421133">
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="shows the verdict, canonical percentages and assigned matrix before the two overview actions" time="0.7982809">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="keeps an independently verified requirement green and attributes the failed version and repair to its own row" time="0.3004319">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the server missing diagnosis and next step without loading technical checks" time="0.1329362">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the server missing diagnosis and next step without loading technical checks" time="0.1235474">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the server conflict diagnosis and next step without loading technical checks" time="0.124288">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the server stale diagnosis and next step without loading technical checks" time="0.137357">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the server unknown diagnosis and next step without loading technical checks" time="0.131949">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="does not present previous next steps as current while the projection is unavailable" time="0.0287276">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="shows test scenarios and keeps unknown and non-applicable percentages distinct from zero" time="0.1369992">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="pages the assigned matrix on demand and returns to the first page on modal refresh" time="2.04855">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="rejects a matrix from another card instead of showing a false delivery result" time="0.013295">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="does not mix pages from different assessments or keep green percentages after that conflict" time="1.0286347">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="reads one scoped projection and loads pending work only inside Details" time="0.2208692">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="waits for the refreshed overview before reading checks and makes only one diagnostic request per refresh" time="1.0626039">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state updating_or_unknown without a competing verdict" time="0.0305317">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state needs_attention without a competing verdict" time="0.0315541">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state optional_or_waived without a competing verdict" time="0.032213">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state verification_failed without a competing verdict" time="0.0161979">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state historical_done without a competing verdict" time="0.0311285">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state implementation_pending without a competing verdict" time="0.0314933">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state verification_pending without a competing verdict" time="0.0317503">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state completion_pending without a competing verdict" time="0.0313825">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state delivered without a competing verdict" time="0.0315415">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="renders the Core state ready without a competing verdict" time="0.0311056">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="fails closed on transport loss and retries only when requested" time="1.2063722">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="shows a single verdict and escapes human content for normal cards" time="0.1256579">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="shows a single verdict and escapes human content for bug cards" time="0.1297188">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="shows a single verdict and escapes human content for test cards" time="0.1131156">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="labels old remaining work as a dated declaration even after delivery is complete" time="0.1008176">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="does not label an unavailable persisted generation as checking or show cached percentages" time="0.0111449">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="coalesces update bursts and stops polling when the tab is inactive" time="0.0132566">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="does not replace a human draft when a refreshed projection changes its version" time="1.1344585">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="keeps the same draft, focus and text selection when Details is toggled" time="0.304288">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx" name="preserves the draft and Details after a failed refresh, then recovers only on explicit modal refresh" time="2.410075">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" timestamp="2026-11-30T12:00:47.648Z" hostname="Alienware_m15" tests="8" failures="0" errors="0" skipped="0" time="0.8304306">
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="limits the edition slider to whole existing editions and shows the selection" time="0.3243046">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="keeps a single edition selected without offering an unavailable range" time="0.0031782">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="pages mixed records and reads original detail without presenting it as current proof" time="0.1026695">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="changes edition by cancelling pending reads and clearing the old scope" time="0.0305848">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="keeps the current edition visible while consulting previous versions" time="0.2330712">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="clears prior results after denial and refuses a foreign scope response" time="0.0529024">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="opens the exact linked record directly without reading older editions" time="0.0473686">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx" name="rejects an unrelated record returned by a direct detail read" time="0.0321462">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CardProgressHistory.test.tsx" timestamp="2026-11-30T12:00:47.650Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="0.4380176">
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressHistory.test.tsx" name="loads older pages and full text without accumulating the whole history" time="0.3357297">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressHistory.test.tsx" name="clears stale history after denial and offers restart" time="0.0516528">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressHistory.test.tsx" name="rejects a changed edition without showing its records" time="0.0313622">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressHistory.test.tsx" name="cancels pending read on unmount and prevents duplicate requests" time="0.0159983">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" timestamp="2026-11-30T12:00:47.651Z" hostname="Alienware_m15" tests="20" failures="0" errors="0" skipped="0" time="2.1323183">
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="opens progress guidance for a read-only user without submitting or loading the ledger" time="0.3723718">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="requires a change declaration instead of inventing no code change from an empty form" time="0.1323162">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="saves dirty progress without an execution receipt or final completion" time="0.1272067">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="selects only affected Targets and requires a selection before saving a code change" time="0.2087936">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="can explicitly record a context note without declaring the external dirty work changed" time="0.0942674">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="shows the declared material change after reload" time="0.0204718">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="reuses the idempotency key after an uncertain failure" time="0.1608956">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="prevents double submit and ignores a response after changing Card" time="0.0906046">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="cannot append while validation" time="0.0554921">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="cannot append while rejected" time="0.0686699">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="cannot append while done" time="0.0645611">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="cannot append while not_started" time="0.0497449">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="cannot append while on_hold" time="0.0653961">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="removes the write action when permission is revoked" time="0.0763746">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="does not invent a delivery revision when the projection is unavailable" time="0.0476791">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="uses zero as a real empty-ledger revision" time="0.059537">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="keeps a checkpoint draft on its original basis until the current basis is reviewed" time="0.1671199">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="preserves draft text but cannot record after read failure or an external lifecycle change" time="0.1501258">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="shows several saved facts and an explicit history limit after reload" time="0.0345425">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardProgressPanel.test.tsx" name="keeps unknown source facts explicit without inventing revision or locator" time="0.0817462">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CardResumePanel.test.tsx" timestamp="2026-11-30T12:00:47.655Z" hostname="Alienware_m15" tests="5" failures="0" errors="0" skipped="0" time="0.6345552">
+        <testcase classname="src/components/code-traceability/__tests__/CardResumePanel.test.tsx" name="distinguishes partial declarations, stale proof, unknown recovery and frozen authority" time="0.1320825">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardResumePanel.test.tsx" name="clears old data on refresh failure instead of treating it as empty success" time="0.293184">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardResumePanel.test.tsx" name="shows planned responsibility and relevant test history without treating a plan as a passing result" time="0.0362475">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardResumePanel.test.tsx" name="rejects another edition and cancels pending requests after unmount" time="0.0565574">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CardResumePanel.test.tsx" name="loads on expansion, collapses the content and reopens without a duplicate read" time="0.1128036">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx" timestamp="2026-11-30T12:00:47.657Z" hostname="Alienware_m15" tests="5" failures="0" errors="0" skipped="0" time="0.4036011">
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx" name="CodeEvidencePanel authority boundary &gt; ts_007019f7 — shows an accessible skeleton without fetching or leaking protected data while authority loads" time="0.2304588">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx" name="CodeEvidencePanel authority boundary &gt; ts_007019f7 — renders nothing and hides protected diagnostics after a permission failure" time="0.0054203">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx" name="CodeEvidencePanel authority boundary &gt; ts_007019f7 — renders nothing and never fetches when projection read is denied or omitted" time="0.0028391">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx" name="CodeEvidencePanel authority boundary &gt; ts_007019f7 — preserves readable context without offering the removed classification action" time="0.1384083">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx" name="CodeEvidencePanel authority boundary &gt; ts_007019f7 — removes a stale authorized projection immediately when read authority is lost" time="0.0212115">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" timestamp="2026-11-30T12:00:47.659Z" hostname="Alienware_m15" tests="11" failures="0" errors="0" skipped="0" time="1.3932744">
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; distinguishes finalized source context from current investigation authority" time="0.2737496">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_02e08e5b — orders context, outcome/counts, groups, and applicability in the DOM" time="0.2332964">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_18205fb0 — controls technical disclosure with explicit expansion and preserved focus" time="0.105299">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_f6b0f9f7 — presents pure Greenfield absence without synthetic progress or warning states" time="0.0342274">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; keeps reported Greenfield absence indeterminate without a complete zero-total aggregate" time="0.0231039">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_75dfe647 — renders only Greenfield scaffold, constraint, and reference groups with human context" time="0.2813094">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_b8b58cba — renders partial receipt omissions with deterministic human remediation" time="0.0205406">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_c23cc546 — renders unavailable receipt omissions without implying context or applicability" time="0.0158518">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; does not infer context when the current projection is incomplete" time="0.101123">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_30354e51 — renders one heading for two same-role items and omits empty Hybrid groups" time="0.1284443">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx" name="Code Evidence source context presentation &gt; ts_007019f7 — offers a deterministic Retry after a recoverable projection error" time="0.1726276">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" timestamp="2026-11-30T12:00:47.662Z" hostname="Alienware_m15" tests="42" failures="0" errors="0" skipped="0" time="7.5414945">
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; replaces repeated agent-mediated notices with contextual Help links" time="0.6028214">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; renders accepted projections in the existing modal design without investigation controls" time="0.3089214">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ts_ddfe595b — renders separate authoritative Brownfield coverage fields and human obligation titles" time="0.1499664">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ts_07ea0cf3 — never aggregates contextual denominator fields from Evidence, links, mappings, or legacy coverage" time="0.0330541">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; never presents a truncated gate projection as covered or skippable" time="0.0339668">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not replace the server-owned contextual aggregate for &apos;detail&apos; + &apos;gate&apos;" time="0.0242742">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not replace the server-owned contextual aggregate for &apos;full&apos; + &apos;default&apos;" time="0.0155696">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ts_47048de6 — renders the exact server-owned zero-applicable Matrix without coverage artifacts" time="0.0181429">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; shows contextual associations in every obligation column without changing server coverage" time="0.1414077">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; excludes direct or future evidence outside the authoritative inherited snapshot" time="0.0335907">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; shows the matrix coverage state and lets an authorized Draft editor skip it" time="0.0805694">
+            <system-err>
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; reloads the projection when a same-version local skip is turned off" time="0.0264812">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps the coverage state visible without exposing the skip control to read-only viewers" time="0.0157143">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; distinguishes a Board-wide skip from the local Spec override" time="0.0453849">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; honors the authoritative effective-skip projection without inventing a local override" time="0.0151198">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; renders agent execution receipts with receipt currentness and resolution freshness" time="0.182963">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; labels receipt acceptance without implying independent verification" time="0.1119191">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; opens Submission guide on Refinement and Task and copies an agent-mediated workflow" time="0.2824019">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; provides the exact workflow for manual copying when clipboard access is denied" time="0.2208297">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps operator revocation separate, permission-gated and append-only" time="0.1778617">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; records human Evidence revocation separately from the immutable attestation" time="0.3342772">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness expired even when the head points at the receipt" time="0.0271333">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness revoked even when the head points at the receipt" time="0.016009">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness outdated even when the head points at the receipt" time="0.0312506">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness undefined even when the head points at the receipt" time="0.0150468">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps a historical resolution on its own receipt generation after the head advances" time="0.0152497">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps the target draft on Spec changes until its base is explicitly reviewed" time="0.248592">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; requires target base review when the selected source receipt changes" time="0.3019868">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps the target draft but blocks it when its source disappears or reading fails" time="0.2664455">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; defers target reads when hidden and reads the latest revision on opening" time="0.0218711">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not replace current targets with a delayed response from another Card" time="0.0187716">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; clears the target draft and protected projection after a denied read" time="0.0936762">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; requires explicit review after a typed target conflict, preserving intent for retry" time="0.3714801">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ignores an old target mutation response after switching Cards" time="0.3029702">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not reload a hidden target panel when an outstanding mutation completes" time="0.125069">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not conflict or reset a target draft when the authoritative base is unchanged" time="0.2228506">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; creates a human semantic target with the canonical closed REST body" time="0.1062808">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps Rejected implementation targets readable while freezing human mutations" time="0.1095838">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; records and clears a human waiver through the exact Card-scoped contracts" time="0.4346292">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; appends a closed overlap acknowledgement and reuses the dependency flow" time="0.3248219">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; removes already-open human mutation forms immediately when authority is lost" time="1.4076826">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; owns Escape, traps focus and restores the nested modal opener" time="0.2187264">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" timestamp="2026-11-30T12:00:47.674Z" hostname="Alienware_m15" tests="38" failures="0" errors="0" skipped="0" time="5.3643634">
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="selects several tasks directly from the Spec entry without opening evidence Details" time="1.0213017">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="supports the operator legacy read mode in the same binary" time="0.0312785">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="shows obligation delivery from the same persisted generation without loading detailed evidence" time="0.0737404">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="refreshes a current coverage generation after a delivery report event" time="0.0933186">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="keeps the previous obligation table visible until a complete new generation arrives" time="0.0356773">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="restarts pagination when a newer generation replaces a page mid-read" time="0.5363253">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="retries an expired page cursor from the first page without mixing obligation rows" time="0.5386483">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="does not replace a newer visible generation with a regressive response" time="0.5371856">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="refreshes exception detail when navigating in-place and rejects foreign evidence" time="0.1921773">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="shows Decision adherence without implementation credit and links to its single review form" time="0.1557995">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="expands only the selected obligation proofs, with implementation and verification separated" time="0.2228593">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="labels waived checks explicitly instead of presenting them as proof" time="0.118203">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="shows current implementation proof separately from delivery qualification" time="0.1740206">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="refreshes the rollup when the containing Spec revision changes" time="0.0790062">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="renders the informational rollup: verdict, summary and board gate mode" time="0.0607558">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="shows obligations name-first with the stable ref as secondary metadata" time="0.0647686">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="marks implementation and test coverage per obligation" time="0.0562554">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="shows missing Card contributions and exact criterion gaps despite some accepted proof" time="0.0738586">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="bounds large gap lists without declaring the omitted work complete" time="0.0672242">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="renders per-card grouping with proof counts and DoD statuses" time="0.0868278">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="keeps a mixed report partial when only its functional criterion passes" time="0.0583572">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="is strictly informational: no recording controls exist on this surface" time="0.1110268">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="has no Move-to-Done control: the tab is informational only" time="0.0557178">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="renders the skip override toggle following the Tests-tab pattern" time="0.0436073">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="renders the skip toggle at the top of the tab, before the coverage table" time="0.057403">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="reflects the active skip state on the toggle" time="0.0389751">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="shows a passive badge when no update handler is available" time="0.0576917">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="drops the done cue and shows Complete when every obligation is covered" time="0.048965">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="reflects the advisory gate mode from board settings" time="0.0438652">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="reports an unknown gate when board settings fail to load" time="0.0449459">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="surfaces load errors without faking a verdict" time="0.0611753">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="refreshes the rollup on demand without any write call" time="0.1021799">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="does not invent a gate mode for incompatible policy null" time="0.0661213">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="does not invent a gate mode for incompatible policy &quot;off&quot;" time="0.0607644">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="clears the previous gate mode when a different Board cannot be read" time="0.0616393">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="reuses the Coverage assessment with no duplicate refresh, polling or focus reads" time="0.0387385">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="keeps explicit evidence available while the modal owns assessment refresh" time="0.1203402">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx" name="loads diagnostics once on demand and reports a generation conflict without an automatic retry" time="0.0691273">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx" timestamp="2026-11-30T12:00:47.681Z" hostname="Alienware_m15" tests="2" failures="0" errors="0" skipped="0" time="0.3797351">
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx" name="preserves exception scope and revocation without presenting it as proof" time="0.3370164">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx" name="does not silently infer a historical disposition or substitute another record" time="0.0370567">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx" timestamp="2026-11-30T12:00:47.682Z" hostname="Alienware_m15" tests="3" failures="0" errors="0" skipped="0" time="0.2285062">
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx" name="distinguishes cancelled net changes from the retained work history" time="0.037434">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx" name="shows a bounded unresolved population without implying completion" time="0.1784519">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx" name="caps displayed changes and shows rename origin with source identity" time="0.0086655">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" timestamp="2026-11-30T12:00:47.682Z" hostname="Alienware_m15" tests="22" failures="0" errors="0" skipped="0" time="1.6715724">
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U01: normal cover and Delivery retain independent metrics with one canonical task verdict" time="0.4154345">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U01: bug cover and Delivery retain independent metrics with one canonical task verdict" time="0.1754897">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U01: test cover and Delivery retain independent metrics with one canonical task verdict" time="0.1663714">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Spec Delivery consumes its own context, without averaging card percentages" time="0.0801759">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="refreshes an inherited terminal projection when no first generation exists" time="0.1005693">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="refreshes the obligation table when diagnosis belongs to a newer generation" time="0.1361727">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U02: 100/100 remains closure pending while native lifecycle is open" time="0.0340277">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U04: Done remains historical when current qualification diverges" time="0.0572546">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Done Test Card cover distinguishes its execution report from pending Delivery proof" time="0.0646664">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Done Task with complete implementation identifies verification as the remaining work" time="0.0961839">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Test Card shows verification alone and scenario counts with failure text even when Done" time="0.0457628">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Test Card without implementation gives verification the full grid (compact=true)" time="0.0272623">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Test Card without implementation gives verification the full grid (compact=false)" time="0.0283848">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="Unknown implementation on a Test Card is not silently treated as non-applicable" time="0.0370753">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U03/U10: loading never displays cached or invented percentages" time="0.0040983">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U03/U10: error never displays cached or invented percentages" time="0.0036751">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U03/U10: unknown never displays cached or invented percentages" time="0.0030108">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U03/U10: incompatible never displays cached or invented percentages" time="0.0257817">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="shows diagnosis failures alongside the last coherent persisted metrics" time="0.0445706">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="N/A and waiver counts remain visible without adding proof credit" time="0.0512832">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="U09: a genuinely non-applicable scope invites inspection rather than additional work" time="0.0150153">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx" name="compact cover shows only metrics and opens the full diagnosis without triggering the Card" time="0.0539766">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx" timestamp="2026-11-30T12:00:47.687Z" hostname="Alienware_m15" tests="1" failures="0" errors="0" skipped="0" time="0.3895354">
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx" name="keeps completion pending even when raw technical metrics are all 100%" time="0.3856853">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" timestamp="2026-11-30T12:00:47.687Z" hostname="Alienware_m15" tests="12" failures="0" errors="0" skipped="0" time="1.8693574">
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="displays the REST method, route and evidence body without submitting it" time="0.2672277">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="P09 appends complete detail pages once without losing their native references" time="0.4881944">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="U08 rejects changed snapshot on a subsequent detail page" time="0.1021296">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="U08 rejects changed scope on a subsequent detail page" time="0.0637012">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="U08 rejects changed issue on a subsequent detail page" time="0.0998928">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="pages complete cause facts with the exact cursor and clears them when access becomes restricted" time="0.1005207">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="a denied subsequent detail read invalidates the panel instead of retaining prior authorized facts" time="0.1136182">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="groups actual backend action states and shows escaped factual details without a resolve checkbox" time="0.1553433">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="copy is deterministic, retains partial-page/caveat/permission/input information and known queries" time="0.0018239">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="focuses the diagnosis heading, loads another page without changing metrics, and returns focus on hide" time="0.3180378">
+            <system-err>
+Warning: An update to DeliveryReadinessPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at DeliveryReadinessPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx:21:35)
+
+Warning: An update to DeliveryReadinessPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at DeliveryReadinessPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/progress-pagination-0c832d0f-replay/source/frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx:21:35)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="a changed snapshot during paging removes the old percentages and prevents mixing generations" time="0.1190942">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx" name="late details cannot replace a different Card diagnosis" time="0.0355746">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" timestamp="2026-11-30T12:00:47.691Z" hostname="Alienware_m15" tests="5" failures="0" errors="0" skipped="0" time="0.4959985">
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="loads exact IDs and revisions and permits a narrower explicit selection" time="0.1310521">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="keeps submission pending on read failure and refreshes before retry" time="0.2833149">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="does not fabricate a revision or accept another card’s records" time="0.0323448">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="does not silently select a truncated population" time="0.0277625">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="turning off selection cancels a pending response" time="0.0165784">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" timestamp="2026-11-30T12:00:47.692Z" hostname="Alienware_m15" tests="20" failures="0" errors="0" skipped="0" time="2.6122357">
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="shows the three user groups with one compact read and leaves all technical readers unopened" time="0.4365659">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="opens the exact central Help topic from the feature entry without fetching technical data" time="0.1354513">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="loads exceptions only when opened and keeps waived work outside Delivered" time="0.104099">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="paginates only the requested group and never follows its cursor automatically" time="0.2117243">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="refuses conflict page responses without fabricating empty groups" time="0.1918793">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="refuses different_population page responses without fabricating empty groups" time="0.1892813">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="refuses denied page responses without fabricating empty groups" time="0.1352703">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="mounts Details on demand, pauses it when hidden and retains its draft" time="0.315502">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="selects tasks once for a single human save and retains the accepted form across summary refresh" time="0.6466024">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="does not label a stale Done task as Delivered and keeps unknown counts unknown" time="0.0958842">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="shows unavailability for HTTP 403 instead of a successful empty list" time="0.0507104">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="shows unavailability for HTTP 404 instead of a successful empty list" time="0.0560292">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="shows unavailability for HTTP 503 instead of a successful empty list" time="0.0296133">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="bounds automatic pending reads and stops them on unmount" time="0.0090699">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="rejects inconsistent count DTOs" time="0.0003911">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="rejects inconsistent duplicate DTOs" time="0.0002211">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="rejects inconsistent group DTOs" time="0.0001916">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="rejects inconsistent contract DTOs" time="0.0001891">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="rejects inconsistent complete DTOs" time="0.0001749">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx" name="rejects inconsistent waived_delivered DTOs" time="0.0001759">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx" timestamp="2026-11-30T12:00:47.696Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="0.7242877">
+        <testcase classname="src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx" name="submits human text once with no receipt, proof, metrics or impact inputs" time="0.3693851">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx" name="retries the exact uncertain intent and prevents changing its contents" time="0.1585828">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx" name="preserves text after rejection and requires explicit review before a new intent" time="0.1653842">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx" name="guards double submission before React rerenders" time="0.025535">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" timestamp="2026-11-30T12:00:47.697Z" hostname="Alienware_m15" tests="33" failures="0" errors="0" skipped="0" time="0.5118482">
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical fr references without matching free text" time="0.0043281">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical ac references without matching free text" time="0.0007763">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical br references without matching free text" time="0.0004113">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical api references without matching free text" time="0.0003309">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical ir references without matching free text" time="0.0005123">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical or references without matching free text" time="0.0002753">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical tr references without matching free text" time="0.0002177">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="routes canonical decision references without matching free text" time="0.0003047">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="keeps same-Spec navigation local and does not turn unsupported references into links" time="0.0272147">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens a Card only after native read authorization and exact Board/Spec ownership verification" time="0.0102216">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="ignores a late Card read after changing diagnostic scope and preserves denial" time="0.0043283">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens the scoped native Spec section and updates a same-entity route without adding layers" time="0.0041077">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="does not navigate a Spec after an ownership change or a denied native read" time="0.0034404">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens the exact native inspection batch, preserving prior editions and all its Decisions" time="0.0020842">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses foreign inspection navigation" time="0.0020763">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses missing inspection navigation" time="0.0017665">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses ambiguous inspection navigation" time="0.0013739">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses denied inspection navigation" time="0.0013011">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="ignores an inspection read completed after the diagnosis scope changes" time="0.0596768">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens a test receipt only by exact opaque identity on the native scenario" time="0.0017339">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens a Spec-owned exception in Coverage, never in a guessed Card ledger" time="0.0011563">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses foreign exception navigation" time="0.0010206">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses missing exception navigation" time="0.0010731">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses wrong-kind exception navigation" time="0.0008322">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses ambiguous exception navigation" time="0.0008206">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="refuses denied exception navigation" time="0.0008243">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="does not substitute replaced evidence for a receipt" time="0.0013822">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="does not substitute wrong-scenario evidence for a receipt" time="0.0008195">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="does not substitute ambiguous evidence for a receipt" time="0.000878">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="focuses and expands the exact native row when it arrives, without editing or touching another modal" time="0.3614141">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens a scoped native target only after checking its Card projection" time="0.003759">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="opens a scoped native execution only after checking its Card projection" time="0.0026401">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessNavigation.test.tsx" name="resolves record ownership from native evidence, refuses ambiguity, and handles fallback Card obligations" time="0.0034109">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/readinessPolling.test.tsx" timestamp="2026-11-30T12:00:47.703Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="0.0436588">
+        <testcase classname="src/components/code-traceability/__tests__/readinessPolling.test.tsx" name="polls a visible pending scope after 500 ms, pauses while hidden and resumes on visibility" time="0.0278666">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessPolling.test.tsx" name="polls a healthy delayed generation at 500 ms without overlapping a slow response" time="0.0043537">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessPolling.test.tsx" name="rotates four pending Specs through three polling slots" time="0.0037096">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/readinessPolling.test.tsx" name="retries transient failures at 1, 2 and 5 seconds without overlapping a slow request" time="0.0043925">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx" timestamp="2026-11-30T12:00:47.704Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="0.780132">
+        <testcase classname="src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx" name="shows a &apos;Blocked&apos; scope gate and its effective configuration" time="0.3506711">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx" name="shows a &apos;Passed&apos; scope gate and its effective configuration" time="0.0860824">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx" name="shows a &apos;Skipped&apos; scope gate and its effective configuration" time="0.0780797">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx" name="keeps focus in the panel when navigating between progress pages" time="0.2608592">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" timestamp="2026-11-30T12:00:47.706Z" hostname="Alienware_m15" tests="6" failures="0" errors="0" skipped="0" time="0.0086768">
+        <testcase classname="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" name="Source Context presentation — UI spec edition 8 / card ea67 &gt; TS-UI-EA67-01 gives every closed contextual value a concise human label" time="0.0033903">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" name="Source Context presentation — UI spec edition 8 / card ea67 &gt; TS-UI-EA67-02 joins by canonical IDs in stable order and never invents applicability" time="0.0012962">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" name="Source Context presentation — UI spec edition 8 / card ea67 &gt; TS-UI-EA67-03 presents authoritative Brownfield and Hybrid percentages without recomputing them" time="0.0011293">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" name="Source Context presentation — UI spec edition 8 / card ea67 &gt; TS-UI-EA67-04 presents Greenfield absence without synthetic Evidence, waiver, skip, or 100%" time="0.0004271">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" name="Source Context presentation — UI spec edition 8 / card ea67 &gt; TS-UI-EA67-05 keeps partial and unavailable investigations indeterminate" time="0.0003425">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/sourceContextPresentation.test.ts" name="Source Context presentation — UI spec edition 8 / card ea67 &gt; TS-UI-EA67-06 distinguishes missing, incomplete, unresolved, and authoritative null projections" time="0.000405">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" timestamp="2026-11-30T12:00:47.708Z" hostname="Alienware_m15" tests="19" failures="0" errors="0" skipped="0" time="3.6992918">
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="loads once when Details opens and caches the same page across close/reopen" time="0.762337">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="names the different implementation prerequisites that affect the same test scenario" time="0.5706018">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="separates task-wide and unknown impacts and does not invent associations from messages" time="0.4170177">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="names the failed verification check beside the requirement it impacts" time="0.27321">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="explains an unclear applicable result without claiming that independent checks disagree" time="0.2391236">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="still asks for implementation evidence when implementation is missing" time="0.2174223">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="shows every provided affected requirement and marks truncated impacts explicitly" time="0.1722">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="keeps action permissions and responsible task visible and joins only authoritative action links" time="0.2343253">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="does not use requirement titles from another spec edition" time="0.2253309">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="loads evidence only on explicit request and removes old facts after revoked access" time="0.1035049">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="retries failed reads only on explicit retry or modal refresh" time="0.0644264">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="aborts an inactive read and ignores its late result" time="0.0042184">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="rejects mismatched generation without showing stale checks" time="0.0272047">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="rejects mismatched scope without showing stale checks" time="0.0227634">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="rejects mismatched freshness without showing stale checks" time="0.0246004">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="paginates on demand, rejects changed snapshots and restarts at the first page on refresh" time="0.1593961">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="points to technical details when evidence previews are truncated without another checks page" time="0.1154878">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="does not treat an empty assessment as delivery approval (complete=true)" time="0.0243763">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx" name="does not treat an empty assessment as delivery approval (complete=false)" time="0.0361614">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" timestamp="2026-11-30T12:00:47.713Z" hostname="Alienware_m15" tests="10" failures="0" errors="0" skipped="0" time="2.3964671">
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="loads only on access and saves a human choice with no mandatory note or proof fields" time="0.5145174">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="selects several tasks and sends one atomic command" time="0.3873634">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="keeps note and choice after a conflict and requires review before retry" time="0.3673231">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="retries an uncertain response with the exact original payload and key" time="0.2376242">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="invalidates a visible draft on a revision change without replacing its basis silently" time="0.2679045">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="uses server permissions and frozen state to prevent editing, while keeping help accessible" time="0.0788566">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="rejects another selection response and never saves it" time="0.1005898">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="explains unresolved scope and keeps saving disabled until a valid reload" time="0.1331605">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="explains unresolved scope and keeps saving disabled until a valid reload" time="0.1297648">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx" name="does not expose an internal rejection code or silently resubmit a rejected choice" time="0.1739201">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx" timestamp="2026-11-30T12:00:47.716Z" hostname="Alienware_m15" tests="2" failures="0" errors="0" skipped="0" time="0.6432376">
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx" name="loads history only when Details opens, including for a read-only user" time="0.4822541">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx" name="requests older decisions, the full note and a previous edition explicitly" time="0.15808">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" timestamp="2026-11-30T12:00:47.717Z" hostname="Alienware_m15" tests="8" failures="0" errors="0" skipped="0" time="0.537478">
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; ts_007019f7 — hides every protected surface while permission loading is unresolved" time="0.0774852">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; ts_007019f7 — hides every protected surface after the permission request errors" time="0.013975">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; ts_007019f7 — hides every protected surface when Code Traceability leaves are denied or omitted" time="0.0161592">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; shows read and mutation surfaces only after every exact leaf is explicitly granted" time="0.284172">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; does not infer target or overlap mutation authority from read leaves" time="0.0429456">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; keeps read separate from legacy classification and preserves an explicit deny" time="0.0349661">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; never exposes the removed action when an old classify leaf is supplied" time="0.0468626">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx" name="Code Traceability UI authority is fail-closed &gt; fails every Code Evidence surface closed for owner-review lineages" time="0.0155512">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" timestamp="2026-11-30T12:00:47.719Z" hostname="Alienware_m15" tests="11" failures="0" errors="0" skipped="0" time="1.1131169">
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="reuses one summary per Spec and retains the previous generation while refreshing related cards" time="0.1304693">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="does not read without permission; denial removes previous values and disabling clears context" time="0.1543351">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="keeps the Spec projection during a same-scope refresh, then replaces the whole generation" time="0.1112317">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="shows a terminal projection failure before the first generation in both Spec and Board readers" time="0.1577715">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="rejects board mismatches explicitly" time="0.0798227">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="rejects card mismatches explicitly" time="0.0787294">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="rejects generation mismatches explicitly" time="0.078836">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="rejects duplicate mismatches explicitly" time="0.079557">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="rejects version mismatches explicitly" time="0.0795929">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="U08: a late previous Card response cannot replace the current scope; unmount aborts" time="0.078056">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx" name="U08: a late board summary cannot overwrite a newly selected Board" time="0.0795658">
+        </testcase>
+    </testsuite>
+</testsuites>

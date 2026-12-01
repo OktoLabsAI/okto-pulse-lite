@@ -1,0 +1,734 @@
+{
+  "input_commit": "015820b4",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "lite_wheel": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "fixture": {
+    "creation": "Native REST seeded a disposable Board, Story Topic and Ideation in each edition.",
+    "browser_state": "The five forms were opened and dismissed with the keyboard. The browser recorded native focus before blurring it in both editions for the visual comparison.",
+    "theme": "light",
+    "writes": 0,
+    "collections_unchanged": true,
+    "original_stores_used": false
+  },
+  "runners": [
+    {
+      "path": "scripts/replay_lite_stage_creation.js",
+      "commit": "76a3390546a0d81002a3b07ed9dabb696e1e7b6d",
+      "sha256_lf": "da01d71319d67f25f644f8046d736b6bc5ee035259e2848d57c0433f965af0aa"
+    },
+    {
+      "path": "scripts/replay_lite_stage_creation.py",
+      "commit": "76a3390546a0d81002a3b07ed9dabb696e1e7b6d",
+      "sha256_lf": "2ba570bb3866713389d11eab23614b31864da310eeea394e90fd948ffbd2630f"
+    }
+  ],
+  "raw_observations": {
+    "baseline": {
+      "path": "inventory/evidence/stage-creation/baseline.json",
+      "sha256": "83887f82df885114f9dd6ebb1c7cce65cd9741847824dfa49def98be6a973613"
+    },
+    "lite": {
+      "path": "inventory/evidence/stage-creation/lite.json",
+      "sha256": "f4308542fcdb2ea4989b20ed2a4d5e597045d4bc11d9580552cf2f9fbe877da8"
+    }
+  },
+  "pairs": {
+    "story": {
+      "desktop": {
+        "dimensions": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-story.png",
+          "sha256": "b191063440907402e8f8cd68d2b08163e982d495309a77b5f3d5c65cb73a913b"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-story.png",
+          "sha256": "b191063440907402e8f8cd68d2b08163e982d495309a77b5f3d5c65cb73a913b"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 8,
+            "labels": [
+              "Title *",
+              "Topic *",
+              "Status",
+              "Actor",
+              "Goal",
+              "Benefit",
+              "Description *",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 230,
+              "y": 90,
+              "width": 980,
+              "height": 780
+            }
+          },
+          "lite": {
+            "count": 8,
+            "labels": [
+              "Title *",
+              "Topic *",
+              "Status",
+              "Actor",
+              "Goal",
+              "Benefit",
+              "Description *",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 230,
+              "y": 90,
+              "width": 980,
+              "height": 780
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            230,
+            90,
+            1210,
+            870
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      },
+      "mobile": {
+        "dimensions": [
+          390,
+          844
+        ],
+        "pixels_changed": 108,
+        "bounding_box": [
+          16,
+          797,
+          374,
+          828
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-story.png",
+          "sha256": "cf87dc3d2c6bc0821ea054f6d6e297c19be0a8cbc4ff2e2d308cf0c2fb10d0fb"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-story.png",
+          "sha256": "adcb620b9e7954791cfff9bfe5d5c7e582e75be31de0eadf89cb329fc18e9a4a"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 8,
+            "labels": [
+              "Title *",
+              "Topic *",
+              "Status",
+              "Actor",
+              "Goal",
+              "Benefit",
+              "Description *",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 33.765625,
+              "width": 358,
+              "height": 776.46875
+            }
+          },
+          "lite": {
+            "count": 8,
+            "labels": [
+              "Title *",
+              "Topic *",
+              "Status",
+              "Actor",
+              "Goal",
+              "Benefit",
+              "Description *",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 33.765625,
+              "width": 358,
+              "height": 776.46875
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            16,
+            34,
+            374,
+            810
+          ],
+          "pixels_changed": 21,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      }
+    },
+    "ideation": {
+      "desktop": {
+        "dimensions": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-ideation.png",
+          "sha256": "8bd56b2a5468e1ddb340a5ebea7e998aeee4dd01ca29fcf9f85a820e2f4aa51a"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-ideation.png",
+          "sha256": "8bd56b2a5468e1ddb340a5ebea7e998aeee4dd01ca29fcf9f85a820e2f4aa51a"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 5,
+            "labels": [
+              "Title *",
+              "Description",
+              "What problem does this solve?",
+              "High-level approach",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 384,
+              "y": 152,
+              "width": 672,
+              "height": 656
+            }
+          },
+          "lite": {
+            "count": 5,
+            "labels": [
+              "Title *",
+              "Description",
+              "What problem does this solve?",
+              "High-level approach",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 384,
+              "y": 152,
+              "width": 672,
+              "height": 656
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            384,
+            152,
+            1056,
+            808
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      },
+      "mobile": {
+        "dimensions": [
+          390,
+          844
+        ],
+        "pixels_changed": 10706,
+        "bounding_box": [
+          16,
+          747,
+          335,
+          828
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-ideation.png",
+          "sha256": "fdc2125fa69f3e318a26e6491d89cfea2d724341c21b7e452f8823139f7b4a9f"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-ideation.png",
+          "sha256": "c4279ac485e63abf364cf72ee06dd8a8b863a993356b1fb3aa9ba26b8cce8405"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 5,
+            "labels": [
+              "Title *",
+              "Description",
+              "What problem does this solve?",
+              "High-level approach",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 94,
+              "width": 358,
+              "height": 656
+            }
+          },
+          "lite": {
+            "count": 5,
+            "labels": [
+              "Title *",
+              "Description",
+              "What problem does this solve?",
+              "High-level approach",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 94,
+              "width": 358,
+              "height": 656
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            16,
+            94,
+            374,
+            750
+          ],
+          "pixels_changed": 17,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      }
+    },
+    "refinement": {
+      "desktop": {
+        "dimensions": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-refinement.png",
+          "sha256": "b657ea2190690b7b3a526e437dab61326952183478d2d9831e8a505ebf1b5fec"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-refinement.png",
+          "sha256": "b657ea2190690b7b3a526e437dab61326952183478d2d9831e8a505ebf1b5fec"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 7,
+            "labels": [
+              "Ideation *",
+              "Title *",
+              "Description",
+              "In Scope (comma-separated) *",
+              "Analysis",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 384,
+              "y": 99.5,
+              "width": 672,
+              "height": 761
+            }
+          },
+          "lite": {
+            "count": 7,
+            "labels": [
+              "Ideation *",
+              "Title *",
+              "Description",
+              "In Scope (comma-separated) *",
+              "Analysis",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 384,
+              "y": 99.5,
+              "width": 672,
+              "height": 761
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            384,
+            100,
+            1056,
+            860
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      },
+      "mobile": {
+        "dimensions": [
+          390,
+          844
+        ],
+        "pixels_changed": 1560,
+        "bounding_box": [
+          16,
+          800,
+          231,
+          828
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-refinement.png",
+          "sha256": "4d1cc4158fef77d3902cc2532b35485a973160fa552b1cbe310e61236172c3f3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-refinement.png",
+          "sha256": "a3539fbd2eeb9cfdd5c31a5f10fc189e452024a3fcd57bf300baf62f875c1b92"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 7,
+            "labels": [
+              "Ideation *",
+              "Title *",
+              "Description",
+              "In Scope (comma-separated) *",
+              "Analysis",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 42.203125,
+              "width": 358,
+              "height": 759.59375
+            }
+          },
+          "lite": {
+            "count": 7,
+            "labels": [
+              "Ideation *",
+              "Title *",
+              "Description",
+              "In Scope (comma-separated) *",
+              "Analysis",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 42.203125,
+              "width": 358,
+              "height": 759.59375
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            16,
+            42,
+            374,
+            802
+          ],
+          "pixels_changed": 5,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      }
+    },
+    "spec": {
+      "desktop": {
+        "dimensions": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-spec.png",
+          "sha256": "671ba1fa0f27649a4208f2df72616c4c5246f195d1d6734b9766698260aaec7b"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-spec.png",
+          "sha256": "671ba1fa0f27649a4208f2df72616c4c5246f195d1d6734b9766698260aaec7b"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 9,
+            "labels": [
+              "Delivery context *",
+              "Title *",
+              "Description",
+              "Context",
+              "Functional Requirements",
+              "Technical Requirements",
+              "Acceptance Criteria",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 384,
+              "y": 48,
+              "width": 672,
+              "height": 864
+            }
+          },
+          "lite": {
+            "count": 9,
+            "labels": [
+              "Delivery context *",
+              "Title *",
+              "Description",
+              "Context",
+              "Functional Requirements",
+              "Technical Requirements",
+              "Acceptance Criteria",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 384,
+              "y": 48,
+              "width": 672,
+              "height": 864
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            384,
+            48,
+            1056,
+            912
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      },
+      "mobile": {
+        "dimensions": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-spec.png",
+          "sha256": "f041ff7cfcd4134e8fd049cc3c7f6870a587ff04e4a7382afb0150c291a5b71e"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-spec.png",
+          "sha256": "f041ff7cfcd4134e8fd049cc3c7f6870a587ff04e4a7382afb0150c291a5b71e"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 9,
+            "labels": [
+              "Delivery context *",
+              "Title *",
+              "Description",
+              "Context",
+              "Functional Requirements",
+              "Technical Requirements",
+              "Acceptance Criteria",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 42.203125,
+              "width": 358,
+              "height": 759.59375
+            }
+          },
+          "lite": {
+            "count": 9,
+            "labels": [
+              "Delivery context *",
+              "Title *",
+              "Description",
+              "Context",
+              "Functional Requirements",
+              "Technical Requirements",
+              "Acceptance Criteria",
+              "Decisions",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 16,
+              "y": 42.203125,
+              "width": 358,
+              "height": 759.59375
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            16,
+            42,
+            374,
+            802
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      }
+    },
+    "card": {
+      "desktop": {
+        "dimensions": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/desktop-new-card.png",
+          "sha256": "a4adc2eb7bab1a975581efd1a1a34ad54d4261d717a5dad5762e385752cde268"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/desktop-new-card.png",
+          "sha256": "a4adc2eb7bab1a975581efd1a1a34ad54d4261d717a5dad5762e385752cde268"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 6,
+            "labels": [
+              "Type",
+              "Spec *",
+              "Title *",
+              "Description",
+              "Status",
+              "Priority",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 272,
+              "y": 48,
+              "width": 896,
+              "height": 864
+            }
+          },
+          "lite": {
+            "count": 6,
+            "labels": [
+              "Type",
+              "Spec *",
+              "Title *",
+              "Description",
+              "Status",
+              "Priority",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 272,
+              "y": 48,
+              "width": 896,
+              "height": 864
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            272,
+            48,
+            1168,
+            912
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      },
+      "mobile": {
+        "dimensions": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/baseline/mobile-new-card.png",
+          "sha256": "889ccb2748a2b2f5fe310c8127457a94c96efd28516907c12d3cb35eb420c01b"
+        },
+        "lite": {
+          "path": "output/playwright/r5-stage-creation-visual-pair/lite/mobile-new-card.png",
+          "sha256": "889ccb2748a2b2f5fe310c8127457a94c96efd28516907c12d3cb35eb420c01b"
+        },
+        "form_controls": {
+          "baseline": {
+            "count": 6,
+            "labels": [
+              "Type",
+              "Spec *",
+              "Title *",
+              "Description",
+              "Status",
+              "Priority",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 0,
+              "y": 42.203125,
+              "width": 390,
+              "height": 759.59375
+            }
+          },
+          "lite": {
+            "count": 6,
+            "labels": [
+              "Type",
+              "Spec *",
+              "Title *",
+              "Description",
+              "Status",
+              "Priority",
+              "Labels"
+            ],
+            "dialog": {
+              "x": 0,
+              "y": 42.203125,
+              "width": 390,
+              "height": 759.59375
+            }
+          }
+        },
+        "form_crop": {
+          "bounds": [
+            0,
+            42,
+            390,
+            802
+          ],
+          "pixels_changed": 0,
+          "interior_pixels_changed": 0,
+          "corner_size": 16
+        }
+      }
+    }
+  },
+  "comparison_note": "Seven full screenshots match. The remaining three pairs differ in the mobile backdrop and the rendered rounded corners. The form interiors match in all ten pairs. The tagged edition exposes a named Card dialog. Lite exposes named dialogs for all five forms and moves keyboard focus inside New Story."
+}

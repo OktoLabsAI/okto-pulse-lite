@@ -26,6 +26,48 @@ export interface ActivityHistoryListProps {
   versionLabel?: (version: number) => { text: string; title?: string };
 }
 
+interface ActivityHistoryHeadingProps {
+  entry: ActivityHistoryEntry;
+  actionColor: string;
+  actionLabel: string;
+  displayedVersion?: { text: string; title?: string } | null;
+  expanded?: boolean;
+}
+
+export function ActivityHistoryHeading({
+  entry, actionColor, actionLabel, displayedVersion, expanded,
+}: ActivityHistoryHeadingProps) {
+  return (
+    <>
+      <span className="h-2 w-2 shrink-0 rounded-full bg-gray-400 dark:bg-gray-500" aria-hidden="true" />
+      <span className="flex min-w-0 flex-1 flex-col gap-1 [@container(min-width:36rem)]:flex-row [@container(min-width:36rem)]:items-center [@container(min-width:36rem)]:gap-2">
+        <span className={`max-w-full self-start rounded px-1.5 py-0.5 text-[10px] font-medium [overflow-wrap:anywhere] [@container(min-width:36rem)]:max-w-[26%] [@container(min-width:36rem)]:self-auto ${actionColor}`}>
+          {actionLabel}
+        </span>
+        <span className="min-w-0 flex-1 text-sm text-gray-700 [overflow-wrap:anywhere] dark:text-gray-300">
+          {entry.summary || entry.action}
+        </span>
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-gray-400 [overflow-wrap:anywhere] [@container(min-width:36rem)]:max-w-[44%]">
+          <span className={`min-w-0 rounded px-1 py-0.5 ${
+            entry.actor_type === 'agent'
+              ? 'bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300'
+              : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
+          }`}>
+            {entry.actor_name}
+          </span>
+          {displayedVersion && <span title={displayedVersion.title}>{displayedVersion.text}</span>}
+          <time dateTime={entry.created_at} className="min-w-0">{new Date(entry.created_at).toLocaleString()}</time>
+        </span>
+      </span>
+      {expanded !== undefined && (
+        <span className="shrink-0 text-gray-400" aria-hidden="true">
+          {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </span>
+      )}
+    </>
+  );
+}
+
 const DEFAULT_ACTION_LABELS: Readonly<Record<string, string>> = {
   created: 'Created',
   updated: 'Updated',
@@ -111,49 +153,23 @@ export function ActivityHistoryList({
         return (
           <div
             key={entry.id}
-            className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
+            className="[container-type:inline-size] border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
           >
             <button
               type="button"
-              className="flex items-center gap-2 px-3 py-2.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30 w-full text-left"
+              className="flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-700/30 enabled:cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500"
               onClick={() => hasChanges && setExpandedId(isExpanded ? null : entry.id)}
               disabled={!hasChanges}
               aria-expanded={hasChanges ? isExpanded : undefined}
               aria-controls={hasChanges ? changesId : undefined}
             >
-              {/* Timeline dot */}
-              <span className="w-2 h-2 rounded-full bg-gray-400 dark:bg-gray-500 shrink-0" />
-
-              {/* Action badge */}
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${actionColor}`}>
-                {actionLabel}
-              </span>
-
-              {/* Summary */}
-              <span className="text-sm text-gray-700 dark:text-gray-300 truncate flex-1">
-                {entry.summary || entry.action}
-              </span>
-
-              {/* Actor + time */}
-              <span className="flex items-center gap-2 shrink-0 text-[10px] text-gray-400">
-                <span className={`px-1 py-0.5 rounded ${
-                  entry.actor_type === 'agent'
-                    ? 'bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300'
-                    : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
-                }`}>
-                  {entry.actor_name}
-                </span>
-                {displayedVersion && (
-                  <span title={displayedVersion.title}>{displayedVersion.text}</span>
-                )}
-                <span>{new Date(entry.created_at).toLocaleString()}</span>
-              </span>
-
-              {hasChanges && (
-                <span className="text-gray-400 shrink-0" aria-hidden="true">
-                  {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                </span>
-              )}
+              <ActivityHistoryHeading
+                entry={entry}
+                actionColor={actionColor}
+                actionLabel={actionLabel}
+                displayedVersion={displayedVersion}
+                expanded={hasChanges ? isExpanded : undefined}
+              />
             </button>
 
             {/* Expanded diff view */}

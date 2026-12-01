@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { Info, RotateCcw, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -10,12 +10,14 @@ import {
   type MetricsSummary,
 } from '@/services/metrics-api';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { usePermissions } from '@/hooks/usePermissions';
 
 interface MetricsSettingsPanelProps {
   onClose: () => void;
   initialPrompt?: boolean;
   boardId: string | null | undefined;
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null;
 }
 
 const ACK_ITEMS = [
@@ -61,8 +63,12 @@ export function MetricsSettingsPanel({
   onClose,
   initialPrompt = false,
   boardId,
+  restoreFocusFallback,
 }: MetricsSettingsPanelProps) {
   useEscapeToClose(onClose);
+  const focusTrap = useDialogFocusTrap(true, '[data-dialog-initial-focus]', restoreFocusFallback);
+  const titleId = useId();
+  const switchLabelId = useId();
   const permissions = usePermissions(boardId);
   const policyReady = (
     !permissions.isLoading
@@ -119,13 +125,19 @@ export function MetricsSettingsPanel({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-end bg-black/20 pt-14" onClick={onClose}>
       <div
+        ref={focusTrap.dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        onKeyDown={focusTrap.onKeyDown}
         className="mr-4 max-h-[calc(100vh-4rem)] w-[520px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-gray-200 bg-white p-4 shadow-xl dark:border-gray-700 dark:bg-gray-900"
         onClick={(e) => e.stopPropagation()}
         data-testid="metrics-settings-panel"
       >
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+            <h2 id={titleId} className="text-sm font-semibold text-gray-900 dark:text-gray-100">
               {initialPrompt ? 'Metrics opt-in' : 'Metrics'}
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -139,6 +151,7 @@ export function MetricsSettingsPanel({
             onClick={onClose}
             className="rounded p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-gray-200"
             aria-label="Close metrics settings"
+            data-dialog-initial-focus
           >
             <X size={18} />
           </button>
@@ -164,12 +177,13 @@ export function MetricsSettingsPanel({
 
             <div className="flex items-center justify-between rounded-lg border border-gray-200 p-4 dark:border-gray-700">
               <div>
-                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Send metrics</div>
+                <div id={switchLabelId} className="text-sm font-medium text-gray-900 dark:text-gray-100">Send metrics</div>
                 <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">{modeLabel(draftMode)}</div>
               </div>
               <button
                 type="button"
                 role="switch"
+                aria-labelledby={switchLabelId}
                 aria-checked={draftMode === 'anonymous_beacon'}
                 disabled={saving || !canEditSettings}
                 title={canEditSettings ? 'Change metrics sharing' : 'Requires metrics.settings.edit'}

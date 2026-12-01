@@ -1,0 +1,74 @@
+{
+  "LITE-SPEC-REOPEN/v1": {
+    "leaf": "spec.move.done_to_in_progress",
+    "historical_authority": "spec.move.done_to_draft",
+    "roles": {
+      "Executor": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Full Control": {
+        "declared": true,
+        "effective": true,
+        "historical": true
+      },
+      "QA": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Reporter": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Spec": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Validator": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      }
+    }
+  },
+  "LITE-SPEC-START/v1": {
+    "leaf": "spec.move.review_to_in_progress",
+    "historical_authority": "spec.move.validated_to_in_progress",
+    "roles": {
+      "Executor": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Full Control": {
+        "declared": true,
+        "effective": true,
+        "historical": true
+      },
+      "QA": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Reporter": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Spec": {
+        "declared": false,
+        "effective": false,
+        "historical": false
+      },
+      "Validator": {
+        "declared": false,
+        "effective": false,
+        "historical": true
+      }
+    }
+  }
+}

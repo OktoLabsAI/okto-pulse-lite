@@ -1,8 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ModalStackProvider, useModalStack, type ModalStackEntry } from '@/contexts/ModalStackContext';
 import type { SpecSummary } from '@/types';
 import { RefinementEvidenceMatrixNavigation } from '@/components/refinements/RefinementModal';
+import type { KGNode } from '@/types/knowledge-graph';
+import * as kgApi from '@/services/kg-api';
 import { ModalStackRenderer } from '../ModalStackRenderer';
 
 const specModalSpy = vi.hoisted(() => vi.fn());
@@ -40,7 +42,20 @@ vi.mock('@/components/refinements/RefinementModal', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/components/refinements/RefinementModal')>();
   return { ...actual, RefinementModal: () => null };
 });
-vi.mock('@/components/knowledge/NodeDetailModal', () => ({ NodeDetailModal: () => null }));
+vi.mock('@/services/kg-api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/kg-api')>()),
+  getNodeDetail: vi.fn(),
+}));
+vi.mock('@/components/knowledge/NodeDetailPanel', () => ({
+  NodeDetailPanel: ({ node, boardId, onClose }: { node: KGNode; boardId: string; onClose: () => void }) => {
+    const { push } = useModalStack();
+    return <>
+      <h3>{node.title}</h3>
+      <button onClick={onClose}>Close panel</button>
+      <button onClick={() => push({ type: 'kg_node', id: 'related', boardId })}>Related node</button>
+    </>;
+  },
+}));
 vi.mock('@/services/api', () => ({
   useDashboardApi: () => ({ listTopics: vi.fn().mockResolvedValue([]) }),
 }));
@@ -145,5 +160,51 @@ describe('ModalStackRenderer Spec tab routing', () => {
       boardId: 'board-1',
       initialTab: 'evidence-matrix',
     }));
+  });
+});
+
+function OpenGraphNode() {
+  const { push } = useModalStack();
+  return <button onClick={() => push({ type: 'kg_node', id: 'original' })}>Open graph node</button>;
+}
+
+describe('ModalStackRenderer graph-node keyboard navigation', () => {
+  function renderGraphStack() {
+    vi.mocked(kgApi.getNodeDetail).mockImplementation(async (_boardId, id) => ({
+      id, title: id, node_type: 'Decision', source_confidence: 0.8, relevance_score: 0.9,
+    }));
+    render(<ModalStackProvider><OpenGraphNode /><ModalStackRenderer boardId="board-1" /></ModalStackProvider>);
+    const opener = screen.getByRole<HTMLButtonElement>('button', { name: 'Open graph node' });
+    activateFocusedButtonWithEnter(opener);
+    return opener;
+  }
+
+  it('focuses node details on open and returns focus to the opener on Escape', async () => {
+    const opener = renderGraphStack();
+    const modal = screen.getByRole('dialog', { name: 'Node detail' });
+    await within(modal).findByRole('heading', { name: 'original' });
+    await waitFor(() => expect(modal).toContainElement(document.activeElement as HTMLElement));
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(modal).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
+  it('includes Back in the drill-down focus order and opens the previous node', async () => {
+    renderGraphStack();
+    const original = screen.getByRole('dialog', { name: 'Node detail' });
+    activateFocusedButtonWithEnter(await within(original).findByRole<HTMLButtonElement>('button', { name: 'Related node' }));
+    const related = screen.getByRole('dialog', { name: 'Node detail' });
+    await within(related).findByRole('heading', { name: 'related' });
+    const back = within(related).getByRole<HTMLButtonElement>('button', { name: /Back/ });
+    const last = within(related).getByRole('button', { name: 'Related node' });
+    last.focus();
+    fireEvent.keyDown(last, { key: 'Tab' });
+    expect(back).toHaveFocus();
+    fireEvent.keyDown(back, { key: 'Tab', shiftKey: true });
+    expect(last).toHaveFocus();
+    activateFocusedButtonWithEnter(back);
+    const previous = screen.getByRole('dialog', { name: 'Node detail' });
+    expect(await within(previous).findByRole('heading', { name: 'original' })).toBeVisible();
+    expect(screen.queryByTestId('modal-stack-back')).not.toBeInTheDocument();
   });
 });

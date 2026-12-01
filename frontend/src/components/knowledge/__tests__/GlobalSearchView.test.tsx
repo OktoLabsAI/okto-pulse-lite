@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GlobalSearchView } from '../GlobalSearchView';
@@ -158,6 +158,8 @@ describe('GlobalSearchView typed Discovery params', () => {
     fireEvent.click(await screen.findByTestId('discovery-intent-blocked_cards'));
     expect(await screen.findByText('Explicitly paused')).toBeInTheDocument();
     expect(discoveryApi.executeIntent).toHaveBeenCalledWith(blockers.id, BOARD, {});
+    expect(screen.getByText('Application operation executed')).toBeInTheDocument();
+    expect(screen.getByText(`${blockers.tool_binding}()`)).toBeInTheDocument();
     expect(screen.queryByText(/sprint/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('discovery-intent-row-0-open'));
     expect(mocks.openCardModal).toHaveBeenCalledWith('card-1');
@@ -170,13 +172,22 @@ describe('GlobalSearchView typed Discovery params', () => {
       node_type: 'Decision', similarity: 0.9, graph_layer: 'canonical',
     }], total: 1, graph_layer: 'canonical' } as Awaited<ReturnType<typeof kgApi.globalSearch>>);
     render(<GlobalSearchView boardId={BOARD} />);
-    fireEvent.change(screen.getByTestId('discovery-search-input'), { target: { value: 'remote decision' } });
+    const query = screen.getByRole('textbox', { name: 'Search Global Discovery' });
+    fireEvent.change(query, { target: { value: 'remote decision' } });
     fireEvent.click(screen.getByTestId('discovery-search-submit'));
     const result = await screen.findByTestId('global-search-result-remote-node');
+    expect(screen.getByText('Global Discovery API')).toBeInTheDocument();
+    expect(screen.getByText('GET /api/v1/kg/global/search')).toBeInTheDocument();
+    expect(screen.getByText('pulse_knowledge_search')).toBeInTheDocument();
+    expect(screen.queryByText(/MCP equivalent|okto_pulse_kg_query_global/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /\+\s*sprint/i })).not.toBeInTheDocument();
     fireEvent.click(result);
+    expect(mocks.pushModal).toHaveBeenCalledTimes(1);
     expect(mocks.pushModal).toHaveBeenCalledWith({ type: 'kg_node', id: 'remote-node', boardId: 'other-board' });
-    expect(screen.getByTestId('discovery-search-input')).toHaveValue('remote decision');
+    fireEvent.click(within(result).getByRole('button', { name: 'Remote decision' }));
+    expect(mocks.pushModal).toHaveBeenCalledTimes(2);
+    expect(mocks.pushModal).toHaveBeenLastCalledWith({ type: 'kg_node', id: 'remote-node', boardId: 'other-board' });
+    expect(query).toHaveValue('remote decision');
   });
 
   it.each([false, true])(
@@ -206,7 +217,8 @@ describe('GlobalSearchView typed Discovery params', () => {
         hasPartialRows ? 'Results may be incomplete' : 'Query could not be completed',
       );
       expect(screen.queryByText(/tool ran successfully/i)).not.toBeInTheDocument();
-      expect(screen.queryByText('Tool executed')).not.toBeInTheDocument();
+      expect(screen.getByText('Application operation requested')).toBeInTheDocument();
+      expect(screen.queryByText('Application operation executed')).not.toBeInTheDocument();
       if (hasPartialRows) {
         expect(screen.getByText('Available decision')).toBeInTheDocument();
         expect(screen.getByTestId('discovery-intent-result')).toHaveTextContent(

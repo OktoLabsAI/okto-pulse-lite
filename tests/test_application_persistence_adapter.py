@@ -4,8 +4,9 @@ import asyncio
 import uuid
 
 import pytest
-from sqlalchemy import event
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.sql.dml import Update
 
 from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
@@ -499,6 +500,102 @@ async def test_spec_lifecycle_fence_serializes_concurrent_validation_heads(tmp_p
         assert stored.status.value == "validated"
 
     await engine.dispose()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("stored", "expected"), [
+    (
+        '{"validation_threshold_global":95,"analytics":{"flow_health":{"version":1}}}',
+        {"analytics": {"flow_health": {"version": 1}}, "validation_threshold_global": 95},
+    ),
+    (
+        '{"analytics": {"flow_health": {"version": 1}}, "validation_threshold_global": 95}',
+        {"analytics": {"flow_health": {"version": 1}}, "validation_threshold_global": 95},
+    ),
+    ('{"label":"á","validation_threshold_global":95}', {"validation_threshold_global": 95, "label": "á"}),
+    ("null", {}),
+    (None, {}),
+], ids=["compact", "spaced", "unicode", "json-null", "sql-null"])
+async def test_board_settings_fence_accepts_equivalent_sqlite_json(tmp_path, stored, expected):
+    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'board-settings-fence.db'}")
+    factory = async_sessionmaker(engine, info={"realm_scope": RealmScope.local()})
+    adapter = CommunitySqlAlchemyApplicationPersistence()
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    statement = text("UPDATE boards SET settings=:settings WHERE id='board'")
+    try:
+        async with factory() as session:
+            await adapter.add(session, ApplicationRecord(
+                entity="board", values={"id": "board", "name": "Legacy settings", "owner_id": "owner"},
+            ))
+            await session.execute(statement, {"settings": stored})
+            await adapter.commit(session)
+
+        async with factory() as session:
+            assert await adapter.fence(
+                session, entity="board", record_id="board", expected_values={"settings": expected},
+            )
+            assert await session.scalar(text("SELECT settings FROM boards WHERE id='board'")) == stored
+            await session.rollback()
+
+        alternate = {**expected, "validation_threshold_global": 96}
+        async with factory() as session:
+            assert not await adapter.fence(
+                session, entity="board", record_id="board", expected_values={"settings": alternate},
+            )
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("explicit_read_transaction", [False, True])
+async def test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot(
+    tmp_path, monkeypatch, explicit_read_transaction,
+):
+    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'board-settings-race.db'}")
+
+    @event.listens_for(engine.sync_engine, "connect")
+    def enable_concurrent_sqlite_reads(connection, _record):
+        connection.execute("PRAGMA journal_mode=WAL")
+
+    adapter = CommunitySqlAlchemyApplicationPersistence()
+    factory = async_sessionmaker(engine, info={"realm_scope": RealmScope.local()})
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    try:
+        original = {"validation_threshold_global": 95, "analytics": {"flow_health": {"version": 1}}}
+        async with factory() as session:
+            await adapter.add(session, ApplicationRecord(entity="board", values={
+                "id": "board", "name": "Concurrent legacy settings", "owner_id": "owner",
+                "settings": original,
+            }))
+            await adapter.commit(session)
+
+        next_raw = '{"validation_threshold_global":85,"analytics":{"flow_health":{"version":1}}}'
+        async with factory() as session:
+            if explicit_read_transaction:
+                await session.execute(text("BEGIN"))
+            execute = session.execute
+
+            async def execute_with_concurrent_writer(statement, *args, **kwargs):
+                if isinstance(statement, Update):
+                    async with factory.begin() as writer:
+                        await writer.execute(
+                            text("UPDATE boards SET settings=:settings WHERE id='board'"),
+                            {"settings": next_raw},
+                        )
+                return await execute(statement, *args, **kwargs)
+
+            monkeypatch.setattr(session, "execute", execute_with_concurrent_writer)
+            assert not await adapter.fence(
+                session, entity="board", record_id="board", expected_values={"settings": original},
+            )
+            await session.rollback()
+
+        async with factory() as session:
+            assert await session.scalar(text("SELECT settings FROM boards WHERE id='board'")) == next_raw
+    finally:
+        await engine.dispose()
 
 
 @pytest.mark.asyncio

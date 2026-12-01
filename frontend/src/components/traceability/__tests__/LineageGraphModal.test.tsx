@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { MouseEvent, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { NodeChange } from '@xyflow/react';
 import { LineageGraphModal, layoutEdges, miniMapNodeColor } from '../LineageGraphModal';
 import { lineageStatusColor } from '../lineageStatusStyle';
 import { openLineageGraph } from '../lineageGraphEvents';
@@ -54,6 +55,7 @@ vi.mock('@xyflow/react', () => ({
     nodes = [],
     edges = [],
     onNodeClick,
+    onNodesChange,
     onPaneClick,
   }: {
     children: ReactNode;
@@ -77,6 +79,7 @@ vi.mock('@xyflow/react', () => ({
       event: MouseEvent,
       node: { id: string; position: { x: number; y: number } },
     ) => void;
+    onNodesChange?: (changes: NodeChange[]) => void;
     onPaneClick?: () => void;
   }) => (
     <div data-testid="lineage-flow">
@@ -91,6 +94,11 @@ vi.mock('@xyflow/react', () => ({
           data-selected={String(Boolean(node.data?.selected))}
           aria-label={`Select node ${node.id}`}
           onClick={(event) => onNodeClick?.(event, node)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              onNodesChange?.([{ id: node.id, type: 'select', selected: true }]);
+            }
+          }}
         />
       ))}
       {edges.map((edge) => (
@@ -557,6 +565,22 @@ describe('LineageGraphModal', () => {
     expect(counts).toHaveTextContent('Roots3');
     expect(counts).toHaveTextContent('Physical8');
     expect(counts).toHaveTextContent('Versions4');
+  });
+
+  it.each(['Enter', ' '])('selects a focused lineage node from a React Flow selection event for %s', async (key) => {
+    apiMock.getLineageGraph.mockResolvedValue(specLineageGraph);
+    render(<LineageGraphModal boardId="board-1" />);
+
+    act(() => openLineageGraph('spec', 'spec-a'));
+    const task = await screen.findByTestId('flow-node-origin:task-a');
+    task.focus();
+    fireEvent.keyDown(task, { key });
+
+    expect(task).toHaveAttribute('data-selected', 'true');
+    expect(task).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
+    expect(openCardModalMock).toHaveBeenCalledWith('task-a');
+    expect(pushMock).toHaveBeenCalledWith({ type: 'card', id: 'task-a' });
   });
 
   it('does not attribute requested-entity counts to another selected node', async () => {

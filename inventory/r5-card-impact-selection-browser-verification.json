@@ -1,0 +1,233 @@
+{
+  "scope": "Legacy unlinked Task impact reporting in the installed browser, linked human form routing and selected evidence through native REST.",
+  "acceptance": [
+    "A02",
+    "A03",
+    "A16",
+    "A62"
+  ],
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "source_blobs": {
+    "frontend/src/components/cards/ImpactEvidenceEditor.tsx": "59a673be8f078111bf8ae209fdb01816d59fbb81",
+    "frontend/src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx": "f20733f5e50917a3e74b0a2df8860b2fc3e30abd",
+    "frontend/src/components/code-traceability/DeliverySelectionEditor.tsx": "0f3180f6c0e8d0a7971e7a28e4c44aeefbdde66e",
+    "frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx": "9f03f66a07609c0647e6451839c33568519183e7"
+  },
+  "impact_ui_identity": "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#ImpactEvidenceEditor:ImpactEvidenceEditor:123",
+  "selection_ui_identity": "ui_components:community:frontend/src/components/code-traceability/DeliverySelectionEditor.tsx#DeliverySelectionEditor:DeliverySelectionEditor:5",
+  "coverage_ids": [
+    "files:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx",
+    "files:community:frontend/src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx",
+    "files:community:frontend/src/components/code-traceability/DeliverySelectionEditor.tsx",
+    "files:community:frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx",
+    "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#ImpactEvidenceEditor:ImpactEvidenceEditor:123",
+    "ui_components:community:frontend/src/components/code-traceability/DeliverySelectionEditor.tsx#DeliverySelectionEditor:DeliverySelectionEditor:5"
+  ],
+  "editions": {
+    "tagged": {
+      "observations": {
+        "observed": [
+          {
+            "device": "desktop",
+            "viewport": [
+              1440,
+              960
+            ],
+            "refused": 409,
+            "gate": "impact_evidence_required",
+            "draftRetained": true,
+            "saved": 200,
+            "state": "validation",
+            "impactVisible": true,
+            "impactRows": 1
+          },
+          {
+            "device": "mobile",
+            "viewport": [
+              390,
+              844
+            ],
+            "refused": 409,
+            "gate": "impact_evidence_required",
+            "draftRetained": true,
+            "saved": 200,
+            "state": "validation",
+            "impactVisible": true,
+            "impactRows": 1
+          }
+        ],
+        "linkedPrimaryAction": "Delivery report",
+        "legacyControlsAbsent": true,
+        "moveRequests": 4,
+        "otherWrites": [],
+        "errors": []
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "output/playwright/r5-card-impact-selection/baseline/desktop-impact-editor.png",
+          "sha256": "63c8a9b07c640962799c1fa389cb4742e56df7897aba8822c2e491adb612f01f",
+          "size": [
+            846,
+            243
+          ]
+        },
+        "mobile": {
+          "path": "output/playwright/r5-card-impact-selection/baseline/mobile-impact-editor.png",
+          "sha256": "dcdd3175b1bdacff4699b710856c82cb2318fe1a3ec85e78bd1f95e3dcb6d248",
+          "size": [
+            340,
+            259
+          ]
+        }
+      },
+      "packages": [
+        {
+          "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+          "members": 948,
+          "filename": "okto_pulse_core-0.4.3-py3-none-any.whl"
+        },
+        {
+          "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+          "members": 432,
+          "filename": "okto_pulse-0.4.3-py3-none-any.whl"
+        }
+      ],
+      "captures": {
+        "ready.json": {
+          "path": "inventory/evidence/card-impact-selection-browser/tagged/ready.json",
+          "sha256": "d81b22c67da7b8d9923176863db363eb7ac5b665b9a7f1c6a5f6eb526f449a10"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/card-impact-selection-browser/tagged/browser.log",
+          "sha256": "b712ca63b1cfed9dce52f7c3fe4f3c982aa45a28b2a12887725e5496998a3cb0"
+        },
+        "browser.js": {
+          "path": "inventory/evidence/card-impact-selection-browser/tagged/browser.js",
+          "sha256": "f6c324673cf988bd0696e599b4c0e4b8d948412acd99c5129307538cb8a85c75"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/card-impact-selection-browser/tagged/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "server.exit": {
+          "path": "inventory/evidence/card-impact-selection-browser/tagged/server.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "restart.json": {
+          "path": "inventory/evidence/card-impact-selection-browser/tagged/restart.json",
+          "sha256": "821572a56fa0ef59b552986083327c468ccab2014314d6c6c13471a8687a048a"
+        }
+      }
+    },
+    "lite": {
+      "observations": {
+        "observed": [
+          {
+            "device": "desktop",
+            "viewport": [
+              1440,
+              960
+            ],
+            "refused": 409,
+            "gate": "impact_evidence_required",
+            "draftRetained": true,
+            "saved": 200,
+            "state": "validation",
+            "impactVisible": true,
+            "impactRows": 1
+          },
+          {
+            "device": "mobile",
+            "viewport": [
+              390,
+              844
+            ],
+            "refused": 409,
+            "gate": "impact_evidence_required",
+            "draftRetained": true,
+            "saved": 200,
+            "state": "validation",
+            "impactVisible": true,
+            "impactRows": 1
+          }
+        ],
+        "linkedPrimaryAction": "Delivery report",
+        "legacyControlsAbsent": true,
+        "moveRequests": 4,
+        "otherWrites": [],
+        "errors": []
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "output/playwright/r5-card-impact-selection/lite/desktop-impact-editor.png",
+          "sha256": "63c8a9b07c640962799c1fa389cb4742e56df7897aba8822c2e491adb612f01f",
+          "size": [
+            846,
+            243
+          ]
+        },
+        "mobile": {
+          "path": "output/playwright/r5-card-impact-selection/lite/mobile-impact-editor.png",
+          "sha256": "dcdd3175b1bdacff4699b710856c82cb2318fe1a3ec85e78bd1f95e3dcb6d248",
+          "size": [
+            340,
+            259
+          ]
+        }
+      },
+      "packages": [
+        {
+          "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+          "members": 1485,
+          "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl"
+        }
+      ],
+      "captures": {
+        "ready.json": {
+          "path": "inventory/evidence/card-impact-selection-browser/lite/ready.json",
+          "sha256": "d018d484b7685e5c1a7289dfbd9bd758a304de45ea8a8435c49bd49d7342ad19"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/card-impact-selection-browser/lite/browser.log",
+          "sha256": "90477eb7ed256f715d25c09f86cb5faa777780c1f1bf5f176f0ab8321954f1d6"
+        },
+        "browser.js": {
+          "path": "inventory/evidence/card-impact-selection-browser/lite/browser.js",
+          "sha256": "619e9b975345e32613db041bc7beb67cb6275da236e48848f36e48f76b3659ec"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/card-impact-selection-browser/lite/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "server.exit": {
+          "path": "inventory/evidence/card-impact-selection-browser/lite/server.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "restart.json": {
+          "path": "inventory/evidence/card-impact-selection-browser/lite/restart.json",
+          "sha256": "194f170bfa286b2af425f23454214fa18140278a0ce0ab20e999c0442e1cc021"
+        }
+      }
+    }
+  },
+  "focused_passed": 13,
+  "focused": {
+    "focused.xml": {
+      "path": "inventory/evidence/card-impact-selection-browser/focused.xml",
+      "sha256": "0e77d808298e9866f88dcd1a12a57886ae3bf88b23a6b75f332fa42243492292"
+    },
+    "focused.log": {
+      "path": "inventory/evidence/card-impact-selection-browser/focused.log",
+      "sha256": "41ca61f68238c2587e68a6a372d073b7bc20b3379802198d19885f6ed0d12475"
+    },
+    "focused.exit": {
+      "path": "inventory/evidence/card-impact-selection-browser/focused.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/card-impact-selection-browser/server.py",
+    "sha256": "d7a7e267d02cca6300ed63ed0bd74295b7e98d63b85c8ec97482fb7c11a868a0"
+  }
+}

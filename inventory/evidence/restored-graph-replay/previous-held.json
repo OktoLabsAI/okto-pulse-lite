@@ -1,0 +1,80 @@
+{
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+  },
+  "case": "previous-held",
+  "activated_in_order": [
+    "e218da8f-182b-4ad9-ab4b-de9980e62b70",
+    "98f06f63-9db0-5ea7-ae5e-ee8dab5d0e67"
+  ],
+  "boards": {
+    "e218da8f-182b-4ad9-ab4b-de9980e62b70": {
+      "attempts": [
+        {
+          "status": 503,
+          "retry_after": "1",
+          "body": {
+            "detail": {
+              "code": "board_runtime_busy",
+              "message": "Graph information is being updated. Please try again shortly.",
+              "retryable": true
+            }
+          },
+          "seconds": 0.084
+        },
+        {
+          "status": 200,
+          "retry_after": null,
+          "body": {
+            "board_id": "e218da8f-182b-4ad9-ab4b-de9980e62b70",
+            "state": "ready"
+          },
+          "seconds": 6.97
+        }
+      ],
+      "graph": {
+        "status": 200,
+        "retry_after": null,
+        "body": {
+          "nodes": [],
+          "edges": []
+        },
+        "seconds": 2.045
+      }
+    },
+    "98f06f63-9db0-5ea7-ae5e-ee8dab5d0e67": {
+      "attempts": [
+        {
+          "status": 200,
+          "retry_after": null,
+          "body": {
+            "board_id": "98f06f63-9db0-5ea7-ae5e-ee8dab5d0e67",
+            "state": "ready"
+          },
+          "seconds": 6.121
+        }
+      ],
+      "graph": {
+        "status": 200,
+        "retry_after": null,
+        "body": {
+          "nodes": [],
+          "edges": []
+        },
+        "seconds": 1.39
+      }
+    }
+  },
+  "restored_database_before_boot_sha256": "406d243c75560a61d49ca2665ea0e439f2f0b1d5fad092c745351571545f59b8",
+  "backup_manifest_sha256": "3c7d8985bc71864b618e4a5dce73a0ed34aadd638f5443ff3b5f36310b3afb81",
+  "backup_manifest_preserved": true,
+  "verified_installed_members": 1485,
+  "diagnostics": [
+    "INFO:     board_runtime.activation_busy board=e218da8f-182b-4ad9-ab4b-de9980e62b70 phase=acquire_writer"
+  ],
+  "restored_topics": [
+    "Local operator smoke"
+  ],
+  "original_stores_used": false
+}

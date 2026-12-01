@@ -9,6 +9,8 @@ from core.domain.spec_validation import require_spec_validation_edition
 from core.domain.code_traceability import CodeTraceabilityContractError
 
 
+_SPEC_COVERAGE_EXCEPTION = "disabled_by_spec_exception"
+
 # Shared enumeration for the authoritative coverage writers and this projection.
 # AC coverage belongs to the enabled quality-validation prerequisite set.
 PLANNING_COVERAGE_CHECKS = (
@@ -38,8 +40,7 @@ def count_effective_planning_exceptions(*, spec, board, planning, policy_counts,
     components = {item.key: item for item in planning.components}
     skips = {
         skip for key, _method, skip, _field in PLANNING_COVERAGE_CHECKS
-        if skip and getattr(spec, skip, False) is True
-        and components[key].mode == "off"
+        if skip and _SPEC_COVERAGE_EXCEPTION in components[key].reason_codes
     }
     if (getattr(spec, "skip_qualitative_validation", False) is True
             and components["decomposition"].mode == "off"
@@ -181,9 +182,14 @@ async def read_spec_planning_readiness(
             next_action=None if verdict.allowed else action("spec.evaluations.submit", "submit_spec_evaluation"),
         )
 
+    decomposition_disabled_reason = None
+    if settings.get("auto_validate", False):
+        decomposition_disabled_reason = "decomposition_disabled_by_board_policy"
+    elif getattr(spec, "skip_qualitative_validation", False):
+        decomposition_disabled_reason = "decomposition_disabled_by_spec_exception"
     await observe("decomposition", "spec.evaluations.read", decomposition_result,
-                  enabled=not settings.get("auto_validate", False) and not getattr(spec, "skip_qualitative_validation", False),
-                  interpret=interpret_decomposition)
+                  enabled=decomposition_disabled_reason is None,
+                  interpret=interpret_decomposition, disabled_reason=decomposition_disabled_reason)
     await observe("requirement_lint", "spec.quality.read",
                   lambda: specs.require_planning_lint(spec), enabled=quality_enabled,
                   disabled_reason=quality_disabled_reason,
@@ -245,7 +251,7 @@ async def read_spec_planning_readiness(
         elif board_flag and settings.get(board_flag, False):
             disabled_reason = "disabled_by_board_policy"
         elif skip and getattr(spec, skip, False):
-            disabled_reason = "disabled_by_spec_exception"
+            disabled_reason = _SPEC_COVERAGE_EXCEPTION
         code_evidence = key == "code_evidence"
         await observe(
             key, ("spec.entity.read", *_COVERAGE_READ_PERMISSIONS[key]),

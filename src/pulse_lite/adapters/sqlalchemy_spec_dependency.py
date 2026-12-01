@@ -26,8 +26,12 @@ from pulse_lite.adapters.sqlalchemy_models import (
 from pulse_lite.adapters.sqlalchemy_application_persistence import (
     statement_budget,
 )
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
+    queue_semantic_subject_mutation,
+)
 from core.domain.datetime_utils import normalize_utc_datetime
 from core.domain.enums import SpecStatus
+from core.domain.guideline_policy import PolicyEntityType
 from core.domain.spec_dependency import (
     SpecDependencyBlocker,
     SpecDependencyCapabilities,
@@ -1163,6 +1167,11 @@ class CommunitySqlAlchemySpecDependency:
         )
         if int(result.rowcount or 0) != 1:
             return None
+        # The bulk version update bypasses the ORM semantic writer listeners.
+        queue_semantic_subject_mutation(
+            self._session, entity_type=PolicyEntityType.SPEC,
+            board_id=board_id, subject_id=spec_id,
+        )
         return await self.get_spec_snapshot(board_id=board_id, spec_id=spec_id)
 
     async def store_mutation_receipt(

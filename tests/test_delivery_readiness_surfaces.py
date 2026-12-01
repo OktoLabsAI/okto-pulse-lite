@@ -18,6 +18,7 @@ from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityReadiness
 from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
 from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
 from pulse_lite.adapters.sqlalchemy_models import AgentBoard, ReadinessGenerationRow
+from pulse_lite.inbound.readiness_rest_actions import project_readiness_actions
 from core.application.service_catalog import build_application_service_catalog
 from core.mcp.catalog import CoreMcpCatalog
 from core.mcp.code_traceability_tools import register_code_traceability_tools
@@ -191,7 +192,7 @@ async def test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_signi
     assert response.status_code == 200, response.text
     assert not result.is_error, result
     assert response.headers['cache-control'] == 'no-store'
-    assert result.payload == response.json()
+    assert project_readiness_actions(result.payload) == response.json()
     payload = result.payload
     assert payload['scope']['card_id'] == card_id
     assert payload['implementation']['percent'] == (None if card_id == 'test' else 100)
@@ -264,7 +265,7 @@ async def test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snap
             if k not in {'board_id', 'spec_id'} and v is not None})
     assert detail.status_code == 200, detail.text
     mcp_detail = await tool.fn(**detail_query)
-    assert not mcp_detail.is_error and mcp_detail.payload == detail.json()
+    assert not mcp_detail.is_error and project_readiness_actions(mcp_detail.payload) == detail.json()
     second = await tool.fn(**query, cursor=page['page']['next_cursor'])
     assert not second.is_error, second
     for field in ('implementation', 'verification', 'snapshot_id', 'summary'):

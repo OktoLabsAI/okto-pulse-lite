@@ -1,0 +1,394 @@
+{
+  "scope": "Tagged-to-release review of preserved policy evidence, authorized lifecycle edges, and deterministic admission.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "77553aee6cf208882018732347ca015c03033e89",
+  "standard_marker": "not e2e and not stress",
+  "raw_replay_environment": "The Lite wheel, package dependencies, test data, caches and temporary paths were on D:.",
+  "raw_observations": {
+    "remaining-policy": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "0bd5e65980d9723c0ff8324ff96906b5f7e6b13e01ea8227123d86dde7d99a68",
+      "passed": 89
+    },
+    "policy-native-side": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "c31adbe47ef93a7561438361a57ada77cae4dfbb8f97b28c65e39b71f70ecd84",
+      "passed": 31
+    },
+    "policy-rest-side": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "a8bd598437be473ed17f72379e29cd3cd3df95a4c2294bccc23a84aadf3a9865",
+      "passed": 8
+    },
+    "policy-permission-isolated": {
+      "test_source": "77553aee6cf208882018732347ca015c03033e89",
+      "raw_junit_sha256": "30f7190e6dd92f36410c61e026bb7a2c806f710d7090b615406f3ae3c578dec8",
+      "passed": 32
+    },
+    "policy-validation-authority-isolated": {
+      "test_source": "77553aee6cf208882018732347ca015c03033e89",
+      "raw_junit_sha256": "396a85d3533070d88d1ce49858c7e2e04d1e6cf5f1f9f2a9ebb17f1fb2629d69",
+      "passed": 2
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml",
+        "sha256": "7939fca07ea8470ff5820148da67961d47967545f84b82384def997864f75c51"
+      },
+      "passed": 89,
+      "files": {
+        "tests/test_skb3_semantic_guideline_persistence.py": "9ec106bb7a828394446d85f25e30e7b329798281",
+        "tests/test_skb_b11_default_guideline_community.py": "afc62ba5d44c1f4bcc948d1a436b77ee038c26a7",
+        "tests/test_spec_evaluation_reopen_characterization.py": "db2d09180ce231b21234e70c0719a33535ead1d0",
+        "tests/test_spec_planning_policy_parity.py": "f8ef3fcbef00c191e8325fa2d91669ef16a7c125",
+        "tests/test_sqlalchemy_checklist.py": "0d89e08779f779126229538619fa1140805b931f"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/policy-native-side.xml",
+        "sha256": "be88d3f30d62724b23039d42707c07e6c955c266abb1435e8b699a16861c62ee"
+      },
+      "passed": 31,
+      "files": {
+        "upstream/core/tests/test_cognitive_policy_preservation.py": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+        "upstream/core/tests/test_default_board_configuration.py": "6e53edfd8cf0795fe926e50af1a9f3301df4f74d",
+        "upstream/core/tests/test_sdlc_transition_permissions.py": "a7a4d0af709812122334bdbd2e682e370e5253cf",
+        "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py": "518e152aa14fe4301972e3edc48c9435a474d4c2"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "sha256": "02f2aa544c7b30c66dc0727520656bb422183aec5b5257ab01f3e0d13747a146"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_guideline_migration.py": "73ea700c341ecbfeb73adb3e1b75c600c019a923",
+        "tests/test_lite_mcp_spec_evaluations.py": "ed10f1a17aefb61ec47c6dc1e68e635da0d6c55f",
+        "tests/test_lite_validation_transport.py": "3dd7e1a742e637b634713490e009a222b0019c8b",
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py": "63fd6ef69505b40d6f4038d5adef52aefba420ba",
+        "tests/test_skb_b12_guideline_import_export_persistence.py": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/policy-permission-isolated.xml",
+        "sha256": "c071bb79e9e1f21d2869d92cbd67965363944e05e72badfce6f8229e582e3702"
+      },
+      "passed": 32,
+      "files": {
+        "tests/test_lite_ideation_lifecycle.py": "ec746eca439d57a50b530e1788c14bc4faa29b26",
+        "tests/test_lite_preset_introduction_grants.py": "18b31532cfddff0930d6b1a0211eeeb82ad62671",
+        "upstream/core/tests/test_permission_namespace_introductions.py": "93f83c0fbb632a43068aa12045e98d3888bcd6e5",
+        "upstream/core/tests/test_spec_evaluation_currentness.py": "53e893b68f29326353bc22fb4595ecd331ac0f8f"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/policy-validation-authority-isolated.xml",
+        "sha256": "4ec7959e41b5476479bd8d5efa100344ee6681d8a6bddab5da1197a1921a8bc3"
+      },
+      "passed": 2,
+      "files": {
+        "upstream/core/tests/test_spec_validation_composition.py": "78eb5d3525aecf8daf7f1a4b581fd70035232b1a"
+      }
+    }
+  ],
+  "packaged_sources": {
+    "src/pulse_lite/adapters/sqlalchemy_guideline_policy.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_guideline_policy.py",
+      "sha256_lf": "e28f36e6e8e8523595e54e7d629a50153047a522e599d6b797c859836733dcc1"
+    },
+    "src/core/services/default_board_configuration.py": {
+      "wheel_member": "core/services/default_board_configuration.py",
+      "sha256_lf": "c380ffbfe9031f19e0cbdf286bed8c00ef582c798ca37ba277209833b69b009e"
+    },
+    "src/core/services/board_governance.py": {
+      "wheel_member": "core/services/board_governance.py",
+      "sha256_lf": "84e4fe3f460ee10effd1f73137ea3948054225455c7ac11f9a9cffed6039ef70"
+    },
+    "src/core/services/critical_context_guard.py": {
+      "wheel_member": "core/services/critical_context_guard.py",
+      "sha256_lf": "c1aa099188501cc236e49995250e16fd0952f450305eefde00b9781c3a368c63"
+    },
+    "src/core/domain/spec_evaluation.py": {
+      "wheel_member": "core/domain/spec_evaluation.py",
+      "sha256_lf": "0dc0d539df6b9940fa9da0f3a043c56088bb97f46b6de61a74c7fb1c491ccf8d"
+    },
+    "src/core/application/use_cases/submit_spec_validation.py": {
+      "wheel_member": "core/application/use_cases/submit_spec_validation.py",
+      "sha256_lf": "3cd40bd028f57a6e858644062614f06e78253c9e88f7ac6c8dd6a63eb6719662"
+    },
+    "src/core/domain/permissions.py": {
+      "wheel_member": "core/domain/permissions.py",
+      "sha256_lf": "46fe01d3fda7e3b163892e6a6674b6a8c87defba59bfeee75653c62d2b5eea06"
+    },
+    "src/core/domain/sdlc_registry.py": {
+      "wheel_member": "core/domain/sdlc_registry.py",
+      "sha256_lf": "de76c71233a1229bd071c17697c28b4d7d2ad2adb275d36f572bc7e339bfad1f"
+    },
+    "src/core/application/use_cases/policy_governance.py": {
+      "wheel_member": "core/application/use_cases/policy_governance.py",
+      "sha256_lf": "b6708be372416db4c1453cb1cc02f94a4f563ec97aab931772d8effa611c9e00"
+    },
+    "src/pulse_lite/api/policy_governance.py": {
+      "wheel_member": "pulse_lite/api/policy_governance.py",
+      "sha256_lf": "6514f76f45733b03779a96eb191cb9aed161515f326e8d070042c22b9293ac20"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "src/core/application/use_cases/policy_governance.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/policy_governance.py",
+      "authority": "M02/M03/M08/R01/R08/A1-06/A1-12/A1-13",
+      "baseline_blob": "c97c6de0a9607b030aa1eb0a3e01d03d2d84d325",
+      "candidate_blob": "2baffbda9cc5083a2ca4c774668c3b7321d1085a",
+      "authorized_delta": "Allow transports to inherit active legacy thresholds and enforce them during adoption. Share the deterministic native retirement identity with REST. Admit scoped semantic assessments in Review for Refinement and Spec.",
+      "review": "The shared retirement identity remains stable and omitted override fields preserve their stored values during preview and adoption. Scoped Review can submit native assessment evidence for Spec and Refinement under the existing policy. Existing callers retain their transactional commit behavior.",
+      "cases": [
+        "tests/test_lite_guideline_migration.py::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest",
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py::test_lite_adoption_preserves_legacy_thresholds_and_exact_replay",
+        "tests/test_spec_planning_policy_parity.py::test_review_freezes_and_enforces_the_native_guideline_scope[60-draft]",
+        "tests/test_spec_planning_policy_parity.py::test_review_freezes_and_enforces_the_native_guideline_scope[95-draft]",
+        "tests/test_spec_planning_policy_parity.py::test_review_freezes_and_enforces_the_native_guideline_scope[None-draft]"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "src/core/application/use_cases/submit_spec_validation.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py",
+      "authority": "M03/M04/M08/R01/A1-06/M02/K15",
+      "baseline_blob": "4b036c0ac504dae33b070ecaae3e9842a93467ed",
+      "candidate_blob": "0b7ac681e6d4457e90f03f3c35c228160ca473dc",
+      "authorized_delta": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path. Share the native receipt read requirements with the Lite replay path.",
+      "review": "An exact replay rechecks existing entity, validation and decomposition read grants. The default remains the existing atomic write. A caller that manages its transaction can defer the commit.",
+      "cases": [
+        "tests/test_lite_validation_transport.py::test_spec_validation_cycle_and_history_across_transports",
+        "tests/test_lite_validation_transport.py::test_spec_validation_fails_closed_without_planning_authority[board-work]",
+        "tests/test_lite_validation_transport.py::test_spec_validation_fails_closed_without_planning_authority[spec-spec]",
+        "upstream/core/tests/test_spec_validation_composition.py::test_replay_after_reopening_returns_original_without_promoting",
+        "upstream/core/tests/test_spec_validation_composition.py::test_replay_requires_current_read_authority"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-validation-authority-isolated.xml"
+      ]
+    },
+    "src/core/domain/permissions.py": {
+      "id": "files:core:src/okto_pulse/core/domain/permissions.py",
+      "authority": "M03/M04/R01/A1-06",
+      "baseline_blob": "79b0a6c6a7e6c36af6cb6b5d5d29e36819c3c100",
+      "candidate_blob": "43552b5fe0c9ebd378e2c7263832c7c8d7fc76a2",
+      "authorized_delta": "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants.",
+      "review": "Five authorized Lite edge additions are tracked by distinct compatibility manifests. Each new grant follows its historical authority and the explicit built-in preset matrix.",
+      "cases": [
+        "tests/test_lite_ideation_lifecycle.py::test_new_transitions_use_a_separate_permission_generation",
+        "tests/test_lite_ideation_lifecycle.py::test_refinement_can_complete_from_review_with_the_existing_gates",
+        "tests/test_lite_preset_introduction_grants.py::test_spec_transition_manifest_matches_published_catalog[reopen]",
+        "tests/test_lite_preset_introduction_grants.py::test_spec_transition_manifest_matches_published_catalog[review-validation]",
+        "tests/test_lite_preset_introduction_grants.py::test_spec_transition_manifest_matches_published_catalog[start]"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-permission-isolated.xml"
+      ]
+    },
+    "src/core/domain/sdlc_registry.py": {
+      "id": "files:core:src/okto_pulse/core/domain/sdlc_registry.py",
+      "authority": "M03/M04/R01/A1-06",
+      "baseline_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+      "candidate_blob": "9f17155349f16b9af8206d234bc76d731098ba2c",
+      "authorized_delta": "Allow direct Ideation evaluation and governed Spec validation and start from Review.",
+      "review": "Authorized Ideation, Refinement and Spec edges share the existing semantic policies, effects and native validation/precondition contracts. A completed Spec can resume the existing edition.",
+      "cases": [
+        "tests/test_lite_ideation_lifecycle.py::test_ideation_can_enter_evaluation_and_return_to_draft",
+        "tests/test_lite_ideation_lifecycle.py::test_ideation_completion_reuses_structural_gates",
+        "tests/test_lite_ideation_lifecycle.py::test_refinement_can_complete_from_review_with_the_existing_gates",
+        "tests/test_spec_evaluation_reopen_characterization.py::test_completed_spec_can_resume_execution_and_preserve_its_review",
+        "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py::test_registry_keeps_semantic_gates_on_live_lite_edges"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-native-side.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-permission-isolated.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "src/core/domain/spec_evaluation.py": {
+      "id": "files:core:src/okto_pulse/core/domain/spec_evaluation.py",
+      "authority": "M02/M08/A1-06",
+      "baseline_blob": "f00dc1a3425e463b3f4031e58240b6a69a246ed2",
+      "candidate_blob": "2d9e508ca54a98803cca60fdf6be4e3accfb1a01",
+      "authorized_delta": "Expose the existing decomposition gate verdicts as typed errors for Lite transitions.",
+      "review": "Missing approval, current rejection and a score below the threshold have stable native error reasons. Currentness and the existing evaluation threshold still govern the verdict.",
+      "cases": [
+        "tests/test_spec_evaluation_reopen_characterization.py::test_new_approval_does_not_supersede_same_edition_rejection",
+        "tests/test_spec_evaluation_reopen_characterization.py::test_reopen_requires_new_review_and_preserves_original_verdict[approve]",
+        "tests/test_spec_evaluation_reopen_characterization.py::test_reopen_requires_new_review_and_preserves_original_verdict[reject]",
+        "upstream/core/tests/test_spec_evaluation_currentness.py::test_current_rejection_is_not_superseded_by_later_approval",
+        "upstream/core/tests/test_spec_evaluation_currentness.py::test_decomposition_uses_only_current_approvals_and_preserves_native_average"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-permission-isolated.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "src/core/services/board_governance.py": {
+      "id": "files:core:src/okto_pulse/core/services/board_governance.py",
+      "authority": "M03/R02/K06/A16",
+      "baseline_blob": "2dc69d165a63c1ee8890b5abb94654f3d2b2373b",
+      "candidate_blob": "c21a6eadb66a2e2ae318e07d488a2912e57b4dc6",
+      "authorized_delta": "Allow repeat Q&A authorship and preserve stored cognitive and decomposition policies, including the qualitative threshold, across typed settings edits.",
+      "review": "Board settings use the shared typed projection and retain persisted legacy cognitive-readiness, automatic-validation and decomposition threshold values across unrelated public writes.",
+      "cases": [
+        "tests/test_lite_ideation_lifecycle.py::test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_patch_preserves_the_existing_decomposition_policy[False]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_patch_preserves_the_existing_decomposition_policy[True]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_patch_preserves_the_existing_decomposition_threshold",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_service_roundtrip_keeps_existing_blocking_policy",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[BLOCKING]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[None]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[advisory]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[blocking]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[unknown]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unsupported_patch_does_not_author_policy[None]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unsupported_patch_does_not_author_policy[advisory]",
+        "upstream/core/tests/test_cognitive_policy_preservation.py::test_unsupported_patch_does_not_author_policy[blocking]"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-native-side.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-permission-isolated.xml"
+      ]
+    },
+    "src/core/services/critical_context_guard.py": {
+      "id": "files:core:src/okto_pulse/core/services/critical_context_guard.py",
+      "authority": "M08/K15",
+      "baseline_blob": "6e15f55dc5cea775b7d3a9950c2add8e2f9fe27d",
+      "candidate_blob": "7aa049ed7d04b8cabe7bf319d2c879c9dfe5a946",
+      "authorized_delta": "Carry the detached native audit record on a typed critical-context denial for preservation across rollback.",
+      "review": "The typed denial can carry the native audit record to the enclosing transaction path. The MCP evaluation replay verifies the denial and persisted decision without altering the evaluation.",
+      "cases": [
+        "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml"
+      ]
+    },
+    "src/core/services/default_board_configuration.py": {
+      "id": "files:core:src/okto_pulse/core/services/default_board_configuration.py",
+      "authority": "M01/M08/R02",
+      "baseline_blob": "2123c95e1d23bbadeed90d3586276c6f8631c215",
+      "candidate_blob": "0e14e2b26043fd9e663b88939a874a59fb32cf42",
+      "authorized_delta": "Document the advisory default for board creation and versioned templates.",
+      "review": "The documentation describes the authorized warn default for a new Board or template version. Existing Boards keep the settings captured with their original version.",
+      "cases": [
+        "upstream/core/tests/test_default_board_configuration.py::test_create_board_without_template_uses_defaults_no_snapshot",
+        "upstream/core/tests/test_default_board_configuration.py::test_template_change_after_creation_does_not_mutate_existing_board",
+        "upstream/core/tests/test_default_board_configuration.py::test_ts_3312f7bd_bootstrap_fallback_no_template_no_error"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-native-side.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_guideline_policy.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py",
+      "authority": "A1-12",
+      "baseline_blob": "3aa6bde55029b9147b1843c787004859bfd9cf2d",
+      "candidate_blob": "c03f12d264602b75078452b5c632b6e8bbf1f2f4",
+      "authorized_delta": "Preserve a default binding's existing template proof when appending an unlink.",
+      "review": "Unlink creates a new binding revision and copies the original default-materialization template and revision proof. The native historical binding remains independently queryable.",
+      "cases": [
+        "tests/test_skb_b11_default_guideline_community.py::test_b11_materialization_keeps_exact_pin_and_rolls_back_partial_batch"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "src/pulse_lite/api/policy_governance.py": {
+      "id": "files:community:src/okto_pulse/community/api/policy_governance.py",
+      "authority": "M02/R08/A1-12/A1-13",
+      "baseline_blob": "29a8747cc289f78e013867b025dde5faafcef72e",
+      "candidate_blob": "f5aa7ce6e718b2e9fc26f90e6260939d96f7eb3e",
+      "authorized_delta": "Close revision, import and impact preview requests to metric authoring. Adopt inherited thresholds and retain historical response fields. Accept the native omission default for retirement identity and retain the required nullable waiver expiry.",
+      "review": "The split import and export validators preserve historical definition reads and refuse new custom metrics. Guideline text updates, retained thresholds, optional native retirement identity and exact replay continue through the governed endpoints.",
+      "cases": [
+        "tests/test_lite_guideline_migration.py::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest",
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py::test_lite_adoption_preserves_legacy_thresholds_and_exact_replay",
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py::test_lite_revision_rest_keeps_legacy_metrics_after_reconnect",
+        "tests/test_skb_b12_guideline_import_export_persistence.py::test_lite_text_import_preserves_existing_metric_definitions"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml"
+      ]
+    },
+    "tests/test_skb3_semantic_guideline_persistence.py": {
+      "id": "files:community:tests/test_skb3_semantic_guideline_persistence.py",
+      "authority": "M01/K07",
+      "baseline_blob": "f9dd802c979ecd62d19f65a2a46b400bf192fbb8",
+      "candidate_blob": "9ec106bb7a828394446d85f25e30e7b329798281",
+      "authorized_delta": "Load the original policy guide from the active Core resource package.",
+      "review": "Reads the retained policy resource through the installed package and retains semantic persistence and history checks.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "tests/test_skb_b11_default_guideline_community.py": {
+      "id": "files:community:tests/test_skb_b11_default_guideline_community.py",
+      "authority": "A1-12",
+      "baseline_blob": "c9201711bf224d68d0faa9573594539ef4494047",
+      "candidate_blob": "afc62ba5d44c1f4bcc948d1a436b77ee038c26a7",
+      "authorized_delta": "Verify the default pin and its provenance remain in history after unlink.",
+      "review": "Checks that unlink preserves the original default-materialization proof, creates the expected binding revision and removes the active projection.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "tests/test_spec_evaluation_reopen_characterization.py": {
+      "id": "files:community:tests/test_spec_evaluation_reopen_characterization.py",
+      "authority": "M03/M05/M08/K15",
+      "baseline_blob": "f473471ae97ce4de647ab14291106c08fede31d4",
+      "candidate_blob": "db2d09180ce231b21234e70c0719a33535ead1d0",
+      "authorized_delta": "Exercise resuming a completed Spec while retaining its own review evidence.",
+      "review": "Adds the authorized done-to-in-progress resume from transition preview through persistence, keeping the edition and prior evaluations.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "tests/test_spec_planning_policy_parity.py": {
+      "id": "files:community:tests/test_spec_planning_policy_parity.py",
+      "authority": "M03/M08/K07/K15",
+      "baseline_blob": "4ac5322400efd4ae68504944f5d0e220e5a5d671",
+      "candidate_blob": "f8ef3fcbef00c191e8325fa2d91669ef16a7c125",
+      "authorized_delta": "Verify the optional Review transition freezes and enforces the native guideline scope.",
+      "review": "Exercises frozen Review scope, absent or rejected policy evidence, and successful validation with admissible results.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    },
+    "tests/test_sqlalchemy_checklist.py": {
+      "id": "files:community:tests/test_sqlalchemy_checklist.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "3d84908d66e971679fb2025520e551913e1ce97d",
+      "candidate_blob": "0d89e08779f779126229538619fa1140805b931f",
+      "authorized_delta": "Compare native checklist bindings, writes and receipts through the retained REST surface.",
+      "review": "Runs positive and rejected checklist operations over both native and REST paths and asserts exact SQLite replay, scoped receipts and stored row counts.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/remaining-policy.xml"
+      ]
+    }
+  }
+}

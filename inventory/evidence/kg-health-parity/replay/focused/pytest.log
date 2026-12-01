@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[graph_metrics-graph_snapshot] PASSED [  7%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[schema_version-graph_snapshot] PASSED [ 15%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[board_telemetry-graph_snapshot] PASSED [ 23%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[storage_footprint-graph_snapshot] PASSED [ 30%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[layer_counts-graph_snapshot] PASSED [ 38%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[discovery_telemetry-discovery_snapshot] PASSED [ 46%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[current_generation-artifact_snapshot] PASSED [ 53%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[cognitive_items-artifact_snapshot] PASSED [ 61%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[rebuild_source_diagnostics-artifact_snapshot] PASSED [ 69%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[stale_canonical_parity-parity_snapshot] PASSED [ 76%]
+upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[digest_layer_parity-parity_snapshot] PASSED [ 84%]
+upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears PASSED [ 92%]
+upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt PASSED [100%]
+
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-kg-health-772a7c81\focused\junit.xml -
+======================== 13 passed in 72.63s (0:01:12) ========================

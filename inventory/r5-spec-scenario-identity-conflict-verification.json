@@ -1,0 +1,112 @@
+{
+  "scope": "Duplicate Board-scoped test scenario identities in native Spec create and update.",
+  "authority": [
+    "M02",
+    "K15",
+    "K17",
+    "A46"
+  ],
+  "source_commit": "778dc8ee4be48df15b6db9cccad317870d63ae66",
+  "previous_checkout_commit": "2788dddd509705344f3cb64e3a3bcf3318920dbd",
+  "source_regression_before": {
+    "tests": 1,
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "junit_sha256": "5f9a0d84f437202dd55c2527e161a08425949d90ea701bddcf904addfb8edd3b"
+  },
+  "previous_installed_reproduction": {
+    "rest_http": 500,
+    "reason": "test_scenario_identity_conflict",
+    "evidence": "inventory/r5-installed-spec-dependency-gate-verification.json"
+  },
+  "candidate_installed_replay": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "ecabcf0e07406f34344acd68095adb0e5ef137fe1690acb5e8e9cefabd7bf76f",
+      "wheel_sha256": "28d948a476805147517344e66ffe6fd5ad4589485f2139345531ec412f373196",
+      "installed_member_count": 1488
+    },
+    "rest": {
+      "same_board_create": 409,
+      "duplicates_in_create": 409,
+      "occupied_update": 409,
+      "detail": {
+        "code": "test_scenario_identity_conflict",
+        "message": "Test scenario IDs must be unique within a Board."
+      }
+    },
+    "mcp": {
+      "code": "CONFLICT",
+      "reason": "test_scenario_identity_conflict",
+      "retryable": false,
+      "conflict_cases": [
+        "same_board_create",
+        "duplicates_in_create",
+        "occupied_update"
+      ],
+      "reused_request_id_after_refusal": true,
+      "successful_replay_unchanged": true
+    },
+    "scope_and_storage": {
+      "same_id_accepted_on_another_board": true,
+      "restart_readback": true,
+      "spec_counts": [
+        2,
+        1
+      ],
+      "mcp_receipts": [
+        "revised-create"
+      ],
+      "original_user_stores_opened": false
+    },
+    "result_sha256": "8a66609fb2bf86668179b04d6364977ce099599b693b0b4ea03015841c0e10cc",
+    "runner_sha256": "03e8e5f82cfcc0b77e07b3ddeba38201086559989e172f6300eeb07634365428"
+  },
+  "wheel_payload_changes": [
+    "core/domain/test_scenarios.py",
+    "core/services/main.py",
+    "pulse_lite/api/specs.py",
+    "pulse_lite/inbound/lite_mcp_specs.py"
+  ],
+  "identical_embedded_frontend_members": 80,
+  "focused_tests": {
+    "isolated_core": {
+      "tests": 33,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "64d609007340f8e0b6e0d8c265484eb603fa3a766dec52c1def5787fef47d943"
+    },
+    "isolated_edition": {
+      "tests": 8,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "e573040bfdcaecab6f6ba09deb08a7c2d5869617a4cb28e7faa7f869998f1426"
+    },
+    "mixed_core_and_edition": {
+      "tests": 41,
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "junit_sha256": "8eba380e914af1a63dbb20a8d76ac49a82761f81c7f98ac0eb01bd8cfb25b583"
+    },
+    "previous_wheel_isolated_authentication_cases": {
+      "tests": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "d364254eda589ec31af9fa387a147df17b6f7cbf6e21e7258bfcc8a7069bc54e"
+    },
+    "mixed_run_observation": "Two native scenario-status fixtures lost their configured auth provider when run together with the edition suite. Both cases passed on each isolated wheel.",
+    "files": [
+      "upstream/core/tests/test_test_scenario_lifecycle.py",
+      "tests/test_lite_mcp_specs.py",
+      "tests/test_spec_b_scenarios_b4_b6.py",
+      "tests/test_scenario_verification_method.py"
+    ]
+  }
+}

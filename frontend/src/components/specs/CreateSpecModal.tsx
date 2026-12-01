@@ -2,11 +2,12 @@
  * CreateSpecModal - Modal for creating a new spec
  */
 
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useDashboardApi } from '@/services/api';
 import type { Spec, Decision } from '@/types';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 
 interface CreateSpecModalProps {
@@ -27,6 +28,8 @@ function ListEditor({
   onChange: (items: string[]) => void;
 }) {
   const [draft, setDraft] = useState('');
+  const draftId = useId();
+  const draftInput = useRef<HTMLInputElement>(null);
 
   const add = () => {
     const trimmed = draft.trim();
@@ -38,7 +41,7 @@ function ListEditor({
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+      <label htmlFor={draftId} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
         {label}
       </label>
       <div className="space-y-1">
@@ -50,8 +53,12 @@ function ListEditor({
             </span>
             <button
               type="button"
-              onClick={() => onChange(items.filter((_, idx) => idx !== i))}
-              className="opacity-0 group-hover:opacity-100 p-1 text-red-400 hover:text-red-600 transition-opacity"
+              aria-label={`Remove ${item}`}
+              onClick={() => {
+                onChange(items.filter((_, idx) => idx !== i));
+                draftInput.current?.focus();
+              }}
+              className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1 text-red-400 hover:text-red-600 transition-opacity"
             >
               <Trash2 size={14} />
             </button>
@@ -60,6 +67,8 @@ function ListEditor({
       </div>
       <div className="flex gap-2 mt-1">
         <input
+          ref={draftInput}
+          id={draftId}
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -74,6 +83,7 @@ function ListEditor({
         />
         <button
           type="button"
+          aria-label={`Add to ${label}`}
           onClick={add}
           className="p-2 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
         >
@@ -86,6 +96,8 @@ function ListEditor({
 
 export function CreateSpecModal({ boardId, onClose, onCreated }: CreateSpecModalProps) {
   const api = useDashboardApi();
+  const formId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(true, '[data-create-initial-focus]');
   const [title, setTitle] = useState('');
   const [deliveryContext, setDeliveryContext] = useState<'' | 'brownfield' | 'greenfield' | 'hybrid'>('');
   const [description, setDescription] = useState('');
@@ -142,11 +154,19 @@ export function CreateSpecModal({ boardId, onClose, onCreated }: CreateSpecModal
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${formId}-heading`}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">New Spec</h2>
-          <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <h2 id={`${formId}-heading`} className="text-lg font-semibold text-gray-900 dark:text-white">New Spec</h2>
+          <button type="button" aria-label="Close new spec" onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
             <X size={20} />
           </button>
         </div>
@@ -165,20 +185,22 @@ export function CreateSpecModal({ boardId, onClose, onCreated }: CreateSpecModal
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
+            <label htmlFor={`${formId}-title`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
             <input
+              id={`${formId}-title`}
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
               placeholder="What needs to be built?"
-              autoFocus
+              data-create-initial-focus
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
+            <label htmlFor={`${formId}-description`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
             <textarea
+              id={`${formId}-description`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -188,8 +210,9 @@ export function CreateSpecModal({ boardId, onClose, onCreated }: CreateSpecModal
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Context</label>
+            <label htmlFor={`${formId}-context`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Context</label>
             <textarea
+              id={`${formId}-context`}
               value={context}
               onChange={(e) => setContext(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -227,8 +250,9 @@ export function CreateSpecModal({ boardId, onClose, onCreated }: CreateSpecModal
           />
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Labels</label>
+            <label htmlFor={`${formId}-labels`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Labels</label>
             <input
+              id={`${formId}-labels`}
               type="text"
               value={labels}
               onChange={(e) => setLabels(e.target.value)}

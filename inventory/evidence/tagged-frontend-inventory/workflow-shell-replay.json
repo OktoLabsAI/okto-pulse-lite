@@ -1,0 +1,25 @@
+{
+  "fail": {
+    "step_exit": 31,
+    "commands": [
+      "python -m pip install uv",
+      "bash build.sh --out-dir ./lite-dist",
+      "python -B scripts/verify_lite_frontend_inventory.py"
+    ]
+  },
+  "pass": {
+    "step_exit": 0,
+    "commands": [
+      "python -m pip install uv",
+      "bash build.sh --out-dir ./lite-dist",
+      "python -B scripts/verify_lite_frontend_inventory.py",
+      "node scripts/verify_lite_ui_overlays.mjs --verify",
+      "node scripts/verify_lite_ui_overlays.mjs --verify-renderers",
+      "node scripts/verify_lite_ui_declarations.mjs HEAD",
+      "node scripts/verify_lite_frontend_resources.mjs HEAD",
+      "node scripts/verify_lite_frontend_rest_consumers.mjs",
+      "npm --prefix frontend test"
+    ]
+  },
+  "method": "Executed the CI step body with command stubs and injected inventory exit statuses."
+}

@@ -1,0 +1,10 @@
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+..............................                                           [100%]
+============================== warnings summary ===============================
+upstream\core\tests\test_f16_saas_closure_report.py:147
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\upstream\core\tests\test_f16_saas_closure_report.py:147: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(300)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+174 passed, 1 warning in 421.78s (0:07:01)

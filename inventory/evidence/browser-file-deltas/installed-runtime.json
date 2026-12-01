@@ -1,0 +1,12 @@
+{
+  "origin": "http://127.0.0.1:18724",
+  "board_id": "23ff314d-4a31-4e0b-9409-b0ec85f0e83f",
+  "board_name": "My Board",
+  "served_entrypoint": "/assets/index-BzCGE9KJ.js",
+  "entrypoint_sha256": "34dfaf87295c366a41582574023e0a7a760f5689db104c6806d68a65d429c96a",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "wheel_member": "pulse_lite/frontend_dist/assets/index-BzCGE9KJ.js",
+  "storage": "D:\\tmp\\pulse-r5-front-1fc8\\home",
+  "packaged_entrypoint_sha256": "34dfaf87295c366a41582574023e0a7a760f5689db104c6806d68a65d429c96a",
+  "original_stores_used": false
+}

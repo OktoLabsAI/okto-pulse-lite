@@ -1,0 +1,320 @@
+{
+  "scope": "Restart copies of stopped synthetic homes after the captured tagged claim's expiry. Use shipped CLI startup, normal workers and normal REST activation. Observe SQLite in read-only transactions and query the four installed Analytics routes after the workers drain.",
+  "authority": [
+    "M01",
+    "M11",
+    "K09",
+    "K15",
+    "A03",
+    "A04",
+    "A68",
+    "A92"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+  "wheel_source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+  "earlier_tagged_sample_utc": "2026-11-27T16:29:58.310316+00:00",
+  "tagged_claim_expiry_utc": "2026-11-27T16:32:16.068152+00:00",
+  "restart_started_utc": "2026-11-27T16:47:09.644865+00:00",
+  "unchanged_input_db_sha256": {
+    "tagged": "2ad619af36a4714831c393c9d8132f2bcf15398c5683de0f7ec60c7f3947004f",
+    "lite": "56530ae52fcd4ba06d079bd141732353834de7d128d1326622e45cf9471f59f0"
+  },
+  "runtime": {
+    "tagged": {
+      "initial_queue": 3,
+      "final_queue": 0,
+      "acknowledged_outbox": 3,
+      "dead_letters": 0,
+      "activation_http": [
+        503,
+        503,
+        503,
+        503,
+        200
+      ],
+      "live_health": {
+        "kg": {
+          "state": "at_risk",
+          "graph": "unavailable",
+          "reason_codes": [
+            "board_graph_metadata_present",
+            "graph:metric.unavailable",
+            "graph_metrics_observation_incomplete",
+            "health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+          ],
+          "operational_counts": {
+            "active_queue": 0,
+            "technical_dlq": 0,
+            "canonical_debt": 0,
+            "policy_projection_debt": 0,
+            "cognitive_backlog": 0
+          }
+        },
+        "kg-effectiveness": {
+          "state": "at_risk",
+          "graph": "unavailable",
+          "reason_codes": [
+            "board_graph_metadata_present",
+            "graph:metric.unavailable",
+            "graph_metrics_observation_incomplete",
+            "health_probe_unavailable:digest_layer_parity"
+          ],
+          "operational_counts": {
+            "active_queue": 0,
+            "technical_dlq": 0,
+            "canonical_debt": 0,
+            "policy_projection_debt": 0,
+            "cognitive_backlog": 0
+          }
+        }
+      }
+    },
+    "lite": {
+      "initial_queue": 0,
+      "final_queue": 0,
+      "acknowledged_outbox": 3,
+      "dead_letters": 0,
+      "activation_http": [
+        200
+      ],
+      "live_health": {
+        "kg": {
+          "state": "at_risk",
+          "graph": "unavailable",
+          "reason_codes": [
+            "board_graph_metadata_present",
+            "graph:metric.unavailable",
+            "health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+          ],
+          "operational_counts": {
+            "active_queue": 0,
+            "technical_dlq": 0,
+            "canonical_debt": 0,
+            "policy_projection_debt": 0,
+            "cognitive_backlog": 0
+          }
+        },
+        "kg-effectiveness": {
+          "state": "at_risk",
+          "graph": "partial",
+          "reason_codes": [
+            "board_graph_metadata_present",
+            "health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+          ],
+          "operational_counts": {
+            "active_queue": 0,
+            "technical_dlq": 0,
+            "canonical_debt": 0,
+            "policy_projection_debt": 0,
+            "cognitive_backlog": 0
+          }
+        }
+      }
+    }
+  },
+  "runner_source_verification": [
+    {
+      "edition": "community",
+      "tag_path": "src/okto_pulse/community/adapters/worker_runners.py",
+      "wheel_source_path": "src/pulse_lite/adapters/worker_runners.py",
+      "tag_git_blob": "95c0fa42da9e0e6028a5662ac321afc0c3385456",
+      "wheel_source_git_blob": "31be6dda1d6a58ac68b8e1b8ad59c485aa7106a4"
+    },
+    {
+      "edition": "community",
+      "tag_path": "src/okto_pulse/community/adapters/workers.py",
+      "wheel_source_path": "src/pulse_lite/adapters/workers.py",
+      "tag_git_blob": "688df1545fa85834206632c0c9a0461b7b8008ba",
+      "wheel_source_git_blob": "48df7c58124eb01ef369b4422753d8e5f8883d24"
+    },
+    {
+      "edition": "community",
+      "tag_path": "src/okto_pulse/community/adapters/sqlalchemy_consolidation.py",
+      "wheel_source_path": "src/pulse_lite/adapters/sqlalchemy_consolidation.py",
+      "tag_git_blob": "d2d5c598c4785c8ee885454679d145f0b70e9ab9",
+      "wheel_source_git_blob": "6897fb31f0e2267c5ac505f95d0494467d3095a7"
+    },
+    {
+      "edition": "community",
+      "tag_path": "src/okto_pulse/community/adapters/materialization_health.py",
+      "wheel_source_path": "src/pulse_lite/adapters/materialization_health.py",
+      "tag_git_blob": "25196ac1999607370472752ff374c3c7133b8f89",
+      "wheel_source_git_blob": "856eb309f8217f8525be12d864cda6535150e2f2"
+    },
+    {
+      "edition": "community",
+      "tag_path": "src/okto_pulse/community/adapters/sqlalchemy_analytics_evidence.py",
+      "wheel_source_path": "src/pulse_lite/adapters/sqlalchemy_analytics_evidence.py",
+      "tag_git_blob": "2e9d6ab9a8126e7cd0a7bf7f461fca9f35d39e78",
+      "wheel_source_git_blob": "5219cee5865aa15e9997c28d0b931de393097e6a"
+    },
+    {
+      "edition": "core",
+      "tag_path": "src/okto_pulse/core/application/processors/consolidation.py",
+      "wheel_source_path": "src/core/application/processors/consolidation.py",
+      "tag_git_blob": "1f56db010f1b04aaa0761a30f6fec6270057744e",
+      "wheel_source_git_blob": "3919b2c6542a90923fa562343d78fff1ff10bb27"
+    },
+    {
+      "edition": "core",
+      "tag_path": "src/okto_pulse/core/application/processors/global_outbox.py",
+      "wheel_source_path": "src/core/application/processors/global_outbox.py",
+      "tag_git_blob": "b2a6abf4a3a5d387a156b697ce2c33b46c95b937",
+      "wheel_source_git_blob": "ccc2d42ded308c558d53cf3fdfaff7fa9f7f4344"
+    },
+    {
+      "edition": "core",
+      "tag_path": "src/okto_pulse/core/services/board_kg_analytics.py",
+      "wheel_source_path": "src/core/services/board_kg_analytics.py",
+      "tag_git_blob": "f3d585eef8a40339bbeefec3df64db2b2ac747ff",
+      "wheel_source_git_blob": "bce800319ec3852bdb8f8d9689be7f5608417dcc"
+    }
+  ],
+  "source_regressions": {
+    "core": {
+      "passing": 26,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-worker-recovery-15588cef/core-locked.xml",
+        "sha256": "d7d9dea020730e3c58555a05e4ed493ffceb1034fdb978c149119ef501cee29a"
+      }
+    },
+    "community": {
+      "passing": 31,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-worker-recovery-15588cef/community-locked.xml",
+        "sha256": "c7b307786f17f9aadc5d547c301ceb82c065ea67da8f9e1a4e2db7c97b0d5c99"
+      }
+    }
+  },
+  "artifact": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-worker-recovery-15588cef/full/worker-recovery.json",
+    "sha256": "d3c1550d068418847b4ea2c5467a1e189bacd40fd35350af11e709daa87f6f37"
+  },
+  "coverage_ids": [
+    "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate",
+    "architecture:community:src/okto_pulse/community/adapters/materialization_health.py",
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_analytics_evidence.py",
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_consolidation.py",
+    "architecture:community:src/okto_pulse/community/adapters/worker_runners.py",
+    "architecture:community:src/okto_pulse/community/adapters/workers.py",
+    "architecture:core:src/okto_pulse/core/application/processors/consolidation.py",
+    "architecture:core:src/okto_pulse/core/application/processors/global_outbox.py",
+    "architecture:core:src/okto_pulse/core/services/board_kg_analytics.py",
+    "files:community:src/okto_pulse/community/adapters/materialization_health.py",
+    "files:community:src/okto_pulse/community/adapters/sqlalchemy_analytics_evidence.py",
+    "files:community:src/okto_pulse/community/adapters/sqlalchemy_consolidation.py",
+    "files:community:src/okto_pulse/community/adapters/worker_runners.py",
+    "files:community:src/okto_pulse/community/adapters/workers.py",
+    "files:core:src/okto_pulse/core/application/processors/consolidation.py",
+    "files:core:src/okto_pulse/core/application/processors/global_outbox.py",
+    "files:core:src/okto_pulse/core/services/board_kg_analytics.py"
+  ],
+  "qualification": "Both editions cleared the consolidation queue and all three Global Discovery outbox events. Live graph-probe availability and reason codes still varied between requests and editions. The controlled analytics replay validates projection behavior for matched probe evidence.",
+  "qualified_source_regressions": {
+    "source_commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+    "runner": {
+      "path": "inventory/evidence/kg-worker-source-regressions/test-worker.py",
+      "sha256": "4bd0a12ad2ab75d4fddf3cb5f08d43c8e6c6360f47fa9ad076759dbd21b64cf6"
+    },
+    "suites": {
+      "core": {
+        "selection": [
+          {
+            "path": "upstream/core/tests/test_consolidation_queue_resilience_s1.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "67b19ec594bbdcb10a95f2e0fdadd03e8b9818488c2994f4e47b8b533953683e"
+          },
+          {
+            "path": "upstream/core/tests/test_consolidation_queue_resilience_s2.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "834289250253874fa7ccac876863f2cd29a7e4be31c6ce471450493c3867f9f2"
+          },
+          {
+            "path": "upstream/core/tests/test_consolidation_queue_resilience_s3.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "72f8db2d506239bff9b76bfea884474a360ce10565f69fda26bc749be9b4c620"
+          }
+        ],
+        "junit": {
+          "path": "inventory/evidence/kg-worker-source-regressions/core-locked.xml",
+          "sha256": "ea086a6368f575db1f978be935bd41ca601ce596bb936e6c12e583037dae57d5"
+        }
+      },
+      "community": {
+        "selection": [
+          {
+            "path": "tests/test_consolidation_worker_singleton_wiring.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "0e081eb5f5ce170442ef913463e9b6d3fc9c35afa5086731166b5861e1d7bdb0"
+          },
+          {
+            "path": "tests/test_r08c_worker_registry.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "15bc8415e9ec9d369c20829116f5c8b7241c918bd1263b023774a41d8fcb8dad"
+          },
+          {
+            "path": "tests/test_worker_runners.py",
+            "commit": "e2fcf045dddf205dbb50b1057eace119d675e1bd",
+            "sha256_lf": "e067cc98e2eae2b80087c6c77e8d17d2cf034896eb6588904e101be2b29020ca"
+          }
+        ],
+        "junit": {
+          "path": "inventory/evidence/kg-worker-source-regressions/community-locked.xml",
+          "sha256": "0f372e40ebb505373fbddc8f7ff8c9c70346633ee0088b69cbba3e7767508685"
+        }
+      }
+    }
+  },
+  "qualified_runtime": {
+    "runtime": {
+      "path": "inventory/evidence/kg-worker-runtime-replay/package-proof.json",
+      "sha256": "a44d9abece2d8ae687374469c1d803f077014a956f9057c33891d4e6ef9e193b"
+    },
+    "runners": [
+      {
+        "path": "inventory/evidence/kg-worker-runtime-replay/seed.py",
+        "sha256": "d12308458b87ee510f71ff7395c21c77373de01c165b3094bb5e6d6ff77c6271"
+      },
+      {
+        "path": "inventory/evidence/kg-worker-runtime-replay/finish.py",
+        "sha256": "e5f321518dec9891e85e3ac5c2baecf2a7806f3152f3b80921d25032450996c9"
+      },
+      {
+        "path": "inventory/evidence/kg-worker-runtime-replay/prepare-home.py",
+        "sha256": "2e9aa54bfa72337b196c9c6704451de00b2c8b1b2a3155b4ec1d037fc7601ba6"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "observations": {
+      "tagged": {
+        "capture": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/tagged/runtime.json",
+          "sha256": "eb7e7461b13c34c2de256d57955b4f17196f2ec77e12e78240c3082edce07876"
+        },
+        "seed": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/tagged/seed.json",
+          "sha256": "03c794010c898da0560c4885a745cc52d453e4e98a7e80e5454d73785d9ca01c"
+        },
+        "unchanged_input_db_sha256": "3b8548938abf93c13750409084bd3330f4dd13010b1cb3f18b6ee4098d2e4486"
+      },
+      "lite": {
+        "capture": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/lite/runtime.json",
+          "sha256": "90958a412aac4942d7f4abb10ac5026f621c294228249df0dbd1460cdf248337"
+        },
+        "seed": {
+          "path": "inventory/evidence/kg-worker-runtime-replay/lite/seed.json",
+          "sha256": "84301e0747a96e7cb693120ef8284bbef8caddb8582a537f06ac6dd713f1fcb0"
+        },
+        "unchanged_input_db_sha256": "7b30c5e152126f768289efbb73bb69f44e6cd68872c9812ede2ef41f7f778b25"
+      }
+    }
+  }
+}

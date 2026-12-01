@@ -1,0 +1,33 @@
+{
+  "version": "pulse-lite 0.4.3",
+  "runtime": {
+    "boards": [
+      "1fac1cdf-9490-5ea4-95da-e127f3082799",
+      "74a58e24-5aed-46ac-b5e6-b2b590afbc9f"
+    ],
+    "html_sha256": "53f677dbbfc0686ed16ddb23538d49f24a8b4b41b86c8388afb5023844528912",
+    "tools": 19,
+    "resources": 8,
+    "authenticated_project_read": true,
+    "board_graph_ready": true,
+    "created_project_id": "1fac1cdf-9490-5ea4-95da-e127f3082799",
+    "created_project_graph_ready": true,
+    "local_operator_topic_persisted": true
+  },
+  "restart": true,
+  "init": true,
+  "cold_board_deletion_verified": true,
+  "preserved_unmarked_store": true,
+  "sqlite_backup_verified": true,
+  "full_backup_verified": true,
+  "full_backup_restored": true,
+  "backup_source_files": 1789,
+  "provenance": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "c219dfea48a6c609db0ce0a45878f0e298473d7c306a7a40a32630f05f95c5c5",
+    "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+    "installed_member_count": 1489
+  }
+}

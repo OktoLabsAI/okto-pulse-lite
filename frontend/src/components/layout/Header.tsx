@@ -2,7 +2,7 @@
  * Header component
  */
 
-import { useState, useRef, useEffect, useId } from 'react';
+import { useCallback, useState, useRef, useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { authAdapter, portalAdapter } from '@/adapters';
 import { Plus, Users, Share2, RefreshCw, PanelLeftClose, PanelLeftOpen, Moon, Sun, Settings, BookOpen, BarChart3, Menu, ChevronDown, HelpCircle, Info, X, Network, Activity, Trash2, AlertTriangle, Palette } from 'lucide-react';
@@ -50,13 +50,15 @@ interface HeaderProps {
   onBoardUpdated?: () => void;
   onOpenAnalytics?: () => void;
   onOpenKGHealth?: () => void;
+  boardSettingsOpen?: boolean;
+  onBoardSettingsOpenChange?: (open: boolean) => void;
   helpOpen?: boolean;
   onHelpOpenChange?: (open: boolean) => void;
   knowledgeGraphOpen?: boolean;
   onKnowledgeGraphOpenChange?: (open: boolean) => void;
 }
 
-export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
+export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, boardSettingsOpen, onBoardSettingsOpenChange, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
   const { isSignedIn, isLoaded } = authAdapter.useAuth();
   const AdapterUserButton = authAdapter.UserButton;
   const currentBoard = useCurrentBoard();
@@ -115,7 +117,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const { theme, toggle: toggleTheme } = useTheme();
   const isLiteEdition = typeof __AUTH_MODE__ === 'undefined' || __AUTH_MODE__ !== 'clerk';
   const api = useDashboardApi();
-  const [showSettings, setShowSettings] = useState(false);
+  const [localBoardSettingsOpen, setLocalBoardSettingsOpen] = useState(false);
   const [boardSettingsTab, setBoardSettingsTab] = useState<'board' | 'global'>('board');
   const [showMetricsSettings, setShowMetricsSettings] = useState(false);
   const [showGuidelines, setShowGuidelines] = useState(false);
@@ -131,6 +133,11 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const boardSettingsTabsId = `${menuId}-board-settings`;
+  const showSettings = boardSettingsOpen ?? localBoardSettingsOpen;
+  const setShowSettings = useCallback((open: boolean) => {
+    if (boardSettingsOpen === undefined) setLocalBoardSettingsOpen(open);
+    onBoardSettingsOpenChange?.(open);
+  }, [boardSettingsOpen, onBoardSettingsOpenChange]);
   const showHelp = helpOpen ?? localShowHelp;
   const setShowHelp = (open: boolean) => {
     if (helpOpen === undefined) {
@@ -186,7 +193,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
-  }, [boardFocus.dialogRef, showSettings, showMenu]);
+  }, [boardFocus.dialogRef, setShowSettings, showSettings, showMenu]);
 
   // Open the Board panel
   // when the EvidenceGateSkipBanner link is clicked. The banner lives in
@@ -199,7 +206,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     };
     window.addEventListener('okto:open-board-settings', handler);
     return () => window.removeEventListener('okto:open-board-settings', handler);
-  }, []);
+  }, [setShowSettings]);
 
   useEffect(() => {
     if (
@@ -244,6 +251,8 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
         skip_cognitive_consolidation: currentBoard.settings.skip_cognitive_consolidation ?? false,
         missing_link_gate: currentBoard.settings.missing_link_gate,
         bug_learning_closeout: currentBoard.settings.bug_learning_closeout,
+        require_test_task_for_bug: currentBoard.settings.require_test_task_for_bug,
+        bug_test_gate_min_severity: currentBoard.settings.bug_test_gate_min_severity,
         kg_query_timeout_ms: currentBoard.settings.kg_query_timeout_ms,
         allow_agent_self_answering: currentBoard.settings.allow_agent_self_answering ?? true,
         require_full_context_for_critical_actions: currentBoard.settings.require_full_context_for_critical_actions ?? true,
@@ -372,7 +381,13 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
         <div className="flex items-center gap-3">
           {onToggleSidebar && (
             <button
-              onClick={onToggleSidebar}
+              type="button"
+              aria-controls="board-sidebar"
+              aria-expanded={sidebarOpen}
+              onClick={(event) => {
+                if (sidebarOpen) event.currentTarget.focus();
+                onToggleSidebar();
+              }}
               className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors"
               title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
             >
@@ -431,7 +446,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     <button
                       onClick={() => {
                         if (!canCreateBoard) return;
-                        setShowMenu(false);
+                        closeMenuAndRestoreFocus();
                         onCreateBoard?.();
                       }}
                       disabled={!canCreateBoard}
@@ -458,7 +473,8 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
 
                     {/* Design System */}
                     <button
-                      onClick={() => { setShowMenu(false); setShowDesignSystem(true); }}
+                      type="button"
+                      onClick={() => { closeMenuAndRestoreFocus(); setShowDesignSystem(true); }}
                       data-testid="menu-design-system"
                       className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2"
                     >
@@ -500,7 +516,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     <button
                       onClick={() => {
                         if (!canOpenAgents) return;
-                        setShowMenu(false);
+                        closeMenuAndRestoreFocus();
                         onOpenAgents?.();
                       }}
                       disabled={!canOpenAgents}
@@ -539,7 +555,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     </button>
 
                     <button
-                      onClick={() => { setShowMenu(false); setShowMetricsSettings(true); }}
+                      onClick={() => { closeMenuAndRestoreFocus(); setShowMetricsSettings(true); }}
                       disabled={!canReadMetrics}
                       title={canReadMetrics ? 'Metrics' : 'Requires metrics.local.summary.read'}
                       className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2 ${

@@ -1,0 +1,149 @@
+
+ RUN  v4.1.4 D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend
+
+ ✓ src/components/board/__tests__/BoardSettingsForm.test.tsx (43 tests) 9031ms
+     ✓ announces Min Confidence and saves its value from the keyboard  736ms
+     ✓ announces Min Completeness and saves its value from the keyboard  307ms
+     ✓ announces Max Drift and saves its value from the keyboard  504ms
+     ✓ defaults to advisory without writing and saves only the human selection  459ms
+     ✓ patches only the selected policy and follows the current Board/template  303ms
+     ✓ uses the native defaults and sends only the changed setting  678ms
+     ✓ configures the Board-wide Code Evidence Matrix skip independently  418ms
+     ✓ renders the permanent source-blind disclosure without repository controls  461ms
+     ✓ edits receipt resolution, freshness in minutes and minimum trust  549ms
+     ✓ edits Accepted attestor policy and preserves the other saved policy values  524ms
+     ✓ edits Evidence receipt requirement and preserves the other saved policy values  482ms
+     ✓ edits Implementation overlap policy and preserves the other saved policy values  528ms
+     ✓ edits Observed source state policy and preserves the other saved policy values  483ms
+     ✓ edits Receipt content retention and preserves the other saved policy values  484ms
+ ✓ src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx (44 tests) 9289ms
+     ✓ allows ordinary version creation without granting Design System mutation  952ms
+     ✓ persists the Board-wide Code Evidence Matrix skip in a new default version  629ms
+     ✓ uses Lite authorship defaults when saving the first template  570ms
+     ✓ preserves authoritative exact guideline pins when candidates are unavailable  571ms
+     ✓ stages gate edits in a draft and creates ONE version only on Save  579ms
+     ✓ versions the stored Bug regression policy and severity together in Global Default  804ms
+     ✓ stages task requirement link gate skip in the default board config payload  541ms
+     ✓ discards staged gate edits without creating a version  517ms
+     ✓ projects and preserves required Impact Evidence when saving another setting  569ms
+     ✓ projects and preserves advisory Delivery Evidence when saving another setting  572ms
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > opens board settings in the standard modal shell
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > does not send an invalid payload when removing the last active resource type
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > refuses incompatible Code Traceability response null
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > refuses incompatible Code Traceability response {"mode":"off"}
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > preserves stored Blocking policy
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > hides the ideation ambiguity threshold selector until the gate is enabled
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+stderr | src/components/layout/Header.board-settings.test.tsx > Header Board settings resource automation > does not update board settings without board.admin.edit
+Warning: An update to Header inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Header (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/layout/Header.tsx:62:19)
+
+ ✓ src/components/layout/Header.board-settings.test.tsx (50 tests) 25946ms
+     ✓ keeps the collapsed Board sidebar out of navigation and returns focus to its control  873ms
+     ✓ reads the Bug regression policy from the current Board and patches only the edited field  956ms
+     ✓ synchronizes Board dialog state for the menu, keyboard and banner entry point  1777ms
+     ✓ shows Grafx attribution in About independently of graph loading  534ms
+     ✓ shows Grafx attribution in Knowledge Graph independently of graph loading  408ms
+     ✓ announces the menu state and returns keyboard focus after dismissal  765ms
+     ✓ keeps keyboard focus inside Board and returns it to the Header menu  2410ms
+     ✓ keeps keyboard focus inside About and returns it to the Header menu  603ms
+     ✓ keeps keyboard focus inside Knowledge Graph and returns it to the Header menu  533ms
+     ✓ returns focus from Help to the Header menu that opened it  487ms
+     ✓ keeps focus inside Agents and returns it to the Header menu after Escape  676ms
+     ✓ loads saved closeout and graph query policies and patches only the changed control  1615ms
+     ✓ opens board settings in the standard modal shell  610ms
+     ✓ separates board config and global defaults into dedicated tabs  1380ms
+     ✓ navigates Board settings tabs with arrows before loading the selected panel  2200ms
+     ✓ opens contextual checklist help without discarding an unsaved mode  2152ms
+     ✓ renders Agent Governance controls inside the board settings modal  1555ms
+     ✓ persists full-context critical action enforcement without blocking an empty board warning  1099ms
+     ✓ persists the Board-wide Code Evidence Matrix coverage skip  1918ms
+     ✓ keeps Board and Metrics in the menu without runtime tuning  383ms
+     ✓ disables board admin and agent menu actions when their exact leaves are denied  1178ms
+
+ Test Files  3 passed (3)
+      Tests  137 passed (137)
+   Start at  23:28:05
+   Duration  37.10s (transform 2.73s, setup 1.49s, import 14.75s, tests 44.27s, environment 8.93s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/pulse-r5-gate-matrix-245c5254/board-settings-full.xml

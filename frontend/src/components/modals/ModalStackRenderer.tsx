@@ -96,24 +96,25 @@ export function ModalStackRenderer({ boardId: currentBoardId }: Props) {
     }
   };
 
+  const backControl = stack.length > 1 && (
+    <button
+      type="button"
+      onClick={handleBack}
+      data-testid="modal-stack-back"
+      className="fixed top-4 left-4 z-[60] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium"
+      title={`Back to previous (${stack.length - 1} layer${stack.length - 1 === 1 ? '' : 's'} behind)`}
+    >
+      <ArrowLeft size={14} />
+      Back
+      <span className="text-gray-400 dark:text-gray-500">
+        ({stack.length - 1})
+      </span>
+    </button>
+  );
+
   return (
     <>
-      {/* Back pill — only when we have somewhere to go back to. */}
-      {stack.length > 1 && (
-        <button
-          type="button"
-          onClick={handleBack}
-          data-testid="modal-stack-back"
-          className="fixed top-4 left-4 z-[60] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium"
-          title={`Back to previous (${stack.length - 1} layer${stack.length - 1 === 1 ? '' : 's'} behind)`}
-        >
-          <ArrowLeft size={14} />
-          Back
-          <span className="text-gray-400 dark:text-gray-500">
-            ({stack.length - 1})
-          </span>
-        </button>
-      )}
+      {top.type !== 'kg_node' && backControl}
 
       {/* Dispatch on the top of the stack. A render-key forces React to
           remount the modal when the top changes to a different id of the
@@ -186,6 +187,7 @@ export function ModalStackRenderer({ boardId: currentBoardId }: Props) {
           nodeId={top.id}
           onClose={handleClose}
           onEscape={stack.length > 1 ? handleBack : handleClose}
+          backControl={backControl}
         />
       )}
     </>

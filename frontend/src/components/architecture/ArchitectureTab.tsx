@@ -712,6 +712,13 @@ export function ArchitectureTab({
   const [warningAcknowledged, setWarningAcknowledged] = useState(false);
   const [focusRequest, setFocusRequest] = useState<{ diagramId: string; elementId: string; signal: number } | null>(null);
   const [showImport, setShowImport] = useState(false);
+  const refreshButtonRef = useRef<HTMLButtonElement>(null);
+  const importSaved = useRef(false);
+  // A confirmed import also refreshes the parent resources, which can disable
+  // the launcher again after the dialog closes. Refresh stays available.
+  const restoreImportFocus = useCallback((opener: HTMLElement | null) =>
+    importSaved.current || (opener instanceof HTMLButtonElement && opener.disabled)
+      ? refreshButtonRef.current : null, []);
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newDiagramFormat, setNewDiagramFormat] = useState<AuthoringDiagramFormat>('mermaid');
@@ -1322,9 +1329,10 @@ export function ArchitectureTab({
     });
       if (!isCurrent()) throw new Error('Architecture context changed. Read the original resource to inspect the outcome.');
       const receipt = { id: updated.id, version: updated.version, kind: 'import' as const };
+      importSaved.current = true;
       setConfirmedSave(receipt);
-      setShowImport(false);
       await reloadSavedArchitecture(receipt);
+      if (isCurrent()) setShowImport(false);
     } catch (error) {
       if (isCurrent()) handleMutationError(error);
       throw error;
@@ -1641,7 +1649,7 @@ export function ArchitectureTab({
   };
 
   return (
-    <div className={`space-y-4 min-w-0 overflow-hidden ${expanded ? 'min-h-[70vh]' : ''}`}>
+    <div className={`space-y-4 min-w-0 overflow-hidden [container:architecture-tab/inline-size] ${expanded ? 'min-h-[70vh]' : ''}`}>
       {readError && !confirmedSave && <div role="alert" className="rounded-lg border border-amber-300 p-3 text-sm text-amber-800 dark:border-amber-800 dark:text-amber-200">
         <p>{readError}</p>
         <button type="button" className="btn btn-secondary mt-2 text-xs" disabled={!active || loading}
@@ -1726,11 +1734,14 @@ export function ArchitectureTab({
             </button>
           )}
           {!lockedProp && !cardSnapshotReadOnly && (
-            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft || newTitle)} onClick={() => setShowImport(true)} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" title="Import Excalidraw">
+            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft || newTitle)} onClick={() => {
+              importSaved.current = false;
+              setShowImport(true);
+            }} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" title="Import Excalidraw">
               <FileUp size={15} />
             </button>
           )}
-          <button type="button" onClick={() => void refresh()} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Refresh">
+          <button ref={refreshButtonRef} type="button" onClick={() => void refresh()} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Refresh">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
           </button>
         </div>
@@ -1811,7 +1822,15 @@ export function ArchitectureTab({
           <p className="text-sm text-gray-500 dark:text-gray-400">No architecture designs</p>
         </div>
       ) : (
-        <div className={`grid grid-cols-[260px_minmax(0,1fr)_320px] gap-4 min-w-0 overflow-hidden ${expanded ? 'h-[calc(100vh-260px)]' : 'h-[calc(100vh-320px)]'} min-h-[520px]`}>
+        <div className={[
+          'grid min-w-0 grid-cols-1 gap-4',
+          '[@container_architecture-tab_(min-width:640px)]:grid-cols-[240px_minmax(0,1fr)]',
+          '[@container_architecture-tab_(min-width:940px)]:grid-cols-[260px_minmax(0,1fr)_320px]',
+          '[@container_architecture-tab_(min-width:940px)]:min-h-[520px] [@container_architecture-tab_(min-width:940px)]:overflow-hidden',
+          expanded
+            ? '[@container_architecture-tab_(min-width:940px)]:h-[calc(100vh-260px)]'
+            : '[@container_architecture-tab_(min-width:940px)]:h-[calc(100vh-320px)]',
+        ].join(' ')}>
           <aside className="space-y-3 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden pr-2 [scrollbar-gutter:stable]">
             <CollapsibleSection id="metadata" title="Architecture metadata" open={openPanels.metadata} onToggle={togglePanel}>
               <label className="block">
@@ -1904,7 +1923,7 @@ export function ArchitectureTab({
             </CollapsibleSection>
           </aside>
 
-          <main className="min-w-0 min-h-0 overflow-hidden flex flex-col gap-3">
+          <main className="min-w-0 min-h-[600px] overflow-hidden flex flex-col gap-3 [@container_architecture-tab_(min-width:940px)]:min-h-0">
             <div className="shrink-0 flex items-center gap-1 flex-wrap">
               {design.diagrams.map((diagram) => (
                 <button
@@ -1954,7 +1973,7 @@ export function ArchitectureTab({
             </div>
           </main>
 
-          <aside className="space-y-3 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden pr-2 [scrollbar-gutter:stable]">
+          <aside className="space-y-3 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden pr-2 [scrollbar-gutter:stable] [@container_architecture-tab_(min-width:640px)]:col-span-full [@container_architecture-tab_(min-width:940px)]:col-auto">
             <CollapsibleSection
               id="entities"
               title="Entities"
@@ -2336,6 +2355,7 @@ export function ArchitectureTab({
       <ExcalidrawImportDialog
         key={`${readScope}:${renderedGeneration}`}
         open={showImport}
+        restoreFocusFallback={restoreImportFocus}
         onClose={() => { if (currentReadScope.current.scope === readScope && currentReadScope.current.generation === renderedGeneration && !saving) setShowImport(false); }}
         onImport={importExcalidraw}
         blockedReason={saveOutcomeUnknown ? 'The import outcome is unknown. Close this dialog and inspect current resources before a new operation.'

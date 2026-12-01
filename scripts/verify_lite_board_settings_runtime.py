@@ -81,13 +81,15 @@ PLANNING_POLICY_COMPONENTS = {
     "skip_task_requirement_link_gate_global": ("task_requirement_links",),
 }
 
-OFF = ("ready", "off", "off", ())
 PASSED = ("ready", "blocking", "passed", ())
 QUALITY_OFF = ("ready", "off", "off", ("spec_validation_disabled_by_board_policy",))
+ARCHITECTURE_OFF = ("ready", "off", "off", ("architecture_not_required_by_board_policy",))
+ARCHITECTURE_NOT_APPLICABLE = ("ready", "blocking", "not_applicable", ("architecture_marked_not_applicable",))
+RESOURCE_COVERAGE_OFF = ("ready", "off", "off", ("resource_task_coverage_disabled_by_board_policy",))
 EXTENDED_INITIAL = {
     "spec_validation": ("blocked", "blocking", "missing", ("spec_validation_required",)),
     "requirement_lint": ("blocked", "blocking", "failed", ("requirement_lint_required",)),
-    "architecture": OFF,
+    "architecture": ARCHITECTURE_OFF,
     "resource_coverage": ("blocked", "blocking", "failed", ("resource_gate_spec_task_coverage",)),
     "code_evidence": PASSED,
 }
@@ -95,21 +97,21 @@ ARCHITECTURE_REQUIRED = ("blocked", "blocking", "failed", ("resource_gate_spec_m
 EXTENDED_POLICY_STEPS = (
     ("require_architecture", {"auto_derive_spec_resources_enabled": True, "auto_derive_spec_resource_types": ["architecture"]},
      {"architecture": ARCHITECTURE_REQUIRED}),
-    ("disable_resource_coverage", {"require_spec_resource_task_coverage": False}, {"resource_coverage": OFF}),
+    ("disable_resource_coverage", {"require_spec_resource_task_coverage": False}, {"resource_coverage": RESOURCE_COVERAGE_OFF}),
     ("reenable_resource_coverage", {"require_spec_resource_task_coverage": True},
      {"resource_coverage": EXTENDED_INITIAL["resource_coverage"]}),
     ("derive_mockups_only", {"auto_derive_spec_resource_types": ["mockup"]},
-     {"architecture": OFF, "resource_coverage": PASSED}),
+     {"architecture": ARCHITECTURE_OFF, "resource_coverage": PASSED}),
     ("disable_resource_automation", {"auto_derive_spec_resources_enabled": False}, {}),
     ("disable_spec_validation", {"require_spec_validation": False},
-     {"spec_validation": QUALITY_OFF, "requirement_lint": QUALITY_OFF, "resource_coverage": OFF}),
+     {"spec_validation": QUALITY_OFF, "requirement_lint": QUALITY_OFF, "resource_coverage": QUALITY_OFF}),
     ("skip_code_evidence", {"skip_code_evidence_coverage_global": True},
      {"code_evidence": ("ready", "off", "off", ("disabled_by_board_policy",))}),
 )
 
 
 @contextmanager
-def serve(python: Path, directory: Path, attempt: int):
+def serve(python: Path, directory: Path, attempt: int, *, entry_point=("-m", "pulse_lite.cli")):
     api_port, mcp_port = port(), port()
     while api_port == mcp_port:
         mcp_port = port()
@@ -124,7 +126,7 @@ def serve(python: Path, directory: Path, attempt: int):
     env.update(KG_EMBEDDING_MODE="stub", KG_CLEANUP_ENABLED="false", OKTO_PULSE_NO_BANNER="1", PYTHONIOENCODING="utf-8")
     log = directory / f"serve-{attempt}.log"
     args = [
-        str(python), "-I", "-B", "-u", "-m", "pulse_lite.cli", "serve",
+        str(python), "-I", "-B", "-u", *entry_point, "serve",
         "--home", str(directory / "lite-home"), "--accept-terms",
         "--api-port", str(api_port), "--mcp-port", str(mcp_port),
     ]
@@ -134,16 +136,22 @@ def serve(python: Path, directory: Path, attempt: int):
         try:
             wait_for_api(process, opener, origin, log, 240)
 
-            def call(method: str, path: str, payload=None, *, expect=200):
+            def call(method: str, path: str, payload=None, *, expect=200, headers=None):
+                expected_statuses = (expect,) if isinstance(expect, int) else expect
                 data = None if payload is None else json.dumps(payload).encode("utf-8")
-                request = Request(origin + "/api/v1" + path, data, {"Content-Type": "application/json"}, method=method)
+                request = Request(
+                    origin + "/api/v1" + path,
+                    data,
+                    {"Content-Type": "application/json", **(headers or {})},
+                    method=method,
+                )
                 try:
                     with opener.open(request, timeout=100) as response:
-                        assert response.status == expect, (method, path, response.status, expect)
+                        assert response.status in expected_statuses, (method, path, response.status, expect)
                         return json.load(response)
                 except HTTPError as exc:
                     body = json.load(exc)
-                    assert exc.code == expect, (method, path, exc.code, expect, body)
+                    assert exc.code in expected_statuses, (method, path, exc.code, expect, body)
                     return body
 
             yield call, f"http://127.0.0.1:{mcp_port}/mcp"
@@ -196,8 +204,11 @@ def seed_planning_boards(api) -> dict[str, tuple[str, str, str]]:
 
 
 @contextmanager
-def mcp_session(url: str, credential: str):
+def mcp_session(url: str, credential: str, *, bearer: bool = False):
     client = McpClient(url, credential)
+    if bearer:
+        client.client.headers.pop("X-API-Key")
+        client.client.headers["Authorization"] = "Bearer " + credential
     try:
         init = client.rpc("initialize", {
             "protocolVersion": "2025-03-26", "capabilities": {},
@@ -277,19 +288,20 @@ def check_extended_planning_policies(api, mcp, boards, expected, *, mockup_propa
         assert keys == [component["key"] for component in mcp_cycle["planning_readiness"]["components"]]
         decisions = planning_decisions(rest, set(keys))
         mcp_decisions = planning_decisions(mcp_cycle, set(keys))
-        # The public Lite workflow does not grant agents semantic Guideline
-        # assessment reads. The native gate still exists in both registries.
+        # The fixture agent is assigned to both Boards and can read the native
+        # Policy Compliance projection without receiving assessment write access.
         agent_assessment = mcp_decisions["policy_compliance"]
-        assert agent_assessment == ("unavailable", None, None, ("read_access_required",))
         assert decisions["policy_compliance"] == ("ready", "off", "not_applicable", ())
-        hidden = next(item for item in mcp_cycle["planning_readiness"]["components"] if item["key"] == "policy_compliance")
-        assert not hidden["result_ids"] and hidden["message"] is None and hidden["next_action"] is None
-        assert len(decisions) == len(keys) and mcp_decisions == {**decisions, "policy_compliance": agent_assessment}, {
+        assert len(decisions) == len(keys) and mcp_decisions == decisions, {
             key: {"rest": decisions[key], "mcp": mcp_decisions.get(key)}
-            for key in decisions if key != "policy_compliance" and decisions[key] != mcp_decisions.get(key)
+            for key in decisions if decisions[key] != mcp_decisions.get(key)
         }
         wanted = expected if label == "edited" else EXTENDED_INITIAL
         assert {key: decisions[key] for key in wanted} == wanted, (label, decisions, wanted)
+        architecture_applicable = wanted["architecture"] != ARCHITECTURE_NOT_APPLICABLE
+        for cycle in (rest, mcp_cycle):
+            architecture = next(item for item in cycle["planning_readiness"]["components"] if item["key"] == "architecture")
+            assert architecture["applicable"] is architecture_applicable, (label, architecture)
 
         coverage = api("GET", f"/resource-gate/specs/{spec_id}/task-coverage?board_id={board_id}")
         settings = api("GET", f"/boards/{board_id}")["settings"]
@@ -396,7 +408,8 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
                 "justification": "The fixture only changes existing text and requires no architecture.",
             })
             extended["after_architecture_not_applicable"] = check_extended_planning_policies(
-                api, mcp, fixture, {**expected_extended, "architecture": PASSED}, mockup_propagated=True,
+                api, mcp, fixture, {**expected_extended, "architecture": ARCHITECTURE_NOT_APPLICABLE},
+                mockup_propagated=True,
             )
             decisions["after_restart"] = check_planning_policies(api, mcp, fixture, disabled)
             assert decisions["after_restart"] == next(reversed(decisions["updates"].values()))

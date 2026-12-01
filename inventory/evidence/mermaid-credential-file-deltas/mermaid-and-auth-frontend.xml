@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="mermaid-and-auth-frontend">
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; uses the native Agent contract and reveals only newly created keys" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; stores regenerated keys only in local reveal state for copy/config actions" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; clears revealed keys on close and does not rehydrate them after reopen" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; replaces the copied Codex credential after key rotation and honors the runtime MCP URL" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; uses the configured fallback port and URL-encodes credentials in the Codex command" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; keeps the reveal-once buffer while switching between agent panels" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; keeps the reveal-once buffer through refetch while the modal stays open" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; grants or revokes board access without editing a legacy preset or ceiling" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; does not issue agent reads when the exact read leaves are denied" />
+    <testcase classname="src/components/layout/AgentsModal.reveal-once.test.tsx" name="AgentsModal reveal-once credentials &gt; requires agent.api_key.rotate before invoking key rotation" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; renders diagram elements on the visual canvas" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; uses semantic dark-mode tokens for AWS elements with light legacy fills" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; renders Mermaid in a sandboxed frame and surfaces a preview error" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps non-Excalidraw raw payload edits in the original format" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; moves visual elements with pointer drag" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps all four canvas margins for coordinates -1200 without rewriting data" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps all four canvas margins for coordinates 0 without rewriting data" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; keeps all four canvas margins for coordinates 2400 without rewriting data" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; allows dragging through zero into negative world coordinates" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; does not render diagram type tools or a connect toolbar action" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; shows edge settings only for selected edges" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; clears canvas selection when the empty canvas is clicked" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; uses interface direction to render connection arrow heads" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; creates connections using explicit node border anchors" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; deletes the selected element with the delete key" />
+    <testcase classname="src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx" name="ArchitectureDiagramEditor &gt; opens detail modals for entities and connections with double click" />
+    <testcase classname="src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx" name="HelpPanel Curated Spec Checklist guide &gt; opens directly on the requested page and documents policy semantics" />
+  </testsuite>
+</testsuites>

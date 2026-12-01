@@ -1,0 +1,387 @@
+{
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_config_commit": "d26cb78c573994e93acaf5cfcacccdbe5bdb8782",
+  "execution_root": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c",
+  "compose_version": "5.1.4",
+  "compose_project": "r5-isolation",
+  "profiles": {
+    "baseline_local": {
+      "file": "docker-compose.yml",
+      "service": "okto-pulse",
+      "image": "okto-pulse:local",
+      "profile": "local-runtime",
+      "build_context": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8100,
+          "published": "8100",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8101,
+          "published": "8101",
+          "protocol": "tcp"
+        }
+      ],
+      "environment": {
+        "DATA_DIR": "/data",
+        "HF_HOME": "/opt/hf-cache",
+        "HOST": "0.0.0.0",
+        "KG_BASE_DIR": "/data",
+        "MCP_HOST": "0.0.0.0",
+        "MCP_TRACE_DIR": "/data/mcp_traces",
+        "MCP_TRACE_ENABLED": "",
+        "METRICS_BEACON_URL": "https://metrics.oktolabs.ai"
+      },
+      "volume": "r5-isolation_okto-pulse-data",
+      "mount": {
+        "type": "volume",
+        "source": "okto-pulse-data",
+        "target": "/data",
+        "volume": {}
+      },
+      "resolved_config": {
+        "path": "inventory/evidence/compose-isolation-replay/baseline-local.json",
+        "sha256": "5ce983197f8b695bda1afacbd179b24aea9fb4e45900a061b2c657fe642c54e9"
+      }
+    },
+    "lite_local": {
+      "file": "docker-compose.yml",
+      "service": "pulse-lite",
+      "image": "pulse-lite:local",
+      "profile": "local-runtime",
+      "build_context": "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8100,
+          "published": "8100",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8101,
+          "published": "8101",
+          "protocol": "tcp"
+        }
+      ],
+      "environment": {
+        "DATA_DIR": "/data",
+        "HF_HOME": "/opt/hf-cache",
+        "HOST": "0.0.0.0",
+        "KG_BASE_DIR": "/data",
+        "MCP_HOST": "0.0.0.0",
+        "MCP_TRACE_DIR": "/data/mcp_traces",
+        "MCP_TRACE_ENABLED": "",
+        "METRICS_BEACON_URL": "https://metrics.oktolabs.ai"
+      },
+      "volume": "r5-isolation_pulse-lite-data",
+      "mount": {
+        "type": "volume",
+        "source": "pulse-lite-data",
+        "target": "/data",
+        "volume": {}
+      },
+      "resolved_config": {
+        "path": "inventory/evidence/compose-isolation-replay/lite-local.json",
+        "sha256": "789a0ac8c70b0173f8b8186cd03a9f048507d76a887c7995f5e98ae8954421e4"
+      }
+    },
+    "baseline_pypi": {
+      "file": "docker-compose.prod.yml",
+      "service": "okto-pulse",
+      "image": "okto-pulse:0.4.2",
+      "profile": "pypi-runtime",
+      "build_context": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c\\okto-pulse",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8100,
+          "published": "8100",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8101,
+          "published": "8101",
+          "protocol": "tcp"
+        }
+      ],
+      "environment": {
+        "DATA_DIR": "/data",
+        "HF_HOME": "/opt/hf-cache",
+        "HOST": "0.0.0.0",
+        "KG_BASE_DIR": "/data",
+        "MCP_HOST": "0.0.0.0",
+        "MCP_TRACE_DIR": "/data/mcp_traces",
+        "MCP_TRACE_ENABLED": "",
+        "METRICS_BEACON_URL": "https://metrics.oktolabs.ai"
+      },
+      "volume": "r5-isolation_okto-pulse-data",
+      "mount": {
+        "type": "volume",
+        "source": "okto-pulse-data",
+        "target": "/data",
+        "volume": {}
+      },
+      "resolved_config": {
+        "path": "inventory/evidence/compose-isolation-replay/baseline-pypi.json",
+        "sha256": "b4cb9229042c518830b94d6649d20592876d19df2f878c41d02780de25052f90"
+      }
+    },
+    "lite_pypi": {
+      "file": "docker-compose.prod.yml",
+      "service": "pulse-lite",
+      "image": "pulse-lite:0.4.3",
+      "profile": "pypi-runtime",
+      "build_context": "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8100,
+          "published": "8100",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8101,
+          "published": "8101",
+          "protocol": "tcp"
+        }
+      ],
+      "environment": {
+        "DATA_DIR": "/data",
+        "HF_HOME": "/opt/hf-cache",
+        "HOST": "0.0.0.0",
+        "KG_BASE_DIR": "/data",
+        "MCP_HOST": "0.0.0.0",
+        "MCP_TRACE_DIR": "/data/mcp_traces",
+        "MCP_TRACE_ENABLED": "",
+        "METRICS_BEACON_URL": "https://metrics.oktolabs.ai"
+      },
+      "volume": "r5-isolation_pulse-lite-data",
+      "mount": {
+        "type": "volume",
+        "source": "pulse-lite-data",
+        "target": "/data",
+        "volume": {}
+      },
+      "resolved_config": {
+        "path": "inventory/evidence/compose-isolation-replay/lite-pypi.json",
+        "sha256": "c189a321fcf5c923303f96e2ceafd744a6e9735b9cdd39283a873dd6b2dbad5c"
+      }
+    },
+    "lite_pypi_version_override": {
+      "file": "docker-compose.prod.yml",
+      "service": "pulse-lite",
+      "image": "pulse-lite:0.4.3.post1",
+      "profile": "pypi-runtime",
+      "build_context": "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8100,
+          "published": "8100",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8101,
+          "published": "8101",
+          "protocol": "tcp"
+        }
+      ],
+      "environment": {
+        "DATA_DIR": "/data",
+        "HF_HOME": "/opt/hf-cache",
+        "HOST": "0.0.0.0",
+        "KG_BASE_DIR": "/data",
+        "MCP_HOST": "0.0.0.0",
+        "MCP_TRACE_DIR": "/data/mcp_traces",
+        "MCP_TRACE_ENABLED": "",
+        "METRICS_BEACON_URL": "https://metrics.oktolabs.ai"
+      },
+      "volume": "r5-isolation_pulse-lite-data",
+      "mount": {
+        "type": "volume",
+        "source": "pulse-lite-data",
+        "target": "/data",
+        "volume": {}
+      },
+      "resolved_config": {
+        "path": "inventory/evidence/compose-isolation-replay/lite-pypi-version.json",
+        "sha256": "a7cea0686c736bde84b32ee67896eeb6d0529fb1c4e1fe70e5283c0c0fce2f5b"
+      }
+    }
+  },
+  "compose_cli_exercised_without_daemon": true,
+  "host_wheel_serve": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+    },
+    "wheel_product_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+    "runtime_flags": [
+      "serve",
+      "--api-port",
+      "[ephemeral]",
+      "--mcp-port",
+      "[ephemeral]"
+    ],
+    "data_environment": {
+      "DATA_DIR": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\compose-release-replay\\volume-data",
+      "KG_BASE_DIR": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\compose-release-replay\\volume-data"
+    },
+    "sandbox_substitutions": [
+      "host loopback sockets",
+      "stub embeddings",
+      "graph cleanup disabled"
+    ],
+    "working_directory": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\compose-release-replay\\cwd",
+    "database": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\compose-release-replay\\volume-data\\data\\pulse.db",
+    "runs": [
+      {
+        "run": 1,
+        "health_seconds": 78.83,
+        "exit_code": 0,
+        "spa_http_status": 200,
+        "terms_preaccepted": false,
+        "terms_source": null,
+        "volume_marker_sha256": "b574e89aeb89bc069c9dd225f80da0d1229fe19b3d2dec98f69ef98ae8314cf3",
+        "sqlite_quick_check": "ok",
+        "sqlite_tables": 172,
+        "sqlite_table_names_sha256": "cdb348528bac873e028bf95be91571f5f56832ed972ceb6694c83cb5e9cda1db",
+        "log": {
+          "path": "inventory/evidence/compose-isolation-replay/serve-1.log",
+          "sha256": "08349b8c6a9656187fc0eb766fbebb8328ec9e420ad9cb4588e7327239a9d2e3"
+        },
+        "credential_redactions": 2
+      },
+      {
+        "run": 2,
+        "health_seconds": 25.65,
+        "exit_code": 0,
+        "spa_http_status": 200,
+        "terms_preaccepted": false,
+        "terms_source": null,
+        "volume_marker_sha256": "b574e89aeb89bc069c9dd225f80da0d1229fe19b3d2dec98f69ef98ae8314cf3",
+        "sqlite_quick_check": "ok",
+        "sqlite_tables": 172,
+        "sqlite_table_names_sha256": "cdb348528bac873e028bf95be91571f5f56832ed972ceb6694c83cb5e9cda1db",
+        "log": {
+          "path": "inventory/evidence/compose-isolation-replay/serve-2.log",
+          "sha256": "f2d4235fd1d873beb4f668d36a3c25918feb12b7f7baa3e9d712b3bb01be5eeb"
+        },
+        "credential_redactions": 0
+      }
+    ]
+  },
+  "live_container_reference": "inventory/r5-docker-runtime-verification.json",
+  "original_stores_used": false,
+  "scope": "Five CLI-resolved Compose configurations without a Docker daemon, two installed-wheel host launches using volume-equivalent environment paths, and two instrumented executions of build.sh.",
+  "build_script": {
+    "scope": "Instrumented npm and uv through Bash exported functions; no dependencies fetched or artifacts built.",
+    "launch_cwd": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\compose-release-replay\\build-order",
+    "build_cwd": "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+    "results": [
+      {
+        "mode": "success",
+        "exit_code": 0,
+        "commands": [
+          "npm|--prefix frontend ci",
+          "npm|--prefix frontend run build",
+          "npm|--prefix frontend run verify:frontend-dist",
+          "uv|build --wheel --offline --out-dir wheel output"
+        ],
+        "trace": {
+          "path": "inventory/evidence/compose-isolation-replay/success.txt",
+          "sha256": "8063f063a65fc70812fcd62e1e907ac658794390a6d674f7e93d34669bb616ab"
+        }
+      },
+      {
+        "mode": "frontend-verification-failure",
+        "exit_code": 27,
+        "commands": [
+          "npm|--prefix frontend ci",
+          "npm|--prefix frontend run build",
+          "npm|--prefix frontend run verify:frontend-dist"
+        ],
+        "trace": {
+          "path": "inventory/evidence/compose-isolation-replay/frontend-verification-failure.txt",
+          "sha256": "875b868fe156b580e880156435088e9e6784f5dd80a8beb98d6939c66d8eb308"
+        }
+      }
+    ]
+  },
+  "historical_host_wheel_serve": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+    },
+    "wheel_product_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+    "runtime_flags": [
+      "serve",
+      "--api-port",
+      "[ephemeral]",
+      "--mcp-port",
+      "[ephemeral]"
+    ],
+    "data_environment": {
+      "DATA_DIR": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c\\volume-data",
+      "KG_BASE_DIR": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c\\volume-data"
+    },
+    "sandbox_substitutions": [
+      "host loopback sockets",
+      "stub embeddings",
+      "graph cleanup disabled"
+    ],
+    "working_directory": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c\\cwd",
+    "database": "D:\\tmp\\r5qa-5ff971bc\\docker-config-d26cb78c\\volume-data\\data\\pulse.db",
+    "runs": [
+      {
+        "run": 1,
+        "health_seconds": 48.21,
+        "exit_code": 0,
+        "spa_http_status": 200,
+        "terms_preaccepted": false,
+        "terms_source": null,
+        "volume_marker_sha256": "b574e89aeb89bc069c9dd225f80da0d1229fe19b3d2dec98f69ef98ae8314cf3",
+        "sqlite_quick_check": "ok",
+        "sqlite_tables": 172,
+        "sqlite_table_names_sha256": "cdb348528bac873e028bf95be91571f5f56832ed972ceb6694c83cb5e9cda1db",
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/docker-config-d26cb78c/serve-1.log",
+          "sha256": "e7cc9fa36161b2f6c3fec1bf32782e0abf06f9e27da5fab5de2ea7d69f445e10"
+        }
+      },
+      {
+        "run": 2,
+        "health_seconds": 25.62,
+        "exit_code": 0,
+        "spa_http_status": 200,
+        "terms_preaccepted": false,
+        "terms_source": null,
+        "volume_marker_sha256": "b574e89aeb89bc069c9dd225f80da0d1229fe19b3d2dec98f69ef98ae8314cf3",
+        "sqlite_quick_check": "ok",
+        "sqlite_tables": 172,
+        "sqlite_table_names_sha256": "cdb348528bac873e028bf95be91571f5f56832ed972ceb6694c83cb5e9cda1db",
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/docker-config-d26cb78c/serve-2.log",
+          "sha256": "87c7f79966a8a802c6691c325e9a2274f560b171817ad97e7848800f39ead869"
+        }
+      }
+    ]
+  }
+}

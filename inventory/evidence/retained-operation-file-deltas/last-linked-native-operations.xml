@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="last-linked-native-operations">
+    <testcase classname="tests.test_lite_mcp_resources" name="test_lite_resource_saves_use_native_storage_and_revisions" />
+    <testcase classname="tests.test_lite_mcp_resources" name="test_native_lite_and_rest_preserve_entity_knowledge_and_governance" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_reopen_requires_new_review_and_preserves_original_verdict[approve]" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_reopen_requires_new_review_and_preserves_original_verdict[reject]" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_new_approval_does_not_supersede_same_edition_rejection" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_completed_spec_can_resume_execution_and_preserve_its_review" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_failed_reopen_rolls_back_edition_and_evaluation_currentness" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_unscoped_review_is_refused_without_repair_or_lifecycle_change" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_concurrent_reviews_do_not_overwrite_an_accepted_verdict" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[off-None-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[off-None-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[off-None-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[off-None-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-None-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-None-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-None-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-None-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-60-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-60-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-60-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[advisory-60-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-None-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-None-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-None-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-None-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-60-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-60-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-60-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-60-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-95-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-95-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-95-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[blocking-95-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[unavailable-95-True-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[unavailable-95-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[unavailable-95-False-rest]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_native_policy_readiness_and_public_promotions[unavailable-95-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_review_freezes_and_enforces_the_native_guideline_scope[None-draft]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_review_freezes_and_enforces_the_native_guideline_scope[60-draft]" />
+    <testcase classname="tests.test_spec_planning_policy_parity" name="test_review_freezes_and_enforces_the_native_guideline_scope[95-draft]" />
+  </testsuite>
+</testsuites>

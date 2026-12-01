@@ -1,0 +1,101 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "package_members": 948
+    },
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      },
+      "package_members": 432
+    }
+  ],
+  "original_stores_used": false,
+  "copied_graph_marker": {
+    "sha256": "48b80f76c7247a2e7605ebcc4f2633839d85f1fa6dd36317a994c2ebe16adbef",
+    "generation": "generation-1"
+  },
+  "copied_relational_before": "f393584ed4f3c822706d0c785303aae7beda9c4a4d93e8dd178a5287b7fc4f7f",
+  "copied": {
+    "activation": [
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      }
+    ],
+    "graph": 200,
+    "topics": 200
+  },
+  "fresh": {
+    "activation": [
+      {
+        "status": 200,
+        "code": null,
+        "retry_after": null
+      }
+    ],
+    "graph": 200,
+    "topics": 200
+  },
+  "copied_after_peer": {
+    "activation": [
+      {
+        "status": 503,
+        "code": "board_runtime_busy",
+        "retry_after": "1"
+      },
+      {
+        "status": 200,
+        "code": null,
+        "retry_after": null
+      }
+    ],
+    "graph": 200,
+    "topics": 200
+  },
+  "fresh_restarted": {
+    "activation": [
+      {
+        "status": 200,
+        "code": null,
+        "retry_after": null
+      }
+    ],
+    "graph": 200,
+    "topics": 200
+  },
+  "copied_restarted": {
+    "activation": [
+      {
+        "status": 200,
+        "code": null,
+        "retry_after": null
+      }
+    ],
+    "graph": 200,
+    "topics": 200
+  },
+  "copied_relational_after": "f393584ed4f3c822706d0c785303aae7beda9c4a4d93e8dd178a5287b7fc4f7f",
+  "source_relational_after": "f393584ed4f3c822706d0c785303aae7beda9c4a4d93e8dd178a5287b7fc4f7f"
+}

@@ -23,7 +23,7 @@ from core.application.errors import CardOperationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
 from pulse_lite.adapters.sqlalchemy_lite_progress import RELATION_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, card_policy_rejection
 from pulse_lite.inbound.lite_mcp_progress import _Target, _accessible_board, _guide, _target
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
 
@@ -31,7 +31,7 @@ from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
 def _card_operation_error(exc: CardOperationError) -> LiteToolError | LiteMutationConflict:
     if exc.code == "card_dependency_conflict":
         return LiteMutationConflict(exc.code)
-    return LiteToolError("POLICY_BLOCKED", exc.code, exc.message)
+    return card_policy_rejection(exc)
 
 
 async def _replace_dependencies(

@@ -1,0 +1,354 @@
+{
+  "scope": "Persisted Code Evidence receipt-content policy and restoration in the tagged and installed Lite services.",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "fixture": "Matching edited and control Boards, assigned author and a synthetic source receipt. Each edition used a new local home.",
+  "comparison": "Native tagged MCP writes and REST reads. The installed Lite service uses its native REST operations.",
+  "earlier_observations": {
+    "tagged_native_rest_agent_refusal": {
+      "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-paired-f158ad37/baseline.log",
+      "sha256": "f6532f4ea6f05f6567cc1b2774200441124afedabfd41cea1105e6b90ebf7b63"
+    },
+    "lite_same_receipt_supersession_refusal": {
+      "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-paired-f158ad37/lite.log",
+      "sha256": "204c20e4479d7aba50cf342025b4120e73e0993c84c58f788da4bfd28bcb9f3c"
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/receipt-content-historical-replay/replay.py",
+      "sha256": "6d85c45f38c404eb4c638e4e9badee33aa75a93d3ac270806ffa3556f2f42a31"
+    },
+    {
+      "path": "inventory/evidence/receipt-content-historical-replay/replay-tagged-final.py",
+      "sha256": "007a1b537672acc274652482d25b9fd6d41968b1f275bb81e5d571117b5710d4"
+    },
+    {
+      "path": "inventory/evidence/receipt-content-historical-replay/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "source_regression": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-paired-f158ad37/regression.xml",
+      "sha256": "672117c9c47f93eda7271b693ca8016551733fc0cd527a5d346ba15fb8e7d8cc"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-paired-f158ad37/regression.log",
+      "sha256": "ff7d4c19194510bd904685d231418e886ca18ff83055eb0dcb213802bbfaad7f"
+    }
+  },
+  "coverage_bindings": [
+    "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence",
+    "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+    "board_setting:code_traceability.receipt_content",
+    "gate_contract:code_evidence_receipt_content"
+  ],
+  "editions": {
+    "baseline": {
+      "observations": {
+        "path": "inventory/evidence/receipt-content-historical-replay/baseline-observations.json",
+        "sha256": "114c3c19856fca3aec169504881a951387957b1e3ddbc588866485047634e014"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/baseline-final.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/baseline-final.log",
+        "sha256": "c9e4b61251e8ecfc6c695aca7e7fb2c53d40ed72259b27f0f7039c3d004c1de6"
+      },
+      "server_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/baseline-final/serve-1.log",
+          "sha256": "6a1fcdd94efff15d74ff65a7b9fa80efa3c20924e5fddea55b1553a9f2ca4120"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/baseline-final/serve-2.log",
+          "sha256": "2748cc84021dac50850d90fe4c7e6f5f33af911f02e7a9e83e8901e511efec59"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/baseline-final/serve-3.log",
+          "sha256": "b1a042ce3084a6d10fb196cad2f32e385dcd71d57cfb8870ef47b511c816d1d4"
+        }
+      ],
+      "process_ids": [
+        27716,
+        43452,
+        36056
+      ],
+      "result": {
+        "edition": "baseline",
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+            "verified_python_members": 887
+          },
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+            "verified_python_members": 347
+          }
+        ],
+        "byte_verified_python_members": 1234,
+        "original_stores_used": false,
+        "receipt_transport": "native_mcp",
+        "evidence_transport": "native_mcp_writes_rest_reads",
+        "server_processes": 3,
+        "observations": {
+          "initial": {
+            "modes": {
+              "edited": "safe_excerpt",
+              "control": "safe_excerpt"
+            },
+            "excerpt_admission": {
+              "edited": "success",
+              "control": "success"
+            },
+            "saved_mode": "metadata_only"
+          },
+          "restricted_after_restart": {
+            "modes": {
+              "edited": "metadata_only",
+              "control": "safe_excerpt"
+            },
+            "refused": {
+              "same_request": {
+                "wire_outcome": "error",
+                "code": "code_evidence_submission_failed",
+                "reason": "excerpt_forbidden_by_receipt_content"
+              },
+              "fresh_request": {
+                "wire_outcome": "error",
+                "code": "code_evidence_submission_failed",
+                "reason": "excerpt_forbidden_by_receipt_content"
+              },
+              "supersede": {
+                "wire_outcome": "error",
+                "code": "code_evidence_submission_failed",
+                "reason": "excerpt_forbidden_by_receipt_content"
+              }
+            },
+            "metadata_admission": "success",
+            "metadata_reused_receipt": true,
+            "historical_excerpt_unchanged": true,
+            "control_excerpt_admission": "success",
+            "saved_mode": "safe_excerpt"
+          },
+          "restored_after_restart": {
+            "modes": {
+              "edited": "safe_excerpt",
+              "control": "safe_excerpt"
+            },
+            "same_request_admission": "success",
+            "same_request_replayed_original": true,
+            "fresh_request_admission": "success",
+            "supersede_with_same_receipt": "error",
+            "retained_supersede_reason": "new_receipt_required_for_supersession",
+            "supersede_with_new_receipt": "success",
+            "historical_excerpt_preserved": true,
+            "historical_status": "superseded",
+            "replacement_link_persisted": true,
+            "metadata_unchanged": true,
+            "edited_evidence_records": 4
+          }
+        }
+      }
+    },
+    "lite": {
+      "observations": {
+        "path": "inventory/evidence/receipt-content-historical-replay/lite-observations.json",
+        "sha256": "9cdfbda3d5ce378cca03223fc402ffb60ce2b00c43816d814f31b11b1a495107"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/lite.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/lite.log",
+        "sha256": "c9e4b61251e8ecfc6c695aca7e7fb2c53d40ed72259b27f0f7039c3d004c1de6"
+      },
+      "server_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/lite/serve-1.log",
+          "sha256": "3609d3424172065a0018f9b2367141dd40aed45d6e2f1596c12da41e2e5a7595"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/lite/serve-2.log",
+          "sha256": "a1cce2c8e0bdc2e774e11794e44ddb5412c25d0c97d6ad9917f48aa93b51ec24"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/receipt-policy-matched-f158ad37/lite/serve-3.log",
+          "sha256": "26c61be651f51f91e97410bd54e241d0afca9f17eb66b0832ec3f932bd2554c1"
+        }
+      ],
+      "process_ids": [
+        17540,
+        21980,
+        30228
+      ],
+      "result": {
+        "edition": "lite",
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+          }
+        ],
+        "byte_verified_python_members": 1285,
+        "original_stores_used": false,
+        "receipt_transport": "native_rest",
+        "evidence_transport": "native_rest",
+        "server_processes": 3,
+        "observations": {
+          "initial": {
+            "modes": {
+              "edited": "safe_excerpt",
+              "control": "safe_excerpt"
+            },
+            "excerpt_admission": {
+              "edited": 201,
+              "control": 201
+            },
+            "saved_mode": "metadata_only"
+          },
+          "restricted_after_restart": {
+            "modes": {
+              "edited": "metadata_only",
+              "control": "safe_excerpt"
+            },
+            "refused": {
+              "same_request": {
+                "wire_outcome": 409,
+                "code": "code_evidence_submission_failed",
+                "reason": "excerpt_forbidden_by_receipt_content"
+              },
+              "fresh_request": {
+                "wire_outcome": 409,
+                "code": "code_evidence_submission_failed",
+                "reason": "excerpt_forbidden_by_receipt_content"
+              },
+              "supersede": {
+                "wire_outcome": 409,
+                "code": "code_evidence_submission_failed",
+                "reason": "excerpt_forbidden_by_receipt_content"
+              }
+            },
+            "metadata_admission": 201,
+            "metadata_reused_receipt": true,
+            "historical_excerpt_unchanged": true,
+            "control_excerpt_admission": 201,
+            "saved_mode": "safe_excerpt"
+          },
+          "restored_after_restart": {
+            "modes": {
+              "edited": "safe_excerpt",
+              "control": "safe_excerpt"
+            },
+            "same_request_admission": 201,
+            "same_request_replayed_original": true,
+            "fresh_request_admission": 201,
+            "supersede_with_same_receipt": 409,
+            "retained_supersede_reason": "new_receipt_required_for_supersession",
+            "supersede_with_new_receipt": 200,
+            "historical_excerpt_preserved": true,
+            "historical_status": "superseded",
+            "replacement_link_persisted": true,
+            "metadata_unchanged": true,
+            "edited_evidence_records": 4
+          }
+        }
+      }
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/receipt-content-restart-replay/repeat-baseline.py",
+        "sha256": "deeb7acf7c1d0610507fb36f022b29d0c02cc77103ef1bf9687874ade90d4002"
+      },
+      {
+        "path": "inventory/evidence/receipt-content-restart-replay/repeat-lite.py",
+        "sha256": "faa6e5ce0ffaef213b70d6497577750901301ca6aa7f9343cbd8f6a802b209c6"
+      }
+    ],
+    "source_regression": {
+      "junit": {
+        "path": "inventory/evidence/receipt-content-restart-replay/regression.xml",
+        "sha256": "36edc223b5eb08e137d1c9255bfb1d835e7d5ffc1201f395736eda4bec7536b0"
+      },
+      "log": {
+        "path": "inventory/evidence/receipt-content-restart-replay/regression.stdout",
+        "sha256": "94646d8752e4bfac9203cb26736c3ab7c4ee43dbaab31178ab22de0233157b28"
+      }
+    },
+    "tagged_rest_refusal": {
+      "path": "inventory/evidence/code-traceability-rest-replay/tagged/initial.json",
+      "sha256": "b70a221f6687cefb4226180b1dd68fcbc6288b49a1cc25d5298df4169811e2ae"
+    },
+    "editions": {
+      "baseline": {
+        "observations": {
+          "path": "inventory/evidence/receipt-content-restart-replay/baseline/observations.json",
+          "sha256": "fa0fd3d51d38c3ac3c54546089bada3ff5266db8da13a4437d59d96d3e8cd7a1"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-content-restart-replay/baseline/terminal.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/receipt-content-restart-replay/baseline/replay.stdout",
+          "sha256": "be6d026a2bb74052f0da5b3126992b45fac9a1acf98363611e205f37cef68508"
+        },
+        "server_logs": [
+          {
+            "path": "inventory/evidence/receipt-content-restart-replay/baseline/serve-1.txt",
+            "sha256": "c2c1eb98b4af4f90a9a3e535515ac3b07f4a07d77b42da1c6d71b50fb3938ca8"
+          },
+          {
+            "path": "inventory/evidence/receipt-content-restart-replay/baseline/serve-2.txt",
+            "sha256": "ae610792e7467448c9e2473eec9f029fc66314161fcae5b5bff229d74aa10e6a"
+          },
+          {
+            "path": "inventory/evidence/receipt-content-restart-replay/baseline/serve-3.txt",
+            "sha256": "64776a50dcbd2f0c85ead18b139f10520cb36fdeb2679412e0b4d22773b3a9d9"
+          }
+        ]
+      },
+      "lite": {
+        "observations": {
+          "path": "inventory/evidence/receipt-content-restart-replay/lite/observations.json",
+          "sha256": "1d482c831165c2f1c28b096f3b7ec3d95d2524314b3affd70de51569d5dc7678"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-content-restart-replay/lite/terminal.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "log": {
+          "path": "inventory/evidence/receipt-content-restart-replay/lite/replay.stdout",
+          "sha256": "be6d026a2bb74052f0da5b3126992b45fac9a1acf98363611e205f37cef68508"
+        },
+        "server_logs": [
+          {
+            "path": "inventory/evidence/receipt-content-restart-replay/lite/serve-1.txt",
+            "sha256": "8f2ce0d6be84ea1b84b98ffe815784ef41b08919330d9a5c17e1b6b7b463f38f"
+          },
+          {
+            "path": "inventory/evidence/receipt-content-restart-replay/lite/serve-2.txt",
+            "sha256": "6d6ca1bd7c897fd5454e22afbaf5d0d10a074a9f7a8d63463b6237c75ff17d04"
+          },
+          {
+            "path": "inventory/evidence/receipt-content-restart-replay/lite/serve-3.txt",
+            "sha256": "aa68d0306780d3ce2fcdb5c8d0eb337549aebff789acef6ebfe912cb7e56ede2"
+          }
+        ]
+      }
+    }
+  }
+}

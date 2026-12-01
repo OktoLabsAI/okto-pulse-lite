@@ -1,0 +1,6 @@
+PATCH /api/v1/boards/dd0dd8db-0a03-4842-875f-7fe43d0dd7b4/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/project-structure HTTP/1.1" 200 OK
+PATCH /api/v1/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/structured-entities/acceptance_criterion/ac_note_match HTTP/1.1" 200 OK
+PATCH /api/v1/specs/7ab98b3b-df63-4d5e-9eee-0adf93dfb277/structured-entities/functional_requirement/fr_note_lookup HTTP/1.1" 200 OK
+PATCH /api/v1/boards/dd0dd8db-0a03-4842-875f-7fe43d0dd7b4/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/project-structure HTTP/1.1" 200 OK
+PATCH /api/v1/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/structured-entities/acceptance_criterion/ac_note_match HTTP/1.1" 200 OK
+PATCH /api/v1/specs/f0e35342-c668-44ff-b7f6-ed18ff3abe39/structured-entities/functional_requirement/fr_note_lookup HTTP/1.1" 200 OK

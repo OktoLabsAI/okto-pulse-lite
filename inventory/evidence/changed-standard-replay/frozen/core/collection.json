@@ -1,0 +1,1298 @@
+[
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[blocking]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[advisory]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[BLOCKING]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[unknown]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[None]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unsupported_patch_does_not_author_policy[advisory]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unsupported_patch_does_not_author_policy[blocking]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_unsupported_patch_does_not_author_policy[None]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_cognitive_policy_preservation.py::test_board_service_roundtrip_keeps_existing_blocking_policy",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_flow_health_settings.py::test_board_settings_publish_closed_versioned_flow_health_defaults",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_flow_health_settings.py::test_successor_policy_preserves_the_complete_board_settings_document",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_flow_health_settings.py::test_restore_uses_defaults_and_advances_revision",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_flow_health_settings.py::test_flow_projection_resolves_the_typed_nested_policy",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_flow_health_settings.py::test_board_service_write_fences_the_full_settings_document",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_flow_health_settings.py::test_board_service_lost_update_race_fails_before_mutation",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_unavailable_parity_is_preserved_as_not_evaluated",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_detector_finds_stale_digest_then_reconcile_clears",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_query_global_layer_coherence",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_kg_r1_imp2.py::test_seed_only_digest_rejected_by_pipeline",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation[okto_pulse_list_by_board]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation[okto_pulse_list_qa]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation[okto_pulse_list_knowledge]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_validate_filters_empty_ok",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_validate_filters_none_ok",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_validate_filters_valid_key_ok",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_validate_filters_valid_derivation_pending_key_ok",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_validate_filters_invalid_key_rejected",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_validate_filters_unknown_scope_rejects_all",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_supported_entity_types",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_structured_error_basic",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_structured_error_with_suggested_tool",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_unsupported_entity",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_qa_unsupported_entity",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_knowledge_unsupported_entity",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_snapshots_unsupported_entity",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_invalid_filter_key",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_knowledge_invalid_filter_key",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_rejects_filters_as_json_string",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_rejects_malformed_filters_json",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_qa_rejects_filters_as_json_string",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_qa_status_filter_narrows_by_answer_state",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_qa_invalid_status_value_returns_structured_error",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_knowledge_rejects_filters_as_json_string",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_rejects_empty_string_filters",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_spec_default_limit_is_100",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_ideation_default_limit_is_100",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_spec_structure",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_ideation_structure",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_refinement_requires_ideation_id",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_refinement_with_ideation_id",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_filters_ideation_derivation_pending",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_filters_refinement_derivation_pending",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_legacy_list_tools_are_not_registered",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_consolidated_list_tools_are_registered",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_deprecated_list_logging_helpers_are_absent",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_valid_status_filter",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_sprint_is_retired",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_returns_entity_type",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_snapshots_ideation",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_snapshots_refinement",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_description_documents_filters_per_entity_type",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_invalid_filter_error_teaches_derivation_pending",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_tools_resource_documents_derivation_pending_triage",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_agent_instructions_do_not_reference_legacy_list_tools",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestCoverageParity::test_coverage_row_keys_match",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestCoverageParity::test_coverage_row_has_migrated_keys",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestFunnelParity::test_funnel_top_level_keys_match",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestFunnelParity::test_funnel_has_rich_shape",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestVelocityParity::test_velocity_weekly_bucket_keys_match",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestVelocityParity::test_velocity_daily_granularity_accepted",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestVelocityParity::test_velocity_bucket_has_migrated_keys",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestSpecCoverageSummaryParity::test_all_expected_keys_present",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestSpecCoverageSummaryParity::test_override_args_do_not_change_shape",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDecisionsHelpersParity::test_filter_shape_stable",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDecisionsHelpersParity::test_stats_has_fixed_keys",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestBlockersParity::test_blockers_payload_shape",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestBlockersParity::test_filter_type_echoed_and_applied",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestBlockersParity::test_cancelled_specs_do_not_surface_uncovered_scenarios",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestBlockersParity::test_invalid_stale_hours_raises",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_task_gate_has_all_expected_keys",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_spec_gate_has_all_expected_keys",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_task_gate_empty_input",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_spec_gate_empty_input",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_spec_gate_aggregates_native_five_dimensions",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_task_gate_first_pass_tracked",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_classify_multi_count",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestValidationGateParity::test_classify_spec_multi_count",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_rest_analytics_imports_service_functions",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_mcp_server_delegates_analytics_to_use_cases",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_mcp_re_exports_decisions_helpers",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_mcp_re_exports_spec_coverage",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_5cdbfe80_port_imports_in_isolation",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_c8e09c8d_three_transports_and_request_scope",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_c8e09c8d_conversion_shim_preserves_precedence_and_source",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_c8e09c8d_request_shim_and_legacy_helpers_present",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_2411ba5b_real_core_has_no_new_credential_violations",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_2411ba5b_new_direct_use_is_blocked[core]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_2411ba5b_new_direct_use_is_blocked[okto_pulse/core]",
+    "markers": [
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_3ce862a7_agent_contracts_unchanged",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_178da21e_port_and_gate_introduce_no_saas_symbols",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_178da21e_agent_credential_contract_not_removed",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_r08a_mcp_auth_port.py::test_port_dtos_and_protocol_shapes",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_complete_readiness_keeps_native_ids_and_has_no_combined_score",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_native_failure_cannot_be_compensated_by_another_review[failed-approve-100-spec_validation]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_native_failure_cannot_be_compensated_by_another_review[success-reject-100-decomposition]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_native_failure_cannot_be_compensated_by_another_review[success-approve-40-decomposition]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_native_failure_cannot_be_compensated_by_another_review[success-request_changes-100-decomposition]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_hidden_component_does_not_run_reader_or_expose_receipt_or_actions",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_technical_failure_is_unavailable_without_protected_exception_text",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_disabled_quality_does_not_require_its_exclusive_prerequisites",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_advisory_findings_remain_advisory_and_actions_require_write_authority",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_shared_coverage_writer_keeps_native_error_and_order",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_aggregate_refuses_an_incomplete_component_census",
+    "markers": [],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[blocking_pass-ready-blocking]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[blocking_fail-blocked-blocking]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[advisory_fail-ready-advisory]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[missing-blocked-blocking]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[unavailable-unavailable-None]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[off-ready-off]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_policy_projection_preserves_native_judgment[no_applicable_metrics-ready-off]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_disabled_quality_and_decomposition_do_not_require_read_permissions",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_malformed_quality_edition_is_unavailable_not_authored_rejection",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[missing_outcome]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[unknown_outcome]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[duplicate_head]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_invalid_quality_head_is_unavailable_not_a_reviewer_verdict[dangling_head]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_coverage_hides_native_diagnostics_without_component_read[integration_requirements-spec.integration_requirements.read-integration_coverage-check_ir_coverage]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_coverage_hides_native_diagnostics_without_component_read[observability_requirements-spec.observability_requirements.read-observability_coverage-check_or_coverage]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_coverage_hides_native_diagnostics_without_component_read[api_contracts-spec.contracts.read-contract_coverage-check_contract_coverage]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_coverage_hides_native_diagnostics_without_component_read[test_scenarios-spec.tests.read-test_card_coverage-check_test_coverage]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-none]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-spec]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-board]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-none]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-spec]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-board]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-none]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-spec]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-board]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_skip_does_not_disclose_projection_without_read_permission[code_traceability.evidence.read]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_skip_does_not_disclose_projection_without_read_permission[code_traceability.investigation.read]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_requires_complete_current_planning[validated]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_requires_complete_current_planning[in_progress]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_requires_complete_current_planning[done]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_quality_success_never_hides_failed_decomposition",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_unreadable_component_does_not_invent_failure_counts_or_disclose_ids",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_previous_missing_or_failed_result_cannot_validate[success-2]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_previous_missing_or_failed_result_cannot_validate[failed-1]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_previous_missing_or_failed_result_cannot_validate[None-None]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_prevalidation_status_never_becomes_validated_from_green_components[draft]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_prevalidation_status_never_becomes_validated_from_green_components[review]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_prevalidation_status_never_becomes_validated_from_green_components[cancelled]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_ready_to_conclude_does_not_grant_action_permission[review]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_ready_to_conclude_does_not_grant_action_permission[approved]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_effective_exceptions_are_explicit_and_unknown_is_not_zero",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_disabled_quality_never_disables_other_planning_gates",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_board_task_link_override_is_off_and_restores_blocking_when_cleared",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_coverage_explains_which_configuration_disabled_the_check",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid0]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid1]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid2]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid3]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid4]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid5]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid6]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_validation_summary_rejects_invalid_authority_inputs[invalid7]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_counts_shared_skip_once_and_not_board_configuration[other-board-skip]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_counts_shared_skip_once_and_not_board_configuration[same-board-skip]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_counts_shared_skip_once_and_not_board_configuration[quality-off-only]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_requires_current_readable_native_policy_counts[counts0-True-3]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_requires_current_readable_native_policy_counts[counts1-False-None]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_requires_current_readable_native_policy_counts[counts2-True-0]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_requires_current_readable_native_policy_counts[counts3-True-None]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_requires_current_readable_native_policy_counts[counts4-True-None]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_planning_readiness.py::test_exception_count_requires_current_readable_native_policy_counts[None-True-None]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_unlink]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit]",
+    "markers": [
+      "asyncio",
+      "parametrize"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts45_targeted_intent_crash_retry_is_order_independent",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts7_three_delete_uows_converge_independent_intents",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  },
+  {
+    "node": "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest",
+    "markers": [
+      "asyncio"
+    ],
+    "opt_in": false
+  }
+]

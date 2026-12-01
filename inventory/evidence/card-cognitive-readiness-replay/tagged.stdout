@@ -1,0 +1,8 @@
+baseline pending: cognitive_consolidation_pending: cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)
+baseline pending_with_skip: allowed
+baseline expired: skip_expired: skip_expired: card done transition blocked by cognitive readiness (root_cause_unconfirmed)
+baseline valid: allowed
+baseline ready: allowed
+baseline advisory_expired: allowed
+baseline rollout_disabled: allowed
+baseline confirmed all cognitive completion cases

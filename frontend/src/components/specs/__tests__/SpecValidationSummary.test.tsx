@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import type { SpecValidationSummary } from '@/types';
-import { SpecValidationSummaryCard } from '../SpecPlanningSummary';
+import type { SpecPlanningReadiness, SpecValidationSummary } from '@/types';
+import { SpecPlanningSummary, SpecValidationSummaryCard } from '../SpecPlanningSummary';
 
 const summary: SpecValidationSummary = {
   contract_version: 'validation-summary/v1', edition: 2, verdict: 'validated',
@@ -47,5 +47,39 @@ describe('Canonical validation result', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     rerender(<SpecValidationSummaryCard summary={{ ...summary, next_action: 'submit_spec_validation' }} edition={2} loading={false} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+});
+
+describe('Planning readiness explanations', () => {
+  it.each([
+    ['Task decomposition', 'decomposition', 'off', true, 'off', 'decomposition_disabled_by_board_policy',
+      'Off', 'Board policy does not require a Task decomposition review.'],
+    ['Task decomposition', 'decomposition', 'off', true, 'off', 'decomposition_disabled_by_spec_exception',
+      'Off', 'A recorded exception skips Task decomposition review for this Spec.'],
+    ['Architecture', 'architecture', 'off', true, 'off', 'architecture_not_required_by_board_policy',
+      'Off', 'Board policy does not require Architecture for Spec validation.'],
+    ['Architecture', 'architecture', 'blocking', false, 'not_applicable', 'architecture_marked_not_applicable',
+      'Not applicable', 'Architecture was marked not applicable on this Spec.'],
+    ['Resource allocation', 'resource_coverage', 'off', true, 'off', 'resource_task_coverage_disabled_by_board_policy',
+      'Off', 'The Board has disabled resource task coverage.'],
+    ['Resource allocation', 'resource_coverage', 'off', true, 'off', 'spec_validation_disabled_by_board_policy',
+      'Off', 'The Board has disabled Spec validation.'],
+    ['Policy compliance', 'policy_compliance', 'off', false, 'not_applicable', null,
+      'Not applicable', 'not applicable'],
+    ['Test planning', 'test_card_coverage', 'off', false, 'off', 'disabled_by_board_policy',
+      'Off', 'disabled by board policy'],
+  ] as const)('shows %s (%s) with its explanation', (
+    label, key, mode, applicable, nativeResult, reason, status, explanation,
+  ) => {
+    const readiness: SpecPlanningReadiness = { state: 'ready', blocked_actions: [], components: [{
+      key, state: 'ready', mode, applicable, native_result: nativeResult,
+      result_ids: [], reason_codes: reason ? [reason] : [], message: null, next_action: null,
+    }] };
+    render(<SpecPlanningSummary readiness={readiness} loading={false} />);
+    fireEvent.click(screen.getByText('Review planning checks'));
+    const check = screen.getByText(label).closest('details')!;
+    expect(within(check).getByText(status)).toBeVisible();
+    fireEvent.click(within(check).getByText(label));
+    expect(within(check).getByText(explanation)).toBeVisible();
   });
 });

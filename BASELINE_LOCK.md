@@ -17,6 +17,13 @@ was captured in `archive/pulse-lite-r4-before-r5` at
 `6b88dcb4b267b16637ce4778e429a9c62ead5266`. The original working tree and index
 were preserved. All probes use isolated stores.
 
+The preservation matrix check confirms that the current branch descends from
+the transplant at `4fa92dea` and rechecks all 5,338 tagged blobs at that
+commit. The Core tag is its second parent. The original Community frontend
+source tree matches the tag through the transplant verification commit
+`459cfe51`, before the Lite distribution changes.
+[Transplant blob evidence](inventory/transplant-blob-coverage.json).
+
 [R5-A1](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md) uses the same two
 tags. The supplied source has SHA-256
 `1e14c53467af2b57d7c4df9535d84b28ee08725457347636f0752e5e68feec0f`.
@@ -68,6 +75,14 @@ declarations to tagged screenshots and their recorded checksums.
 [UI capture catalog](inventory/ui-baseline-captures.json) ·
 [Pinned inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
 
+The handler catalog uses those same route IDs to bind all 425 application
+registrations to tagged functions. It checks 410 method decorators and
+reconstructs the other 15 registered names and paths from the Quality and
+Validation Cycle factories. It records the declared HTTP success statuses,
+direct project calls, inline HTTP exception statuses and the reachable
+local helpers. CI regenerates and compares the catalog against the tag.
+[REST handler bindings](inventory/baseline-rest-handler-bindings.json).
+
 The relational inventory binds the table name of every registered model
 to its declaration in `domain.csv`. Its catalog records mapped attributes,
 ORM relationships, foreign keys, columns and the materialized SQLite
@@ -75,11 +90,48 @@ definitions. The schema fingerprint matches the earlier disposable database
 probe. [Relational catalog](inventory/baseline-relational-domain.json) ·
 [Installed comparison](inventory/r5-relational-domain-verification.json).
 
+The domain inventory includes 368 module-level standard-library Enum
+classes and two Enum factory declarations from the pinned tags. The
+comparison checks the declarations against R5, including the approved
+REST update audit value and every original member in that enum.
+[Domain inventory](inventory/domain.csv) ·
+[Current inventory replay](inventory/r5-current-inventory-consistency.json).
+
+The same inventory includes 813 module-level Pydantic and settings
+classes and 15 factory declarations. The scanner follows inheritance
+and imports across both tagged sources and records each declaration
+under its stable domain ID.
+[Source and installed OpenAPI comparison](inventory/r5-pydantic-domain-verification.json).
+
+The pinned Python sources also declare 1,726 module-level standard-library
+dataclasses. The inventory adds 1,039 distinct domain IDs and identifies
+687 previously listed classes as dataclasses. The replay checks whole
+files or exact declarations after package relocation and records the
+11 changes against their matrix entries.
+[Dataclass comparison](inventory/r5-dataclass-domain-verification.json).
+
+The tagged Python typing census records 280 Protocols, 31 explicit type
+aliases, 12 TypedDicts and one named tuple. The inventory adds 254 domain
+identities and identifies 70 existing entries with their typing kinds.
+[Typing contract comparison](inventory/r5-typing-domain-verification.json).
+
+The native graph contract records the ordered node and relationship names,
+directed endpoint pairs, schema metadata and typed query vocabulary from
+the pinned Core. The installed replay preserves each definition and the
+resolver decisions for the full endpoint matrix.
+[Graph contract inventory](inventory/r5-current-graph-domain-contract.json).
+
 The gate matrix maps all 17 Spec planning components to their source and
 evidence. Spec validation, decomposition and Checklist use the existing
 contract rows. Requirement Lint, Policy Compliance, Architecture and resource
-task coverage have dedicated entries. The matrix has 27 gate contracts and
-58 typed Board Settings paths. [Gate matrix](GATE_MATRIX.csv).
+task coverage have dedicated entries. The native Bug regression gate is
+bound to the Board switch, severity threshold and execution predicates.
+The matrix has 59 gate contracts and 58 typed Board Settings paths. The
+operational gate replay covers 42 Core declarations, including Task validation
+thresholds inherited from the Board and overridden by the Spec, the evidence
+requirement when writing a Test Scenario, and the Board's scenario limit for
+Test Card creation and link changes.
+[Gate matrix](GATE_MATRIX.csv).
 
 ## Reproduction
 
@@ -98,6 +150,7 @@ python -B scripts/lite_relational_domain_inventory.py --snapshots <snapshots> --
 node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
 python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
 python -B scripts/verify_lite_inventory.py
+python -B scripts/lite_baseline_rest_handlers.py --output <file>
 python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
 python -B scripts/audit_lite_declarations.py --candidate HEAD --check
 node scripts/verify_lite_ui_declarations.mjs HEAD
@@ -142,6 +195,18 @@ uv build --wheel --out-dir <artifact-directory>
 uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file <runtime-requirements>
 python -m pip download --require-hashes --only-binary=:all: --dest <wheelhouse> --requirement <runtime-requirements>
 python -B scripts/verify_lite_offline_install.py --wheel <lite-wheel> --wheelhouse <wheelhouse> --output-dir <new-directory>
+~~~
+
+The two historical wheels used in the Task Validation and Lineage
+comparisons can be reconstructed from the qualified Lite wheel in
+`dist/` and the embedded frontend trees in Git. The reconstruction
+was verified using Windows CPython 3.14.3 with zlib-ng. It checks all three
+original archive digests and writes by SHA-256 under `dist/historical/`.
+The strict verifier can resolve those archives by digest.
+[Historical wheel checksums](inventory/evidence/historical-wheels/rebuild.json).
+
+~~~sh
+python -B scripts/rebuild_lite_historical_wheels.py threshold lineage
 ~~~
 
 The inventory records declarations and registrations. Runtime test outcomes,

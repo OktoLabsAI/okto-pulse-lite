@@ -1,0 +1,186 @@
+{
+  "scope": "Paired installed Card start previews and transitions using persisted Board receipt policy.",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K17",
+    "A1-01",
+    "A16"
+  ],
+  "input_commit": "ce5e54a15e4ea789e654c894da4fa2b052db0e92",
+  "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "gate_ids": [
+    "board_setting:code_traceability.target_resolution",
+    "board_setting:code_traceability.preflight_freshness_seconds",
+    "board_setting:code_traceability.minimum_trust",
+    "gate_contract:code_traceability_card_target"
+  ],
+  "original_stores_used": false,
+  "fixture": "Two disposable Boards per edition use public APIs for the Boards, Cards, investigation receipts, target resolution and all measured policy edits and Card transitions. The fixture preconditions the parent Spec and its semantic subject state in the isolated DB and skips the unrelated Task requirement-link gate. Both installed servers restart after the edited Board saves the 60-second window. The evidence ages naturally while the control Board retains its 1800-second window.",
+  "native_decisions": {
+    "initial": {
+      "edited": {
+        "reason": null,
+        "move_http": null,
+        "status": "not_started",
+        "history": 0
+      },
+      "control": {
+        "reason": null,
+        "move_http": null,
+        "status": "not_started",
+        "history": 0
+      }
+    },
+    "freshness": {
+      "edited": {
+        "reason": "code_investigation_receipt_expired",
+        "move_http": 409,
+        "status": "not_started",
+        "history": 0
+      },
+      "control": {
+        "reason": null,
+        "move_http": 200,
+        "status": "in_progress",
+        "history": 1
+      }
+    },
+    "trust": {
+      "reason": "code_investigation_trust_insufficient",
+      "move_http": 409,
+      "status": "not_started",
+      "history": 0
+    },
+    "resolution": {
+      "reason": null,
+      "move_http": 200,
+      "status": "in_progress",
+      "history": 1
+    },
+    "state": {
+      "edited": {
+        "moves": 1,
+        "resolutions": 1,
+        "receipts": 1
+      },
+      "control": {
+        "moves": 1,
+        "resolutions": 1,
+        "receipts": 1
+      }
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/historical/replay.py",
+      "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
+    },
+    {
+      "path": "inventory/evidence/code-attestor-policy-replay/historical/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged-result.json",
+        "sha256": "975deb4fcfb0e466992b59a5d4c1803f40a63fe15d7218d36b7a1c9c3e8f4f4f"
+      },
+      "http": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged-http.json",
+        "sha256": "7f09cccd4ffbb8bc8d3a7b0111f7f1d8092da2d4710ce86ecb4cdbfe48967ae7"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/tagged.stdout",
+        "sha256": "bdb6b1c2056a21d50ab5ec819bab0bfef925f8f0351f4a373886f60e7bb00181"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite-result.json",
+        "sha256": "1054d0e9a314f7b04eed47ea0a138f1ae469a53aea566db54e91641cc55d98ac"
+      },
+      "http": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite-http.json",
+        "sha256": "4bfcd9484d20e5734a3a8971c8e598cb00442b4d65cbb5d88d9178c38d6f37fe"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-target-receipt-policy-replay/lite.stdout",
+        "sha256": "181620ce889648fcec802cd660b84cc71f2313b3c0314735d6e993341f3a8f1c"
+      }
+    }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/local/replay.py",
+      "sha256": "357ac8b06f4caa4cd36c720d3d55e6a63630eba225db3a5465905988c7f7a11c"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/local/helper/replay-composed.py",
+      "sha256": "87960869b76327c1ab16555513a29c453227a890c0f8002ae8f72813bfbd7c8b"
+    }
+  ],
+  "current_native_spec_start_replay": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "http_body_sha256": "477e52cd75b238af81c22c6577c8dc88c58e97807393cee52cae5df6a57806a4",
+    "scope": "Installed Lite. Both Specs reached In Progress through native REST, with receipt and target resolution submission through authenticated REST. Freshness and trust were saved before separate restarts.",
+    "artifacts": {
+      "runner": {
+        "path": "inventory/evidence/card-target-native-spec-restart/replay.py",
+        "sha256": "46ad2361c54c578e4393f4ab80f0d6924a89c63cb27ebcde22ffb15f424f10ae"
+      },
+      "helper": {
+        "path": "inventory/evidence/card-target-native-spec-restart/helper/replay-composed.py",
+        "sha256": "f136b5a99b39ce0e7a7ff0d0a15454a15aab30cba82bb324acdfc0ce5bc3a1cf"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-target-native-spec-restart/runner.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "result": {
+        "path": "inventory/evidence/card-target-native-spec-restart/result.json",
+        "sha256": "261317d739ce6e2e47f88fe35518aa644cfafb8d090d309c67510a12618b90ea"
+      },
+      "http": {
+        "path": "inventory/evidence/card-target-native-spec-restart/http.json.gz",
+        "sha256": "6410862cbed83765ccfcfb9048d6242bb6b1a12534d1a9b404cca1e06ca7dbf6"
+      }
+    }
+  }
+}

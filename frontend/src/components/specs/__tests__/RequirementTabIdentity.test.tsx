@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Spec } from '@/types';
 import { RulesTab } from '../RulesTab';
@@ -48,6 +48,69 @@ const draftFamilies = [...families,
     ['Add a technical constraint...', 'No concrete adapters in the domain'],
   ] },
 ];
+
+describe('structured requirement disclosure', () => {
+  it.each([
+    { Component: RulesTab, field: 'business_rules', kind: 'br', label: 'Saved rule',
+      item: { title: 'Saved rule', rule: 'Return all orders', when: 'Read', then: 'Return' }, detail: 'Return all orders', remove: 'Remove' },
+    { Component: ContractsTab, field: 'api_contracts', kind: 'api', label: '/saved',
+      item: { contract_type: 'http', method: 'GET', path: '/saved', description: 'Saved contract' }, detail: 'Path', remove: 'Remove' },
+    { Component: DecisionsTab, field: 'decisions', kind: 'decision', label: 'Saved decision',
+      item: { title: 'Saved decision', rationale: 'Use the native ledger', status: 'active' }, detail: 'Use the native ledger', remove: 'Revoke (soft-delete)' },
+  ])('$field separates disclosure from edit and revoke actions', ({ Component, field, kind, label, item, detail, remove }) => {
+    const onUpdate = vi.fn();
+    render(<Component spec={currentSpec({ [field]: [{ id: 'saved', ...item }] })} onUpdate={onUpdate} />);
+    const disclosure = screen.getByRole('button', { name: new RegExp(label) });
+    expect(disclosure).toBeInstanceOf(HTMLButtonElement);
+    expect(disclosure).toHaveAttribute('type', 'button');
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    const row = disclosure.closest('[data-readiness-ref]') as HTMLElement;
+    expect(row).toHaveAttribute('data-readiness-ref', `${kind}:saved`);
+    expect(row.querySelector('[data-readiness-expand]')).toBe(disclosure);
+    expect(disclosure).not.toContainElement(within(row).getByTitle('Edit'));
+    expect(disclosure).not.toContainElement(within(row).getByTitle(remove));
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(within(row).getByText(detail, { exact: true })).toBeVisible();
+    fireEvent.click(disclosure);
+    expect(within(row).queryByText(detail, { exact: true })).not.toBeInTheDocument();
+    expect(onUpdate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { Component: IntegrationRequirementsTab, field: 'integration_requirements', kind: 'ir', details: { integration_type: 'api' } },
+    { Component: ObservabilityRequirementsTab, field: 'observability_requirements', kind: 'or', details: { signal_type: 'metric' } },
+  ])('$field exposes a native disclosure with independent authoring controls', ({ Component, field, kind, details }) => {
+    const item = { id: 'saved', title: 'Saved requirement', description: 'Requirement details', status: 'active', ...details };
+    const spec = currentSpec({ [field]: [item] });
+    const onUpdate = vi.fn();
+    const view = render(<Component spec={spec} onUpdate={onUpdate} />);
+    const disclosure = screen.getByRole('button', { name: /Saved requirement/ });
+    expect(disclosure).toBeInstanceOf(HTMLButtonElement);
+    expect(disclosure).toHaveAttribute('type', 'button');
+    expect(disclosure).toHaveProperty('tabIndex', 0);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    const row = disclosure.closest('[data-readiness-ref]') as HTMLElement;
+    expect(row).toHaveAttribute('data-readiness-ref', `${kind}:saved`);
+    expect(row.querySelector('[data-readiness-expand]')).toBe(disclosure);
+    expect(disclosure).not.toContainElement(within(row).getByTitle('Edit'));
+    expect(disclosure).not.toContainElement(within(row).getByTitle('Remove'));
+
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(within(row).getByText('Requirement details')).toBeVisible();
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    expect(within(row).queryByText('Requirement details')).not.toBeInTheDocument();
+
+    view.rerender(<Component spec={spec} onUpdate={onUpdate} canEdit={false} canDelete={false} />);
+    expect(screen.queryByTitle('Edit')).not.toBeInTheDocument();
+    expect(screen.queryByTitle('Remove')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Saved requirement/ }));
+    expect(screen.getByText('Requirement details')).toBeVisible();
+    expect(onUpdate).not.toHaveBeenCalled();
+  });
+});
 
 describe('structured collection draft confirmation', () => {
   it.each(families)('$open requires an explicit correction when a selected FR is removed', ({ Component, open, submit, fields }) => {

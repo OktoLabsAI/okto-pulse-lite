@@ -1,0 +1,24 @@
+edited fixture provisioned
+control fixture provisioned
+edited.direct.initial preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+edited.decision.initial preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+control.direct.initial preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+control.decision.initial preview cognitive_consolidation_pending: cognitive_consolidation_pending: spec done transition blocked by active cognitive consolidation items (1)
+edited.direct.restarted preview None
+edited.decision.restarted preview None
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\replay.py", line 227, in <module>
+    run()
+    ~~~^^
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\replay.py", line 213, in run
+    report["after_restart"] = evaluate_pair(replay, home, fixtures, "restarted", True)
+                              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\replay.py", line 191, in evaluate_pair
+    return {f"{group}.{case}": evaluate(replay, home, f"{group}.{case}.{phase}", board,
+                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       allow=allow_edited and group == "edited", case=case)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\spec-cognitive\replay.py", line 184, in evaluate
+    assert pending_preserved
+           ^^^^^^^^^^^^^^^^^
+AssertionError

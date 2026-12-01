@@ -1,0 +1,9 @@
+{
+  "681f968e-3a60-4fe6-bb5f-db94f55cef5b": "preset-Executor",
+  "9925e6e8-2a7b-4047-9c48-4831f3082fea": "preset-Full Control",
+  "055f06ef-ccb7-4493-ab36-5deb3e58ac65": "preset-QA",
+  "f00b60c3-471f-4d0d-9752-7d072358a5f5": "preset-Reporter",
+  "f4e00275-b78a-4cc6-98ba-76208bd76dba": "preset-Spec",
+  "913d7c4c-9a28-4374-8f8d-804587c1dc40": "preset-Validator",
+  "d884e5ca-bf58-44f1-a3d4-f82b2a454482": "fixture-board"
+}

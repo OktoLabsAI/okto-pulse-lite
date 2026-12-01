@@ -112,6 +112,29 @@ describe('MetricsSettingsPanel', () => {
     });
   });
 
+  it('names the dialog, wraps keyboard focus and restores the menu opener', async () => {
+    metricsApi.getMetricsSummary.mockResolvedValue(summary());
+    render(<button type="button">Board and application menu</button>);
+    const opener = screen.getByRole('button', { name: 'Board and application menu' });
+    opener.focus();
+    const { unmount } = render(<MetricsSettingsPanel boardId="board-1" onClose={() => {}} />);
+    const dialog = screen.getByRole('dialog', { name: 'Metrics' });
+    const close = screen.getByRole('button', { name: 'Close metrics settings' });
+    const refresh = await screen.findByRole('button', { name: 'Refresh' });
+
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('switch', { name: 'Send metrics' })).toBeInTheDocument();
+    await waitFor(() => expect(close).toHaveFocus());
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(refresh).toHaveFocus();
+    fireEvent.keyDown(refresh, { key: 'Tab' });
+    expect(close).toHaveFocus();
+
+    unmount();
+    expect(opener).toHaveFocus();
+    expect(metricsApi.updateMetricsMode).not.toHaveBeenCalled();
+  });
+
   it('renders only the On/Off toggle and saves the full anonymous metrics package when toggled', async () => {
     metricsApi.getMetricsSummary.mockResolvedValue(summary());
 

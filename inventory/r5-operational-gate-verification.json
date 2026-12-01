@@ -1,0 +1,749 @@
+{
+  "scope": "Replay native operational gate source declarations and their pinned Board controls.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate": "19e9b20eec9be4d4ed13f151838104048a84c187",
+  "gates": [
+    "gate_contract:ideation_ambiguity",
+    "gate_contract:refinement_ambiguity",
+    "gate_contract:missing_link_gate",
+    "gate_contract:impact_evidence",
+    "gate_contract:critical_context",
+    "gate_contract:mockup_design_system",
+    "gate_contract:delivery_evidence",
+    "gate_contract:task_validation_thresholds",
+    "gate_contract:test_scenario_evidence",
+    "gate_contract:test_card_scenario_limit",
+    "gate_contract:bug_learning_closeout",
+    "gate_contract:guideline_semantic_transition",
+    "gate_contract:code_attestor_admission",
+    "gate_contract:code_evidence_receipt_content",
+    "gate_contract:architecture_findings_closeout",
+    "gate_contract:architecture_propagation_closeout",
+    "gate_contract:spec_architecture_classification"
+  ],
+  "declarations": {
+    "src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
+      "baseline_sha256": "f81bea058c51ca8ecb3f139f2be5978c7a712cecd80755766119468d9236ae86",
+      "candidate_sha256": "f81bea058c51ca8ecb3f139f2be5978c7a712cecd80755766119468d9236ae86",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/ambiguity_assessment.py#AmbiguityGateService.evaluate": {
+      "baseline_sha256": "a94ca7ef0b97952e027e7c86bae0a6d83718974ffd1bb9d455ded365c2f1c0d9",
+      "candidate_sha256": "a94ca7ef0b97952e027e7c86bae0a6d83718974ffd1bb9d455ded365c2f1c0d9",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#IdeationService._enforce_ambiguity_gate": {
+      "baseline_sha256": "e7a99ba0b78444510074ccb346f8ca291b86ba0b9076569cf539aabfb23555e6",
+      "candidate_sha256": "e7a99ba0b78444510074ccb346f8ca291b86ba0b9076569cf539aabfb23555e6",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#RefinementService._enforce_ambiguity_gate": {
+      "baseline_sha256": "cd0f3ee2e085be9cc5875d39ee2a0a386bc6a9ebee97f250bab3169b7cd8907a",
+      "candidate_sha256": "cd0f3ee2e085be9cc5875d39ee2a0a386bc6a9ebee97f250bab3169b7cd8907a",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/domain/missing_link_gate.py#missing_link_mode": {
+      "baseline_sha256": "ed71d90a515bf2170ee5b8f6397bd277722a575d279726a95ab5fdde650d3a6f",
+      "candidate_sha256": "ed71d90a515bf2170ee5b8f6397bd277722a575d279726a95ab5fdde650d3a6f",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/missing_link_gate.py#evaluate_missing_links": {
+      "baseline_sha256": "b37c8f7fcf050499e5e0842440070f61ffbcf39ff1fb576ae99377bce30cb2f3",
+      "candidate_sha256": "b37c8f7fcf050499e5e0842440070f61ffbcf39ff1fb576ae99377bce30cb2f3",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/missing_link_gate.py#require_missing_links_closed": {
+      "baseline_sha256": "055d7cc740c22aa357065cb3b94ed7c76e9f252e9642e9928fd334b1bce441e4",
+      "candidate_sha256": "055d7cc740c22aa357065cb3b94ed7c76e9f252e9642e9928fd334b1bce441e4",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService.validate_completion_references": {
+      "baseline_sha256": "2624d4918e6c592ef7ec49df6872d98680fd33a8b82193ac7e39365580daf604",
+      "candidate_sha256": "24f296e388124a3a049a6880385c1cd9559038bdc5fed0a14d67906563d16ee2",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/impact_evidence.py#resolve_impact_evidence_mode": {
+      "baseline_sha256": "4617f5b75ada1c3e9725a291334b05da6db6494ff5f5b300cb5968e2344b2c47",
+      "candidate_sha256": "4617f5b75ada1c3e9725a291334b05da6db6494ff5f5b300cb5968e2344b2c47",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/impact_evidence.py#require_current_report_impact": {
+      "baseline_sha256": "e5cbba95e4249a1cdd53688ecc0f812cd23bbbf4b487012f7e601907af468125",
+      "candidate_sha256": "18b5699a0a8e0406522692ea2b96b7182225e632b11461b269ef2ac3b84a7796",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/critical_context_guard.py#FullContextCriticalActionGuard.authorize_and_resolve": {
+      "baseline_sha256": "68049ba63b921cbdeef38944a073d07f59d3a69d32008c0799fbb42d207d86b0",
+      "candidate_sha256": "68049ba63b921cbdeef38944a073d07f59d3a69d32008c0799fbb42d207d86b0",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode": {
+      "baseline_sha256": "884a3153be41112f341d0f160091e3eeda87046f8d322a61b11d605bf03a7a80",
+      "candidate_sha256": "884a3153be41112f341d0f160091e3eeda87046f8d322a61b11d605bf03a7a80",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._effective": {
+      "baseline_sha256": "3a3290972037913a01146071985c833c4d2f26aa009e74c0b33e3026c9936331",
+      "candidate_sha256": "3a3290972037913a01146071985c833c4d2f26aa009e74c0b33e3026c9936331",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.evaluate_screen": {
+      "baseline_sha256": "0dd1bbfbfd125a6a2745ab13471fa2a021cf4ee92bbfff9e4f179b43f79355a3",
+      "candidate_sha256": "0dd1bbfbfd125a6a2745ab13471fa2a021cf4ee92bbfff9e4f179b43f79355a3",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._violation_reason": {
+      "baseline_sha256": "a4919a3af49a038c5546f93bad47811de31b491a2d346c3bca52a76e76f01b38",
+      "candidate_sha256": "a4919a3af49a038c5546f93bad47811de31b491a2d346c3bca52a76e76f01b38",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.gate_delta": {
+      "baseline_sha256": "5bee917eb3b378adcbe7f97f1ed78f827881730af57c075b61d2ac38a9fa4e26",
+      "candidate_sha256": "5bee917eb3b378adcbe7f97f1ed78f827881730af57c075b61d2ac38a9fa4e26",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#gate_entity_screen_mockups": {
+      "baseline_sha256": "165b394032a77d2c48ccbd1c8dd20b53f6e7a4c18e09990986d85a6d0f97a453",
+      "candidate_sha256": "165b394032a77d2c48ccbd1c8dd20b53f6e7a4c18e09990986d85a6d0f97a453",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/delivery_evidence.py#resolve_delivery_gate_mode": {
+      "baseline_sha256": "13078ee404361de59559670417d48b7ecaefd541caa0805bfc93c429a5b15ec9",
+      "candidate_sha256": "13078ee404361de59559670417d48b7ecaefd541caa0805bfc93c429a5b15ec9",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/delivery_evidence.py#require_spec_delivery": {
+      "baseline_sha256": "84a9c070ab5d805bdc4ff0bb27977c423af18760168f2f4e7d96d9745346fbd5",
+      "candidate_sha256": "927e4f7837913378cef2415477477d5a60ca93b9348aec649e63dada2b34e141",
+      "comparison": "approved_lite_progress_dispatch"
+    },
+    "src/okto_pulse/core/services/delivery_evidence.py#require_card_delivery": {
+      "baseline_sha256": "d4a5b8b6fbfb8422398b2f3954ed8df6ca0c6f540581b48bbe590fded5b281ee",
+      "candidate_sha256": "f68efa531a843a3439f72b1a532bee76e32fd5d6d7ab9f33859a1a079d94f869",
+      "comparison": "approved_lite_progress_dispatch"
+    },
+    "src/okto_pulse/core/domain/task_validation_policy.py#resolve_task_validation_config": {
+      "baseline_sha256": "41cc64884bf48a836d4c9661eb322fd54c0336d5ef555044fa93d3941229e19e",
+      "candidate_sha256": "41cc64884bf48a836d4c9661eb322fd54c0336d5ef555044fa93d3941229e19e",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._resolve_validation_config": {
+      "baseline_sha256": "d98420641592f6af2465e2b498e4a18c38bd72c9e93d8b1b6771b5f8c1cd271f",
+      "candidate_sha256": "8804e4b2f83411c114b9bf3c335fc5919173794c9faba1bed2f34c498c204d82",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService.validation_config_for_card": {
+      "baseline_sha256": "afc86127b006a681b0b06709306cbe3926399a224c017d54d074744c234a7bb3",
+      "candidate_sha256": "afc86127b006a681b0b06709306cbe3926399a224c017d54d074744c234a7bb3",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService.submit_task_validation": {
+      "baseline_sha256": "9d3c6449c510571bd59492ae6e650787a3edde4a8ae10a94d82b0de73ef347a1",
+      "candidate_sha256": "15faf756c476654817bf4abc66f1ee85c1adcc47ef3e47a282ba90aa78ad6698",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate": {
+      "baseline_sha256": "4f75aa22dbdcdc99328e061e7757fc773395b1e52ebdd1c7a2218a5351a00a61",
+      "candidate_sha256": "4f75aa22dbdcdc99328e061e7757fc773395b1e52ebdd1c7a2218a5351a00a61",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/test_scenario_lifecycle.py#validate_test_scenario_evidence": {
+      "baseline_sha256": "df7142588fe7c915e9ded9cdebe6c369487aa08773926fbb3366a913b50f612f",
+      "candidate_sha256": "133b941c45113b51e161d402ca08cfbbc2c462e6d9b40fa8b775d6d10c732045",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._max_scenarios_per_card": {
+      "baseline_sha256": "d39e65bd18e4324d263e86a5237b377bfb7adb3efa1bb3c4739a02c1d582de65",
+      "candidate_sha256": "d39e65bd18e4324d263e86a5237b377bfb7adb3efa1bb3c4739a02c1d582de65",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._raise_max_scenarios_per_card_exceeded": {
+      "baseline_sha256": "4f9929c9662470e3088f380a113619ba970f074110aec7b1d84b7049674b0223",
+      "candidate_sha256": "4f9929c9662470e3088f380a113619ba970f074110aec7b1d84b7049674b0223",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._validate_test_card_scenario_ids": {
+      "baseline_sha256": "4acfb43f389801d4eb24ecddbb1bf918d7efce37bbd468dc4a719911be15def7",
+      "candidate_sha256": "4acfb43f389801d4eb24ecddbb1bf918d7efce37bbd468dc4a719911be15def7",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/card_traceability.py#link_card_traceability": {
+      "baseline_sha256": "3cd9bc706377604a827bf389e60245c94cc3b41b6b7bc2db198165708946e155",
+      "candidate_sha256": "3cd9bc706377604a827bf389e60245c94cc3b41b6b7bc2db198165708946e155",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/spec_crud.py#LinkTaskToScenarioUseCase.execute": {
+      "baseline_sha256": "78ae96ceee3f0019904d2eafb9eaa79d8987ab5f74b11d66daf77cb1146d73ca",
+      "candidate_sha256": "d60a25cc88df8752cdc456de16b5800ab6460ef7933d5c7d84f0b595b85b04fc",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/domain/bug_learning_policy.py#requires_bug_learning_capture": {
+      "baseline_sha256": "abb5c6e70ba15cc1d3e51ea799961caff747e0e608063e56fec8c58fcccfda76",
+      "candidate_sha256": "abb5c6e70ba15cc1d3e51ea799961caff747e0e608063e56fec8c58fcccfda76",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/domain/bug_learning_policy.py#bug_learning_closeout_mode": {
+      "baseline_sha256": "d0c2beadc6f0533bf3f73966d8623161376a85afcee9d21f4cc7820cedc21cbe",
+      "candidate_sha256": "d0c2beadc6f0533bf3f73966d8623161376a85afcee9d21f4cc7820cedc21cbe",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase.execute": {
+      "baseline_sha256": "437d1f730b5a48fe44dade2d412d91857302f2d98b3cf07570811cc766a63eef",
+      "candidate_sha256": "e5ba2e945c10d187d906a64fda164d302fd26a65fac8e49aec49835a67773991",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/domain/guideline_semantic_transition.py#evaluate_policy_transition": {
+      "baseline_sha256": "b003fcbbc067ca85a54c0737d61e21077885b12fd07da840626ff19f4667f36a",
+      "candidate_sha256": "b003fcbbc067ca85a54c0737d61e21077885b12fd07da840626ff19f4667f36a",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/domain/guideline_semantic_transition.py#raise_for_policy_transition": {
+      "baseline_sha256": "49bc288243e4e1a0a49512559129883b59048a5a31e7bb96cf4d1f7ef11844fc",
+      "candidate_sha256": "49bc288243e4e1a0a49512559129883b59048a5a31e7bb96cf4d1f7ef11844fc",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#GuidelineService._evaluate_policy_transition": {
+      "baseline_sha256": "234b37cae21156a70e88187dde3cc00d90d2483f894593e914fc276a4cc47c20",
+      "candidate_sha256": "e7f56a35f80a63e8394989391bb507d2adc7f24b03a4a1d6ae3f0e26b56d28ef",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#GuidelineService.enforce_policy_transition": {
+      "baseline_sha256": "1809a581e4dde8eb5d26989dda7b57b85cb6aedcfbe566654fe8386f7f32b58f",
+      "candidate_sha256": "b7bdbfe3775ef9cf0d8fb56e3b0f464ca0f01d01138d85838677dedd2513ba81",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#GuidelineService.preview_policy_transition": {
+      "baseline_sha256": "151178fd7b994cfdd95359a4332ff4dc62e6d3d3bcf8f2b8eb494ac074f9ae3b",
+      "candidate_sha256": "151178fd7b994cfdd95359a4332ff4dc62e6d3d3bcf8f2b8eb494ac074f9ae3b",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/code_traceability.py#_require_attestor_policy": {
+      "baseline_sha256": "8ef1f045fa4ba808a8b5d42ae4b92a1dae4a76b2ecdb2e4253a3b997d21eec05",
+      "candidate_sha256": "8ef1f045fa4ba808a8b5d42ae4b92a1dae4a76b2ecdb2e4253a3b997d21eec05",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/code_traceability.py#StartCodeInvestigationUseCase.execute": {
+      "baseline_sha256": "f81efbdef7f0b1a2ac9c1b6e4fd08582e150662311cacc19fb3b806062f1c5fe",
+      "candidate_sha256": "f81efbdef7f0b1a2ac9c1b6e4fd08582e150662311cacc19fb3b806062f1c5fe",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": {
+      "baseline_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
+      "candidate_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._enforce_receipt_content_policy": {
+      "baseline_sha256": "98819a5085cf86351d1a2888a5959a855440bdea3dcb3151048a42ff34021154",
+      "candidate_sha256": "98819a5085cf86351d1a2888a5959a855440bdea3dcb3151048a42ff34021154",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._required_capabilities": {
+      "baseline_sha256": "f65c58b82e2bec1fc05354e22ded0b2cd379e29e2f1947128dcf7726664170fa",
+      "candidate_sha256": "f65c58b82e2bec1fc05354e22ded0b2cd379e29e2f1947128dcf7726664170fa",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService.submit": {
+      "baseline_sha256": "c4f181dac6c5a348c35b2198e6dcddbc5f595c2dbf328d68305f2be7488d2343",
+      "candidate_sha256": "c4f181dac6c5a348c35b2198e6dcddbc5f595c2dbf328d68305f2be7488d2343",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService.supersede": {
+      "baseline_sha256": "8c5f090b78a761c221a340af2c6eed9788b2beea99b90fa3ed8637c36d5c07fb",
+      "candidate_sha256": "8c5f090b78a761c221a340af2c6eed9788b2beea99b90fa3ed8637c36d5c07fb",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": {
+      "baseline_sha256": "58f080b3562c6574450166dc00b410d55d77e0cb2a1543a21155412e2ad8e40c",
+      "candidate_sha256": "58f080b3562c6574450166dc00b410d55d77e0cb2a1543a21155412e2ad8e40c",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings": {
+      "baseline_sha256": "97bf809907d8dcccb34f745b7e70f4ebea9aed627a588bebe46c3e770f8387b5",
+      "candidate_sha256": "97bf809907d8dcccb34f745b7e70f4ebea9aed627a588bebe46c3e770f8387b5",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block": {
+      "baseline_sha256": "b5263b364f34f33fffbb5eb8d271473ea539a3985c3cb005a9035573e717812e",
+      "candidate_sha256": "b5263b364f34f33fffbb5eb8d271473ea539a3985c3cb005a9035573e717812e",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block": {
+      "baseline_sha256": "859d9002f524ef2e255e8e6ad3ca1d3f7c2ae7dfae4e0b378fc02d75b9f4fee8",
+      "candidate_sha256": "859d9002f524ef2e255e8e6ad3ca1d3f7c2ae7dfae4e0b378fc02d75b9f4fee8",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata": {
+      "baseline_sha256": "7e5a6ca9f0c9e8136dde1bb486b7b8387b59ec9eec2b16e5b8f3e6a35f420f53",
+      "candidate_sha256": "7e5a6ca9f0c9e8136dde1bb486b7b8387b59ec9eec2b16e5b8f3e6a35f420f53",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion": {
+      "baseline_sha256": "60a0ad2dc32ac588ed5a5920fe3438ecaa89803942c08640749be5c1aa344aed",
+      "candidate_sha256": "60a0ad2dc32ac588ed5a5920fe3438ecaa89803942c08640749be5c1aa344aed",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": {
+      "baseline_sha256": "fdb348db7a619eb83deb741d1700dba61cdfc498079c9ec3fbc3e0a561f63164",
+      "candidate_sha256": "fdb348db7a619eb83deb741d1700dba61cdfc498079c9ec3fbc3e0a561f63164",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#SpecService.require_execution_contract_ready": {
+      "baseline_sha256": "3cbdf2bd9de61cf08fb27ab2304bf9b3675f46e6eacdc3d3c6b1785b0442a3f0",
+      "candidate_sha256": "9a3b784bef57d9419e6b1cab1770e97aba2515dd02f6efb49cf2f7e388cd3170",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/architecture_classification.py#ArchitectureClassificationService.review": {
+      "baseline_sha256": "fe87ae981c5d65f537fac7b142978e76027824ba12461f3238b94d65e21b872e",
+      "candidate_sha256": "fe87ae981c5d65f537fac7b142978e76027824ba12461f3238b94d65e21b872e",
+      "comparison": "preserved_after_namespace_relocation"
+    }
+  },
+  "negative_controls": [
+    {
+      "edited_file": "src/core/services/ambiguity_assessment.py",
+      "rejected": true,
+      "diagnostic": "Unexpected gate predicate change in src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration"
+    },
+    {
+      "edited_file": "src/core/services/missing_link_gate.py",
+      "rejected": true,
+      "diagnostic": "Unexpected gate predicate change in src/okto_pulse/core/services/missing_link_gate.py#require_missing_links_closed"
+    },
+    {
+      "edited_file": "src/core/services/delivery_evidence.py",
+      "rejected": true,
+      "diagnostic": "Unexpected Lite progress dispatch in src/okto_pulse/core/services/delivery_evidence.py#require_card_delivery"
+    },
+    {
+      "edited_file": "src/core/services/design_system.py",
+      "rejected": true,
+      "diagnostic": "Unexpected gate predicate change in src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode"
+    }
+  ],
+  "focused": {
+    "core": {
+      "passed": 70,
+      "junit": {
+        "path": "D:/tmp/r5-operational-gates-ad74/core.xml",
+        "sha256": "36e4fcbb89f58d6ad7bf514a14415889b573eb5e7b32005fa425959718ff710d"
+      }
+    },
+    "transport": {
+      "passed": 14,
+      "junit": {
+        "path": "D:/tmp/r5-operational-gates-ad74/transport.xml",
+        "sha256": "1fa026bbb9117a7d1fb600a30e365ab4d1dc479c06fd0720384dd6061064b33f"
+      }
+    }
+  },
+  "installed": {
+    "path": "D:/tmp/r5-mcp-planning-read-1b31/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "matched_declarations": 20,
+    "archive_and_installed_match_source": true
+  },
+  "mockup_design_system": {
+    "candidate": "bf167df75bc8075b08febcae60e89b25364d2c3f",
+    "core": {
+      "passed": 20,
+      "junit": {
+        "path": "D:/tmp/r5r74/design-gate-core.xml",
+        "sha256": "8dbb906605779ae73b2c20bb8ab23121ceb324cd7f3c937eb726f60ce9fc1270"
+      }
+    },
+    "transport": {
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5r74/design-gate-transport.xml",
+        "sha256": "9aa2d92910d6551a13910193c415b875fcb19229f50fe286c368778263715f7f"
+      }
+    },
+    "persisted_board_mode_and_restart": "inventory/r5-design-system-gate-settings-verification.json"
+  },
+  "native_validation_replay": {
+    "runtime": {
+      "candidate": "5ee9bb1df0419fd2a5e15a91ab8e8b4b8f40f5f4",
+      "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "wheel_sha256": "ce1b9cc3c5323a2b59537a8a9a8c65ba872bb0882395423874df7acb4f7b1c9f",
+      "same_baseline_and_wheel_results": true,
+      "native_contract": {
+        "task_policy_checks": 65536,
+        "task_policy_results_sha256": "36d526990bbef8cf4d9fa6debd0e5c3a7f284056607f824f715ba69852572cb4",
+        "task_board_fields": [
+          "require_task_validation",
+          "min_confidence",
+          "min_completeness",
+          "max_drift"
+        ],
+        "task_spec_fields": [
+          "require_task_validation",
+          "validation_min_confidence",
+          "validation_min_completeness",
+          "validation_max_drift"
+        ],
+        "task_defaults": [
+          true,
+          70,
+          80,
+          50
+        ],
+        "scenario_gated_statuses": [
+          "automated",
+          "failed",
+          "passed"
+        ]
+      },
+      "baseline_modules": {
+        "domain.task_validation_policy": {
+          "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/domain/task_validation_policy.py",
+          "sha256": "1c6dd443f22388fe077da3bd40eb6b36bff03c813b8b7a883bf199c10601d157"
+        },
+        "services.test_scenario_lifecycle": {
+          "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/services/test_scenario_lifecycle.py",
+          "sha256": "9456cd9b5095d4449cf448dfa5248a4d87ce28a765ae85d6d3e9f11600961d76"
+        }
+      },
+      "installed_modules": {
+        "domain.task_validation_policy": {
+          "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/domain/task_validation_policy.py",
+          "sha256": "1c6dd443f22388fe077da3bd40eb6b36bff03c813b8b7a883bf199c10601d157"
+        },
+        "services.test_scenario_lifecycle": {
+          "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/services/test_scenario_lifecycle.py",
+          "sha256": "0ed85e769a0b0bfee63a3506dc9919a912e54cb077bd7037bec8cc2507ce4efe"
+        }
+      }
+    },
+    "installed_module_sha256": {
+      "core/services/main.py": "0dcd93cd75ff8ba8588a0e49822a642e22d22c42dc239646718338ca8c10b46d",
+      "core/services/test_scenario_lifecycle.py": "0ed85e769a0b0bfee63a3506dc9919a912e54cb077bd7037bec8cc2507ce4efe",
+      "core/domain/task_validation_policy.py": "1c6dd443f22388fe077da3bd40eb6b36bff03c813b8b7a883bf199c10601d157"
+    },
+    "matched_gate_declarations": 26,
+    "focused": {
+      "core": {
+        "candidate": "5ee9bb1df0419fd2a5e15a91ab8e8b4b8f40f5f4",
+        "exit_code": 0,
+        "counts": {
+          "passed": 106
+        },
+        "selectors": [
+          "upstream/core/tests/test_task_validation_policy.py",
+          "upstream/core/tests/test_task_validation_public_contract.py",
+          "upstream/core/tests/test_card_validation_config_read.py",
+          "upstream/core/tests/test_test_theater_gate.py",
+          "upstream/core/tests/test_test_scenario_lifecycle.py"
+        ],
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/core/junit.xml",
+            "sha256": "17fd79f1a5d1d6f82fed577de10c19d6971e40b6b2eedaafde40bb754cb30b6d"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/core/pytest.log",
+            "sha256": "307ec320b377a079ade934a887ecdf1cff0a7237915ec9c7eb1486e54fdc9b33"
+          }
+        }
+      },
+      "community": {
+        "candidate": "5ee9bb1df0419fd2a5e15a91ab8e8b4b8f40f5f4",
+        "exit_code": 0,
+        "counts": {
+          "passed": 8
+        },
+        "selectors": [
+          "tests/test_board_coverage_override_parity.py",
+          "tests/test_card_validation_config_read.py"
+        ],
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/community/junit.xml",
+            "sha256": "c501502295b518c692b229e85825d4d1f77f75ac834a8e3973cf1e3e783d973c"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/community/pytest.log",
+            "sha256": "029336296e0699c2c20816fe89fc9d94598b538f1dd3094b08a8a3da24b1f415"
+          }
+        }
+      }
+    },
+    "negative_controls": [
+      {
+        "declaration": "CardService.submit_task_validation",
+        "original": "if confidence < config[\"min_confidence\"]:",
+        "mutation": "if confidence <= config[\"min_confidence\"]:",
+        "rejected": true
+      },
+      {
+        "declaration": "SpecService._enforce_test_scenario_evidence_gate",
+        "original": "bool((board.settings or {}).get(\"skip_test_evidence_global\", False))",
+        "mutation": "True",
+        "rejected": true
+      }
+    ],
+    "inventory_rows": [
+      "gate_contract:task_validation_thresholds",
+      "gate_contract:test_scenario_evidence"
+    ]
+  },
+  "test_card_scenario_limit": {
+    "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "product_base": "24d1c7f87641c1cd44f77283056dcb13bd6bf871",
+    "installed_wheel_sha256": "9b5e510784d359938551f8bf2f4d8041af360440daf0b88db7941f060f91ccfb",
+    "changed_wheel_source_members": {
+      "pulse_lite/inbound/lite_mcp_cards.py": "0e5cb5b27ef13197f8949191a48d655ac60230b111f500eff5aeebc0bc3c3157",
+      "pulse_lite/inbound/lite_mcp_errors.py": "6e6baff3939e1ea0dacb6866c838d1f53ba48a46ae20e133fb162f966368778b",
+      "pulse_lite/inbound/lite_mcp_task_links.py": "b3be5e8589dadf6eba20ca60ada566e80f7f68a337ca1132e232c1c7e8c9c433"
+    },
+    "matched_gate_declarations": [
+      "src/okto_pulse/core/services/main.py#CardService._max_scenarios_per_card",
+      "src/okto_pulse/core/services/main.py#CardService._raise_max_scenarios_per_card_exceeded",
+      "src/okto_pulse/core/services/main.py#CardService._validate_test_card_scenario_ids",
+      "src/okto_pulse/core/services/card_traceability.py#link_card_traceability",
+      "src/okto_pulse/core/application/use_cases/spec_crud.py#LinkTaskToScenarioUseCase.execute"
+    ],
+    "negative_control": {
+      "changed_predicate": "and len(merged_scenarios) >= max_scenarios_per_card",
+      "rejected": true
+    },
+    "behavioral_evidence": "inventory/r5-scenario-limit-board-verification.json"
+  },
+  "lifecycle_gate_policies": {
+    "candidate": "4bcce671f8d82641c916da18c640fe469485159d",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910"
+    },
+    "archive_installed_source_modules": [
+      "core/application/use_cases/allowed_transitions.py",
+      "core/domain/bug_learning_policy.py",
+      "core/domain/guideline_semantic_transition.py",
+      "core/services/main.py"
+    ],
+    "declaration_ids": [
+      "src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase.execute",
+      "src/okto_pulse/core/domain/bug_learning_policy.py#bug_learning_closeout_mode",
+      "src/okto_pulse/core/domain/bug_learning_policy.py#requires_bug_learning_capture",
+      "src/okto_pulse/core/domain/guideline_semantic_transition.py#evaluate_policy_transition",
+      "src/okto_pulse/core/domain/guideline_semantic_transition.py#raise_for_policy_transition",
+      "src/okto_pulse/core/services/main.py#GuidelineService._evaluate_policy_transition",
+      "src/okto_pulse/core/services/main.py#GuidelineService.enforce_policy_transition",
+      "src/okto_pulse/core/services/main.py#GuidelineService.preview_policy_transition"
+    ],
+    "policy_edges": {
+      "pinned": [
+        [
+          "card",
+          "in_progress",
+          "done"
+        ],
+        [
+          "card",
+          "validation",
+          "done"
+        ],
+        [
+          "ideation",
+          "evaluating",
+          "done"
+        ],
+        [
+          "refinement",
+          "approved",
+          "done"
+        ],
+        [
+          "spec",
+          "approved",
+          "validated"
+        ],
+        [
+          "test_scenario",
+          "automated",
+          "passed"
+        ],
+        [
+          "test_scenario",
+          "draft",
+          "automated"
+        ],
+        [
+          "test_scenario",
+          "draft",
+          "failed"
+        ],
+        [
+          "test_scenario",
+          "draft",
+          "passed"
+        ],
+        [
+          "test_scenario",
+          "failed",
+          "passed"
+        ],
+        [
+          "test_scenario",
+          "ready",
+          "automated"
+        ],
+        [
+          "test_scenario",
+          "ready",
+          "failed"
+        ],
+        [
+          "test_scenario",
+          "ready",
+          "passed"
+        ]
+      ],
+      "installed": [
+        [
+          "card",
+          "in_progress",
+          "done"
+        ],
+        [
+          "card",
+          "validation",
+          "done"
+        ],
+        [
+          "ideation",
+          "evaluating",
+          "done"
+        ],
+        [
+          "refinement",
+          "approved",
+          "done"
+        ],
+        [
+          "refinement",
+          "review",
+          "done"
+        ],
+        [
+          "spec",
+          "approved",
+          "validated"
+        ],
+        [
+          "spec",
+          "review",
+          "validated"
+        ],
+        [
+          "test_scenario",
+          "automated",
+          "passed"
+        ],
+        [
+          "test_scenario",
+          "draft",
+          "automated"
+        ],
+        [
+          "test_scenario",
+          "draft",
+          "failed"
+        ],
+        [
+          "test_scenario",
+          "draft",
+          "passed"
+        ],
+        [
+          "test_scenario",
+          "failed",
+          "passed"
+        ],
+        [
+          "test_scenario",
+          "ready",
+          "automated"
+        ],
+        [
+          "test_scenario",
+          "ready",
+          "failed"
+        ],
+        [
+          "test_scenario",
+          "ready",
+          "passed"
+        ]
+      ],
+      "authorized_additions": [
+        [
+          "refinement",
+          "review",
+          "done"
+        ],
+        [
+          "spec",
+          "review",
+          "validated"
+        ]
+      ]
+    },
+    "pinned_guideline_configuration_controls": [
+      "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:639",
+      "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:1082"
+    ],
+    "negative_controls": {
+      "advisory_requires_learning": "Unexpected gate predicate change in src/okto_pulse/core/domain/bug_learning_policy.py#requires_bug_learning_capture",
+      "guideline_mutation_skips_enforcement": "Unexpected gate predicate change in src/okto_pulse/core/services/main.py#GuidelineService.enforce_policy_transition"
+    },
+    "focal_tests": {
+      "installed_bug_closeout": {
+        "passed": 10,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/community/tests/bug-learning.xml",
+          "sha256": "1505228c680ab9069f95fa47971ba74f71ef5e81abcaa9151792c7708474770e"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/community/tests/bug-learning.log",
+          "sha256": "4e9ec32a2a7af4eaff6b8ae72a97a9a179a5bbb4360ea1823636b2f031a46d54"
+        }
+      },
+      "source_bug_preview": {
+        "passed": 2,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/core-bug-source/bug-preview.xml",
+          "sha256": "c8755cfc35d3b5aa5b1c1db3b6d01ab6a2b87e2012ad4520877466f060b87abd"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/core-bug-source/bug-preview.log",
+          "sha256": "686649058def46d2b672f6f27d581889e778f5e800d7d9b50ddb54b4cfff0ce2"
+        }
+      },
+      "installed_guideline_policy": {
+        "passed": 18,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/guideline-replay.xml",
+          "sha256": "9436ba188825a77b1d52ef99f85f29f63f0b9a0507a2d73e73ed67f68f951d08"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/guideline-replay.log",
+          "sha256": "95d8329023141f40a1f05902dbb212d6cae9b8b24c79555f380f56c0a01eecc1"
+        }
+      },
+      "installed_guideline_transports": {
+        "passed": 31,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/guideline-transport/tests/spec-guideline-replay.xml",
+          "sha256": "6553395e28f53c1f35fc194e9dd04640232df6771f6be9da3c30cc9b314ae290"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-lifecycle-gates/guideline-transport/tests/spec-guideline-replay.log",
+          "sha256": "30c6f35829ec709609101ec2c0794749c8c25da8db30ddbf698e47f143071ccd"
+        }
+      }
+    },
+    "test_setup": "The installed Spec transport replay used the repository's asyncio auto mode. The baseline Bug preview used the source checkout fixtures."
+  },
+  "architecture_closeout_replay": "inventory/r5-architecture-closeout-gate-verification.json"
+}

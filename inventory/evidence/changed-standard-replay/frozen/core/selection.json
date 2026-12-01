@@ -1,0 +1,28 @@
+{
+  "edition": "core",
+  "source_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "selectors": [
+    "upstream/core/tests/test_cognitive_policy_preservation.py",
+    "upstream/core/tests/test_flow_health_settings.py",
+    "upstream/core/tests/test_kg_r1_imp2.py",
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py",
+    "upstream/core/tests/test_mcp_rest_parity.py",
+    "upstream/core/tests/test_r08a_mcp_auth_port.py",
+    "upstream/core/tests/test_spec_planning_readiness.py",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+  ],
+  "test_blobs": {
+    "upstream/core/tests/test_cognitive_policy_preservation.py": "9f9c52f24839b2e62f0c1375bcd974dc0bf99ad8",
+    "upstream/core/tests/test_flow_health_settings.py": "4905f1d06227aaef38524dcb8f4c46304b5da3ff",
+    "upstream/core/tests/test_kg_r1_imp2.py": "410728afa97f1768c8505614267f578f63bcfedc",
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py": "4c2b4ae29c67634723e2ec206c3b63b83cec6d5c",
+    "upstream/core/tests/test_mcp_rest_parity.py": "25c2f01495a0df3522921c1378e45125245c79ce",
+    "upstream/core/tests/test_r08a_mcp_auth_port.py": "31f430dd9dded6e45a9f96864b9ebed3c267ba40",
+    "upstream/core/tests/test_spec_planning_readiness.py": "7be0f7039ea7bd319dcc6a38ced6999eed7be813",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py": "1c6fbe49a247e08e3038123f32bc891b7b20fab8"
+  },
+  "original_stores_used": false,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0"
+}

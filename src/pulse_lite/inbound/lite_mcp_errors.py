@@ -4,8 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pulse_lite.inbound.code_evidence_remediation import (
+    SPEC_EVIDENCE_DISPOSITION_REQUIRED, SPEC_EVIDENCE_GUIDANCE,
+)
+
 if TYPE_CHECKING:
+    from core.application.errors import CardOperationError
     from core.services.critical_context_guard import FullContextGuardError
+    from core.services.gate_contracts import GateContractError
     from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 
 
@@ -15,6 +21,7 @@ _SPEC_VALIDATION_REMEDIATION = (
     "and submission_fence. Call pulse_transition with action=validate and a new request_id."
 )
 _SPEC_GATE_REMEDIATION = {
+    SPEC_EVIDENCE_DISPOSITION_REQUIRED: SPEC_EVIDENCE_GUIDANCE,
     "spec_evaluation_required": (
         "Call pulse_read with target_type=spec and profile=evaluations. "
         "Use its revision as expected_revision in pulse_transition with action=submit_evaluation, "
@@ -52,6 +59,30 @@ class LiteToolError(ValueError):
         self.reason = reason
         self.retryable = retryable
         self.details = details or {}
+
+
+def spec_checklist_rejection(exc: GateContractError, *, board_id: str) -> LiteToolError:
+    native = exc.details
+    details = {
+        field: native[field]
+        for field in ("gate_type", "checklist_reason", "stale_reasons", "enforcement_mode")
+        if native.get(field) is not None
+    }
+    details["remediation"] = {
+        "tool": "pulse_next",
+        "arguments": {
+            "board_id": board_id, "target_type": "spec", "target_id": native["entity_id"],
+            "validation_cycle": {"include_planning": True},
+        },
+    }
+    return LiteToolError("POLICY_BLOCKED", exc.code, exc.message, details=details)
+
+
+def card_policy_rejection(exc: CardOperationError) -> LiteToolError:
+    details = None
+    if exc.code == "max_scenarios_per_card_exceeded":
+        details = {"facts": exc.facts, "remediation": exc.remediation}
+    return LiteToolError("POLICY_BLOCKED", exc.code, exc.message, details=details)
 
 
 async def full_context_denial(

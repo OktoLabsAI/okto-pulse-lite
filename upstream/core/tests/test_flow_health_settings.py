@@ -137,6 +137,9 @@ async def test_board_service_write_fences_the_full_settings_document(monkeypatch
 
     persisted = {
         "skip_test_coverage_global": True,
+        "validation_threshold_global": 95,
+        "cognitive_readiness_policy": "blocking",
+        "auto_validate": False,
         "analytics": {
             "version": 1,
             "flow_health": {
@@ -171,6 +174,9 @@ async def test_board_service_write_fences_the_full_settings_document(monkeypatch
 
     assert successor.version == 2
     assert board.settings["skip_test_coverage_global"] is True
+    assert board.settings["validation_threshold_global"] == 95
+    assert board.settings["cognitive_readiness_policy"] == "blocking"
+    assert board.settings["auto_validate"] is False
     assert board.settings["analytics"]["flow_health"]["version"] == 2
     fence.assert_awaited_once_with(
         service.db,

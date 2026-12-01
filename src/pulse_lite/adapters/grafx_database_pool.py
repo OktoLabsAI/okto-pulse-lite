@@ -487,14 +487,16 @@ class CommunityGrafxDatabasePool:
     def acquire_existing(
         self, path: str | os.PathLike[str], *, page_size: int,
         deadline: float | None = None,
+        wait_for_lock: bool = True,
     ) -> GrafxDatabaseLease:
         """Pin a live participant without opening, finalizing or evicting one.
 
         Diagnostics may observe a participant already admitted by normal work.
         A cold/terminal participant requires ordinary recovery and is unavailable
         here. Selection and pinning are atomic with close/eviction.
+        Observers with alternate pools can decline to wait for this pool's lock.
         """
-        from core.kg.interfaces.graph_errors import GraphQueryTimeout
+        from core.kg.interfaces.graph_errors import GraphLockContention, GraphQueryTimeout
 
         if deadline is not None and (type(deadline) not in (int, float) or not math.isfinite(deadline)):
             raise ValueError('query_deadline_requires_finite_monotonic_time')
@@ -512,8 +514,10 @@ class CommunityGrafxDatabasePool:
         contained = self._require_contained(Path(os.fspath(path)))
         key = _canonical(contained)
         left = remaining()
-        acquired = self._lock.acquire() if left is None else self._lock.acquire(timeout=left)
-        if not acquired:
+        if not wait_for_lock:
+            if not self._lock.acquire(blocking=False):
+                raise GraphLockContention('Graph reader pool is busy.')
+        elif not (self._lock.acquire() if left is None else self._lock.acquire(timeout=left)):
             raise GraphQueryTimeout('Graph reader pool admission deadline exceeded.')
         try:
             remaining()

@@ -1,0 +1,453 @@
+{
+  "scope": "Native Knowledge and Q&A reads and creates for Ideation, Refinement and Spec over loopback HTTP.",
+  "authority": [
+    "A03",
+    "A92"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+  "wheel_source_commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+  "verified_lite_python_members": 385,
+  "fixtures": "Separate temporary SQLite homes. A REST-created Board with two records per stage. Ideations and Specs were REST-created. Draft Refinements were inserted with existing Ideation parents to isolate Knowledge and Q&A from the prerequisite lifecycle. Each record received its own Knowledge entry and question over REST.",
+  "comparison": "Compare full response bodies and HTTP status after substituting only fixture UUIDs and values for generated timestamp fields. Knowledge content hashes are checked against the original canonical envelope, then recomputed using the normalized UUID. Null, timezone presence, textual content, metadata and error detail are preserved in the comparison. Every populated GET is repeated after a process restart and compared exactly within each edition, including unmodified IDs and timestamps.",
+  "observation_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+    "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+  },
+  "observations": {
+    "tagged": {
+      "raw": {
+        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/tag-run/raw.json",
+        "sha256": "6acc247f40f87e688cb1c94309ef07b5ff123765af64f4d324a2ada796afffb9"
+      },
+      "generated_identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/tag-run/generated-identifiers.json",
+        "sha256": "c94bf436a742c19ca132cf231b300a20bc6613b37aefbec4e2c4a758d13762bb"
+      }
+    },
+    "lite": {
+      "raw": {
+        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/lite-run/raw.json",
+        "sha256": "cbd3a946a44734196c521197be20ea5dfe93df1d2d24b3b8e90f6a804cf0b20c"
+      },
+      "generated_identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/lite-run/generated-identifiers.json",
+        "sha256": "999f43851188517505e050ebbe113393a54f12f26f01ff03f3583630801e5a33"
+      }
+    }
+  },
+  "cases": {
+    "ideations.main.knowledge.empty": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.main.qa.empty": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.peer.knowledge.empty": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.peer.qa.empty": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ideations.main.knowledge.create": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 201,
+      "body_sha256": "d8c2dd43bab97e502a69eb2ca3339e9217d4f62d9d57605f325ee4914419fc97"
+    },
+    "ideations.main.qa.create": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/qa",
+      "status": 201,
+      "body_sha256": "613b6eca328342680e71f3d0399b5c7f26eac5b70b394e4fa2eb059b043f3ed7"
+    },
+    "ideations.main.knowledge.list": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "093858176c5862ee54accced8996e219ab4d390efd9296ceb138e7a94fb1fe3e"
+    },
+    "ideations.main.knowledge.detail": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "d8c2dd43bab97e502a69eb2ca3339e9217d4f62d9d57605f325ee4914419fc97"
+    },
+    "ideations.main.qa.list": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "fcc6f759869d37c631d7a819a36daef16c0854a683af717442935f23260a1270"
+    },
+    "ideations.peer.knowledge.create": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 201,
+      "body_sha256": "33e94300a022eb5f1896de199581d2d94dbfd97d8ba6710cbee0885963b04c83"
+    },
+    "ideations.peer.qa.create": {
+      "operation": "POST:/api/v1/ideations/{ideation_id}/qa",
+      "status": 201,
+      "body_sha256": "2945e2fb8356c70b449c848c6a5c8dd57bb774e460ea318c6bac9386a95afc50"
+    },
+    "ideations.peer.knowledge.list": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "c30f892cc22df0bf766f3c4505c2854a9a045f21324430bf5bc15381d246d8d0"
+    },
+    "ideations.peer.knowledge.detail": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "33e94300a022eb5f1896de199581d2d94dbfd97d8ba6710cbee0885963b04c83"
+    },
+    "ideations.peer.qa.list": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "c3abf162158f13f2d237c07bd087efc4ed6c8297d2a62f6c37fc201df1393817"
+    },
+    "ideations.knowledge.missing_parent": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 404,
+      "body_sha256": "8cd1a9b1d7c343644277b2419ea3b0e5160d6f3d03a35df9a3794f9b46ce8f01"
+    },
+    "ideations.qa.missing_parent": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 404,
+      "body_sha256": "8cd1a9b1d7c343644277b2419ea3b0e5160d6f3d03a35df9a3794f9b46ce8f01"
+    },
+    "ideations.knowledge.wrong_parent": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "ideations.knowledge.missing_parent_detail": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "refinements.main.knowledge.empty": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.main.qa.empty": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.peer.knowledge.empty": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.peer.qa.empty": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refinements.main.knowledge.create": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 201,
+      "body_sha256": "981231f6dd7859002fe20394b18cd199564c7df50fcac6ec77c5feb43c152668"
+    },
+    "refinements.main.qa.create": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/qa",
+      "status": 201,
+      "body_sha256": "36a4389664cf433f0c28a9f16f6138107c9cede16e78b23744e7499d9a6a89da"
+    },
+    "refinements.main.knowledge.list": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "ccb867c3d8308110caaab198c0df6db22bc52398f6e0626d26be267c3ad8f31a"
+    },
+    "refinements.main.knowledge.detail": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "981231f6dd7859002fe20394b18cd199564c7df50fcac6ec77c5feb43c152668"
+    },
+    "refinements.main.qa.list": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "e2d38b97c1ea1bf4647bb1d60fa5acd1c2c4115f5004a28bc0fc2c0dbcfccdc2"
+    },
+    "refinements.peer.knowledge.create": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 201,
+      "body_sha256": "43e55e4c47f30349eb5d3412e66699dbb6eb33e0365180c9e9f61fedb57a8dbd"
+    },
+    "refinements.peer.qa.create": {
+      "operation": "POST:/api/v1/refinements/{refinement_id}/qa",
+      "status": 201,
+      "body_sha256": "735f4ef1a17689d23fc2f3acb787343def33b547fc50a5e17febf8929e473a67"
+    },
+    "refinements.peer.knowledge.list": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "569e43444c517ec37a213022608ec3ad5737794cf747b2437bee0dc1bd19135c"
+    },
+    "refinements.peer.knowledge.detail": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "43e55e4c47f30349eb5d3412e66699dbb6eb33e0365180c9e9f61fedb57a8dbd"
+    },
+    "refinements.peer.qa.list": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "44fc77b8459e0ea993ecfe75049844a97555c7b8fbd5f57b06d2c8b2dce5a36a"
+    },
+    "refinements.knowledge.missing_parent": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 404,
+      "body_sha256": "c9f9e6a373f566139a3861df77af41d5fc96cdd2fab71739a8e2873ea279e379"
+    },
+    "refinements.qa.missing_parent": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 404,
+      "body_sha256": "c9f9e6a373f566139a3861df77af41d5fc96cdd2fab71739a8e2873ea279e379"
+    },
+    "refinements.knowledge.wrong_parent": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "refinements.knowledge.missing_parent_detail": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "c9f9e6a373f566139a3861df77af41d5fc96cdd2fab71739a8e2873ea279e379"
+    },
+    "specs.main.knowledge.empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.main.qa.empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.peer.knowledge.empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.peer.qa.empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "specs.main.knowledge.create": {
+      "operation": "POST:/api/v1/specs/{spec_id}/knowledge",
+      "status": 201,
+      "body_sha256": "3be62af409c4c1fbab13de4ef2a72605b710c0d4a96df251fcc9e13ed717ad5f"
+    },
+    "specs.main.qa.create": {
+      "operation": "POST:/api/v1/specs/{spec_id}/qa",
+      "status": 201,
+      "body_sha256": "ec6d1549db9dee263abadd451eb0ab6dc046afc6151fb9acd461d866da50304d"
+    },
+    "specs.main.knowledge.list": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "236ab1a68be18a0d22259bb078cf73a0d8137282bfcb0379169d8b848a60ae8e"
+    },
+    "specs.main.knowledge.detail": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "277a6186bd92de2fa33dfe3263f7d22ba6069f0c2ae137ec7adb40842440ccf9"
+    },
+    "specs.main.qa.list": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "bfb9997bd1101997d0bf48af97fe0cb2db373048f73508d83e286bc6d5d9199e"
+    },
+    "specs.peer.knowledge.create": {
+      "operation": "POST:/api/v1/specs/{spec_id}/knowledge",
+      "status": 201,
+      "body_sha256": "6f16b2643a96b7f56b3b62f988c42a34b9723a0abe22508236c1324487b229f9"
+    },
+    "specs.peer.qa.create": {
+      "operation": "POST:/api/v1/specs/{spec_id}/qa",
+      "status": 201,
+      "body_sha256": "7c62defaf76d8b41348d86ab71f9e51bea2a17ad7bc52bd83894b53aa540e558"
+    },
+    "specs.peer.knowledge.list": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "858e5047c99c7074d410810bd98a62b5b04a431fab2fd0fb4de5f62880f3eda2"
+    },
+    "specs.peer.knowledge.detail": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "568574881239cd574005e5c642018d4e86eb92d61a69cd0a90fc45112f3f1156"
+    },
+    "specs.peer.qa.list": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "1852c157a44547622d440dc3a61e2434b2cbb08ae36c891bb0e332b82ae0baa3"
+    },
+    "specs.knowledge.missing_parent": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 404,
+      "body_sha256": "835406420212833dd629821f73c267853d17ed94730639a909e391e847c0af3e"
+    },
+    "specs.qa.missing_parent": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 404,
+      "body_sha256": "835406420212833dd629821f73c267853d17ed94730639a909e391e847c0af3e"
+    },
+    "specs.knowledge.wrong_parent": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "specs.knowledge.missing_parent_detail": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 404,
+      "body_sha256": "335e1d7d158ad934e6d34a9e589d690ae54de7691b60d8d2ce73b1871d524872"
+    },
+    "ideations.main.knowledge.list.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "093858176c5862ee54accced8996e219ab4d390efd9296ceb138e7a94fb1fe3e"
+    },
+    "ideations.main.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "d8c2dd43bab97e502a69eb2ca3339e9217d4f62d9d57605f325ee4914419fc97"
+    },
+    "ideations.main.qa.list.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "fcc6f759869d37c631d7a819a36daef16c0854a683af717442935f23260a1270"
+    },
+    "ideations.peer.knowledge.list.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge",
+      "status": 200,
+      "body_sha256": "c30f892cc22df0bf766f3c4505c2854a9a045f21324430bf5bc15381d246d8d0"
+    },
+    "ideations.peer.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "33e94300a022eb5f1896de199581d2d94dbfd97d8ba6710cbee0885963b04c83"
+    },
+    "ideations.peer.qa.list.restart": {
+      "operation": "GET:/api/v1/ideations/{ideation_id}/qa",
+      "status": 200,
+      "body_sha256": "c3abf162158f13f2d237c07bd087efc4ed6c8297d2a62f6c37fc201df1393817"
+    },
+    "refinements.main.knowledge.list.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "ccb867c3d8308110caaab198c0df6db22bc52398f6e0626d26be267c3ad8f31a"
+    },
+    "refinements.main.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "981231f6dd7859002fe20394b18cd199564c7df50fcac6ec77c5feb43c152668"
+    },
+    "refinements.main.qa.list.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "e2d38b97c1ea1bf4647bb1d60fa5acd1c2c4115f5004a28bc0fc2c0dbcfccdc2"
+    },
+    "refinements.peer.knowledge.list.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge",
+      "status": 200,
+      "body_sha256": "569e43444c517ec37a213022608ec3ad5737794cf747b2437bee0dc1bd19135c"
+    },
+    "refinements.peer.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "43e55e4c47f30349eb5d3412e66699dbb6eb33e0365180c9e9f61fedb57a8dbd"
+    },
+    "refinements.peer.qa.list.restart": {
+      "operation": "GET:/api/v1/refinements/{refinement_id}/qa",
+      "status": 200,
+      "body_sha256": "44fc77b8459e0ea993ecfe75049844a97555c7b8fbd5f57b06d2c8b2dce5a36a"
+    },
+    "specs.main.knowledge.list.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "236ab1a68be18a0d22259bb078cf73a0d8137282bfcb0379169d8b848a60ae8e"
+    },
+    "specs.main.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "277a6186bd92de2fa33dfe3263f7d22ba6069f0c2ae137ec7adb40842440ccf9"
+    },
+    "specs.main.qa.list.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "bfb9997bd1101997d0bf48af97fe0cb2db373048f73508d83e286bc6d5d9199e"
+    },
+    "specs.peer.knowledge.list.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge",
+      "status": 200,
+      "body_sha256": "858e5047c99c7074d410810bd98a62b5b04a431fab2fd0fb4de5f62880f3eda2"
+    },
+    "specs.peer.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "status": 200,
+      "body_sha256": "568574881239cd574005e5c642018d4e86eb92d61a69cd0a90fc45112f3f1156"
+    },
+    "specs.peer.qa.list.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/qa",
+      "status": 200,
+      "body_sha256": "1852c157a44547622d440dc3a61e2434b2cbb08ae36c891bb0e332b82ae0baa3"
+    }
+  },
+  "qualified_replay": {
+    "runner": {
+      "path": "scripts/replay_lite_stage_rest.py",
+      "sha256": "5d441bb92d35ec401c1d8ba013cfe9e17ae4487c1126cf49c876143e83991160"
+    },
+    "lite_wheel": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "observations": {
+      "tagged": {
+        "raw": {
+          "path": "inventory/evidence/stage-rest/tagged-http.json",
+          "sha256": "d26061907e2e9d57289c2225b14f376af1a994698060e12a248b0dcb1dd8fc10"
+        },
+        "generated_identifiers": {
+          "path": "inventory/evidence/stage-rest/tagged-ids.json",
+          "sha256": "817100c7dfb8d7f76f68f5590c186dcb0d02361f4d0cdd84eab715a403f51c05"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-rest/tagged-observed.json",
+          "sha256": "35482b6ddc311d84859dbdce0b9531189ba62a72ba505119552ecb43549fbd53"
+        }
+      },
+      "lite": {
+        "raw": {
+          "path": "inventory/evidence/stage-rest/lite-http.json",
+          "sha256": "933b74b39b007494436aaf50a37c0b95117ff54a69fd6017d7b269661e34a44a"
+        },
+        "generated_identifiers": {
+          "path": "inventory/evidence/stage-rest/lite-ids.json",
+          "sha256": "ad675efda752fb27464c6e5897cbd7713098a0cf05b2700330f36d1c15af5fde"
+        },
+        "runtime": {
+          "path": "inventory/evidence/stage-rest/lite-observed.json",
+          "sha256": "713daf991e70f32a96a017997a74f910a87deb218de944cf72fbf5cbf96fbf1c"
+        }
+      }
+    }
+  }
+}

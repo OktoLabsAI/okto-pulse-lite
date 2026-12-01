@@ -1,0 +1,53 @@
+{
+  "source_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "installed": [
+    {
+      "wheel_sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "tests/test_agent_self_profile_rest.py",
+      "tests/test_native_agent_authentication.py",
+      "tests/test_agent_mentions_rest.py",
+      "tests/test_agent_card_dependencies_rest.py",
+      "tests/test_admin_namespace_rest_permission_projection.py",
+      "tests/test_ska_permission_lineage_adapter.py",
+      "tests/test_permission_preset_reconciliation_adapter.py"
+    ],
+    "source_origin": [
+      "tests/test_ska_permission_lineage_adapter.py::test_ska_tests_import_core_from_the_active_sibling_checkout"
+    ]
+  },
+  "inputs": {
+    "tests/test_agent_self_profile_rest.py": {
+      "git_blob": "e8ed0b16640968d7b4bae117b2cbc55c175cfde9",
+      "sha256_lf": "ba37fa51b92e7745edb3b1f646727bf0541e6eb52879fb0d40c1579a36b75e1f"
+    },
+    "tests/test_native_agent_authentication.py": {
+      "git_blob": "28e57071964108d56e1923598d64be12129c270a",
+      "sha256_lf": "8700bd59427c8517f97740d942cb1a689f027eb1356e148bc7a27ea0cb78fab7"
+    },
+    "tests/test_agent_mentions_rest.py": {
+      "git_blob": "079111edd22ac30c4fb2d736b483da68b521e90a",
+      "sha256_lf": "9cc4265a8ff0cdf07aae430c902d1a2bf09b4ef4624678b606891d1480d3a6f9"
+    },
+    "tests/test_agent_card_dependencies_rest.py": {
+      "git_blob": "addba18af680f119720e6cc1b321ac5d8442fbc1",
+      "sha256_lf": "c753b49436028ba24b6eeae09a2c551f795e0f7296dca59d475c8ec1610c1d0f"
+    },
+    "tests/test_admin_namespace_rest_permission_projection.py": {
+      "git_blob": "5e3b60be295dd9a71a3464235759421f75f7a21a",
+      "sha256_lf": "7b6611e8ef63b64f4b09d72c73f97133914793a771a5c52768f05b8cc6f15685"
+    },
+    "tests/test_ska_permission_lineage_adapter.py": {
+      "git_blob": "6a285f214ac73023fe2aec023ece0134c494d145",
+      "sha256_lf": "0c6bcca4a4339d67a50cfabee0d493cf4bef47f3f4c8e4a4276a518b65336f19"
+    },
+    "tests/test_permission_preset_reconciliation_adapter.py": {
+      "git_blob": "71b371fe5a7480a009ccfba90ee7ed73efdafec8",
+      "sha256_lf": "d259a9f0af1a0de56005fbc5017cc6ab37ee8ed3dc795f462a73d051b928f788"
+    }
+  }
+}

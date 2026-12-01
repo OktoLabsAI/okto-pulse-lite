@@ -437,34 +437,42 @@ function DecisionsTabEditor({
 
         return (
           <div key={d.id} data-readiness-ref={`decision:${d.id}`} tabIndex={-1} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">
-            <div
-              className="flex items-center gap-2 px-3 py-2 cursor-pointer bg-gray-50 dark:bg-gray-700/50"
-              onClick={() => setExpandedId(isExpanded ? null : d.id)}
-              data-readiness-expand
-              role="button" tabIndex={0} aria-expanded={isExpanded}
-              onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setExpandedId(isExpanded ? null : d.id); } }}
-            >
-              <GitBranch size={14} className="text-indigo-500 shrink-0" />
-              <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">
-                {d.title}
-              </span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded ${STATUS_COLORS[d.status]}`}>
-                {d.status}
-              </span>
-              <CognitivePendingBadge
-                badge={decisionBadges[`decision:${spec.id}:${d.id}`]}
-                compact
-              />
-              {isActive && <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">{reviewCurrent && !inspectionRemoved ? decisionStatusLabel(reviewData?.decisions.find(row => row.decision_id === d.id)?.status || 'planning_pending') : 'Current verification unavailable'}</span>}
-
-              {(d.linked_requirements?.length ?? 0) > 0 && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
-                  {d.linked_requirements!.length} FR
-                </span>
-              )}
-              {linkedTasksCount > 0 && <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-300">{linkedTasksCount} contextual task links</span>}
+            <div className="flex items-center gap-2 px-3 bg-gray-50 dark:bg-gray-700/50">
               <button
-                onClick={(e) => { e.stopPropagation(); handleEdit(d); }}
+                type="button"
+                data-readiness-expand
+                aria-expanded={isExpanded}
+                onClick={() => setExpandedId(isExpanded ? null : d.id)}
+                className="flex min-w-0 flex-1 items-center gap-2 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500"
+              >
+                <GitBranch size={14} className="text-indigo-500 shrink-0" />
+                <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">
+                  {d.title}
+                </span>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded ${STATUS_COLORS[d.status]}`}>
+                  {d.status}
+                </span>
+                <CognitivePendingBadge
+                  badge={decisionBadges[`decision:${spec.id}:${d.id}`]}
+                  compact
+                />
+                {isActive && <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">{reviewCurrent && !inspectionRemoved ? decisionStatusLabel(reviewData?.decisions.find(row => row.decision_id === d.id)?.status || 'planning_pending') : 'Current verification unavailable'}</span>}
+
+                {(d.linked_requirements?.length ?? 0) > 0 && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+                    {d.linked_requirements!.length} FR
+                  </span>
+                )}
+                {linkedTasksCount > 0 && <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-300">{linkedTasksCount} contextual task links</span>}
+                {isExpanded ? (
+                  <ChevronUp size={14} className="text-gray-400 shrink-0" />
+                ) : (
+                  <ChevronDown size={14} className="text-gray-400 shrink-0" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => { handleEdit(d); }}
                 disabled={inspectionRemoved || !canEdit || editor.saving || !readCurrent}
                 className={`p-0.5 ${canEdit ? 'text-gray-400 hover:text-blue-500' : 'text-gray-300 cursor-not-allowed'}`}
                 title={canEdit ? 'Edit' : 'Requires spec.structured_entity.decision.update'}
@@ -473,18 +481,14 @@ function DecisionsTabEditor({
               </button>
               {d.status !== 'revoked' && (
                 <button
-                  onClick={(e) => { e.stopPropagation(); handleRevoke(d.id); }}
+                  type="button"
+                  onClick={() => { handleRevoke(d.id); }}
                   disabled={inspectionRemoved || !canDelete || editor.saving || !readCurrent || adding || !!editingId}
                   className={`p-0.5 ${canDelete ? 'text-gray-400 hover:text-red-500' : 'text-gray-300 cursor-not-allowed'}`}
                   title={canDelete ? 'Revoke (soft-delete)' : 'Requires spec.structured_entity.decision.revoke'}
                 >
                   <Trash2 size={12} />
                 </button>
-              )}
-              {isExpanded ? (
-                <ChevronUp size={14} className="text-gray-400" />
-              ) : (
-                <ChevronDown size={14} className="text-gray-400" />
               )}
             </div>
 

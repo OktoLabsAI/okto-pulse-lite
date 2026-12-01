@@ -4,6 +4,7 @@ Pagination never evaluates proof or a transition and never changes metrics.
 The caller supplies the native gate/lifecycle result; signing is a public port
 implemented by the edition. Use the same serialization at REST/MCP boundaries.
 """
+from collections.abc import Callable
 from dataclasses import asdict, replace
 import json
 from pydantic import ValidationError
@@ -148,7 +149,10 @@ class DeliveryReadinessService:
         return {**board.model_dump(mode='json', exclude_none=False),
             'projection': projection}
 
-    async def read_persisted_detail(self, query: ReadinessReadQuery, *, actor: ReadinessActor) -> dict:
+    async def read_persisted_detail(
+        self, query: ReadinessReadQuery, *, actor: ReadinessActor,
+        response_renderer: Callable[[dict], dict] | None = None,
+    ) -> dict:
         """Page one persisted diagnostic scope under current read authority."""
         from .persisted_delivery_readiness import EVALUATOR_VERSION, restore_projected_diagnostics
 
@@ -179,8 +183,11 @@ class DeliveryReadinessService:
             raise ReadinessReadError('readiness_cursor_stale', native_code='snapshot_conflict')
         authorized = restrict_projected_delivery_diagnostics(diagnostics, access=access)
         result = PreparedDeliveryReadiness(context, authorized, cursor=self.cursor,
-            generation_id=value.generation_id).page(query, actor_id=actor.actor_id)
-        return {**result.model_dump(mode='json', exclude_none=False),
+            generation_id=value.generation_id, response_renderer=response_renderer).page(query, actor_id=actor.actor_id)
+        payload = result.model_dump(mode='json', exclude_none=False)
+        if response_renderer is not None:
+            payload = response_renderer(payload)
+        return {**payload,
             'projection': {'projection_version': 1, 'generation_id': value.generation_id,
                 'snapshot_id': value.source_snapshot_id,
                 'source_revision': value.captured_revision,
@@ -471,9 +478,11 @@ class PreparedDeliveryReadiness:
     an actor's permitted details or action availability change on the same facts.
     """
     def __init__(self, context: DeliveryReadinessContext, diagnostics: NativeDeliveryDiagnostics,
-                 *, cursor: DeliveryReadinessCursorPort, generation_id: str | None = None):
+                 *, cursor: DeliveryReadinessCursorPort, generation_id: str | None = None,
+                 response_renderer: Callable[[dict], dict] | None = None):
         self.context, self.diagnostics, self.cursor = context, diagnostics, cursor
         self.generation_id = generation_id
+        self.response_renderer = response_renderer
         scope = context.scope
         if (diagnostics.scope != DeliveryScope(scope.board_id, scope.spec_id, scope.spec_edition)
             or diagnostics.card_id != scope.card_id):
@@ -516,8 +525,7 @@ class PreparedDeliveryReadiness:
             next_cursor=self.cursor.encode(binding, offset + returned) if more else None,
             response_truncated=more or truncated, phase_filter=binding.phase)
 
-    @staticmethod
-    def _fit(*, total, offset, limit, maximum, construct, identity):
+    def _fit(self, *, total, offset, limit, maximum, construct, identity):
         if offset < 0 or offset and offset >= total:
             raise ReadinessReadError('readiness_query_invalid', native_code='readiness_cursor_position_invalid')
         fitted = None
@@ -525,7 +533,12 @@ class PreparedDeliveryReadiness:
         # bounded prefixes rather than rejecting a page whose final form fits.
         for size in range(1 if total else 0, min(limit, total - offset) + 1):
             candidate = construct(size)
-            if len(serialize_readiness_response(candidate)) <= maximum:
+            if self.response_renderer is None:
+                encoded = serialize_readiness_response(candidate)
+            else:
+                payload = self.response_renderer(candidate.model_dump(mode='json', exclude_none=False))
+                encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode('utf-8')
+            if len(encoded) <= maximum:
                 fitted = candidate
         if fitted is None:
             raise ReadinessReadError('readiness_limit_exceeded', native_code='readiness_response_limit', identity=identity)

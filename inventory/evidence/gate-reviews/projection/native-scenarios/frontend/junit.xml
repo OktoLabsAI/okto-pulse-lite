@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="349.582" timestamp="2026-11-29T21:52:56.180514-03:00" hostname="Alienware_m15"><testcase classname="upstream.core.tests.test_readiness_native_scenarios.PersistedReadinessNativeScenarios" name="test_sc19_atomic_generation_switch_in_ui" time="99.706"><failure message="AssertionError: Playwright returned 1 for SC19&#10;&#10;Running 1 test using 1 worker&#10;&#10;  âœ˜  1 tests\e2e\readiness-persisted.spec.ts:12:1 â€º SC19: a delayed report retains g1 and swaps totals with obligation rows at g2 (30.6s)&#10;&#10;&#10;  1) tests\e2e\readiness-persisted.spec.ts:12:1 â€º SC19: a delayed report retains g1 and swaps totals with obligation rows at g2 &#10;&#10;    #x1B[31mTest timeout of 30000ms exceeded.#x1B[39m&#10;&#10;    Error: expect.toContainText: Target page, context or browser has been closed&#10;&#10;      22 |   await page.getByRole('button', { name: 'Hold next read' }).click();&#10;      23 |   await page.getByRole('button', { name: 'Trigger report' }).click();&#10;    &gt; 24 |   await expect(panel.getByRole('status').filter({ hasText: 'Generation g1' })).toContainText('Updating');&#10;         |                                                                                ^&#10;      25 |   await expect(coverage.getByRole('row', { name: /FR \(four\)/ })).toContainText('Pending');&#10;      26 |   await expect(panel.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '75');&#10;      27 |   await page.getByRole('button', { name: 'Release read' }).click();&#10;        at C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source\frontend\tests\e2e\readiness-persisted.spec.ts:24:80&#10;&#10;    attachment #1: screenshot (image/png) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€&#10;    output\playwright\readiness-persisted\readiness-persisted-SC19-a-5b0e7--with-obligation-rows-at-g2\test-failed-1.png&#10;    â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€&#10;&#10;    Error Context: output\playwright\readiness-persisted\readiness-persisted-SC19-a-5b0e7--with-obligation-rows-at-g2\error-context.md&#10;&#10;  1 failed&#10;    tests\e2e\readiness-persisted.spec.ts:12:1 â€º SC19: a delayed report retains g1 and swaps totals with obligation rows at g2 &#10;&#10;#x1B[2m[WebServer] #x1B[22m(node:23992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;#x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)&#10;#x1B[2m[WebServer] #x1B[22m(node:26092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;#x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)&#10;(node:19412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;(Use `node --trace-warnings ...` to show where the warning was created)&#10;#x1B[2m[WebServer] #x1B[22mBrowserslist: browsers data (caniuse-lite) is 8 months old. Please run:&#10;#x1B[2m[WebServer] #x1B[22m  npx update-browserslist-db@latest&#10;#x1B[2m[WebServer] #x1B[22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme&#10;(node:19412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;(Use `node --trace-warnings ...` to show where the warning was created)">upstream\core\tests\test_readiness_native_scenarios.py:327: in test_sc19_atomic_generation_switch_in_ui
+    _run_frontend_scenario(
+upstream\core\tests\test_readiness_native_scenarios.py:86: in _run_frontend_scenario
+    raise AssertionError(
+E   AssertionError: Playwright returned 1 for SC19
+E   
+E   Running 1 test using 1 worker
+E   
+E     âœ˜  1 tests\e2e\readiness-persisted.spec.ts:12:1 â€º SC19: a delayed report retains g1 and swaps totals with obligation rows at g2 (30.6s)
+E   
+E   
+E     1) tests\e2e\readiness-persisted.spec.ts:12:1 â€º SC19: a delayed report retains g1 and swaps totals with obligation rows at g2 
+E   
+E       #x1B[31mTest timeout of 30000ms exceeded.#x1B[39m
+E   
+E       Error: expect.toContainText: Target page, context or browser has been closed
+E   
+E         22 |   await page.getByRole('button', { name: 'Hold next read' }).click();
+E         23 |   await page.getByRole('button', { name: 'Trigger report' }).click();
+E       &gt; 24 |   await expect(panel.getByRole('status').filter({ hasText: 'Generation g1' })).toContainText('Updating');
+E            |                                                                                ^
+E         25 |   await expect(coverage.getByRole('row', { name: /FR \(four\)/ })).toContainText('Pending');
+E         26 |   await expect(panel.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '75');
+E         27 |   await page.getByRole('button', { name: 'Release read' }).click();
+E           at C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source\frontend\tests\e2e\readiness-persisted.spec.ts:24:80
+E   
+E       attachment #1: screenshot (image/png) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+E       output\playwright\readiness-persisted\readiness-persisted-SC19-a-5b0e7--with-obligation-rows-at-g2\test-failed-1.png
+E       â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+E   
+E       Error Context: output\playwright\readiness-persisted\readiness-persisted-SC19-a-5b0e7--with-obligation-rows-at-g2\error-context.md
+E   
+E     1 failed
+E       tests\e2e\readiness-persisted.spec.ts:12:1 â€º SC19: a delayed report retains g1 and swaps totals with obligation rows at g2 
+E   
+E   #x1B[2m[WebServer] #x1B[22m(node:23992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   #x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)
+E   #x1B[2m[WebServer] #x1B[22m(node:26092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   #x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)
+E   (node:19412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   (Use `node --trace-warnings ...` to show where the warning was created)
+E   #x1B[2m[WebServer] #x1B[22mBrowserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+E   #x1B[2m[WebServer] #x1B[22m  npx update-browserslist-db@latest
+E   #x1B[2m[WebServer] #x1B[22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+E   (node:19412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   (Use `node --trace-warnings ...` to show where the warning was created)</failure></testcase><testcase classname="upstream.core.tests.test_readiness_native_scenarios.PersistedReadinessNativeScenarios" name="test_sc20_pending_unknown_na_and_scope_isolation_in_ui" time="94.595"><failure message="AssertionError: Playwright returned 1 for SC20&#10;&#10;Running 2 tests using 1 worker&#10;&#10;  âœ˜  1 tests\e2e\readiness-persisted.spec.ts:56:1 â€º SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation (31.5s)&#10;  âœ“  2 tests\e2e\readiness-persisted.spec.ts:81:1 â€º SC20: a failing Spec retains its prior generation while another Spec remains current (2.7s)&#10;&#10;&#10;  1) tests\e2e\readiness-persisted.spec.ts:56:1 â€º SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation &#10;&#10;    #x1B[31mTest timeout of 30000ms exceeded.#x1B[39m&#10;&#10;    Error: locator.click: Test timeout of 30000ms exceeded.&#10;    Call log:&#10;    #x1B[2m  - waiting for getByRole('region', { name: 'Delivery status' }).getByRole('button', { name: 'Details', exact: true })#x1B[22m&#10;    #x1B[2m    - locator resolved to &lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;:r0:-details&quot; class=&quot;btn btn-secondary text-xs disabled:opacity-50&quot;&gt;Details&lt;/button&gt;#x1B[22m&#10;    #x1B[2m  - attempting click action#x1B[22m&#10;    #x1B[2m    - waiting for element to be visible, enabled and stable#x1B[22m&#10;    #x1B[2m    - element is visible, enabled and stable#x1B[22m&#10;    #x1B[2m    - scrolling into view if needed#x1B[22m&#10;    #x1B[2m    - done scrolling#x1B[22m&#10;&#10;&#10;       7 | async function openDetails(delivery: Locator) {&#10;       8 |   await expect(delivery.getByRole('button', { name: 'Refresh delivery status' })).toBeEnabled();&#10;    &gt;  9 |   await delivery.getByRole('button', { name: 'Details', exact: true }).click();&#10;         |                                                                        ^&#10;      10 | }&#10;      11 |&#10;      12 | test('SC19: a delayed report retains g1 and swaps totals with obligation rows at g2', async ({ page }) =&gt; {&#10;        at openDetails (C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source\frontend\tests\e2e\readiness-persisted.spec.ts:9:72)&#10;        at C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source\frontend\tests\e2e\readiness-persisted.spec.ts:60:3&#10;&#10;    attachment #1: screenshot (image/png) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€&#10;    output\playwright\readiness-persisted\readiness-persisted-SC20-i-97654-clears-the-prior-generation\test-failed-1.png&#10;    â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€&#10;&#10;    Error Context: output\playwright\readiness-persisted\readiness-persisted-SC20-i-97654-clears-the-prior-generation\error-context.md&#10;&#10;  1 failed&#10;    tests\e2e\readiness-persisted.spec.ts:56:1 â€º SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation &#10;  1 passed (55.7s)&#10;&#10;#x1B[2m[WebServer] #x1B[22m(node:42260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;#x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)&#10;#x1B[2m[WebServer] #x1B[22m(node:44372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;#x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)&#10;(node:39212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;(Use `node --trace-warnings ...` to show where the warning was created)&#10;#x1B[2m[WebServer] #x1B[22mBrowserslist: browsers data (caniuse-lite) is 8 months old. Please run:&#10;#x1B[2m[WebServer] #x1B[22m  npx update-browserslist-db@latest&#10;#x1B[2m[WebServer] #x1B[22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme&#10;(node:39212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;(Use `node --trace-warnings ...` to show where the warning was created)&#10;(node:45472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;(Use `node --trace-warnings ...` to show where the warning was created)&#10;(node:45472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.&#10;(Use `node --trace-warnings ...` to show where the warning was created)">upstream\core\tests\test_readiness_native_scenarios.py:334: in test_sc20_pending_unknown_na_and_scope_isolation_in_ui
+    _run_frontend_scenario(
+upstream\core\tests\test_readiness_native_scenarios.py:86: in _run_frontend_scenario
+    raise AssertionError(
+E   AssertionError: Playwright returned 1 for SC20
+E   
+E   Running 2 tests using 1 worker
+E   
+E     âœ˜  1 tests\e2e\readiness-persisted.spec.ts:56:1 â€º SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation (31.5s)
+E     âœ“  2 tests\e2e\readiness-persisted.spec.ts:81:1 â€º SC20: a failing Spec retains its prior generation while another Spec remains current (2.7s)
+E   
+E   
+E     1) tests\e2e\readiness-persisted.spec.ts:56:1 â€º SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation 
+E   
+E       #x1B[31mTest timeout of 30000ms exceeded.#x1B[39m
+E   
+E       Error: locator.click: Test timeout of 30000ms exceeded.
+E       Call log:
+E       #x1B[2m  - waiting for getByRole('region', { name: 'Delivery status' }).getByRole('button', { name: 'Details', exact: true })#x1B[22m
+E       #x1B[2m    - locator resolved to &lt;button type="button" aria-expanded="false" aria-controls=":r0:-details" class="btn btn-secondary text-xs disabled:opacity-50"&gt;Details&lt;/button&gt;#x1B[22m
+E       #x1B[2m  - attempting click action#x1B[22m
+E       #x1B[2m    - waiting for element to be visible, enabled and stable#x1B[22m
+E       #x1B[2m    - element is visible, enabled and stable#x1B[22m
+E       #x1B[2m    - scrolling into view if needed#x1B[22m
+E       #x1B[2m    - done scrolling#x1B[22m
+E   
+E   
+E          7 | async function openDetails(delivery: Locator) {
+E          8 |   await expect(delivery.getByRole('button', { name: 'Refresh delivery status' })).toBeEnabled();
+E       &gt;  9 |   await delivery.getByRole('button', { name: 'Details', exact: true }).click();
+E            |                                                                        ^
+E         10 | }
+E         11 |
+E         12 | test('SC19: a delayed report retains g1 and swaps totals with obligation rows at g2', async ({ page }) =&gt; {
+E           at openDetails (C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source\frontend\tests\e2e\readiness-persisted.spec.ts:9:72)
+E           at C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source\frontend\tests\e2e\readiness-persisted.spec.ts:60:3
+E   
+E       attachment #1: screenshot (image/png) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+E       output\playwright\readiness-persisted\readiness-persisted-SC20-i-97654-clears-the-prior-generation\test-failed-1.png
+E       â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+E   
+E       Error Context: output\playwright\readiness-persisted\readiness-persisted-SC20-i-97654-clears-the-prior-generation\error-context.md
+E   
+E     1 failed
+E       tests\e2e\readiness-persisted.spec.ts:56:1 â€º SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation 
+E     1 passed (55.7s)
+E   
+E   #x1B[2m[WebServer] #x1B[22m(node:42260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   #x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)
+E   #x1B[2m[WebServer] #x1B[22m(node:44372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   #x1B[2m[WebServer] #x1B[22m(Use `node --trace-warnings ...` to show where the warning was created)
+E   (node:39212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   (Use `node --trace-warnings ...` to show where the warning was created)
+E   #x1B[2m[WebServer] #x1B[22mBrowserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+E   #x1B[2m[WebServer] #x1B[22m  npx update-browserslist-db@latest
+E   #x1B[2m[WebServer] #x1B[22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+E   (node:39212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   (Use `node --trace-warnings ...` to show where the warning was created)
+E   (node:45472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   (Use `node --trace-warnings ...` to show where the warning was created)
+E   (node:45472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+E   (Use `node --trace-warnings ...` to show where the warning was created)</failure></testcase><testcase classname="upstream.core.tests.test_readiness_native_scenarios.PersistedReadinessNativeScenarios" name="test_sc21_accessible_phase_and_freshness_in_ui" time="69.799" /><testcase classname="upstream.core.tests.test_readiness_native_scenarios.PersistedReadinessNativeScenarios" name="test_sc24_read_rollback_and_previous_binary_refusal" time="81.214" /></testsuite></testsuites>

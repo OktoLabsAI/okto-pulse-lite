@@ -2,11 +2,12 @@
  * CreateRefinementModal - Modal for creating a new refinement
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useDashboardApi } from '@/services/api';
 import type { Refinement, IdeationSummary } from '@/types';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 
 interface CreateRefinementModalProps {
@@ -28,6 +29,8 @@ function ListEditor({
   onChange: (items: string[]) => void;
 }) {
   const [draft, setDraft] = useState('');
+  const draftId = useId();
+  const draftInput = useRef<HTMLInputElement>(null);
 
   const add = () => {
     const trimmed = draft.trim();
@@ -39,7 +42,7 @@ function ListEditor({
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+      <label htmlFor={draftId} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
         {label}
       </label>
       <div className="space-y-1">
@@ -51,8 +54,12 @@ function ListEditor({
             </span>
             <button
               type="button"
-              onClick={() => onChange(items.filter((_, idx) => idx !== i))}
-              className="opacity-0 group-hover:opacity-100 p-1 text-red-400 hover:text-red-600 transition-opacity"
+              aria-label={`Remove ${item}`}
+              onClick={() => {
+                onChange(items.filter((_, idx) => idx !== i));
+                draftInput.current?.focus();
+              }}
+              className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1 text-red-400 hover:text-red-600 transition-opacity"
             >
               <Trash2 size={14} />
             </button>
@@ -61,6 +68,8 @@ function ListEditor({
       </div>
       <div className="flex gap-2 mt-1">
         <input
+          ref={draftInput}
+          id={draftId}
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -75,6 +84,7 @@ function ListEditor({
         />
         <button
           type="button"
+          aria-label={`Add to ${label}`}
           onClick={add}
           className="p-2 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
         >
@@ -87,6 +97,8 @@ function ListEditor({
 
 export function CreateRefinementModal({ boardId, ideationId: preselectedIdeationId, onClose, onCreated }: CreateRefinementModalProps) {
   const api = useDashboardApi();
+  const formId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(true, '[data-create-initial-focus]');
   const [ideations, setIdeations] = useState<IdeationSummary[]>([]);
   const [ideationId, setIdeationId] = useState(preselectedIdeationId || '');
   const [title, setTitle] = useState('');
@@ -160,11 +172,19 @@ export function CreateRefinementModal({ boardId, ideationId: preselectedIdeation
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${formId}-heading`}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">New Refinement</h2>
-          <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <h2 id={`${formId}-heading`} className="text-lg font-semibold text-gray-900 dark:text-white">New Refinement</h2>
+          <button type="button" aria-label="Close new refinement" onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
             <X size={20} />
           </button>
         </div>
@@ -174,13 +194,14 @@ export function CreateRefinementModal({ boardId, ideationId: preselectedIdeation
           {/* Ideation selector (if not pre-selected) */}
           {!preselectedIdeationId && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ideation *</label>
+              <label htmlFor={`${formId}-ideation`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ideation *</label>
               {loadingIdeations ? (
                 <div className="text-sm text-gray-400">Loading ideations...</div>
               ) : ideations.length === 0 ? (
                 <div className="text-sm text-gray-400">No ideations found. Create an ideation first.</div>
               ) : (
                 <select
+                  id={`${formId}-ideation`}
                   value={ideationId}
                   onChange={(e) => setIdeationId(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -197,20 +218,22 @@ export function CreateRefinementModal({ boardId, ideationId: preselectedIdeation
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
+            <label htmlFor={`${formId}-title`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
             <input
+              id={`${formId}-title`}
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
               placeholder="What area does this refinement focus on?"
-              autoFocus
+              data-create-initial-focus
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
+            <label htmlFor={`${formId}-description`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
             <textarea
+              id={`${formId}-description`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -220,10 +243,11 @@ export function CreateRefinementModal({ boardId, ideationId: preselectedIdeation
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor={`${formId}-scope`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               In Scope (comma-separated) <span className="text-red-500">*</span>
             </label>
             <input
+              id={`${formId}-scope`}
               type="text"
               value={inScope}
               onChange={(e) => setInScope(e.target.value)}
@@ -244,8 +268,9 @@ export function CreateRefinementModal({ boardId, ideationId: preselectedIdeation
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Analysis</label>
+            <label htmlFor={`${formId}-analysis`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Analysis</label>
             <textarea
+              id={`${formId}-analysis`}
               value={analysis}
               onChange={(e) => setAnalysis(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -262,8 +287,9 @@ export function CreateRefinementModal({ boardId, ideationId: preselectedIdeation
           />
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Labels</label>
+            <label htmlFor={`${formId}-labels`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Labels</label>
             <input
+              id={`${formId}-labels`}
               type="text"
               value={labels}
               onChange={(e) => setLabels(e.target.value)}

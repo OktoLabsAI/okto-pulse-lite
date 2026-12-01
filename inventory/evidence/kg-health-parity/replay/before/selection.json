@@ -1,0 +1,16 @@
+{
+  "source_commit": "4c38d10d981916ed036622127fdbca3a42a8d24b",
+  "original_stores_used": false,
+  "selectors": [
+    "upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[graph_metrics-graph_snapshot]",
+    "upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget[digest_layer_parity-parity_snapshot]"
+  ],
+  "service_blob": "ea5537cc6625998ce2320b910265e4a0cfe0f705",
+  "test_overlay": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "path": "upstream/core/tests/test_kg_health.py",
+    "sha256": "79f87ab317f1a5c91646ac3c5fe736bd6125cce5d493c44664c9298b6f6db530"
+  },
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0"
+}

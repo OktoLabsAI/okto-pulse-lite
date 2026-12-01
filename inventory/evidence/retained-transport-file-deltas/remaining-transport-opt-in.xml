@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="remaining-transport-opt-in">
+    <testcase classname="tests.test_code_traceability_transport_parity" name="test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity" />
+  </testsuite>
+</testsuites>

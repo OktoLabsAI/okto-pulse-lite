@@ -1,0 +1,838 @@
+{
+  "scope": "First-access Terms at the top and end of the text, and configuration of an adopted context-only Board guideline.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "sessions": {
+    "terms": {
+      "server": {
+        "baseline": {
+          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+        },
+        "original_stores_used": false,
+        "editions": {
+          "baseline": {
+            "terminal": {
+              "url": "http://127.0.0.1:51430",
+              "edition": "baseline",
+              "wheels": {
+                "core": {
+                  "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+                  "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+                  "members": 948
+                },
+                "community": {
+                  "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+                  "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+                  "members": 432
+                }
+              },
+              "original_stores_used": false,
+              "persisted_acceptance_files": 0
+            },
+            "storage": {
+              "boards": [
+                {
+                  "id": "eba9a057-e8f2-4ba6-9f79-1c88353ad3ec",
+                  "name": "My Board"
+                }
+              ],
+              "domain_counts": {
+                "boards": 1,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
+              },
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/terms-baseline-server.json",
+              "sha256": "3c58d944b095dacb13f0647b1673013ad54780ac10fb79cdcfd671328449c74e"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/terms-baseline-navigation-after.json",
+              "sha256": "b9362b412e716b494755376c5d095569c369003e9c0472a2b2647e641396636d"
+            }
+          },
+          "lite": {
+            "terminal": {
+              "url": "http://127.0.0.1:60644",
+              "edition": "lite",
+              "wheels": {
+                "lite": {
+                  "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+                  "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+                  "members": 1485
+                }
+              },
+              "original_stores_used": false,
+              "persisted_acceptance_files": 0
+            },
+            "storage": {
+              "boards": [
+                {
+                  "id": "2a6d6510-d7bc-4d8b-885f-5e0d62ccdb3b",
+                  "name": "My Board"
+                }
+              ],
+              "domain_counts": {
+                "boards": 1,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
+              },
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/terms-lite-server.json",
+              "sha256": "c16743a227923a24f552ae1c04b58df93d5b14ac0dac0c11049943ba69daa1d4"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/terms-lite-navigation-after.json",
+              "sha256": "2e4bed7f2bfeaa978072a0bc5507cfc512fe576cfcfbf0e8455938d70477508f"
+            }
+          }
+        }
+      },
+      "browser": {
+        "baseline": {
+          "observations": {
+            "group": "terms",
+            "before": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "after": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "cases": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "size": "desktop",
+                "role": null,
+                "initialFocus": false,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "size": "mobile",
+                "role": null,
+                "initialFocus": false,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              }
+            ],
+            "writes": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ],
+            "serverErrors": []
+          },
+          "log": {
+            "path": "inventory/evidence/terms-guideline/terms-baseline-settled.log",
+            "sha256": "1e10069fc386581518090341f9b841a431a8c7855693a8e6573a2ce45de75ed8"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/terms-baseline-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "lite": {
+          "observations": {
+            "group": "terms",
+            "before": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "after": {
+              "pre_accepted": false,
+              "source": null,
+              "record": null,
+              "current_version": "0.2.0",
+              "current_hash": "tos-2026-04-29-elv2-addendum-trademark-cla-cr2026"
+            },
+            "cases": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "size": "desktop",
+                "role": "region",
+                "initialFocus": true,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "size": "mobile",
+                "role": "region",
+                "initialFocus": true,
+                "disabledInitially": true,
+                "enabledAfterScroll": true,
+                "version": "0.2.0",
+                "atEnd": true,
+                "escapeDismissed": false,
+                "savedAcceptance": null
+              }
+            ],
+            "writes": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ],
+            "serverErrors": []
+          },
+          "log": {
+            "path": "inventory/evidence/terms-guideline/terms-lite-settled.log",
+            "sha256": "18ac47465663e6ca7edaef0aca4dd51ed2589763ba0c5c4ee30dccc453c7bb83"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/terms-lite-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      }
+    },
+    "guideline": {
+      "server": {
+        "baseline": {
+          "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+          "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+        },
+        "original_stores_used": false,
+        "editions": {
+          "baseline": {
+            "terminal": {
+              "url": "http://127.0.0.1:51434",
+              "edition": "baseline",
+              "wheels": {
+                "core": {
+                  "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+                  "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+                  "members": 948
+                },
+                "community": {
+                  "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+                  "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+                  "members": 432
+                }
+              },
+              "original_stores_used": false,
+              "board_id": "391a5f20-2684-4c70-89bb-073a77f70d47",
+              "board_name": "Stage creation fixture"
+            },
+            "storage": {
+              "boards": [
+                {
+                  "id": "5ca08a35-7e86-4d43-a727-28f254dc28ec",
+                  "name": "Guideline configuration fixture"
+                },
+                {
+                  "id": "7fa2a428-36b1-4e51-8f5b-e477f3f09e05",
+                  "name": "My Board"
+                },
+                {
+                  "id": "391a5f20-2684-4c70-89bb-073a77f70d47",
+                  "name": "Stage creation fixture"
+                }
+              ],
+              "domain_counts": {
+                "boards": 3,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
+              },
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/guideline-baseline-server.json",
+              "sha256": "2b0fe4ad2562da775e15edff599620fa8631d10b583172034dccd33f6ca0f643"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/guideline-baseline-navigation-after.json",
+              "sha256": "f85e67bd890ac857f2943aecb9743e355e2c43e676ad972565c10a2de8d5ee42"
+            }
+          },
+          "lite": {
+            "terminal": {
+              "url": "http://127.0.0.1:60645",
+              "edition": "lite",
+              "wheels": {
+                "lite": {
+                  "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+                  "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+                  "members": 1485
+                }
+              },
+              "original_stores_used": false,
+              "board_id": "899053b4-c8ce-445b-bca5-ac9ea7f5557f",
+              "board_name": "Stage creation fixture"
+            },
+            "storage": {
+              "boards": [
+                {
+                  "id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+                  "name": "Guideline configuration fixture"
+                },
+                {
+                  "id": "c3b94088-861d-4112-9fcc-10b79a515305",
+                  "name": "My Board"
+                },
+                {
+                  "id": "899053b4-c8ce-445b-bca5-ac9ea7f5557f",
+                  "name": "Stage creation fixture"
+                }
+              ],
+              "domain_counts": {
+                "boards": 3,
+                "stories": 0,
+                "specs": 0,
+                "cards": 0
+              },
+              "sqlite_quick_check": "ok"
+            },
+            "terminal_record": {
+              "path": "inventory/evidence/terms-guideline/guideline-lite-server.json",
+              "sha256": "3a5f8b0f29b61960e0a907ef6cc97e226df172a2548bb888a76862a38bed4e51"
+            },
+            "after": {
+              "path": "inventory/evidence/terms-guideline/guideline-lite-navigation-after.json",
+              "sha256": "6a77187f97fadb8828a78f0cb82d8584e652c215cf78d1df98493eb4e73d1fdb"
+            }
+          }
+        }
+      },
+      "browser": {
+        "baseline": {
+          "observations": {
+            "group": "guideline",
+            "cases": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "size": "desktop",
+                "passed": true,
+                "modal": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "closedByKeyboard": true
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "size": "mobile",
+                "passed": true,
+                "modal": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "closedByKeyboard": true
+              }
+            ],
+            "adoptedRowsUnchanged": true,
+            "adoptedBefore": [
+              {
+                "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                "guideline": {
+                  "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "5ca08a35-7e86-4d43-a727-28f254dc28ec",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:51.227034+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "9098f3ca-f6cd-4ded-b772-f32b5fd629a8",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:51.227034+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "334921d4-69d5-4a39-8036-126c28ee24e9",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
+            "adoptedAfter": [
+              {
+                "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                "guideline": {
+                  "id": "78ba9ac6-9a3d-4030-8a47-91f5abf98723",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "5ca08a35-7e86-4d43-a727-28f254dc28ec",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:51.227034+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "9098f3ca-f6cd-4ded-b772-f32b5fd629a8",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:51.227034+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "334921d4-69d5-4a39-8036-126c28ee24e9",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
+            "actions": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ],
+            "serverErrors": []
+          },
+          "log": {
+            "path": "inventory/evidence/terms-guideline/guideline-baseline-settled.log",
+            "sha256": "194380139793f12a132825a3dc8ca6d0b7fdf7ed88e8179e2d2206da8a30f0f5"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/guideline-baseline-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "lite": {
+          "observations": {
+            "group": "guideline",
+            "cases": [
+              {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "size": "desktop",
+                "passed": true,
+                "modal": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "closedByKeyboard": true
+              },
+              {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "size": "mobile",
+                "passed": true,
+                "modal": true,
+                "adopted": "v1.0.0",
+                "latest": "v1.0.0",
+                "noChanges": "This guideline is already configured\n\nThis exact revision, enforcement, confidence threshold, and metric overrides are active on the board.",
+                "previewVisible": false,
+                "previewAction": "Preview changes",
+                "applyDisabled": true,
+                "advisoryDisabled": true,
+                "closedByKeyboard": true
+              }
+            ],
+            "adoptedRowsUnchanged": true,
+            "adoptedBefore": [
+              {
+                "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                "guideline": {
+                  "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:50.279814+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "e051176d-f362-4c0e-be57-4613d07dd66a",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:50.279814+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "9d65c2a4-640f-4c85-9846-5ea41decdc75",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
+            "adoptedAfter": [
+              {
+                "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                "guideline": {
+                  "id": "dd7692b5-31d8-4b18-aa38-9a5fbbaa33f1",
+                  "title": "Delivery records",
+                  "content": "Keep the delivery records with the board.",
+                  "tags": [],
+                  "scope": "inline",
+                  "board_id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+                  "owner_id": "local-user",
+                  "created_at": "2026-11-29T02:50:50.279814+00:00",
+                  "version": 1,
+                  "semantic_version": "1.0.0",
+                  "revision_id": "e051176d-f362-4c0e-be57-4613d07dd66a",
+                  "revision_digest": "ac1d65890d103c0409c16ab2bb836190edbaf1cfc8fcb6b13e0b21ebc4490cc9",
+                  "updated_at": "2026-11-29T02:50:50.279814+00:00"
+                },
+                "priority": 0,
+                "scope": "inline",
+                "binding_id": "9d65c2a4-640f-4c85-9846-5ea41decdc75",
+                "binding_revision": 1,
+                "enforcement": "advisory",
+                "minimum_confidence": 70,
+                "metric_threshold_overrides": {},
+                "binding_state": "active",
+                "source_kind": "native"
+              }
+            ],
+            "actions": [
+              "POST /api/v1/boards/{id}/runtime/activate"
+            ],
+            "serverErrors": []
+          },
+          "log": {
+            "path": "inventory/evidence/terms-guideline/guideline-lite-settled.log",
+            "sha256": "b93a5abc0249dd90373596aee4d7172cd3a414631decda75250350843f6fbd52"
+          },
+          "terminal": {
+            "path": "inventory/evidence/terms-guideline/guideline-lite-settled.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      }
+    }
+  },
+  "pairs": {
+    "desktop-terms-initial": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-initial.png",
+        "sha256": "df8b9fd32be13b6c0a86289cf0f7e9641cec308d66db457d04475a8d589cb243",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-initial.png",
+        "sha256": "e01060ff9de65c6ee112781b74b36c1a56d04b29dcdc947e71938d2ad244c60a",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 5720,
+      "bounds_xyxy": [
+        338,
+        124,
+        1102,
+        792
+      ]
+    },
+    "desktop-terms-end": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-terms-end.png",
+        "sha256": "20982faa964be6d32f5a962f810e17e7ae279f4ea1cc11f228cab7c5dfad33fa",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-terms-end.png",
+        "sha256": "c0f1001e21eb0e11a92bd500ba5901187b6f39da5fff272b531043f53a276475",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 5720,
+      "bounds_xyxy": [
+        338,
+        124,
+        1102,
+        792
+      ]
+    },
+    "desktop-guideline-configuration": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/desktop-guideline-configuration.png",
+        "sha256": "9b77544fe8b150287fdbea6d66cd6e721f0500a6347af6492f8a86077a7f1dad",
+        "size": [
+          1152,
+          846
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/desktop-guideline-configuration.png",
+        "sha256": "81f62552b25a1efd71cc9ecb0cd4fdf8851e1fb350a634686f59ea4f63d30133",
+        "size": [
+          1152,
+          846
+        ]
+      },
+      "changed_pixels": 10456,
+      "bounds_xyxy": [
+        25,
+        31,
+        1110,
+        732
+      ]
+    },
+    "mobile-terms-initial": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-initial.png",
+        "sha256": "9427622ec1f7eee810f36bbfa1fe945e20262edc9316dfdea8891ac2b56e37ab",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-initial.png",
+        "sha256": "2b3e538ec7ed87a2cc4b6de5d4f475bea976cf9aa336c80a6551efead22554fc",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 9551,
+      "bounds_xyxy": [
+        18,
+        137,
+        384,
+        838
+      ]
+    },
+    "mobile-terms-end": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-terms-end.png",
+        "sha256": "17f60c7a273b7a976a3720b8a58f112d55495d35eb3056857a27d917ac9c4e37",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-terms-end.png",
+        "sha256": "53d5ec80d73198ac346dc3057c7b036ce470d1063a1aa0b20f381ee143113ad3",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 3736,
+      "bounds_xyxy": [
+        18,
+        137,
+        372,
+        719
+      ]
+    },
+    "mobile-guideline-configuration": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+      "baseline": {
+        "path": "output/playwright/r5-terms-guideline-configuration/baseline/mobile-guideline-configuration.png",
+        "sha256": "c6fb22e16a40100e0bdd5bbd4b78127d38f737f43ec71c929c6c75a448f5da91",
+        "size": [
+          358,
+          794
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-terms-guideline-configuration/lite/mobile-guideline-configuration.png",
+        "sha256": "3e330a52d20f66d49641569f1ff964fd0585441f1fc3d68184d9c89aba7dea61",
+        "size": [
+          358,
+          794
+        ]
+      },
+      "changed_pixels": 16484,
+      "bounds_xyxy": [
+        25,
+        580,
+        333,
+        692
+      ]
+    }
+  },
+  "comparison": "Full viewport RGB for first-access Terms. Compare the dialog crop for Guideline configuration.",
+  "runner": "scripts/replay_lite_terms_guideline.js",
+  "keyboard_impact": {
+    "scope": "Native browser keyboard adoption of a context-only Guideline on fresh disposable desktop and mobile Boards.",
+    "decision": "UNDECIDED_BLOCKING",
+    "finding": "Both installed editions focus Close on entry, then leave focus on the document body while the automatic impact preview is generated. One Tab returns focus to the dialog. Escape restores the existing launcher in Lite. In the tagged edition, reaching the launcher takes seven mobile or eleven desktop Tab presses.",
+    "proposed_change": "Keep keyboard focus inside the dialog while its real preview is pending and after the preview settles.",
+    "fixture_runner": {
+      "path": "inventory/evidence/guideline-impact-keyboard/fixture.py",
+      "sha256": "07df9874ba08ada4a1b6b9488528446613f1653811339c5c8a5c956b8e1bda45"
+    },
+    "editions": {
+      "tagged": {
+        "artifacts": {
+          "browser.js": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/browser.js",
+            "sha256": "f352589f12e193890aaf3836192136d8d779d686c243226625799da0b80369cc"
+          },
+          "browser.log": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/browser.log",
+            "sha256": "4a9a7b3916e90331c7d1a97577bc04a0cd77d411c5443cb7cf16eee8f8c70340"
+          },
+          "browser.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/browser.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "observed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/observed.json",
+            "sha256": "a951ec9e16ab69ed1971c8837faabc0919ba29916f9458e6591143b111a7070d"
+          },
+          "installed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/installed.json",
+            "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+          },
+          "server.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/tagged/server.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "screenshots": {
+          "desktop": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/baseline/impact-desktop.png",
+            "sha256": "4287bc673f0d0c16c0132da0b966b4b5c7b2263ec4fb12328bcb6675124d9d19"
+          },
+          "mobile": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/baseline/impact-mobile.png",
+            "sha256": "1b977a45f5da36c6ca672c45c02d23a14d14c55cecd7616677c843c4e821b407"
+          }
+        }
+      },
+      "lite": {
+        "artifacts": {
+          "browser.js": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/browser.js",
+            "sha256": "94748ae0e4fc35d490010cff0030fd20bdd4800f54f88370418f737908d881cf"
+          },
+          "browser.log": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/browser.log",
+            "sha256": "9813b197643379c599c119439ecf8a70db28f25fa3b90f81c6e1cca1255bd97c"
+          },
+          "browser.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/browser.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          },
+          "observed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/observed.json",
+            "sha256": "65580e4d159e8facddf888bd5f1fc2cf26b16db1cb455e0f4cfc7f72065343da"
+          },
+          "installed.json": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/installed.json",
+            "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+          },
+          "server.exit": {
+            "path": "inventory/evidence/guideline-impact-keyboard/lite/server.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "screenshots": {
+          "desktop": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/lite/impact-desktop.png",
+            "sha256": "c11255d434dbabcb8f5ca8529bf0665d44a77aba6d56e682db28bc812d70c59c"
+          },
+          "mobile": {
+            "path": "output/playwright/r5-guideline-impact-keyboard/lite/impact-mobile.png",
+            "sha256": "431a15f433cb531c56d56d9cc79cd5da688a5f61b77c81ceec77448c183af2e0"
+          }
+        }
+      }
+    }
+  }
+}

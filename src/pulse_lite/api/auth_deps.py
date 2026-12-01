@@ -34,6 +34,8 @@ _CODE_ATTESTATION_PERMISSIONS = (
     "code_traceability.evidence.submit",
     "code_traceability.evidence.supersede",
     "code_traceability.spec_link.create",
+    "code_traceability.target.resolution_submit",
+    "code_traceability.target.execution_submit",
 )
 
 
@@ -110,7 +112,7 @@ async def require_code_traceability_principal(
     local_principal: Principal = Depends(require_principal),
     credentials: HTTPAuthorizationCredentials | None = Depends(security),
 ) -> Principal:
-    """Accept agent keys on the REST destinations for optional Code Evidence."""
+    """Accept agent keys on the REST destinations for optional attestations."""
     if "authorization" not in request.headers:
         return local_principal
     principal = await require_agent_principal(request, credentials)

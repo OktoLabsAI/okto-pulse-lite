@@ -1,0 +1,275 @@
+{
+  "scope": "Installed REST planning verdict for Requirement Lint on two Boards, across a new Spec edition and two restarts. The tag uses Approved and Lite uses Review for submission. All fixture writes used the public REST API.",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "original_stores_used": false,
+  "gate_ids": [
+    "board_setting:require_spec_validation",
+    "gate_contract:spec_planning_requirement_lint"
+  ],
+  "outcomes": {
+    "missing": {
+      "decision": [
+        "blocked",
+        "blocking",
+        "failed",
+        [
+          "requirement_lint_required"
+        ]
+      ],
+      "edition": 1,
+      "receipt_selected": false
+    },
+    "disabled": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 1,
+      "receipt_selected": false
+    },
+    "findings_accepted": {
+      "decision": [
+        "ready",
+        "blocking",
+        "accepted",
+        []
+      ],
+      "edition": 1,
+      "receipt_selected": true
+    },
+    "current_after_restart": {
+      "decision": [
+        "ready",
+        "blocking",
+        "accepted",
+        []
+      ],
+      "edition": 1,
+      "receipt_selected": true
+    },
+    "old_edition_missing": {
+      "decision": [
+        "blocked",
+        "blocking",
+        "failed",
+        [
+          "requirement_lint_required"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "override_off": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "off_after_restart": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "restored_requires_current": {
+      "decision": [
+        "blocked",
+        "blocking",
+        "failed",
+        [
+          "requirement_lint_required"
+        ]
+      ],
+      "edition": 2,
+      "receipt_selected": false
+    },
+    "new_edition_accepted": {
+      "decision": [
+        "ready",
+        "blocking",
+        "accepted",
+        []
+      ],
+      "edition": 2,
+      "receipt_selected": true
+    },
+    "control_still_off": {
+      "decision": [
+        "ready",
+        "off",
+        "off",
+        [
+          "spec_validation_disabled_by_board_policy"
+        ]
+      ],
+      "edition": 1,
+      "receipt_selected": false
+    }
+  },
+  "off_reason_codes": {
+    "tagged": [],
+    "lite": [
+      "spec_validation_disabled_by_board_policy"
+    ]
+  },
+  "submission_states": {
+    "tagged": "approved",
+    "lite": "review"
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/replay.py",
+      "sha256": "95fc1348176ba67850c028da161422aa27a3d545a99d2e17dbe8bed5d544c37a"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/replay-lite-tested.py",
+      "sha256": "ec8fae6207e7527902846478ed0f4e87c103419a72eef9dc2a543e51beefd55d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/tagged-approved/observed.json",
+        "sha256": "d3ae4669dcc40ad22c00fc87db8923e2c20927e919c6ca27bc064f6349a01f09"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/tagged-approved/http.json",
+        "sha256": "e07c52de12f38e7a356be8ce98cc2156ac92640afa756662a0f6d7be27742206"
+      },
+      "process_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/tagged-approved/serve-1.log",
+          "sha256": "fcdec9bb76f8497921e633e693059adb2e4dd8db9ccf9b1a93ae251a6c6b5f2f"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/tagged-approved/serve-2.log",
+          "sha256": "bbd530266e2ecd3521f14286abb87f11d2122e51a88503fcf1bb288a6cfb5e5e"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/tagged-approved/serve-3.log",
+          "sha256": "584d6d063cb406c259f574af13598d6624ca0a2b82e7a4cd832e4cda82a1710a"
+        }
+      ]
+    },
+    "lite": {
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/lite/observed.json",
+        "sha256": "a220b61ae9684606b540d1166e1b725ccedc54921c88439338a39846fa1cec5d"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/lite/http.json",
+        "sha256": "fdedaa0d4c9aafc8aaae1eb15f90d7c7eb1eb9f67110113f546f812d9b39d262"
+      },
+      "process_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/lite/serve-1.log",
+          "sha256": "2f609bb7b8dce31fc0e4424d0c52b95c7b32f604f8481d4865fc94ce5548130c"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/lite/serve-2.log",
+          "sha256": "8546208f245058df5de15f2585061b0410703e9ee7e267983c5828617603f5b4"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/lite/serve-3.log",
+          "sha256": "d9a6bf7890c217f3bf1d9d048db2c76a1c934a2d8aa5f588f98ec2a94e6fd13f"
+        }
+      ]
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "scripts/replay_lite_requirement_lint.py",
+        "sha256": "ababb1c7b461f670cb8b1d1147b65faa7bcf2e6d0ed7ec641eaf3ce13b553357"
+      }
+    ],
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/restart/tagged/observed.json",
+          "sha256": "b4540ead486871a26d19f133cac7094debadd2c5f898084765ce3639309d8373"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/restart/tagged/http.json",
+          "sha256": "9d2ef82daf109224729046cb77df266972e16a31bcc2e5dba9211934079fd597"
+        },
+        "process_logs": [
+          {
+            "path": "inventory/evidence/requirement-lint/restart/tagged/serve-1.log",
+            "sha256": "2de44780dfd0303a14b1d30e510c71c58c4bc9ed22dd16c757230e5f791a6de5"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/tagged/serve-2.log",
+            "sha256": "f8f2435917bad3d53dbbbe01e94c710c3709c9a828bb9cd66ebe0b7000151ba3"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/tagged/serve-3.log",
+            "sha256": "c66bb7c20720c83b66a224dc8bf465f04669c151dece779ca32b9c94d8f13c31"
+          }
+        ]
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/restart/lite/observed.json",
+          "sha256": "cc835c6b10863cd5ee0de59ec7eb730026475f923936e68207de6812fb088def"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/restart/lite/http.json",
+          "sha256": "423a3a98948ad2c826c99eaba7a6fcdbd5ad87d390c4a0b274f51710b5ef72b2"
+        },
+        "process_logs": [
+          {
+            "path": "inventory/evidence/requirement-lint/restart/lite/serve-1.log",
+            "sha256": "d01a42f83abedecb1b1336f66d96b26cd2e3937bd324fd040ac404eb9aea06fd"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/lite/serve-2.log",
+            "sha256": "a82781cac10ea90805f3c95c86494fa7acfe99a012a7bd5bbc6450b7b699b7bd"
+          },
+          {
+            "path": "inventory/evidence/requirement-lint/restart/lite/serve-3.log",
+            "sha256": "c8aaff37dccf91342982db75bba8de95fbad999e941cadab35ab71a9d2dd6ea5"
+          }
+        ]
+      }
+    }
+  }
+}

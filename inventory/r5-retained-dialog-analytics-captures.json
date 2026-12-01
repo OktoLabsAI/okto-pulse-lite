@@ -1,0 +1,1194 @@
+{
+  "scope": "Installed dialog captures and native Board Analytics routes, with desktop and mobile viewports.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "server": {
+    "baseline": {
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    },
+    "original_stores_used": false,
+    "editions": {
+      "baseline": {
+        "terminal": {
+          "url": "http://127.0.0.1:52333",
+          "edition": "baseline",
+          "board_id": "2ced8961-a94a-4022-8bea-373866651fe4",
+          "board_name": "Stage creation fixture",
+          "wheels": {
+            "core": {
+              "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+              "members": 948
+            },
+            "community": {
+              "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+              "members": 432
+            }
+          },
+          "original_stores_used": false
+        },
+        "terminal_record": {
+          "path": "inventory/evidence/dialog-analytics/baseline-server.json",
+          "sha256": "25e3090571ba3388561d998a6fca7a90b5df0bd66ef535262a7da7fb3fa7e2e1"
+        },
+        "before": {
+          "path": "inventory/evidence/dialog-analytics/baseline-navigation-before.json",
+          "sha256": "441afaa3965241fd32a5611deff903ab015e617286ac99a10a380f9cd587c293"
+        },
+        "after": {
+          "path": "inventory/evidence/dialog-analytics/baseline-navigation-after.json",
+          "sha256": "4f0b5c68890b1dd21cba671b8080cd2772376d2039dba451811ec9dfe003a01d"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "ad568a4a-519c-419c-b446-d6d6e9cb251c",
+              "name": "My Board"
+            },
+            {
+              "id": "2ced8961-a94a-4022-8bea-373866651fe4",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "sqlite_quick_check": "ok"
+        }
+      },
+      "lite": {
+        "terminal": {
+          "url": "http://127.0.0.1:52203",
+          "edition": "lite",
+          "board_id": "ac6974e0-4fce-4326-8739-d4af51881844",
+          "board_name": "Stage creation fixture",
+          "wheels": {
+            "lite": {
+              "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+              "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+              "members": 1485
+            }
+          },
+          "original_stores_used": false
+        },
+        "terminal_record": {
+          "path": "inventory/evidence/dialog-analytics/lite-server.json",
+          "sha256": "730099ad4c08b3a1be30ff501d472b9e9bfdca4fe50e55c63c13067a84f92bc6"
+        },
+        "before": {
+          "path": "inventory/evidence/dialog-analytics/lite-navigation-before.json",
+          "sha256": "59d36de43d28654611f4e4c1ee7c9585a983330b91834cb8ab324a938f23c14e"
+        },
+        "after": {
+          "path": "inventory/evidence/dialog-analytics/lite-navigation-after.json",
+          "sha256": "83a45eda6306609399e9532b8394eab66bd078b56e3f4f7d78259f09929db227"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "b4de9c79-fef0-4b14-88e8-f38432c1a8d2",
+              "name": "My Board"
+            },
+            {
+              "id": "ac6974e0-4fce-4326-8739-d4af51881844",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "sqlite_quick_check": "ok"
+        }
+      }
+    }
+  },
+  "browser": {
+    "baseline": {
+      "log": {
+        "path": "inventory/evidence/dialog-analytics/baseline-dialog-replay.log",
+        "sha256": "54655483a89d4c49d825742b086cb0bcd09aace1b4c0f074de332eb482f6168d"
+      },
+      "exit": {
+        "path": "inventory/evidence/dialog-analytics/baseline-dialog-replay.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "observations": {
+        "cases": [
+          {
+            "label": "desktop-onboarding",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Welcome to Okto Pulse"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal"
+          },
+          {
+            "label": "desktop-create-board",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "New Board"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal",
+            "submitted": false,
+            "fields": {
+              "name": "Replay Board",
+              "description": "Disposable fixture."
+            }
+          },
+          {
+            "label": "desktop-canonical-coverage",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Coverage & Traceability",
+              "Canonical Coverage & Traceability",
+              "Per-Spec Code Evidence Matrix"
+            ],
+            "path": "/analytics/boards/{id}/canonical-coverage",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-delivery-intelligence",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Delivery Intelligence"
+            ],
+            "path": "/analytics/boards/{id}/delivery-intelligence",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-flow-health",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Flow Health & Governed Rework",
+              "Flow Health",
+              "Blockers & remediation",
+              "Rejected episode recovery",
+              "Dependency flow",
+              "Execution Reports",
+              "Defect flow",
+              "Governed subjects"
+            ],
+            "path": "/analytics/boards/{id}/flow-health",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-kg-effectiveness",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "KG Health & Cognitive Effectiveness",
+              "Board KG Analytics",
+              "Operational domains",
+              "Cognitive inventory",
+              "Provenance mix",
+              "Health components",
+              "Discovery",
+              "Graph",
+              "Diagnostics & next steps",
+              "Health:Graph"
+            ],
+            "path": "/analytics/boards/{id}/kg-effectiveness",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-bug-clusters",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Bug clusters"
+            ],
+            "path": "/analytics/boards/{id}/bug-clusters",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-onboarding",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Welcome to Okto Pulse"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal"
+          },
+          {
+            "label": "mobile-create-board",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "New Board"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal",
+            "submitted": false,
+            "fields": {
+              "name": "Replay Board",
+              "description": "Disposable fixture."
+            }
+          },
+          {
+            "label": "mobile-canonical-coverage",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Coverage & Traceability",
+              "Canonical Coverage & Traceability",
+              "Per-Spec Code Evidence Matrix"
+            ],
+            "path": "/analytics/boards/{id}/canonical-coverage",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-delivery-intelligence",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Delivery Intelligence"
+            ],
+            "path": "/analytics/boards/{id}/delivery-intelligence",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-flow-health",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Flow Health & Governed Rework",
+              "Flow Health",
+              "Blockers & remediation",
+              "Rejected episode recovery",
+              "Dependency flow",
+              "Execution Reports",
+              "Defect flow",
+              "Governed subjects"
+            ],
+            "path": "/analytics/boards/{id}/flow-health",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-kg-effectiveness",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "KG Health & Cognitive Effectiveness",
+              "Board KG Analytics",
+              "Operational domains",
+              "Cognitive inventory",
+              "Provenance mix",
+              "Health components",
+              "Discovery",
+              "Graph",
+              "Diagnostics & next steps",
+              "Health:Graph"
+            ],
+            "path": "/analytics/boards/{id}/kg-effectiveness",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-bug-clusters",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Bug clusters"
+            ],
+            "path": "/analytics/boards/{id}/bug-clusters",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          }
+        ],
+        "writes": [],
+        "server_errors": [],
+        "activation_errors": []
+      }
+    },
+    "lite": {
+      "log": {
+        "path": "inventory/evidence/dialog-analytics/lite-dialog-replay.log",
+        "sha256": "d42caad0042b48674b4edccfcccd42bbd6371e314d05ad7a8b197c74a054b7bf"
+      },
+      "exit": {
+        "path": "inventory/evidence/dialog-analytics/lite-dialog-replay.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "observations": {
+        "cases": [
+          {
+            "label": "desktop-onboarding",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Welcome to Okto Pulse"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal"
+          },
+          {
+            "label": "desktop-create-board",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "New Board"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal",
+            "submitted": false,
+            "fields": {
+              "name": "Replay Board",
+              "description": "Disposable fixture."
+            }
+          },
+          {
+            "label": "desktop-canonical-coverage",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Coverage & Traceability",
+              "Canonical Coverage & Traceability",
+              "Per-Spec Code Evidence Matrix"
+            ],
+            "path": "/analytics/boards/{id}/canonical-coverage",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-delivery-intelligence",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Delivery Intelligence"
+            ],
+            "path": "/analytics/boards/{id}/delivery-intelligence",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-flow-health",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Flow Health & Governed Rework",
+              "Flow Health",
+              "Blockers & remediation",
+              "Rejected episode recovery",
+              "Dependency flow",
+              "Execution Reports",
+              "Defect flow",
+              "Governed subjects"
+            ],
+            "path": "/analytics/boards/{id}/flow-health",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-kg-effectiveness",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "KG Health & Cognitive Effectiveness",
+              "Board KG Analytics",
+              "Operational domains",
+              "Cognitive inventory",
+              "Provenance mix",
+              "Health components",
+              "Discovery",
+              "Graph",
+              "Diagnostics & next steps",
+              "Health:Graph",
+              "Active Queue"
+            ],
+            "path": "/analytics/boards/{id}/kg-effectiveness",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "desktop-bug-clusters",
+            "viewport": [
+              1440,
+              900
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Bug clusters"
+            ],
+            "path": "/analytics/boards/{id}/bug-clusters",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-onboarding",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Welcome to Okto Pulse"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal"
+          },
+          {
+            "label": "mobile-create-board",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "New Board"
+            ],
+            "path": "/",
+            "document_status": 200,
+            "stage": "modal",
+            "submitted": false,
+            "fields": {
+              "name": "Replay Board",
+              "description": "Disposable fixture."
+            }
+          },
+          {
+            "label": "mobile-canonical-coverage",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Coverage & Traceability",
+              "Canonical Coverage & Traceability",
+              "Per-Spec Code Evidence Matrix"
+            ],
+            "path": "/analytics/boards/{id}/canonical-coverage",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-delivery-intelligence",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Delivery Intelligence"
+            ],
+            "path": "/analytics/boards/{id}/delivery-intelligence",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-flow-health",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Flow Health & Governed Rework",
+              "Flow Health",
+              "Blockers & remediation",
+              "Rejected episode recovery",
+              "Dependency flow",
+              "Execution Reports",
+              "Defect flow",
+              "Governed subjects"
+            ],
+            "path": "/analytics/boards/{id}/flow-health",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-kg-effectiveness",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "KG Health & Cognitive Effectiveness",
+              "Board KG Analytics",
+              "Operational domains",
+              "Cognitive inventory",
+              "Provenance mix",
+              "Health components",
+              "Discovery",
+              "Graph",
+              "Diagnostics & next steps",
+              "Health:Graph",
+              "Active Queue"
+            ],
+            "path": "/analytics/boards/{id}/kg-effectiveness",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          },
+          {
+            "label": "mobile-bug-clusters",
+            "viewport": [
+              390,
+              844
+            ],
+            "theme": "light",
+            "passed": true,
+            "headings": [
+              "Boards",
+              "My Boards",
+              "Stories",
+              "Analytics",
+              "Bug clusters"
+            ],
+            "path": "/analytics/boards/{id}/bug-clusters",
+            "document_status": 200,
+            "stage": "page",
+            "board": "My Board",
+            "alerts": []
+          }
+        ],
+        "writes": [],
+        "server_errors": [],
+        "activation_errors": []
+      }
+    }
+  },
+  "pairs": {
+    "desktop-bug-clusters": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/BugClustersView.tsx#BugClustersView:BugClustersView:19",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-bug-clusters.png",
+        "sha256": "06ecf42e5532daf9c4cc8b69f77b43aa9ec92a1df2d07e9506586f939e962983",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-bug-clusters.png",
+        "sha256": "06ecf42e5532daf9c4cc8b69f77b43aa9ec92a1df2d07e9506586f939e962983",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "desktop-canonical-coverage": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullView:CanonicalCoverageFullView:18",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-canonical-coverage.png",
+        "sha256": "7f7304c3d875286c2afa06bf7253efa029007aaf4f4f686dcfda7c26f4f2c5f6",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-canonical-coverage.png",
+        "sha256": "7f7304c3d875286c2afa06bf7253efa029007aaf4f4f686dcfda7c26f4f2c5f6",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "desktop-create-board": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png",
+        "sha256": "e8891cfce856336f40a449e65786699390ae4b6343d2171758657587a1f66506",
+        "size": [
+          896,
+          810
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-create-board.png",
+        "sha256": "e8891cfce856336f40a449e65786699390ae4b6343d2171758657587a1f66506",
+        "size": [
+          896,
+          810
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "desktop-delivery-intelligence": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx#DeliveryIntelligenceFullView:DeliveryIntelligenceFullView:78",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-delivery-intelligence.png",
+        "sha256": "edf2fab86174f177e577a8b17c6c0a13f899913209467409783ffa344f72c58f",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-delivery-intelligence.png",
+        "sha256": "edf2fab86174f177e577a8b17c6c0a13f899913209467409783ffa344f72c58f",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "desktop-flow-health": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#FlowHealthFullView:FlowHealthFullView:37",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-flow-health.png",
+        "sha256": "418807593794d54a9fda7eb2a7ba483ec7de9714d759366c5a734c00a64f25c9",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-flow-health.png",
+        "sha256": "6dbbf2e08f5e3a953dd92cb3c64ade409ecef7e44c693be9cd508bff6115be18",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 1958,
+      "bounds_xyxy": [
+        374,
+        329,
+        804,
+        338
+      ]
+    },
+    "desktop-kg-effectiveness": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/KgEffectivenessFullView.tsx#KgEffectivenessFullView:KgEffectivenessFullView:98",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-kg-effectiveness.png",
+        "sha256": "f16fe292c0f247c86972f58a5c0267ab63d05ab658dd023c480215b586419088",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-kg-effectiveness.png",
+        "sha256": "87b9aa498baad591c5280d702ae8e3a778d20d4249c144bbeb130d2044c7ace0",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 173690,
+      "bounds_xyxy": [
+        57,
+        473,
+        1383,
+        900
+      ]
+    },
+    "desktop-onboarding": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
+        "sha256": "1a56c18f629c36eccf889048b731ead56d7dbbc151473b6a34452d56c7b9b3eb",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/desktop-onboarding.png",
+        "sha256": "1a56c18f629c36eccf889048b731ead56d7dbbc151473b6a34452d56c7b9b3eb",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-bug-clusters": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/BugClustersView.tsx#BugClustersView:BugClustersView:19",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-bug-clusters.png",
+        "sha256": "86b054d537b3afe6075cc4c0f3c29a12297c7a4190384dcb22ac034f7a758618",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-bug-clusters.png",
+        "sha256": "86b054d537b3afe6075cc4c0f3c29a12297c7a4190384dcb22ac034f7a758618",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-canonical-coverage": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullView:CanonicalCoverageFullView:18",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-canonical-coverage.png",
+        "sha256": "80e2060e20131d4e442462cc66e21fccfc7e5e40716739e3b6681497effaab14",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-canonical-coverage.png",
+        "sha256": "80e2060e20131d4e442462cc66e21fccfc7e5e40716739e3b6681497effaab14",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-create-board": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-create-board.png",
+        "sha256": "3719817a697ac8b009b864682add0a4646de3e86a2f0719ec42e4d1f1090de42",
+        "size": [
+          390,
+          760
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-create-board.png",
+        "sha256": "3719817a697ac8b009b864682add0a4646de3e86a2f0719ec42e4d1f1090de42",
+        "size": [
+          390,
+          760
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-delivery-intelligence": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx#DeliveryIntelligenceFullView:DeliveryIntelligenceFullView:78",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-delivery-intelligence.png",
+        "sha256": "e073aef34f276c17255790c27fa2a899c71593f9e5903a4fdfa0a0fb68c5b372",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-delivery-intelligence.png",
+        "sha256": "e073aef34f276c17255790c27fa2a899c71593f9e5903a4fdfa0a0fb68c5b372",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-flow-health": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#FlowHealthFullView:FlowHealthFullView:37",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-flow-health.png",
+        "sha256": "c5577cfa948d3d31f04fbd94d55ce08c7dcfb832c5b9068c5656c048431d6e01",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-flow-health.png",
+        "sha256": "d99a2890b3ae5854b2c5f61d264918b9a3238e3536070a6dd4a0aa95de5de31a",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 89533,
+      "bounds_xyxy": [
+        32,
+        115,
+        390,
+        844
+      ]
+    },
+    "mobile-kg-effectiveness": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/analytics/KgEffectivenessFullView.tsx#KgEffectivenessFullView:KgEffectivenessFullView:98",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-kg-effectiveness.png",
+        "sha256": "c9fc0c3d29d1c6a3065da6163cadd9d26b6e9ec06d1a3e6c33b3035c6b41e224",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-kg-effectiveness.png",
+        "sha256": "c9fc0c3d29d1c6a3065da6163cadd9d26b6e9ec06d1a3e6c33b3035c6b41e224",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-onboarding": {
+      "viewport": [
+        390,
+        844
+      ],
+      "declaration": "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75",
+      "baseline": {
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png",
+        "sha256": "1e474966ff5aa7d0e7b07535ad8dc4e700235385b5c2089e073b15fd56865156",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-retained-dialog-analytics/lite/mobile-onboarding.png",
+        "sha256": "cda293897166a8573c5ba7afec4b83a6b82b8ca22e96f6d087f7a5be0a01f4bc",
+        "size": [
+          390,
+          844
+        ]
+      },
+      "changed_pixels": 5901,
+      "bounds_xyxy": [
+        11,
+        135,
+        194,
+        207
+      ]
+    }
+  },
+  "archives": {
+    "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25": {
+      "source": "tagged_graph_help",
+      "path": "output/playwright/r5-root-frontend/tag/graph-help.png",
+      "sha256_pointer": "/captures/output~1playwright~1r5-root-frontend~1tag~1graph-help.png"
+    },
+    "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#NodeDetailPanel:NodeDetailPanel:42": {
+      "source": "sigma_interactions",
+      "path": "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png",
+      "path_pointer": "/screenshots/tag/1/path",
+      "sha256_pointer": "/screenshots/tag/1/sha256"
+    }
+  },
+  "fixture": {
+    "original_stores_used": false,
+    "theme": "light",
+    "analytics_board": "My Board",
+    "analytics_period": [
+      "2026-10-30",
+      "2026-11-29"
+    ],
+    "form_fields": {
+      "name": "Replay Board",
+      "description": "Disposable fixture."
+    },
+    "create_board": "Both runs entered the same values and cancelled the form."
+  },
+  "comparison": "Full viewport RGB comparisons for Analytics and Onboarding. Create Board uses the dialog crop.",
+  "visual_observations": {
+    "desktop-flow-health": "Update timestamp and board-specific policy identifier differ.",
+    "mobile-flow-health": "The approved Lite layout wraps the period controls. Update timestamp and board-specific policy identifier differ.",
+    "desktop-kg-effectiveness": "Graph diagnostics and update timestamps differ. Community displays an extra graph-status line in the viewport.",
+    "kg-effectiveness-headings": "Both Lite viewports include Active Queue among their DOM headings. Community does not display it in these runs.",
+    "mobile-onboarding": "Differences are confined to the blurred Board list behind the overlay and adjacent top edge."
+  },
+  "runner": "scripts/replay_lite_dialog_analytics.js"
+}

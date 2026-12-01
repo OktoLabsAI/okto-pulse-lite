@@ -1,0 +1,154 @@
+{
+  "reference": {
+    "source": "inventory/r5-stage-creation-visual-pair.json",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "runner": "scripts/rebuild_lite_historical_wheels.py",
+  "rebuilds": {
+    "threshold": {
+      "role": "threshold",
+      "commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+      "path": "dist/historical/43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7",
+      "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "python": "3.14.3",
+      "zlib": "1.3.1.zlib-ng"
+    },
+    "lineage": {
+      "role": "lineage",
+      "commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+      "path": "dist/historical/7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
+      "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "python": "3.14.3",
+      "zlib": "1.3.1.zlib-ng"
+    }
+  },
+  "matching_nonfrontend_members": 1409,
+  "analytics_rebuild": {
+    "role": "analytics",
+    "commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "path": "dist/historical/20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "stage_rebuild": {
+    "role": "stage",
+    "commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+    "path": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "kg_health_rebuild": {
+    "role": "kg-health",
+    "commit": "9956f6bb14c426def24e027c029d289bed638d3d",
+    "path": "dist/historical/23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "story_intake_rebuild": {
+    "role": "story-intake",
+    "commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+    "path": "dist/historical/f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "preset_manifest_rebuild": {
+    "role": "preset-manifest",
+    "commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+    "path": "dist/historical/346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "cold_board_delete_rebuild": {
+    "role": "cold-board-delete",
+    "commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+    "path": "dist/historical/5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "execution_credential_rebuild": {
+    "role": "execution-credential",
+    "commit": "716931378abcee46b45a37ef8be06f86884f6626",
+    "path": "dist/historical/7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+    "reference_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+    "python": "3.13.1",
+    "zlib": "1.3.1"
+  },
+  "target_receipt_previous_rebuild": {
+    "role": "target-receipt-previous",
+    "commit": "c46c9df3086b5c56a693f43a82490befa95a14ad",
+    "path": "dist/historical/321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "321ad3c3376ee187b2636225d5d957ca32e12f9d123dd75de4167b541fd1973a",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "target_receipt_rebuild": {
+    "role": "target-receipt",
+    "commit": "3cc980a35df7ba2af88eaadbd808ef5f509aeb0d",
+    "path": "dist/historical/80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "80cee4364b16180491e1d153c938261cece442b8613ca825680145b1857b1d7a",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "startup_keyboard_rebuild": {
+    "role": "startup-keyboard",
+    "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "path": "dist/historical/0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "stage_creation_keyboard_rebuild": {
+    "role": "stage-creation-keyboard",
+    "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+    "path": "dist/historical/09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "code_evidence_remediation_rebuild": {
+    "role": "code-evidence-remediation",
+    "commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+    "path": "dist/historical/47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "guide_clipboard_rebuild": {
+    "role": "guide-clipboard",
+    "commit": "036fbe8e936a41bacc31d7bfd2ed8278bb5d69d8",
+    "path": "dist/historical/b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "lineage_wheel_qualification_rebuild": {
+    "role": "lineage-wheel-qualification",
+    "commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+    "path": "dist/historical/72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b",
+    "reference_sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+    "python": "3.14.3",
+    "zlib": "1.3.1.zlib-ng"
+  }
+}

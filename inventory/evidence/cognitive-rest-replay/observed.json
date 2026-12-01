@@ -1,0 +1,310 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_operational_rest_access_hardening.py",
+    "test_af29_s3r_rebuild_audit_artifact_adapter.py",
+    "test_cognitive_closeout_source_observation.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-candidate-command]": [
+      {
+        "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_candidate_commands",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-badges]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_badges",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-candidates]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_candidates",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-clear]": [
+      {
+        "operation": "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-effectiveness]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-effectiveness/inventory",
+        "status": 404,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-items]": [
+      {
+        "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-metrics]": [
+      {
+        "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-pending]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_pending",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cognitive-skip]": [
+      {
+        "operation": "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-cypher]": [
+      {
+        "operation": "POST:/api/v1/kg/boards/{board_id}/cypher",
+        "status": 404,
+        "module": "pulse_lite.api.kg_routes",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-delete-board-kg]": [
+      {
+        "operation": "DELETE:/api/v1/kg/boards/{board_id}/kg",
+        "status": 404,
+        "module": "pulse_lite.api.kg_routes",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-kg-health-readiness]": [
+      {
+        "operation": "GET:/api/v1/kg/health-readiness",
+        "status": 404,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[foreign-kg-health]": [
+      {
+        "operation": "GET:/api/v1/kg/health",
+        "status": 404,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-candidate-command]": [
+      {
+        "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_candidate_commands",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-badges]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_badges",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-candidates]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_candidates",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-clear]": [
+      {
+        "operation": "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-effectiveness]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-effectiveness/inventory",
+        "status": 404,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-items]": [
+      {
+        "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-metrics]": [
+      {
+        "operation": "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-pending]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_pending",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cognitive-skip]": [
+      {
+        "operation": "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-cypher]": [
+      {
+        "operation": "POST:/api/v1/kg/boards/{board_id}/cypher",
+        "status": 404,
+        "module": "pulse_lite.api.kg_routes",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-delete-board-kg]": [
+      {
+        "operation": "DELETE:/api/v1/kg/boards/{board_id}/kg",
+        "status": 404,
+        "module": "pulse_lite.api.kg_routes",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-kg-health-readiness]": [
+      {
+        "operation": "GET:/api/v1/kg/health-readiness",
+        "status": 404,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_board_surface_returns_same_404_before_downstream_access[missing-kg-health]": [
+      {
+        "operation": "GET:/api/v1/kg/health",
+        "status": 404,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_direct_cognitive_readers_require_exact_permission_before_store[badges]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending/badges",
+        "status": 403,
+        "module": "pulse_lite.api.kg_cognitive_badges",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_direct_cognitive_readers_require_exact_permission_before_store[candidate-decisions]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+        "status": 403,
+        "module": "pulse_lite.api.kg_cognitive_candidates",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_direct_cognitive_readers_require_exact_permission_before_store[pending-items]": [
+      {
+        "operation": "GET:/api/v1/kg/cognitive-pending",
+        "status": 403,
+        "module": "pulse_lite.api.kg_cognitive_pending",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_health_readiness_transports_unknown_debt_without_numeric_coercion[full]": [
+      {
+        "operation": "GET:/api/v1/kg/health-readiness",
+        "status": 200,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_health_readiness_transports_unknown_debt_without_numeric_coercion[summary]": [
+      {
+        "operation": "GET:/api/v1/kg/health-readiness",
+        "status": 200,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_readiness_rejects_unknown_query_before_board_access[artifact_ref]": [
+      {
+        "operation": "GET:/api/v1/kg/health-readiness",
+        "status": 422,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_readiness_rejects_unknown_query_before_board_access[unsupported]": [
+      {
+        "operation": "GET:/api/v1/kg/health-readiness",
+        "status": 422,
+        "module": "pulse_lite.api.kg_health",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_viewer_share_cannot_reach_board_writer[candidate-command]": [
+      {
+        "operation": "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+        "status": 404,
+        "module": "pulse_lite.api.kg_cognitive_candidate_commands",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_viewer_share_cannot_reach_board_writer[cognitive-clear]": [
+      {
+        "operation": "POST:/api/v1/kg/{board_id}/cognitive-readiness/clear",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_viewer_share_cannot_reach_board_writer[cognitive-skip]": [
+      {
+        "operation": "POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",
+        "status": 404,
+        "module": "pulse_lite.api.cognitive_action_center",
+        "requests": 1
+      }
+    ],
+    "test_operational_rest_access_hardening::test_viewer_share_cannot_reach_board_writer[delete-board-kg]": [
+      {
+        "operation": "DELETE:/api/v1/kg/boards/{board_id}/kg",
+        "status": 404,
+        "module": "pulse_lite.api.kg_routes",
+        "requests": 1
+      }
+    ]
+  }
+}

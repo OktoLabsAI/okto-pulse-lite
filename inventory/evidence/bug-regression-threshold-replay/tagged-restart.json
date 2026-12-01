@@ -1,0 +1,56 @@
+{
+  "cases": {
+    "edited_major": {
+      "severity": "major",
+      "threshold": "critical",
+      "gate_enabled": true,
+      "preview_code": null,
+      "move_http": 200,
+      "move_code": null,
+      "stored_status": "in_progress",
+      "rejection_preserved_card": false
+    },
+    "edited_critical": {
+      "severity": "critical",
+      "threshold": "critical",
+      "gate_enabled": true,
+      "preview_code": "missing_regression_test_task",
+      "move_http": 200,
+      "move_code": null,
+      "stored_status": "in_progress",
+      "rejection_preserved_card": false
+    },
+    "control_major": {
+      "severity": "major",
+      "threshold": "major",
+      "gate_enabled": true,
+      "preview_code": "missing_regression_test_task",
+      "move_http": 200,
+      "move_code": null,
+      "stored_status": "in_progress",
+      "rejection_preserved_card": false
+    }
+  },
+  "rollback_on_fresh_major_bug": {
+    "severity": "major",
+    "threshold": "major",
+    "gate_enabled": true,
+    "preview_code": "missing_regression_test_task",
+    "move_http": 200,
+    "move_code": null,
+    "stored_status": "in_progress",
+    "rejection_preserved_card": false
+  },
+  "unrelated_settings_unchanged": true,
+  "enabled_after_restart": true,
+  "minor_threshold_control": {
+    "severity": "major",
+    "threshold": "minor",
+    "gate_enabled": true,
+    "preview_code": "missing_regression_test_task",
+    "move_http": 409,
+    "move_code": "missing_regression_test_task",
+    "stored_status": "not_started",
+    "rejection_preserved_card": true
+  }
+}

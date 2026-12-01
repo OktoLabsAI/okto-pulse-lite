@@ -1,0 +1,36 @@
+{
+  "grafx_commit": "96bb4c42eb856a872981da9b75a8f98e6360b565",
+  "working_tree_sha256_lf": "44ab0486d65b9b4dbcafb3e3c02678c0bb9640cff1b24546837813b790a2896d",
+  "repository": "OktoLabsAI/okto-grafx",
+  "source_dir": ".ci/okto-grafx",
+  "pytest_suites": [
+    "tests",
+    "upstream/core/tests"
+  ],
+  "results": {
+    "no-source": {
+      "case": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "exit": 1,
+      "report_sha256": "11bfd8f9a739ef132260548000f80b346539e6e9e794bab8a63a3caed011fec2"
+    },
+    "pinned-source": {
+      "case": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "exit": 0,
+      "report_sha256": "8b5be1e826fe26c1a5af6372c2c3ca64969669c6c7e86ae9600656574d349019"
+    }
+  },
+  "branch_trigger": {
+    "source_commit": "eb79d5e065b98e4d4420bafe2c38b89099d8924d",
+    "source_sha256_lf": "5f2fef098c3916965a68d0f0f9a52f9a1b792bb18e6029288d6c05373e7b8d69",
+    "push_branches": [
+      "main",
+      "implementation/pulse-lite-r5"
+    ],
+    "pull_request_branches": [
+      "main"
+    ]
+  },
+  "workflow_git_blob": "786a2932959059422a590e3913b0c1ba9343bea5",
+  "workflow_source_commit": "1b83f9cf20452a249f8d77e8c79c38855631179d",
+  "scope": "Pinned Grafx checkout replays and static comparison of the unchanged jobs on the R5 review branch."
+}

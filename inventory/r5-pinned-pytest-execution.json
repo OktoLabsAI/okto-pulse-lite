@@ -1,0 +1,706 @@
+{
+  "scope": "Execution evidence for same-selector pinned Python declarations in the frozen standard suite. The opt-in and standalone runners have separate reports. A declaration outside this collection may have other evidence.",
+  "evidence_root": "D:/tmp/r5qa-5ff971bc",
+  "frozen_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "frozen_wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+  "compared_commit": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
+  "changed_backend_and_test_paths": [
+    "src/core/application/use_cases/delivery_evidence.py",
+    "src/core/application/use_cases/policy_governance.py",
+    "src/core/application/use_cases/submit_spec_validation.py",
+    "src/core/domain/quality_assessment_lifecycle.py",
+    "src/core/domain/test_scenarios.py",
+    "src/core/services/board_governance.py",
+    "src/core/services/delivery_readiness.py",
+    "src/core/services/main.py",
+    "src/core/services/spec_planning_readiness.py",
+    "src/pulse_lite/adapters/delivery_resume_reader.py",
+    "src/pulse_lite/adapters/grafx_database_pool.py",
+    "src/pulse_lite/adapters/routed_board_graph_composition.py",
+    "src/pulse_lite/adapters/sqlalchemy_application_persistence.py",
+    "src/pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+    "src/pulse_lite/adapters/sqlalchemy_spec_dependency.py",
+    "src/pulse_lite/api/code_traceability.py",
+    "src/pulse_lite/api/specs.py",
+    "src/pulse_lite/delivery_resume_budget.py",
+    "src/pulse_lite/inbound/lite_mcp_cards.py",
+    "src/pulse_lite/inbound/lite_mcp_errors.py",
+    "src/pulse_lite/inbound/lite_mcp_progress.py",
+    "src/pulse_lite/inbound/lite_mcp_specs.py",
+    "src/pulse_lite/inbound/lite_mcp_task_links.py",
+    "src/pulse_lite/inbound/lite_mcp_transition.py",
+    "src/pulse_lite/inbound/readiness_rest_actions.py",
+    "src/pulse_lite/inbound/rest_adapter.py",
+    "tests/test_application_persistence_adapter.py",
+    "tests/test_delivery_progress_read.py",
+    "tests/test_delivery_readiness_error_routes.py",
+    "tests/test_delivery_readiness_surfaces.py",
+    "tests/test_delivery_report.py",
+    "tests/test_delivery_resume_limits.py",
+    "tests/test_delivery_resume_related_tests.py",
+    "tests/test_installed_delivery_browser.py",
+    "tests/test_lite_checklist_rejection.py",
+    "tests/test_lite_completion.py",
+    "tests/test_lite_delivery_transport.py",
+    "tests/test_lite_mcp_cards.py",
+    "tests/test_lite_mcp_specs.py",
+    "tests/test_lite_readiness_recovery.py",
+    "tests/test_lite_readiness_rest_actions.py",
+    "tests/test_lite_review_policy.py",
+    "tests/test_lite_task_link_transport.py",
+    "tests/test_routed_board_graph_composition.py",
+    "tests/test_skm_spec_dependency_persistence.py",
+    "upstream/core/tests/test_cognitive_policy_preservation.py",
+    "upstream/core/tests/test_flow_health_settings.py",
+    "upstream/core/tests/test_kg_r1_imp2.py",
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py",
+    "upstream/core/tests/test_mcp_rest_parity.py",
+    "upstream/core/tests/test_r08a_mcp_auth_port.py",
+    "upstream/core/tests/test_spec_planning_readiness.py",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+  ],
+  "embedded_frontend_paths_changed": 62,
+  "pinned_test_inventory_sha256": "6ede1e33d48e3c77eefd6e1f7bda50d782fc5b5013fb7b2a2ced465a0bbdb941",
+  "collection_census_sha256": "9edd76b3495537ca3436595bdd6d942e227d2417f80d4926ff29be240f69c5b4",
+  "followup_ledger": {
+    "path": "inventory/r5-standard-case-followups.json",
+    "sha256": "bc52eef7f2b046f9a11e711cf8e45561ce6c31dbaa8876c8b83dfded904b7441"
+  },
+  "editions": {
+    "core": {
+      "pinned_declarations": 10196,
+      "declaration_statuses": {
+        "opt_in_only": 2,
+        "all_standard_variants_verified": 10163,
+        "outside_collection": 31
+      },
+      "by_current_disposition": {
+        "KEEP": {
+          "opt_in_only": 2,
+          "all_standard_variants_verified": 9929,
+          "outside_collection": 1
+        },
+        "MODIFY": {
+          "all_standard_variants_verified": 234,
+          "outside_collection": 30
+        }
+      },
+      "verified_standard_variants_at_pinned_selectors": {
+        "direct_pass": 15738,
+        "authorized_replacement": 9,
+        "passing_replay": 5,
+        "adapter_counterpart": 5
+      },
+      "all_verified_standard_variants": 15839,
+      "all_expected_standard_variants": 15839,
+      "terminal_standard_groups": 52,
+      "expected_standard_groups": 52,
+      "collection": {
+        "path": "core/collection.json",
+        "sha256": "86288402720a6216f28eaa2872fe813501d77b82bae560a1c1e28146f6e8549c"
+      },
+      "manifest": {
+        "path": "core/manifest.json",
+        "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
+      },
+      "terminal_group_artifacts": {
+        "001": {
+          "original": {
+            "path": "core/001-terminal.json",
+            "sha256": "2759ae7cf8a9384fb59aef38623fb0115331e0174018aba2b9c53a70341e64a9"
+          },
+          "selected_outcomes": "original"
+        },
+        "002": {
+          "original": {
+            "path": "core/002-terminal.json",
+            "sha256": "7ded348042fcf7d3b2d20078f8ab54da35eaf49abb7044c6b9053c187a03f2e0"
+          },
+          "selected_outcomes": "original"
+        },
+        "003": {
+          "original": {
+            "path": "core/003-terminal.json",
+            "sha256": "aa901c0ced1535b3aef66824e019bec5b2b7bb45da314b71d7fca01caba2f610"
+          },
+          "selected_outcomes": "original"
+        },
+        "004": {
+          "original": {
+            "path": "core/004-terminal.json",
+            "sha256": "6701cbb381a08caf400a1b2739439f87b63043437c9ff486d79d1cc20a605621"
+          },
+          "selected_outcomes": "original"
+        },
+        "005": {
+          "original": {
+            "path": "core/005-terminal.json",
+            "sha256": "4849d5c5ea6ddec9a83296c7d1858c16881bce73917feba6eccdb1c8a53e6fa9"
+          },
+          "selected_outcomes": "original"
+        },
+        "006": {
+          "original": {
+            "path": "core/006-terminal.json",
+            "sha256": "b3c92e6dde35a954e4ac69bdd75ae314a3956d40ae32887f393ecf1d0d42a5dd"
+          },
+          "selected_outcomes": "original"
+        },
+        "007": {
+          "original": {
+            "path": "core/007-terminal.json",
+            "sha256": "61930fc0d86c2516d75a0713f28dfd36cb3431c4b56de55bb78f13284f7d0f66"
+          },
+          "selected_outcomes": "original"
+        },
+        "008": {
+          "original": {
+            "path": "core/008-terminal.json",
+            "sha256": "2f66052f6860b42d3aedb64c6759aab3499472f3226843a42c12e2c8210fc4a5"
+          },
+          "selected_outcomes": "original"
+        },
+        "009": {
+          "original": {
+            "path": "core/009-terminal.json",
+            "sha256": "cfc43252858863b0b19aa50e6fd28ec4c06b61bbbff8d4e21e1fa554aaade6c8"
+          },
+          "selected_outcomes": "original"
+        },
+        "010": {
+          "original": {
+            "path": "core/010-terminal.json",
+            "sha256": "f19a37c6f19e82cecc9ee03ce13a31dbf2be44e36220d78427437a0af981c692"
+          },
+          "selected_outcomes": "original"
+        },
+        "011": {
+          "original": {
+            "path": "core/011-terminal.json",
+            "sha256": "b5eb47666d32d633bbeb14fba9c23a1477f5b352b46c4cea7af6b6babc535c76"
+          },
+          "selected_outcomes": "original"
+        },
+        "012": {
+          "original": {
+            "path": "core/012-terminal.json",
+            "sha256": "ba96e9d3df1707a961626c121aeaeccedbc3753fdfb39e8abb730c60507c3afe"
+          },
+          "selected_outcomes": "original"
+        },
+        "013": {
+          "original": {
+            "path": "core/013-terminal.json",
+            "sha256": "df3250e55b0289b636f47176bc7074aa50b1a460265a96e1b013dd1e612b68ce"
+          },
+          "selected_outcomes": "original"
+        },
+        "014": {
+          "original": {
+            "path": "core/014-terminal.json",
+            "sha256": "4dd5e2f1fdf5013e12e41b370cb19aaeb3c04d845562919c4601ee015cf887f7"
+          },
+          "selected_outcomes": "original"
+        },
+        "015": {
+          "original": {
+            "path": "core/015-terminal.json",
+            "sha256": "aebcff3752e5b21457cf68b7b5484b84b83900a3ef2cb4e9744882c904a455a2"
+          },
+          "selected_outcomes": "original"
+        },
+        "016": {
+          "original": {
+            "path": "core/016-terminal.json",
+            "sha256": "e2bd4d368967fd62befa85653eb9fb3a6d19fb656fa25fbd6649e7ac0e64eafd"
+          },
+          "selected_outcomes": "original"
+        },
+        "017": {
+          "original": {
+            "path": "core/017-terminal.json",
+            "sha256": "f7201e9307f49393b32e9bc9a98818ca52b2b03367b9dedc5d62b7368ab080e6"
+          },
+          "selected_outcomes": "original"
+        },
+        "018": {
+          "original": {
+            "path": "core/018-terminal.json",
+            "sha256": "af858710be3f7a15d5bab6b991d17592b549e57105eabcc68958d0c36e32014f"
+          },
+          "selected_outcomes": "original"
+        },
+        "019": {
+          "original": {
+            "path": "core/019-terminal.json",
+            "sha256": "8f7a6dc839f190fd95ae9d34ea1aeb529d4c4f9327d1ef88f23ed7395c5c65e1"
+          },
+          "selected_outcomes": "original"
+        },
+        "020": {
+          "original": {
+            "path": "core/020-terminal.json",
+            "sha256": "72aa26880ef04b959b32d8abb1be633d5897dff86ab82c4aa920d559e926e879"
+          },
+          "selected_outcomes": "original"
+        },
+        "021": {
+          "original": {
+            "path": "core/021-terminal.json",
+            "sha256": "a93c2ed393983e2fbe56111f5de9ff830bc1552c1d8786799a88112b8ffc0074"
+          },
+          "selected_outcomes": "original"
+        },
+        "022": {
+          "original": {
+            "path": "core/022-terminal.json",
+            "sha256": "40126f147bbdba6dd3469f26c335895465c7ee0098ab2b74ca9015be5d68f0cb"
+          },
+          "selected_outcomes": "original"
+        },
+        "023": {
+          "original": {
+            "path": "core/023-terminal.json",
+            "sha256": "5e1ddaef0cda3f564da72c7187498714e336dd304f9af5f08ca785278796da83"
+          },
+          "selected_outcomes": "original"
+        },
+        "024": {
+          "original": {
+            "path": "core/024-terminal.json",
+            "sha256": "f35c6c715e7a1fdb988848ae45d15db5993f963f5a94ef8658ad26990585a960"
+          },
+          "selected_outcomes": "original"
+        },
+        "025": {
+          "original": {
+            "path": "core/025-terminal.json",
+            "sha256": "1aa04b50914dd3025433d8ee0aace43da0d019a9e59e9aecf80d0a809648c67f"
+          },
+          "selected_outcomes": "original"
+        },
+        "026": {
+          "original": {
+            "path": "core/026-terminal.json",
+            "sha256": "6df2ee075dc62e5b5208f7e2886968ade720d726b4d5afcbc1124ca2cb61a1c3"
+          },
+          "selected_outcomes": "original"
+        },
+        "027": {
+          "original": {
+            "path": "core/027-terminal.json",
+            "sha256": "1a2633409bec3d1457f83423faca672b0391814316ab29b1121ce14e03ad23c5"
+          },
+          "selected_outcomes": "original"
+        },
+        "028": {
+          "original": {
+            "path": "core/028-terminal.json",
+            "sha256": "af9c39581e9de8d7c7e5073db282a1da0407b7c977d0cdbbb20013f38219a6ef"
+          },
+          "selected_outcomes": "disk_full_replay",
+          "replay": {
+            "path": "standard-disk-full-replay/core/028-terminal.json",
+            "sha256": "a8e1f55232c00e4cf8bf4298bf3b34f5cf287bc4c06d995e6ba5d56534cbdb8f"
+          }
+        },
+        "029": {
+          "original": {
+            "path": "core/029-terminal.json",
+            "sha256": "2f787ca4fb9fbd1786b1e619f2806545128777249da56f5adbafc2fda7a4ad6b"
+          },
+          "selected_outcomes": "original"
+        },
+        "030": {
+          "original": {
+            "path": "core/030-terminal.json",
+            "sha256": "3da6eee8b3bc207a8d01f3a0be394e96b20fc3c92fa6b97900798f09512e2b9b"
+          },
+          "selected_outcomes": "original"
+        },
+        "031": {
+          "original": {
+            "path": "core/031-terminal.json",
+            "sha256": "7da301d60c89c85c848f5e7125e502bfd11e2790880680dbac4803922db49c6a"
+          },
+          "selected_outcomes": "original"
+        },
+        "032": {
+          "original": {
+            "path": "core/032-terminal.json",
+            "sha256": "afb66858207cf24840bf5aaa35477b553222ba9fc5b58b335ec977608969c10b"
+          },
+          "selected_outcomes": "original"
+        },
+        "033": {
+          "original": {
+            "path": "core/033-terminal.json",
+            "sha256": "0115011ead67e187c6f6b4896494c6217359a736b09ef205ee41fd39ae042b89"
+          },
+          "selected_outcomes": "original"
+        },
+        "034": {
+          "original": {
+            "path": "core/034-terminal.json",
+            "sha256": "07cdc717a2d8143125490d27cbedf0e6a638b55891431903f12cd71a8f5297cf"
+          },
+          "selected_outcomes": "original"
+        },
+        "035": {
+          "original": {
+            "path": "core/035-terminal.json",
+            "sha256": "9f381b0bcdb478db66af24abd1227c468552807dcc96fd7828041df0c737df1e"
+          },
+          "selected_outcomes": "original"
+        },
+        "036": {
+          "original": {
+            "path": "core/036-terminal.json",
+            "sha256": "3580340323d286446cf05da9cd5c7ff9d66c6638e06bccd64dbe34f71c6ac81a"
+          },
+          "selected_outcomes": "original"
+        },
+        "037": {
+          "original": {
+            "path": "core/037-terminal.json",
+            "sha256": "e565b90dd571a32d3c01d8abac7f10b6d7601fe21cfa944d8305e4755bd5ff26"
+          },
+          "selected_outcomes": "original"
+        },
+        "038": {
+          "original": {
+            "path": "core/038-terminal.json",
+            "sha256": "273ae36d85f502ec7a1466fe243e92454c85f429d2085c3c66496ee30bd711f2"
+          },
+          "selected_outcomes": "original"
+        },
+        "039": {
+          "original": {
+            "path": "core/039-terminal.json",
+            "sha256": "1cae5dbe4eb80f06f3591e274c0890cfa7f7855cee19c974046c78f2cc2f16ba"
+          },
+          "selected_outcomes": "original"
+        },
+        "040": {
+          "original": {
+            "path": "core/040-terminal.json",
+            "sha256": "c83e644ea73d40d43fe1815016ee8df34f36a4636d4c99f6494bf540d400b4d1"
+          },
+          "selected_outcomes": "original"
+        },
+        "041": {
+          "original": {
+            "path": "core/041-terminal.json",
+            "sha256": "daa39959560c5fb1c8c17f270c23b1e37f85e67e509f069adad92a4f4079a5c7"
+          },
+          "selected_outcomes": "original"
+        },
+        "042": {
+          "original": {
+            "path": "core/042-terminal.json",
+            "sha256": "20b8ad1b0dafb363aa3dd46c1e585d1062c784d629d48937a51ad37e26f2cfd5"
+          },
+          "selected_outcomes": "original"
+        },
+        "043": {
+          "original": {
+            "path": "core/043-terminal.json",
+            "sha256": "47dcfbfd66d734cb0060a1fe2ca5d6b2c8c8031186c509eeacfd3abeae07224f"
+          },
+          "selected_outcomes": "original"
+        },
+        "044": {
+          "original": {
+            "path": "core/044-terminal.json",
+            "sha256": "96eb544ef201d39d698ea8f14c959a8e5ea444194dac9c7cedac0d495728686a"
+          },
+          "selected_outcomes": "original"
+        },
+        "045": {
+          "original": {
+            "path": "core/045-terminal.json",
+            "sha256": "c59d12ac226eb0a8739c3da519268a3772efa5ced4e4c780decf2d9042f330b6"
+          },
+          "selected_outcomes": "original"
+        },
+        "046": {
+          "original": {
+            "path": "core/046-terminal.json",
+            "sha256": "3d05137c9458c545397e1919f6aa57d7459dc9d773e732e1f64f67eebeeb2f78"
+          },
+          "selected_outcomes": "original"
+        },
+        "047": {
+          "original": {
+            "path": "core/047-terminal.json",
+            "sha256": "ec9602349f113fbe2e35c8b6f02a109339df41f072665b56067c0eeb9b06bd47"
+          },
+          "selected_outcomes": "original"
+        },
+        "048": {
+          "original": {
+            "path": "core/048-terminal.json",
+            "sha256": "69a32e9ae0701bc9f8f2be7fc2b2b0ee5fc30caa793cf6edb8b95b27d9aca35b"
+          },
+          "selected_outcomes": "original"
+        },
+        "049": {
+          "original": {
+            "path": "core/049-terminal.json",
+            "sha256": "400580864ebb43ecaf9907a316c89af9fa9e9c3d8e036af93b49524015e7cbb4"
+          },
+          "selected_outcomes": "original"
+        },
+        "050": {
+          "original": {
+            "path": "core/050-terminal.json",
+            "sha256": "8f07c18e2cc7d5c507121a49dc28960317868262b9d60825b072eef548c850fe"
+          },
+          "selected_outcomes": "original"
+        },
+        "051": {
+          "original": {
+            "path": "core/051-terminal.json",
+            "sha256": "3c37f0ffb7d1d3b371ab718c64ea9b0e0386f0ac12b871e7e118448695370d89"
+          },
+          "selected_outcomes": "original"
+        },
+        "052": {
+          "original": {
+            "path": "core/052-terminal.json",
+            "sha256": "483294daf7a9903f721737e45e8feea10b8b213a5ec20d784335dc1b9ca01f73"
+          },
+          "selected_outcomes": "original"
+        }
+      }
+    },
+    "community": {
+      "pinned_declarations": 4567,
+      "declaration_statuses": {
+        "outside_collection": 80,
+        "all_standard_variants_verified": 4474,
+        "opt_in_only": 13
+      },
+      "by_current_disposition": {
+        "KEEP": {
+          "outside_collection": 60,
+          "all_standard_variants_verified": 4357,
+          "opt_in_only": 5
+        },
+        "MODIFY": {
+          "outside_collection": 20,
+          "all_standard_variants_verified": 117,
+          "opt_in_only": 8
+        }
+      },
+      "verified_standard_variants_at_pinned_selectors": {
+        "direct_pass": 7705,
+        "passing_replay": 12
+      },
+      "all_verified_standard_variants": 7962,
+      "all_expected_standard_variants": 7962,
+      "terminal_standard_groups": 26,
+      "expected_standard_groups": 26,
+      "collection": {
+        "path": "community/collection.json",
+        "sha256": "ac8d0deb838f337e9b311eaffbb6f9bc0d8b041673a4408b6450d658bae0a448"
+      },
+      "manifest": {
+        "path": "community/manifest.json",
+        "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
+      },
+      "terminal_group_artifacts": {
+        "001": {
+          "original": {
+            "path": "community/001-terminal.json",
+            "sha256": "bad6f4a42a2957de976d5a1433bc239190b9d278a7b0c6a5efd8d9f349aeeeb6"
+          },
+          "selected_outcomes": "original"
+        },
+        "002": {
+          "original": {
+            "path": "community/002-terminal.json",
+            "sha256": "56f6b74bc829f698750a4f2806828b0ad06eb5147c9661bbe2ea290e7d82e019"
+          },
+          "selected_outcomes": "original"
+        },
+        "003": {
+          "original": {
+            "path": "community/003-terminal.json",
+            "sha256": "1494b0d481dedcc86ace4d805e1bc47f51a43f0d389ba52d76d4b30870adc5ec"
+          },
+          "selected_outcomes": "original"
+        },
+        "004": {
+          "original": {
+            "path": "community/004-terminal.json",
+            "sha256": "5b0a24aa8af3452a4068a38fe72a95c8f92a6710d49dda1b558572f9e56fe8d5"
+          },
+          "selected_outcomes": "original"
+        },
+        "005": {
+          "original": {
+            "path": "community/005-terminal.json",
+            "sha256": "9ca29c0b23d3a0ba59b9458e5762e28f9d524a32fdc0acaa0deffa5cf81c032f"
+          },
+          "selected_outcomes": "original"
+        },
+        "006": {
+          "original": {
+            "path": "community/006-terminal.json",
+            "sha256": "820676cba594617b1d4f070aa30620f088e41ef96917ef6aa98d49290f0397b2"
+          },
+          "selected_outcomes": "original"
+        },
+        "007": {
+          "original": {
+            "path": "community/007-terminal.json",
+            "sha256": "4ed9873eeb47ff4e7537818851fb05ee0fdc5fa4f77cb26fa1298ad293de02bb"
+          },
+          "selected_outcomes": "original"
+        },
+        "008": {
+          "original": {
+            "path": "community/008-terminal.json",
+            "sha256": "1f73ffd22a27012342acd9339492cc6967aa587415dedd3c7004a95c58615e2a"
+          },
+          "selected_outcomes": "original"
+        },
+        "009": {
+          "original": {
+            "path": "community/009-terminal.json",
+            "sha256": "4b8b6d4816ee61534ee9bc4762d1d7c8bf755708114607fcde779225b7f2e1e8"
+          },
+          "selected_outcomes": "original"
+        },
+        "010": {
+          "original": {
+            "path": "community/010-terminal.json",
+            "sha256": "9906ac9200c1227f6f4e41920d5a202d9bc1dff4650be9e87f0da67725c3a0de"
+          },
+          "selected_outcomes": "original"
+        },
+        "011": {
+          "original": {
+            "path": "community/011-terminal.json",
+            "sha256": "637d2f91292257a9c26861a1ed61fbbe2980db14465c6be24f534406891f756e"
+          },
+          "selected_outcomes": "original"
+        },
+        "012": {
+          "original": {
+            "path": "community/012-terminal.json",
+            "sha256": "acf79b0c51084661244f425cd1ae4b8d44c5a41849f8b517ff0e98cc77a49c65"
+          },
+          "selected_outcomes": "original"
+        },
+        "013": {
+          "original": {
+            "path": "community/013-terminal.json",
+            "sha256": "2b55288c1affe6f0879888844f8726f4b4ec0dde21d424eba66cc4ea4a70d80b"
+          },
+          "selected_outcomes": "original"
+        },
+        "014": {
+          "original": {
+            "path": "community/014-terminal.json",
+            "sha256": "f407c2c1c7ac3611d0cdae67f1c363ff11a0ba2ab381e286e40bec2b0ba418aa"
+          },
+          "selected_outcomes": "disk_full_replay",
+          "replay": {
+            "path": "standard-disk-full-replay/community/014-terminal.json",
+            "sha256": "5c26148644f40bde9dc6152256a7c8097395f62edd50819c42da12b0807b7ed1"
+          }
+        },
+        "015": {
+          "original": {
+            "path": "community/015-terminal.json",
+            "sha256": "0dd05d2965f21a8a2b6c85f935e11a4f4958e81170bdbf322fb994070b611e09"
+          },
+          "selected_outcomes": "original"
+        },
+        "016": {
+          "original": {
+            "path": "community/016-terminal.json",
+            "sha256": "0f1f4d8d64f924b89d3802296995e6fa1bf813159126948ce99d36e5a8ed02d9"
+          },
+          "selected_outcomes": "original"
+        },
+        "017": {
+          "original": {
+            "path": "community/017-terminal.json",
+            "sha256": "5b8a5abd1c7de1f07624a02bd2becc6e3e4668a17e88c92c0a1f3c92c9d55262"
+          },
+          "selected_outcomes": "original"
+        },
+        "018": {
+          "original": {
+            "path": "community/018-terminal.json",
+            "sha256": "46638c42a60fdd96f3900647c4dbf5210d2119a999c3f2ae088ac28378775f77"
+          },
+          "selected_outcomes": "original"
+        },
+        "019": {
+          "original": {
+            "path": "community/019-terminal.json",
+            "sha256": "f3e72afcd4effcf201b1d51a756fe9266b933133c30fafa34e4714cb0159de7d"
+          },
+          "selected_outcomes": "original"
+        },
+        "020": {
+          "original": {
+            "path": "community/020-terminal.json",
+            "sha256": "0ea3ec74e9fd4509eda44698ebf6ef017bdef0e5b7f70a6e69a203747b23122e"
+          },
+          "selected_outcomes": "original"
+        },
+        "021": {
+          "original": {
+            "path": "community/021-terminal.json",
+            "sha256": "043a9b9f0b43f368b3efc4d6a65c6d187b3377a0a39d1d2251d30a36aeb15ecb"
+          },
+          "selected_outcomes": "original"
+        },
+        "022": {
+          "original": {
+            "path": "community/022-terminal.json",
+            "sha256": "a0b90aa8964924de1f0886b2da9f3c95c6698cb8746932eaa5943562eef26d8d"
+          },
+          "selected_outcomes": "original"
+        },
+        "023": {
+          "original": {
+            "path": "community/023-terminal.json",
+            "sha256": "64d85c038c853947ebe976c3ddc67b2e81b41c17c1b3354b4669a7bd6b2f830b"
+          },
+          "selected_outcomes": "original"
+        },
+        "024": {
+          "original": {
+            "path": "community/024-terminal.json",
+            "sha256": "5a274981230047824aa8b2394db3d1cdf32e267d221f8b1def92e37f95e19166"
+          },
+          "selected_outcomes": "original"
+        },
+        "025": {
+          "original": {
+            "path": "community/025-terminal.json",
+            "sha256": "41c78f1122d61dd5c35264dbf163fa1e135068c3e7e539c73cdadf609873068f"
+          },
+          "selected_outcomes": "original"
+        },
+        "026": {
+          "original": {
+            "path": "community/026-terminal.json",
+            "sha256": "5eec9cd6b7b0bb39f1abdfef99f1dc4e10629aa23f4a33a5c3b2015605f1949e"
+          },
+          "selected_outcomes": "original"
+        }
+      }
+    }
+  },
+  "declaration_results": {
+    "file": "r5-pinned-pytest-execution.csv",
+    "sha256": "789a57e85cb0b1471fe6abaeb4db35b9e344ed01d27d2d17537872d4c54a802d"
+  }
+}

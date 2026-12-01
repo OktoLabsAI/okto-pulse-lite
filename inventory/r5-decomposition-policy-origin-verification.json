@@ -1,0 +1,384 @@
+{
+  "scope": "Preserve the stored legacy Task decomposition policy through ordinary typed Board settings edits and expose its effective origin in planning readiness.",
+  "authority": [
+    "M08",
+    "K06",
+    "A16",
+    "A1-06"
+  ],
+  "acceptance": {
+    "A16": "PARTIAL",
+    "A81": "PASS",
+    "A92": "PENDING"
+  },
+  "source_commit": "525b2379fefdb9caa845ba4cd9a0af32e0db7aea",
+  "previous_source_commit": "e3fa46d7b1be7c9a34dda7b7e7267da3f7eccac5",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "3188cf8636786f690a7c70a7912471c582c12b1831cfc4ea6c9e542074492653",
+    "wheel_sha256": "78e5ced12eac5d13276c5b1703b0c022e55578123d636add31344d37ee56f3c1",
+    "installed_member_count": 1488
+  },
+  "previous_artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "863d47af8d8741e6ed53db4b8a2d42523ca1bd3f54b1b87e894d101f15aab3b1",
+    "wheel_sha256": "b5afde3fb0e94799483325b4d951f5b649daecb4f33ddcbfadf3018248bb79ac",
+    "installed_member_count": 1488
+  },
+  "embedded_frontend_git_tree": "16d2acae0d1a9c6c90bde7d55f57dc1870865fee",
+  "gate_result_order": [
+    "state",
+    "mode",
+    "native_result",
+    "reason_codes"
+  ],
+  "installed_rest_and_mcp": {
+    "rest": "GET /api/v1/specs/{subject_id}/validation-cycle?include_planning=true",
+    "mcp": "pulse_next with validation_cycle.include_planning",
+    "board_edit": {
+      "settings": {
+        "max_scenarios_per_card": 6
+      }
+    },
+    "previous": {
+      "before": {
+        "board": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "spec": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "both": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ]
+      },
+      "after_board_edit": {
+        "board": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ],
+        "spec": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "both": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ]
+      },
+      "after_restart": {
+        "board": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ],
+        "spec": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "both": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ]
+      },
+      "stored_board_bypass": {
+        "board": null,
+        "spec": null,
+        "both": null,
+        "control": null
+      },
+      "stored_spec_exception": {
+        "board": false,
+        "spec": true,
+        "both": true,
+        "control": false
+      },
+      "rest_and_mcp_equal": true,
+      "public_board_settings_shape_preserved": true,
+      "source_home": "Fresh disposable DB with synthetic legacy Board and Spec policy flags."
+    },
+    "candidate": {
+      "before": {
+        "board": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_board_policy"
+          ]
+        ],
+        "spec": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_spec_exception"
+          ]
+        ],
+        "both": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ]
+      },
+      "after_board_edit": {
+        "board": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_board_policy"
+          ]
+        ],
+        "spec": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_spec_exception"
+          ]
+        ],
+        "both": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ]
+      },
+      "after_restart": {
+        "board": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_board_policy"
+          ]
+        ],
+        "spec": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_spec_exception"
+          ]
+        ],
+        "both": [
+          "ready",
+          "off",
+          "off",
+          [
+            "decomposition_disabled_by_board_policy"
+          ]
+        ],
+        "control": [
+          "blocked",
+          "blocking",
+          "approval_missing",
+          [
+            "decomposition_approval_missing"
+          ]
+        ]
+      },
+      "stored_board_bypass": {
+        "board": 1,
+        "spec": null,
+        "both": 1,
+        "control": null
+      },
+      "stored_spec_exception": {
+        "board": false,
+        "spec": true,
+        "both": true,
+        "control": false
+      },
+      "rest_and_mcp_equal": true,
+      "public_board_settings_shape_preserved": true,
+      "source_home": "Fresh disposable DB with synthetic legacy Board and Spec policy flags."
+    },
+    "fixture": "Legacy auto_validate and skip_qualitative_validation were seeded into fresh disposable stores while the app was stopped. Other setup and settings edits used the installed HTTP APIs.",
+    "probe_sha256": "d2aa0eb3a15c4ef4f0b52fa1dfcde36903a58bed72eb1721421bad6f9044a69c"
+  },
+  "current_board_settings_replay": {
+    "probe": "scripts/verify_lite_board_settings_runtime.py",
+    "paths_verified_after_restart": [
+      "allow_agent_self_answering",
+      "analytics",
+      "analytics.flow_health",
+      "analytics.flow_health.general_stale_hours",
+      "analytics.flow_health.overrides",
+      "analytics.flow_health.rejected_stale_hours",
+      "analytics.flow_health.version",
+      "analytics.version",
+      "auto_derive_spec_resource_types",
+      "auto_derive_spec_resources_enabled",
+      "bug_learning_closeout",
+      "bug_test_gate_min_severity",
+      "code_traceability",
+      "code_traceability.accepted_attestor_policy",
+      "code_traceability.evidence_attestation",
+      "code_traceability.minimum_trust",
+      "code_traceability.mode",
+      "code_traceability.observed_state_policy",
+      "code_traceability.overlap_policy",
+      "code_traceability.preflight_freshness_seconds",
+      "code_traceability.receipt_content",
+      "code_traceability.target_resolution",
+      "delivery_evidence_gate",
+      "design_system_gate_mode",
+      "impact_evidence_mode",
+      "kg_query_timeout_ms",
+      "lint_languages",
+      "max_drift",
+      "max_ideation_ambiguity",
+      "max_refinement_ambiguity",
+      "max_scenarios_per_card",
+      "max_spec_ambiguity",
+      "min_completeness",
+      "min_confidence",
+      "min_spec_assertiveness",
+      "min_spec_clarity",
+      "min_spec_confidence",
+      "min_spec_decidability",
+      "missing_link_gate",
+      "require_full_context_for_critical_actions",
+      "require_ideation_ambiguity_gate",
+      "require_refinement_ambiguity_gate",
+      "require_spec_resource_task_coverage",
+      "require_spec_validation",
+      "require_task_validation",
+      "require_test_task_for_bug",
+      "reviewer_separation_mode",
+      "skip_code_evidence_coverage_global",
+      "skip_cognitive_consolidation",
+      "skip_contract_coverage_global",
+      "skip_decisions_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_task_requirement_link_gate_global",
+      "skip_test_coverage_global",
+      "skip_test_evidence_global",
+      "skip_trs_coverage_global"
+    ],
+    "control_board_unchanged": true,
+    "partial_edit_preserved_other_fields": true,
+    "pulse_next_matches_rest": true,
+    "rejected_flow_health_revision": "flow_health_settings_version_conflict",
+    "report_sha256": "d3ba791391025e58fa53c3c016ab08d65d294dcbed810268ef986ab6778e7ef0"
+  },
+  "served_frontend": {
+    "http_responses_verified": 79,
+    "report_sha256": "bd3b515c8b6e23950831f4b6b9c331d967b417feb0d41fd685dba2e0aad38be4",
+    "proof": "inventory/r5-packaged-diagram-resources.json"
+  },
+  "focused_tests": {
+    "backend_negative_control": {
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e40ecd5a7c389a62383cc841225dd778c1f2905e07b742f0bb517670a06ab9cf"
+    },
+    "backend_candidate": {
+      "tests": 149,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "d843764e70d6bf285030d0600cddfe3d8e6da2087efe93bd07408f9c3dad4d14"
+    },
+    "ui_negative_control": {
+      "failed": 2,
+      "log_sha256": "11fc8297eb4d5c0b99adcbd7a69484fe0c95f7301981828c3eca2e56248365ec"
+    },
+    "ui_candidate": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "5484963990b4026f8607c8c33e0cfcdd82c52b047842a2fd2866245f6f5c995c"
+    },
+    "backend_files": [
+      "upstream/core/tests/test_spec_planning_readiness.py",
+      "upstream/core/tests/test_cognitive_policy_preservation.py",
+      "upstream/core/tests/test_board_cognitive_policy_authority.py",
+      "tests/test_validation_cycle_routes_authorization.py"
+    ],
+    "ui_files": [
+      "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+      "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx"
+    ]
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "scope": "The installed Global Discovery view opens the full Node detail modal.",
+  "fixture": "Deterministic read-only graph, search, node and source responses. Both installed frontends open the renderer for missing and resolved source states.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "server": {
+    "baseline": {
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    },
+    "original_stores_used": false,
+    "editions": {
+      "baseline": {
+        "terminal": {
+          "url": "http://127.0.0.1:54242",
+          "edition": "baseline",
+          "wheels": {
+            "core": {
+              "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+              "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+              "members": 948
+            },
+            "community": {
+              "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+              "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+              "members": 432
+            }
+          },
+          "original_stores_used": false,
+          "board_id": "25c9c577-d585-4f99-a1d9-b6c9329240a4",
+          "board_name": "Stage creation fixture"
+        },
+        "terminal_record": {
+          "path": "inventory/evidence/discovery-node/baseline-server.json",
+          "sha256": "e6730cdc6a8b27fc8528d10bd1e1264237cc15a1262b345b1daa028ceb1ed6cb"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "3d4030ea-bd8d-43de-b6ca-fc285efee695",
+              "name": "My Board"
+            },
+            {
+              "id": "25c9c577-d585-4f99-a1d9-b6c9329240a4",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "before": {
+          "path": "inventory/evidence/discovery-node/baseline-navigation-before.json",
+          "sha256": "f867f77d0c3b753aba6763dc14f00f560af57d9b390d3e465b0bf44e34d1c49b"
+        },
+        "after": {
+          "path": "inventory/evidence/discovery-node/baseline-navigation-after.json",
+          "sha256": "c7756d2cf9cfc8d62d7196a59e4a4be82119675f5398a8093aaacdd4c34ac77f"
+        }
+      },
+      "lite": {
+        "terminal": {
+          "url": "http://127.0.0.1:54053",
+          "edition": "lite",
+          "wheels": {
+            "lite": {
+              "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+              "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+              "members": 1485
+            }
+          },
+          "original_stores_used": false,
+          "board_id": "06afdc34-8d8e-4f99-8af0-8aac9fc56fab",
+          "board_name": "Stage creation fixture"
+        },
+        "terminal_record": {
+          "path": "inventory/evidence/discovery-node/lite-server.json",
+          "sha256": "0e52cf9d746c499efb75dc041a4a1f9001c208e8082d8cd83fcb280dfc2620b3"
+        },
+        "storage": {
+          "boards": [
+            {
+              "id": "18774382-6218-49ef-abd8-2b1dac268770",
+              "name": "My Board"
+            },
+            {
+              "id": "06afdc34-8d8e-4f99-8af0-8aac9fc56fab",
+              "name": "Stage creation fixture"
+            }
+          ],
+          "domain_counts": {
+            "boards": 2,
+            "stories": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "sqlite_quick_check": "ok"
+        },
+        "before": {
+          "path": "inventory/evidence/discovery-node/lite-navigation-before.json",
+          "sha256": "d4b1e75909d3e2f75476df06b963d8f4ea585fb3c4cd0c8f7c080ffba4cf2c2a"
+        },
+        "after": {
+          "path": "inventory/evidence/discovery-node/lite-navigation-after.json",
+          "sha256": "6e00251eb13e26d52164413ae03342ce991d9fa5d1e3ae0c3891c52dcbb9c4de"
+        }
+      }
+    }
+  },
+  "browser": {
+    "baseline": {
+      "observations": {
+        "graphFixture": "global-search:Retained Bug",
+        "states": {
+          "node-detail-modal": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
+          ],
+          "node-detail-source": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "pointer",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
+          ]
+        },
+        "activity": [
+          "POST /api/v1/boards/{id}/runtime/activate"
+        ]
+      },
+      "log": {
+        "path": "inventory/evidence/discovery-node/baseline-browser.log",
+        "sha256": "863400c9a4474b0320a85b8b6f3fdc695785e7ee1528a6e47a0cc6e70bd00786"
+      },
+      "terminal": {
+        "path": "inventory/evidence/discovery-node/baseline-browser.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "lite": {
+      "observations": {
+        "graphFixture": "global-search:Retained Bug",
+        "states": {
+          "node-detail-modal": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
+          ],
+          "node-detail-source": [
+            {
+              "size": "desktop",
+              "viewport": [
+                1440,
+                900
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            },
+            {
+              "size": "mobile",
+              "viewport": [
+                390,
+                844
+              ],
+              "passed": true,
+              "node": "Retained Bug",
+              "panelHeading": "Retained Bug",
+              "source": "global-search",
+              "modal": true,
+              "openedBy": "keyboard",
+              "reads": [
+                "graph",
+                "search",
+                "node",
+                "source"
+              ],
+              "resolvedSource": "Fixture bug report",
+              "recordedVersion": 7,
+              "closedByEscape": true,
+              "searchRemains": true,
+              "queryPreserved": true
+            }
+          ]
+        },
+        "activity": [
+          "POST /api/v1/boards/{id}/runtime/activate"
+        ]
+      },
+      "log": {
+        "path": "inventory/evidence/discovery-node/lite-browser.log",
+        "sha256": "1d0c4f2d75d680e855b5f6891326da4b4bd9b2912cc52b6c474cc66edead3cc1"
+      },
+      "terminal": {
+        "path": "inventory/evidence/discovery-node/lite-browser.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "declaration": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31",
+  "pairs": {
+    "desktop-node-detail-modal": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-modal.png",
+        "sha256": "22fccf71b7eb2bbcd1c6dfe45ddf028c4b8b66c93f18ca1d81f1722c220d3ad3",
+        "size": [
+          512,
+          452
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-modal.png",
+        "sha256": "22fccf71b7eb2bbcd1c6dfe45ddf028c4b8b66c93f18ca1d81f1722c220d3ad3",
+        "size": [
+          512,
+          452
+        ]
+      },
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-node-detail-modal": {
+      "viewport": [
+        390,
+        844
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-modal.png",
+        "sha256": "3740ae7ab03f7a0c69517372d786d04b977a0eb7ffb2f7544bf698e48e271c9d",
+        "size": [
+          358,
+          452
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-modal.png",
+        "sha256": "e1d400e058afe75ef28e66148140d5f750875837710bfda2f87f8d9b6b3688ac",
+        "size": [
+          358,
+          452
+        ]
+      },
+      "changed_pixels": 14,
+      "bounds_xyxy": [
+        3,
+        0,
+        353,
+        452
+      ]
+    },
+    "desktop-node-detail-source": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/desktop-node-detail-source.png",
+        "sha256": "dcab569fc5f44d1339c8cc2ebb2b4ad26b4cd2804b277c2f4fa6e0e177ae1e83",
+        "size": [
+          512,
+          556
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-installed-node-detail-modal/lite/desktop-node-detail-source.png",
+        "sha256": "29ceac45c69df80fb3cadaf7c5587d51a718a89bbc979332299a6a9b10dbb5b5",
+        "size": [
+          512,
+          556
+        ]
+      },
+      "changed_pixels": 63,
+      "bounds_xyxy": [
+        0,
+        0,
+        512,
+        556
+      ]
+    },
+    "mobile-node-detail-source": {
+      "viewport": [
+        390,
+        844
+      ],
+      "baseline": {
+        "path": "output/playwright/r5-installed-node-detail-modal/baseline/mobile-node-detail-source.png",
+        "sha256": "8436e9d1be6671cd6db6a5311647e20500ffd060bd99bf92a0ce1ea4383c95c6",
+        "size": [
+          358,
+          556
+        ]
+      },
+      "lite": {
+        "path": "output/playwright/r5-installed-node-detail-modal/lite/mobile-node-detail-source.png",
+        "sha256": "46a7252516a0e9a17e5f0428b7d64e2ff36f64db0819ec9f085fd03d7f89c2b4",
+        "size": [
+          358,
+          556
+        ]
+      },
+      "changed_pixels": 19,
+      "bounds_xyxy": [
+        3,
+        0,
+        357,
+        556
+      ]
+    }
+  },
+  "source_declaration": "ui_components:community:frontend/src/components/knowledge/NodeSourceLink.tsx#NodeSourceLink:NodeSourceLink:9",
+  "runner": "scripts/replay_lite_discovery_node.js",
+  "scoped_declaration": "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35"
+}

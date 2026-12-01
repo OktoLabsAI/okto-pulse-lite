@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="policy-native-side">
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[blocking]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[advisory]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[BLOCKING]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[unknown]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unrelated_typed_patch_preserves_exact_policy_and_effective_gate[None]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unsupported_patch_does_not_author_policy[advisory]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unsupported_patch_does_not_author_policy[blocking]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_unsupported_patch_does_not_author_policy[None]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_board_patch_preserves_the_existing_decomposition_policy[True]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_board_patch_preserves_the_existing_decomposition_policy[False]" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_board_patch_preserves_the_existing_decomposition_threshold" />
+    <testcase classname="upstream.core.tests.test_cognitive_policy_preservation" name="test_board_service_roundtrip_keeps_existing_blocking_policy" />
+    <testcase classname="upstream.core.tests.test_default_board_configuration" name="test_create_board_without_template_uses_defaults_no_snapshot" />
+    <testcase classname="upstream.core.tests.test_default_board_configuration" name="test_template_change_after_creation_does_not_mutate_existing_board" />
+    <testcase classname="upstream.core.tests.test_default_board_configuration" name="test_ts_3312f7bd_bootstrap_fallback_no_template_no_error" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_registry_move_flags_are_exact_sdlc_projection" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_nested_move_branch_is_generated_from_each_lifecycle[card]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_nested_move_branch_is_generated_from_each_lifecycle[ideation]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_nested_move_branch_is_generated_from_each_lifecycle[refinement]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_nested_move_branch_is_generated_from_each_lifecycle[spec]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_nested_move_branch_is_generated_from_each_lifecycle[story]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_nested_move_branch_is_generated_from_each_lifecycle[test_scenario]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_transition_permission_flag_rejects_edges_absent_from_sdlc" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_card_type_restricted_edges_still_have_authorizable_flags[not_started-in_progress]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_card_type_restricted_edges_still_have_authorizable_flags[in_progress-validation]" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_transition_requirement_normalizes_enum_values_and_keeps_state_gate" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_rejected_transition_introduction_is_fail_closed_to_legacy_tokens" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_transition_grants_are_fail_closed_and_explicit_per_preset" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_qa_preset_can_use_granted_test_scenario_edge_and_state_gate" />
+    <testcase classname="upstream.core.tests.test_sdlc_transition_permissions" name="test_spec_preset_preserves_historical_test_scenario_status_authority" />
+    <testcase classname="upstream.core.tests.test_skb3_semantic_policy_transition_gate" name="test_registry_keeps_semantic_gates_on_live_lite_edges" />
+  </testsuite>
+</testsuites>

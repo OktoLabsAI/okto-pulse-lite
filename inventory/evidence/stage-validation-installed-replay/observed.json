@@ -1,0 +1,739 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_validation_cycle_routes_authorization.py",
+    "test_sqlalchemy_validation_cycle.py",
+    "test_sqlalchemy_quality_assessment.py",
+    "test_quality_assessment_routes_contract.py",
+    "test_research_decision_ledger_route.py",
+    "test_sqlalchemy_research_decision_ledger.py",
+    "test_refinement_ambiguity_gate_route.py",
+    "test_lite_lifecycle_transition_transport.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_lite_lifecycle_transition_transport::test_lite_lifecycle_moves_share_current_rest_state": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs",
+        "status": 201,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/ideations/{ideation_id}/evaluate",
+        "status": 200,
+        "module": "pulse_lite.api.ideations",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/ideations/{ideation_id}/evaluate",
+        "status": 422,
+        "module": "pulse_lite.api.ideations",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/ideations/{ideation_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.ideations",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/stories/{story_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.stories",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api01_question_budget_uses_declared_typed_error": [
+      {
+        "operation": "POST:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api01_success_and_replay_are_separate": [
+      {
+        "operation": "POST:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 201,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api01_write_schema_is_closed_and_server_owned": [
+      {
+        "operation": "POST:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api14_rejects_missing_invalid_or_incompatible_kind[?assessment_kind=spec_validation]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api14_rejects_missing_invalid_or_incompatible_kind[?assessment_kind=unsupported]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api14_rejects_missing_invalid_or_incompatible_kind[]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api14_uses_the_shared_current_gate_projection": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_api15_receipt_shape_is_nested_and_currentness_is_flat": [
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_optional_kind_filter_obeys_subject_matrix[spec_validation-/api/v1/ideations/i-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_optional_kind_filter_obeys_subject_matrix[spec_validation-/api/v1/ideations/i-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_optional_kind_filter_obeys_subject_matrix[unsupported-/api/v1/ideations/i-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_optional_kind_filter_obeys_subject_matrix[unsupported-/api/v1/ideations/i-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/ideations/i-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/ideations/i-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/quality-assessment-receipts/q-1/findings]": [
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/refinements/r-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/refinements/r-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/specs/s-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=20-/api/v1/specs/s-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/ideations/i-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/ideations/i-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/quality-assessment-receipts/q-1/findings]": [
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/refinements/r-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/refinements/r-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/specs/s-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[limit=not-an-int-/api/v1/specs/s-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/ideations/i-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/ideations/i-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/quality-assessment-receipts/q-1/findings]": [
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/refinements/r-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/refinements/r-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/specs/s-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=-1-/api/v1/specs/s-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/ideations/i-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/ideations/i-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/quality-assessment-receipts/q-1/findings]": [
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/refinements/r-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/refinements/r-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/specs/s-1/quality-assessments]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_quality_rest_pagination_is_typed_400[offset=not-an-int-/api/v1/specs/s-1/quality-findings]": [
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_removed_receipt_state_filter_is_rejected_before_read[history_only]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_removed_receipt_state_filter_is_rejected_before_read[stale]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_removed_receipt_state_filter_is_rejected_before_read[superseded]": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_quality_assessment_routes_contract::test_requirement_lint_write_uses_canonical_closed_contract": [
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 201,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_invalid_payloads_stop_at_parse_boundary[payload0]": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_invalid_payloads_stop_at_parse_boundary[payload1]": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_invalid_payloads_stop_at_parse_boundary[payload2]": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_invalid_payloads_stop_at_parse_boundary[payload3]": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_invalid_payloads_stop_at_parse_boundary[payload4]": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_invalid_payloads_stop_at_parse_boundary[payload5]": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_refinement_ambiguity_gate_route::test_status_conflict_is_a_non_retryable_409": [
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_all_domain_conflicts_are_409[research_decision_refinement_archived]": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_all_domain_conflicts_are_409[research_decision_refinement_not_draft]": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_api04_body_omits_client_refinement_version": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 2
+      }
+    ],
+    "test_research_decision_ledger_route::test_api04_publishes_resolved_evidence_error_alias": [
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[limit=20]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[limit=not-an-int]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[offset=-1]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_invalid_rest_pagination_is_typed_400[offset=not-an-int]": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_rest_head_returns_authoritative_cas_projection": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions/head",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_research_decision_ledger_route::test_rest_list_uses_exact_page_envelope": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      }
+    ],
+    "test_sqlalchemy_research_decision_ledger::test_research_decision_list_retains_native_entries_in_rest": [
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 400,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 422,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 201,
+        "module": "pulse_lite.api.refinements",
+        "requests": 4
+      },
+      {
+        "operation": "POST:/api/v1/refinements/{refinement_id}/research-decisions",
+        "status": 409,
+        "module": "pulse_lite.api.refinements",
+        "requests": 2
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_planning_projection_is_delimited_to_specs": [
+      {
+        "operation": "GET:/api/v1/ideations/{subject_id}/validation-cycle",
+        "status": 400,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_audit_maps_hidden_and_missing_results_to_the_same_404": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+        "status": 404,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 2
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_audit_maps_zero_visible_leaf_to_403": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+        "status": 403,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_audit_projects_explicit_exception_visibility": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_explicit_planning_read_preserves_unavailable_components": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_reports_missing_revision_authority_as_unavailable": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 503,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_single_maps_zero_visible_leaf_to_403": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 403,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_single_omits_hidden_validation_fields_per_check_leaf[curated_checklist]": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_single_omits_hidden_validation_fields_per_check_leaf[policy_compliance]": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_single_omits_hidden_validation_fields_per_check_leaf[requirement_lint]": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_rest_single_preserves_the_authorized_validation_section": [
+      {
+        "operation": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_workspace_metadata_route_keeps_actor_server_owned_and_payload_small": [
+      {
+        "operation": "POST:/api/v1/workspace-revisions/query",
+        "status": 200,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/workspace-revisions/query",
+        "status": 422,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_workspace_metadata_route_never_treats_missing_authority_as_unchanged[exception0-403]": [
+      {
+        "operation": "POST:/api/v1/workspace-revisions/query",
+        "status": 403,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_workspace_metadata_route_never_treats_missing_authority_as_unchanged[exception1-503]": [
+      {
+        "operation": "POST:/api/v1/workspace-revisions/query",
+        "status": 503,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ],
+    "test_validation_cycle_routes_authorization::test_workspace_metadata_route_never_treats_missing_authority_as_unchanged[exception2-404]": [
+      {
+        "operation": "POST:/api/v1/workspace-revisions/query",
+        "status": 404,
+        "module": "pulse_lite.api.validation_cycles",
+        "requests": 1
+      }
+    ]
+  }
+}

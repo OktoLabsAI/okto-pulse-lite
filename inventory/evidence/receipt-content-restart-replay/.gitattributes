@@ -1,0 +1,2 @@
+* text eol=lf
+/repeat-*.py whitespace=-blank-at-eof

@@ -1,0 +1,12 @@
+{
+  "receipt_route": "/api/v1/boards/61fc41ee-afd9-46ca-a525-1814b7cbe6f5/code-investigation-receipts/receipt-2",
+  "source_store": {
+    "receipt_row_sha256": "7325800cce475aebbd73220bb751fee025dfd61718061cd5204e37b6b790c53b",
+    "revocations": 0
+  },
+  "observed_store": {
+    "receipt_row_sha256": "7325800cce475aebbd73220bb751fee025dfd61718061cd5204e37b6b790c53b",
+    "revocations": 0
+  },
+  "original_stores_used": false
+}

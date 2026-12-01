@@ -1,0 +1,68 @@
+{
+  "wheel": {
+    "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+  },
+  "source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+  "installed_package_members": 1485,
+  "original_stores_used": false,
+  "phases": {
+    "annotation.create": 201,
+    "mockups.copy": 200,
+    "mockups.replay": 200,
+    "mockups.invalid_selection": 422,
+    "annotation.read_only_snapshot": 409,
+    "qa.copy": 200,
+    "mentions.list": 200,
+    "mentions.summary": 200,
+    "mentions.mark_seen": 200,
+    "mentions.repeat_seen": 200,
+    "mentions.missing_key": 401,
+    "mentions.unassigned": 404,
+    "activity.first_page": 200,
+    "activity.next_page": 200,
+    "activity.cursor_scope": 400,
+    "activity.unassigned": 404,
+    "architecture.missing_board": 404,
+    "before.mention_history": 200,
+    "before.mention_summary": 200,
+    "before.activity": 200,
+    "before.architecture_schema": 200,
+    "restart.mention_history": 200,
+    "restart.mention_summary": 200,
+    "restart.activity": 200,
+    "restart.architecture_schema": 200,
+    "restart.mentions.repeat_seen": 200
+  },
+  "outcomes": {
+    "annotation_author": "local-user",
+    "mockup_copies": [
+      1,
+      0
+    ],
+    "answered_qa_copied": 1,
+    "marked_seen": [
+      1,
+      0,
+      0
+    ],
+    "initial_summary": {
+      "total_mentions": 2,
+      "unseen_mentions": 2,
+      "seen_count": 0
+    },
+    "activity_pages": [
+      1,
+      1
+    ]
+  },
+  "stable_readbacks": [
+    "activity",
+    "card_mockup",
+    "copied_comment",
+    "history",
+    "schema",
+    "source_annotation",
+    "summary"
+  ]
+}

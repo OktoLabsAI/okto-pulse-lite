@@ -1,0 +1,244 @@
+{
+  "scope": "Select a synthetic Bug in the installed Knowledge Graph at desktop and mobile widths and dismiss its inline preview with Enter.",
+  "controlled_get": "Only the Board graph GET was supplied by the browser fixture. Both editions used the native source lookup, which has no row for the synthetic node.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "baseline": {
+      "browser": {
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "bounds": {
+            "title": {
+              "x": 290,
+              "y": 116,
+              "width": 294,
+              "height": 19.25
+            },
+            "close": {
+              "x": 565.046875,
+              "y": 80,
+              "width": 22.953125,
+              "height": 28
+            },
+            "showMore": {
+              "x": 290,
+              "y": 279.75,
+              "width": 294,
+              "height": 28
+            }
+          },
+          "content": "🐛 Bug × Retained Bug Source entity Could not resolve the source. Retry source lookup Confidence 80% Relevance 90% Show more",
+          "zoomPointerTarget": "zoom-out",
+          "keyboardCloseClearedSelection": true,
+          "writes": []
+        },
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "bounds": {
+            "title": {
+              "x": 290,
+              "y": 170,
+              "width": 71,
+              "height": 38.5
+            },
+            "close": {
+              "x": 342.046875,
+              "y": 134,
+              "width": 22.953125,
+              "height": 28
+            },
+            "showMore": {
+              "x": 290,
+              "y": 481,
+              "width": 71,
+              "height": 44
+            }
+          },
+          "content": "🐛 Bug × Retained Bug Source entity Could not resolve the source. Retry source lookup Confidence 80% Relevance 90% Show more",
+          "zoomPointerTarget": "kg-minimap",
+          "keyboardCloseClearedSelection": true,
+          "writes": []
+        }
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "output/playwright/r5-node-preview-viewport-pair/baseline/desktop-preview.png",
+          "sha256": "ff2011aaa5d5b1b32369464f195f5be8d6e8f2e756f609c6a4f13c2d4c888f98",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "path": "output/playwright/r5-node-preview-viewport-pair/baseline/mobile-preview.png",
+          "sha256": "4e49689acddbf068f5a9feeda175a606b177a0816962fc8a8e0c5d1f9ea5e17c",
+          "width": 390,
+          "height": 844
+        }
+      },
+      "artifacts": {
+        "verify-browser.js": {
+          "path": "inventory/evidence/node-preview-viewport-pair/baseline/verify-browser.js",
+          "sha256": "d2daf5a756c4639865a308103bfe8025aeafe99736284c7d7fcd6a889e307e50"
+        },
+        "verify-browser.log": {
+          "path": "inventory/evidence/node-preview-viewport-pair/baseline/verify-browser.log",
+          "sha256": "28a7d3253f69fa7ceda554b488e7d91acab48fa075f5647f2c225ea047f6ebe6"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/node-preview-viewport-pair/baseline/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/node-preview-viewport-pair/baseline/observed.json",
+          "sha256": "41c4111d4b6c2bc15da84ad5e35c508bbffc2bbf9e1bf08bd7991f2528e55eb1"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/node-preview-viewport-pair/baseline/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "browser": {
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "bounds": {
+            "title": {
+              "x": 290,
+              "y": 116,
+              "width": 294,
+              "height": 19.25
+            },
+            "close": {
+              "x": 565.046875,
+              "y": 80,
+              "width": 22.953125,
+              "height": 28
+            },
+            "showMore": {
+              "x": 290,
+              "y": 279.75,
+              "width": 294,
+              "height": 28
+            }
+          },
+          "content": "🐛 Bug × Retained Bug Source entity Could not resolve the source. Retry source lookup Confidence 80% Relevance 90% Show more",
+          "zoomPointerTarget": "zoom-out",
+          "keyboardCloseClearedSelection": true,
+          "writes": []
+        },
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "bounds": {
+            "title": {
+              "x": 29,
+              "y": 426,
+              "width": 294,
+              "height": 19.25
+            },
+            "close": {
+              "x": 304.046875,
+              "y": 390,
+              "width": 22.953125,
+              "height": 28
+            },
+            "showMore": {
+              "x": 29,
+              "y": 589.75,
+              "width": 294,
+              "height": 28
+            }
+          },
+          "content": "🐛 Bug × Retained Bug Source entity Could not resolve the source. Retry source lookup Confidence 80% Relevance 90% Show more",
+          "zoomPointerTarget": "zoom-out",
+          "keyboardCloseClearedSelection": true,
+          "writes": []
+        }
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "output/playwright/r5-node-preview-viewport-pair/lite/desktop-preview.png",
+          "sha256": "91360e9fbc2b79f2e5e32300e2bd11f5a737c541f3bf661501c4079eda2e6cd1",
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": {
+          "path": "output/playwright/r5-node-preview-viewport-pair/lite/mobile-preview.png",
+          "sha256": "443e35a1c526795ec341f737cd9aec622100186bc0911ad4b82a98fa779154ec",
+          "width": 390,
+          "height": 844
+        }
+      },
+      "artifacts": {
+        "verify-browser.js": {
+          "path": "inventory/evidence/node-preview-viewport-pair/lite/verify-browser.js",
+          "sha256": "6c1d6604dbe49696f672d0c83ed926ef063fc944f880a177d097a3fa82ef314b"
+        },
+        "verify-browser.log": {
+          "path": "inventory/evidence/node-preview-viewport-pair/lite/verify-browser.log",
+          "sha256": "78faa90af4fdf8eec9aa7463d41932e5414488a0d925ac44ac42446d99341cf8"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/node-preview-viewport-pair/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/node-preview-viewport-pair/lite/observed.json",
+          "sha256": "f8a75376e77b02487902c15c6b10c003b880c055d3e86943f229a6b25756a5b3"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/node-preview-viewport-pair/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "comparison": {
+    "desktop": {
+      "same_preview_text": true,
+      "zoom_pointer_target": {
+        "baseline": "zoom-out",
+        "lite": "zoom-out"
+      }
+    },
+    "mobile": {
+      "same_preview_text": true,
+      "zoom_pointer_target": {
+        "baseline": "kg-minimap",
+        "lite": "zoom-out"
+      }
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/node-preview-viewport-pair/fixture.py",
+    "sha256": "eb4df55bffd2311648b7b01d78bf4031ba6524e0f1791a38963d69bef9bbcc75"
+  },
+  "browser_config": {
+    "path": "inventory/evidence/node-preview-viewport-pair/playwright.config.json",
+    "sha256": "29d12f740c2c128c4cb3f161dfaf0a1d97c6cd0fcb35ed57bd8a41924722357e"
+  },
+  "installation_evidence": "inventory/r5-current-rest-qualification-gaps.json"
+}

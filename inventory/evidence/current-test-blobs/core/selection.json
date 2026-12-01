@@ -1,0 +1,52 @@
+{
+  "source_commit": "5e585df217a9c218794fa82297bb5200802b831e",
+  "nodes": {
+    "upstream/core/tests/test_kg_health.py::test_apply_decay_reorder_handles_edge_cases": "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_handles_edge_cases",
+    "upstream/core/tests/test_kg_health.py::test_apply_decay_reorder_reverts_stale_ranking": "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_reverts_stale_ranking",
+    "upstream/core/tests/test_kg_health.py::test_contradict_cap_preserves_floor_and_emits_log": "test_baseline:core:tests/test_kg_health.py#test_contradict_cap_preserves_floor_and_emits_log",
+    "upstream/core/tests/test_kg_health.py::test_contradict_warn_count_increments_on_cap_event": "test_baseline:core:tests/test_kg_health.py#test_contradict_warn_count_increments_on_cap_event",
+    "upstream/core/tests/test_kg_health.py::test_dead_letter_metric_reflects_dlq_rows": "test_baseline:core:tests/test_kg_health.py#test_dead_letter_metric_reflects_dlq_rows",
+    "upstream/core/tests/test_kg_health.py::test_dead_letters_are_operational_debt_not_graph_rebuild_signal": "test_baseline:core:tests/test_kg_health.py#test_dead_letters_are_operational_debt_not_graph_rebuild_signal",
+    "upstream/core/tests/test_kg_health.py::test_default_response_is_conservative_never_healthy": "test_baseline:core:tests/test_kg_health.py#test_default_response_is_conservative_never_healthy",
+    "upstream/core/tests/test_kg_health.py::test_default_score_band_bounds": "test_baseline:core:tests/test_kg_health.py#test_default_score_band_bounds",
+    "upstream/core/tests/test_kg_health.py::test_default_score_ratio_skew_emits_alarm_log": "test_baseline:core:tests/test_kg_health.py#test_default_score_ratio_skew_emits_alarm_log",
+    "upstream/core/tests/test_kg_health.py::test_discovery_open_error_is_concrete_recovery_signal": "test_baseline:core:tests/test_kg_health.py#test_discovery_open_error_is_concrete_recovery_signal",
+    "upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget": "test_baseline:core:tests/test_kg_health.py#test_each_blocking_health_probe_respects_endpoint_budget",
+    "upstream/core/tests/test_kg_health.py::test_empty_graph_after_materialized_history_requires_recovery": "test_baseline:core:tests/test_kg_health.py#test_empty_graph_after_materialized_history_requires_recovery",
+    "upstream/core/tests/test_kg_health.py::test_failed_tick_after_success_preserves_success_and_safe_error": "test_baseline:core:tests/test_kg_health.py#test_failed_tick_after_success_preserves_success_and_safe_error",
+    "upstream/core/tests/test_kg_health.py::test_get_kg_health_cold_read_does_not_wait_for_orphan_scan": "test_baseline:core:tests/test_kg_health.py#test_get_kg_health_cold_read_does_not_wait_for_orphan_scan",
+    "upstream/core/tests/test_kg_health.py::test_health_first_read_schedules_orphan_scan_without_waiting": "test_baseline:core:tests/test_kg_health.py#test_health_first_read_schedules_orphan_scan_without_waiting",
+    "upstream/core/tests/test_kg_health.py::test_health_raises_for_nonexistent_board": "test_baseline:core:tests/test_kg_health.py#test_health_raises_for_nonexistent_board",
+    "upstream/core/tests/test_kg_health.py::test_health_response_carries_10_fields": "test_baseline:core:tests/test_kg_health.py#test_health_response_carries_10_fields",
+    "upstream/core/tests/test_kg_health.py::test_health_serves_stale_projection_during_single_background_refresh": "test_baseline:core:tests/test_kg_health.py#test_health_serves_stale_projection_during_single_background_refresh",
+    "upstream/core/tests/test_kg_health.py::test_health_stays_recovery_needed_with_actionable_drilldown": "test_baseline:core:tests/test_kg_health.py#test_health_stays_recovery_needed_with_actionable_drilldown",
+    "upstream/core/tests/test_kg_health.py::test_managed_health_probe_reset_rejects_late_worker_publication": "test_baseline:core:tests/test_kg_health.py#test_managed_health_probe_reset_rejects_late_worker_publication",
+    "upstream/core/tests/test_kg_health.py::test_managed_health_probe_singleflight_and_stale_while_revalidate": "test_baseline:core:tests/test_kg_health.py#test_managed_health_probe_singleflight_and_stale_while_revalidate",
+    "upstream/core/tests/test_kg_health.py::test_native_budget_failure_stays_available_as_health_response": "test_baseline:core:tests/test_kg_health.py#test_native_budget_failure_stays_available_as_health_response",
+    "upstream/core/tests/test_kg_health.py::test_next_scheduled_at_unavailable_preserves_tick_evidence": "test_baseline:core:tests/test_kg_health.py#test_next_scheduled_at_unavailable_preserves_tick_evidence",
+    "upstream/core/tests/test_kg_health.py::test_no_tick_runs_produces_never_run_without_recovery": "test_baseline:core:tests/test_kg_health.py#test_no_tick_runs_produces_never_run_without_recovery",
+    "upstream/core/tests/test_kg_health.py::test_orphan_integrity_warning_is_at_risk_not_recovery_needed": "test_baseline:core:tests/test_kg_health.py#test_orphan_integrity_warning_is_at_risk_not_recovery_needed",
+    "upstream/core/tests/test_kg_health.py::test_orphan_refresh_is_runtime_scoped_and_generation_aware": "test_baseline:core:tests/test_kg_health.py#test_orphan_refresh_is_runtime_scoped_and_generation_aware",
+    "upstream/core/tests/test_kg_health.py::test_orphan_refresh_reset_invalidates_late_publish_and_cleanup": "test_baseline:core:tests/test_kg_health.py#test_orphan_refresh_reset_invalidates_late_publish_and_cleanup",
+    "upstream/core/tests/test_kg_health.py::test_orphan_scan_single_flight_serves_stale_while_revalidating": "test_baseline:core:tests/test_kg_health.py#test_orphan_scan_single_flight_serves_stale_while_revalidating",
+    "upstream/core/tests/test_kg_health.py::test_pool_multiplier_constant_is_three": "test_baseline:core:tests/test_kg_health.py#test_pool_multiplier_constant_is_three",
+    "upstream/core/tests/test_kg_health.py::test_queryable_graph_with_unavailable_telemetry_is_not_recovery_required": "test_baseline:core:tests/test_kg_health.py#test_queryable_graph_with_unavailable_telemetry_is_not_recovery_required",
+    "upstream/core/tests/test_kg_health.py::test_queue_metrics_reflect_pending_rows": "test_baseline:core:tests/test_kg_health.py#test_queue_metrics_reflect_pending_rows",
+    "upstream/core/tests/test_kg_health.py::test_recent_completed_tick_produces_ok_scheduler_diagnostics": "test_baseline:core:tests/test_kg_health.py#test_recent_completed_tick_produces_ok_scheduler_diagnostics",
+    "upstream/core/tests/test_kg_health.py::test_rest_health_issue_preserves_unavailable_probe_names": "test_baseline:core:tests/test_kg_health.py#test_rest_health_issue_preserves_unavailable_probe_names",
+    "upstream/core/tests/test_kg_health.py::test_running_tick_preserves_previous_checkpoint_without_recovery": "test_baseline:core:tests/test_kg_health.py#test_running_tick_preserves_previous_checkpoint_without_recovery",
+    "upstream/core/tests/test_kg_health.py::test_runtime_health_probe_pool_exposes_bounded_lifecycle_drain": "test_baseline:core:tests/test_kg_health.py#test_runtime_health_probe_pool_exposes_bounded_lifecycle_drain",
+    "upstream/core/tests/test_kg_health.py::test_runtime_health_probe_workers_retire_and_restart_with_owner_context": "test_baseline:core:tests/test_kg_health.py#test_runtime_health_probe_workers_retire_and_restart_with_owner_context",
+    "upstream/core/tests/test_kg_health.py::test_service_layer_response_matches_pydantic_model": "test_baseline:core:tests/test_kg_health.py#test_service_layer_response_matches_pydantic_model",
+    "upstream/core/tests/test_kg_health.py::test_snapshot_derived_diagnostic_marks_cached_cognitive_count_stale": "test_baseline:core:tests/test_kg_health.py#test_snapshot_derived_diagnostic_marks_cached_cognitive_count_stale",
+    "upstream/core/tests/test_kg_health.py::test_stale_success_is_scheduler_debt_not_graph_recovery": "test_baseline:core:tests/test_kg_health.py#test_stale_success_is_scheduler_debt_not_graph_recovery",
+    "upstream/core/tests/test_kg_health.py::test_storage_footprint_proxy_payload_is_not_direct_memory_telemetry": "test_baseline:core:tests/test_kg_health.py#test_storage_footprint_proxy_payload_is_not_direct_memory_telemetry",
+    "upstream/core/tests/test_kg_health.py::test_tick_evidence_query_failure_degrades_to_unknown_without_recovery": "test_baseline:core:tests/test_kg_health.py#test_tick_evidence_query_failure_degrades_to_unknown_without_recovery"
+  },
+  "source_test_files": {
+    "upstream/core/tests/test_kg_health.py": {
+      "git_blob": "c7e38a6d8e23d36e831bcd01dd80965378b4f246",
+      "sha256_lf": "79f87ab317f1a5c91646ac3c5fe736bd6125cce5d493c44664c9298b6f6db530"
+    }
+  }
+}

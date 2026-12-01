@@ -1,0 +1,24 @@
+{
+  "missing_adapter_parameters": [
+    "expected_delivery_context",
+    "expected_delivery_context_provenance",
+    "expected_source_context_manifest",
+    "expected_source_context_sha256",
+    "next_delivery_context",
+    "next_delivery_context_provenance",
+    "next_source_context_manifest",
+    "next_source_context_sha256"
+  ],
+  "live_exception": "TypeError: CommunitySqlAlchemyCodeTraceabilityStore.apply_spec_evidence_rebase() got an unexpected keyword argument 'expected_delivery_context'",
+  "persisted_spec": [
+    1,
+    "brownfield",
+    "b62086c9-a9df-4550-981c-28faefb92e96",
+    1,
+    "34d50269fe2f1857bf189d4148f49f1395d8650ad7980659bf999e94e84db1fb"
+  ],
+  "target_snapshot": [
+    3,
+    "147b9e93db6ad32090976835b614714f476514b6ea7b5deb577772e4079a58a3"
+  ]
+}

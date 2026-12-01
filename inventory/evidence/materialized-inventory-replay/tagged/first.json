@@ -1,0 +1,455 @@
+{
+  "stats": {
+    "graph_schema_version": "0.8.0",
+    "node_counts_by_type": {
+      "Decision": 0,
+      "Criterion": 0,
+      "Constraint": 0,
+      "Assumption": 0,
+      "Requirement": 0,
+      "Entity": 0,
+      "APIContract": 0,
+      "TestScenario": 0,
+      "Bug": 0,
+      "Learning": 0,
+      "Alternative": 0
+    }
+  },
+  "before_probes": {
+    "health": {
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+      "probe_diagnostics": {
+        "graph_snapshot": {
+          "status": "unavailable",
+          "reason": "probe_budget_exceeded:board_telemetry",
+          "age_seconds": null,
+          "refresh_in_progress": true
+        },
+        "artifact_snapshot": {
+          "status": "available",
+          "reason": "ok",
+          "age_seconds": 0.168,
+          "refresh_in_progress": false
+        },
+        "parity_snapshot": {
+          "status": "unavailable",
+          "reason": "probe_budget_exceeded:digest_layer_parity",
+          "age_seconds": null,
+          "refresh_in_progress": true
+        },
+        "discovery_snapshot": {
+          "status": "available",
+          "reason": "global_discovery_anchor_primary_present",
+          "age_seconds": 0.0,
+          "refresh_in_progress": false
+        },
+        "graph_metrics": {
+          "status": "available",
+          "reason": "ok"
+        },
+        "schema_version": {
+          "status": "available",
+          "reason": "ok"
+        },
+        "discovery_telemetry": {
+          "status": "available",
+          "reason": "global_discovery_anchor_primary_present"
+        },
+        "current_generation": {
+          "status": "available",
+          "reason": "ok",
+          "source_status": "available",
+          "snapshot_freshness": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 0.168,
+            "refresh_in_progress": false,
+            "is_stale": false,
+            "max_age_seconds": 30.0
+          }
+        },
+        "storage_footprint": {
+          "status": "unavailable",
+          "reason": "probe_budget_exceeded"
+        },
+        "native_runtime_budget": {
+          "status": "available",
+          "reason": null
+        },
+        "layer_counts": {
+          "status": "unavailable",
+          "reason": "probe_budget_exceeded"
+        },
+        "cognitive_items": {
+          "status": "available",
+          "reason": "ok",
+          "source_status": "available",
+          "snapshot_freshness": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 0.168,
+            "refresh_in_progress": false,
+            "is_stale": false,
+            "max_age_seconds": 30.0
+          }
+        },
+        "rebuild_source_diagnostics": {
+          "status": "available",
+          "reason": "ok",
+          "source_status": "available",
+          "snapshot_freshness": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 0.168,
+            "refresh_in_progress": false,
+            "is_stale": false,
+            "max_age_seconds": 30.0
+          }
+        },
+        "stale_canonical_parity": {
+          "status": "unavailable",
+          "reason": "probe_budget_exceeded:digest_layer_parity"
+        },
+        "digest_layer_parity": {
+          "status": "unavailable",
+          "reason": "probe_budget_exceeded"
+        }
+      }
+    },
+    "inventory": {
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    }
+  },
+  "scalar_queries": {
+    "Decision.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Decision.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Criterion.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Criterion.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Constraint.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Constraint.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Assumption.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Assumption.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Requirement.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Requirement.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Entity.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Entity.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "APIContract.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "APIContract.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "TestScenario.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "TestScenario.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Bug.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Bug.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Learning.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Learning.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Alternative.relevance": {
+      "status": 200,
+      "columns": [
+        "n.relevance_score"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    },
+    "Alternative.layer": {
+      "status": 200,
+      "columns": [
+        "n.graph_layer",
+        "n.maturity_status"
+      ],
+      "rows": [],
+      "error": null,
+      "query_state": "canonical_only"
+    }
+  },
+  "after_probes": {
+    "health": {
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;health_probe_unavailable:digest_layer_parity,stale_canonical_parity",
+      "probe_diagnostics": {
+        "graph_snapshot": {
+          "status": "available",
+          "reason": "ok",
+          "age_seconds": 3.319,
+          "refresh_in_progress": false
+        },
+        "artifact_snapshot": {
+          "status": "available",
+          "reason": "ok",
+          "age_seconds": 3.539,
+          "refresh_in_progress": false
+        },
+        "parity_snapshot": {
+          "status": "stale",
+          "reason": "cache_expired_refresh_scheduled",
+          "age_seconds": 0.0,
+          "refresh_in_progress": false
+        },
+        "discovery_snapshot": {
+          "status": "available",
+          "reason": "global_discovery_anchor_primary_present",
+          "age_seconds": 0.0,
+          "refresh_in_progress": false
+        },
+        "graph_metrics": {
+          "status": "available",
+          "reason": "ok"
+        },
+        "schema_version": {
+          "status": "available",
+          "reason": "ok"
+        },
+        "discovery_telemetry": {
+          "status": "available",
+          "reason": "global_discovery_anchor_primary_present"
+        },
+        "current_generation": {
+          "status": "available",
+          "reason": "ok",
+          "source_status": "available",
+          "snapshot_freshness": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 3.539,
+            "refresh_in_progress": false,
+            "is_stale": false,
+            "max_age_seconds": 30.0
+          }
+        },
+        "storage_footprint": {
+          "status": "unavailable",
+          "reason": "footprint_unavailable"
+        },
+        "native_runtime_budget": {
+          "status": "available",
+          "reason": null
+        },
+        "layer_counts": {
+          "status": "unavailable",
+          "reason": "layer_columns_unavailable"
+        },
+        "cognitive_items": {
+          "status": "available",
+          "reason": "ok",
+          "source_status": "available",
+          "snapshot_freshness": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 3.539,
+            "refresh_in_progress": false,
+            "is_stale": false,
+            "max_age_seconds": 30.0
+          }
+        },
+        "rebuild_source_diagnostics": {
+          "status": "available",
+          "reason": "ok",
+          "source_status": "available",
+          "snapshot_freshness": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 3.539,
+            "refresh_in_progress": false,
+            "is_stale": false,
+            "max_age_seconds": 30.0
+          }
+        },
+        "stale_canonical_parity": {
+          "status": "unavailable",
+          "reason": "cache_expired_refresh_scheduled"
+        },
+        "digest_layer_parity": {
+          "status": "unavailable",
+          "reason": "global_discovery_read_failed"
+        }
+      }
+    },
+    "inventory": {
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    }
+  }
+}

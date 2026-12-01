@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-service-state">
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_allows_existing_scenario_with_new_test_card" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_native_bug_start_requires_new_regression_test_task" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_native_bug_start_refuses_missing_regression_test_task" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_rejects_same_spec_unrelated_scenario" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_rejects_cross_spec_scenario_reference" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_rejects_pre_bug_test_card_even_when_scenario_eligible" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_path_a_preserves_locked_spec_canonical_content" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_done_spec_bug_without_regression_still_blocked" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_post_closure_bug_executes_preserving_spec_and_lineage" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_path_b_full_lineage_blocks_coverage_pending_and_preview_agrees" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_bug_gate_path_b_draft_amendment_blocks_blocked_status" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_confirm_amendment_coverage_enables_gate_allow" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_rest_confirms_bound_amendment_coverage_and_preserves_gate" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_confirm_rejects_foreign_artifact_binding" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_confirm_rejects_unmet_preconditions" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_create_strips_reserved_coverage_confirmation_key" />
+    <testcase classname="upstream.core.tests.test_bug_regression_locked_spec" name="test_native_cross_spec_regression_requires_amendment" />
+    <testcase classname="upstream.core.tests.test_flow_health_settings" name="test_board_settings_publish_closed_versioned_flow_health_defaults" />
+    <testcase classname="upstream.core.tests.test_flow_health_settings" name="test_successor_policy_preserves_the_complete_board_settings_document" />
+    <testcase classname="upstream.core.tests.test_flow_health_settings" name="test_restore_uses_defaults_and_advances_revision" />
+    <testcase classname="upstream.core.tests.test_flow_health_settings" name="test_flow_projection_resolves_the_typed_nested_policy" />
+    <testcase classname="upstream.core.tests.test_flow_health_settings" name="test_board_service_write_fences_the_full_settings_document" />
+    <testcase classname="upstream.core.tests.test_flow_health_settings" name="test_board_service_lost_update_race_fails_before_mutation" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_invalid_scenario_type_is_rejected_before_dependencies[post-/api/v1/boards/never-reached/specs-body0]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_invalid_scenario_type_is_rejected_before_dependencies[patch-/api/v1/specs/never-reached-body1]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_patch_spec_invalid_scenario_type_fails_closed" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_patch_spec_valid_scenario_type_persists" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_collection_rejects_stale_authored_version_without_erasing_first_write" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_collection_version_is_strict_positive_integer[True]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_collection_version_is_strict_positive_integer[0]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_collection_version_is_strict_positive_integer[-1]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_collection_version_is_strict_positive_integer[1]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_collection_version_is_strict_positive_integer[1.5]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_snapshot_conflict_is_actionable_and_reviewed_write_succeeds" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_version_requires_a_well_formed_scenario_snapshot[None]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_version_requires_a_well_formed_scenario_snapshot[]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_version_requires_a_well_formed_scenario_snapshot[wrong]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_version_requires_a_well_formed_scenario_snapshot[True]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_version_requires_a_well_formed_scenario_snapshot[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_scenario_version_guard_cannot_be_presented_as_generic_spec_cas" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_mockup_collection_rejects_old_base_without_erasing_new_screen" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_mockup_collection_requires_a_valid_snapshot[None]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_mockup_collection_requires_a_valid_snapshot[]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_mockup_collection_requires_a_valid_snapshot[bad]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_mockup_collection_requires_a_valid_snapshot[True]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_authored_mockup_collection_requires_a_valid_snapshot[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_patch_rejects_type_alias_without_mutation" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_patch_omitted_type_preserves_existing_and_defaults_new" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_patch_omitted_type_refuses_unknown_stored_type" />
+    <testcase classname="upstream.core.tests.test_scenario_type_rest_contract" name="test_rest_patch_repairs_explicit_legacy_scenario_type" />
+    <testcase classname="tests.test_agent_mentions_rest" name="test_agent_mentions_rest_matches_native_and_serializes_seen_replay" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_reopen_requires_new_review_and_preserves_original_verdict[approve]" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_reopen_requires_new_review_and_preserves_original_verdict[reject]" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_new_approval_does_not_supersede_same_edition_rejection" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_completed_spec_can_resume_execution_and_preserve_its_review" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_failed_reopen_rolls_back_edition_and_evaluation_currentness" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_unscoped_review_is_refused_without_repair_or_lifecycle_change" />
+    <testcase classname="tests.test_spec_evaluation_reopen_characterization" name="test_concurrent_reviews_do_not_overwrite_an_accepted_verdict" />
+  </testsuite>
+</testsuites>

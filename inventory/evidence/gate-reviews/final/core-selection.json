@@ -1,0 +1,9 @@
+{
+  "review": "final",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_architecture_propagation_enforcement.py",
+    "upstream/core/tests/test_decision_review.py",
+    "upstream/core/tests/test_spec_resource_auto_propagation.py"
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "scope": "Core test-file differences authorized for moving the source checkout. A separate runtime comparison checks the published native Code Traceability registrations.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "source_review": {
+    "tagged_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "examined_files": 44,
+    "qualified_files": 17,
+    "checkout_sources": {
+      "upstream/core/tests/repository_checkout_testing.py": "08ebf7677b461553003542d4b259164fbdd810f0",
+      "src/core/application/boundary/repository_checkout.py": "a28e66d35ff71693741dfb10319c595a17b8b32e"
+    },
+    "cases": {
+      "files:core:tests/test_af13_kg_scope_auth.py": {
+        "candidate_path": "upstream/core/tests/test_af13_kg_scope_auth.py",
+        "authority": "M01/R07",
+        "baseline_blob": "21a2ecd83855912dd5a7824e68161fa4bd0cfaf8",
+        "candidate_blob": "2453d81d7d43e06d26757f0f5cb6c9de2c747f1c",
+        "normalized_ast_sha256": "ae7cca758b1926c8ab8e89c07c5512a2f27a1caa7cec37e94990d86f5b37884a",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af23_guidelines_scope.py": {
+        "candidate_path": "upstream/core/tests/test_af23_guidelines_scope.py",
+        "authority": "M01/R07",
+        "baseline_blob": "42879cbfb98b5be2910bafda6616ba1de4e4901f",
+        "candidate_blob": "ac22b2ec37fc1661034ef0e81fd4d19626860bff",
+        "normalized_ast_sha256": "389073c69219919ed2f5868ae67dded194582f48747060828756a0c4f462a3c6",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af29_durable_artifact_boundary.py": {
+        "candidate_path": "upstream/core/tests/test_af29_durable_artifact_boundary.py",
+        "authority": "M01/R07",
+        "baseline_blob": "b568d0a955141e3b237594b6ed40d3fe815069a2",
+        "candidate_blob": "bedfa87dd12865a4e3029997ab016f5c5030f9d0",
+        "normalized_ast_sha256": "f04d392b15e1f6ae19a047ddd225b9a7d9d17ef0b2cfd6072c500ad68f1133ca",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af29_s2_kg_local_mechanics_boundary.py": {
+        "candidate_path": "upstream/core/tests/test_af29_s2_kg_local_mechanics_boundary.py",
+        "authority": "M01/R07",
+        "baseline_blob": "66d9d44fadf4d631c1118b16cf4e092f9fafec9f",
+        "candidate_blob": "3514091110711265670fb801368195a55f8d2d06",
+        "normalized_ast_sha256": "a58615f218ad98612333ae752d034b40bd94b6a9e91145fe7ece11cbbcae51ec",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af31_s3_telemetry_effect_boundaries.py": {
+        "candidate_path": "upstream/core/tests/test_af31_s3_telemetry_effect_boundaries.py",
+        "authority": "M01/R07",
+        "baseline_blob": "ef54c8581cc48c76fbb02541042aac5eedd8ca61",
+        "candidate_blob": "a4b8612876319c2b278bd6c8d18e2c13d811f177",
+        "normalized_ast_sha256": "472e69c9c13861455d146a52c1b280c8b462134f3844fd5b5efa54b4527f8155",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af31_s4_core_settings_defaults.py": {
+        "candidate_path": "upstream/core/tests/test_af31_s4_core_settings_defaults.py",
+        "authority": "M01/R07",
+        "baseline_blob": "05f61dc20218aa5de6e11040bbd5f9858d1129a6",
+        "candidate_blob": "9ccab50c24975e2c8d382d2a5c114c58f3691639",
+        "normalized_ast_sha256": "cc78707c25de324c3709b150b2de664f4b5f5049dbb289543468401b855c594b",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af35_s5_documentation_matrix.py": {
+        "candidate_path": "upstream/core/tests/test_af35_s5_documentation_matrix.py",
+        "authority": "M01/R07",
+        "baseline_blob": "ff611fba17154138c55229b0c6847a28b5915644",
+        "candidate_blob": "47e2c3fc3d9ebb81bf8660c69df0359dd8b833f1",
+        "normalized_ast_sha256": "76e4d4b3975373ffba168cf897dbd5abe59cd48d47d4877e6b01b69e7288cbe8",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_af35_s5_relational_final_gate.py": {
+        "candidate_path": "upstream/core/tests/test_af35_s5_relational_final_gate.py",
+        "authority": "M01/R07",
+        "baseline_blob": "a037cdd2d52e7f310c758657bbf94532df57f7c7",
+        "candidate_blob": "378f3e726803bd7ededc5f967891c44f45ff6f7f",
+        "normalized_ast_sha256": "fd304f878e082a143d52627e65888455d820aabc94c6304461da34f2a77e28a5",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_amendment_revision_api.py": {
+        "candidate_path": "upstream/core/tests/test_amendment_revision_api.py",
+        "authority": "M01/R07",
+        "baseline_blob": "2ccd51cc9e94cae2c05eceaf49212e34dbc908f4",
+        "candidate_blob": "fdb5433927b4096ace1e521703f86d1270914760",
+        "normalized_ast_sha256": "c02258f9b56af653753cc673e5c6575a1d9e9f2b21d3198ca75d87911779a811",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_analytics_card_type.py": {
+        "candidate_path": "upstream/core/tests/test_analytics_card_type.py",
+        "authority": "M01/R07",
+        "baseline_blob": "223a23e76fe572b43ae2051821f553641034e41b",
+        "candidate_blob": "fd192da73f08daf0decceca64e680df4304d148b",
+        "normalized_ast_sha256": "8753f07aa569210aac9f90a35dd76738db230c983ffb4ef2b3b0039cfc58de45",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_analytics_contract_v2.py": {
+        "candidate_path": "upstream/core/tests/test_analytics_contract_v2.py",
+        "authority": "M01/R07",
+        "baseline_blob": "3bc23adfd0daaeb2d2c7100420e9dfe1dfadf320",
+        "candidate_blob": "e8b884dbd697b5da7abc74f29ae27931102d392b",
+        "normalized_ast_sha256": "d399582995c84d9e5ecd49c77ade435b8cf839ce58a444d566a2d29d9616fecb",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_analytics_coverage_boundary.py": {
+        "candidate_path": "upstream/core/tests/test_analytics_coverage_boundary.py",
+        "authority": "M01/R07",
+        "baseline_blob": "e6ea4d2301f03a03af0851eb64a4a6a1fc343f42",
+        "candidate_blob": "0d4e4ca33364a2ec1d8ceffa183c0ae5421ae58a",
+        "normalized_ast_sha256": "ce145f4e50d026a2328afc5d61716096a794f81dbaf87a8a4a3bdc46e50ca4dd",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_api_contract_doc_drift_guard.py": {
+        "candidate_path": "upstream/core/tests/test_api_contract_doc_drift_guard.py",
+        "authority": "M01/R07",
+        "baseline_blob": "7660455829b4d41d3e345e1ae84c8d2cbc9bc3c4",
+        "candidate_blob": "536301ea1d032b50a7d21f8c8c49b2fb02214c19",
+        "normalized_ast_sha256": "f443728cfd8f904a3cb38db425957a8c87e0c9b4022732a82468f2aca9252496",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_architecture_propagation_report_and_gate.py": {
+        "candidate_path": "upstream/core/tests/test_architecture_propagation_report_and_gate.py",
+        "authority": "M01/R07",
+        "baseline_blob": "6b8b3e9f4e62c4a3af522958f5239fb1673da353",
+        "candidate_blob": "29401e4a6470b04b0e849afc623b444b6de9c99c",
+        "normalized_ast_sha256": "d6182a7cb7d83d055286a9ffe6b19589aba9720a929c037452e5947d0605655d",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_contextual_code_evidence_guidance.py": {
+        "candidate_path": "upstream/core/tests/test_contextual_code_evidence_guidance.py",
+        "authority": "M01/R07",
+        "baseline_blob": "abdc693a0cab4d4dec5921fa28efe28a9270e7f2",
+        "candidate_blob": "78c6dcb247fbf9ab9b31d7bd591dbdb95ad9137f",
+        "normalized_ast_sha256": "7aaf03da361adfa87210fb8d7bd27af8ede2dd4083dcb2d1e6c0fab85d767c6c",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_quality_resources_proposed_questions_doc.py": {
+        "candidate_path": "upstream/core/tests/test_quality_resources_proposed_questions_doc.py",
+        "authority": "M01/R07",
+        "baseline_blob": "fbbfb5a17b316b7bc119e037195e5c05fdc27734",
+        "candidate_blob": "17639e69749bc250ea60ba0b167f042660c72d49",
+        "normalized_ast_sha256": "1dbf1f024b8cfc300c45c9333493a9104eae1436cc2f585b08161637c53969b2",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      },
+      "files:core:tests/test_skb_b10_policy_transition_transport.py": {
+        "candidate_path": "upstream/core/tests/test_skb_b10_policy_transition_transport.py",
+        "authority": "M01/R07",
+        "baseline_blob": "075058d7c4cb6cdfae2b599f759093ceb3fe8994",
+        "candidate_blob": "ad63f8e86f7a8987dcf0b7459ca7293052600175",
+        "normalized_ast_sha256": "986195aa9db97e490c5d3e41445dcaacd6a201f42a55cfc28721cebafdc6b9f0",
+        "source_paths": {
+          "tagged": 1,
+          "lite": 1
+        }
+      }
+    }
+  },
+  "test_execution": {
+    "edition": "Lite",
+    "source": "checkout",
+    "passed": 131,
+    "junit": {
+      "path": "inventory/evidence/core-test-source-paths/lite.xml",
+      "sha256": "b19b3db4bfcb911e7076b3c060ff49426644803bd4fd95c748a246033a01f23d"
+    }
+  },
+  "native_catalog": {
+    "test_source": {
+      "baseline": {
+        "path": "tests/test_contextual_code_traceability_mcp.py",
+        "git_blob": "e6c20edd0b78bc4e2168598b4b2ed274504a3cb1",
+        "asserted_count": 21
+      },
+      "lite": {
+        "path": "upstream/core/tests/test_contextual_code_traceability_mcp.py",
+        "git_blob": "1f42edc5fa9a95dcbc0ab8d6d0e1a14767779f96",
+        "asserted_count": 26
+      }
+    },
+    "runner": {
+      "path": "inventory/evidence/core-test-source-paths/catalog.py",
+      "sha256": "caf4372cce023d47d47d4f733956db2783d73d5cb174b22d6cd978945b8a884e"
+    },
+    "observations": {
+      "baseline": {
+        "catalog": {
+          "path": "inventory/evidence/core-test-source-paths/baseline-catalog.json",
+          "sha256": "6140a42a4488f0b508d5b41522ab909aeb26ae9171c06bb0d5d0ff1271efc789"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "catalog": {
+          "path": "inventory/evidence/core-test-source-paths/lite-catalog.json",
+          "sha256": "6140a42a4488f0b508d5b41522ab909aeb26ae9171c06bb0d5d0ff1271efc789"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+          "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+        }
+      }
+    }
+  }
+}

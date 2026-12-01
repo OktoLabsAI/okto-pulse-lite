@@ -1,0 +1,42 @@
+{
+  "off accepts an unbound mockup": {
+    "method": "POST",
+    "status": 201,
+    "gate": {
+      "mode": "off",
+      "outcome": "not_applicable"
+    },
+    "version_delta": 1,
+    "mockups_delta": 1
+  },
+  "advisory stores an unbound mockup": {
+    "method": "POST",
+    "status": 201,
+    "gate": {
+      "mode": "advisory",
+      "outcome": "warning",
+      "reason": "design_system_required",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 1,
+    "mockups_delta": 1
+  },
+  "pinned before restart": {
+    "source": "board_link",
+    "version": 1,
+    "pinned_version": 1,
+    "catalog_version": 2,
+    "version_is_current": false
+  },
+  "blocking accepts pinned revision": {
+    "method": "POST",
+    "status": 201,
+    "gate": {
+      "mode": "blocking",
+      "outcome": "pass",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 1,
+    "mockups_delta": 1
+  }
+}

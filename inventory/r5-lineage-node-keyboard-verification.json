@@ -1,0 +1,246 @@
+{
+  "scope": "Keyboard selection and detail navigation inside the installed Lineage and Dependencies canvas.",
+  "authority": [
+    "K03",
+    "K04",
+    "K13",
+    "K14",
+    "A62"
+  ],
+  "previous_product": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "product_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+  },
+  "identical_backend_members": 1405,
+  "served_asset_count": 79,
+  "served_assets": {
+    "path": "inventory/evidence/lineage-node-keyboard-replay/served-assets.json",
+    "sha256": "96c624afc290e3761d1def39ff1b65d91b774b8927f5e1f792b59ad2800d5d04"
+  },
+  "openapi": {
+    "path": "inventory/evidence/lineage-node-rest-openapi/openapi.json",
+    "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+  },
+  "server_runner": {
+    "path": "inventory/evidence/lineage-node-keyboard-replay/serve.py",
+    "sha256": "9e6aa0ce439e4b27b43d314e848b591059298806cb86d8edfdf107b98db09a27"
+  },
+  "live_runtime": {
+    "path": "inventory/evidence/lineage-node-keyboard-replay/live.json",
+    "sha256": "783934371c61968690a3b187ea8fc45daf10872716542b4aaec56d4999d6952c"
+  },
+  "live_runner": {
+    "path": "inventory/evidence/lineage-node-keyboard-replay/live.py",
+    "sha256": "e6c647d0583998906dd4bfce3e514e2d6ab0fc320e3f3638978bd4878dbf520b"
+  },
+  "focused_passed": 31,
+  "focused_junit": {
+    "path": "inventory/evidence/lineage-node-keyboard-replay/focused.xml",
+    "sha256": "c23c42bd657bd4b896d6585514fc26f5126ed749901189c0017be3f6fb6b2815"
+  },
+  "red_log": {
+    "path": "inventory/evidence/lineage-node-keyboard-replay/red.log",
+    "sha256": "70596971a42edb8738cd7705d8ff7b35dafa6b3280dca75caf1d0e722392ed3d"
+  },
+  "full_frontend": {
+    "files": 309,
+    "passed": 3188,
+    "historical_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/full-final.xml",
+      "sha256": "2b4375763876cda72bb707263ef110ba3e54039abd8d18deea4ddfb7fcd240b2"
+    },
+    "replay": "inventory/r5-task-threshold-labels-verification.json"
+  },
+  "browser": {
+    "observations": {
+      "cases": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "enterTabs": 17,
+          "spaceTabs": 27,
+          "selectedByEnter": "Lineage Bug",
+          "selectedBySpace": "Lineage Test",
+          "keyboardOpenedDetails": true,
+          "sourcePathExpanded": true,
+          "focusRestored": true,
+          "exposedPrecedes": 7,
+          "description": "Press Enter or Space to select this node. Use Show details to open the selected entity."
+        },
+        {
+          "viewport": {
+            "width": 430,
+            "height": 932
+          },
+          "enterTabs": 17,
+          "spaceTabs": 27,
+          "selectedByEnter": "Lineage Bug",
+          "selectedBySpace": "Lineage Test",
+          "keyboardOpenedDetails": true,
+          "sourcePathExpanded": true,
+          "focusRestored": true,
+          "exposedPrecedes": 7,
+          "description": "Press Enter or Space to select this node. Use Show details to open the selected entity."
+        }
+      ],
+      "writes": [],
+      "errors": []
+    },
+    "log": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/browser.log",
+      "sha256": "a7ae98dc5fa127c70d3249c5cd96c71599fb6b1ba67e5e8383f1bde6ec5401e6"
+    },
+    "clean_console": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/browser-console-summary.log",
+      "sha256": "2d80efd75a822a16dc2dc6581458c3b7dcd615296de26f702a67241f86a9e5ff"
+    },
+    "runtime_activation_503": 0,
+    "ready": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/ready.json",
+      "sha256": "39ca0553b6ad0cdca703e6a2ef19fa9549cb04dd2e61715ef1f536725ccb0880"
+    },
+    "read_only": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/read-only.json",
+      "sha256": "f873fb74febe784b8cc91728e43e27045f1cbb722a861dbff7d7eb7ce22f999d"
+    },
+    "runner": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/keyboard-replay.js",
+      "sha256": "c93e20e958c0daf03675fe9e6a0173fb782a43a93209f3fbb4ab3f1c3b253b46"
+    },
+    "screenshots": [
+      {
+        "path": "inventory/evidence/lineage-node-keyboard-replay/lineage-node-1440.png",
+        "sha256": "c054994050c0e036e1cc524ff65983a538c815ccc3f45e28cbb05b9c317ad0cb"
+      },
+      {
+        "path": "inventory/evidence/lineage-node-keyboard-replay/lineage-node-430.png",
+        "sha256": "4bcce81928f2e050e2b2a15ff78ad131cb3413a6b8441e07213727e1dce8c958"
+      }
+    ]
+  },
+  "historical_browser": {
+    "observations": {
+      "cases": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "enterTabs": 17,
+          "spaceTabs": 27,
+          "selectedByEnter": "Lineage Bug",
+          "selectedBySpace": "Lineage Test",
+          "keyboardOpenedDetails": true,
+          "sourcePathExpanded": true,
+          "focusRestored": true,
+          "exposedPrecedes": 7,
+          "description": "Press Enter or Space to select this node. Use Show details to open the selected entity."
+        },
+        {
+          "viewport": {
+            "width": 430,
+            "height": 932
+          },
+          "enterTabs": 17,
+          "spaceTabs": 27,
+          "selectedByEnter": "Lineage Bug",
+          "selectedBySpace": "Lineage Test",
+          "keyboardOpenedDetails": true,
+          "sourcePathExpanded": true,
+          "focusRestored": true,
+          "exposedPrecedes": 7,
+          "description": "Press Enter or Space to select this node. Use Show details to open the selected entity."
+        }
+      ],
+      "writes": [],
+      "errors": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/browser-final.log",
+      "sha256": "b26e0fd9adc0c756567701275bef7be5a989491671bc9e25984ce454418c3513"
+    },
+    "ready": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/installed-final/ready.json",
+      "sha256": "da33acd236267f5b6992056f82507d1a94492dfe8f3ddf691706435a848845e6"
+    },
+    "read_only": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/installed-final/read-only.json",
+      "sha256": "6a8b636f838d1f5eeb70801cbaf4ad770bbe6a5978ed928763667e9df66555a4"
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/keyboard-final.js",
+      "sha256": "773acbca2cf975abc9964c7ca56677278eda7c4ab14dd43bdb4ac1f60089b2c2"
+    },
+    "console": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/.playwright-cli/console-2026-11-28T09-23-52-981Z.log",
+      "sha256": "cc2cca23ceb38cdcdd75c59a1f3bbeb2396716d6b3d6ed7df300458b13da93b0"
+    },
+    "console_span": [
+      1,
+      4
+    ],
+    "runtime_activation_503": 4,
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png",
+        "sha256": "ec980521659e704dbe70e935b031bbc8b7dc5217d85c60e54619c76a87ded234"
+      },
+      {
+        "path": "output/playwright/r5-lineage-node-keyboard/lineage-node-430.png",
+        "sha256": "d5f9e6eba061d5233f16561e4f3711112daac2a6fcc3edc2e91a68e9fc5204a5"
+      }
+    ]
+  },
+  "historical_artifacts": {
+    "served_assets": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/installed-final/served-assets.json",
+      "sha256": "96c624afc290e3761d1def39ff1b65d91b774b8927f5e1f792b59ad2800d5d04"
+    },
+    "server_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/serve-final.py",
+      "sha256": "da4d04875a40e0bd6c7906b12720c985ca988c265d4a01af56119b011e9dbfcc"
+    },
+    "live_runtime": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/live.json",
+      "sha256": "783934371c61968690a3b187ea8fc45daf10872716542b4aaec56d4999d6952c"
+    },
+    "live_runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/live-final.py",
+      "sha256": "c5c21bf759816c883c8ae294ab5f5386c8e0752c9bee80cf18ef0902d2c33376"
+    },
+    "focused_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/focused-final.xml",
+      "sha256": "f48e4ccb007f2f46eeaf38caab0cf85f48e2118327108cf09aba2c1566b93c4f"
+    },
+    "red_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/red.log",
+      "sha256": "6bc511638f19fb701bf5fc040bc8ece24220639aa01016dd2660ff9ddccbab35"
+    }
+  },
+  "replay_terminal": {
+    "browser": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/browser.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "focused": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/focused.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "red": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/red.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    "live": {
+      "path": "inventory/evidence/lineage-node-keyboard-replay/live.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  }
+}

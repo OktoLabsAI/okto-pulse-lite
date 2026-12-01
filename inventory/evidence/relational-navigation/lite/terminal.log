@@ -1,0 +1,1 @@
+lite {'relationships': 87, 'navigation_reads': 261, 'by_direction': {'ONETOMANY': 42, 'MANYTOONE': 45}, 'native_tables': 172, 'native_foreign_keys': 285, 'inherited_foreign_keys': 276}

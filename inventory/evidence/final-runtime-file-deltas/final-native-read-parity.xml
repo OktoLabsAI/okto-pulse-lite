@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-native-read-parity">
+    <testcase classname="tests.test_lite_mcp_card_reads" name="test_card_detail_and_status_pages_preserve_native_scope_and_projection" />
+    <testcase classname="tests.test_lite_mcp_spec_detail" name="test_spec_detail_preserves_native_families_cards_and_policy_with_legacy_storage" />
+    <testcase classname="tests.test_lite_mcp_spec_collections" name="test_native_spec_lists_keep_resolved_links_coverage_and_snapshot_pages" />
+    <testcase classname="tests.test_lite_mcp_spec_evaluations" name="test_public_spec_evaluations_preserve_authorship_and_native_history" />
+  </testsuite>
+</testsuites>

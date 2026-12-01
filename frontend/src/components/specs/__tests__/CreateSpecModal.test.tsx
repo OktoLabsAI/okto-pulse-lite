@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CreateSpecModal } from '../CreateSpecModal';
 
@@ -38,6 +39,40 @@ describe('CreateSpecModal current requirement contract', () => {
     const title = screen.getByPlaceholderText('What needs to be built?');
     fireEvent.change(title, { target: { value: 'New Spec' } });
     fireEvent.submit(title.closest('form')!);
+    expect(api.createSpec).not.toHaveBeenCalled();
+  });
+
+  it('restores focus after removing a draft requirement and dismissing the form', async () => {
+    function FormHarness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Open Spec form</button>
+          {open && <CreateSpecModal boardId="board" onClose={() => setOpen(false)} onCreated={vi.fn()} />}
+        </>
+      );
+    }
+
+    render(<FormHarness />);
+    const opener = screen.getByRole('button', { name: 'Open Spec form' });
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = screen.getByRole('dialog', { name: 'New Spec' });
+    await waitFor(() => expect(within(dialog).getByRole('textbox', { name: /^Title/ })).toHaveFocus());
+
+    const draft = within(dialog).getByRole('textbox', { name: 'Functional Requirements' });
+    draft.focus();
+    fireEvent.change(draft, { target: { value: 'Retain the input' } });
+    fireEvent.keyDown(draft, { key: 'Enter' });
+    const remove = within(dialog).getByRole('button', { name: 'Remove Retain the input' });
+    remove.focus();
+    fireEvent.click(remove);
+    expect(remove).not.toBeInTheDocument();
+    expect(draft).toHaveFocus();
+
+    fireEvent.keyDown(draft, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
     expect(api.createSpec).not.toHaveBeenCalled();
   });
 });

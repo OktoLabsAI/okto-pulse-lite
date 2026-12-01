@@ -1,0 +1,56 @@
+{
+  "scope": "Offline default runtime exports and the exit status of the exact container smoke pipeline.",
+  "checked_out_commit": "fee857093c01d346f183fd79c901a4c26aa5a42f",
+  "exports": {
+    "core": {
+      "path": "inventory/evidence/release-config-replay/core-runtime.txt",
+      "sha256": "3022a577c5024827287982b918442a0f6550813417b5edcd13eda37f44b049d5"
+    },
+    "community": {
+      "path": "inventory/evidence/release-config-replay/community-runtime.txt",
+      "sha256": "db48ab9693b24701d1affe3e83147ed1428a0888711bd3d1eccd9a559ba502f3"
+    },
+    "lite": {
+      "path": "inventory/evidence/release-config-replay/lite-runtime.txt",
+      "sha256": "141657524d8263b4f9b52e38fc7ed27565c9e6eda9a2992a3133f33fa70b84f2"
+    }
+  },
+  "runtime_comparison": {
+    "packages": {
+      "core": 7,
+      "community": 145,
+      "lite": 146
+    },
+    "additions": [
+      "mini-racer"
+    ]
+  },
+  "workflow": {
+    "shell": "bash",
+    "before": {
+      "simulated_smoke_exit": 23,
+      "step_exit": 0,
+      "summary": "synthetic smoke refusal"
+    },
+    "after": {
+      "failure": {
+        "simulated_smoke_exit": 23,
+        "step_exit": 23,
+        "summary": "synthetic container smoke"
+      },
+      "success": {
+        "simulated_smoke_exit": 0,
+        "step_exit": 0,
+        "summary": "synthetic container smoke"
+      }
+    },
+    "before_result": {
+      "path": "inventory/evidence/release-config-replay/container-gate-before.json",
+      "sha256": "1f1e1bcbd15cd4cc904d8f013dc001f02597d7714751740acebd6f27bdab2953"
+    },
+    "after_result": {
+      "path": "inventory/evidence/release-config-replay/container-gate-after.json",
+      "sha256": "7ea737a5abb0d3262c02e107815d5615a5972f2d7da43428fc8a467c583b0507"
+    }
+  }
+}

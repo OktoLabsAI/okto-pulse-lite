@@ -1,0 +1,17 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "selectors": [
+    "tests/test_health_graph_open_observation.py::test_nested_deadline_cannot_extend_parent_and_expiry_prevents_open",
+    "tests/test_health_graph_open_observation.py::test_managed_graph_worker_shares_one_deadline_across_steps",
+    "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears"
+  ],
+  "source_blobs": {
+    "tests/test_health_graph_open_observation.py": "1bc836efa107e29e9ea78eaa932674f1e79ea8e2",
+    "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5"
+  },
+  "tagged_commits": null,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "original_stores_used": false
+}

@@ -1,0 +1,46 @@
+{
+  "fields": {
+    "board_id": "8ef931f7-da82-4dc9-bb55-fe69a7324725",
+    "spec_id": "d354b5ab-5c74-4422-8fc8-7d46a03d14c4",
+    "card_id": "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+    "target_id": "implementation_target_cd3a13b1cb4649c59608509e7b557ffc"
+  },
+  "intent": {
+    "result_investigation_receipt_id": "code_receipt_5ba1de4ee2a54550b51b566db276ae16",
+    "disposition": "touched",
+    "actual_relative_path": "src/module.py",
+    "idempotency_key": "execution-credential-replay",
+    "justification": "Recorded the fixture-only target result."
+  },
+  "after": {
+    "rows": [
+      [
+        "target_execution_b67a778009b94cb4b24a2e16ac604e46",
+        "8ef931f7-da82-4dc9-bb55-fe69a7324725",
+        "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+        "implementation_target_cd3a13b1cb4649c59608509e7b557ffc",
+        1,
+        "code_receipt_5ba1de4ee2a54550b51b566db276ae16",
+        "touched",
+        "source_4952efab97a743fdb966c4db9f3728d7",
+        "execution",
+        "workspace-execution",
+        "src/module.py",
+        "aa10cc33-1d23-402b-a1f4-80ce073f6062",
+        "70931227494f0b2fe328e899b4f2be7cc3812674fea0b96830635b6a0794bd58",
+        "execution-credential-replay"
+      ]
+    ],
+    "events": [
+      {
+        "execution_record_id": "target_execution_b67a778009b94cb4b24a2e16ac604e46",
+        "target_id": "implementation_target_cd3a13b1cb4649c59608509e7b557ffc",
+        "card_id": "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+        "result_investigation_receipt_id": "code_receipt_5ba1de4ee2a54550b51b566db276ae16",
+        "disposition": "touched",
+        "target_revision": 1,
+        "payload_sha256": "70931227494f0b2fe328e899b4f2be7cc3812674fea0b96830635b6a0794bd58"
+      }
+    ]
+  }
+}

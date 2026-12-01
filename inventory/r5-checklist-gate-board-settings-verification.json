@@ -135,5 +135,199 @@
       "sha256": "53ddd309e69a1c569bc224c5ad92eb49da6847d125c385e6d4e1f1d140e8a402"
     }
   },
-  "scope_limit": "The retained Checklist gate and seeded Board activation are verified on this candidate. Aggregate Board-gate and release acceptance remain open."
+  "scope_limit": "The retained Checklist gate and seeded Board activation are verified on this candidate. Aggregate Board-gate and release acceptance remain open.",
+  "current_source_regressions": {
+    "source_commit": "3f357f11125cc9c567730ba65463f905d758ab4b",
+    "backend": {
+      "passed": 108,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/retained.xml",
+        "sha256": "f56d0ab5465640e5d3e169389905b73b1c65a168a97e52cb7a2f5961794b0ac5"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/retained-run.log",
+        "sha256": "a113a9e328dbd23adc172de0c241d927c0bcf67990285b1865ae50947f2aa82e"
+      }
+    },
+    "frontend": {
+      "passed": 36,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-ui.xml",
+        "sha256": "be50eed0c8e8ad77ab84c62f09706ef3089bddaeed3298ede04e19db93c0e371"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-ui.log",
+        "sha256": "7de3bdc8944f509112dfca2bab15bd645de9cb63eeea355e0cd54b9a87331c1c"
+      }
+    }
+  },
+  "current_installed_mode_replay": {
+    "scope": "Native REST Board policy mutations and exact Spec edition decisions on a disposable, initialized Lite home. The Checklist gate was evaluated without receipts. The earlier installed browser run covers the Blocking policy control.",
+    "runner": {
+      "path": "scripts/verify_lite_checklist_board_modes.py",
+      "sha256": "167ba4f32069102d6eb4bdec31b72af6e7d273c280f1b2095f95245a272f1131"
+    },
+    "wheel_sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904",
+    "settings_component_matches_tag": {
+      "frontend/src/components/board/ChecklistBindingSettings.tsx": "06435d37f62fc566bcc46cda8eb0ddb72cd72d3b"
+    },
+    "observed_modes": {
+      "blocking": {
+        "mode": "blocking",
+        "allowed": false,
+        "reason": "checklist_receipt_required",
+        "currentness": null
+      },
+      "advisory": {
+        "mode": "advisory",
+        "allowed": true,
+        "reason": "checklist_advisory",
+        "currentness": null
+      },
+      "off": {
+        "mode": "off",
+        "allowed": true,
+        "reason": "checklist_off",
+        "currentness": null
+      }
+    },
+    "new_board_default": "advisory",
+    "edited_board_binding_history": [
+      [
+        1,
+        "advisory"
+      ],
+      [
+        2,
+        "blocking"
+      ],
+      [
+        3,
+        "advisory"
+      ],
+      [
+        4,
+        "off"
+      ]
+    ],
+    "unchanged_control_binding_history": [
+      [
+        1,
+        "advisory"
+      ]
+    ],
+    "persisted_spec_snapshots": 4,
+    "stale_edit_http": 409,
+    "stale_edit_code": "checklist_binding_conflict",
+    "server_processes": [
+      41840,
+      35936
+    ],
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3.json",
+      "sha256": "54aba9e5097e856b3ba44d1cdf708b309cf99e5b5c19d3750c6ef0bd603f2dd1"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3.log",
+      "sha256": "19de347e35338bb4836b4b499f746900f7c4794616f7833abb07671b4985c5c8"
+    },
+    "startup_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3-home/serve-1.log",
+        "sha256": "3d31e8cd87622299b7c975eac5e817bbcc6f7906426ebccc5be2fc91fc1ad72a"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3-home/serve-2.log",
+        "sha256": "ac7aff59318d6d5477ced598fd93a87a2dc39af228bf37c57691e35a54a50cad"
+      }
+    ]
+  },
+  "paired_receipt_replay": {
+    "scope": "Installed editions on new disposable stores. Native Board binding edits, frozen Spec edition gates, and a passing Checklist receipt.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "installations": {
+      "tagged": {
+        "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "lite": {
+        "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+        "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+      }
+    },
+    "runners": {
+      "baseline": {
+        "path": "inventory/evidence/paired-checklist-receipt/paired-checklist-approved.py",
+        "sha256": "c27e6a2bf63a87bba0c2c88c1f3f8d5cc06051149f1edb2c96f1925ad17cc2a4"
+      },
+      "lite": {
+        "path": "inventory/evidence/paired-checklist-receipt/paired-checklist.py",
+        "sha256": "b42e2b294081b3a738107b888c019163d90dd1e68cbcb0421a2ea8497780735f"
+      }
+    },
+    "entry_status_by_edition": {
+      "baseline": "approved",
+      "lite": "review"
+    },
+    "editions": {
+      "baseline": {
+        "before": {
+          "path": "inventory/evidence/paired-checklist-receipt/baseline-before.json",
+          "sha256": "5dd1ee911c866d2177b9986925eacd46fbab46ac38596652615324638bfefbe4"
+        },
+        "after": {
+          "path": "inventory/evidence/paired-checklist-receipt/baseline-after.json",
+          "sha256": "208ba3a8e7a37b8ff3db25d2f5693430ee4f9a2de82c208d0eeea1152ebb9a78"
+        },
+        "terminal": {
+          "path": "inventory/evidence/paired-checklist-receipt/baseline.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      },
+      "lite": {
+        "before": {
+          "path": "inventory/evidence/paired-checklist-receipt/lite-before.json",
+          "sha256": "b329f07a076ad0f7b078d00d2988d9a05f8f4ff1c0e6848e0e172bc8e2adfc68"
+        },
+        "after": {
+          "path": "inventory/evidence/paired-checklist-receipt/lite-after.json",
+          "sha256": "42e46b901cee7fa155e790b2d01a7b3345a28538883da743a5dab9d97bdbf8eb"
+        },
+        "terminal": {
+          "path": "inventory/evidence/paired-checklist-receipt/lite.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "paired_outcome": {
+      "modes": {
+        "blocking": {
+          "allowed_without_receipt": false,
+          "reason": "checklist_receipt_required"
+        },
+        "advisory": {
+          "allowed_without_receipt": true,
+          "reason": "checklist_advisory"
+        },
+        "off": {
+          "allowed_without_receipt": true,
+          "reason": "checklist_off"
+        }
+      },
+      "receipt_items": [
+        "chk_scope_boundaries",
+        "chk_fr_value",
+        "chk_fr_ac_testable",
+        "chk_ac_measurable",
+        "chk_edge_failures",
+        "chk_dependencies_assumptions",
+        "chk_no_placeholders",
+        "chk_fr_tr_separation",
+        "chk_ids_traceability",
+        "chk_decisions_rationale"
+      ],
+      "reason_with_receipt": "checklist_satisfied",
+      "persisted_snapshots": 4
+    }
+  }
 }

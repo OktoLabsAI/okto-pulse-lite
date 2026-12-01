@@ -1,0 +1,1258 @@
+{
+  "scope": "Native Board tabs while the GET is pending, after a browser-injected HTTP 503, and after the successful native retry.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "original_stores_used": false,
+  "capture_interception": "Only the selected loopback Board GET was held and then fulfilled with HTTP 503. Recovery used the real HTTP server and the unchanged empty fixture.",
+  "runner_recovery": "The first mobile attempt timed out during tab reentry. The next attempt exercised the visible retry controls but omitted the read-only workspace revisions POST from its traffic assertion. The final run retained both checks, dismissed old notifications and confirmed every state witness was inside the viewport.",
+  "editions": {
+    "baseline": {
+      "browser": {
+        "edition": "baseline",
+        "writes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          }
+        ],
+        "views": {
+          "desktop": {
+            "viewport": {
+              "width": 1440,
+              "height": 960
+            },
+            "stages": {
+              "stories": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/stories",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading stories...",
+                "error_text": "Could not load stories.",
+                "empty_text": "No topics yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "ideations": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/ideations",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading ideations...",
+                "error_text": "Could not load ideations.",
+                "empty_text": "No ideations yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "refinements": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/refinements",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading refinements...",
+                "error_text": "Could not load refinements.",
+                "empty_text": "No refinements yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "specs": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/specs",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading specs...",
+                "error_text": "Could not load specs.",
+                "empty_text": "No specs yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "tasks": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/columns",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading cards…",
+                "error_text": "Stage states fixture unavailable\nRetry",
+                "empty_text": "No cards",
+                "recovery": "retry",
+                "retry_button": "Retry",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": 7
+              }
+            }
+          },
+          "mobile": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "stages": {
+              "stories": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/stories",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading stories...",
+                "error_text": "Could not load stories.",
+                "empty_text": "No topics yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "ideations": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/ideations",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading ideations...",
+                "error_text": "Could not load ideations.",
+                "empty_text": "No ideations yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "refinements": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/refinements",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading refinements...",
+                "error_text": "Could not load refinements.",
+                "empty_text": "No refinements yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "specs": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/specs",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading specs...",
+                "error_text": "Could not load specs.",
+                "empty_text": "No specs yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "tasks": {
+                "path": "/api/v1/boards/f24841cd-156f-4257-ba53-7f84645bb82d/columns",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading cards…",
+                "error_text": "Stage states fixture unavailable\nRetry",
+                "empty_text": "No cards",
+                "recovery": "retry",
+                "retry_button": "Retry",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": 7
+              }
+            }
+          }
+        }
+      },
+      "restart_observation": {
+        "edition": "baseline",
+        "board": "f24841cd-156f-4257-ba53-7f84645bb82d",
+        "sqlite_integrity": "ok",
+        "phase_counts": {
+          "before_browser": {
+            "stories": 0,
+            "ideations": 0,
+            "refinements": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "after_browser": {
+            "stories": 0,
+            "ideations": 0,
+            "refinements": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "after_restart": {
+            "stories": 0,
+            "ideations": 0,
+            "refinements": 0,
+            "specs": 0,
+            "cards": 0
+          }
+        },
+        "original_stores_used": false,
+        "framed_capture_store_verified": true
+      },
+      "screenshots": {
+        "desktop": {
+          "stories": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-loading.png",
+              "sha256": "4cb7f0f0392cc5a87ba4cccb05da39ee3d5861d53f5b214ef4af2b76606c49ab",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-error.png",
+              "sha256": "73a87263bee791f3dc58be1bbcc6f9037adff43449e5b29bd22401532ee6473b",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-stories-empty.png",
+              "sha256": "ea90cf8c3dbbdf38a7d2b49c45903cf4da451750b8a97c49f2c40dd6927819fe",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "ideations": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-loading.png",
+              "sha256": "7aee7dbac5b9a0a0dd7d650b46fe98bc111ff3d0e0766293c8d3aeade428b9a7",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-error.png",
+              "sha256": "88f764b218dda7098727452c4423408b6555084800dd3ecedf9170b8b461424c",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-ideations-empty.png",
+              "sha256": "e2fefe49a136abfd4463c8b3509154a57778eee3b4451622bf497292523abcc6",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "refinements": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-loading.png",
+              "sha256": "fcdf2670beca7053215df3eda1a169b216913c4404feb6bdc252d9fb7cd209bb",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-error.png",
+              "sha256": "fd9158752f43406e14503b98675081b3c9f369eddc3d8814b6d668b7abba6d68",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-refinements-empty.png",
+              "sha256": "91319e18441dbb2f7b49df4d8925869dd4c062a321633cda009393a19a5ff88f",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "specs": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-loading.png",
+              "sha256": "b8f2e5c1285218765fd8220e3b0b2d3631d3e4749a1493b8b8f99917ea21db4c",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-error.png",
+              "sha256": "f4fbec6f21d9fcaaad2e5c9991b2617b6e76ec96a64532e33a4e239b2232ea65",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-specs-empty.png",
+              "sha256": "1723d821cbcab200bd4d9ec95923184b4fd9ad1d17e31a52c056708dd3a28b09",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "tasks": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-loading.png",
+              "sha256": "69e4cce2de3037019596a8433fd8487423723311425b835cff65e44f80881e2a",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-error.png",
+              "sha256": "b55bfb93d38f853bad4d7c17af07ddfdd2013226d1499ea7f4ca81c19bf3dbd7",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/desktop-tasks-empty.png",
+              "sha256": "55d71ad0921b020758d2672caa013868e9cea1bb83e9b9fc10d61bedcbd78991",
+              "width": 1440,
+              "height": 960
+            }
+          }
+        },
+        "mobile": {
+          "stories": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-loading.png",
+              "sha256": "5638a7a7d78470118e5cc34807177606d04bac8cc61bccf30edaa6d25c5c01ef",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-error.png",
+              "sha256": "df64c41c847882a6e2b0f99df2000a8e82f7d3afb357299a54e4aef729a08952",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-stories-empty.png",
+              "sha256": "2c1f7a718e89d44a9ddf98cf31f0cef6feace06cd7b589f04a8a94d346dc6932",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "ideations": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-loading.png",
+              "sha256": "0b7a822c89e39a72425d0fade7c75256336e8cdde18340895cb1809a035fffc2",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-error.png",
+              "sha256": "0f543e52898f97621b01cfe5a62d1fc5aba9bc2621034f12cb0eadb01dfe753a",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-ideations-empty.png",
+              "sha256": "df95377b6471ec0ee9d6752ea04b824b181520da31baa88dfcb24aefec05e130",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "refinements": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-loading.png",
+              "sha256": "29cc115c9cf2c9802207b683878d5c2065a26e0af6bcb0bcd715b874b78ed4c0",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-error.png",
+              "sha256": "df29428ffe7f680e994678256bf36a9c138f3ad3a1729773cafa92acf8d212a8",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-refinements-empty.png",
+              "sha256": "b3c4d96b51605520a3046882844fea182902329174231aa7f097bfc7859fcdb0",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "specs": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-loading.png",
+              "sha256": "2b3dcf94d812ee8b1670281a11b021c1d80eba74431a767f04597c8debbdc9de",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-error.png",
+              "sha256": "1e304ec11a5b33f2c09ad990693b31065ca9ba56d6e905734bc15a780a6d832f",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-specs-empty.png",
+              "sha256": "df149c21be7f258e50ed4b5772ad0c392d82ef0ba33c29d6af079df84246e6e7",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "tasks": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-loading.png",
+              "sha256": "02bd5ad4ae130d7bd3a4256e8f4122b7819dd360b12d903633e6098ff7ed56e6",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-error.png",
+              "sha256": "c600089708e47f94b51b025594fcf0996e043083d97c279291fbd4626980fe1e",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/baseline/mobile-tasks-empty.png",
+              "sha256": "f3fa3e3bd8fd955b2b73e138b84a183d6cd5c11b807986e6282b1434f02bae9e",
+              "width": 390,
+              "height": 844
+            }
+          }
+        }
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+        "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/board-stage-states/baseline/browser.js",
+          "sha256": "690daf15872f6144a98bb40fe2c27887213198370980eb64a9b24b29931a12ee"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/board-stage-states/baseline/browser.log",
+          "sha256": "a6dd2d9645d2b993fe7c94ac27f967cdfda9439eb92b0ffb3e5566ea788e0a4f"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/board-stage-states/baseline/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/board-stage-states/baseline/observed.json",
+          "sha256": "0b04c8cccf841592b764ba24bc1a48592ca681c3625de90544f031b2c6ea6e1a"
+        },
+        "first-attempt.log": {
+          "path": "inventory/evidence/board-stage-states/baseline/first-attempt.log",
+          "sha256": "4e823f41653d3e266ec703210b73170763b94188373fbebe67c214682a873db7"
+        },
+        "second-attempt.log": {
+          "path": "inventory/evidence/board-stage-states/baseline/second-attempt.log",
+          "sha256": "cfaf249d0003fa459796c7128e738e6c7d0dc47be30e172da8037ea99e82eca9"
+        },
+        "framing-attempt.log": {
+          "path": "inventory/evidence/board-stage-states/baseline/framing-attempt.log",
+          "sha256": "bc3a8ab1b354c2c3fdc27799cc275159ca45825cde1eb0ec9f2064cc933b31f3"
+        },
+        "dismiss-attempt.log": {
+          "path": "inventory/evidence/board-stage-states/baseline/dismiss-attempt.log",
+          "sha256": "339626171f6b37fd781269c32e60ec58c47ea2def7db5508897805c056016548"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/board-stage-states/baseline/server.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "original_restart_exit": {
+        "path": "inventory/evidence/board-stage-states/baseline/original-restart.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    "lite": {
+      "browser": {
+        "edition": "lite",
+        "writes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/workspace-revisions/query"
+          }
+        ],
+        "views": {
+          "desktop": {
+            "viewport": {
+              "width": 1440,
+              "height": 960
+            },
+            "stages": {
+              "stories": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/stories",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading stories...",
+                "error_text": "Could not load stories.",
+                "empty_text": "No topics yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "ideations": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/ideations",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading ideations...",
+                "error_text": "Could not load ideations.",
+                "empty_text": "No ideations yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "refinements": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/refinements",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading refinements...",
+                "error_text": "Could not load refinements.",
+                "empty_text": "No refinements yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "specs": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/specs",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading specs...",
+                "error_text": "Could not load specs.",
+                "empty_text": "No specs yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "tasks": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/columns",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading cards…",
+                "error_text": "Stage states fixture unavailable\nRetry",
+                "empty_text": "No cards",
+                "recovery": "retry",
+                "retry_button": "Retry",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": 7
+              }
+            }
+          },
+          "mobile": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "stages": {
+              "stories": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/stories",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading stories...",
+                "error_text": "Could not load stories.",
+                "empty_text": "No topics yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "ideations": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/ideations",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading ideations...",
+                "error_text": "Could not load ideations.",
+                "empty_text": "No ideations yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "refinements": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/refinements",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading refinements...",
+                "error_text": "Could not load refinements.",
+                "empty_text": "No refinements yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "specs": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/specs",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading specs...",
+                "error_text": "Could not load specs.",
+                "empty_text": "No specs yet",
+                "recovery": "retry",
+                "retry_button": "Try again",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": null
+              },
+              "tasks": {
+                "path": "/api/v1/boards/55af70a0-3ddf-42d5-9b76-9558b4ecff90/columns",
+                "response_sequence": [
+                  503,
+                  200
+                ],
+                "injected_requests": 1,
+                "loading_text": "Loading cards…",
+                "error_text": "Stage states fixture unavailable\nRetry",
+                "empty_text": "No cards",
+                "recovery": "retry",
+                "retry_button": "Retry",
+                "visible_states": {
+                  "loading": true,
+                  "error": true,
+                  "empty": true
+                },
+                "empty_column_count": 7
+              }
+            }
+          }
+        }
+      },
+      "restart_observation": {
+        "edition": "lite",
+        "board": "55af70a0-3ddf-42d5-9b76-9558b4ecff90",
+        "sqlite_integrity": "ok",
+        "phase_counts": {
+          "before_browser": {
+            "stories": 0,
+            "ideations": 0,
+            "refinements": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "after_browser": {
+            "stories": 0,
+            "ideations": 0,
+            "refinements": 0,
+            "specs": 0,
+            "cards": 0
+          },
+          "after_restart": {
+            "stories": 0,
+            "ideations": 0,
+            "refinements": 0,
+            "specs": 0,
+            "cards": 0
+          }
+        },
+        "original_stores_used": false,
+        "framed_capture_store_verified": true
+      },
+      "screenshots": {
+        "desktop": {
+          "stories": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-stories-loading.png",
+              "sha256": "0a74cdc24ab2241edefe65cd711ab20c7e563e76c73b350f4a7393e6d4fb7233",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-stories-error.png",
+              "sha256": "3305ac428c1faab2aa12157037e6a848d6c1f9a73837998a98ae8a9a46c0e5ce",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-stories-empty.png",
+              "sha256": "ea90cf8c3dbbdf38a7d2b49c45903cf4da451750b8a97c49f2c40dd6927819fe",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "ideations": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-ideations-loading.png",
+              "sha256": "7aee7dbac5b9a0a0dd7d650b46fe98bc111ff3d0e0766293c8d3aeade428b9a7",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-ideations-error.png",
+              "sha256": "88f764b218dda7098727452c4423408b6555084800dd3ecedf9170b8b461424c",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-ideations-empty.png",
+              "sha256": "e2fefe49a136abfd4463c8b3509154a57778eee3b4451622bf497292523abcc6",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "refinements": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-refinements-loading.png",
+              "sha256": "fcdf2670beca7053215df3eda1a169b216913c4404feb6bdc252d9fb7cd209bb",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-refinements-error.png",
+              "sha256": "fd9158752f43406e14503b98675081b3c9f369eddc3d8814b6d668b7abba6d68",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-refinements-empty.png",
+              "sha256": "91319e18441dbb2f7b49df4d8925869dd4c062a321633cda009393a19a5ff88f",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "specs": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-specs-loading.png",
+              "sha256": "b8f2e5c1285218765fd8220e3b0b2d3631d3e4749a1493b8b8f99917ea21db4c",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-specs-error.png",
+              "sha256": "f4fbec6f21d9fcaaad2e5c9991b2617b6e76ec96a64532e33a4e239b2232ea65",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-specs-empty.png",
+              "sha256": "1723d821cbcab200bd4d9ec95923184b4fd9ad1d17e31a52c056708dd3a28b09",
+              "width": 1440,
+              "height": 960
+            }
+          },
+          "tasks": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-tasks-loading.png",
+              "sha256": "69e4cce2de3037019596a8433fd8487423723311425b835cff65e44f80881e2a",
+              "width": 1440,
+              "height": 960
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-tasks-error.png",
+              "sha256": "b55bfb93d38f853bad4d7c17af07ddfdd2013226d1499ea7f4ca81c19bf3dbd7",
+              "width": 1440,
+              "height": 960
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/desktop-tasks-empty.png",
+              "sha256": "1ca0b2bba22f7e4f2df5ba138c0597023e7b656c4f589fa12903d74c4f331e56",
+              "width": 1440,
+              "height": 960
+            }
+          }
+        },
+        "mobile": {
+          "stories": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-stories-loading.png",
+              "sha256": "5638a7a7d78470118e5cc34807177606d04bac8cc61bccf30edaa6d25c5c01ef",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-stories-error.png",
+              "sha256": "df64c41c847882a6e2b0f99df2000a8e82f7d3afb357299a54e4aef729a08952",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-stories-empty.png",
+              "sha256": "2c1f7a718e89d44a9ddf98cf31f0cef6feace06cd7b589f04a8a94d346dc6932",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "ideations": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-ideations-loading.png",
+              "sha256": "0b7a822c89e39a72425d0fade7c75256336e8cdde18340895cb1809a035fffc2",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-ideations-error.png",
+              "sha256": "0f543e52898f97621b01cfe5a62d1fc5aba9bc2621034f12cb0eadb01dfe753a",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-ideations-empty.png",
+              "sha256": "df95377b6471ec0ee9d6752ea04b824b181520da31baa88dfcb24aefec05e130",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "refinements": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-refinements-loading.png",
+              "sha256": "29cc115c9cf2c9802207b683878d5c2065a26e0af6bcb0bcd715b874b78ed4c0",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-refinements-error.png",
+              "sha256": "df29428ffe7f680e994678256bf36a9c138f3ad3a1729773cafa92acf8d212a8",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-refinements-empty.png",
+              "sha256": "b3c4d96b51605520a3046882844fea182902329174231aa7f097bfc7859fcdb0",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "specs": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-specs-loading.png",
+              "sha256": "2b3dcf94d812ee8b1670281a11b021c1d80eba74431a767f04597c8debbdc9de",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-specs-error.png",
+              "sha256": "1e304ec11a5b33f2c09ad990693b31065ca9ba56d6e905734bc15a780a6d832f",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-specs-empty.png",
+              "sha256": "df149c21be7f258e50ed4b5772ad0c392d82ef0ba33c29d6af079df84246e6e7",
+              "width": 390,
+              "height": 844
+            }
+          },
+          "tasks": {
+            "loading": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-tasks-loading.png",
+              "sha256": "02bd5ad4ae130d7bd3a4256e8f4122b7819dd360b12d903633e6098ff7ed56e6",
+              "width": 390,
+              "height": 844
+            },
+            "error": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-tasks-error.png",
+              "sha256": "c600089708e47f94b51b025594fcf0996e043083d97c279291fbd4626980fe1e",
+              "width": 390,
+              "height": 844
+            },
+            "empty": {
+              "path": "output/playwright/r5-board-stage-states/lite/mobile-tasks-empty.png",
+              "sha256": "843da682707672f07f4959dc3b061a04a94b1a29f504448ccc03845c8bf61507",
+              "width": 390,
+              "height": 844
+            }
+          }
+        }
+      },
+      "installation": {
+        "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+        "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+      },
+      "artifacts": {
+        "browser.js": {
+          "path": "inventory/evidence/board-stage-states/lite/browser.js",
+          "sha256": "a4e8a0f500e411e43e9e10359c33993cefb7db583623e52eaec2777ce71a8c3c"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/board-stage-states/lite/browser.log",
+          "sha256": "4e1975b009986830b662a69ea2e7fe30b186e9ae74dd854b51d422477ceeb4fb"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/board-stage-states/lite/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/board-stage-states/lite/observed.json",
+          "sha256": "5f95131ed365e94669195b3f2ae0c4283d949ff802d0b958dde3d773aff140de"
+        },
+        "first-attempt.log": {
+          "path": "inventory/evidence/board-stage-states/lite/first-attempt.log",
+          "sha256": "4e823f41653d3e266ec703210b73170763b94188373fbebe67c214682a873db7"
+        },
+        "second-attempt.log": {
+          "path": "inventory/evidence/board-stage-states/lite/second-attempt.log",
+          "sha256": "1cd703bf53c567aa8f6d10ba79ed7b662c1657b0b3e011bd2923e67520a6df91"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/board-stage-states/lite/server.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "original_restart_exit": {
+        "path": "inventory/evidence/board-stage-states/lite/original-restart.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    }
+  },
+  "visual_comparison": {
+    "desktop": {
+      "stories": {
+        "loading": {
+          "changed_pixels": 36584,
+          "byte_identical": false
+        },
+        "error": {
+          "changed_pixels": 37731,
+          "byte_identical": false
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "ideations": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "refinements": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "specs": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "tasks": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 547096,
+          "byte_identical": false
+        }
+      }
+    },
+    "mobile": {
+      "stories": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "ideations": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "refinements": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "specs": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        }
+      },
+      "tasks": {
+        "loading": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "error": {
+          "changed_pixels": 0,
+          "byte_identical": true
+        },
+        "empty": {
+          "changed_pixels": 72438,
+          "byte_identical": false
+        }
+      }
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/board-stage-states/fixture.py",
+    "sha256": "dd3acd710584b5bc764941c51e2c0a56ac08af28fd5e32f0e347b4ec3f45508e"
+  },
+  "framed_fixture_runner": {
+    "path": "inventory/evidence/board-stage-states/framed-fixture.py",
+    "sha256": "b4d8c3bb5c7088c42260423bf8b3457741b86970dcbe0aad3b3cfc70f7126017"
+  },
+  "framed_script_materialization": {
+    "path": "inventory/evidence/board-stage-states/make-browser.py",
+    "sha256": "51a7dcefa49f544c2885eabc57fce1b58d4daf1632f097bc1f85f00113299ef5"
+  },
+  "focused_tests": {
+    "vitest": {
+      "files": 3,
+      "passed": 36,
+      "artifacts": {
+        "log": {
+          "path": "inventory/evidence/board-stage-states/vitest.log",
+          "sha256": "5bd30cd029dc9588288d30f9e60826be9fbae5f4e691ac1be81ab01292c6264c"
+        },
+        "exit": {
+          "path": "inventory/evidence/board-stage-states/vitest.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    },
+    "paginator": {
+      "files": 1,
+      "passed": 6,
+      "artifacts": {
+        "log": {
+          "path": "inventory/evidence/board-stage-states/paginator.log",
+          "sha256": "24c7cf1d71230743aca113bb32ad9784c581afc6ad09f6dac649b3bfb9ee1ded"
+        },
+        "exit": {
+          "path": "inventory/evidence/board-stage-states/paginator.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      }
+    }
+  },
+  "visual_comparison_notes": {
+    "desktop_stories_loading_and_error": "The Lite capture includes an additional background Graph information notification.",
+    "desktop_and_mobile_tasks_empty": "The tagged capture retains a horizontal offset after Retry. The No cards text is in the captured viewport in both editions."
+  }
+}

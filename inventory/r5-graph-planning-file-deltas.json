@@ -1,0 +1,440 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "Retained Architecture, Research Decision, knowledge graph query, and graph recovery file deltas.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "files": {
+    "src/core/application/processors/deterministic_kg.py": {
+      "id": "files:core:src/okto_pulse/core/application/processors/deterministic_kg.py",
+      "authority": "M01/M11/K15/A1-04",
+      "baseline_blob": "671e398f7016ebd6c34098a740839fc1d4244484",
+      "candidate_blob": "eb20272924f6ca7daa06f81d616e28e40ff6a4a2",
+      "authorized_delta": "Use the established authored child identity validation for formal Decisions as well as the public child reference. Preserve stable IDs and reject missing identity before projection.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-core.xml"
+      ]
+    },
+    "src/core/kg/cognitive_readiness.py": {
+      "id": "files:core:src/okto_pulse/core/kg/cognitive_readiness.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+      "candidate_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+      "authorized_delta": "Return the typed unavailable-source refusal when a technical blocker source cannot be read. Leave successful composition and state ownership intact.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-core.xml"
+      ]
+    },
+    "src/core/kg/grounding/__init__.py": {
+      "id": "files:core:src/okto_pulse/core/kg/grounding/__init__.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "92828f853803205be1fba357fde8a298a3b9afce",
+      "candidate_blob": "52a04e9f371682f6fcbdee8e80b46ff86089554c",
+      "authorized_delta": "Export the shared deterministic grounding callable alongside the original Grounding result and semantic helpers.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml"
+      ]
+    },
+    "src/core/kg/grounding/grounding.py": {
+      "id": "files:core:src/okto_pulse/core/kg/grounding/grounding.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "4479002b0872c1fb7e9b05160e684181fb5402bc",
+      "candidate_blob": "fd0e10fb3a5acebe1252cdf35e506bed194d155e",
+      "authorized_delta": "Reuse the native deterministic entity check from the REST destination with the same declared and extracted entity candidates and native confidence outcomes.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml"
+      ]
+    },
+    "src/core/kg/kg_service.py": {
+      "id": "files:core:src/okto_pulse/core/kg/kg_service.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "525be7136eb8ac1b33fe36cd6e5f071433962442",
+      "candidate_blob": "cf0cc90572836b9a793dcc038f693c91a93f99e9",
+      "authorized_delta": "Key caches by actual query parameters so warm reads respect the requested confidence, similarity, row limits and graph layer. Keep the original graph read methods and filters.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/grafx-compose.xml",
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml"
+      ]
+    },
+    "src/core/kg/tool_schemas.py": {
+      "id": "files:core:src/okto_pulse/core/kg/tool_schemas.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "040ea6bca5e7c4d2dc86e0939cdd6a79c9734216",
+      "candidate_blob": "8e3ccd2bcd9396e78716d96d648f4a12bee1a59f",
+      "authorized_delta": "Add the typed REST model for the existing deterministic grounding response with the unchanged native result fields and explanatory note.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml"
+      ]
+    },
+    "src/core/models/research_decision_ledger.py": {
+      "id": "files:core:src/okto_pulse/core/models/research_decision_ledger.py",
+      "authority": "M02/R08/K17/A1-04",
+      "baseline_blob": "f634950cb4576e1e943dacb1d95f0f5d276f712a",
+      "candidate_blob": "9b645c879a6b99fd69906f5342811473b19ddbbc",
+      "authorized_delta": "Allow the optional positive Refinement revision already accepted by the native writer. Preserve mandatory key, head revision and all content fields.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/grafx_global_discovery_recovery.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py",
+      "authority": "M01/M11",
+      "baseline_blob": "f81850e07077553e5e0a413c0d2296e86e709141",
+      "candidate_blob": "56a7157e681bf9a1f4d994ed211857ef8beee3b7",
+      "authorized_delta": "Group private recovery Board writes while preserving every summary, ordered digest, generation fence and deferred publication.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-community.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/grafx_global_discovery_runtime.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py",
+      "authority": "M01/M11",
+      "baseline_blob": "de2cfc2491a238879dcd19d2a2965bc16cd03e34",
+      "candidate_blob": "ceb0d52dffc9835a39c0251ee99cbf1733fec588",
+      "authorized_delta": "Use bounded Board batches inside the recovery candidate lock and retain the original single upsert only after a proven rollback from a pre-commit budget refusal.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-community.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/grafx_global_recovery_batch.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/grafx_global_recovery_batch.py",
+      "authority": "M01/M11",
+      "baseline_blob": "e8213aaf306e289d9991a0808fddb6f1a7679a1e",
+      "candidate_blob": "bf2383ba4a59e57901d0117171957eb2c25c8718",
+      "authorized_delta": "Apply the same commit fence and durable acknowledgement to Board and digest batches. Check exact identities and preserve rollback boundaries and live generation isolation.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-community.xml"
+      ]
+    },
+    "src/pulse_lite/api/cognitive_action_center.py": {
+      "id": "files:community:src/okto_pulse/community/api/cognitive_action_center.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "573153ba9a51c2d718c1abcafb4e0c7068861f61",
+      "candidate_blob": "7e240594aed8996e4a50dcc0a430fdcac551e40b",
+      "authorized_delta": "Normalize an empty generation selector to the native default when querying the same Action Center read use case.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-core.xml"
+      ]
+    },
+    "src/pulse_lite/api/kg_health.py": {
+      "id": "files:community:src/okto_pulse/community/api/kg_health.py",
+      "authority": "M01/M02/M11/R08/K17",
+      "baseline_blob": "099521242327b37332073f86e4b8bd7ebea15fbb",
+      "candidate_blob": "79933ca002fdbb229190eed57af3355ab3fa4815",
+      "authorized_delta": "Keep the existing health and Readiness endpoints. Route summary, detail and full through the native projection and mask Code Traceability before returning it.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-core.xml",
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml"
+      ]
+    },
+    "src/pulse_lite/api/kg_routes.py": {
+      "id": "files:community:src/okto_pulse/community/api/kg_routes.py",
+      "authority": "M01/M02/M11/R08/K17/A1-04",
+      "baseline_blob": "74a3a92b5a1bde83e1fce39c37ad4430bfd0c352",
+      "candidate_blob": "2866d354e483ea7831650b72aebcad818e1236bc",
+      "authorized_delta": "Provide the cited read and grounding contracts over REST, preserving native ranking, Board admission, graph layer, cursorless selectors, typed failures, and timeline immutability.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/grafx-compose.xml",
+        "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml"
+      ]
+    },
+    "src/pulse_lite/api/refinements.py": {
+      "id": "files:community:src/okto_pulse/community/api/refinements.py",
+      "authority": "M02/M08/R08/K09/K17/A1-04/A1-06/A1-10",
+      "baseline_blob": "c68095971254a5132d94bbad5e61da721902885c",
+      "candidate_blob": "67e792fef1b05999d7cedef74d609980252fd228",
+      "authorized_delta": "Preserve legacy offset listing and add native keyset paging and the optimistic Refinement revision. Forward the existing mockup and architecture selection to the shared derivation and preserve typed gate and resource conflicts.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml",
+        "inventory/evidence/graph-planning-file-deltas/refinement-rest.xml"
+      ]
+    },
+    "tests/test_architecture_classification_review.py": {
+      "id": "files:community:tests/test_architecture_classification_review.py",
+      "authority": "M02/R08/K17/A1-04",
+      "baseline_blob": "29860041dd204a7cd046b2010f6ff69f4d9965e5",
+      "candidate_blob": "e7b4b897a9c4dc7d38e762635988689d53c1e370",
+      "authorized_delta": "Compare pending status filtering with the native MCP operation while checking that counts retain their original scope.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml"
+      ]
+    },
+    "tests/test_architecture_classification_transports.py": {
+      "id": "files:community:tests/test_architecture_classification_transports.py",
+      "authority": "M02/R08/K17/A1-04",
+      "baseline_blob": "dca23aa1308976d4118123710c194cbed3e7efff",
+      "candidate_blob": "685918b2a9e039c45516bd1ea504eded6fd6206e",
+      "authorized_delta": "Compare the paged architecture candidate list and exact detail with the native MCP operation. Exercise identity, stale digest, and read-only behavior.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml"
+      ]
+    },
+    "tests/test_grafx_composed_store_reads.py": {
+      "id": "files:community:tests/test_grafx_composed_store_reads.py",
+      "authority": "M02/M11/R08/K17/A1-04",
+      "baseline_blob": "08680800ccb57b223f8e556e9bd40ddce8563501",
+      "candidate_blob": "a9fa5dc7552ef658be20ca4da595ec3f889358a4",
+      "authorized_delta": "Keep real Grafx reads and add native-versus-REST payload comparisons for supersedence, ranked Decisions, history, constraints, learning, alternatives, contradictions, schema, and parameter-sensitive caches.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/grafx-compose.xml"
+      ]
+    },
+    "tests/test_grafx_global_recovery_batch.py": {
+      "id": "files:community:tests/test_grafx_global_recovery_batch.py",
+      "authority": "M01/M11",
+      "baseline_blob": "6d9b0a689d5125b2c4a98efd55676365b01e47ab",
+      "candidate_blob": "dd34f2302ef95d17262b720b563a9a03f3d99dd1",
+      "authorized_delta": "Keep the existing digest invariants and assert bounded Board transactions, complete Board counts, rollback after a lost commit fence, and duplicate identity refusal.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-community.xml"
+      ]
+    },
+    "tests/test_requirement_verification_read.py": {
+      "id": "files:community:tests/test_requirement_verification_read.py",
+      "authority": "M02/R08/K17/A1-04",
+      "baseline_blob": "c9c035f480be9d5ef77bf6221f4ee9b5da5a4f30",
+      "candidate_blob": "6bc172381c943ac84d61ed21e26021dc6327d0c1",
+      "authorized_delta": "Compare the functional requirement path page with the native operation, including the empty second page.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml"
+      ]
+    },
+    "tests/test_research_decision_ledger_route.py": {
+      "id": "files:community:tests/test_research_decision_ledger_route.py",
+      "authority": "M02/R08/K17/A1-04/A92",
+      "baseline_blob": "8e9adb925a49191248485cacf427ec63d38ca553",
+      "candidate_blob": "d0328f1e6d4f2e5f100dd14be246bc117d23e1b9",
+      "authorized_delta": "Accept the optional optimistic Refinement revision from the native write contract and test forwarding, positive bounds, and rejection of injected Board fields.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml"
+      ]
+    },
+    "tests/test_sqlalchemy_research_decision_ledger.py": {
+      "id": "files:community:tests/test_sqlalchemy_research_decision_ledger.py",
+      "authority": "M02/R08/K17/A1-04",
+      "baseline_blob": "ab34841baed6118b0f25a07df4cfc3471897a693",
+      "candidate_blob": "233d8ca6864b342bc633bd7eeb07414962b480f7",
+      "authorized_delta": "Compare offset and cursor windows and filters. Exercise the retained REST append and supersede, optimistic fences, ordered history and exact native replay.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/a1-04.xml"
+      ]
+    },
+    "upstream/core/tests/test_card5_worker_snapshot_lifecycle.py": {
+      "id": "files:core:tests/test_card5_worker_snapshot_lifecycle.py",
+      "authority": "M01/M11",
+      "baseline_blob": "422a7c7707c4d632bb2ed43c26f66203a5937cb8",
+      "candidate_blob": "627409b5bbea58248d315dca7c32d1a6e129b0b1",
+      "authorized_delta": "Check that blocking lifecycle work runs outside the event loop and retain the callback and worker guard assertions on the event loop.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_spec_lineage_graph_reconciliation.py": {
+      "id": "files:core:tests/test_spec_lineage_graph_reconciliation.py",
+      "authority": "M01/M11",
+      "baseline_blob": "632023937197a1f1acf6a38df24ed6c69c315112",
+      "candidate_blob": "15523d1c5550e0348e2f0907f276b24283df29db",
+      "authorized_delta": "Provide an explicitly empty architecture source for a Spec with no adopted designs and preserve the real worker, graph reads and lifecycle assertions.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_spec_takedown_ts17_ts27.py": {
+      "id": "files:core:tests/test_spec_takedown_ts17_ts27.py",
+      "authority": "M01/M11",
+      "baseline_blob": "53dd34d3d4a04b83d2b0955e75afdf1f506dd10c",
+      "candidate_blob": "b69e3000a54d98ac010454e77f27338dde9364ba",
+      "authorized_delta": "Use valid structured Spec and graph responses in the publication race fixture. Preserve the test that the persisted deletion intent wins after the final publication fence.",
+      "replays": [
+        "inventory/evidence/graph-planning-file-deltas/graph-recovery-core.xml"
+      ]
+    }
+  },
+  "packaged_sources": {
+    "src/core/application/processors/deterministic_kg.py": {
+      "wheel_member": "core/application/processors/deterministic_kg.py",
+      "sha256_lf": "36d349f555c1242920dc2782a22339d3ad29f2124025b1cd72f6e35fdd7ac79a"
+    },
+    "src/core/kg/cognitive_readiness.py": {
+      "wheel_member": "core/kg/cognitive_readiness.py",
+      "sha256_lf": "9e47a937cda4d1625f563ed655d680bb8869a31a7bec152ad389c5b83a28da13"
+    },
+    "src/core/kg/grounding/__init__.py": {
+      "wheel_member": "core/kg/grounding/__init__.py",
+      "sha256_lf": "0f12f2480f5e8aa6f736efd0f91452d733fb5b27aaa3173c8e49e11f771d2c3c"
+    },
+    "src/core/kg/grounding/grounding.py": {
+      "wheel_member": "core/kg/grounding/grounding.py",
+      "sha256_lf": "fa36b4bc1b4b651fcd4d20dd264da2191554ae3305a1576069142cae4ba2dd87"
+    },
+    "src/core/kg/kg_service.py": {
+      "wheel_member": "core/kg/kg_service.py",
+      "sha256_lf": "3464abf2c25635506d27fedb8a5a7b3a82d8417ad56da495835118d17993f4b5"
+    },
+    "src/core/kg/tool_schemas.py": {
+      "wheel_member": "core/kg/tool_schemas.py",
+      "sha256_lf": "dcda953a5863242e41dc9a0e47e1027ebb32331c5bab65b25a2088146caaf5ed"
+    },
+    "src/core/models/research_decision_ledger.py": {
+      "wheel_member": "core/models/research_decision_ledger.py",
+      "sha256_lf": "1d439b773f69fab7b480b06f3a932ef80a66b5e9613360954ee826e61104c423"
+    },
+    "src/pulse_lite/adapters/grafx_global_discovery_recovery.py": {
+      "wheel_member": "pulse_lite/adapters/grafx_global_discovery_recovery.py",
+      "sha256_lf": "643cf0b138ff1fb8a4a8f46fc9d7d3aa813078cb41e458a8a5a031c9f818c445"
+    },
+    "src/pulse_lite/adapters/grafx_global_discovery_runtime.py": {
+      "wheel_member": "pulse_lite/adapters/grafx_global_discovery_runtime.py",
+      "sha256_lf": "4e19713b049607ae26580d9f51ac212a69c7e94d25256c408b15575c40b4d6ce"
+    },
+    "src/pulse_lite/adapters/grafx_global_recovery_batch.py": {
+      "wheel_member": "pulse_lite/adapters/grafx_global_recovery_batch.py",
+      "sha256_lf": "39b66bb1488a62e4bba861b86856539450ae0bb7851e5235fd952da1cef757b0"
+    },
+    "src/pulse_lite/api/cognitive_action_center.py": {
+      "wheel_member": "pulse_lite/api/cognitive_action_center.py",
+      "sha256_lf": "5cbb4316cd1a292c395c2fab22ac7f4d887d3ac8bae830034eb03ec1319a3f27"
+    },
+    "src/pulse_lite/api/kg_health.py": {
+      "wheel_member": "pulse_lite/api/kg_health.py",
+      "sha256_lf": "de330df3cfa9674b9637a508f5a002c5567974dbf2f81e36b606d4a8c07bf652"
+    },
+    "src/pulse_lite/api/kg_routes.py": {
+      "wheel_member": "pulse_lite/api/kg_routes.py",
+      "sha256_lf": "ff56520b1ebdf6704a4feea2f7659ad8973ffe3e002aa27603127bb279816e60"
+    },
+    "src/pulse_lite/api/refinements.py": {
+      "wheel_member": "pulse_lite/api/refinements.py",
+      "sha256_lf": "d8f2e197fcc513ff66cede6dccc853002b676b81a84251e2fdc8732cfd01229e"
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "passed": 79,
+      "files": {
+        "tests/test_architecture_classification_review.py": "e7b4b897a9c4dc7d38e762635988689d53c1e370",
+        "tests/test_architecture_classification_transports.py": "685918b2a9e039c45516bd1ea504eded6fd6206e",
+        "tests/test_requirement_verification_read.py": "6bc172381c943ac84d61ed21e26021dc6327d0c1",
+        "tests/test_sqlalchemy_research_decision_ledger.py": "233d8ca6864b342bc633bd7eeb07414962b480f7",
+        "tests/test_research_decision_ledger_route.py": "d0328f1e6d4f2e5f100dd14be246bc117d23e1b9"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/a1-04.xml",
+        "sha256": "f0f9ae8104a71c912c17dc9f657fe60c5512371153b7023b5563b8ad32430b68"
+      },
+      "original_junit_sha256": "1779c9640e6cdd773f06e5f31d191e3b7709842ed31f3280f53a884ba3f4d67c"
+    },
+    {
+      "runner": "pytest",
+      "passed": 27,
+      "files": {
+        "tests/test_grafx_composed_store_reads.py": "a9fa5dc7552ef658be20ca4da595ec3f889358a4"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/grafx-compose.xml",
+        "sha256": "23e8c0a419cdee654c49835267135b4353a1493376045529b9995988bac048bd"
+      },
+      "original_junit_sha256": "13d84ed9bd24ce10816f83c667a55c89bb1e4facdcb9332676352742397fb41a"
+    },
+    {
+      "runner": "pytest",
+      "passed": 19,
+      "files": {
+        "upstream/core/tests/test_card5_worker_snapshot_lifecycle.py": "627409b5bbea58248d315dca7c32d1a6e129b0b1",
+        "upstream/core/tests/test_spec_lineage_graph_reconciliation.py": "15523d1c5550e0348e2f0907f276b24283df29db",
+        "upstream/core/tests/test_spec_takedown_ts17_ts27.py": "b69e3000a54d98ac010454e77f27338dde9364ba"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/graph-recovery-core.xml",
+        "sha256": "85dd7b495fc656a87cfc5c5e44010d510b094e909085c06d08d9397667dc1f59"
+      },
+      "original_junit_sha256": "975870f7bb222d273028293632835bce8e52e4191e90c90550ddb9a8361c3261"
+    },
+    {
+      "runner": "pytest",
+      "passed": 52,
+      "files": {
+        "tests/test_grafx_global_recovery_batch.py": "dd34f2302ef95d17262b720b563a9a03f3d99dd1",
+        "tests/test_global_discovery_recovery_lifespan.py": "677e568b6b8bce22b3af05d4bbb1500ee3ca18de",
+        "tests/test_kg_tick_global_recovery_coordination.py": "77d8479bae671851f1cf2529c018dd8a9fcc9e99"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/graph-recovery-community.xml",
+        "sha256": "2cfc80a8c83080a1e2888d06dd28d3898963a1f2252fcdce958f9799d19052e9"
+      },
+      "original_junit_sha256": "bf2d77b2f8300e1530ea79e7cf4be806b6579f0fab84d8ec8b22fd0e3a0f891c"
+    },
+    {
+      "runner": "pytest",
+      "passed": 107,
+      "files": {
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py": "7e7e7a3c0bb3a72b7c15941d8fbdd4a6f2f5be53",
+        "upstream/core/tests/test_rkg05_health_readiness.py": "4791c7ba5d176f4001784a4d0ceb0fe503ac28ff",
+        "upstream/core/tests/test_kg_native_child_identity.py": "b219cd78d0413fcb1c7c357fd27d17373cdb4ef6"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/graph-routes-core.xml",
+        "sha256": "863f2d0ad2375d801bf7b9ffac8d54e3de7a2b6c3468b0de0199be365bd47516"
+      },
+      "original_junit_sha256": "bae025c494b3b2a339ee1fa0beea6bbd4d4ded957f76bfa0f2944053f4f8286c"
+    },
+    {
+      "runner": "pytest",
+      "passed": 21,
+      "files": {
+        "tests/test_skb_b14_kg_health.py": "d7983074b7048c5898368ed969ac018a35f79360",
+        "tests/test_card9_takedown_telemetry.py": "2bd7c93c311fc46899e891c77834ecec833f5aa8",
+        "tests/test_kg_agent_workflows_rest.py": "1e3c7182dc78f71b62769030a8f42522dd7e50a5"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/graph-routes-community.xml",
+        "sha256": "d5d2c99794b5f972b82c570d91af01d538501f9ead21f8390444866ec27860eb"
+      },
+      "original_junit_sha256": "f281c4443eb2d6b2a34b6fa5372ed24c0061d4c8bbeb5f640afc7ff1c9af345d"
+    },
+    {
+      "runner": "pytest",
+      "passed": 71,
+      "files": {
+        "tests/test_knowledge_propagation_rest_routes.py": "108940857d7f70656f6c6b7590733dcfef0ebe49",
+        "tests/test_spec_planning_code_evidence_parity.py": "f19efa5f2ad04cf17087360f2a33c25f06a20ab7",
+        "tests/test_spec_planning_resource_parity.py": "c5afc9866a63550c334ac32254b7ca7949351674",
+        "tests/test_spec_lineage_error_contract.py": "631df44ad43a85cd6b9adf855690141b779d8bd0"
+      },
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/refinement-rest.xml",
+        "sha256": "ee10a2dfd6b9020939b677704f6abc2ce640be4f3d38b52337ee27e721a25807"
+      },
+      "original_junit_sha256": "7c26aa9f0fa33d8fa3b7d8ca52385a273a6c8111aad08350809070368d5fcc88"
+    }
+  ],
+  "installed_replay_references": [
+    {
+      "path": "inventory/r5-graph-and-release-qualification.json",
+      "sha256_lf": "265a95af6d058f1dcf12a0ec775d783cf5d3519a5a02a905e149a96cab8e84f3"
+    },
+    {
+      "path": "inventory/r5-kg-worker-recovery-replay.json",
+      "sha256_lf": "d78d766a810031afc1ece0f8e2419229a89cf8353a53d9db8949e66d2bcfe487"
+    },
+    {
+      "path": "inventory/r5-kg-health-profiles.json",
+      "sha256_lf": "5ede41b48c482e1c7574bd41f8120e96c6c034f73878fc4330ee0ab67cf446df"
+    },
+    {
+      "path": "inventory/r5-knowledge-query-verification.json",
+      "sha256_lf": "833e413431b48a60dde6d01c84152c4a54035ec91e0a6acb4cb542998381f623"
+    },
+    {
+      "path": "inventory/r5-planning-derivation-field-parity.json",
+      "sha256_lf": "1f3df9a9c50c1f0a85a745ea4d1d2981ff1c0c5b7e5a99192d03c0a856b8dbfc"
+    },
+    {
+      "path": "inventory/r5-research-decision-rest-writer.json",
+      "sha256_lf": "6b1207154bdfb20c913539cd2174c64ec1157bad19615582346af8ab03969629"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "Retained amendment coverage and previously qualified REST destinations for retired public MCP tools, plus their distribution and source tests.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "files": {
+    "frontend/src/components/kanban/PathBRemediationPanel.tsx": {
+      "id": "files:community:frontend/src/components/kanban/PathBRemediationPanel.tsx",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "880243c179d6f8da431ec6059afc9d69fe92436b",
+      "candidate_blob": "44cb16f7306b626a8415b99ff3b89605bd4ee20a",
+      "authorized_delta": "Add the existing coverage action to the Amendment panel for the governing revision and its bound pending evidence. Keep create, associate and gate state controls.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/frontend.xml"
+      ]
+    },
+    "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
+      "id": "files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "936941dae8e27885487dfc2a1b44c8855d321b23",
+      "candidate_blob": "a61ea70718b25743a36afa00030ee3cdb2aad895",
+      "authorized_delta": "Keep the Path B assertions and add confirmation of the selected governing revision, bound Test Card and pending Scenario. Assert no mutation on selection.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/frontend.xml"
+      ]
+    },
+    "src/core/application/use_cases/delivery_evidence.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "c249597157cb6a8e21e63f817fdc7c2f174c5a92",
+      "candidate_blob": "e78026c1c75fb707e62c6e2db3704a56e3a4e1f6",
+      "authorized_delta": "Thread the optional REST payload renderer through the same scoped persisted read and preserve the native path when a renderer is omitted.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-community-success.xml"
+      ]
+    },
+    "src/core/kg/query_contract.py": {
+      "id": "files:core:src/okto_pulse/core/kg/query_contract.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "62a759e0fcfd6a4833bb7ed7ecbff9dd6618b6e5",
+      "candidate_blob": "b82ba8cc13ed12f1effb8b9bf36b759216b27476",
+      "authorized_delta": "Extract the first-hop comma and pipe filter parser so both transports accept the same tokens and empty-filter semantics.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-core.xml",
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-community-success.xml"
+      ]
+    },
+    "src/core/mcp/kg_query_tools.py": {
+      "id": "files:core:src/okto_pulse/core/mcp/kg_query_tools.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "518bbe957d867c90dec38d71f2d6836c27f0f357",
+      "candidate_blob": "a1b5a3e04f0e77d3f25523092f7cd6fa63a80073",
+      "authorized_delta": "Use the shared native filter parser from the legacy internal handler, retaining the original direction, depth, cap and layer arguments.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-core.xml",
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-community-success.xml"
+      ]
+    },
+    "src/core/services/bug_workflow_remediation.py": {
+      "id": "files:core:src/okto_pulse/core/services/bug_workflow_remediation.py",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "6284718af05388465de6937646ce351ed527a043",
+      "candidate_blob": "807ae96746001c143abf305bf6f04c97d3cccc78",
+      "authorized_delta": "Point the unchanged Path B confirmation action to the Amendment panel after retirement of the old public MCP tool.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "src/core/services/card_errors.py": {
+      "id": "files:core:src/okto_pulse/core/services/card_errors.py",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "b50b731b474682a82e91f3b5131b3082c01a9d67",
+      "candidate_blob": "c7b192681b08f8977f29a8e1336905329dfccd21",
+      "authorized_delta": "Add a distinct absent-amendment or Test Card error so the new coverage route can return 404 while preserving the existing Card gate contract.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "src/core/services/default_board_config_api.py": {
+      "id": "files:core:src/okto_pulse/core/services/default_board_config_api.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "2d01e5998286934c79d0fdd7fc04daa01d66a5ac",
+      "candidate_blob": "2cc1de79bd23e3a51dee042402eb9ce5c6cf2039",
+      "authorized_delta": "Share ordering, active version and page metadata when exposing the native Board template history over REST.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-core.xml"
+      ]
+    },
+    "src/core/services/delivery_readiness.py": {
+      "id": "files:core:src/okto_pulse/core/services/delivery_readiness.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "5053a27a59aa74f53e0fae2091425ef9aa42dfb2",
+      "candidate_blob": "d6c9d98ef1c4b50418701285ee4b3c1a82cf0b02",
+      "authorized_delta": "Choose the response size with the transport renderer applied. Use the unchanged native serializer in the original path and retain authorization, cursor and persistence.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-community-success.xml"
+      ]
+    },
+    "src/pulse_lite/api/amendment_revisions.py": {
+      "id": "files:community:src/okto_pulse/community/api/amendment_revisions.py",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "23eb3b33c85b79838ee4d8927c69d03fbbe64fc1",
+      "candidate_blob": "b98ff7910fa00289d38519ba59525c1d27ec64d6",
+      "authorized_delta": "Route authenticated confirmation through the shared Core use case. Keep the existing Amendment endpoints and report typed scope, request and gate errors.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "inventory/evidence/mcp-retained-route-file-deltas/community.xml"
+      ]
+    },
+    "src/pulse_lite/api/default_board_config.py": {
+      "id": "files:community:src/okto_pulse/community/api/default_board_config.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "258a6fa454426d5faf4a29c22d945f330e1effbc",
+      "candidate_blob": "7e6e44a8bebb7d31a15cb07d9f96049b0235200f",
+      "authorized_delta": "Preserve the legacy unpaged response when no window is supplied. Add optional bounded paging so the REST route covers the retired native pagination surface.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/retained-core.xml"
+      ]
+    },
+    "tests/test_af41_serving_boundary.py": {
+      "id": "files:community:tests/test_af41_serving_boundary.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "1431edddeb8c98bd3675221efa128c52583f42bd",
+      "candidate_blob": "493731372870c44a558c0b8276cb37388101e410",
+      "authorized_delta": "Exercise the Lite MCP app builder with the same runtime composition, current admission policy, trace sink and two listeners after the host change.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/community.xml"
+      ]
+    },
+    "tests/test_community_cold_start_atomic_publication.py": {
+      "id": "files:community:tests/test_community_cold_start_atomic_publication.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "3c8879d7857d83af29c95960b22d6bcd6848edcb",
+      "candidate_blob": "205a1d9aa05f41b85b930146763a86754b803ada",
+      "authorized_delta": "Inject materialization failure at the Lite host builder and keep assertions that startup cannot publish a partial composition.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/community.xml"
+      ]
+    },
+    "upstream/core/tests/test_bug_regression_locked_spec.py": {
+      "id": "files:core:tests/test_bug_regression_locked_spec.py",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "a782d0499fd177ea7e144d763d0161ee96001097",
+      "candidate_blob": "36dead08e67c1100984aaf75cb251f213945551e",
+      "authorized_delta": "Keep all existing native gate assertions. Add route checks for rejected evidence, foreign Board, forged validator, authenticated confirmation and the resulting readiness.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "upstream/core/tests/test_bug_workflow_remediation.py": {
+      "id": "files:core:tests/test_bug_workflow_remediation.py",
+      "authority": "M02/M07/R08/K17",
+      "baseline_blob": "3b55bb34548098462350332933e76df418993b21",
+      "candidate_blob": "8ff1c19050bcdc9356c1055164f5b27f41add208",
+      "authorized_delta": "Update the expected instruction to the retained Amendment panel and continue to check the native action identity and scope.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "upstream/core/tests/test_card_cross_board_hardening.py": {
+      "id": "files:core:tests/test_card_cross_board_hardening.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "b034dccaa3dab36e1f5a59331d5376a5db5b9a25",
+      "candidate_blob": "33653f736fc990e9535a448de7552b552885928b",
+      "authorized_delta": "Use the current REST principal and resource gate fixture for the retained deletion check. Compare scoped activity and Bug conclusion projections with the native tools and keep the Board boundary assertions.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "upstream/core/tests/test_mcp_copy_architecture_projection.py": {
+      "id": "files:core:tests/test_mcp_copy_architecture_projection.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "eb3719beb62da181d071e4a7a4b7301278dd6d04",
+      "candidate_blob": "aee830fa20ece86d83fa93fba2843d6f08ee0c8d",
+      "authorized_delta": "Keep native summary and full projection cases while testing the REST equivalent for payload fields, retained resources, read links, rejected selections and foreign Board scope.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "upstream/core/tests/test_mcp_rest_parity.py": {
+      "id": "files:core:tests/test_mcp_rest_parity.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "d023eebf4714c45c79653dbb79677774a6a6387f",
+      "candidate_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+      "authorized_delta": "Assert that each legacy architecture handler and its retained REST entry point delegate to the same Core use case, with the aggregated Lite resource operations checked where applicable.",
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    }
+  },
+  "packaged_sources": {
+    "src/core/application/use_cases/delivery_evidence.py": {
+      "wheel_member": "core/application/use_cases/delivery_evidence.py",
+      "sha256_lf": "04e96d2d40530b402dcf36307f6d57940e63efad896dab96abec49cedf672354"
+    },
+    "src/core/kg/query_contract.py": {
+      "wheel_member": "core/kg/query_contract.py",
+      "sha256_lf": "047d9bdb3ec9a7ce9ef9ee0bb3f2fa68e032c0df6cdf2d827b35e6517ae73dd0"
+    },
+    "src/core/mcp/kg_query_tools.py": {
+      "wheel_member": "core/mcp/kg_query_tools.py",
+      "sha256_lf": "b673c7521e203c5e37014fff676e2e4c176a73c76e490307fce3cac4a86a1594"
+    },
+    "src/core/services/bug_workflow_remediation.py": {
+      "wheel_member": "core/services/bug_workflow_remediation.py",
+      "sha256_lf": "e95f8c6b16dcf7aad6df79911fbaeb99dee6e45cb981b6873bc8e878725c94d2"
+    },
+    "src/core/services/card_errors.py": {
+      "wheel_member": "core/services/card_errors.py",
+      "sha256_lf": "d20c67e39431f2ec37414bf912bf4c9cbc92267b3f2ca37a54b8a8a7a20c9124"
+    },
+    "src/core/services/default_board_config_api.py": {
+      "wheel_member": "core/services/default_board_config_api.py",
+      "sha256_lf": "57eb8a8dcfd2cf48b3a148b30b31e7c39dff18fc41a7c12cae7c5ba42f542d0b"
+    },
+    "src/core/services/delivery_readiness.py": {
+      "wheel_member": "core/services/delivery_readiness.py",
+      "sha256_lf": "4635aa1d9f1b0c6436fa8af58d4d07413bee84e87000170e7f038e7f700e94ac"
+    },
+    "src/pulse_lite/api/amendment_revisions.py": {
+      "wheel_member": "pulse_lite/api/amendment_revisions.py",
+      "sha256_lf": "7fc2fa33c4211f884de47e5e0829370f70ba3bfaccba384c0466124ea8840655"
+    },
+    "src/pulse_lite/api/default_board_config.py": {
+      "wheel_member": "pulse_lite/api/default_board_config.py",
+      "sha256_lf": "bb382a72c51ac76bf504bbbf3eddb75d40c3e8cf7b16c45366aa4d32559f50b2"
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "passed": 82,
+      "files": {
+        "upstream/core/tests/test_bug_regression_locked_spec.py": "36dead08e67c1100984aaf75cb251f213945551e",
+        "upstream/core/tests/test_bug_workflow_remediation.py": "8ff1c19050bcdc9356c1055164f5b27f41add208",
+        "upstream/core/tests/test_card_cross_board_hardening.py": "33653f736fc990e9535a448de7552b552885928b",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py": "aee830fa20ece86d83fa93fba2843d6f08ee0c8d",
+        "upstream/core/tests/test_mcp_rest_parity.py": "59681ecb891009d07e3de8502ff522e3f095055c"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "sha256": "1d220641dc43a6a4ee07554ff9cc7a315f0264b9a701be21f19170f703d19968"
+      },
+      "original_junit_sha256": "ab2df2f84a55e7731b10d752cbdc2c5b6f6c6dc6d04d119bacb8147421757ce1"
+    },
+    {
+      "runner": "pytest",
+      "passed": 14,
+      "files": {
+        "tests/test_amendment_revision_rest.py": "328bcb41bc85f3f8757c81476d5de66d4512f7cf",
+        "tests/test_af41_serving_boundary.py": "493731372870c44a558c0b8276cb37388101e410",
+        "tests/test_community_cold_start_atomic_publication.py": "205a1d9aa05f41b85b930146763a86754b803ada"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/community.xml",
+        "sha256": "2f7fe3faf2aaf89c61bc82607660233d56749010773afaac91735bbfd8d1c6ce"
+      },
+      "original_junit_sha256": "0a357ca8d5aad55986b8ea335ee8231fb944d0721ee2f1b090ed4cb6d4ff78dd"
+    },
+    {
+      "runner": "vitest",
+      "passed": 108,
+      "files": {
+        "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": "a61ea70718b25743a36afa00030ee3cdb2aad895",
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": "9f2997dbbe08d4481fc002ae8a20fcd5d20f3878"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/frontend.xml",
+        "sha256": "15ed147df8321ca39790145825ad270524c9eb78c2250a1fdb28c831b684d110"
+      },
+      "original_junit_sha256": "c90e42dea10b5f66f363d59f4c31e4bcb17b19ce0f6058351ced7064b21e564e"
+    },
+    {
+      "runner": "pytest",
+      "passed": 17,
+      "files": {
+        "upstream/core/tests/test_default_board_config_api.py": "e1e15a9ad111237889600274b6c030aa63e69c48",
+        "upstream/core/tests/test_kg_related_context_filters.py": "982d9ce7a69e41f14b56691ed9d7629e53e7875a"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/retained-core.xml",
+        "sha256": "aacde764e9965abad71a2f4697be9f4b8fa723328d308239a87d5b68bff24892"
+      },
+      "original_junit_sha256": "cc44a2321ef07704c152ab572b6b072a29e9e974c8e554fc9480b344de0bd5c5"
+    },
+    {
+      "runner": "pytest",
+      "passed": 33,
+      "files": {
+        "tests/test_lite_readiness_rest_actions.py": "0b26230f870134c02149da0889e43f9e3b7f828d",
+        "tests/test_kg_agent_workflows_rest.py": "1e3c7182dc78f71b62769030a8f42522dd7e50a5",
+        "tests/test_readiness_projection_access.py": "93ff6b5315e592de5ad8448a7fb0e0b02b950686"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/retained-community-success.xml",
+        "sha256": "c8a896daec90f62fc8c56e036da874be5e914fdf9fbb5ab5370e4b91eebfa23e"
+      },
+      "original_junit_sha256": "60ffe9549a4c6540517c7f023b519d35ce9053d54b3cb32b06d6316428f7c68a"
+    }
+  ],
+  "installed_replay_references": [
+    {
+      "path": "inventory/r5-amendment-coverage-verification.json",
+      "sha256_lf": "c04435388d839ffe91dd4bc2aa4640e23136cf3002f72582163c5c46e3edd0e0"
+    },
+    {
+      "path": "inventory/r5-default-board-version-pages.json",
+      "sha256_lf": "7b922d2cd15eff57645117219bece86c3b66e051bdea13189d5f5b22df4b9d03"
+    },
+    {
+      "path": "inventory/r5-kg-related-context-verification.json",
+      "sha256_lf": "0c9608714873b2f74ce6b264138c986f9e58ad59de103c39c6ee0e638d91a962"
+    },
+    {
+      "path": "inventory/r5-readiness-rest-action-projection-verification.json",
+      "sha256_lf": "f36ce39b8707294c14cf4ce5e1da75036ac63fa8fabda8938840ddb80e210fa6"
+    }
+  ]
+}

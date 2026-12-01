@@ -1,0 +1,4 @@
+* text eol=lf
+historical/** -text -diff
+live-assets.json -text -diff
+ui-paths.json -text -diff

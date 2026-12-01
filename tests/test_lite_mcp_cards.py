@@ -159,7 +159,11 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 "edit-above-board-limit", over_limit, kind="test", card_id=test,
                 expected_revision=tested["revision"], error="POLICY_BLOCKED",
             )
-            assert rejected_create["reason"] == rejected_edit["reason"] == "max_scenarios_per_card_exceeded"
+            assert rejected_create == rejected_edit == {
+                "reason": "max_scenarios_per_card_exceeded",
+                "facts": {"provided_count": 2, "max_scenarios_per_card": 1},
+                "remediation": "Create separate test cards and keep each one within the board limit.",
+            }
             assert (await rest.get(f"/cards/{test}")).json() == before_limit_edit
             async with factory() as session:
                 stored = await session.get(Spec, "spec")

@@ -1,0 +1,367 @@
+{
+  "scope": "Native Spec Validation from Review with Advisory and Blocking Policy Compliance, and a Blocking Checklist.",
+  "authority": [
+    "M02",
+    "M08",
+    "K15",
+    "A1-06",
+    "A16",
+    "A17",
+    "A46",
+    "A47",
+    "A81",
+    "A83"
+  ],
+  "candidate_commit": "f456813fda8ab836bbf4713b171d79502da7a918",
+  "before_commit": "e9b178b9c4d93306c2d96cc79cffa33b5ff9c738",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "2addac097b78a94fca3c9ee9e8bc6512b6afda808cb165fcfdf19a99b1c784e1",
+    "wheel_sha256": "fce5a4ee6b87838222e93d3022a27b28dcce280bc40ae127fa30a16fa12bb42e",
+    "installed_member_count": 1488,
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/candidate-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "fce5a4ee6b87838222e93d3022a27b28dcce280bc40ae127fa30a16fa12bb42e"
+    },
+    "prior_wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/candidate-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "0c469c0ec56589d15651f6e819dce53a2530dbcc17fbc6f9e78060ae8b51f2a2"
+    },
+    "changed_members": [
+      "pulse_lite/inbound/lite_mcp_errors.py",
+      "pulse_lite/inbound/lite_mcp_transition.py"
+    ],
+    "unchanged_members": 1486
+  },
+  "fixture": {
+    "settings": {
+      "require_spec_validation": true,
+      "skip_cognitive_consolidation": true
+    },
+    "checklist_mode": "blocking",
+    "checklist_items": 10,
+    "requirement_lint": "Accepted native current-edition zero-findings assessment.",
+    "architecture": "Explicitly marked not applicable for this documentation fixture.",
+    "graph_projection": "The seeded legacy Boards had no graph catalog. Background Policy Constraint projection logged GraphCapabilityUnavailable.",
+    "semantic_metric_score": 60,
+    "semantic_metric_minimum": 70,
+    "approving_five_metric_review": {
+      "confidence": 92,
+      "clarity": 92,
+      "assertiveness": 92,
+      "decidability": 92,
+      "ambiguity": 7
+    }
+  },
+  "before": {
+    "missing_checklist_detail_in_mcp": true,
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/red/run.log",
+      "sha256": "a065774fc16dab735769ad9c74cb9eb435f9bab20da5870b9e2e8388af5e613a"
+    },
+    "script": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/verify-red.py",
+      "sha256": "d93667664c864eb999102afaf52ab12de486c0b206b26d9dfd61845a2155deb4"
+    }
+  },
+  "negative_controls": {
+    "missing_checklist": {
+      "status": 409,
+      "reason": "checklist_receipt_required",
+      "mcp_code": "POLICY_BLOCKED",
+      "mcp_details": {
+        "gate_type": "spec_checklist",
+        "checklist_reason": "checklist_receipt_required",
+        "stale_reasons": [],
+        "enforcement_mode": "blocking",
+        "remediation": {
+          "tool": "pulse_next",
+          "arguments": {
+            "board_id": "c70dd3dd-ccad-477e-9d2b-bec41c3e5927",
+            "target_type": "spec",
+            "target_id": "84f00578-40c6-43e7-8c8a-82dd6852bb92",
+            "validation_cycle": {
+              "include_planning": true
+            }
+          }
+        },
+        "reason": "spec_checklist_gate_required"
+      }
+    },
+    "missing_semantic_assessment": {
+      "status": 409,
+      "reason": "policy_compliance_receipt_missing",
+      "mcp_code": "POLICY_BLOCKED"
+    }
+  },
+  "stale_head": "REST and MCP refused the stale validation head without appending review or decomposition.",
+  "transport_agreement": "Compared the exact planning manifests and submission fences, along with the state, mode, native result, reasons and receipt IDs of the planning components.",
+  "cases": {
+    "edited-rest": {
+      "transport": "rest",
+      "policy": {
+        "key": "policy_compliance",
+        "state": "ready",
+        "mode": "advisory",
+        "applicable": true,
+        "native_result": "policy_compliance_advisory_only",
+        "result_ids": [
+          "f75e4c0f4120e10461dca34d55e54b17500af6a1629a37725f4e1b133948e037"
+        ],
+        "reason_codes": [
+          "policy_compliance_advisory_only"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "lint_receipt": "qar_bd9b1e84ab8b43f786c6cb33dd4fab20",
+      "checklist_receipt": "clr_c94a81946d064ae6849fb40309cc4ce5",
+      "semantic_assessment": "f75e4c0f4120e10461dca34d55e54b17500af6a1629a37725f4e1b133948e037",
+      "conclusion": {
+        "validation_id": "val_cf132684",
+        "validation_edition": 1,
+        "is_current": true,
+        "outcome": "success",
+        "spec_status": "validated",
+        "planning_result": "ready",
+        "decomposition_ids": [
+          "eval_295a21f6"
+        ],
+        "planning_blockers": []
+      },
+      "version_and_edition": {
+        "version": 3,
+        "edition": 1
+      },
+      "positive_submission_refusal": null,
+      "exact_replay_after_restart": true,
+      "changed_body_rejected": true
+    },
+    "edited-mcp": {
+      "transport": "mcp",
+      "policy": {
+        "key": "policy_compliance",
+        "state": "ready",
+        "mode": "advisory",
+        "applicable": true,
+        "native_result": "policy_compliance_advisory_only",
+        "result_ids": [
+          "c5ab9aa46ee93ae9723636c568e8e1afd35eb472815c1f51b41412b514a85721"
+        ],
+        "reason_codes": [
+          "policy_compliance_advisory_only"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "lint_receipt": "qar_dac6ffee2cb8480aab348b58a61d9a4f",
+      "checklist_receipt": "clr_6db881671e09420e97912575e92593e7",
+      "semantic_assessment": "c5ab9aa46ee93ae9723636c568e8e1afd35eb472815c1f51b41412b514a85721",
+      "conclusion": {
+        "validation_id": "val_6a9a9ca6",
+        "validation_edition": 1,
+        "is_current": true,
+        "outcome": "success",
+        "spec_status": "validated",
+        "planning_result": "ready",
+        "decomposition_ids": [
+          "eval_9876a034"
+        ],
+        "planning_blockers": []
+      },
+      "version_and_edition": {
+        "version": 3,
+        "edition": 1
+      },
+      "positive_submission_refusal": null,
+      "exact_replay_after_restart": true,
+      "changed_body_rejected": true
+    },
+    "control-rest": {
+      "transport": "rest",
+      "policy": {
+        "key": "policy_compliance",
+        "state": "blocked",
+        "mode": "blocking",
+        "applicable": true,
+        "native_result": "policy_compliance_blocked",
+        "result_ids": [
+          "ba545335611d160221dd36bc274ddac709a416011ea7e68c8fa1a3897e2476dd"
+        ],
+        "reason_codes": [
+          "policy_compliance_blocked"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "lint_receipt": "qar_043f38c6967748f5a1a8be20b652e30f",
+      "checklist_receipt": "clr_22b15ff8cc814c0fb572075a7c8241fa",
+      "semantic_assessment": "ba545335611d160221dd36bc274ddac709a416011ea7e68c8fa1a3897e2476dd",
+      "conclusion": {
+        "validation_id": "val_873b15fe",
+        "validation_edition": 1,
+        "is_current": true,
+        "outcome": "failed",
+        "spec_status": "review",
+        "planning_result": "blocked",
+        "decomposition_ids": [],
+        "planning_blockers": [
+          "spec_validation_failed",
+          "decomposition_approval_missing"
+        ]
+      },
+      "version_and_edition": {
+        "version": 3,
+        "edition": 1
+      },
+      "positive_submission_refusal": {
+        "status": 409,
+        "reason": "policy_compliance_blocked",
+        "mcp_code": "POLICY_BLOCKED"
+      },
+      "exact_replay_after_restart": true,
+      "changed_body_rejected": true
+    },
+    "control-mcp": {
+      "transport": "mcp",
+      "policy": {
+        "key": "policy_compliance",
+        "state": "blocked",
+        "mode": "blocking",
+        "applicable": true,
+        "native_result": "policy_compliance_blocked",
+        "result_ids": [
+          "e2aa181d7c5af6e092b941bdca3dc7f9c5d18ca50e07196ba13ed010a51295f6"
+        ],
+        "reason_codes": [
+          "policy_compliance_blocked"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "lint_receipt": "qar_06ac8bdab0414e77b8e6ed684af1a543",
+      "checklist_receipt": "clr_580f31565d2b484a9f359744727257a0",
+      "semantic_assessment": "e2aa181d7c5af6e092b941bdca3dc7f9c5d18ca50e07196ba13ed010a51295f6",
+      "conclusion": {
+        "validation_id": "val_a450c338",
+        "validation_edition": 1,
+        "is_current": true,
+        "outcome": "failed",
+        "spec_status": "review",
+        "planning_result": "blocked",
+        "decomposition_ids": [],
+        "planning_blockers": [
+          "spec_validation_failed",
+          "decomposition_approval_missing"
+        ]
+      },
+      "version_and_edition": {
+        "version": 3,
+        "edition": 1
+      },
+      "positive_submission_refusal": {
+        "status": 409,
+        "reason": "policy_compliance_blocked",
+        "mcp_code": "POLICY_BLOCKED"
+      },
+      "exact_replay_after_restart": true,
+      "changed_body_rejected": true
+    }
+  },
+  "storage": {
+    "access": "SQLite read-only after the disposable server stopped",
+    "native_receipts": 4,
+    "mcp_mutation_receipts": 2,
+    "results": {
+      "edited-rest": {
+        "actor_kind": "human",
+        "idempotency_key": "combined-validation",
+        "current_validation_id": "val_cf132684"
+      },
+      "edited-mcp": {
+        "actor_kind": "agent",
+        "idempotency_key": "combined-validation",
+        "current_validation_id": "val_6a9a9ca6"
+      },
+      "control-rest": {
+        "actor_kind": "human",
+        "idempotency_key": "negative-opinion",
+        "current_validation_id": "val_873b15fe"
+      },
+      "control-mcp": {
+        "actor_kind": "agent",
+        "idempotency_key": "negative-opinion",
+        "current_validation_id": "val_a450c338"
+      }
+    },
+    "witness": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/final/receipts.json",
+      "sha256": "5888af962abb4992d5d474916769ce7e19059bb5d9402d74b2561854f3338db6"
+    }
+  },
+  "observations": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/final/result.json",
+    "sha256": "b4169957eaecd9403d0ebd830b7786c0490976aa3e0b2b9cb7f3ef1df0a1e2c5"
+  },
+  "live_script": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/verify-final.py",
+    "sha256": "3114d1c453f2997737ef32fae3d845c5eccc8352ae9fdb0128a42439bfa025a1"
+  },
+  "live_terminal": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/final/run.log",
+    "sha256": "a4a48c676a514b41e6bcec2f5d11c316d01e779ebc76420d0ec1a1be25ee778f"
+  },
+  "tests": {
+    "passed": 97,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/fixed.xml",
+      "sha256": "333fcf24bbba25d7e9c1cb4b6a18e68f7e7a668681b442cb7a884fd049bee423"
+    }
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": {
+    "A16": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "paired_native_switch_after_restart": {
+    "scope": "The installed editions persist and restore the Spec Validation switch. After restart, disabling it admits the native direct move without an assessment, and enabling it refuses that move and admits the assessed route. The restored Board uses a separately authored Spec and preserves the earlier direct promotion history.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-native-switch-restart/spec-switch.py",
+      "sha256": "741bdd721c10174f0818a8b2517780694d01a4940aca9ff34a863fcf02684c1c"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-native-switch-restart/tagged/observed.json.gz",
+          "sha256": "fe7789fcd128041d272ca5d7bf81abe4e895f4f5c71095a033121be39a1d7b21"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-native-switch-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-native-switch-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-native-switch-restart/lite/observed.json.gz",
+          "sha256": "4e9a73e0756bc5c29c588f81d6ca8c160762355b214058f121d30d01611521f6"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-native-switch-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-native-switch-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

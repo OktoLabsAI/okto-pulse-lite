@@ -1,0 +1,228 @@
+{
+  "scope": "Keyboard access to Conclude planning validation from a Review Spec in desktop and mobile Chromium.",
+  "authority": [
+    "K01",
+    "A62",
+    "A92"
+  ],
+  "source_commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+  "preceding_checkout": "9122fe4c4d3ec849f955c0b02d1acc319ddfc5ba",
+  "source_git_blobs": {
+    "frontend/src/components/specs/SpecModal.tsx": "c00b1b2542ae9de90519d3ba9ba05ba8b0f34283",
+    "frontend/src/components/specs/SubmitSpecValidationModal.tsx": "561bb9f56e6aa3693a4e59c2de81d9eb2a1c7917",
+    "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx": "0a5d3826cf7b9ebfb52af9192ee02a60ba4a8273"
+  },
+  "dist_git_tree": "bd6de34d3b862e98df3674fd27fd82b93bae6a23",
+  "wheels": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead"
+    },
+    "after": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536"
+    }
+  },
+  "browser_runner": {
+    "path": "inventory/evidence/spec-validation-keyboard-replay/keyboard.js",
+    "sha256": "b2f25c8e5fe9fc30bab8c1f90cd6c4ed467309e88ba3fa269391de6112eeecae"
+  },
+  "serve_runner": {
+    "path": "inventory/evidence/spec-validation-keyboard-replay/historical/serve.py",
+    "sha256": "23da96de3b8545b3cbd20bd1ee6f96c335039db19e342491b19e9f395d33e55b"
+  },
+  "before": {
+    "observations": {
+      "steps": [
+        {
+          "width": 1440,
+          "height": 900,
+          "named": false,
+          "initialClose": false,
+          "initialVisible": false,
+          "explicitModal": false,
+          "description": null,
+          "parentSuspended": false,
+          "submitDisabled": true,
+          "backwardToCancel": false,
+          "forwardToClose": false,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": false,
+          "parentRestored": true,
+          "cancelRestoredOpener": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "named": false,
+          "initialClose": false,
+          "initialVisible": false,
+          "explicitModal": false,
+          "description": null,
+          "parentSuspended": false,
+          "submitDisabled": true,
+          "backwardToCancel": false,
+          "forwardToClose": false,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": false,
+          "parentRestored": true,
+          "cancelRestoredOpener": false
+        }
+      ],
+      "writes": []
+    },
+    "log": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/before-keyboard.stdout",
+      "sha256": "1da9dc5c350a6ee0ab60c328917b458b6ca8ae6203544a877a6d004bd37f2ce1"
+    },
+    "terminal": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/before-keyboard.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "readback": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/before-readback.json",
+      "sha256": "cdd6be3b0bc59dd597327f6785eef7d8bececd273c906a1e585ae25bedd51698"
+    },
+    "screenshots": [
+      {
+        "path": "inventory/evidence/spec-validation-keyboard-replay/before-1440.png",
+        "sha256": "f3a133690320bc041efffd53fbecf43979ca33f794a5a6dc75f5e96a5f727357"
+      },
+      {
+        "path": "inventory/evidence/spec-validation-keyboard-replay/before-390.png",
+        "sha256": "a8bf542afe36309af16445bd6c9d63a5a70bc5fd654bd233768e1501ae772de0"
+      }
+    ]
+  },
+  "after": {
+    "observations": {
+      "steps": [
+        {
+          "width": 1440,
+          "height": 900,
+          "named": true,
+          "initialClose": true,
+          "initialVisible": true,
+          "explicitModal": true,
+          "description": "Keyboard planning fixture · Edition 1",
+          "parentSuspended": true,
+          "submitDisabled": true,
+          "backwardToCancel": true,
+          "forwardToClose": true,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": true,
+          "parentRestored": true,
+          "cancelRestoredOpener": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "named": true,
+          "initialClose": true,
+          "initialVisible": true,
+          "explicitModal": true,
+          "description": "Keyboard planning fixture · Edition 1",
+          "parentSuspended": true,
+          "submitDisabled": true,
+          "backwardToCancel": true,
+          "forwardToClose": true,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": true,
+          "parentRestored": true,
+          "cancelRestoredOpener": true
+        }
+      ],
+      "writes": []
+    },
+    "log": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/after-keyboard.stdout",
+      "sha256": "c437396db706ef4f170138606c7821ac9cc18079b7462f478f938876a05bf361"
+    },
+    "terminal": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/after-keyboard.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "readback": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/after-readback.json",
+      "sha256": "cdd6be3b0bc59dd597327f6785eef7d8bececd273c906a1e585ae25bedd51698"
+    },
+    "screenshots": [
+      {
+        "path": "inventory/evidence/spec-validation-keyboard-replay/after-1440.png",
+        "sha256": "6c90485a736313a2de2f40f134c6aef8db17a899b0f20189ab73c814dc90bdb8"
+      },
+      {
+        "path": "inventory/evidence/spec-validation-keyboard-replay/after-390.png",
+        "sha256": "cf4b1000da16faa9defb4bac1760bd109342642bbff08f786ccd23d3902abecc"
+      }
+    ]
+  },
+  "frontend_tests": {
+    "junit": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/vitest.xml",
+      "sha256": "9f986e4785f03209ad524db75170071caa4843a2cb0f1ad902d7d015a9a1eeb2"
+    },
+    "passed": 30,
+    "files": 2,
+    "log": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/vitest.stdout",
+      "sha256": "ffceff6814e4fe9f976b3bc53a1888077ea47e80cfd1e1273e0347a34eaa117d"
+    },
+    "terminal": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/vitest.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "package": {
+    "observations": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/installed.json",
+      "sha256": "6f19750ec7593f2704594703886b7328ca4144595312e695e7bc8ff34f75368b"
+    },
+    "runner": {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/measure.py",
+      "sha256": "fa1e10b854a0ca5f6172880060d2de3aef0d9ae123d7d740a9a5af2ef9b29ba1"
+    },
+    "manifest_entries": 79,
+    "unchanged_non_frontend_members": 1409,
+    "openapi_operations": 463,
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f"
+  },
+  "ui_paths": {
+    "path": "inventory/evidence/spec-validation-keyboard-replay/ui-paths.json",
+    "sha256": "9e671bde6d90378045ac008e24621757b6fafe6517ad40e91a5a10ccf9776bbd"
+  },
+  "ui_declarations": {
+    "path": "inventory/evidence/spec-validation-keyboard-replay/ui-declarations.json",
+    "sha256": "66026ec7d48050f20252a191f7e55069f42aa1ef2eb03038d6b3a47c61845fc2"
+  },
+  "diagram_source": {
+    "path": "inventory/evidence/spec-validation-keyboard-replay/diagram-source.json",
+    "sha256": "9bcebcdae1b2c75f40ce236366780e13b23692d992f69d1d7eefdb650b882ffc"
+  },
+  "diagram_modules": 27,
+  "coverage_bindings": [
+    "files:community:frontend/src/components/specs/SpecModal.tsx",
+    "files:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx",
+    "files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx",
+    "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx",
+    "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#<module>::1",
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133",
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModalProps::30",
+    "ui_components:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx#<module>::1"
+  ],
+  "historical_runners": [
+    {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/historical/keyboard.js",
+      "sha256": "db7a574c2a57c4957a1e4efa28445d18e05ad9b1dc3f3a93d7b8ce65548c0d5b"
+    },
+    {
+      "path": "inventory/evidence/spec-validation-keyboard-replay/historical/measure.py",
+      "sha256": "6dab9028de60a2764b208ee7586a5ef913810c0c6b4aa77ba75a6e444a9efead"
+    }
+  ],
+  "archive_paths": {
+    "before": "dist/historical/23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "after": "dist/historical/f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  }
+}

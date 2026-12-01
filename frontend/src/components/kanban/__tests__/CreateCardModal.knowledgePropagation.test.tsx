@@ -1,5 +1,6 @@
 import { workspaceItem, workspacePage } from '@/testFixtures/effectiveResources';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CreateCardModal } from '../CreateCardModal';
 
@@ -15,6 +16,10 @@ const storeMock = vi.hoisted(() => ({
   addCardToColumn: vi.fn(),
 }));
 
+const boardState = vi.hoisted(() => ({
+  scenarioLimit: 3,
+}));
+
 const permissionState = vi.hoisted(() => ({
   denied: new Set<string>(),
 }));
@@ -25,6 +30,7 @@ vi.mock('@/services/api', () => ({
 
 vi.mock('@/store/dashboard', () => ({
   useDashboardStore: () => storeMock,
+  useCurrentBoard: () => ({ id: 'board-1', settings: { max_scenarios_per_card: boardState.scenarioLimit } }),
   useColumns: () => ({
     not_started: [],
     in_progress: [],
@@ -158,6 +164,7 @@ async function chooseSpec() {
 }
 
 beforeEach(() => {
+  boardState.scenarioLimit = 3;
   vi.clearAllMocks();
   permissionState.denied = new Set();
   apiMock.listAgentsForBoard.mockResolvedValue([]);
@@ -171,6 +178,82 @@ beforeEach(() => {
 });
 
 describe('CreateCardModal selective Knowledge integration', () => {
+  it('restores focus to the opener after wrapping Tab inside the dialog', async () => {
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return <>
+        <button type="button" onClick={() => setOpen(true)}>Add card</button>
+        {open && <CreateCardModal boardId="board-1" initialStatus="not_started" onClose={() => setOpen(false)} />}
+      </>;
+    }
+
+    render(<Harness />);
+    const opener = screen.getByRole('button', { name: 'Add card' });
+    opener.focus();
+    fireEvent.click(opener);
+    const modal = screen.getByRole('dialog', { name: 'New Card' });
+    const title = within(modal).getByPlaceholderText('E.g.: Implement feature X');
+    const first = within(modal).getByRole('button', { name: 'Close new card dialog' });
+    const last = within(modal).getByRole('button', { name: 'Create Card' });
+
+    await waitFor(() => expect(title).toHaveFocus());
+    last.focus();
+    fireEvent.keyDown(last, { key: 'Tab' });
+    expect(first).toHaveFocus();
+    fireEvent.keyDown(first, { key: 'Tab', shiftKey: true });
+    expect(last).toHaveFocus();
+    fireEvent.keyDown(last, { key: 'Escape' });
+    expect(modal).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
+  it('exposes the existing labels and the selected card type to assistive technology', async () => {
+    render(<CreateCardModal boardId="board-1" initialStatus="not_started" onClose={vi.fn()} />);
+    const modal = within(screen.getByRole('dialog', { name: 'New Card' }));
+    expect(modal.getByRole('textbox', { name: 'Title *' })).toBeInTheDocument();
+    expect(modal.getByRole('combobox', { name: 'Spec *' })).toBeInTheDocument();
+    const types = within(modal.getByRole('group', { name: 'Type' }));
+    expect(types.getByRole('button', { name: 'Task', pressed: true })).toBeInTheDocument();
+    fireEvent.click(types.getByRole('button', { name: 'Bug' }));
+    expect(types.getByRole('button', { name: 'Bug', pressed: true })).toBeInTheDocument();
+    expect(modal.getByRole('combobox', { name: 'Origin Task *' })).toBeInTheDocument();
+    expect(modal.getByRole('textbox', { name: 'Observed Behavior *' })).toBeInTheDocument();
+  });
+
+  it('uses the current Board scenario limit and rechecks it before submitting', async () => {
+    boardState.scenarioLimit = 4;
+    apiMock.getSpec.mockResolvedValue({
+      ...specWithKnowledge,
+      test_scenarios: [1, 2, 3, 4, 5].map((index) => ({ id: `ts-${index}`, title: `Scenario ${index}` })),
+    });
+    const form = <CreateCardModal boardId="board-1" initialStatus="not_started" onClose={vi.fn()} />;
+    const { rerender } = render(form);
+    fireEvent.click(screen.getByRole('button', { name: 'Test' }));
+    await screen.findByRole('option', { name: /Selective propagation spec/ });
+    fireEvent.change(specSelect(), { target: { value: 'spec-1' } });
+    const first = await screen.findByRole('checkbox', { name: 'Scenario 1' });
+    for (let index = 1; index <= 5; index += 1) {
+      fireEvent.click(screen.getByRole('checkbox', { name: `Scenario ${index}` }));
+    }
+    expect(screen.getByText('(4 selected, max 4)')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Scenario 5' })).not.toBeChecked();
+
+    boardState.scenarioLimit = 1;
+    rerender(<CreateCardModal boardId="board-1" initialStatus="not_started" onClose={vi.fn()} />);
+    expect(screen.getByText('(4 selected, max 1)')).toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText('E.g.: Implement feature X'), { target: { value: 'Verify results' } });
+    const submit = screen.getByRole('button', { name: 'Create Card' });
+    fireEvent.click(submit);
+    expect(apiMock.createCard).not.toHaveBeenCalled();
+    for (let index = 2; index <= 4; index += 1) {
+      fireEvent.click(screen.getByRole('checkbox', { name: `Scenario ${index}` }));
+    }
+    expect(first).toBeChecked();
+    fireEvent.click(submit);
+    await waitFor(() => expect(apiMock.createCard).toHaveBeenCalledTimes(1));
+    expect(apiMock.createCard).toHaveBeenCalledWith('board-1', expect.objectContaining({ test_scenario_ids: ['ts-1'] }));
+  });
+
   it.each(['Task', 'Test'] as const)('plans a %s in Draft with execution disabled', async (type) => {
     apiMock.listSpecs.mockImplementation((_boardId: string, status: string) =>
       Promise.resolve(status === 'draft' ? [{ ...specSummary, status: 'draft' }] : []));

@@ -1,0 +1,9 @@
+{
+  "review": "resource",
+  "group": "community",
+  "selectors": [
+    "tests/test_resource_gate_metadata_only_adapter.py",
+    "tests/test_spec_planning_resource_parity.py",
+    "tests/test_ts_2215bcca_b7_selector_resource_gate_evidence.py"
+  ]
+}

@@ -80,7 +80,8 @@ export interface ReadinessAction {
   id: string; kind: string; message_code: string; message_params: Record<string, unknown>; message: string;
   issue_ids: string[]; state: 'ready' | 'waiting_dependency' | 'requires_input' | 'requires_human' | 'forbidden' | 'unavailable';
   depends_on_action_ids: string[]; responsible_card_ids: string[]; permission: string | null;
-  execution_surface: 'pulse_tool' | 'external_agent' | 'human_decision' | 'read_only'; pulse_tool: string | null;
+  execution_surface: 'pulse_tool' | 'external_agent' | 'human_decision' | 'read_only' | 'rest'; pulse_tool: string | null;
+  rest_action?: { method: 'GET' | 'POST'; path: string; body_argument?: 'evidence' } | null;
   arguments: Record<string, unknown>; missing_inputs: string[]; context_refs: string[]; resolves_unit_count: number;
 }
 export interface ReadinessUnit { unit: 'obligation' | 'scenario'; ref: string; semantic_sha256: string; spec_edition: number; card_id: string | null }
@@ -153,6 +154,10 @@ function action(value: unknown): value is ReadinessAction {
   return object(value) && typeof value.id === 'string' && typeof value.message === 'string'
     && ['ready', 'waiting_dependency', 'requires_input', 'requires_human', 'forbidden', 'unavailable'].includes(String(value.state))
     && typeof value.execution_surface === 'string' && object(value.arguments)
+    && (value.rest_action === undefined || value.rest_action === null || (object(value.rest_action)
+      && typeof value.rest_action.path === 'string' && value.rest_action.path.startsWith('/api/v1/boards/')
+      && ((value.rest_action.method === 'GET' && value.rest_action.body_argument === undefined)
+        || (value.rest_action.method === 'POST' && value.rest_action.body_argument === 'evidence'))))
     && ['issue_ids', 'depends_on_action_ids', 'responsible_card_ids', 'missing_inputs', 'context_refs'].every(key => Array.isArray(value[key]));
 }
 export function isReadinessDetail(value: unknown): value is ReadinessDetail {

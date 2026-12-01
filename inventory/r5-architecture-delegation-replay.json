@@ -1,0 +1,75 @@
+{
+  "scope": "Reconcile the standard Core architecture delegation assertion with the retained service and transport contracts.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "standard_run_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "standard_observation": {
+    "edition": "core",
+    "group": "036",
+    "case": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services",
+    "outcome": "failure",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/core/036.xml",
+      "sha256": "b5f13a23a4ec5faa5d00372852fca0cb563394aa18a8f70f7a16ba1e9a01a46e"
+    }
+  },
+  "retained_pinned_handler_delegation": {
+    "okto_pulse_add_architecture_design": "CreateArchitectureUseCase",
+    "okto_pulse_get_architecture_design": "GetArchitectureDesignUseCase",
+    "okto_pulse_update_architecture_design": "UpdateArchitectureDesignUseCase",
+    "okto_pulse_list_architecture_designs": "ListArchitectureUseCase",
+    "okto_pulse_dump_architecture_diagram": "GetArchitectureDiagramPayloadUseCase",
+    "okto_pulse_list_architecture_propagation_report": "ArchitecturePropagationReportUseCase"
+  },
+  "test_delta": "Replace the module-level text check with named native, REST and Lite MCP handler calls. The rest of the test file is AST-identical to the frozen run.",
+  "runtime_source_changed_for_this_correction": false,
+  "validation": {
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/terminal.json",
+      "sha256": "0dea024adb007921b744083a725242936511e13e8199b2ec6f9a97eebf4d71b9"
+    },
+    "passed": {
+      "core": 54,
+      "community": 2
+    },
+    "source_sha256_lf": {
+      "upstream/core/tests/test_mcp_rest_parity.py": "002df72ab2cda7c41054443b79c3ba2c2faa8e0a34f6de2cbafe5210c9b4dac2",
+      "upstream/core/tests/test_architecture_mcp.py": "38ec26e6ce2846a827810d50122f4030aa2ac965ee7156fd580b0568446980fa",
+      "tests/test_lite_architecture_mockup_migration.py": "7ac136e5fe11e89f4bc99c4b60d15efba5d02083604614de2b3495a70ee5c2ec"
+    },
+    "results": {
+      "core": {
+        "exit_code": 0,
+        "selectors": [
+          "upstream/core/tests/test_mcp_rest_parity.py",
+          "upstream/core/tests/test_architecture_mcp.py"
+        ],
+        "artifacts": {
+          "xml": {
+            "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/core.xml",
+            "sha256": "3d0eab1518eec8531cb47bb1de18c2af90a6a5b8616c7ef06fb04a2007c3cc64"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/core.log",
+            "sha256": "fca3e4294590b6b6e75b3dfaf01435cbd5ba85e32553ed4f8dda67dff0969c01"
+          }
+        }
+      },
+      "community": {
+        "exit_code": 0,
+        "selectors": [
+          "tests/test_lite_architecture_mockup_migration.py"
+        ],
+        "artifacts": {
+          "xml": {
+            "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/community.xml",
+            "sha256": "e37c84a7102e8f2b7eae42d5de4c09d1ee58839ca2056b33093dadb26c973892"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/community.log",
+            "sha256": "843479d3ce1fd83c76728b787c72daeaf107787dd358afd173890c4e2776053b"
+          }
+        }
+      }
+    }
+  }
+}

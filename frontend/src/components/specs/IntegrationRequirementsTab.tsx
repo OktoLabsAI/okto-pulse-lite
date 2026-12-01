@@ -346,18 +346,26 @@ function IntegrationRequirementsTabEditor({
         }
         return (
           <div key={item.id} data-readiness-ref={`ir:${item.id}`} tabIndex={-1} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">
-            <div data-readiness-expand aria-expanded={expanded} className="flex items-center gap-2 px-3 py-2 cursor-pointer bg-gray-50 dark:bg-gray-700/50" onClick={() => setExpandedId(expanded ? null : item.id)}>
-              {taskCount > 0 ? <CheckCircle size={14} className="text-green-500 shrink-0" /> : <XCircle size={14} className="text-gray-300 dark:text-gray-600 shrink-0" />}
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 font-medium">{TYPE_LABELS[item.integration_type]}</span>
-              <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">{item.title}</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded ${taskCount > 0 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' : 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500'}`}>{taskCount} tasks</span>
+            <div className="flex items-center gap-2 px-3 bg-gray-50 dark:bg-gray-700/50">
+              <button
+                data-readiness-expand
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setExpandedId(expanded ? null : item.id)}
+                className="flex min-w-0 flex-1 items-center gap-2 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500"
+              >
+                {taskCount > 0 ? <CheckCircle size={14} className="text-green-500 shrink-0" /> : <XCircle size={14} className="text-gray-300 dark:text-gray-600 shrink-0" />}
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 font-medium">{TYPE_LABELS[item.integration_type]}</span>
+                <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">{item.title}</span>
+                <span className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded ${taskCount > 0 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' : 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500'}`}>{taskCount} tasks</span>
+                {expanded ? <ChevronUp size={14} className="text-gray-400 shrink-0" /> : <ChevronDown size={14} className="text-gray-400 shrink-0" />}
+              </button>
               {canEdit && (
-                <button disabled={editor.saving || !readCurrent || adding} title="Edit" onClick={(event) => { event.stopPropagation(); handleEdit(item); }} className="p-0.5 text-gray-400 hover:text-blue-500"><Pencil size={12} /></button>
+                <button type="button" disabled={editor.saving || !readCurrent || adding} title="Edit" onClick={() => handleEdit(item)} className="p-0.5 text-gray-400 hover:text-blue-500"><Pencil size={12} /></button>
               )}
               {canDelete && (
-                <button disabled={editor.saving || !readCurrent || adding || !!editingId} title="Remove" onClick={(event) => { event.stopPropagation(); handleRemove(item.id); }} className="p-0.5 text-gray-400 hover:text-red-500"><Trash2 size={12} /></button>
+                <button type="button" disabled={editor.saving || !readCurrent || adding || !!editingId} title="Remove" onClick={() => handleRemove(item.id)} className="p-0.5 text-gray-400 hover:text-red-500"><Trash2 size={12} /></button>
               )}
-              {expanded ? <ChevronUp size={14} className="text-gray-400" /> : <ChevronDown size={14} className="text-gray-400" />}
             </div>
             {expanded && (
               <div className="px-3 py-2 space-y-2 text-sm">

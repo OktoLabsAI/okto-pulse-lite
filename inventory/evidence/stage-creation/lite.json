@@ -1,0 +1,326 @@
+{
+  "results": [
+    {
+      "screenshot": "desktop-new-story.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 960,
+      "heading": "New Story",
+      "theme": "light",
+      "fields": 8,
+      "labels": [
+        "Title *",
+        "Topic *",
+        "Status",
+        "Actor",
+        "Goal",
+        "Benefit",
+        "Description *",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 230,
+        "y": 90,
+        "width": 980,
+        "height": 780
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "button",
+        "label": "Close story"
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "desktop-new-ideation.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 960,
+      "heading": "New Ideation",
+      "theme": "light",
+      "fields": 5,
+      "labels": [
+        "Title *",
+        "Description",
+        "What problem does this solve?",
+        "High-level approach",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 384,
+        "y": 152,
+        "width": 672,
+        "height": 656
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "desktop-new-refinement.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 960,
+      "heading": "New Refinement",
+      "theme": "light",
+      "fields": 7,
+      "labels": [
+        "Ideation *",
+        "Title *",
+        "Description",
+        "In Scope (comma-separated) *",
+        "Analysis",
+        "Decisions",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 384,
+        "y": 99.5,
+        "width": 672,
+        "height": 761
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "desktop-new-spec.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 960,
+      "heading": "New Spec",
+      "theme": "light",
+      "fields": 9,
+      "labels": [
+        "Delivery context *",
+        "Title *",
+        "Description",
+        "Context",
+        "Functional Requirements",
+        "Technical Requirements",
+        "Acceptance Criteria",
+        "Decisions",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 384,
+        "y": 48,
+        "width": 672,
+        "height": 864
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "desktop-new-card.png",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 960,
+      "heading": "New Card",
+      "theme": "light",
+      "fields": 6,
+      "labels": [
+        "Type",
+        "Spec *",
+        "Title *",
+        "Description",
+        "Status",
+        "Priority",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 272,
+        "y": 48,
+        "width": 896,
+        "height": 864
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "mobile-new-story.png",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "heading": "New Story",
+      "theme": "light",
+      "fields": 8,
+      "labels": [
+        "Title *",
+        "Topic *",
+        "Status",
+        "Actor",
+        "Goal",
+        "Benefit",
+        "Description *",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 33.765625,
+        "width": 358,
+        "height": 776.46875
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "button",
+        "label": "Close story"
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "mobile-new-ideation.png",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "heading": "New Ideation",
+      "theme": "light",
+      "fields": 5,
+      "labels": [
+        "Title *",
+        "Description",
+        "What problem does this solve?",
+        "High-level approach",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 94,
+        "width": 358,
+        "height": 656
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "mobile-new-refinement.png",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "heading": "New Refinement",
+      "theme": "light",
+      "fields": 7,
+      "labels": [
+        "Ideation *",
+        "Title *",
+        "Description",
+        "In Scope (comma-separated) *",
+        "Analysis",
+        "Decisions",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 42.203125,
+        "width": 358,
+        "height": 759.59375
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "mobile-new-spec.png",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "heading": "New Spec",
+      "theme": "light",
+      "fields": 9,
+      "labels": [
+        "Delivery context *",
+        "Title *",
+        "Description",
+        "Context",
+        "Functional Requirements",
+        "Technical Requirements",
+        "Acceptance Criteria",
+        "Decisions",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 42.203125,
+        "width": 358,
+        "height": 759.59375
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    },
+    {
+      "screenshot": "mobile-new-card.png",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "heading": "New Card",
+      "theme": "light",
+      "fields": 6,
+      "labels": [
+        "Type",
+        "Spec *",
+        "Title *",
+        "Description",
+        "Status",
+        "Priority",
+        "Labels"
+      ],
+      "dialog": {
+        "x": 0,
+        "y": 42.203125,
+        "width": 390,
+        "height": 759.59375
+      },
+      "named_dialog": true,
+      "keyboard_focus": {
+        "inside_dialog": true,
+        "tag": "input",
+        "label": null
+      },
+      "dismissed": true
+    }
+  ],
+  "collections_unchanged": true,
+  "writes": 0,
+  "other_requests": [
+    "POST /boards/{board_id}/runtime/activate",
+    "POST /workspace-revisions/query"
+  ],
+  "installed_package_members": {
+    "lite": 1485
+  },
+  "original_stores_used": false
+}

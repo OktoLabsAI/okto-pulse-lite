@@ -1,0 +1,213 @@
+### Result
+{"edition":"lite","results":{"desktop":{"initial_version":1,"final_version":7,"status":"draft","edition":1,"writes":{"functional":{"method":"POST","path":"/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/functional_requirement","status":200,"request":{"payload":{"title":"Retrieve a saved note","text":"Show the exact note after reopening."},"expected_spec_version":1},"body":{"success":true,"entity_type":"functional_requirement","operation":"create","spec_id":"fb466972-d038-44d8-a154-e5cd9f67374f","entity_id":"fr_639faa71","child_ref":"spec:fb466972-d038-44d8-a154-e5cd9f67374f:functional_requirement:fr_639faa71","spec_version":2,"changed_fields":["functional_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"integration":{"method":"POST","path":"/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/integration_requirement","status":200,"request":{"payload":{"id":"ir_1796067304481","title":"Read the notes endpoint","integration_type":"api","description":"Return the stored note through the local service.","provider":"Notes service","consumer":"Notes viewer","contract_ref":null,"endpoint":"/fixture/notes/{id}","method":"GET","data_contract":{"request":{"id":"note-id"},"response":{"text":"stored text"}},"linked_requirements":["fr_639faa71"],"linked_api_contracts":null,"linked_task_ids":null,"status":"active","notes":null},"expected_spec_version":2},"body":{"success":true,"entity_type":"integration_requirement","operation":"create","spec_id":"fb466972-d038-44d8-a154-e5cd9f67374f","entity_id":"ir_1796067304481","child_ref":"spec:fb466972-d038-44d8-a154-e5cd9f67374f:integration_requirement:ir_1796067304481","spec_version":3,"changed_fields":["integration_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"observability":{"method":"POST","path":"/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/observability_requirement","status":200,"request":{"payload":{"id":"or_1796067305562","title":"Record note retrieval count","signal_type":"metric","description":"Count successful note reads in the local service.","target":"Notes service","metric_name":"note_reads_total","threshold":"Count every successful read","severity":null,"owner":null,"linked_requirements":["fr_639faa71"],"linked_integration_requirements":["ir_1796067304481"],"linked_task_ids":null,"status":"active","notes":null},"expected_spec_version":3},"body":{"success":true,"entity_type":"observability_requirement","operation":"create","spec_id":"fb466972-d038-44d8-a154-e5cd9f67374f","entity_id":"or_1796067305562","child_ref":"spec:fb466972-d038-44d8-a154-e5cd9f67374f:observability_requirement:or_1796067305562","spec_version":4,"changed_fields":["observability_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"technical":{"method":"POST","path":"/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/technical_requirement","status":200,"request":{"payload":{"id":"tr_1796067306460_qcjq","text":"Keep the existing text encoding.","linked_task_ids":null},"expected_spec_version":4},"body":{"success":true,"entity_type":"technical_requirement","operation":"create","spec_id":"fb466972-d038-44d8-a154-e5cd9f67374f","entity_id":"tr_1796067306460_qcjq","child_ref":"spec:fb466972-d038-44d8-a154-e5cd9f67374f:technical_requirement:tr_1796067306460_qcjq","spec_version":5,"changed_fields":["technical_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"technical-edit":{"method":"PATCH","path":"/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/technical_requirement/tr_1796067306460_qcjq","status":200,"request":{"operation":"update","payload":{"id":"tr_1796067306460_qcjq","text":"Keep the existing UTF-8 text encoding.","linked_task_ids":null,"status":"active"},"expected_spec_version":5},"body":{"success":true,"entity_type":"technical_requirement","operation":"update","spec_id":"fb466972-d038-44d8-a154-e5cd9f67374f","entity_id":"tr_1796067306460_qcjq","child_ref":"spec:fb466972-d038-44d8-a154-e5cd9f67374f:technical_requirement:tr_1796067306460_qcjq","spec_version":6,"changed_fields":["technical_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"technical-link":{"method":"POST","path":"/api/v1/specs/fb466972-d038-44d8-a154-e5cd9f67374f/structured-entities/technical_requirement/tr_1796067306460_qcjq","status":200,"request":{"task_id":"dcb2f136-b623-5692-b686-159784c5755f","operation":"link_task"},"body":{"success":true,"entity_type":"technical_requirement","operation":"link_task","spec_id":"fb466972-d038-44d8-a154-e5cd9f67374f","entity_id":"tr_1796067306460_qcjq","child_ref":"spec:fb466972-d038-44d8-a154-e5cd9f67374f:technical_requirement:tr_1796067306460_qcjq","spec_version":7,"changed_fields":["technical_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}}},"identities":{"functional":"fr_639faa71","integration":"ir_1796067304481","observability":"or_1796067305562","technical":"tr_1796067306460_qcjq","task":"dcb2f136-b623-5692-b686-159784c5755f"}},"mobile":{"initial_version":1,"final_version":7,"status":"draft","edition":1,"writes":{"functional":{"method":"POST","path":"/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/functional_requirement","status":200,"request":{"payload":{"title":"Retrieve a saved note","text":"Show the exact note after reopening."},"expected_spec_version":1},"body":{"success":true,"entity_type":"functional_requirement","operation":"create","spec_id":"e66f2ebd-12f8-4005-85dc-7eda66b6e45f","entity_id":"fr_639faa71","child_ref":"spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:functional_requirement:fr_639faa71","spec_version":2,"changed_fields":["functional_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"integration":{"method":"POST","path":"/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/integration_requirement","status":200,"request":{"payload":{"id":"ir_1796067351337","title":"Read the notes endpoint","integration_type":"api","description":"Return the stored note through the local service.","provider":"Notes service","consumer":"Notes viewer","contract_ref":null,"endpoint":"/fixture/notes/{id}","method":"GET","data_contract":{"request":{"id":"note-id"},"response":{"text":"stored text"}},"linked_requirements":["fr_639faa71"],"linked_api_contracts":null,"linked_task_ids":null,"status":"active","notes":null},"expected_spec_version":2},"body":{"success":true,"entity_type":"integration_requirement","operation":"create","spec_id":"e66f2ebd-12f8-4005-85dc-7eda66b6e45f","entity_id":"ir_1796067351337","child_ref":"spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:integration_requirement:ir_1796067351337","spec_version":3,"changed_fields":["integration_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"observability":{"method":"POST","path":"/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/observability_requirement","status":200,"request":{"payload":{"id":"or_1796067352208","title":"Record note retrieval count","signal_type":"metric","description":"Count successful note reads in the local service.","target":"Notes service","metric_name":"note_reads_total","threshold":"Count every successful read","severity":null,"owner":null,"linked_requirements":["fr_639faa71"],"linked_integration_requirements":["ir_1796067351337"],"linked_task_ids":null,"status":"active","notes":null},"expected_spec_version":3},"body":{"success":true,"entity_type":"observability_requirement","operation":"create","spec_id":"e66f2ebd-12f8-4005-85dc-7eda66b6e45f","entity_id":"or_1796067352208","child_ref":"spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:observability_requirement:or_1796067352208","spec_version":4,"changed_fields":["observability_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"technical":{"method":"POST","path":"/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/technical_requirement","status":200,"request":{"payload":{"id":"tr_1796067352874_tqca","text":"Keep the existing text encoding.","linked_task_ids":null},"expected_spec_version":4},"body":{"success":true,"entity_type":"technical_requirement","operation":"create","spec_id":"e66f2ebd-12f8-4005-85dc-7eda66b6e45f","entity_id":"tr_1796067352874_tqca","child_ref":"spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:technical_requirement:tr_1796067352874_tqca","spec_version":5,"changed_fields":["technical_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"technical-edit":{"method":"PATCH","path":"/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/technical_requirement/tr_1796067352874_tqca","status":200,"request":{"operation":"update","payload":{"id":"tr_1796067352874_tqca","text":"Keep the existing UTF-8 text encoding.","linked_task_ids":null,"status":"active"},"expected_spec_version":5},"body":{"success":true,"entity_type":"technical_requirement","operation":"update","spec_id":"e66f2ebd-12f8-4005-85dc-7eda66b6e45f","entity_id":"tr_1796067352874_tqca","child_ref":"spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:technical_requirement:tr_1796067352874_tqca","spec_version":6,"changed_fields":["technical_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}},"technical-link":{"method":"POST","path":"/api/v1/specs/e66f2ebd-12f8-4005-85dc-7eda66b6e45f/structured-entities/technical_requirement/tr_1796067352874_tqca","status":200,"request":{"task_id":"f1be9811-63d5-5c9d-b743-ef993ffe7dea","operation":"link_task"},"body":{"success":true,"entity_type":"technical_requirement","operation":"link_task","spec_id":"e66f2ebd-12f8-4005-85dc-7eda66b6e45f","entity_id":"tr_1796067352874_tqca","child_ref":"spec:e66f2ebd-12f8-4005-85dc-7eda66b6e45f:technical_requirement:tr_1796067352874_tqca","spec_version":7,"changed_fields":["technical_requirements"],"error_code":null,"error_message":null,"required_permission":null,"impact_report":null,"ack_token":null,"expires_at":null,"entity_ids":[],"structure_revision":null,"structure_digest":null,"idempotency_key":null,"replayed":false,"details":null}}},"identities":{"functional":"fr_639faa71","integration":"ir_1796067351337","observability":"or_1796067352208","technical":"tr_1796067352874_tqca","task":"f1be9811-63d5-5c9d-b743-ef993ffe7dea"}}}}
+### Ran Playwright code
+```js
+await (async page => {
+  const fixture = {
+  "edition": "lite",
+  "origin": "http://127.0.0.1:59722",
+  "board_name": "Requirement editor audit",
+  "board": "c1e1441d-9842-4efd-b3a4-e9952d439705",
+  "cases": {
+    "desktop": {
+      "title": "Requirement editors desktop",
+      "spec": "fb466972-d038-44d8-a154-e5cd9f67374f",
+      "task": "dcb2f136-b623-5692-b686-159784c5755f",
+      "task_title": "Implement note retrieval desktop",
+      "initial": {
+        "functional_requirements": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "technical_requirements": [],
+        "version": 1,
+        "status": "draft",
+        "edition": 1
+      }
+    },
+    "mobile": {
+      "title": "Requirement editors mobile",
+      "spec": "e66f2ebd-12f8-4005-85dc-7eda66b6e45f",
+      "task": "f1be9811-63d5-5c9d-b743-ef993ffe7dea",
+      "task_title": "Implement note retrieval mobile",
+      "initial": {
+        "functional_requirements": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "technical_requirements": [],
+        "version": 1,
+        "status": "draft",
+        "edition": 1
+      }
+    }
+  },
+  "values": {
+    "fr_title": "Retrieve a saved note",
+    "fr_text": "Show the exact note after reopening.",
+    "ir_title": "Read the notes endpoint",
+    "ir_text": "Return the stored note through the local service.",
+    "ir_provider": "Notes service",
+    "ir_consumer": "Notes viewer",
+    "ir_endpoint": "/fixture/notes/{id}",
+    "ir_method": "GET",
+    "ir_data": {
+      "request": {
+        "id": "note-id"
+      },
+      "response": {
+        "text": "stored text"
+      }
+    },
+    "or_title": "Record note retrieval count",
+    "or_text": "Count successful note reads in the local service.",
+    "or_target": "Notes service",
+    "or_metric": "note_reads_total",
+    "or_threshold": "Count every successful read",
+    "tr_text": "Keep the existing text encoding.",
+    "tr_edited": "Keep the existing UTF-8 text encoding."
+  },
+  "original_stores_used": false
+};
+  const values = fixture.values;
+  const assert = (ok, reason) => { if (!ok) throw new Error(reason); };
+  const button = (scope, name) => scope.getByRole('button', {name, exact: typeof name === 'string'});
+  const tab = (scope, name) => scope.getByRole('tab', {name, exact: typeof name === 'string'});
+  const enabled = locator => locator.and(page.locator('button:enabled'));
+  const results = {};
+  page.setDefaultTimeout(13000);
+  assert(new URL(fixture.origin).hostname === '127.0.0.1' && !fixture.original_stores_used, 'Expected an isolated loopback fixture');
+  await page.addInitScript(() => {
+    localStorage.setItem('omniflow-theme', 'light');
+    localStorage.setItem('okto.onboarding.completed.v1', 'true');
+    localStorage.setItem('okto-pulse:metrics-opt-in-prompt-dismissed:1.1.0', new Date().toISOString());
+    localStorage.setItem('okto.guided-help.progress.v1', JSON.stringify({schemaVersion: 1, skippedAll: true, tours: {}}));
+  });
+  await page.emulateMedia({colorScheme: 'light', reducedMotion: 'reduce'});
+  for (const [device, subject] of Object.entries(fixture.cases)) {
+    await page.setViewportSize(device === 'desktop' ? {width: 1440, height: 960} : {width: 390, height: 844});
+    await page.goto(fixture.origin + '/?accept_terms=1');
+    const board = button(page, fixture.board_name);
+    const show = button(page, 'Show sidebar');
+    await board.or(show).first().waitFor();
+    if (await show.isVisible()) await show.click();
+    await board.click();
+    const hide = button(page, 'Hide sidebar');
+    if (device === 'mobile' && await hide.isVisible()) await hide.click();
+    await button(page, 'Specs').first().click();
+    await page.getByRole('heading', {name: subject.title, exact: true}).click();
+    const modal = page.getByRole('dialog', {name: subject.title, exact: true});
+    await tab(modal, 'Requirements & Decisions').click();
+    const specPath = '/api/v1/specs/' + subject.spec;
+    const getSpec = async () => {
+      const response = await page.request.get(fixture.origin + specPath);
+      assert(response.ok(), 'Spec read returned ' + response.status());
+      return response.json();
+    };
+    const checkpointKey = 'r5-qa-requirements:' + subject.spec;
+    const actions = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || '{}'), checkpointKey);
+    async function capture(name, control) {
+      await control.scrollIntoViewIfNeeded();
+      await page.screenshot({path: device + '-' + name + '.png', animations: 'disabled'});
+    }
+    async function write(action, kind, control, method = 'POST', entityId = '') {
+      const path = specPath + '/structured-entities/' + kind + (entityId ? '/' + entityId : '');
+      const [response] = await Promise.all([
+        page.waitForResponse(response => response.request().method() === method && new URL(response.url()).pathname === path),
+        enabled(control).click(),
+      ]);
+      assert(response.ok(), action + ' returned ' + response.status());
+      const request = response.request().postDataJSON();
+      const body = await response.json();
+      actions[action] = {method, path, status: response.status(), request, body};
+      await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)), [checkpointKey, actions]);
+    }
+    async function add(collection, addOn, kind, name, start, formSelector, fields, links, submit) {
+      await tab(modal, new RegExp('^' + name + '(?: \\d+)?$')).click();
+      if (!actions[collection]) {
+        await enabled(button(modal, start)).click();
+        const form = formSelector();
+        for (const [placeholder, value] of fields) await form.getByPlaceholder(placeholder, {exact: typeof placeholder === 'string'}).fill(value);
+        for (const label of links) await button(form, label).click();
+        const save = button(form, submit);
+        await capture(addOn, save);
+        await write(collection, kind, save);
+      }
+      const records = (await getSpec())[kind + 's'];
+      assert(records.length === 1, 'Expected exactly one ' + kind);
+      return records[0];
+    }
+    const formWith = placeholder => () => modal.locator('fieldset').filter({has: page.getByPlaceholder(placeholder, {exact: true})});
+    await tab(modal, /^Functional(?: \d+)?$/).click();
+    if (!actions.functional) {
+      await enabled(button(modal, 'Add Functional Requirement')).click();
+      const form = modal.getByRole('group', {name: 'New FR', exact: true});
+      await form.getByLabel('Title', {exact: true}).fill(values.fr_title);
+      await form.getByRole('textbox', {name: 'Content', exact: true}).fill(values.fr_text);
+      const save = button(form, 'Save');
+      await capture('functional', save);
+      await write('functional', 'functional_requirement', save);
+    }
+    const [fr] = (await getSpec()).functional_requirements;
+    assert(fr.title === values.fr_title && fr.text === values.fr_text, 'Saved functional requirement differs');
+    const ir = await add('integration', 'integration', 'integration_requirement', 'Integration', 'Add Integration Requirement',
+      formWith('Integration requirement title'), [
+        ['Integration requirement title', values.ir_title],
+        ['Contract, queue, API, stored procedure, event, or file integration expectation', values.ir_text],
+        ['Provider', values.ir_provider],
+        ['Consumer', values.ir_consumer],
+        ['Endpoint, topic, procedure, or file', values.ir_endpoint],
+        ['Method/action', values.ir_method],
+        [/^Data contract JSON/, JSON.stringify(values.ir_data)],
+      ], [/^FR0:/], 'Add IR');
+    assert(ir.title === values.ir_title && ir.linked_requirements.includes(fr.id), 'Saved integration link differs');
+    const observation = await add('observability', 'observability', 'observability_requirement', 'Observability', 'Add Observability Requirement',
+      formWith('Observability requirement title'), [
+        ['Observability requirement title', values.or_title],
+        ['Dashboard, metric, alert, log, trace, or SLO expectation', values.or_text],
+        ['Target component or flow', values.or_target],
+        ['Metric/query/dashboard', values.or_metric],
+        ['Threshold or SLO', values.or_threshold],
+      ], [/^FR0:/, values.ir_title], 'Add OR');
+    assert(observation.title === values.or_title && observation.linked_requirements.includes(fr.id) &&
+      observation.linked_integration_requirements.includes(ir.id), 'Saved observability links differ');
+    const tr = await add('technical', 'technical', 'technical_requirement', 'Technical', 'Add Technical Requirement',
+      formWith('Add a technical constraint...'), [['Add a technical constraint...', values.tr_text]], [], 'Add');
+    const row = modal.locator('[data-readiness-ref="tr:' + tr.id + '"]');
+    await row.waitFor();
+    if (!actions['technical-link']) await modal.getByText('TR Task Coverage (0/1)', {exact: true}).waitFor();
+    if (!actions['technical-edit']) {
+      await enabled(row.getByTitle('Edit', {exact: true})).click();
+      await row.locator('fieldset').getByRole('textbox').fill(values.tr_edited);
+      const save = button(row, 'Save');
+      await capture('technical-edit', save);
+      await write('technical-edit', 'technical_requirement', save, 'PATCH', tr.id);
+    }
+    await row.getByText(values.tr_edited, {exact: true}).waitFor();
+    if (!actions['technical-link']) {
+      await row.getByTitle('Link task', {exact: true}).click();
+      await write('technical-link', 'technical_requirement', button(row, subject.task_title), 'POST', tr.id);
+    }
+    const request = actions['technical-link'].request;
+    assert(request.operation === 'link_task' && request.task_id === subject.task, 'Task link request differs');
+    const coverage = modal.getByText('TR Task Coverage (1/1)', {exact: true});
+    await coverage.waitFor();
+    await capture('technical-linked', row);
+    const final = await getSpec();
+    assert(final.technical_requirements.length === 1 && final.technical_requirements[0].id === tr.id &&
+      final.technical_requirements[0].text === values.tr_edited && final.technical_requirements[0].linked_task_ids.includes(subject.task),
+      'Technical requirement identity or Task association changed');
+    results[device] = {
+      initial_version: subject.initial.version, final_version: final.version, status: final.status, edition: final.edition, writes: actions,
+      identities: {functional: fr.id, integration: ir.id, observability: observation.id, technical: tr.id, task: subject.task},
+    };
+  }
+  return {edition: fixture.edition, results};
+}
+
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:59722/
+- Page Title: Okto Pulse
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-30T19-34-23-073Z.log#L1

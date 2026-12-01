@@ -1,0 +1,12 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "marker_expression": "e2e",
+  "selectors": [
+    "tests/test_code_traceability_kg_rebuild_e2e.py::test_full_rebuild_materializes_traceability_with_zero_orphan_endpoints",
+    "tests/test_code_traceability_kg_rebuild_e2e.py::test_rebuild_closes_historical_evidence_chain_without_counting_it_as_canonical",
+    "tests/test_code_traceability_transport_parity.py::test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity"
+  ]
+}

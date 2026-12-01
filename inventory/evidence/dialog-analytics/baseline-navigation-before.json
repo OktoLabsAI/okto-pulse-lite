@@ -1,0 +1,43 @@
+{
+  "storage": {
+    "boards": [
+      {
+        "id": "ad568a4a-519c-419c-b446-d6d6e9cb251c",
+        "name": "My Board"
+      },
+      {
+        "id": "2ced8961-a94a-4022-8bea-373866651fe4",
+        "name": "Stage creation fixture"
+      }
+    ],
+    "domain_counts": {
+      "boards": 2,
+      "stories": 0,
+      "specs": 0,
+      "cards": 0
+    },
+    "sqlite_quick_check": "ok"
+  },
+  "documents": {
+    "/": {
+      "status": 200,
+      "type": "text/html",
+      "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+    },
+    "/analytics": {
+      "status": 200,
+      "type": "text/html",
+      "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+    },
+    "/kg-health": {
+      "status": 200,
+      "type": "text/html",
+      "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+    },
+    "/cognitive-action-center": {
+      "status": 200,
+      "type": "text/html",
+      "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+    }
+  }
+}

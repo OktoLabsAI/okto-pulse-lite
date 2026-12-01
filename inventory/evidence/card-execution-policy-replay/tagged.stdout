@@ -1,0 +1,7 @@
+baseline edited.initial allowed
+baseline control.initial allowed
+baseline edited.missing target_execution_disposition_required: Every active target needs a current agent execution receipt.
+baseline control.advisory allowed
+baseline edited.untrusted code_investigation_trust_insufficient: Every active target needs a current agent execution receipt.
+baseline edited.qualified allowed
+baseline persisted Card completion gate qualified

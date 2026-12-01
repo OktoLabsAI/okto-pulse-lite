@@ -11,6 +11,7 @@ import {
   type Node,
   type NodeMouseHandler,
   type NodeProps,
+  type OnNodesChange,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import {
@@ -1128,7 +1129,7 @@ export function LineageGraphModal({ boardId }: Props) {
           openNodeDetails,
           activePositionStages,
           activeLineageNodeIds,
-        )
+        ).map((node) => ({ ...node, ariaLabel: node.data.lineageNode.title }))
       : []),
     [
       activeGraph,
@@ -1138,7 +1139,15 @@ export function LineageGraphModal({ boardId }: Props) {
       openNodeDetails,
     ],
   );
-  const { nodes, onNodesChange } = useMeasuredLineageNodes(nodeLayout);
+  const { nodes, onNodesChange } = useMeasuredLineageNodes<LineageFlowNode>(nodeLayout);
+  const nodeSelectionDescription = 'Press Enter or Space to select this node. Use Show details to open the selected entity.';
+  const handleNodesChange = useCallback<OnNodesChange<LineageFlowNode>>((changes) => {
+    onNodesChange(changes);
+    const selections = changes.filter((change) => change.type === 'select' && change.selected);
+    if (selections.length === 1 && selections[0].type === 'select') {
+      setSelectedNodeId(selections[0].id);
+    }
+  }, [onNodesChange]);
   const edges = useMemo(
     () => {
       if (!activeGraph) return [];
@@ -1507,7 +1516,7 @@ export function LineageGraphModal({ boardId }: Props) {
                   key={`${request.entityType}:${request.entityId}:${viewMode}:${activeGraphRevision}`}
                   className="lineage-flow"
                   nodes={nodes}
-                  onNodesChange={onNodesChange}
+                  onNodesChange={handleNodesChange}
                   edges={edges}
                   nodeTypes={nodeTypes}
                   fitView
@@ -1517,6 +1526,10 @@ export function LineageGraphModal({ boardId }: Props) {
                   onNodeClick={(_, node) => setSelectedNodeId(node.id)}
                   onPaneClick={() => setSelectedNodeId(null)}
                   onNodeDoubleClick={handleNodeDoubleClick}
+                  ariaLabelConfig={{
+                    'node.a11yDescription.default': nodeSelectionDescription,
+                    'node.a11yDescription.keyboardDisabled': nodeSelectionDescription,
+                  }}
                   proOptions={{ hideAttribution: true }}
                 >
                   <Background color="#64748b" gap={24} size={1} />

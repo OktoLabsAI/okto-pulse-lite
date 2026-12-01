@@ -1131,5 +1131,630 @@
       },
       "test_import_scope": "All loaded Core and Pulse Lite modules resolve from the installed wheel outside the checkout."
     }
+  },
+  "current_attestor_and_refinement_verification": {
+    "previous_runtime_commit": "122fa69cf2dd49227140fcfa5476c485e1e06762",
+    "runtime_commit": "0a2cbe9c4a42af44e696b674a5ee10035889091b",
+    "gate_inventory": "gate_contract:code_attestor_admission",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b",
+    "scope": "The isolated SQLite fixture supplies the authenticated Board owner and agent. Native REST Board Settings, the real Unit of Work, investigation admission, and the public Refinement transitions run in the new candidate.",
+    "attestor_admission": {
+      "assigned_under_board_allowlist": "Native REST opened the investigation.",
+      "revoked_under_board_allowlist": "Core refused replay with code_investigation_attestor_mismatch and actor_not_in_board_allowlist.",
+      "revoked_under_granular_permission": "The pre-authorized Core command replayed the original request. REST still refused with 404. SQLite contained exactly one request."
+    },
+    "refinement_review_compatibility": {
+      "previous": "The saved evidence appeared missing after Draft to Review wrote a quality assessment projection history row.",
+      "current": "A current uncited receipt reports code_evidence_materiality_link_required. A later cited current receipt passes and the completed snapshot preserves historical evidence and the current receipt.",
+      "compatibility_rule": "Ignore only the exact Review admission projection audit when evaluating the contiguous equal-digest source history. Preserve the existing Review-to-Approved audit compatibility."
+    },
+    "previous_source_regression": {
+      "outcomes": {
+        "passed": 32,
+        "failure": 1
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 18,
+        "tests.test_delivery_inline_execution": 15
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/regression.xml",
+        "sha256": "3e535921c83260b9518dbc8432e6d56c2033566c3fee15b32c569ef452339d1c"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/regression.log",
+        "sha256": "a4ff9429a5fce2ab5393158214f056f2370b8f84cf36c4ead9d81fde8a6474c1"
+      }
+    },
+    "isolated_previous_reproduction": {
+      "outcomes": {
+        "failure": 1
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/refinement-alone.xml",
+        "sha256": "18b709c5cc65a1abd2b18ecf8968f50bf8c7b391dcc6993f753b61a1fd6044ef"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/refinement-alone.log",
+        "sha256": "f653fcbe3ec2a3d8849130bbb459c8bb6520ac27a9d33e38d840cc59593240da"
+      }
+    },
+    "current_source_regression": {
+      "outcomes": {
+        "passed": 80
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 18,
+        "tests.test_delivery_inline_execution": 15,
+        "tests.test_lite_review_policy": 2,
+        "upstream.core.tests.test_e2e043_source_context": 45
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/corrected.xml",
+        "sha256": "55a60851eeb1dd74aad6a8fcc4db6af2ba287f1de87f9c8b412217ad159f1bdd"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/corrected.log",
+        "sha256": "3c42a96110b52a1b5fb978c95d97b0c63209684b1e87b97e491ec864e566b5fb"
+      }
+    },
+    "installed_regression": {
+      "outcomes": {
+        "passed": 2
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 2
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/installed-fixed.xml",
+        "sha256": "8a5fac3a8a4ffc48ce5da9f9c7c035877ab6b2d3583aab97fae6d532d3ffab5f"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/installed-fixed.log",
+        "sha256": "dfbcc4a074b77815437bc8d86a3f81808708f0c7f79e05852f0828e399337060"
+      },
+      "changed_runtime_payload": [
+        "core/domain/refinement_source_compatibility.py"
+      ],
+      "application_import_provenance": "881 modules resolved within the installation outside the checkout.",
+      "wheel": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "7121f6a5e8a6087ea7db78de7ea49c7331b7573d32d4542f445a80058afe7f5a",
+        "wheel_sha256": "ccebfdd06041287c26271d1f05f45bbcb93da5267601662a23d4c23768a71c36",
+        "installed_member_count": 1488
+      }
+    },
+    "previous_board_restart": "inventory/r5-board-settings-runtime-verification.json"
+  },
+  "live_policy_restart_verification": {
+    "scope": "Installed CLI, public MCP HTTP, native Board Settings, transition preview and Card move routes. A synthetic accepted receipt and implementation target were inserted while the disposable home was stopped. Real schema constraints and the real clock remained active.",
+    "runtime_wheel_source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "authority": [
+      "K06",
+      "M08",
+      "A16",
+      "A17",
+      "A68",
+      "A92"
+    ],
+    "settings": [
+      "code_traceability.minimum_trust",
+      "code_traceability.preflight_freshness_seconds",
+      "code_traceability.target_resolution"
+    ],
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488
+    },
+    "cases": {
+      "expired": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 300,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "code_investigation_receipt_expired: The target resolution receipt is not current and compatible.",
+        "public_mcp_gate": "fail",
+        "public_mcp_reason": "code_investigation_receipt_expired",
+        "move_http": 409,
+        "stored_status": "not_started",
+        "observed_at": "2026-11-27T16:59:56.068711+00:00"
+      },
+      "insufficient_trust": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "corroborated",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "code_investigation_trust_insufficient: The target resolution receipt is not current and compatible.",
+        "public_mcp_gate": "fail",
+        "public_mcp_reason": "code_investigation_trust_insufficient",
+        "move_http": 409,
+        "stored_status": "not_started",
+        "observed_at": "2026-11-27T17:00:29.359277+00:00"
+      },
+      "target_required": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 300,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": null,
+        "public_mcp_gate": "pass",
+        "public_mcp_reason": null,
+        "move_http": 200,
+        "stored_status": "in_progress",
+        "observed_at": "2026-11-27T17:00:51.628547+00:00"
+      }
+    },
+    "control_board_unchanged": true,
+    "invalid_write_http": 422,
+    "artifact": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-03/traceability-restart.json",
+      "sha256": "5f480703becfb161d14a19f15736b62152cbce9fc55e42629e1b790e2adc654c"
+    },
+    "source_regressions": {
+      "passed": 3,
+      "source": "tests/test_spec_planning_code_evidence_parity.py",
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-02-source.xml",
+        "sha256": "724e87e0f22fb1f4d7909fec05b0c6644b214e91896b8f97b3c32f2b8bddf9c9"
+      }
+    },
+    "qualified_replay": {
+      "runner": {
+        "path": "inventory/evidence/traceability-policy-restarts/traceability-restart.py",
+        "sha256": "4adfa21d433b3cdf038deed560da941a37d35e07070fc5e311fa141fb97e9e18"
+      },
+      "observations": {
+        "path": "inventory/evidence/traceability-policy-restarts/traceability-restart.json",
+        "sha256": "65d41fa5625a06ff5dbf4e71e9def60f3fbc135c21b6566268e2ff24c8914e34"
+      },
+      "junit": {
+        "path": "inventory/evidence/traceability-policy-restarts/source.xml",
+        "sha256": "6adfcfcad65adb9cc4bb512b6832f97722b35127ff04ec1ea3baeb4f64a2c979"
+      },
+      "source": {
+        "path": "tests/test_spec_planning_code_evidence_parity.py",
+        "commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+        "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+      }
+    }
+  },
+  "refinement_evidence_attestation_after_restart": {
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "control_board_unchanged": true,
+    "fixtures": "Two identical brownfield Refinements with absent attestations and resource not-applicable records.",
+    "observed": {
+      "preferred": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_blocked_reason": null,
+        "mcp_gate_result": "pass",
+        "mcp_gate_reason": "The transition preview allows this edge.",
+        "rest_move_status": 200,
+        "stored_status": "done"
+      },
+      "required": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_blocked_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+        "mcp_gate_result": "fail",
+        "mcp_gate_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+        "rest_move_status": 409,
+        "public_mcp_transition_blocked": true,
+        "stored_status": "review"
+      }
+    },
+    "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "artifacts": {
+      "observations": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.json",
+        "sha256": "7c9ac403e87aaa7aa5007754041765bb4e7fcf567b047c59ec178209a9cf65ce"
+      },
+      "script": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.py",
+        "sha256": "817d57c5da848b94624a06fb28af2dc59e57aad60c616e22cfdedcd4d2b18934"
+      },
+      "log": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.log",
+        "sha256": "1f802db2d76fa2e0b9954fa35135ec5b4e94565c18504e1d4722b0ef3005f309"
+      },
+      "terminal": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "runtime_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    }
+  },
+  "additional_policy_restarts": {
+    "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "tested_checkout": "7cec19fbc95d3f8f0aa704fa121deb374235792b",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "trials": {
+      "observed-state": {
+        "policy_field": "observed_state_policy",
+        "strict": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "require_committed_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": "code_investigation_unavailable: The target resolution receipt is not current and compatible.",
+          "public_gate_result": "fail",
+          "policy_revision": "a883f2684d2559b67ac6ca78c787385d97d91b5f29aa7c045ecbaa1d7d5175d7",
+          "rest_move_status": 409,
+          "public_transition_reason": "code_investigation_unavailable",
+          "stored_status": "not_started",
+          "card_unchanged": true
+        },
+        "relaxed": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": null,
+          "public_gate_result": "pass",
+          "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+          "public_transition_reason": null,
+          "stored_status": "in_progress"
+        },
+        "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+        "control_board_unchanged": true,
+        "seed_evidence_unchanged": {
+          "receipts": 1,
+          "targets": 1,
+          "sha256": "f010193269fdf0100da136acdce436a6835d964af4e82b973118e5c9a5e1dcba"
+        },
+        "overlap_peer_stayed_active": false,
+        "report": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/observed-state.json",
+          "sha256": "feb6adb2def8e7cfdfd21e303cd3d822e02833e8f3f08bfc5e771404a7445aac"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.log",
+          "sha256": "23cd5d5c97755fd9f3f9a09b5b3aec820a04652b9138a2413cb580f0ca7b71f8"
+        },
+        "terminal": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/observed-state.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "script": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/live.py",
+          "sha256": "0da9cd1c49b6aad9bc78b625d9280a2b992c61a83658fefe3fb1fa111922cc15"
+        }
+      },
+      "overlap": {
+        "policy_field": "overlap_policy",
+        "strict": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "block_parallel",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": "implementation_overlap_blocking: Another active Card has a high overlap on the current target.",
+          "public_gate_result": "fail",
+          "policy_revision": "1c60828feb7317dec00e8a85fb65c517bfada8b2ebe880100e4a1aeddc672490",
+          "rest_move_status": 409,
+          "public_transition_reason": "implementation_overlap_blocking",
+          "stored_status": "not_started",
+          "card_unchanged": true
+        },
+        "relaxed": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": null,
+          "public_gate_result": "pass",
+          "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+          "public_transition_reason": null,
+          "stored_status": "in_progress"
+        },
+        "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+        "control_board_unchanged": true,
+        "seed_evidence_unchanged": {
+          "receipts": 2,
+          "targets": 2,
+          "sha256": "c9934c024cc4793b70a252d9aabf8d10c2db089b2a7db0fe116f0d773b85a048"
+        },
+        "overlap_peer_stayed_active": true,
+        "report": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap.json",
+          "sha256": "504cba9cd13e077ab73fc3618e974529fd71c1d5d9beaf77bb274554cb6a5221"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.log",
+          "sha256": "f50e5006b8724b6eff2ea2b90bc9e0469db9b9a866b4491d02a8a002ecfcf9ff"
+        },
+        "terminal": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "script": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap-replay.py",
+          "sha256": "40aecbb903ed15f74d789f07ff4031a4f40fc98bba3805789ed15edcce753276"
+        }
+      }
+    },
+    "receipt_content": {
+      "initial_policy": {
+        "mode": "advisory",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "policy_read_back_after_restart": {
+        "mode": "advisory",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "control_board_unchanged": true,
+      "observed": {
+        "rejected_writes": {
+          "same_request": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          },
+          "fresh_request": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          },
+          "supersede": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          }
+        },
+        "metadata_only_http": 201,
+        "excerpt_omitted_reason": "not_submitted",
+        "historical_excerpt_unchanged": true
+      },
+      "report": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.json",
+        "sha256": "e62ce45307ac20b06111ef48669abefd655625a618141fc60d4c52d4d3db5f15"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.log",
+        "sha256": "3dff12871a387a657a955b2e2f361b0bda8a84fe75eaf8fcd286099faac34364"
+      },
+      "terminal": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "script": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.py",
+        "sha256": "b81dcb7dfa8502e0b41251c6fa6f06fa3a61120c26dc87a08a1cd35f7f0ae96c"
+      }
+    },
+    "source_regressions": {
+      "passed": 3,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.xml",
+        "sha256": "fbb5628f6423edfdc61da5f96d5b8e21c3893f9daa6fba3b5846e1ce28b0c11d"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.log",
+        "sha256": "f0eb909c187ef950393bfbd3859b73d1b67ef347e0cb7eb4a6cf461eb93af1ad"
+      }
+    },
+    "qualified_logs": {
+      "observed-state": {
+        "path": "inventory/evidence/traceability-policy-restarts/observed-state.log",
+        "sha256": "5442ae52523fe49447291336aff1a49e8f654c52d794482cc9158f291660695f"
+      },
+      "overlap": {
+        "path": "inventory/evidence/traceability-policy-restarts/overlap.log",
+        "sha256": "d6d44f8e726cda02a0f3b8c29721afdb8260e8311b5badd022072679fb6a0375"
+      },
+      "receipt-content": {
+        "path": "inventory/evidence/traceability-policy-restarts/receipt-content.log",
+        "sha256": "4921aa4b5e660cf9bfaf929f76f13b1bf95d5d4836981ca3ca66af65fd95932c"
+      }
+    },
+    "qualified_source_regressions": {
+      "junit": {
+        "path": "inventory/evidence/traceability-policy-restarts/regressions.xml",
+        "sha256": "c29f7192d137a608d03d19b6f759dacc50263195184b63488a77e3578470a00e"
+      },
+      "log": {
+        "path": "inventory/evidence/traceability-policy-restarts/regressions.log",
+        "sha256": "83749741072d79cc1aebdc082142808c40c868b78d4b955ea53a35941664b08d"
+      },
+      "sources": [
+        {
+          "path": "tests/test_spec_planning_code_evidence_parity.py",
+          "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+          "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+        },
+        {
+          "path": "tests/test_native_target_overlap_projection.py",
+          "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+          "sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d"
+        }
+      ]
+    }
+  },
+  "paired_receipt_expiry": {
+    "scope": "The installed editions issue receipts at 60 and 1800 seconds after saving the Board field and restarting. A receipt that expires naturally stays expired after restoring the original setting and restarting. An exact replay keeps the same receipt. Native admission refuses new evidence using that expired receipt and accepts the control and the new receipt for the same source.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/receipt-expiry-restart/receipt-expiry.py",
+      "sha256": "a233269f9a2629ec67bafaf6c799ad2e988db709e1c69ad35bed4f40e75e35ca"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/observed.json.gz",
+          "sha256": "674192e70c52d785d42a12b453c3c799c15c053f4af8e1887b592b33928a9ca8"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/observed.json.gz",
+          "sha256": "439528b3396c8d3d993096b5ac6d17b7703c72435cc3884af44f37686301ffeb"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  },
+  "paired_refinement_attestation_after_restart": {
+    "scope": "Current Lite and v0.4.3 Community create initial Ideations and Refinements through native REST. The installed editions compare three saved attestation policies, require evidence on one Board, and read the cited evidence and receipt in its immutable snapshot. After restoring preferred and restarting, the same previously refused Refinement completes without fabricated evidence.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "editions": {
+      "tagged": {
+        "runner": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/runner.py",
+          "sha256": "b1737c06417f8d591c8925cfede7b457554aa24040704a164c57b3eca81b7030"
+        },
+        "observed": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/observed.json.gz",
+          "sha256": "9d63f0dfda8bd6f219d70ae48ecc79db69a7896f7d0357c02b6010083839f080"
+        },
+        "terminal": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "runner": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/runner.py",
+          "sha256": "52188c9be9fd98c2d4c95daddf4868947fdb97a4a7a122dba13e8811489a75d2"
+        },
+        "observed": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/observed.json.gz",
+          "sha256": "fe108f602522ee737700679292191002f9130a5906a326a5a48be8c403cbe923"
+        },
+        "terminal": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
   }
 }

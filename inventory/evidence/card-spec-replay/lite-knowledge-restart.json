@@ -1,0 +1,100 @@
+{
+  "cases": {
+    "knowledge.knowledge.list.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge",
+      "status": 200,
+      "body": {
+        "card_id": "13cc156e-a6d3-5956-8e1c-ea24aa10ae50",
+        "knowledge": [
+          {
+            "content": "Use a disposable native fixture.\n",
+            "description": "Deployment note",
+            "id": "209ee7a1-a020-4d02-8ae9-d4c691dbc58a",
+            "mime_type": "text/markdown",
+            "title": "Release notes R5",
+            "governance_metadata": null,
+            "content_hash": "87bbf0fac32ae0d1d057d0b12b3b422b1d4c2e966a3b746ded21ac3fa099bc77",
+            "root_resource_id": "209ee7a1-a020-4d02-8ae9-d4c691dbc58a",
+            "immediate_parent_resource_id": null,
+            "source_revision": "1",
+            "source_content_sha256": "87bbf0fac32ae0d1d057d0b12b3b422b1d4c2e966a3b746ded21ac3fa099bc77",
+            "root_source_kb_id": "209ee7a1-a020-4d02-8ae9-d4c691dbc58a",
+            "source_version": "1",
+            "immediate_parent_kb_id": null,
+            "governance": {
+              "authority": "advisory",
+              "metadata_status": "omitted",
+              "missing_fields": [
+                "governance_metadata"
+              ],
+              "metadata": null
+            },
+            "knowledge_assignment": {
+              "assignment_id": "kbasg_3994d46a3de4464581da18bca5a0fb82",
+              "mode": "reference",
+              "state": "active",
+              "stale": false,
+              "origin_class": "v2"
+            }
+          }
+        ]
+      }
+    },
+    "knowledge.knowledge.detail.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "status": 200,
+      "body": {
+        "content": "Use a disposable native fixture.\n",
+        "description": "Deployment note",
+        "id": "209ee7a1-a020-4d02-8ae9-d4c691dbc58a",
+        "mime_type": "text/markdown",
+        "title": "Release notes R5",
+        "governance_metadata": null,
+        "content_hash": "87bbf0fac32ae0d1d057d0b12b3b422b1d4c2e966a3b746ded21ac3fa099bc77",
+        "root_resource_id": "209ee7a1-a020-4d02-8ae9-d4c691dbc58a",
+        "immediate_parent_resource_id": null,
+        "source_revision": "1",
+        "source_content_sha256": "87bbf0fac32ae0d1d057d0b12b3b422b1d4c2e966a3b746ded21ac3fa099bc77",
+        "root_source_kb_id": "209ee7a1-a020-4d02-8ae9-d4c691dbc58a",
+        "source_version": "1",
+        "immediate_parent_kb_id": null,
+        "governance": {
+          "authority": "advisory",
+          "metadata_status": "omitted",
+          "missing_fields": [
+            "governance_metadata"
+          ],
+          "metadata": null
+        },
+        "knowledge_assignment": {
+          "assignment_id": "kbasg_3994d46a3de4464581da18bca5a0fb82",
+          "mode": "reference",
+          "state": "active",
+          "stale": false,
+          "origin_class": "v2"
+        }
+      }
+    },
+    "knowledge.knowledge.download.restart": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "status": 200,
+      "body": "# Release notes R5\n\n> Deployment note\n\nUse a disposable native fixture.\n\n",
+      "download_headers": {
+        "media_type": "text/markdown",
+        "disposition": "attachment; filename=\"Release_notes_R5.md\""
+      }
+    }
+  },
+  "ids": {
+    "d648d1fb-69e1-4f14-b48e-040bb3844946": "knowledge:work",
+    "29fcec48-d69d-4308-904d-d118b03cfda8": "knowledge:spec",
+    "209ee7a1-a020-4d02-8ae9-d4c691dbc58a": "knowledge:source",
+    "13cc156e-a6d3-5956-8e1c-ea24aa10ae50": "knowledge:consumer",
+    "1703ecc0-ccfd-5274-8108-2a23f24f7620": "knowledge:sibling"
+  },
+  "readbacks": {},
+  "outcome": "passed"
+}

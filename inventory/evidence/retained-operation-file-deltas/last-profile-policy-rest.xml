@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="last-profile-policy-rest">
+    <testcase classname="tests.test_agent_mentions_rest" name="test_agent_mentions_rest_matches_native_and_serializes_seen_replay" />
+    <testcase classname="tests.test_lite_guideline_migration" name="test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest" />
+    <testcase classname="tests.test_lite_validation_transport" name="test_spec_validation_cycle_and_history_across_transports" />
+  </testsuite>
+</testsuites>
