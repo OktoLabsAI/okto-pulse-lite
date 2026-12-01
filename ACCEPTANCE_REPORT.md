@@ -24,8 +24,15 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 751 files to strict or scoped source
-reviews. The broader review remains open for 69 files.
+approved matrix. It links 764 files to strict or scoped source
+reviews. The broader review remains open for 56 files.
+The retained REST and Code Traceability review covers seven packaged
+runtime files and six inherited test files. All 89 cases passed on D:.
+The replays cover Board-scoped agent authentication, durable
+attestation and Decision evidence, exact replay, and read-only recovery
+links for delivery conflicts.
+[Retained REST transport evidence](inventory/r5-retained-transport-file-deltas.json).
+
 The policy and lifecycle review covers ten packaged runtime files and
 five inherited test files. All 162 cases passed in the focused replays
 on D:. The cases cover guideline binding history and legacy thresholds,

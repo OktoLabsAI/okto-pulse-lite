@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="transport-card-scope-side">
+    <testcase classname="upstream.core.tests.test_card_cross_board_hardening" name="test_traceability_requires_spec_card_and_actor_board_with_zero_audit" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="transport-rest-side">
+    <testcase classname="tests.test_lite_delivery_transport" name="test_decision_review_read_and_write_match_native_mcp" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_delivery_evidence_replays_across_rest_and_native_mcp[native_schema]" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_persisted_readiness_cursor_crosses_rest_and_native_mcp[native_schema]" />
+    <testcase classname="tests.test_lite_delivery_transport" name="test_readiness_requeue_keeps_both_http_paths_and_native_replay[native_schema]" />
+    <testcase classname="tests.test_lite_readiness_recovery" name="test_pending_readiness_retries_same_card_and_filters_after_publication[native_schema]" />
+    <testcase classname="tests.test_lite_readiness_recovery" name="test_stale_readiness_restarts_without_snapshot_or_issue_id[native_schema]" />
+    <testcase classname="tests.test_lite_readiness_recovery" name="test_summary_and_projection_recovery_keep_their_own_valid_filters[native_schema]" />
+    <testcase classname="tests.test_lite_readiness_recovery" name="test_requeue_conflict_recovers_to_read_and_never_retries_post[/readiness/requeue-native_schema]" />
+    <testcase classname="tests.test_lite_readiness_recovery" name="test_requeue_conflict_recovers_to_read_and_never_retries_post[/delivery-readiness-projection/requeue-native_schema]" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_natural_query_preserves_source_time_and_layer" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_rest_matches_native_validation_and_persists_one_item" />
+    <testcase classname="tests.test_uow_begin_write_by_http_method" name="test_ts6_write_methods_emit_begin_immediate_once_before_handler" />
+    <testcase classname="tests.test_uow_begin_write_by_http_method" name="test_begin_write_is_idempotent_and_noop_inside_active_transaction" />
+  </testsuite>
+</testsuites>
