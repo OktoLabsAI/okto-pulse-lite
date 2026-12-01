@@ -20,6 +20,10 @@ def report_graph_health(monkeypatch, caplog, request):
     get_health = service.get_kg_health
     graph_metrics = service._aggregate_graph_metrics
     board_telemetry = service._probe_board_graph_telemetry
+    schema = import_module("kg_schema_testing")
+    graph_io = import_module(f"{package}.kg.blocking_io")
+    disposable_root = Path(os.environ["TMPDIR"]).resolve()
+    checkpointed_boards = set()
 
     def record(stage, **fields):
         with output.open("a", encoding="utf-8") as stream:
@@ -42,10 +46,23 @@ def report_graph_health(monkeypatch, caplog, request):
                wal_errors=result.recent_wal_errors, commit_errors=result.recent_commit_errors)
         return result
 
-    async def observe_health(*args, **kwargs):
+    def checkpoint_fixture(board_id):
+        graph_path = schema.board_graph_path(board_id).resolve()
+        if not graph_path.is_relative_to(disposable_root):
+            raise ValueError(f"Expected disposable test graph under {disposable_root}")
+        schema._board_database(board_id).checkpoint()
+
+    async def observe_health(board_id, *args, **kwargs):
+        if board_id not in checkpointed_boards:
+            await graph_io.run_blocking_graph_io(
+                lambda: checkpoint_fixture(board_id),
+                task_name="tests.graph_health.checkpoint_disposable_fixture",
+            )
+            checkpointed_boards.add(board_id)
+            record("fixture_checkpoint", completed=True)
         start = time.monotonic()
         try:
-            result = await get_health(*args, **kwargs)
+            result = await get_health(board_id, *args, **kwargs)
         except Exception as error:
             record("health_exception", error=type(error).__name__)
             raise
