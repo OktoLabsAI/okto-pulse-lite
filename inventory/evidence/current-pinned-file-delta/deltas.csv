@@ -5,7 +5,7 @@ files:community:.github/workflows/ci.yml,.github/workflows/ci.yml,M01/R07/A04/A4
 files:community:.github/workflows/release.yml,.github/workflows/release.yml,M01/M02/M12/R07/R08,changed,2621a9729f6de78e15206336ce10ff5d012dcab9,9e80f16eea5f075a9b30a9645e4ff9119dd0cd1a,100644,100644,MODIFY,true
 files:community:.gitignore,.gitignore,M01/A1-10,changed,02e51f093eebfa7348e5ddbf8d5d43909e5f0358,f529ace96ce1e76992ec156ef46a447b63f9334c,100644,100644,MODIFY,true
 files:community:Dockerfile,Dockerfile,M01/M12/R07,changed,02808cb75154b989e8d19dc26555467a01d858b5,7e7a3e8decd5b0892fe056ef2daddc48800627d5,100644,100644,MODIFY,true
-files:community:README.md,README.md,M01/M12/M14/R07,changed,117910274c627265d6ae461d046db4800695fd10,a2bca759b6774d22c0bdf160eeeebe1e95bcd12e,100644,100644,MODIFY,true
+files:community:README.md,README.md,M01/M12/M14/R07,changed,117910274c627265d6ae461d046db4800695fd10,fc2fc240318ec7e674101af6ff5d927abfaeed62,100644,100644,MODIFY,true
 files:community:build.sh,build.sh,M01/R07,changed,1abc67447181671456381a439835d850a56fbc1e,9d5dfbb5fd0e844d55cff89b430316db385ab505,100644,100644,MODIFY,true
 files:community:docker-compose.prod.yml,docker-compose.prod.yml,M01/M12/R07,changed,9c7b5e9033598a83cce8c789e5e1ff32979a4225,9e9412548e45e0a17e953059ea7d84b5d47f2377,100644,100644,MODIFY,true
 files:community:docker-compose.yml,docker-compose.yml,M01/M12,changed,3d88b620c1ef329cef7418be3bd480e625aad903,2ad411bd1e08212f8b681ab4002a39239beb3708,100644,100644,MODIFY,true
