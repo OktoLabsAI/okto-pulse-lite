@@ -9,7 +9,7 @@ files:community:README.md,README.md,M01/M12/M14/R07,changed,117910274c627265d6ae
 files:community:build.sh,build.sh,M01/R07,changed,1abc67447181671456381a439835d850a56fbc1e,bf8a0b7040e0aca2aa6ad7dd6b433cb3c6d522fe,100644,100644,MODIFY,true
 files:community:docker-compose.prod.yml,docker-compose.prod.yml,M01/M12/R07,changed,9c7b5e9033598a83cce8c789e5e1ff32979a4225,9e9412548e45e0a17e953059ea7d84b5d47f2377,100644,100644,MODIFY,true
 files:community:docker-compose.yml,docker-compose.yml,M01/M12,changed,3d88b620c1ef329cef7418be3bd480e625aad903,2ad411bd1e08212f8b681ab4002a39239beb3708,100644,100644,MODIFY,true
-files:community:docs/ARCHITECTURE.md,docs/ARCHITECTURE.md,M01/R07,changed,fa0b4ca1d34b06ddb270e1224cc14469f403542c,8b967a67346ea2b1ffc421c86977746958276954,100644,100644,MODIFY,true
+files:community:docs/ARCHITECTURE.md,docs/ARCHITECTURE.md,M01/R07,changed,fa0b4ca1d34b06ddb270e1224cc14469f403542c,47468786a24a4dbd06eb170972070e5a5ff0dd2b,100644,100644,MODIFY,true
 files:community:docs/READINESS_PERSISTED_UPGRADE_PLAN.md,docs/READINESS_PERSISTED_UPGRADE_PLAN.md,M01/M12,changed,ba055d7257c0dc53542d32ed1739be2f49a9323f,583e1501c5cf3d485607de3bda98e155d8abd790,100644,100644,MODIFY,false
 files:community:frontend/explore.spec.ts,frontend/explore.spec.ts,K01/K02/K14/K16,changed,162f19ea47d7c04c0fd13b3d00bcf34ac76f95f1,4ad18932fbc539823f80a76a76b2678e17deaa2c,100644,100644,MODIFY,false
 files:community:frontend/explore2.spec.ts,frontend/explore2.spec.ts,K01/K09/K14/K17,changed,1bfe573392f5c18ad4dfb293204d8b56c06d2146,75399aeb82cc037b74eabe5499a7549db0d52bc4,100644,100644,MODIFY,false

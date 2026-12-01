@@ -9,7 +9,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | --- | --- | --- |
 | A02 · Partial | The integrated audit reconciled 33,587 identities. It regenerated all 27,565 frozen source rows directly from the two tags. The tagged frontend inventory covers 3,762 declarations. Forty-two overlay renderers have matched desktop and mobile captures in both editions. The two Preset renderers have tagged captures and runtime evidence of the R04 launcher restriction. The four application routes and five Board tabs have paired desktop and mobile captures. The five tabs also have paired loading, error and empty captures. The installed graph resolver matched all 2,448 directed inputs, and the installed ORM replay exercised all 87 tagged relationships. | Reconcile contextual renderer reachability and remaining evidence for domain and gate semantics. [Overlay viewport map](inventory/r5-overlay-viewport-capture-map.json) [Frozen source replay](inventory/r5-frozen-tagged-source-replay.json) · [Tagged JSX renderers](inventory/r5-tagged-ui-renderers.json) · [Board stage states](inventory/r5-board-stage-states-verification.json) · [Requirement editors](inventory/r5-spec-requirement-editors-verification.json) · [Tagged frontend replay](inventory/r5-tagged-frontend-inventory-replay.json) · [Overlay inventory](inventory/r5-tagged-ui-overlays.json) · [Navigation captures](inventory/r5-ui-navigation-capture-map.json) · [Graph contract](inventory/r5-current-graph-domain-contract.json) · [ORM navigation](inventory/r5-relational-navigation-verification.json) |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
-| A04 · Partial | The strict comparison checked 5,338 pinned files at `c839a684`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) |
+| A04 · Partial | The strict comparison checked 5,338 pinned files at `17ddaa9f`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the four partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -10511,3 +10511,26 @@ x=10 after Space. The visible horizontal interval was x=16 to x=374.
 The pinned tag and the Lite wheel have identical JSX for the five view
 buttons. The inherited clipping remains open under A62.
 [Installed keyboard evidence](inventory/r5-board-stage-keyboard-verification.json).
+
+### Community distribution test deltas
+
+The remaining 18 Community test files complete the M01/R07 review of
+78 deltas without earlier whole-file receipts. The other files are 44
+Core tests and 16 non-test files. The Community review records seven
+replaced test declarations and checks the selected variants against
+their exact Git sources and collection results.
+
+The first run passed 273 variants. The architecture inventory still
+claimed 1,615 Community-to-Core imports. The native audit returned
+1,625 public-contract imports and zero private reach-ins. Commit
+`17ddaa9f` corrected the two documented counts. The correction passed
+all four documentation tests and the refreshed strict file comparison.
+The architecture document is outside the installed Lite wheel payload.
+
+Two readiness cases failed because the test environment lacked
+`psutil`. Both passed after installing the locked version 7.2.2 in an
+isolated test directory. This accounts for 276 passing variants after
+rechecks. Two wheel cases retain passing results at the same test source
+blobs. The isolated release E2E result cites its earlier Lite wheel.
+A04 remains partial for deltas outside this packaging review.
+[Community distribution evidence](inventory/r5-community-distribution-test-deltas.json).
