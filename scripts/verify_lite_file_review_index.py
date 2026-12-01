@@ -373,8 +373,12 @@ def verify_release_workflow_scope(root, report):
     _, build_marker, qualified_build = qualified_jobs.partition(b"  build-verify:\n")
     current_before, python_marker, current_jobs = raw.partition(b"  python-tests:\n")
     python_job, current_build_marker, current_build = current_jobs.partition(b"  build-verify:\n")
-    require(python_marker and before == current_before and build_marker == current_build_marker,
-            "The CI jobs require the previously qualified workflow triggers and permissions")
+    previous_group = b"  group: ci-${{ github.workflow }}-${{ github.ref }}\n"
+    community_group = previous_group.rstrip(b"\n") + b"-community-shards\n"
+    require(python_marker and before.count(previous_group) == 1
+            and before.replace(previous_group, community_group, 1) == current_before
+            and build_marker == current_build_marker,
+            "The CI jobs must retain the qualified triggers and permissions with a separate Community matrix group")
     docker_step = b"      - uses: docker/setup-buildx-action@v4\n"
     app_job, docker_setup, docker_build = qualified_build.partition(docker_step)
     image_job = (
