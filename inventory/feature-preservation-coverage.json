@@ -171181,7 +171181,9 @@
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-core-behavioral-test-file-deltas.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_validation_gates_unchanged.py#TestValidationGatesUnchanged.test_versioned_baseline_hashes_are_unchanged": {
@@ -171189,7 +171191,9 @@
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-core-behavioral-test-file-deltas.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_validation_override_schema_contract.py#test_spec_response_exposes_validation_overrides": {

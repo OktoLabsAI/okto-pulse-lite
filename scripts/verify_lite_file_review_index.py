@@ -8,7 +8,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import BASELINES, git, tree_files
+from verify_lite_core_test_deltas import junit_outcomes, test_declarations
 from verify_lite_file_delta import FILE_REVIEW, destination, read_blobs
+from verify_lite_replaced_test_selectors import REPORT as REPLACED_TEST_SELECTORS
 from verify_lite_retained_fixture_deltas import REPORT as FIXTURE_DELTAS, verify_retained_fixture_deltas
 from verify_lite_standard_followups import require, verify_file, verify_replay_source
 
@@ -25,6 +27,7 @@ LIFECYCLE_DELIVERY = "inventory/r5-lifecycle-review-file-deltas.json"
 MERMAID_AND_CREDENTIALS = "inventory/r5-mermaid-credential-file-deltas.json"
 FRONTEND_TESTS = "inventory/r5-frontend-test-file-deltas.json"
 FRONTEND_RUNTIME = "inventory/r5-frontend-runtime-file-deltas.json"
+CORE_BEHAVIORAL_TESTS = "inventory/r5-core-behavioral-test-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -44,6 +47,7 @@ FILE_REPORTS = (
     MERMAID_AND_CREDENTIALS,
     FRONTEND_TESTS,
     FRONTEND_RUNTIME,
+    CORE_BEHAVIORAL_TESTS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -178,6 +182,50 @@ def verify_frontend_runtime_witnesses(report, root, suites, case_names):
     require(used == observations.keys(), "Unlinked frontend observation evidence")
 
 
+def verify_core_behavioral_test_scope(root, report):
+    replay, = report["replays"]
+    files = report["files"]
+    require(replay["runner"] == "pytest" and files.keys() == replay["files"].keys(),
+            "Core file reviews and replay sources differ")
+    require(all(path.startswith("upstream/core/tests/") for path in files),
+            "Unexpected test source in the Core behavioral review")
+    require(not git("diff", "--name-only", report["product_source"], report["test_source"], "--",
+                    "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "Core replay checkout differs from the packaged product source")
+    tested = tree_files(report["test_source"])
+    require(all(tested[path][1] == blob for path, blob in replay["files"].items()),
+            "Core replay was collected from different source blobs")
+    modules = {path.removesuffix(".py").replace("/", "."): path for path in files}
+    outcomes = junit_outcomes(root, replay["junit"], modules)
+    observed = set()
+    passed_targets = set()
+    passed_declarations = defaultdict(set)
+    for path, context, name in outcomes:
+        declaration = name.split("[", 1)[0]
+        owner = context.split(".") if context else []
+        observed.add("::".join([path, *owner, name]))
+        passed_targets.add("::".join([path, *owner, declaration]))
+        passed_declarations[path].add(".".join([*owner, declaration]))
+    collected = verify_file(root, report["collection"]).read_text(encoding="utf-8").splitlines()
+    require(len(collected) == len(observed) and set(collected) == observed,
+            "Core behavioral replay differs from the collected test variants")
+    replacements = read_json(root, REPLACED_TEST_SELECTORS)["scope"]["replacements"]
+    blobs = read_blobs({receipt[key] for receipt in files.values() for key in ("baseline_blob", "candidate_blob")})
+    for path, receipt in files.items():
+        tagged = test_declarations(blobs[receipt["baseline_blob"]])
+        lite = test_declarations(blobs[receipt["candidate_blob"]])
+        require(lite.keys() == passed_declarations[path], f"Unreplayed Core test source: {path}")
+        scope = path.removeprefix("upstream/core/")
+        removed = {f"test_baseline:core:{scope}#{name}" for name in tagged.keys() - lite.keys()}
+        require(removed == set(receipt["replaced_selectors"]), f"Unaccounted Core test replacements: {path}")
+        for identity in removed:
+            replacement = replacements[identity]
+            require(replacement["baseline_blob"] == receipt["baseline_blob"]
+                    and replacement["authority"] == receipt["authority"]
+                    and replacement["replacements"] and set(replacement["replacements"]) <= passed_targets,
+                    f"Missing authorized passing Core replacement: {identity}")
+
+
 def verify_reviewer_recheck(root, report):
     recheck = report["reviewer_guide_recheck"]
     verify_release_identity(root, recheck)
@@ -230,7 +278,10 @@ def verify_packaged_file_review(root, report, deltas, *, frontend_runtime=False)
                 and observation["resolved_by"] in files[path]["replays"],
                 f"A resolved test failure lacks matching before and after sources: {path}")
         cases = ElementTree.parse(verify_file(root, observation["junit"])).findall(".//testcase")
-        require(len(cases) == 1 and cases[0].get("classname") == path.removesuffix(".py").replace("/", ".")
+        owner = path.removesuffix(".py").replace("/", ".")
+        if "test_class" in observation:
+            owner += "." + observation["test_class"]
+        require(len(cases) == 1 and cases[0].get("classname") == owner
                 and cases[0].get("name") == observation["case"] and cases[0].find("failure") is not None,
                 f"Test failure observation has no matching replay: {path}")
     for outcome in report.get("behavior_observations", []):
@@ -256,8 +307,11 @@ def build_file_review_index(root: Path, matrix):
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
-                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME}:
+                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
+                        CORE_BEHAVIORAL_TESTS}:
             verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
+        if relative == CORE_BEHAVIORAL_TESTS:
+            verify_core_behavioral_test_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:

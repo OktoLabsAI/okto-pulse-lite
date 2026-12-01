@@ -1,7 +1,7 @@
 {
   "candidate_for_test_source_comparison": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "20dc26fd6527e83398baf57f5b2bd8516e99f8c1bed0db6238a23e852e64b802",
+  "results_sha256": "aa5c555c4df62fb13d2d4f62b256fcf5278b023c33f604bdd88e0dbef7d15e08",
   "runs": {
     "core": {
       "edition": "core",
@@ -3517,6 +3517,36 @@
         "junit": {
           "path": "inventory/evidence/native-delivery-test-file-deltas/native-pytest.xml",
           "sha256": "a15b1b67eb3e2861d29978a95829febae6fdf17619727ebb659d6edcf925361b"
+        }
+      }
+    },
+    "core-validation-gate-ast-11e32619": {
+      "edition": "core",
+      "source_commit": "11e32619a38700c7fa5324baaed5514dc07f504a",
+      "test_source_comparison_commit": "11e32619a38700c7fa5324baaed5514dc07f504a",
+      "source_test_files": {
+        "upstream/core/tests/test_validation_gates_unchanged.py": {
+          "git_blob": "677f26a2a186804ff26853580f4a063923f6761c",
+          "sha256_lf": "36f6de071932f6dbdeb3318cfb70e8450ef1e715f2d504721c21a7c5452d9e91"
+        }
+      },
+      "junit_records": 2,
+      "outcomes": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "junit": {
+          "path": "inventory/evidence/core-behavioral-test-file-deltas/gate-ast-retest.xml",
+          "sha256": "378326492c59c1b8d196e08b04b98e180d6ec502d9dd421531f64bb258a65108"
         }
       }
     }
