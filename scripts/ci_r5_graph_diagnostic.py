@@ -63,8 +63,14 @@ def report_graph_health(monkeypatch, caplog, request):
         )
         record("health", elapsed_seconds=round(time.monotonic() - start, 4),
                **{field: result.get(field) for field in fields})
+        def cause_reason(error):
+            cause = error.__cause__
+            return (type(cause).__name__, str(getattr(cause, "reason", "")),
+                    type(getattr(cause, "__cause__", None)).__name__)
+
         failures = {
-            (entry.msg.split()[0], type(entry.args[-1]).__name__, str(entry.args[-1])[:240])
+            (entry.msg.split()[0], type(entry.args[-1]).__name__, str(entry.args[-1])[:240],
+             *cause_reason(entry.args[-1]))
             for entry in caplog.records
             if entry.name == service.logger.name and isinstance(entry.args, tuple)
             and entry.args and isinstance(entry.args[-1], Exception)
