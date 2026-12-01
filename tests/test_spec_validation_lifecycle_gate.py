@@ -395,6 +395,7 @@ class TestStateGuard:
                     realm_id="local",
                     settings={
                         "require_spec_validation": True,
+                        "auto_validate": True,
                         "min_spec_confidence": 80,
                         "min_spec_assertiveness": 80,
                         "max_spec_ambiguity": 30,
