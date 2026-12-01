@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="policy-rest-side">
+    <testcase classname="tests.test_lite_mcp_spec_evaluations" name="test_public_spec_evaluations_preserve_authorship_and_native_history" />
+    <testcase classname="tests.test_lite_guideline_migration" name="test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest" />
+    <testcase classname="tests.test_skb_b04_guideline_lifecycle_persistence" name="test_lite_adoption_preserves_legacy_thresholds_and_exact_replay" />
+    <testcase classname="tests.test_skb_b04_guideline_lifecycle_persistence" name="test_lite_revision_rest_keeps_legacy_metrics_after_reconnect" />
+    <testcase classname="tests.test_skb_b12_guideline_import_export_persistence" name="test_lite_text_import_preserves_existing_metric_definitions" />
+    <testcase classname="tests.test_lite_validation_transport" name="test_spec_validation_cycle_and_history_across_transports" />
+    <testcase classname="tests.test_lite_validation_transport" name="test_spec_validation_fails_closed_without_planning_authority[spec-spec]" />
+    <testcase classname="tests.test_lite_validation_transport" name="test_spec_validation_fails_closed_without_planning_authority[board-work]" />
+  </testsuite>
+</testsuites>

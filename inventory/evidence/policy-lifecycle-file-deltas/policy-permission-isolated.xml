@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="policy-permission-isolated">
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_ideation_can_enter_evaluation_and_return_to_draft" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_ideation_completion_reuses_structural_gates" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_new_transitions_use_a_separate_permission_generation" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_refinement_can_complete_from_review_with_the_existing_gates" />
+    <testcase classname="tests.test_lite_ideation_lifecycle" name="test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation" />
+    <testcase classname="tests.test_lite_preset_introduction_grants" name="test_spec_transition_manifest_matches_published_catalog[reopen]" />
+    <testcase classname="tests.test_lite_preset_introduction_grants" name="test_spec_transition_manifest_matches_published_catalog[start]" />
+    <testcase classname="tests.test_lite_preset_introduction_grants" name="test_spec_transition_manifest_matches_published_catalog[review-validation]" />
+    <testcase classname="upstream.core.tests.test_permission_namespace_introductions" name="test_new_namespace_manifests_are_ordered_and_registered" />
+    <testcase classname="upstream.core.tests.test_permission_namespace_introductions" name="test_every_new_leaf_has_one_authority_and_explicit_builtin_grants" />
+    <testcase classname="upstream.core.tests.test_permission_namespace_introductions" name="test_new_leaves_require_both_capability_and_historical_authority" />
+    <testcase classname="upstream.core.tests.test_permission_namespace_introductions" name="test_spec_review_validation_preserves_the_existing_validator_authority" />
+    <testcase classname="upstream.core.tests.test_permission_namespace_introductions" name="test_builtin_grant_matrix_matches_effective_policy" />
+    <testcase classname="upstream.core.tests.test_permission_namespace_introductions" name="test_required_action_namespaces_are_present" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_decomposition_uses_only_current_approvals_and_preserves_native_average" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_current_rejection_is_not_superseded_by_later_approval" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_request_changes_does_not_supply_the_required_approval[rows0]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_request_changes_does_not_supply_the_required_approval[rows1]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_disabled_decomposition_is_not_a_manufactured_approval" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_currentness_uses_server_edition[2-True]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_currentness_uses_server_edition[1-False]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_reopen_changes_only_lifecycle_metadata_and_preserves_recorded_edition" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[False-None]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[False-0]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[False--1]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[False-True]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[False-2]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[True-None]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[True-0]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[True--1]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[True-True]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_currentness" name="test_invalid_edition_is_refused_on_read_gate_and_reopen_without_mutation[True-2]" />
+  </testsuite>
+</testsuites>

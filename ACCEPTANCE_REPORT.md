@@ -24,8 +24,16 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 736 files to strict or scoped source
-reviews. The broader review remains open for 84 files.
+approved matrix. It links 751 files to strict or scoped source
+reviews. The broader review remains open for 69 files.
+The policy and lifecycle review covers ten packaged runtime files and
+five inherited test files. All 162 cases passed in the focused replays
+on D:. The cases cover guideline binding history and legacy thresholds,
+the authorized lifecycle edges, native validation gates, and durable
+checklist results. The two Core receipt cases passed in their own process
+after a combined run failed during test authentication setup.
+[Policy and lifecycle evidence](inventory/r5-policy-lifecycle-file-deltas.json).
+
 The Knowledge Graph and operations review covers 11 packaged runtime
 files, 14 inherited test files, and the manual KG tick script. On D:,
 193 focused cases passed across reader admission, query deadlines,
