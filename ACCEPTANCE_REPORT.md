@@ -105,6 +105,17 @@ control covers the positive cognitive closeout case on both sources.
 [Paired Linux graph probe](inventory/evidence/current-pinned-file-delta/ci-graph-health-linux-probe.json) ·
 [Hosted paired results](inventory/evidence/current-pinned-file-delta/ci-graph-health-hosted-diagnostic.json).
 
+The full paired Ubuntu 24.04 replay ran the 21 graph case IDs from the
+hosted failures against both editions. All 21 failed in both. Every case
+returned `recovery_needed` after Grafx refused a read with
+`read_only_consistency`. The committed WAL and checkpoint positions matched
+between editions for each case. Eighteen cases matched every recorded
+detail. Three differed only in whether the health classification listed
+the graph snapshot probe as unavailable. The probe made no checkpoint
+changes to the disposable stores.
+[Case-by-case evidence](inventory/evidence/current-pinned-file-delta/ci-graph-health-hosted-all-cases.json) ·
+[Hosted replay](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46651411137/job/142656300106).
+
 Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
 replay verified the SHA of the retained Community 0.4.2 wheel and used
 the published Core 0.4.2 wheel in a disposable directory. The hosted runner
