@@ -8,7 +8,7 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
-| A04 · Partial | The strict comparison checked 5,338 pinned files at `17ddaa9f`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. The accessibility review linked all 41 files classified exactly K01/A62 to fresh tests or installed observations. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) · [Accessibility file deltas](inventory/r5-accessibility-file-deltas.json) · [Retained package tests](inventory/r5-retained-package-deltas.json) |
+| A04 · Partial | The strict comparison checked 5,338 pinned files at `17ddaa9f`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. The accessibility review linked all 41 files classified exactly K01/A62 to fresh tests or installed observations. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) · [Accessibility file deltas](inventory/r5-accessibility-file-deltas.json) · [Retained package tests](inventory/r5-retained-package-deltas.json) · [Guideline file review](inventory/r5-guideline-metric-file-deltas.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) · [Current keyboard tests](inventory/r5-accessibility-file-deltas.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the three partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -22,6 +22,16 @@ Three bootstrap declarations link to the installed Board replay and
 31 link to isolated component checks. A03 tracks individual behavior
 and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
+
+The A1-13 file review matched 17 before-and-after Git pairs.
+All 53 frontend and 116 Community cases passed, along with the
+TypeScript check. The installed packages completed 38 HTTP checks.
+Lite returned typed HTTP 400 responses to all eight metric authoring
+requests. Text revisions, the native confidence control, dry-run
+and revision history worked across restart. The Community control
+authored and exported a metric and previewed a threshold of 76.
+Current source tests also exercised historical Lite metrics and adoption.
+[Guideline file and installed contract evidence](inventory/r5-guideline-metric-file-deltas.json).
 
 The remaining 35 file deltas under M01/K17 now have exact Git receipts.
 All 489 selected Core cases and 30 Community cases passed. The paired
