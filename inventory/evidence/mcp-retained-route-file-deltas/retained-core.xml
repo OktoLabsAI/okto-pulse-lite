@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="retained-core">
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_ts_dc86816b_admin_surface_active_history_and_diff" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_get_active_none_when_no_template" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_get_active_rejects_corrupt_persisted_checklist_mode" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_diff_native_board_without_template_reports_no_snapshot" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_empty_snapshot_is_distinct_from_absent_and_not_comparable" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_mcp_twin_active_versions_and_diff" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_mcp_version_history_uses_bounded_adjacent_pages" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_mcp_twin_create_and_activate_version" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestSignatureContract" name="test_service_signature" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestValidation" name="test_rejects_invalid_direction" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestValidation" name="test_rejects_invalid_max_depth" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestRoutingToFilteredPath" name="test_defaults_route_to_legacy" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestRoutingToFilteredPath" name="test_rel_types_routes_to_filtered" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestRoutingToFilteredPath" name="test_direction_routes_to_filtered" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestRoutingToFilteredPath" name="test_max_depth_1_routes_to_filtered" />
+    <testcase classname="upstream.core.tests.test_kg_related_context_filters.TestStoreMethodSignature" name="test_memory_store_exposes_method" />
+  </testsuite>
+</testsuites>

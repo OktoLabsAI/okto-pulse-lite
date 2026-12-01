@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="frontend">
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; focuses the named card dialog on opening and returns focus on Escape" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not dismiss the Card when interacting with or closing its nested Spec" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; offers only current context for the selected normal Card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; offers only current context for the selected bug Card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; offers only current context for the selected test Card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; presents task choice recommendations without selecting or submitting an answer" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; renders the canonical top-level workspace for a 'normal' card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; renders the canonical top-level workspace for a 'bug' card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; renders the canonical top-level workspace for a 'test' card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; loads Learning authorship lazily for a Bug and retains text across modal tabs" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; applies the Done Spec content restriction only to normal normal work" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; applies the Done Spec content restriction only to bug normal work" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; applies the Done Spec content restriction only to test normal work" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps cancellation audit context in Details instead of creating a transient tab" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows only the current and canonically allowed lifecycle statuses" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows the current failed validation and the only authorized Rejected rework exit" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows every governed completion gate that caused the current rejection" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; fails closed when a rolling-upgrade authority projects manual inbound Rejected" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; fails closed and excludes a policy-blocked transition from the lifecycle selector" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps lifecycle fail-closed when the canonical transition envelope is malformed" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; reports a structured policy 409 and reloads transition authority without a readiness card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; exposes Policy Compliance as the only Validation workspace for a restricted test card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; refreshes lifecycle authority after Policy Compliance evaluation and refresh" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; refreshes lifecycle authority after a Knowledge resource mutation" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; ignores a stale allowed-transitions response after switching cards" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps read-only collaboration and requirement workspaces non-mutating" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; reconciles the Kanban open Q&amp;A count after asking and answering the last question" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; preserves the projected open Q&amp;A count when full-card loads omit it" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; preserves an unsaved title when an external revision changes the saved value" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps the Card and its draft when only the linked Spec loses access" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; still clears the Card after its own read permission is confirmed lost" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; queues external invalidation while the original threshold read is pending" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not poll the full card without a revision change" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; clears the Card after access is revoked and ignores a late data response" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not restore a projected Q&amp;A count when card.qa.read is denied" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; disables only assignment when card.entity.assign is false" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; disables existing-card mutations when interact_in for its state is false" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; clears foreign Spec context during a pending or failed card switch" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; clears foreign Spec context during a pending or failed header refresh" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; clears foreign Spec context during a pending or failed external revision" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not leak knowledge roots from a previous card after switching to an orphan card" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; submits the selected Bug Learning, preserves exact retry and changes intent when selection is removed" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without board.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without card.entity.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without card.entity.context_read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without card.validation.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without card.comments.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without card.conclusion.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without card.tests.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without spec.entity.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without spec.tests.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not offer Learning selection without kg.query.learning_from_bugs" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; submits the explicit task-validation contract from circular score inputs" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows the active board thresholds in the task-validation form" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; uses the Core policy instead of recomputing from parent records" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows the current Spec threshold 60 without changing policy" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows the current Spec threshold 90 without changing policy" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; fails closed when threshold authority cannot load and retries explicitly" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; ignores an older same-card polling response that finishes last" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; renders validation history against the thresholds captured at submission time" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows the bug origin task and linked regression tests in lineage references" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; toggles the human task requirement link skip from requirement references" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows a dedicated evidence tab for test cards" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; exposes canonical report export without invoking legacy rendering or mutations" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not hydrate card or inherited Spec architecture in the modal export path" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; renders canonical bug workflow remediation in the tests tab" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; uses the shared activity renderer in the activity tab" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; shows task status activity as a Before to After transition" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; preserves the no-activity empty state through the shared renderer" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; refreshes activity and lifecycle authority when only the watched revision changes" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; defers inherited Knowledge bodies until their resource pane is visible" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; watches a linked Spec only while its entity is readable, preserving Card access" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; defers project structure until visible and refreshes it after an external revision" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; ignores an older project structure read after a newer revision completes" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not restore project structure after read permission is revoked" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; refreshes dependency summaries without requiring a Card timestamp change" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; refreshes inherited Knowledge roots after an external Spec edit and removes deleted roots" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; propagates external revisions and visibility through Resources to Knowledge" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps the Knowledge tab mounted and ignores Escape, backdrop, and tab changes during assign" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps the Knowledge tab mounted and ignores Escape, backdrop, and tab changes during drop" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; keeps the Knowledge tab mounted and ignores Escape, backdrop, and tab changes during refresh" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="CardModal &gt; does not list amendment revisions without amendment.revision.read" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="TestEvidenceTab — re-executable evidence visibility (spec 9e0bf979) &gt; shows external report evidence on the Test Card without claiming independent approval" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="TestEvidenceTab — re-executable evidence visibility (spec 9e0bf979) &gt; renders the new re-executable evidence fields for a replay_command scenario" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="TestEvidenceTab — re-executable evidence visibility (spec 9e0bf979) &gt; renders the non_replayable_justification block for a run_log scenario" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="TestEvidenceTab — re-executable evidence visibility (spec 9e0bf979) &gt; renders legacy evidence (no evidence_class) without breaking" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="TestEvidenceTab — re-executable evidence visibility (spec 9e0bf979) &gt; renders negative as supported and a historical unknown type explicitly" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="ExecutionReportsPanel impact evidence (TS-11) &gt; renders every declared section read-only" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="ExecutionReportsPanel impact evidence (TS-11) &gt; omits the section entirely when the conclusion has no block" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="human delivery from Card status &gt; submits normal through the human command without manual proof inputs" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="human delivery from Card status &gt; submits bug through the human command without manual proof inputs" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="human delivery from Card status &gt; submits test through the human command without manual proof inputs" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="human delivery from Card status &gt; can use the recorded progress for a native transition from the delivery form" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="human delivery from Card status &gt; refreshes Delivery from the modal header without replacing a human draft or collapsing Details" />
+    <testcase classname="src/components/kanban/__tests__/CardModal.test.tsx" name="human delivery from Card status &gt; keeps the draft after a rejected delivery and does not silently save progress" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; confirms only the Test Card and pending scenario selected for the governing revision" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; replaces prior readiness with pending when the authoritative proof becomes stale" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; shows regression and amendment paths without execution lane controls" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; keeps amendment lineage pending even before revisions are loaded" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; coverage_pending is shown NOT closure-ready" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; tolerates the prose vocabulary: &quot;pending&quot; pending, &quot;validated&quot; validated" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; shows &quot;Path B not required&quot; when Path A covers the bug" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; renders missing lineage links + rejected reason codes via resolver details" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; exposes NO skip/bypass/override control anywhere (FR5)" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; create/associate fire ONLY on user click — never on render" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; gates create and associate independently with amendment permissions" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; ts_b6d87391: blocked bug shows create action (no revision) and associate action (with revision)" />
+    <testcase classname="src/components/kanban/__tests__/PathBRemediationPanel.test.tsx" name="PathBRemediationPanel &gt; ts_5b0f1272: lineage eligible + coverage_pending shows pending, never closure-ready" />
+  </testsuite>
+</testsuites>

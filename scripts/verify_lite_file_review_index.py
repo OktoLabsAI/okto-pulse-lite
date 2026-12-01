@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 from lite_baseline_inventory import BASELINES, tree_files
 from verify_lite_file_delta import FILE_REVIEW, destination, read_blobs
 from verify_lite_retained_fixture_deltas import REPORT as FIXTURE_DELTAS, verify_retained_fixture_deltas
-from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_followups import require, verify_file, verify_replay_source
 
 
 INDEX = "inventory/a04-file-review-index.csv"
@@ -18,6 +18,7 @@ CORE_DISTRIBUTION = "inventory/r5-core-distribution-test-deltas.json"
 STRICT_AUTHORITY = "inventory/r5-product-file-authority.json"
 WORKFLOWS = "inventory/r5-delivery-validation-file-deltas.json"
 PACKAGED_GUIDES = "inventory/r5-readiness-and-packaged-guides-qualification.json"
+RETAINED_ROUTES = "inventory/r5-mcp-retained-route-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -30,6 +31,7 @@ FILE_REPORTS = (
     "inventory/r5-graph-and-release-qualification.json",
     WORKFLOWS,
     FIXTURE_DELTAS,
+    RETAINED_ROUTES,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -83,11 +85,34 @@ def reported_file_reviews(value, deltas, hinted=None):
             yield from reported_file_reviews(child, deltas, key if key.startswith("files:") else None)
 
 
+def verify_release_identity(root, proof):
+    release = read_json(root, WORKFLOWS)
+    require(all(proof[key] == release[key] for key in ("product_source", "wheel_sha256")),
+            "File review evidence refers to another release")
+
+
+def verify_passing_replays(root, replays, tree):
+    for evidence in replays:
+        runner = evidence["runner"]
+        cases = ElementTree.parse(verify_file(root, evidence["junit"])).findall(".//testcase")
+        require(runner in {"pytest", "vitest"} and len(cases) == evidence["passed"]
+                and all(not list(case) for case in cases), f"{runner} replay did not pass")
+        modules = {path.removesuffix(".py").replace("/", ".") if runner == "pytest"
+                   else path.removeprefix("frontend/") for path in evidence["files"]}
+        observed = set()
+        for case in cases:
+            owner = case.attrib["classname"]
+            matches = {module for module in modules if owner == module
+                       or (runner == "pytest" and owner.startswith(module + "."))}
+            require(len(matches) == 1, f"Unexpected {runner} test module: {owner}")
+            observed.update(matches)
+        require(observed == modules and all(tree[path][1] == blob for path, blob in evidence["files"].items()),
+                f"{runner} replay sources changed")
+
+
 def verify_reviewer_recheck(root, report):
     recheck = report["reviewer_guide_recheck"]
-    release = read_json(root, WORKFLOWS)
-    require(recheck["product_source"] == release["product_source"]
-            and recheck["wheel_sha256"] == release["wheel_sha256"], "Reviewer guides refer to another release")
+    verify_release_identity(root, recheck)
     tree = tree_files("HEAD")
     guides = [record for record in report["qualified"].values()
               if record.get("authorized_delta") and record.get("wheel_member")]
@@ -97,22 +122,37 @@ def verify_reviewer_recheck(root, report):
         require(tree[guide["candidate_path"]][1] == guide["candidate_blob"]
                 and sha256(blobs[guide["candidate_blob"]]).hexdigest() == guide["payload_sha256"],
                 f"Packaged reviewer guide differs from current Git: {guide['candidate_path']}")
-    for evidence in recheck["replays"]:
-        runner = evidence["runner"]
-        cases = ElementTree.parse(verify_file(root, evidence["junit"])).findall(".//testcase")
-        require(len(cases) == evidence["passed"] and all(not list(case) for case in cases),
-                f"Reviewer attribution {runner} replay did not pass")
-        modules = {path.removesuffix(".py").replace("/", ".") if runner == "pytest"
-                   else path.removeprefix("frontend/") for path in evidence["files"]}
-        observed = set()
-        for case in cases:
-            owner = case.attrib["classname"]
-            matches = {module for module in modules if owner == module
-                       or (runner == "pytest" and owner.startswith(module + "."))}
-            require(len(matches) == 1, f"Unexpected reviewer attribution test module: {owner}")
-            observed.update(matches)
-        require(observed == modules and all(tree[path][1] == blob for path, blob in evidence["files"].items()),
-                f"Reviewer attribution {runner} sources changed")
+    verify_passing_replays(root, recheck["replays"], tree)
+
+
+def verify_retained_route_review(root, report, deltas):
+    verify_release_identity(root, report)
+    tree = tree_files("HEAD")
+    verify_passing_replays(root, report["replays"], tree)
+    suites = {suite["junit"]["path"]: suite for suite in report["replays"]}
+    require(suites and len(suites) == len(report["replays"]), "Duplicate retained route replays")
+    files = report["files"]
+    reviewed = {receipt["id"] for receipt in files.values()}
+    require(len(reviewed) == len(files) and reviewed == set(reported_file_reviews(files, deltas)),
+            "Retained route file review has incomplete Git receipts")
+    for path, receipt in files.items():
+        require(deltas[receipt["id"]]["candidate_path"] == path
+                and deltas[receipt["id"]]["authority"] == receipt["authority"]
+                and set(receipt["replays"]) <= suites.keys() and receipt["replays"],
+                f"Retained route file review lacks scope or replay evidence: {path}")
+        if path.startswith(("tests/", "upstream/core/tests/")) or "/__tests__/" in path:
+            require(any(path in suites[replay]["files"] for replay in receipt["replays"]),
+                    f"The retained test source is absent from its replay: {path}")
+    packaged = report["packaged_sources"]
+    require(packaged.keys() == {path for path in files if path.startswith("src/")},
+            "Retained route wheel sources differ from reviewed runtime files")
+    blobs = read_blobs({files[path]["candidate_blob"] for path in packaged})
+    for path, payload in packaged.items():
+        source = blobs[files[path]["candidate_blob"]].replace(b"\r\n", b"\n")
+        require(payload["wheel_member"] == path.removeprefix("src/")
+                and sha256(source).hexdigest() == payload["sha256_lf"], f"Packaged route source differs: {path}")
+    for reference in report["installed_replay_references"]:
+        verify_replay_source(root, reference)
 
 
 def build_file_review_index(root: Path, matrix):
@@ -130,6 +170,8 @@ def build_file_review_index(root: Path, matrix):
             verify_retained_fixture_deltas(root, deltas, reviewed)
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
+        if relative == RETAINED_ROUTES:
+            verify_retained_route_review(root, reviewed, deltas)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:
