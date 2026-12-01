@@ -416,6 +416,11 @@ def verify_release_workflow_scope(root, report):
     require(refinement["shared_session_failures"] == 1 and refinement["isolated_session_passes"] == 12
             and refinement["module_is_one_separate_command"],
             "The retained Refinement integration tests require their own session database")
+    readiness = batches["readiness_ui_bootstrap"]
+    require(readiness["configured_shard"] == 1 and readiness["npm_version"] == "11.6.1"
+            and readiness["browser"] == "chromium" and readiness["frontend_scenarios_passed"] == 4
+            and readiness["propagated_setup_exit"] != 0 and readiness["continued_after_failed_setup"],
+            "The retained Readiness scenarios require the locked frontend and browser on their own shard")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")
@@ -434,6 +439,8 @@ def verify_release_workflow_scope(root, report):
         'run_tests "$SUITE"',
         'batch=("${selected[@]:offset:batch_size}")',
         'run_tests "$clean_db_module"',
+        "npm ci --ignore-scripts --prefer-offline --no-audit --no-fund",
+        "npm exec -- playwright install --with-deps chromium",
         'bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"',
         "npm --prefix frontend test",
         "uv pip sync --require-hashes",

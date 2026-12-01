@@ -43,6 +43,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - uses: actions/setup-node@v4
+        if: matrix.core_shard == 1
+        with:
+          node-version: '24'
+
       - name: Run the selected suite from the monorepo
         env:
           SUITE: ${{ matrix.suite }}
@@ -58,6 +63,15 @@ jobs:
           df -h "$test_root"
           pytest_args=(-v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)
           status=0
+          if [[ "$CORE_SHARD" == 1 ]]; then
+            # Match the locked frontend build before running the inherited browser scenarios.
+            export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/readiness-browsers"
+            npm exec --yes --package=npm@11.6.1 -- bash -e <<'READINESS_FRONTEND' || status=$?
+          cd frontend
+          npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+          npm exec -- playwright install --with-deps chromium
+          READINESS_FRONTEND
+          fi
           run_tests() {
             local session
             session=$(mktemp -d "$test_root/session.XXXXXXXX")
