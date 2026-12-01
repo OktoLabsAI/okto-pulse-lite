@@ -128,6 +128,8 @@ from verify_lite_board_stage_keyboard import verify_board_stage_keyboard
 from verify_lite_community_distribution_tests import verify_community_distribution_tests
 from verify_lite_retained_package_deltas import verify_retained_package_deltas
 from verify_lite_guideline_metric_deltas import verify_guideline_metric_file_deltas
+from verify_lite_file_review_index import verify_file_review_index
+from verify_lite_workflow_file_deltas import verify_workflow_file_deltas
 from verify_lite_replaced_test_selectors import verify_replaced_test_selectors
 from verify_lite_uow_test_fixtures import verify_uow_test_fixtures
 from replay_lite_architecture_closeout import installed_fixture
@@ -5214,6 +5216,8 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     community_distribution_tests = verify_community_distribution_tests(root, matrix)
     retained_package_deltas = verify_retained_package_deltas(root, matrix)
     guideline_metric_file_deltas = verify_guideline_metric_file_deltas(root, matrix)
+    workflow_file_deltas = verify_workflow_file_deltas(root, matrix)
+    file_review_index = verify_file_review_index(root, matrix)
     replaced_test_selectors = verify_replaced_test_selectors(root, snapshots["test_baseline"], matrix)
     uow_test_fixtures = verify_uow_test_fixtures(root, matrix)
     writer_pair = verify_current_writer_pair(root) if verify_replay_artifacts else None
@@ -5553,6 +5557,8 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "community_distribution_tests": community_distribution_tests,
             "retained_package_deltas": retained_package_deltas,
             "guideline_metric_file_deltas": guideline_metric_file_deltas,
+            "workflow_file_deltas": workflow_file_deltas,
+            "a04_file_review_index": file_review_index,
             "replaced_test_selectors": replaced_test_selectors,
             "core_uow_test_fixtures": uow_test_fixtures,
             "task_threshold_labels": task_threshold_labels,
