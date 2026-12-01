@@ -24,8 +24,16 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 405 files to strict or scoped source
-reviews. The broader review remains open for 415 files.
+approved matrix. It links 450 files to strict or scoped source
+reviews. The broader review remains open for 370 files.
+The retained Pytest review linked 30 changed files to 445 passing
+cases and verified the preserved test declarations. The Board reviewer
+review matched nine native guides to the final wheel. The Board settings
+and reviewer attribution runs passed 87 Vitest and 89 Pytest cases.
+The isolated replays resolved the failures seen when Core and Community
+shared one Pytest process. The archived summaries include both runs.
+[Retained Pytest evidence](inventory/r5-retained-fixture-deltas.json) · [Packaged guides and Board review evidence](inventory/r5-readiness-and-packaged-guides-qualification.json).
+
 The Delivery and validation review matched 40 inherited paths and
 one added Readiness module. The current suites passed 289 Core,
 321 Community and 144 frontend cases. Thirteen runtime

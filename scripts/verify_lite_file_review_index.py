@@ -2,11 +2,14 @@
 
 from collections import Counter, defaultdict
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
+from xml.etree import ElementTree
 
 from lite_baseline_inventory import BASELINES, tree_files
-from verify_lite_file_delta import FILE_REVIEW, destination
+from verify_lite_file_delta import FILE_REVIEW, destination, read_blobs
+from verify_lite_retained_fixture_deltas import REPORT as FIXTURE_DELTAS, verify_retained_fixture_deltas
 from verify_lite_standard_followups import require, verify_file
 
 
@@ -14,6 +17,7 @@ INDEX = "inventory/a04-file-review-index.csv"
 CORE_DISTRIBUTION = "inventory/r5-core-distribution-test-deltas.json"
 STRICT_AUTHORITY = "inventory/r5-product-file-authority.json"
 WORKFLOWS = "inventory/r5-delivery-validation-file-deltas.json"
+PACKAGED_GUIDES = "inventory/r5-readiness-and-packaged-guides-qualification.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -22,9 +26,10 @@ FILE_REPORTS = (
     "inventory/r5-retained-package-deltas.json",
     "inventory/r5-guideline-metric-file-deltas.json",
     "inventory/r5-delivery-and-board-qualification.json",
-    "inventory/r5-readiness-and-packaged-guides-qualification.json",
+    PACKAGED_GUIDES,
     "inventory/r5-graph-and-release-qualification.json",
     WORKFLOWS,
+    FIXTURE_DELTAS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -78,6 +83,38 @@ def reported_file_reviews(value, deltas, hinted=None):
             yield from reported_file_reviews(child, deltas, key if key.startswith("files:") else None)
 
 
+def verify_reviewer_recheck(root, report):
+    recheck = report["reviewer_guide_recheck"]
+    release = read_json(root, WORKFLOWS)
+    require(recheck["product_source"] == release["product_source"]
+            and recheck["wheel_sha256"] == release["wheel_sha256"], "Reviewer guides refer to another release")
+    tree = tree_files("HEAD")
+    guides = [record for record in report["qualified"].values()
+              if record.get("authorized_delta") and record.get("wheel_member")]
+    blobs = read_blobs({guide["candidate_blob"] for guide in guides})
+    require(len(guides) == recheck["files"], "The packaged reviewer guide count changed")
+    for guide in guides:
+        require(tree[guide["candidate_path"]][1] == guide["candidate_blob"]
+                and sha256(blobs[guide["candidate_blob"]]).hexdigest() == guide["payload_sha256"],
+                f"Packaged reviewer guide differs from current Git: {guide['candidate_path']}")
+    for evidence in recheck["replays"]:
+        runner = evidence["runner"]
+        cases = ElementTree.parse(verify_file(root, evidence["junit"])).findall(".//testcase")
+        require(len(cases) == evidence["passed"] and all(not list(case) for case in cases),
+                f"Reviewer attribution {runner} replay did not pass")
+        modules = {path.removesuffix(".py").replace("/", ".") if runner == "pytest"
+                   else path.removeprefix("frontend/") for path in evidence["files"]}
+        observed = set()
+        for case in cases:
+            owner = case.attrib["classname"]
+            matches = {module for module in modules if owner == module
+                       or (runner == "pytest" and owner.startswith(module + "."))}
+            require(len(matches) == 1, f"Unexpected reviewer attribution test module: {owner}")
+            observed.update(matches)
+        require(observed == modules and all(tree[path][1] == blob for path, blob in evidence["files"].items()),
+                f"Reviewer attribution {runner} sources changed")
+
+
 def build_file_review_index(root: Path, matrix):
     deltas = pinned_file_deltas(root, matrix)
     strict = read_json(root, FILE_REVIEW)
@@ -87,6 +124,12 @@ def build_file_review_index(root: Path, matrix):
     links = defaultdict(set)
     for relative in FILE_REPORTS:
         reviewed = read_json(root, relative)
+        if relative == FIXTURE_DELTAS:
+            require(reviewed["product_source"] == read_json(root, WORKFLOWS)["product_source"],
+                    "The retained fixture replay refers to another product source")
+            verify_retained_fixture_deltas(root, deltas, reviewed)
+        if relative == PACKAGED_GUIDES:
+            verify_reviewer_recheck(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:

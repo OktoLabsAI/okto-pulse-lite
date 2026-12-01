@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="reviewer-core">
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_governance_metric_rejects_unsafe_extra_payload_keys" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_governance_metric_rejects_free_form_label_values" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_governance_metric_emit_can_swallow_violation_after_counting_it" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_context_fingerprint_is_audit_metadata_not_metric_label" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_full_context_failure_and_latency_metric_labels_are_safe" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_board_setting_change_records_safe_metric_sample" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_empty_board_guidelines_emit_missing_context_warning_metric" />
+    <testcase classname="upstream.core.tests.test_board_governance_observability" name="test_empty_board_description_update_emits_missing_context_warning_metric" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_registry_covers_every_sdlc_entity_and_exposes_transition_contracts" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_traceability_validates_all_targets_before_mutation_and_is_idempotent" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_real_scenario_status_writer_is_current_in_fresh_reads" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_locked_traceability_narrow_writer_persists_links_without_version_bump" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_reviewer_separation_modes_are_explicit[None-warn-True-board_default]" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_reviewer_separation_modes_are_explicit[off-off-False-board_settings]" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_reviewer_separation_modes_are_explicit[warn-warn-True-board_settings]" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_reviewer_separation_modes_are_explicit[enforce-warn-True-legacy_board_settings]" />
+    <testcase classname="upstream.core.tests.test_sdlc_sprint_authority_v2" name="test_reviewer_separation_refuses_removed_sprint_input" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-True-0-None]" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-False-0-None]" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-True-0-None]" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-False-0-None]" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-False--1-confidence_below_minimum]" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-True--1-confidence_below_minimum]" />
+    <testcase classname="upstream.core.tests.test_native_semantic_admission" name="test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-True--1-confidence_below_minimum]" />
+  </testsuite>
+</testsuites>
