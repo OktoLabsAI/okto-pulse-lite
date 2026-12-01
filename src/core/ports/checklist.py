@@ -156,6 +156,16 @@ class ChecklistPersistencePort(Protocol):
     likewise never commits.
     """
 
+    async def freeze_validation_binding(
+        self,
+        *,
+        board_id: str,
+        spec_id: str,
+        spec_edition: int,
+        target_type: ChecklistTargetType,
+        phase: ChecklistPhase,
+    ) -> ChecklistBinding: ...
+
     async def apply_execution_cas(
         self,
         bundle: ChecklistWriteBundle,

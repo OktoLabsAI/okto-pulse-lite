@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
 from core.domain.checklist import ChecklistMode
-from core.domain.enums import CardStatus, IdeationStatus
+from core.domain.enums import CardStatus, IdeationStatus, SpecStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.realm import RealmScope
 from core.mcp import server as native_mcp
@@ -25,7 +25,7 @@ from pulse_lite.adapters.relational_effects import register_community_relational
 from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import (
-    ActivityLog, Board, Card, Ideation, LiteMutationReceiptRow, Refinement, Story, Topic,
+    ActivityLog, Board, Card, Ideation, LiteMutationReceiptRow, Refinement, Spec, Story, Topic,
 )
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api.auth_deps import get_current_principal
@@ -79,6 +79,8 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
                     "require_full_context_for_critical_actions": False,
                     "skip_cognitive_consolidation": True,
                     "skip_task_requirement_link_gate_global": True,
+                    "require_spec_validation": False,
+                    "auto_validate": True,
                 },
             ))
             await session.flush()
@@ -176,8 +178,8 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
 
             unclassified = await success("pulse_next", target_type="spec", target_id="unclassified")
             blocked = await mcp.call_tool_mcp("pulse_transition", {
-                "board_id": "work", "entity_ref": {"type": "spec", "id": "unclassified"}, "action": "evaluate",
-                "request_id": "unclassified-evaluate", "expected_revision": unclassified["transition_revision"],
+                "board_id": "work", "entity_ref": {"type": "spec", "id": "unclassified"}, "action": "start",
+                "request_id": "unclassified-start", "expected_revision": unclassified["transition_revision"],
             })
             assert blocked.isError
             assert blocked.structuredContent["error"]["details"]["reason"] == "code_delivery_context_required"
@@ -185,9 +187,19 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
                 "boards/work/specs", {"title": "Spec", "delivery_context": "greenfield"}, status_code=201,
             )
             spec_id = created["id"]
-            _, spec = await transition("spec", "evaluate", entity_id=spec_id)
-            assert spec["state"] == "review"
-            assert (await post(f"specs/{spec_id}/move", {"status": "draft"}))["status"] == "draft"
+            initial_spec = await success("pulse_next", target_type="spec", target_id=spec_id)
+            assert initial_spec["lifecycle"] == "draft"
+            assert any(gate["id"].startswith("spec.in_progress.") for gate in initial_spec["gates"])
+            assert "transition:review" not in initial_spec["next_actions"]
+            async with factory.begin() as session:
+                session.info["realm_scope"] = RealmScope.local()
+                (await session.get(Spec, "unclassified")).status = SpecStatus.REVIEW
+            planning = await rest.get("/api/v1/boards/work/specs", params={"workflow_status": "draft"})
+            assert planning.status_code == 200, planning.text
+            assert {item["id"] for item in planning.json()["items"]} == {"unclassified", spec_id}
+            native_draft = await rest.get("/api/v1/boards/work/specs", params={"status": "draft"})
+            assert native_draft.status_code == 200, native_draft.text
+            assert [item["id"] for item in native_draft.json()["items"]] == [spec_id]
 
             _, card = await transition("task", "start", entity_id="card")
             assert card["state"] == "in_progress"
@@ -218,7 +230,7 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
             request_id = "spec-denied-context"
             context_request = {
                 "entity_ref": {"type": "spec", "id": spec_id},
-                "action": "evaluate", "request_id": request_id,
+                "action": "cancel", "reason": "End the fixture", "request_id": request_id,
                 "expected_revision": current["transition_revision"],
             }
             native_reader = get_critical_context_read_port()
@@ -253,7 +265,7 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
             assert current_spec.json()["status"] == "draft"
 
             recovered = await success("pulse_transition", **context_request)
-            assert recovered["state"] == "review"
+            assert recovered["state"] == "cancelled"
             assert await success("pulse_transition", **context_request) == recovered
             async with factory() as session:
                 allowed = (await session.scalars(select(ActivityLog).where(

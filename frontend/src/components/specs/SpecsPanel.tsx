@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Plus,
   FileText,
-  Clock,
   CheckCircle2,
   Settings,
   Ban,
@@ -18,8 +17,8 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useDashboardApi } from '@/services/api';
-import type { SpecSummary, SpecStatus } from '@/types';
-import { SPEC_STATUS_LABELS } from '@/types';
+import type { SpecSummary, SpecWorkflowStatus } from '@/types';
+import { SPEC_STATUS_LABELS, SPEC_WORKFLOW_STATUSES, specWorkflowStatus } from '@/types';
 import { sanitizePreview } from '@/lib/sanitizePreview';
 import { SearchInput } from '@/components/shared/SearchInput';
 import { useViewMode } from '@/hooks/useViewMode';
@@ -88,21 +87,15 @@ function saveSpecGroupMode(boardId: string, value: SpecGroupMode): void {
   }
 }
 
-const STATUS_ICON: Record<SpecStatus, React.ReactNode> = {
+const STATUS_ICON: Record<SpecWorkflowStatus, React.ReactNode> = {
   draft: <FileText size={14} />,
-  review: <Clock size={14} />,
-  approved: <CheckCircle2 size={14} />,
-  validated: <CheckCircle2 size={14} />,
   in_progress: <Settings size={14} />,
   done: <CheckCircle2 size={14} />,
   cancelled: <Ban size={14} />,
 };
 
-const STATUS_COLORS: Record<SpecStatus, string> = {
+const STATUS_COLORS: Record<SpecWorkflowStatus, string> = {
   draft: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300',
-  review: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300',
-  approved: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
-  validated: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
   in_progress: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
   done: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
   cancelled: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
@@ -120,7 +113,7 @@ export function SpecsPanel({ boardId }: SpecsPanelProps) {
   const [reloadKey, setReloadKey] = useState(0);
   const [createOpen, setCreateOpen] = useState(false);
   const [selectedSpecId, setSelectedSpecId] = useState<string | null>(null);
-  const [filterStatus, setFilterStatus] = useState<string>('');
+  const [filterStatus, setFilterStatus] = useState<SpecWorkflowStatus | ''>('');
   const [showArchived, setShowArchived] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -183,7 +176,7 @@ export function SpecsPanel({ boardId }: SpecsPanelProps) {
     backgroundRefresh.current = false;
     setLoadError(null);
     void apiRef.current.listSpecsPage(boardId, {
-      status: filterStatus || undefined,
+      workflowStatus: filterStatus || undefined,
       search: debouncedSearch || undefined,
       includeArchived: showArchived,
       offset: requestIntent.offset,
@@ -269,13 +262,8 @@ export function SpecsPanel({ boardId }: SpecsPanelProps) {
   };
 
   const statusFilters = [
-    { value: '', label: 'All' },
-    { value: 'draft', label: 'Draft' },
-    { value: 'review', label: 'Review' },
-    { value: 'approved', label: 'Approved' },
-    { value: 'validated', label: 'Validated' },
-    { value: 'in_progress', label: 'In Progress' },
-    { value: 'done', label: 'Done' },
+    { value: '' as const, label: 'All' },
+    ...SPEC_WORKFLOW_STATUSES.map(value => ({ value, label: SPEC_STATUS_LABELS[value] })),
   ];
 
   // KG-03.6 — batch cognitive pending badges for the visible specs.
@@ -441,9 +429,9 @@ export function SpecsPanel({ boardId }: SpecsPanelProps) {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[spec.status]}`}>
-                        {STATUS_ICON[spec.status]}
-                        {SPEC_STATUS_LABELS[spec.status]}
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[specWorkflowStatus(spec.status)]}`}>
+                        {STATUS_ICON[specWorkflowStatus(spec.status)]}
+                        {SPEC_STATUS_LABELS[specWorkflowStatus(spec.status)]}
                       </span>
                       <SpecEditionLabel
                         edition={spec.edition}

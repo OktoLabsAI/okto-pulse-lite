@@ -15,6 +15,7 @@ from core.domain.code_traceability import (
 )
 from core.domain.delivery_inventory import COLLECTIONS
 from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.models.schemas import SpecMove
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
 from core.domain.realm import RealmScope
@@ -76,7 +77,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done", "card.move.not_started_to_in_progress",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
-        "spec.move.draft_to_review", "spec.move.validated_to_in_progress",
+        "spec.move.draft_to_in_progress", "spec.move.draft_to_validated", "spec.move.validated_to_in_progress",
         "spec.validation.submit", "spec.evaluations.submit", "spec.validation.read", "spec.evaluations.read",
         "story.entity.read", "story.move.draft_to_triage", "story.move.triage_to_ready",
         "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
@@ -284,17 +285,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert "read_spec_progress" in planned_task["next_actions"]
             assert "report_scenario_result" not in (await guide("spec", "ready-to-start"))["next_actions"]
 
-            invalid_start = await transition("spec", "ready-to-start", "start", "start-from-draft")
-            assert invalid_start.isError
-            assert invalid_start.structuredContent["error"]["code"] == "UNSUPPORTED_ACTION"
-            assert invalid_start.structuredContent["error"]["details"]["reason"] == "transition_not_available"
-
-            assessment = await transition("spec", "ready-to-start", "evaluate", "evaluate-ready-spec")
-            assert not assessment.isError, assessment.content
-            assert assessment.structuredContent["state"] == "review"
-            revision = assessment.structuredContent["revision"]
             review_guide = await guide("spec", "ready-to-start")
-            assert revision == review_guide["transition_revision"]
+            assert review_guide["lifecycle"] == "draft"
+            assert "transition:review" not in review_guide["next_actions"]
+            revision = review_guide["transition_revision"]
             preview = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
                                  profile="allowed_transitions")
             start_edge = next(edge for edge in preview["result"]["allowed_transitions"]
@@ -321,7 +315,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert (await guide("spec", "ready-to-start"))["transition_revision"] == revision
             async with factory.begin() as session:
                 spec = await session.get(Spec, "ready-to-start")
-                assert spec.status == SpecStatus.REVIEW
+                assert spec.status == SpecStatus.DRAFT
                 assert await session.get(LiteMutationReceiptRow, (
                     "work", "agent", "owner", "pulse_transition", "start-without-review",
                 )) is None
@@ -330,13 +324,20 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             review = await transition("spec", "ready-to-start", "submit_evaluation", "author-evaluation",
                                       evaluations["revision"], evaluation=decomposition_payload())
             assert not review.isError, review.content
-            assert review.structuredContent["state"] == "review"
+            assert review.structuredContent["state"] == "draft"
             author_evaluation = review.structuredContent["spec_evaluation"]["evaluation"]
             assert author_evaluation["evaluator_id"] == "owner"
             after_review = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
                                       profile="allowed_transitions")
             assert next(edge for edge in after_review["result"]["allowed_transitions"]
                         if edge["to_status"] == "in_progress")["blocked_reason"] is None
+            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
+                await uow.begin_write()
+                started = await uow.services.specs.move_spec(
+                    "ready-to-start", "owner", SpecMove(status=SpecStatus.IN_PROGRESS),
+                )
+                assert started.status == SpecStatus.IN_PROGRESS
+                await uow.rollback()
             async with factory.begin() as session:
                 board = await session.get(Board, "work")
                 board.settings = {**board.settings, "require_spec_validation": True}
@@ -384,7 +385,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             rejected = await transition("spec", "ready-to-start", "validate", "low-quality",
                                         low_quality_revision, spec_validation=low_confidence)
             assert not rejected.isError, rejected.content
-            assert rejected.structuredContent["state"] == "review"
+            assert rejected.structuredContent["state"] == "draft"
             assert rejected.structuredContent["spec_validation"]["outcome"] == "failed"
             replay = await transition("spec", "ready-to-start", "validate", "low-quality",
                                       low_quality_revision, spec_validation=low_confidence)

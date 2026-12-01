@@ -1,6 +1,7 @@
 import type { SpecStatus } from '@/types';
 
 const VALIDATION_STAGE_STATUSES: ReadonlySet<SpecStatus> = new Set([
+  'draft',
   'review',
   'approved',
   'validated',
@@ -9,7 +10,7 @@ const VALIDATION_STAGE_STATUSES: ReadonlySet<SpecStatus> = new Set([
 ]);
 
 export function canSubmitFromSpecStatus(status: SpecStatus): boolean {
-  return status === 'review' || status === 'approved';
+  return status === 'draft' || status === 'review' || status === 'approved';
 }
 
 export function isSpecValidationAvailable(status: SpecStatus): boolean {

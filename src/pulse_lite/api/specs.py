@@ -200,6 +200,7 @@ from core.domain.spec_dependency import (
     spec_dependency_record_projection,
 )
 from core.domain.enums import SpecStatus
+from core.domain.spec_validation import SPEC_PLANNING_STATES
 from core.models.schemas import (
     SpecHistoryResponse,
     SpecQAAnswer,
@@ -1165,6 +1166,7 @@ async def create_spec(
 async def list_specs(
     board_id: str,
     status_filter: str | None = Query(None, alias="status"),
+    workflow_status: Literal["draft", "in_progress", "done", "cancelled"] | None = Query(None),
     search: str | None = Query(None),
     include_archived: bool = Query(False, alias="include_archived"),
     offset: int | None = Query(None),
@@ -1183,8 +1185,11 @@ async def list_specs(
     try:
         resolved_offset, resolved_limit = resolve_window(offset, limit)
         filters: tuple[ApplicationFilter, ...] = ()
+        if workflow_status:
+            statuses = tuple(sorted(SPEC_PLANNING_STATES)) if workflow_status == "draft" else (workflow_status,)
+            filters = (ApplicationFilter("status", "in", statuses),)
         if status_filter:
-            filters = (ApplicationFilter("status", "eq", status_filter),)
+            filters += (ApplicationFilter("status", "eq", status_filter),)
         page = await run_paginated_list(
             uow,
             PageRequest(
@@ -2769,7 +2774,7 @@ async def submit_spec_validation(
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
-    """Submit a Spec Validation Gate record for a spec in 'approved' status.
+    """Submit a Spec Validation Gate record for a Spec in planning.
 
     Runs deterministic coverage gates as pre-requisite. If they pass, computes
     outcome from thresholds + recommendation: failed if any threshold violated

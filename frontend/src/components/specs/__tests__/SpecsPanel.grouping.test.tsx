@@ -187,6 +187,26 @@ describe('SpecsPanel grouping modes', () => {
     expect(screen.getByText('Spec without parent')).toBeInTheDocument();
   });
 
+  it('groups legacy planning statuses under the Draft filter', async () => {
+    apiMock.listSpecsPage.mockResolvedValue({
+      items: [{ ...specs[0], status: 'review' }, { ...specs[1], status: 'approved' }, { ...specs[2], status: 'validated' }],
+      total_filtered: 3,
+      total_overall: 3,
+      offset: 0,
+      limit: 25,
+    });
+    render(<SpecsPanel boardId="board-1" />);
+    await screen.findByText(specs[0].title);
+    expect(screen.getByRole('button', { name: 'Draft', exact: true })).toBeInTheDocument();
+    for (const label of ['Review', 'Approved', 'Validated']) {
+      expect(screen.queryByText(label, { exact: true })).not.toBeInTheDocument();
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Draft', exact: true }));
+    await waitFor(() => expect(apiMock.listSpecsPage).toHaveBeenLastCalledWith(
+      'board-1', expect.objectContaining({ workflowStatus: 'draft' }),
+    ));
+  });
+
   it('exposes the Spec title as a keyboard-operable control within the heading', async () => {
     render(<SpecsPanel boardId="board-1" />);
     const title = await screen.findByRole('button', { name: 'Spec without parent' });

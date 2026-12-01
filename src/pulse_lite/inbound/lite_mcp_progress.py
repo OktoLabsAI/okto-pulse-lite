@@ -19,6 +19,7 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import is_current_edition
 from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
+from core.domain.spec_validation import SPEC_PLANNING_STATES
 from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
@@ -49,7 +50,6 @@ _PENDING_REASONS = {
     "scenario_stale": "The last result does not cover the current scenario.",
 }
 _NEXT_STATES = frozenset({"evaluating", "review", "validated", "in_progress", "validation", "done"})
-_SPEC_PLANNING_STATES = frozenset({"draft", "review", "approved", "validated"})
 _CARD_PLANNING_STATES = frozenset({"not_started", "on_hold", "rejected"})
 _CLOSED_STATES = frozenset({"done", "cancelled"})
 _TEST_START_LINKS = frozenset({"card_without_scenarios", "scenario_link_missing"})
@@ -375,7 +375,7 @@ async def _guide(
     progress, completion, scope = await _scope_assessment(target, actor, uow, scope)
     closed = target.status in _CLOSED_STATES
     planning = (
-        (target.native_kind == "spec" and target.status in _SPEC_PLANNING_STATES)
+        (target.native_kind == "spec" and target.status in SPEC_PLANNING_STATES)
         or (target.native_kind == "card" and target.status in _CARD_PLANNING_STATES)
     )
     blockers = set(completion.blockers if completion else progress.pending)
@@ -400,6 +400,8 @@ async def _guide(
         )
         for transition in preview.read_model.allowed_transitions:
             destination = transition.to_status
+            if target.native_kind == "spec" and destination in {"review", "approved"}:
+                continue
             if planning and (destination == "done" or (card_id is not None and destination != "in_progress")):
                 continue
             action = f"transition:{destination}"
@@ -414,9 +416,15 @@ async def _guide(
                 pending.append({
                     "id": gate_id, "kind": "transition_blocked", "source_ref": reference,
                     "blocking": True, "reason": blocked_reason,
-                    "next_action": "read_spec_progress" if reason_code == "spec_status_too_early" else "resolve_gate",
+                    "next_action": {
+                        "spec_status_too_early": "read_spec_progress",
+                        "spec_validation_gate_required": "submit_spec_validation",
+                        "spec_validation_required": "submit_spec_validation",
+                    }.get(reason_code, "resolve_gate"),
                 })
             elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
+                target.native_kind != "spec" or destination != "validated"
+            ) and (
                 destination != "done" or not done_blocked
             ):
                 recommended.append(action)
@@ -470,7 +478,8 @@ async def _guide(
         "cancelled": "cancelled",
     }.get(target.status, "ready" if "transition:done" in recommended else "pending")
     payload = {
-        "target": reference, "revision": revision, "lifecycle": target.status,
+        "target": reference, "revision": revision,
+        "lifecycle": "draft" if target.native_kind == "spec" and planning else target.status,
         "phase": "closed" if closed else "planning" if planning else "execution",
         "completion": {"state": completion_state},
         "policy": policy, "policy_revision": delivery_digest(policy), "gates": gates,
@@ -570,7 +579,7 @@ async def _board_assessment(
             rows.append(summary)
         spec_count += 1
         lifecycle = source.status.value
-        planning = lifecycle in _SPEC_PLANNING_STATES
+        planning = lifecycle in SPEC_PLANNING_STATES
         if lifecycle not in _CLOSED_STATES and (planning or completion.pending):
             if purpose == "guide" and offset <= pending_specs < offset + limit:
                 rows.append({

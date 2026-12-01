@@ -821,7 +821,7 @@ class ListAllowedTransitionsUseCase:
     ) -> str | None:
         board = await services.boards.get_board(spec.board_id)
         board_settings = (getattr(board, "settings", None) or {}) if board else {}
-        direct_start = spec.status == SpecStatus.REVIEW and target_status == "in_progress"
+        direct_start = spec.status in {SpecStatus.DRAFT, SpecStatus.REVIEW} and target_status == "in_progress"
 
         if target_status in {"validated", "in_progress"}:
             card_service = services.cards
@@ -832,7 +832,7 @@ class ListAllowedTransitionsUseCase:
                 return self._exception_reason(exc)
 
         if target_status == "validated" or direct_start:
-            if spec.status in (SpecStatus.REVIEW, SpecStatus.APPROVED) and board_settings.get(
+            if spec.status in (SpecStatus.DRAFT, SpecStatus.REVIEW, SpecStatus.APPROVED) and board_settings.get(
                 "require_spec_validation", True
             ):
                 if spec.status == SpecStatus.APPROVED:

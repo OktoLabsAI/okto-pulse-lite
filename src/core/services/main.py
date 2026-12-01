@@ -11571,6 +11571,7 @@ class SpecService:
         spec: Spec,
         *,
         surface: str,
+        freeze_draft_binding: bool = False,
     ) -> None:
         """Apply the shared A3 predicate without transport-specific shortcuts."""
 
@@ -11579,17 +11580,24 @@ class SpecService:
         from core.ports.relational_application import (
             require_relational_application_adapter,
         )
+        from core.domain.checklist import ChecklistPhase, ChecklistTargetType
+        from core.ports.checklist import ChecklistBoardBindingMissing
         from core.services.checklist import ChecklistPortContractError, ChecklistService
 
         persistence = require_relational_application_adapter().checklists(self.db)
         try:
+            if freeze_draft_binding and spec.status == SpecStatus.DRAFT:
+                await persistence.freeze_validation_binding(
+                    board_id=spec.board_id, spec_id=spec.id, spec_edition=int(spec.edition),
+                    target_type=ChecklistTargetType.SPEC, phase=ChecklistPhase.SPEC_VALIDATION,
+                )
             decision = await ChecklistService().evaluate_spec_gate(
                 board_id=spec.board_id,
                 spec_id=spec.id,
                 persistence=persistence,
             )
-        except ChecklistPortContractError as exc:
-            if exc.code != "checklist_validation_binding_snapshot_missing":
+        except (ChecklistPortContractError, ChecklistBoardBindingMissing) as exc:
+            if isinstance(exc, ChecklistPortContractError) and exc.code != "checklist_validation_binding_snapshot_missing":
                 raise
             from core.services.gate_contracts import spec_checklist_snapshot_missing_error
 
@@ -11954,10 +11962,10 @@ class SpecService:
         )
 
         starts_execution = transition_starts_spec_execution(spec.status, data.status)
-        direct_start = starts_execution and spec.status == SpecStatus.REVIEW
+        direct_start = starts_execution and spec.status in {SpecStatus.DRAFT, SpecStatus.REVIEW}
         board_settings = (board.settings or {}) if board else {}
         validation_required = board_settings.get("require_spec_validation", True)
-        # A direct start from review retains the configured planning checks.
+        # Starting before validation retains the configured planning checks.
         if data.status == SpecStatus.VALIDATED or direct_start:
             card_service = CardService(self.db)
             await require_planning_coverage(card_service, spec, board, quality_enabled=False)
@@ -12060,14 +12068,14 @@ class SpecService:
         spec = await self.get_spec(spec_id)
         if starts_execution:
             if direct_start:
-                await self._enforce_spec_checklist_gate(spec, surface="move_spec")
+                await self._enforce_spec_checklist_gate(spec, surface="move_spec", freeze_draft_binding=True)
             self._enforce_spec_evaluation_gate(spec, board)
 
         # Assessment writers serialize on the same subject row.  Re-evaluate
         # only the cheap mutable heads after acquiring the lifecycle fence so
         # a concurrent PASS -> FAIL replacement cannot be promoted.
         if data.status == SpecStatus.VALIDATED:
-            await self._enforce_spec_checklist_gate(spec, surface="move_spec")
+            await self._enforce_spec_checklist_gate(spec, surface="move_spec", freeze_draft_binding=True)
             self.spec_decomposition_verdict(spec, board).require_allowed(target="validated")
         if data.status == SpecStatus.DONE:
             from core.services.delivery_evidence import require_spec_delivery
@@ -12477,7 +12485,7 @@ class SpecService:
         actor_type: str = "user",
         surface: str = "service",
     ) -> dict:
-        """Submit a Spec Validation Gate record for a spec in Review or Approved.
+        """Submit a Spec Validation Gate record for a spec in planning.
 
         Runs coverage prerequisites and records the native quality outcome.
         Optionally appends an authorized decomposition review in the same unit
@@ -12558,10 +12566,11 @@ class SpecService:
 
         if spec.status.value not in SPEC_VALIDATION_SOURCE_STATES:
             raise SpecValidationGateNotReady(
-                "Spec must be in Review or Approved before validation "
-                f"(currently '{spec.status.value}').",
+                f"Spec must be in planning before validation (currently '{spec.status.value}').",
                 details={"reason": "subject_not_approved", "status": spec.status.value},
             )
+        if spec.status == SpecStatus.DRAFT:
+            self.validate_transition_source_context(spec, SpecStatus.VALIDATED)
 
         board = await _application_get(self.db, "board", spec.board_id)
         config = self._resolve_spec_validation_config(board)
@@ -12569,7 +12578,7 @@ class SpecService:
             raise SpecValidationGateNotReady(
                 "This board does not require spec validation. "
                 "To advance the spec without the gate: call "
-                "move_spec(spec_id, status='validated'). "
+                "move_spec(spec_id, status='in_progress'). "
                 "To enforce the gate first: enable 'require_spec_validation' "
                 "in board settings, then re-submit.",
                 details={"reason": "gate_disabled"},
@@ -12835,6 +12844,7 @@ class SpecService:
             await self._enforce_spec_checklist_gate(
                 spec,
                 surface="submit_spec_validation",
+                freeze_draft_binding=True,
             )
         except SpecValidationGateNotReady:
             raise

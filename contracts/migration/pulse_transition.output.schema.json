@@ -654,6 +654,7 @@
         },
         "spec_status": {
           "enum": [
+            "draft",
             "review",
             "approved",
             "validated"

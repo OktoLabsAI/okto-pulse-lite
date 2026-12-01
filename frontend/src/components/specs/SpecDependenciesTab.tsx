@@ -30,10 +30,12 @@ import { useOpaqueCursorPager } from '@/hooks/useOpaqueCursorPager';
 import { AuthenticatedFetchError } from '@/lib/authFetch';
 import { useDashboardApi } from '@/services/api';
 import {
-  SPEC_STATUSES,
+  SPEC_WORKFLOW_STATUSES,
   SPEC_STATUS_LABELS,
+  specWorkflowStatus,
   type LookupOption,
   type SpecStatus,
+  type SpecWorkflowStatus,
 } from '@/types';
 import type {
   AddSpecDependencyRequest,
@@ -56,7 +58,7 @@ interface DirectionFilters {
   retrospective: 'all' | 'retrospective' | 'planned';
   activeState: SpecDependencyActiveStateFilter;
   lineage: SpecDependencyLineageFilter;
-  targetStatus: SpecStatus | '';
+  targetStatus: SpecWorkflowStatus | '';
 }
 
 const INITIAL_FILTERS: DirectionFilters = {
@@ -257,22 +259,21 @@ function classifyCursorError(error: unknown) {
 }
 
 function statusTone(status: SpecStatus): string {
-  switch (status) {
+  switch (specWorkflowStatus(status)) {
     case 'done':
       return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300';
     case 'in_progress':
       return 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300';
     case 'cancelled':
       return 'bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300';
-    case 'validated':
-      return 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300';
-    case 'approved':
-      return 'bg-green-100 text-green-700 dark:bg-green-950/50 dark:text-green-300';
-    case 'review':
-      return 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300';
     default:
       return 'bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200';
   }
+}
+
+function relatedStatusFilter(status: SpecWorkflowStatus | ''): SpecStatus[] | undefined {
+  if (!status) return undefined;
+  return status === 'draft' ? ['draft', 'review', 'approved', 'validated'] : [status];
 }
 
 function filterKey(filters: DirectionFilters): string {
@@ -483,7 +484,7 @@ function AddDependencyDialog({
                       <span className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400">
                         <span className="font-mono">{candidate.id}</span>
                         <span className={`rounded-full px-2 py-0.5 font-medium ${statusTone(candidate.status as SpecStatus)}`}>
-                          {SPEC_STATUS_LABELS[candidate.status as SpecStatus] ?? candidate.status}
+                          {SPEC_STATUS_LABELS[specWorkflowStatus(candidate.status as SpecStatus)] ?? candidate.status}
                         </span>
                       </span>
                     </span>
@@ -699,7 +700,7 @@ function DependencyRow({
               {related.title}
             </button>
             <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusTone(related.status)}`}>
-              {SPEC_STATUS_LABELS[related.status]}
+              {SPEC_STATUS_LABELS[specWorkflowStatus(related.status)]}
             </span>
             {related.archived && (
               <span className="inline-flex items-center gap-1 rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-semibold text-gray-700 dark:bg-gray-700 dark:text-gray-200">
@@ -871,9 +872,7 @@ function SpecDependenciesWorkspace({
         : outgoingFilters.retrospective === 'retrospective',
       active_state: outgoingFilters.activeState,
       lineage: outgoingFilters.lineage,
-      related_statuses: outgoingFilters.targetStatus
-        ? [outgoingFilters.targetStatus]
-        : undefined,
+      related_statuses: relatedStatusFilter(outgoingFilters.targetStatus),
       cursor,
       limit: PAGE_LIMIT,
       signal,
@@ -888,9 +887,7 @@ function SpecDependenciesWorkspace({
         : incomingFilters.retrospective === 'retrospective',
       active_state: incomingFilters.activeState,
       lineage: incomingFilters.lineage,
-      related_statuses: incomingFilters.targetStatus
-        ? [incomingFilters.targetStatus]
-        : undefined,
+      related_statuses: relatedStatusFilter(incomingFilters.targetStatus),
       cursor,
       limit: PAGE_LIMIT,
       signal,
@@ -1095,9 +1092,9 @@ function SpecDependenciesWorkspace({
         </label>
         <label className="text-[11px] font-medium text-gray-600 dark:text-gray-300">
           Related Spec status
-          <select value={activeFilters.targetStatus} onChange={(event) => setFilter('targetStatus', event.target.value as SpecStatus | '')} className="mt-1 w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100">
+          <select value={activeFilters.targetStatus} onChange={(event) => setFilter('targetStatus', event.target.value as SpecWorkflowStatus | '')} className="mt-1 w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100">
             <option value="">All statuses</option>
-            {SPEC_STATUSES.map((status) => <option key={status} value={status}>{SPEC_STATUS_LABELS[status]}</option>)}
+            {SPEC_WORKFLOW_STATUSES.map((status) => <option key={status} value={status}>{SPEC_STATUS_LABELS[status]}</option>)}
           </select>
         </label>
       </div>

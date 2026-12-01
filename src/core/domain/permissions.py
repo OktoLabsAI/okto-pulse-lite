@@ -765,6 +765,7 @@ _RETIRED_TRANSITION_PERMISSION_LEAVES: tuple[str, ...] = (
     "refinement.move.in_progress_to_review",
     "refinement.move.review_to_approved",
     "spec.move.any_to_cancelled",
+    "spec.move.draft_to_review",
     "sprint.move.any_to_cancelled",
 )
 _RETIRED_STATE_PERMISSION_LEAVES: tuple[str, ...] = (
@@ -936,7 +937,6 @@ _SPEC_TRANSITION_GRANTS = (
     *transition_permission_flags("refinement"),
     *_transition_subset(
         "spec",
-        ("draft", "review"),
         ("review", "draft"),
         ("review", "approved"),
         ("approved", "review"),
@@ -1274,6 +1274,20 @@ LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionM
 )
 
 
+_LITE_SPEC_DRAFT_TRANSITIONS = ("spec.move.draft_to_in_progress", "spec.move.draft_to_validated")
+LITE_SPEC_DRAFT_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
+    version="LITE-SPEC-DRAFT/v1",
+    leaves=_LITE_SPEC_DRAFT_TRANSITIONS,
+    preset_grants=_explicit_preset_grants(_LITE_SPEC_DRAFT_TRANSITIONS, {
+        "Validator": _LITE_SPEC_DRAFT_TRANSITIONS,
+    }),
+    historical_authorities=(
+        ("spec.move.draft_to_in_progress", "spec.move.validated_to_in_progress"),
+        ("spec.move.draft_to_validated", "spec.move.approved_to_validated"),
+    ),
+)
+
+
 # Ordered oldest-to-newest.  Upgrade and normalization logic depends on this
 # order so that each introduction generation is classified independently.
 PERMISSION_INTRODUCTION_MANIFESTS: tuple[PermissionIntroductionManifest, ...] = (
@@ -1296,6 +1310,7 @@ PERMISSION_INTRODUCTION_MANIFESTS: tuple[PermissionIntroductionManifest, ...] = 
     LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_START_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_DRAFT_PERMISSION_INTRODUCTION_V1,
 )
 
 # Preserve the original generations for documents that still carry retired data.
@@ -1342,6 +1357,7 @@ PERMISSION_INTRODUCTION_MANIFESTS = tuple(
     LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_START_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_DRAFT_PERMISSION_INTRODUCTION_V1,
 ) = PERMISSION_INTRODUCTION_MANIFESTS
 
 
@@ -1767,7 +1783,10 @@ PERMISSION_REGISTRY: dict[str, dict[str, Any]] = {
             "restore": True,
             "delete": True,
         },
-        "move": transition_permission_registry("spec"),
+        "move": {
+            **transition_permission_registry("spec"),
+            "draft_to_review": True,  # Retain as a recognized historical permission leaf.
+        },
         "interact_in": lifecycle_state_permission_registry("spec"),
         "qa": {
             "read": True,

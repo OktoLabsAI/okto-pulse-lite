@@ -17,7 +17,8 @@ SPEC_VALIDATION_PINPOINT_SNAPSHOT_VERSION = (
     "spec-validation-pinpoint-snapshot/v1"
 )
 
-SPEC_VALIDATION_SOURCE_STATES = frozenset({"review", "approved"})
+SPEC_VALIDATION_SOURCE_STATES = frozenset({"draft", "review", "approved"})
+SPEC_PLANNING_STATES = SPEC_VALIDATION_SOURCE_STATES | {"validated"}
 
 
 def require_spec_validation_edition(record: Mapping[str, Any]) -> int:

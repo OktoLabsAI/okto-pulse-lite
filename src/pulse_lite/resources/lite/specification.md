@@ -21,11 +21,11 @@ guide. Architecture diagrams and other project resources are optional.
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
 scenario that exercises it. Use `pulse_next` to find the Task or requirement
-ID that needs a link and inspect the current gates. In `pulse_transition`, use
-`evaluate` to enter review and `start` to begin execution after satisfying the
-Board gates. Verify the Spec is Done with `pulse_next` before reporting it finished.
+ID that needs a link and inspect the current gates. The Spec workflow goes from
+Draft to In Progress to Done. Once the Board gates pass, use `pulse_transition`
+with `action=start`. Verify Done with `pulse_next` before reporting the Spec finished.
 
-When Spec Validation is enabled, submit the technical assessment from Review
+When Spec Validation is enabled, submit the technical assessment from Draft
 with `pulse_transition` using `action: "validate"` and `spec_validation`. Get
 the planning manifest and submission fence from `pulse_next` with
 `target_type: "spec"` and `validation_cycle: {"include_planning": true}`.
@@ -37,8 +37,8 @@ attempts, set `include_previous: true` inside `validation_cycle` and page
 with its `offset` and `limit`. If Requirement Lint is pending,
 use `GET /api/v1/specs/{spec_id}/requirement-lint/preflight` and
 `POST /api/v1/specs/{spec_id}/requirement-lint` first. A successful assessment
-with ready planning moves the Spec to Validated. Use the returned revision for
-`start`. Approved remains available for optional review.
+records validation for the current edition. Refresh `pulse_next` and use its
+transition revision for `start`.
 
 To read decomposition evaluations, use `pulse_read` with `target_type: "spec"`
 and `profile: "evaluations"`. Use `evaluation_id` for one record, or use

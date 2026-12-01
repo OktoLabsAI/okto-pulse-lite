@@ -485,7 +485,9 @@ def transition_starts_spec_execution(
     new_value = str(getattr(new_status, "value", new_status))
     # A Spec in assessment or validated can start. Done can resume in its edition.
     return (
-        old_value in {SpecStatus.REVIEW.value, SpecStatus.VALIDATED.value, SpecStatus.DONE.value}
+        old_value in {
+            SpecStatus.DRAFT.value, SpecStatus.REVIEW.value, SpecStatus.VALIDATED.value, SpecStatus.DONE.value,
+        }
         and new_value == SpecStatus.IN_PROGRESS.value
     )
 

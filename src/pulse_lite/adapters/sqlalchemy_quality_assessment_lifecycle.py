@@ -49,7 +49,6 @@ from core.domain.quality_assessment import (
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
-from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.domain.checklist import (
     ChecklistPhase,
     ChecklistTargetType,
@@ -275,7 +274,7 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
         # is reused by every read/write for that edition.
         if (
             subject.subject_type is AssessmentSubjectType.SPEC
-            and transition.after.status in SPEC_VALIDATION_SOURCE_STATES
+            and transition.after.status in {"review", "approved"}
         ):
             from pulse_lite.adapters.sqlalchemy_checklist import (
                 CommunitySqlAlchemyChecklist,
@@ -292,7 +291,7 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
             )
         if (
             subject.subject_type is AssessmentSubjectType.SPEC
-            and transition.after.status in SPEC_VALIDATION_SOURCE_STATES
+            and transition.after.status in {"review", "approved"}
         ):
             from pulse_lite.adapters.sqlalchemy_quality_assessment import (
                 freeze_requirement_lint_validation_snapshot,

@@ -382,8 +382,8 @@ class TestStateGuard:
             "projection_card_ids": [],
         }
 
-    async def test_draft_status_rejects_submit(self, db_factory):
-        """Spec in 'draft' status must raise ValueError."""
+    async def test_draft_status_allows_validation_without_review(self, db_factory):
+        """A complete Draft Spec can validate directly with its Board's gate."""
         spec_id = str(uuid.uuid4())
         board_id = str(uuid.uuid4())
         async with db_factory() as db:
@@ -414,6 +414,8 @@ class TestStateGuard:
                     business_rules=[],
                     technical_requirements=[],
                     api_contracts=[],
+                    integration_requirements=[],
+                    observability_requirements=[],
                     decisions=[],
                     created_by=USER_ID,
                 )
@@ -421,15 +423,16 @@ class TestStateGuard:
             await _commit(db)
 
             service = SpecService(db)
-            with pytest.raises(ValueError, match="'draft'"):
-                await _submit_spec_validation(
-                    service,
-                    db,
-                    spec_id=spec_id,
-                    reviewer_id=USER_ID,
-                    reviewer_name="Tester",
-                    data=_valid_submit_data(),
-                )
+            result = await _submit_spec_validation(
+                service,
+                db,
+                spec_id=spec_id,
+                reviewer_id=USER_ID,
+                reviewer_name="Tester",
+                data=_valid_submit_data(),
+            )
+            assert result["outcome"] == "success"
+            assert result["spec_status"] == "validated"
 
     async def test_in_progress_status_rejects_submit(self, db_factory):
         """Spec in 'in_progress' status must raise ValueError."""
@@ -1095,39 +1098,10 @@ class TestAppendOnlyHistory:
             )
             assert result2["outcome"] == "success"
 
-            # The new edition freezes its Checklist when it enters Review.
-            await _move_spec(
-                service,
-                db,
-                SPEC_ID,
-                USER_ID,
-                SpecMove(status=SpecStatus.DRAFT),
-            )
-            await _move_spec(
-                service,
-                db,
-                SPEC_ID,
-                USER_ID,
-                SpecMove(status=SpecStatus.REVIEW),
-            )
+            await _move_spec(service, db, SPEC_ID, USER_ID, SpecMove(status=SpecStatus.DRAFT))
             spec = await service.get_spec(SPEC_ID)
-            snapshot_identity = (
-                BOARD_ID, SPEC_ID, spec.edition, "spec", "spec_validation",
-            )
-            review_snapshot = await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity)
-            assert review_snapshot is not None
-            review_digest = review_snapshot.binding_digest
-            await _move_spec(
-                service,
-                db,
-                SPEC_ID,
-                USER_ID,
-                SpecMove(status=SpecStatus.APPROVED),
-            )
-            frozen = await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity)
-            assert frozen is not None
-            assert frozen.spec_edition == spec.edition
-            assert frozen.binding_digest == review_digest
+            snapshot_identity = BOARD_ID, SPEC_ID, spec.edition, "spec", "spec_validation"
+            assert await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity) is None
 
             # Third submission: fails again (reject)
             result3 = await _submit_spec_validation(
@@ -1151,6 +1125,9 @@ class TestAppendOnlyHistory:
                 },
             )
             assert result3["outcome"] == "failed"
+            assert result3["spec_status"] == "draft"
+            frozen = await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity)
+            assert frozen is not None and frozen.spec_edition == spec.edition
 
             # Verify all three records exist
             spec = await service.get_spec(SPEC_ID)
@@ -1247,22 +1224,6 @@ class TestAppendOnlyHistory:
                 SPEC_ID,
                 USER_ID,
                 SpecMove(status=SpecStatus.DRAFT),
-            )
-
-            # Move back through review to approved so we can submit again
-            await _move_spec(
-                service,
-                db,
-                SPEC_ID,
-                USER_ID,
-                SpecMove(status=SpecStatus.REVIEW),
-            )
-            await _move_spec(
-                service,
-                db,
-                SPEC_ID,
-                USER_ID,
-                SpecMove(status=SpecStatus.APPROVED),
             )
 
             # Submit another validation

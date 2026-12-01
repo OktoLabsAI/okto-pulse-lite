@@ -145,7 +145,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert planning["phase"] == "planning"
             assert planning["completion"] == {"state": "pending"}
             assert planning["metrics"]["validation"]["total"] == 1
-            assert {(item["source_ref"]["type"], item["source_ref"]["id"]) for item in planning["pending"]} == {
+            assert {
+                (item["source_ref"]["type"], item["source_ref"]["id"])
+                for item in planning["pending"] if item["kind"] != "transition_blocked"
+            } == {
                 ("technical_requirement", "tr-second"), ("task", "unlinked"), ("functional_requirement", "fr-second"),
             }
             assert planning["next_actions"][:2] == [

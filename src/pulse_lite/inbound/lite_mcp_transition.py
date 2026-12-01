@@ -76,11 +76,11 @@ LITE_TRANSITION_DESTINATIONS = {
         "reopen": {"done": "draft", "cancelled": "draft"},
     },
     "spec": {
-        "evaluate": {"draft": "review", "approved": "review"}, "approve": {"review": "approved"},
+        "evaluate": {"approved": "review"}, "approve": {"review": "approved"},
         "revise": {"review": "draft", "approved": "draft", "validated": "draft",
                    "in_progress": "draft", "done": "draft"},
-        "validate": {"review": "validated", "approved": "validated", "in_progress": "validated"},
-        "start": {"review": "in_progress", "validated": "in_progress"},
+        "validate": {"draft": "validated", "review": "validated", "approved": "validated", "in_progress": "validated"},
+        "start": {"draft": "in_progress", "review": "in_progress", "validated": "in_progress"},
         "complete": {"in_progress": "done"}, "reopen": {"done": "in_progress", "cancelled": "draft"},
     },
     "card": {

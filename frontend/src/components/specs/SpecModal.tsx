@@ -122,7 +122,7 @@ import {
   type PolicyTransitionPreviewLoadState,
 } from '@/components/policy-compliance';
 import { ValidationErrorDisplay } from './ValidationErrorDisplay';
-import { SPEC_STATUSES, SPEC_STATUS_LABELS } from '@/types';
+import { SPEC_STATUSES, SPEC_STATUS_LABELS, SPEC_WORKFLOW_STATUSES, specWorkflowStatus } from '@/types';
 import { MentionInput, type Mentionable } from '@/components/shared/MentionInput';
 import { MarkdownContent } from '@/components/shared/MarkdownContent';
 import { CancellationDetails, CancellationReasonDialog } from '@/components/shared/CancellationReasonDialog';
@@ -2110,7 +2110,10 @@ export function SpecModal({
 
   if (!spec) return null;
 
-  const statusFlowStatuses = nextStatuses.filter((s) => !(s === 'validated' && canSubmitFromSpecStatus(spec.status)));
+  const workflowStatus = specWorkflowStatus(spec.status);
+  const statusFlowStatuses = nextStatuses.filter((status) =>
+    SPEC_WORKFLOW_STATUSES.some(visible => visible === status)
+      && (status !== workflowStatus || status === 'draft' && spec.status !== 'draft'));
   const dependencyReadiness = canReadDependencies
     ? spec.dependency_readiness ?? null
     : null;
@@ -2211,9 +2214,9 @@ export function SpecModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3 min-w-0">
-            <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[spec.status]}`}>
-              {STATUS_ICON[spec.status]}
-              {SPEC_STATUS_LABELS[spec.status]}
+            <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[workflowStatus]}`}>
+              {STATUS_ICON[workflowStatus]}
+              {SPEC_STATUS_LABELS[workflowStatus]}
             </span>
             <h2 id={`spec-${spec.id}-title`} className="text-lg font-semibold text-gray-900 dark:text-white truncate">{spec.title}</h2>
             <SpecEditionLabel

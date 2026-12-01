@@ -50,6 +50,7 @@ from core.domain.checklist import (
     ChecklistTargetType,
     ChecklistWriteBundle,
 )
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.domain.quality_assessment import AssessmentSubjectType
 from core.domain.quality_canonicalization import (
     SEMANTIC_FIELD_MANIFEST_V1,
@@ -577,7 +578,7 @@ class CommunitySqlAlchemyChecklist:
             raise ChecklistSpecVersionConflict("checklist_spec_missing")
         if snapshot.archived:
             raise ChecklistSpecLifecycleConflict("checklist_spec_archived")
-        if snapshot.status not in {"review", "approved"}:
+        if snapshot.status not in SPEC_VALIDATION_SOURCE_STATES:
             raise ChecklistSpecLifecycleConflict(
                 "checklist_spec_validation_admission_required"
             )
@@ -597,7 +598,9 @@ class CommunitySqlAlchemyChecklist:
             )
         if snapshot.input_digest != execution.input_digest:
             raise ChecklistInputDigestConflict("checklist_input_digest_mismatch")
-        binding = await self._require_validation_binding(
+        binding_reader = (self.freeze_validation_binding if snapshot.status == "draft"
+                          else self._require_validation_binding)
+        binding = await binding_reader(
             board_id=execution.board_id,
             spec_id=execution.spec_id,
             spec_edition=execution.spec_edition,
@@ -834,7 +837,7 @@ class CommunitySqlAlchemyChecklist:
             raise ChecklistSpecLifecycleConflict(
                 "checklist_spec_lifecycle_mismatch"
             )
-        if snapshot.status not in {"review", "approved"}:
+        if snapshot.status not in SPEC_VALIDATION_SOURCE_STATES:
             raise ChecklistSpecLifecycleConflict(
                 "checklist_spec_validation_admission_required"
             )
@@ -865,7 +868,9 @@ class CommunitySqlAlchemyChecklist:
         ):
             raise ChecklistTemplateConflict("checklist_template_fence_mismatch")
         await self._ensure_template()
-        binding = await self._require_validation_binding(
+        binding_reader = (self.freeze_validation_binding if snapshot.status == "draft"
+                          else self._require_validation_binding)
+        binding = await binding_reader(
             board_id=receipt.board_id,
             spec_id=receipt.spec_id,
             spec_edition=bundle.expected_spec_edition,
@@ -1089,13 +1094,9 @@ class CommunitySqlAlchemyChecklist:
         )
         if snapshot is None:
             raise ChecklistSpecVersionConflict("checklist_spec_missing")
-        binding = await self._require_validation_binding(
-            board_id=submission.board_id,
-            spec_id=submission.spec_id,
-            spec_edition=snapshot.spec_edition,
-            target_type=ChecklistTargetType.SPEC,
-            phase=ChecklistPhase.SPEC_VALIDATION,
-        )
+        from core.services.checklist import ChecklistService
+
+        binding = await ChecklistService.resolve_edition_binding(subject=snapshot, persistence=self)
         # The mutable head belongs to the live lifecycle edition.  A successful
         # non-Draft -> Draft transition removes it transactionally, so the next
         # edition starts from revision zero while immutable prior receipts stay

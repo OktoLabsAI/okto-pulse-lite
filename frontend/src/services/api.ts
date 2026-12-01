@@ -105,6 +105,7 @@ import type {
   ProjectStructureProjectionResponse,
   ProjectStructureSnapshot,
   SpecSummary,
+  SpecWorkflowStatus,
   SpecValidationCurrentSummary,
   SpecValidationList,
   SpecValidationSubmitPayload,
@@ -1382,13 +1383,14 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
 
     async listSpecsPage(
       boardId: string,
-      options: PageWindow & { status?: string; search?: string; includeArchived?: boolean },
+      options: PageWindow & { status?: string; workflowStatus?: SpecWorkflowStatus; search?: string; includeArchived?: boolean },
     ): Promise<PageEnvelope<SpecSummary>> {
       const params = new URLSearchParams({
         offset: String(options.offset),
         limit: String(options.limit),
       });
       if (options.status) params.set('status', options.status);
+      if (options.workflowStatus) params.set('workflow_status', options.workflowStatus);
       if (options.search?.trim()) params.set('search', options.search.trim());
       if (options.includeArchived) params.set('include_archived', 'true');
       return apiClient.fetchJson<PageEnvelope<SpecSummary>>(

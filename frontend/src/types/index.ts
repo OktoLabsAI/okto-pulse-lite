@@ -432,6 +432,21 @@ export const SPEC_STATUS_LABELS: Record<SpecStatus, string> = {
   cancelled: 'Cancelled',
 };
 
+export type SpecWorkflowStatus = 'draft' | 'in_progress' | 'done' | 'cancelled';
+
+export const SPEC_WORKFLOW_STATUSES: readonly SpecWorkflowStatus[] = ['draft', 'in_progress', 'done', 'cancelled'];
+
+export function specWorkflowStatus(status: SpecStatus): SpecWorkflowStatus {
+  switch (status) {
+    case 'review':
+    case 'approved':
+    case 'validated':
+      return 'draft';
+    default:
+      return status;
+  }
+}
+
 // Card summary for spec context
 export interface CardSummaryForSpec {
   id: string;
@@ -3458,7 +3473,7 @@ export interface SpecValidationSubmitResponse {
   validation_id: string;
   validation_edition: number;
   is_current: boolean;
-  spec_status: 'review' | 'approved' | 'validated';
+  spec_status: 'draft' | 'review' | 'approved' | 'validated';
   outcome: 'success' | 'failed';
   planning_result: 'ready' | 'blocked';
   decomposition_ids: string[];
