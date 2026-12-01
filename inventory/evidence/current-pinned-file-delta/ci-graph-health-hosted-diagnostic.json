@@ -1,0 +1,160 @@
+{
+  "scope": "The retained positive cognitive closeout case, isolated and in its exact CI batch.",
+  "published_candidate": "e1444ec83f126e50f2a5893b002619bf55de16f3",
+  "diagnostic_source": "5bc735213793eab75909cddf46a75353052dcadb",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "runner": "Ubuntu 24.04",
+  "locked_grafx": "0.0.8",
+  "pytest": "9.1.1",
+  "hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46644225644/job/142631076660",
+  "hosted_log_sha256": "d48fb5f44820b463a3c41116b4ac947aaf9488a5991e916eb0999740c711f94c",
+  "hosted_batch_outcomes": {
+    "passed": 197,
+    "failed": 1
+  },
+  "hosted_experiments": {
+    "lite-isolated": {
+      "observations": [
+        {
+          "stage": "materialization",
+          "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+          "available": false,
+          "reason": "materialization_evidence_provider_unavailable",
+          "configured": false
+        },
+        {
+          "stage": "health",
+          "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+          "elapsed_seconds": 0.4308,
+          "graph_state": "recovery_needed",
+          "discovery_state": "at_risk",
+          "overall_state": "recovery_needed",
+          "metric_status": "unavailable",
+          "classification_reason": "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity",
+          "classification_reasons": [
+            "graph:wal_or_commit_errors.present",
+            "discovery:metric.unavailable",
+            "materialization_evidence_provider_unavailable",
+            "graph_metrics_observation_incomplete",
+            "health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+          ],
+          "probe_reason_codes": {
+            "board_graph": "materialization_evidence_provider_unavailable",
+            "board_census": "materialization_evidence_provider_unavailable",
+            "global_discovery": "materialization_evidence_provider_unavailable"
+          },
+          "total_nodes": null
+        }
+      ],
+      "pytest_exit": 1
+    },
+    "tagged-isolated": {
+      "observations": [
+        {
+          "stage": "materialization",
+          "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+          "available": false,
+          "reason": "materialization_evidence_provider_unavailable",
+          "configured": false
+        },
+        {
+          "stage": "health",
+          "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+          "elapsed_seconds": 0.4082,
+          "graph_state": "recovery_needed",
+          "discovery_state": "at_risk",
+          "overall_state": "recovery_needed",
+          "metric_status": "unavailable",
+          "classification_reason": "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity",
+          "classification_reasons": [
+            "graph:wal_or_commit_errors.present",
+            "discovery:metric.unavailable",
+            "materialization_evidence_provider_unavailable",
+            "graph_metrics_observation_incomplete",
+            "health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+          ],
+          "probe_reason_codes": {
+            "board_graph": "materialization_evidence_provider_unavailable",
+            "board_census": "materialization_evidence_provider_unavailable",
+            "global_discovery": "materialization_evidence_provider_unavailable"
+          },
+          "total_nodes": null
+        }
+      ],
+      "pytest_exit": 1
+    },
+    "lite-ci-order": {
+      "observations": [
+        {
+          "stage": "materialization",
+          "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+          "available": false,
+          "reason": "materialization_evidence_provider_unavailable",
+          "configured": false
+        },
+        {
+          "stage": "health",
+          "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+          "elapsed_seconds": 0.3021,
+          "graph_state": "recovery_needed",
+          "discovery_state": "at_risk",
+          "overall_state": "recovery_needed",
+          "metric_status": "unavailable",
+          "classification_reason": "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity",
+          "classification_reasons": [
+            "graph:wal_or_commit_errors.present",
+            "discovery:metric.unavailable",
+            "materialization_evidence_provider_unavailable",
+            "graph_metrics_observation_incomplete",
+            "health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+          ],
+          "probe_reason_codes": {
+            "board_graph": "materialization_evidence_provider_unavailable",
+            "board_census": "materialization_evidence_provider_unavailable",
+            "global_discovery": "materialization_evidence_provider_unavailable"
+          },
+          "total_nodes": null
+        }
+      ],
+      "pytest_exit": 1
+    }
+  },
+  "matching_hosted_gate_payloads": true,
+  "local_linux_control": {
+    "passed": 1,
+    "observations": [
+      {
+        "stage": "materialization",
+        "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+        "available": false,
+        "reason": "materialization_evidence_provider_unavailable",
+        "configured": false
+      },
+      {
+        "stage": "health",
+        "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+        "elapsed_seconds": 2.0499,
+        "graph_state": "at_risk",
+        "discovery_state": "at_risk",
+        "overall_state": "at_risk",
+        "metric_status": "unavailable",
+        "classification_reason": "graph:metric.unavailable;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity",
+        "classification_reasons": [
+          "graph:metric.unavailable",
+          "discovery:metric.unavailable",
+          "materialization_evidence_provider_unavailable",
+          "graph_metrics_observation_incomplete",
+          "health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+        ],
+        "probe_reason_codes": {
+          "board_graph": "materialization_evidence_provider_unavailable",
+          "board_census": "materialization_evidence_provider_unavailable",
+          "global_discovery": "materialization_evidence_provider_unavailable"
+        },
+        "total_nodes": null
+      }
+    ]
+  },
+  "interpretation": "Graph Health classified the failure identically in the exact tagged and Lite sources. The classification is a reported signal. The replay does not identify the lower-level cause of the signal."
+}

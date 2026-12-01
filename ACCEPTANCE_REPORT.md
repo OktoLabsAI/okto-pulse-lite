@@ -70,9 +70,14 @@ Three of the hosted graph cases passed in isolated Linux runs on both
 Lite and the pinned 0.4.3 sources. Both editions reported `at_risk` with
 unavailable metrics. An additional Lite run on the Windows-mounted drive
 passed the test bodies and hit a probe teardown timeout. The ordered
-198-case hosted batch also passed in the local Linux environment. The
-hosted graph failure remains unreproduced.
-[Paired Linux graph probe](inventory/evidence/current-pinned-file-delta/ci-graph-health-linux-probe.json).
+198-case hosted batch also passed in the local Linux environment.
+On the Ubuntu 24.04 runner, the isolated positive cognitive closeout
+case failed on the pinned sources and Lite. Each edition returned
+`recovery_needed` with `graph:wal_or_commit_errors.present`. The ordered
+Lite replay returned the same state, with 197 other cases passing.
+The recorded classification identifies the gate signal.
+[Paired Linux graph probe](inventory/evidence/current-pinned-file-delta/ci-graph-health-linux-probe.json) ·
+[Hosted paired results](inventory/evidence/current-pinned-file-delta/ci-graph-health-hosted-diagnostic.json).
 
 Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
 replay verified the SHA of the retained Community 0.4.2 wheel and used
