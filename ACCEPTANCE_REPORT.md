@@ -24,8 +24,15 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 802 files to strict or scoped source
-reviews. The broader review remains open for 18 files.
+approved matrix. It links 815 files to strict or scoped source
+reviews. Five files remain open.
+
+The latest review matched 13 application and MCP files to their
+tagged and packaged versions. Eight focused replays on D: passed
+287 cases. The native startup budget check passed in an isolated
+retry with the lock-pinned tokenizer and its cache on D:.
+[Retained operation evidence](inventory/r5-retained-operation-file-deltas.json).
+
 Both Python CI suites now check out the Grafx source pinned by the
 baseline at v0.0.8. The measurement driver failed with the source
 checkout absent and passed with the pinned checkout. The current

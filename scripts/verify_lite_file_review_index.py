@@ -37,6 +37,7 @@ RETAINED_TRANSPORTS = "inventory/r5-retained-transport-file-deltas.json"
 BROWSER_FILE_SCOPE = "inventory/r5-browser-file-deltas.json"
 INSTALLED_OPERATIONS = "inventory/r5-installed-operations-file-deltas.json"
 RETAINED_UI_RUNTIME = "inventory/r5-retained-ui-runtime-file-deltas.json"
+RETAINED_OPERATIONS = "inventory/r5-retained-operation-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -66,6 +67,7 @@ FILE_REPORTS = (
     BROWSER_FILE_SCOPE,
     INSTALLED_OPERATIONS,
     RETAINED_UI_RUNTIME,
+    RETAINED_OPERATIONS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -438,7 +440,7 @@ def build_file_review_index(root: Path, matrix):
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
                         CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS,
                         KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE, RETAINED_TRANSPORTS, BROWSER_FILE_SCOPE,
-                        INSTALLED_OPERATIONS, RETAINED_UI_RUNTIME}:
+                        INSTALLED_OPERATIONS, RETAINED_UI_RUNTIME, RETAINED_OPERATIONS}:
             verify_packaged_file_review(root, reviewed, deltas,
                                         frontend_runtime=relative in {FRONTEND_RUNTIME, RETAINED_UI_RUNTIME},
                                         browser_tests=relative == BROWSER_FILE_SCOPE)
@@ -451,7 +453,7 @@ def build_file_review_index(root: Path, matrix):
         if relative == RETAINED_UI_RUNTIME:
             verify_replay_checkout(reviewed)
         if relative in {RESOURCE_LINEAGE, DELIVERY_CURRENTNESS, KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE,
-                        RETAINED_TRANSPORTS}:
+                        RETAINED_TRANSPORTS, RETAINED_OPERATIONS}:
             verify_community_pytest_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)

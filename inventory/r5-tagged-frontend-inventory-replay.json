@@ -44,7 +44,7 @@
     }
   },
   "source_hashes": {
-    ".github/workflows/ci.yml": "e965730883a671a5ce9b1e5ca900e9ea8143920055554bc59464fbb52063a417",
+    ".github/workflows/ci.yml": "5f2fef098c3916965a68d0f0f9a52f9a1b792bb18e6029288d6c05373e7b8d69",
     "scripts/lite_baseline_ui.mjs": "6090e14ec8ce4e071893d1008b71696058703fb19cece8b9e158342ec804bbc5",
     "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
     "scripts/verify_lite_frontend_inventory.py": "661ba50ccaf8a73fd070934a1e3689da3be4393cbf1863753c2fbe14f9cdbc5c"
