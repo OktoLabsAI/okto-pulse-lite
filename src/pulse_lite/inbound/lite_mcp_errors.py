@@ -34,7 +34,7 @@ _SPEC_GATE_REMEDIATION = {
 
 AMBIGUITY_ASSESSMENT_GUIDANCE = (
     "Review the current artifact and Q&A, then call pulse_transition with action=record_ambiguity, "
-    "ambiguity_assessment and the current pulse_next transition_revision. "
+    "ambiguity_assessment and the current pulse_next transition_revision. Include scope with Domains and Dependencies for an Ideation. "
     "Resolve open questions and reassess if the score exceeds the Board threshold."
 )
 _AMBIGUITY_ASSESSMENT_REASONS = {"ambiguity_assessment_missing", "ambiguity_assessment_stale"}

@@ -92,7 +92,7 @@ const baseRefinement: Refinement = {
   decisions: ['decision'],
   screen_mockups: [],
   architecture_designs: [],
-  status: 'review',
+  status: 'evaluating',
   version: 3,
   assignee_id: null,
   created_by: 'agent-1',
@@ -108,7 +108,7 @@ const transitionsResponse = (allowed: string[]) => ({
   board_id: 'board-1',
   entity_type: 'refinement',
   entity_id: 'refinement-1',
-  current_status: 'review',
+  current_status: 'evaluating',
   source: 'core_sdlc_registry_v1',
   allowed_transitions: allowed.map((to_status) => ({
     to_status,
@@ -140,7 +140,7 @@ describe('RefinementModal cancellation flow (ITEM 17)', () => {
     mockCommonApis();
     apiMock.getRefinement.mockResolvedValue(baseRefinement);
     apiMock.getAllowedTransitions.mockResolvedValue(
-      transitionsResponse(['approved', 'draft', 'cancelled']),
+      transitionsResponse(['done', 'draft', 'cancelled']),
     );
   });
 
@@ -209,7 +209,7 @@ describe('RefinementModal cancellation flow (ITEM 17)', () => {
   });
 
   it('hides cancellation details when the item is not cancelled (reopen)', async () => {
-    apiMock.getRefinement.mockResolvedValue(baseRefinement); // status: review
+    apiMock.getRefinement.mockResolvedValue(baseRefinement); // status: evaluating
     render(
       <RefinementModal refinementId="refinement-1" boardId="board-1" onClose={vi.fn()} onChanged={vi.fn()} />,
     );

@@ -191,7 +191,7 @@ const baseRefinement: Refinement = {
   decisions: ['decision'],
   screen_mockups: [],
   architecture_designs: [],
-  status: 'review',
+  status: 'evaluating',
   version: 3,
   assignee_id: null,
   created_by: 'agent-1',
@@ -217,10 +217,10 @@ describe('RefinementModal handleMove error surfacing (AC1)', () => {
       board_id: 'board-1',
       entity_type: 'refinement',
       entity_id: 'refinement-1',
-      current_status: 'review',
+      current_status: 'evaluating',
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [
-        { to_status: 'approved', label: 'Approved', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
+        { to_status: 'done', label: 'Done', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
         { to_status: 'draft', label: 'Draft', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
         { to_status: 'cancelled', label: 'Cancelled', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
       ],
@@ -294,7 +294,7 @@ describe('RefinementModal handleMove error surfacing (AC1)', () => {
   });
 
   it('shows backend detail string (not fallback) when moveRefinement rejects', async () => {
-    const backendDetail = 'Refinement must have at least one in_scope item before moving to review.';
+    const backendDetail = 'Refinement must have at least one in_scope item before moving to Evaluate.';
     apiMock.moveRefinement.mockRejectedValue(new Error(backendDetail));
 
     render(
@@ -304,9 +304,7 @@ describe('RefinementModal handleMove error surfacing (AC1)', () => {
     // Wait for modal to load
     await screen.findByText('My Refinement');
 
-    // Click one of the "Move to:" buttons (baseRefinement is in 'review',
-    // so next statuses are Approved / Draft / Cancelled)
-    fireEvent.click(screen.getByText('Approved'));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 
     await waitFor(() => {
       expect((toast as any).error).toHaveBeenCalledWith(backendDetail);
@@ -438,10 +436,10 @@ describe('RefinementModal report export', () => {
       board_id: 'board-1',
       entity_type: 'refinement',
       entity_id: 'refinement-1',
-      current_status: 'review',
+      current_status: 'evaluating',
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [
-        { to_status: 'approved', label: 'Approved', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
+        { to_status: 'done', label: 'Done', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
         { to_status: 'draft', label: 'Draft', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
         { to_status: 'cancelled', label: 'Cancelled', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
       ],
@@ -486,7 +484,7 @@ describe('RefinementModal report export', () => {
       board_id: 'board-1',
       entity_type: 'refinement',
       entity_id: 'refinement-1',
-      current_status: 'review',
+      current_status: 'evaluating',
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [
         { to_status: 'draft', label: 'Draft', gate: 'none', blocked_reason: null, blocked_facts: null, preconditions: [], capabilities: [], effects: [], reason_codes: [], policy_compliance: false, policy_compliance_decision: null },
@@ -523,7 +521,7 @@ describe('RefinementModal Knowledge tab markdown rendering', () => {
       board_id: 'board-1',
       entity_type: 'refinement',
       entity_id: 'refinement-1',
-      current_status: 'review',
+      current_status: 'evaluating',
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [],
     });

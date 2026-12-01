@@ -471,14 +471,15 @@ export const COMPLEXITY_LABELS: Record<IdeationComplexity, string> = {
 };
 
 // Refinement Status
-export type RefinementStatus = 'draft' | 'review' | 'approved' | 'done' | 'cancelled';
+export type RefinementStatus = 'draft' | 'evaluating' | 'review' | 'approved' | 'done' | 'cancelled';
 
-export const REFINEMENT_STATUSES: RefinementStatus[] = ['draft', 'review', 'approved', 'done', 'cancelled'];
+export const REFINEMENT_STATUSES: RefinementStatus[] = ['draft', 'evaluating', 'done', 'cancelled'];
 
 export const REFINEMENT_STATUS_LABELS: Record<RefinementStatus, string> = {
   draft: 'Draft',
-  review: 'Review',
-  approved: 'Approved',
+  evaluating: 'Evaluate',
+  review: 'Evaluate',
+  approved: 'Evaluate',
   done: 'Done',
   cancelled: 'Cancelled',
 };
@@ -716,12 +717,21 @@ export interface QualityProposedQuestionInput {
   finding_keys: string[];
 }
 
+export interface IdeationEvaluationScope {
+  domains: number;
+  domains_justification: string;
+  dependencies: number;
+  dependencies_justification: string;
+}
+
 export interface RecordAmbiguityAssessmentRequest {
   idempotency_key: string;
   expected_subject_version: number;
   expected_subject_edition: number;
   expected_head_revision: number;
   score: number;
+  summary?: string;
+  scope?: IdeationEvaluationScope;
   findings: QualityFindingInput[];
   proposed_questions: QualityProposedQuestionInput[];
 }
@@ -2268,7 +2278,12 @@ export interface Ideation {
   description: string | null;
   problem_statement: string | null;
   proposed_approach: string | null;
-  scope_assessment: { domains: number; ambiguity: number; dependencies: number } | null;
+  scope_assessment: (Pick<IdeationEvaluationScope, "domains" | "dependencies"> & {
+    ambiguity: number;
+    domains_justification?: string;
+    dependencies_justification?: string;
+    ambiguity_justification?: string;
+  }) | null;
   complexity: IdeationComplexity | null;
   screen_mockups: ScreenMockup[] | null;
   architecture_designs?: ArchitectureDesignSummary[];

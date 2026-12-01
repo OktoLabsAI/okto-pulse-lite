@@ -16,7 +16,7 @@ from core.mcp import server as native_mcp
 from core.ports.quality_assessment import register_quality_assessment_preflight_reader
 from pulse_lite.adapters.mcp_auth import CommunityMcpAuthenticator
 from pulse_lite.adapters.sqlalchemy_models import (
-    Agent, AgentBoard, Board, Ideation, IdeationQAItem, QualityAssessmentReceiptRow,
+    Agent, AgentBoard, Board, Ideation, IdeationQAItem, QualityAssessmentReceiptRow, QualityFindingRow,
     QualityProposedQuestionRow, Refinement, RefinementQAItem, Spec,
 )
 from pulse_lite.adapters.sqlalchemy_quality_assessment import CommunitySqlAlchemyQualityAssessmentPreflightReader
@@ -162,7 +162,13 @@ async def test_lite_agent_records_current_ideation_ambiguity_and_completes(valid
     assert early.isError and early.structuredContent["error"]["details"]["reason"] == "ambiguity_assessment_missing"
     assert "action=record_ambiguity" in early.structuredContent["error"]["message"]
 
-    data = {"ambiguity_assessment": {"score": 0, "summary": "The answer sets a 2 second retry delay."}}
+    data = {"ambiguity_assessment": {
+        "score": 0, "summary": "The answer sets a 2 second retry delay.",
+        "scope": {
+            "domains": 1, "domains_justification": "The consumer owns retry behavior.",
+            "dependencies": 2, "dependencies_justification": "Uses the queue and a timer.",
+        },
+    }}
     recorded = await transition("record_ambiguity", pending["transition_revision"], "submitted", **data)
     assert not recorded.isError, recorded.content
     assert recorded.structuredContent["state"] == "evaluating"
@@ -187,6 +193,73 @@ async def test_lite_agent_records_current_ideation_ambiguity_and_completes(valid
         ))).all()
         assert [item.id for item in assessments] == [receipt["result_id"]]
         assert assessments[0].created_by == actor.actor_id
+        ideation = await db.get(Ideation, subject_id)
+        assert ideation.scope_assessment["domains"] == 1
+        assert ideation.scope_assessment["dependencies"] == 2
+        assert ideation.scope_assessment["ambiguity"] == assessments[0].score == 0
+        assert ideation.complexity.value == "medium"
+
+
+
+@pytest.mark.asyncio
+async def test_single_ideation_evaluation_keeps_findings_when_the_gate_is_optional(validation_transports):
+    mcp, rest, actor, sessions, _ = validation_transports
+    subject_id = "single-ideation"
+    async with sessions.begin() as db:
+        db.info["realm_scope"] = RealmScope.local()
+        board = await db.get(Board, "work")
+        board.settings = {**board.settings, "require_ideation_ambiguity_gate": False, "max_ideation_ambiguity": 3}
+        db.add(Ideation(
+            id=subject_id, board_id="work", title="Define conflict handling", created_by=actor.actor_id,
+            status=IdeationStatus.EVALUATING, edition=2, version=3,
+        ))
+    data = {
+        "assessment_kind": "ambiguity", "idempotency_key": "unified-ideation",
+        "expected_subject_version": 3, "expected_subject_edition": 2, "expected_head_revision": 0,
+        "assessment": {
+            "score": 4, "summary": "Conflict handling is unresolved.",
+            "scope": {
+                "domains": 2, "domains_justification": "Clients and the account service.",
+                "dependencies": 1, "dependencies_justification": "Uses one existing dependency.",
+            },
+            "findings": [{
+                "finding_key": "conflict-behavior", "category_code": "functional_scope_behavior",
+                "severity": "high", "confidence": 0.9, "deterministic": False,
+                "title": "Define conflict handling", "detail": "Specify how conflicting changes are presented.",
+                "anchor": {"anchor_type": "whole_artifact"},
+            }],
+        },
+    }
+    path = f"/api/v1/ideations/{subject_id}/quality-assessments"
+    saved = await rest.post(path, json=data)
+    assert saved.status_code == 201, saved.text
+    replayed = await rest.post(path, json=data)
+    assert replayed.status_code == 201 and replayed.json() == saved.json()
+    scope = {**data["assessment"]["scope"], "domains": 3}
+    changed = await rest.post(path, json={**data, "assessment": {**data["assessment"], "scope": scope}})
+    assert changed.status_code == 409, changed.text
+
+    async def gate():
+        reply = await mcp.call_tool_mcp("pulse_next", {
+            "board_id": "work", "target_type": "ideation", "target_id": subject_id,
+        })
+        assert not reply.isError, reply.content
+        return next(item for item in reply.structuredContent["gates"] if item["id"] == "ideation.done.ambiguity")
+
+    assert (await gate())["result"] == "skipped"
+    async with sessions.begin() as db:
+        db.info["realm_scope"] = RealmScope.local()
+        ideation = await db.get(Ideation, subject_id)
+        expected = {**data["assessment"]["scope"], "ambiguity": 4, "ambiguity_justification": data["assessment"]["summary"]}
+        assert ideation.scope_assessment == expected
+        receipt_id = saved.json()["result_id"]
+        receipt = await db.get(QualityAssessmentReceiptRow, receipt_id)
+        assert receipt.score == ideation.scope_assessment["ambiguity"]
+        finding, = (await db.scalars(select(QualityFindingRow).where(QualityFindingRow.receipt_id == receipt_id))).all()
+        assert finding.title == "Define conflict handling"
+        board = await db.get(Board, "work")
+        board.settings = {**board.settings, "require_ideation_ambiguity_gate": True}
+    assert (await gate())["configuration"]["reason_code"] == "ambiguity_score_exceeds_threshold"
 
 
 @pytest.mark.asyncio

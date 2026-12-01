@@ -53,7 +53,7 @@ def pending_qa_projection(
         "next_action": (
             "Reopen the source as a new edition and answer its pending questions before deriving. Historical snapshots remain unchanged."
             if historical
-            else "Answer the pending questions in Draft or Review before approval, finalization or derivation."
+            else "Answer the pending questions before finalization or derivation."
             if total
             else None
         ),
@@ -97,8 +97,8 @@ class PendingQuestionsError(ValueError):
 def require_planning_qa_answer(subject: Any, *, subject_type: str) -> None:
     status = _value(subject, "status")
     if (
-        subject_type in {"ideation", "refinement"}
-        and getattr(status, "value", status) == "review"
+        (subject_type in {"ideation", "refinement"} and getattr(status, "value", status) == "review")
+        or (subject_type == "refinement" and getattr(status, "value", status) == "evaluating")
     ):
         return
     require_draft_mutation(subject, subject_type=subject_type)

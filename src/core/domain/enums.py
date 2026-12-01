@@ -53,6 +53,7 @@ class RefinementStatus(str, PyEnum):
     """Refinement lifecycle status."""
 
     DRAFT = "draft"
+    EVALUATING = "evaluating"
     REVIEW = "review"
     APPROVED = "approved"
     DONE = "done"

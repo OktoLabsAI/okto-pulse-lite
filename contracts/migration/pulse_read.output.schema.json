@@ -15399,6 +15399,7 @@
       "type": "string",
       "enum": [
         "draft",
+        "evaluating",
         "review",
         "approved",
         "done",

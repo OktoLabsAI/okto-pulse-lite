@@ -389,7 +389,8 @@ class EvaluateComplexityUseCase:
     Commits and re-fetches."""
 
     async def execute(
-        self, command: EvaluateComplexityCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: EvaluateComplexityCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> EvaluateComplexityResult:
         from core.services.persistence_mutation import (
             mark_mutable_field_modified,
@@ -418,8 +419,10 @@ class EvaluateComplexityUseCase:
         )
         if not ideation:
             raise EntityNotFoundError("ideation", command.ideation_id)
-        await commit(uow)
-        return EvaluateComplexityResult(await service.get_ideation(command.ideation_id))
+        if commit_changes:
+            await commit(uow)
+            ideation = await service.get_ideation(command.ideation_id)
+        return EvaluateComplexityResult(ideation)
 
 
 # --- derive spec ------------------------------------------------------------

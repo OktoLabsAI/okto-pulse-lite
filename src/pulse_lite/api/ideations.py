@@ -1,6 +1,14 @@
 """Ideation API endpoints."""
 
+from uuid import uuid4
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from core.application.use_cases.ideations_crud import _require_accessible_ideation
+from core.application.use_cases.quality_assessment import RecordAmbiguityAssessmentCommand
+from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
+from core.models.quality_assessment import QualityFindingInput
+from pulse_lite.api.quality_assessments import _quality_http_error
+from pulse_lite.inbound.ideation_evaluation import record_ideation_evaluation
 from core.application.artifact_propagation import ArtifactResourceSelectionError
 from core.domain.pending_qa import PendingQuestionsError
 from core.services.architecture import ArchitectureDesignSelectionError
@@ -90,7 +98,7 @@ from core.application.use_cases import (
     UpdateIdeationUseCase,
 )
 from core.application.ideation_scope import (
-    IdeationScopeValidationError,
+    IdeationScopeValidationError, coerce_scope_score,
 )
 from core.application.use_cases.base import CommandValidationError
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
@@ -475,14 +483,36 @@ async def evaluate_complexity(
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
-    """Evaluate ideation complexity. Accepts scores + justifications in body."""
+    """Accept the legacy scope payload and use the governed ambiguity score."""
     body = await request.json()
+    actor = RESTAdapterContract.actor(user_id)
     try:
-        result = await EvaluateComplexityUseCase().execute(
-            EvaluateComplexityCommand(ideation_id, body),
-            actor=RESTAdapterContract.actor(user_id),
-            uow=uow,
+        if "ambiguity" not in body:
+            result = await EvaluateComplexityUseCase().execute(
+                EvaluateComplexityCommand(ideation_id, body), actor=actor, uow=uow,
+            )
+            return result.ideation
+        await uow.begin_write()
+        ideation = await _require_accessible_ideation(uow, ideation_id, actor, write=True)
+        actor = RESTAdapterContract.actor(user_id, board_id=ideation.board_id)
+        score = coerce_scope_score("ambiguity", body["ambiguity"])
+        current = await uow.services.quality_assessments.get_current(
+            board_id=ideation.board_id, subject_type=AssessmentSubjectType.IDEATION, subject_id=ideation_id,
+            assessment_kind=AssessmentKind.AMBIGUITY, subject_edition=ideation.edition,
         )
+        await record_ideation_evaluation(
+            RecordAmbiguityAssessmentCommand(
+                board_id=ideation.board_id, subject_type=AssessmentSubjectType.IDEATION, subject_id=ideation_id,
+                idempotency_key=str(uuid4()), expected_subject_version=ideation.version,
+                expected_subject_edition=ideation.edition,
+                expected_head_revision=current[1].revision if current else 0,
+                score=score, summary=body.get("ambiguity_justification") or "Ambiguity score recorded.",
+                findings=tuple(QualityFindingInput.model_validate(item).to_domain() for item in body.get("findings", ())),
+            ),
+            body, actor=actor, uow=uow,
+        )
+        await uow.commit()
+        return await uow.services.ideations.get_ideation(ideation_id)
     except EntityNotFoundError:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Ideation not found"
@@ -492,7 +522,8 @@ async def evaluate_complexity(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=exc.to_error_dict(),
         ) from exc
-    return result.ideation
+    except Exception as exc:
+        raise _quality_http_error(exc) from exc
 
 
 @router.post("/ideations/{ideation_id}/derive-spec", response_model=DeriveSpecResponse)

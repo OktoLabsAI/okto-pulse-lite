@@ -26,6 +26,9 @@ from pulse_lite.api.validation_observability import (
     observe_external_validation_write,
 )
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from pulse_lite.inbound.ideation_evaluation import IdeationEvaluationScope, record_ideation_evaluation
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from core.domain.delivery_inventory import delivery_digest
 from core.inbound.quality_assessment_error import (
     project_quality_assessment_error,
 )
@@ -100,6 +103,7 @@ class AmbiguityAssessmentInput(BaseModel):
 
     score: float = Field(ge=0, le=5)
     summary: str = Field(min_length=1)
+    scope: IdeationEvaluationScope | None = None
     findings: list[QualityFindingInput] = Field(default_factory=list)
     proposed_questions: list[QualityProposedQuestionInput] = Field(
         default_factory=list,
@@ -129,6 +133,7 @@ class RecordAmbiguityAssessmentRequest(BaseModel):
         normalized = dict(value)
         normalized["assessment"] = {
             "score": normalized.pop("score"),
+            "scope": normalized.pop("scope", None),
             "summary": normalized.pop(
                 "summary", "Ambiguity assessment recorded."
             ),
@@ -514,30 +519,53 @@ async def _record_ambiguity(
             assessment_kind="ambiguity",
             subject_type=subject_type.value,
         ):
-            result = await RecordAmbiguityAssessmentUseCase(
-                preflight_reader=reader,
-                uow_factory=get_unit_of_work_factory(request),
-            ).execute(
-                RecordAmbiguityAssessmentCommand(
-                    board_id=board_id,
-                    subject_type=subject_type,
-                    subject_id=subject_id,
-                    idempotency_key=data.idempotency_key,
-                    expected_subject_version=data.expected_subject_version,
-                    expected_subject_edition=data.expected_subject_edition,
-                    expected_head_revision=data.expected_head_revision,
-                    score=data.assessment.score,
-                    summary=data.assessment.summary,
-                    findings=tuple(
-                        item.to_domain() for item in data.assessment.findings
-                    ),
-                    proposed_questions=tuple(
-                        item.to_domain()
-                        for item in data.assessment.proposed_questions
-                    ),
-                ),
-                actor=actor,
+            command = RecordAmbiguityAssessmentCommand(
+                board_id=board_id,
+                subject_type=subject_type,
+                subject_id=subject_id,
+                idempotency_key=data.idempotency_key,
+                expected_subject_version=data.expected_subject_version,
+                expected_subject_edition=data.expected_subject_edition,
+                expected_head_revision=data.expected_head_revision,
+                score=data.assessment.score,
+                summary=data.assessment.summary,
+                findings=tuple(item.to_domain() for item in data.assessment.findings),
+                proposed_questions=tuple(item.to_domain() for item in data.assessment.proposed_questions),
             )
+            factory = get_unit_of_work_factory(request)
+            if subject_type is AssessmentSubjectType.IDEATION:
+                async with factory(realm_scope=actor.require_realm_scope(), actor=actor) as uow:
+                    await uow.begin_write()
+                    scope = data.assessment.scope
+                    if scope is None:
+                        result = await record_ideation_evaluation(command, {}, actor=actor, uow=uow)
+                    else:
+                        receipt_key = dict(
+                            actor=actor, board_id=board_id, operation="ideation_evaluation",
+                            request_id=data.idempotency_key,
+                            request_digest=delivery_digest([subject_id, data.model_dump(mode="json")]),
+                        )
+                        replay = await uow.lite_progress.recall(**receipt_key)
+                        if replay is not None:
+                            # Native preflight rechecks current authority on exact retries.
+                            await record_ideation_evaluation(command, scope.model_dump(), actor=actor, uow=uow)
+                            return RecordAmbiguityAssessmentResponse.model_validate(replay)
+                        result = await record_ideation_evaluation(
+                            command, scope.model_dump(), actor=actor, uow=uow, expect_new=True,
+                        )
+                        response = RecordAmbiguityAssessmentResponse(
+                            result_id=result.receipt_id, subject_edition=result.subject_edition, status="accepted",
+                        )
+                        uow.lite_progress.remember(**receipt_key, response=response.model_dump(mode="json"))
+                    await uow.commit()
+            else:
+                if data.assessment.scope is not None:
+                    raise QualityAssessmentValidationError("ideation_evaluation_scope_unsupported")
+                result = await RecordAmbiguityAssessmentUseCase(
+                    preflight_reader=reader, uow_factory=factory,
+                ).execute(command, actor=actor)
+    except LiteMutationConflict as exc:
+        raise _quality_http_error(AssessmentIdempotencyConflict("assessment_idempotency_conflict")) from exc
     except Exception as exc:
         raise _quality_http_error(exc) from exc
     return RecordAmbiguityAssessmentResponse(

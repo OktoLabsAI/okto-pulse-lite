@@ -234,7 +234,7 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
             {
                 "draft": [
                     _edge(
-                        "review",
+                        "evaluating",
                         gate="refinement_scope",
                         preconditions=("in_scope_present",),
                         reason_codes=(
@@ -244,14 +244,20 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                     ),
                     _edge("cancelled", **_CANCEL),
                 ],
+                "evaluating": [
+                    _edge("draft", effects=_NEW_EDITION_EFFECTS),
+                    _REFINEMENT_COMPLETION,
+                    _edge("cancelled", **_CANCEL),
+                ],
+                # Existing records can leave legacy states without reopening their edition.
                 "review": [
                     _edge("draft", effects=_NEW_EDITION_EFFECTS),
-                    _edge("approved"),
+                    _edge("evaluating"),
                     _REFINEMENT_COMPLETION,
                     _edge("cancelled", **_CANCEL),
                 ],
                 "approved": [
-                    _edge("review"),
+                    _edge("evaluating"),
                     _REFINEMENT_COMPLETION,
                     _edge("cancelled", **_CANCEL),
                 ],

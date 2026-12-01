@@ -17,6 +17,7 @@ from core.application.use_cases.missing_link_context import GetMissingLinkContex
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import is_current_edition
+from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
 from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
@@ -344,12 +345,19 @@ async def _guide(
         ):
             ambiguity = await _ambiguity_gate(target, revision, uow)
             gates.append(ambiguity)
-            if ambiguity["configuration"]["reason_code"] in {
-                AmbiguityGateReason.ASSESSMENT_MISSING.value, AmbiguityGateReason.ASSESSMENT_STALE.value,
-            } and decide_authorization(actor, PermissionRequirement(
+            if decide_authorization(actor, PermissionRequirement(
                 f"{target.native_kind}.quality.assess", entity=target.native_kind, state=target.status,
             )).allowed:
-                recommended.insert(0, "transition:record_ambiguity")
+                reason = AmbiguityGateReason(ambiguity["configuration"]["reason_code"])
+                needs_assessment = reason in {AmbiguityGateReason.ASSESSMENT_MISSING, AmbiguityGateReason.ASSESSMENT_STALE}
+                if reason is AmbiguityGateReason.DISABLED and target.native_kind == "ideation":
+                    needs_assessment = await uow.services.quality_assessments.get_current(
+                        board_id=board_id, subject_type=AssessmentSubjectType.IDEATION, subject_id=entity_id,
+                        assessment_kind=AssessmentKind.AMBIGUITY, subject_edition=target.entity.edition,
+                    ) is None
+                if needs_assessment:
+                    recommended.append("transition:record_ambiguity")
+
 
     guide_names = {"progress", "project-resources"}
     guide_names.add("execution" if target.native_kind == "card" else

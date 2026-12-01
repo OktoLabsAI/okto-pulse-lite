@@ -147,7 +147,14 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
             body = {**scores, "domains_justification": "One feature\nOne module"}
             rejected = await rest.post("/api/v1/ideations/ideation/evaluate", json={**body, "domains": "99"})
             assert rejected.status_code == 422, rejected.text
-            scored = await post("ideations/ideation/evaluate", body)
+            scored = await post("ideations/ideation/evaluate", {
+                **body, "findings": [{
+                    "finding_key": "edge-cases", "category_code": "edge_failure_handling",
+                    "severity": "medium", "confidence": 0.9, "deterministic": False,
+                    "title": "Confirm edge cases", "detail": "Define how retries terminate.",
+                    "anchor": {"anchor_type": "whole_artifact"},
+                }],
+            })
             legacy = json.loads(await native_mcp.okto_pulse_evaluate_ideation.fn(
                 board_id="work", ideation_id="legacy-score", **scores,
             ))
@@ -164,7 +171,7 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
             assert cancelled["cancellation_reason"] == "Out of scope"
 
             _, refinement = await transition("refinement", "evaluate")
-            assert refinement["state"] == "review"
+            assert refinement["state"] == "evaluating"
             assert (await post("refinements/refinement/move", {"status": "draft"}))["status"] == "draft"
 
             unclassified = await success("pulse_next", target_type="spec", target_id="unclassified")

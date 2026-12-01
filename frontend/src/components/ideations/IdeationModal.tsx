@@ -105,9 +105,6 @@ type ModalTab =
   | 'versions'
   | 'activity';
 type ResourceSubTab = 'mockups' | 'knowledge' | 'architecture';
-type EvaluationSubTab =
-  | 'evaluation'
-  | 'ambiguity';
 
 const STATUS_ICON: Record<IdeationStatus, React.ReactNode> = {
   draft: <Lightbulb size={14} />,
@@ -129,7 +126,7 @@ const STATUS_COLORS: Record<IdeationStatus, string> = {
 
 const SCOPE_ASSESSMENT_LABELS = {
   domains: 'Domains',
-  ambiguity: 'Ambiguity (complexity input)',
+  ambiguity: 'Ambiguity',
   dependencies: 'Dependencies',
 } as const;
 
@@ -954,7 +951,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   const hasBoardSettings = currentBoard?.id === _boardId;
   const ambiguityGateRequired = hasBoardSettings
     && currentBoard.settings?.require_ideation_ambiguity_gate === true;
-  const canAccessAmbiguityAssessment = canReadQuality || ambiguityGateRequired;
   const [ideation, setIdeation] = useState<Ideation | null>(null);
   const [loading, setLoading] = useState(true);
   const [movingTo, setMovingTo] = useState<IdeationStatus | null>(null);
@@ -965,7 +961,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   const [activeTab, setActiveTab] = useState<ModalTab>('details');
   const [resourceSubTab, setResourceSubTab] = useState<ResourceSubTab>('mockups');
   const [resourceGateRefreshKey, setResourceGateRefreshKey] = useState(0);
-  const [evaluationSubTab, setEvaluationSubTab] = useState<EvaluationSubTab>('evaluation');
   const [expanded, setExpanded] = useState(false);
   const [derivingSpec, setDerivingSpec] = useState(false);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
@@ -976,25 +971,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
     !loading && Boolean(ideation),
     '[aria-label="Close ideation"]',
   );
-
-  useEffect(() => {
-    if (evaluationSubTab === 'ambiguity' && !canAccessAmbiguityAssessment) {
-      setEvaluationSubTab('evaluation');
-    }
-  }, [
-    canAccessAmbiguityAssessment,
-    evaluationSubTab,
-  ]);
-
-  // Evaluate form
-  const [showEvalForm, setShowEvalForm] = useState(false);
-  const [evalDomains, setEvalDomains] = useState(1);
-  const [evalDomainsJust, setEvalDomainsJust] = useState('');
-  const [evalAmbiguity, setEvalAmbiguity] = useState(1);
-  const [evalAmbiguityJust, setEvalAmbiguityJust] = useState('');
-  const [evalDependencies, setEvalDependencies] = useState(1);
-  const [evalDependenciesJust, setEvalDependenciesJust] = useState('');
-  const [evaluating, setEvaluating] = useState(false);
 
   const [creatingRefinement, setCreatingRefinement] = useState(false);
 
@@ -1133,25 +1109,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
     } catch { toast.error('Failed to delete ideation'); }
   };
 
-  const handleEvaluate = async () => {
-    setEvaluating(true);
-    try {
-      const updated = await api.evaluateIdeation(ideationId, {
-        domains: evalDomains,
-        domains_justification: evalDomainsJust.trim(),
-        ambiguity: evalAmbiguity,
-        ambiguity_justification: evalAmbiguityJust.trim(),
-        dependencies: evalDependencies,
-        dependencies_justification: evalDependenciesJust.trim(),
-      });
-      setIdeation(updated);
-      await loadAllowedTransitions(updated);
-      setShowEvalForm(false);
-      onChanged();
-      toast.success('Ideation evaluated');
-    } catch { toast.error('Failed to evaluate ideation'); } finally { setEvaluating(false); }
-  };
-
   const [selectorTarget, setSelectorTarget] = useState<'spec' | 'refinement' | null>(null);
 
   const handleSelectorConfirm = async (selectedItems: SelectableItem[], title: string) => {
@@ -1198,7 +1155,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
 
   if (!ideation) return null;
 
-  const canEvaluate = ideation.status === 'evaluating';
   const canDeriveSpec = ideation.status === 'done' && ideation.complexity === 'small';
   const needsRefinements = ideation.status === 'done' && ideation.complexity && ideation.complexity !== 'small';
 
@@ -1227,13 +1183,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
     { id: 'knowledge', label: 'Knowledge', count: ideation.knowledge_bases?.length || 0 },
     { id: 'architecture', label: 'Architecture', count: ideation.architecture_designs?.length || 0 },
   ];
-  const evaluationTabs: { id: EvaluationSubTab; label: string }[] = [
-    { id: 'evaluation', label: 'Evaluation' },
-    ...(canAccessAmbiguityAssessment
-      ? [{ id: 'ambiguity' as const, label: 'Ambiguity Assessment' }]
-      : []),
-  ];
-
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div
@@ -1471,189 +1420,71 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
 
           {activeTab === 'evaluation' && (
             <div className="space-y-4" data-testid="ideation-evaluation-panel">
-              <AccessibleTabList
-                idBase={`ideation-${ideationId}-evaluation`}
-                ariaLabel="Ideation evaluation"
-                items={evaluationTabs}
-                value={evaluationSubTab}
-                onValueChange={setEvaluationSubTab}
-                variant="secondary"
-                className="max-w-full"
-              />
-
-              <AccessibleTabPanel
-                idBase={`ideation-${ideationId}-evaluation`}
-                tabId="evaluation"
-                value={evaluationSubTab}
-                mount="lazy-keep"
-                className="space-y-5"
-              >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div>
-                        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-gray-800 dark:text-gray-100">
-                          <Gauge size={15} /> Scope evaluation
-                        </h3>
-                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                          These dimensions classify delivery complexity; they do not decide the ambiguity gate.
-                        </p>
-                      </div>
-                      {ideation.complexity && (
-                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${COMPLEXITY_COLORS[ideation.complexity]}`}>
-                          Complexity: {COMPLEXITY_LABELS[ideation.complexity]}
-                        </span>
-                      )}
-                    </div>
-
-                    {ideation.scope_assessment ? (
-                      <div className="mt-5 grid gap-5 sm:grid-cols-3">
-                        {(['domains', 'ambiguity', 'dependencies'] as const).map((dimension) => {
-                          const assessment = ideation.scope_assessment as Record<string, unknown>;
-                          return (
-                            <ScopeScoreRing
-                              key={dimension}
-                              dimension={dimension}
-                              label={SCOPE_ASSESSMENT_LABELS[dimension]}
-                              value={(assessment[dimension] as number) || 0}
-                              justification={(assessment[`${dimension}_justification`] as string) || undefined}
-                            />
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <p className="mt-4 rounded-lg border border-dashed border-gray-300 p-4 text-center text-xs text-gray-500 dark:border-gray-700 dark:text-gray-400">
-                        This ideation has not been evaluated yet.
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="rounded-lg border border-blue-200 bg-blue-50/60 p-3 text-xs text-blue-800 dark:border-blue-800/50 dark:bg-blue-950/20 dark:text-blue-200">
-                    <strong>Two distinct ambiguity signals:</strong> the value above is only an input to
-                    complexity. The governed score and its transition decision live in Ambiguity Assessment.
-                  </div>
-
-                  {showEvalForm && canEvaluate && (
-                    <section className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-700/50 dark:bg-amber-900/10">
-                      <h4 className="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Evaluate Scope</h4>
-                      <div className="mb-3 space-y-4">
-                        {([
-                          { label: 'Domains', sublabel: 'How many systems/services are impacted?', value: evalDomains, setValue: setEvalDomains, just: evalDomainsJust, setJust: setEvalDomainsJust },
-                          { label: 'Ambiguity (complexity input)', sublabel: 'How much does uncertainty increase delivery complexity?', value: evalAmbiguity, setValue: setEvalAmbiguity, just: evalAmbiguityJust, setJust: setEvalAmbiguityJust },
-                          { label: 'Dependencies', sublabel: 'How many external dependencies?', value: evalDependencies, setValue: setEvalDependencies, just: evalDependenciesJust, setJust: setEvalDependenciesJust },
-                        ] as const).map((dimension) => (
-                          <div key={dimension.label} className="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
-                            <div className="mb-1 flex items-center justify-between">
-                              <label className="text-xs font-semibold text-gray-700 dark:text-gray-300">{dimension.label}</label>
-                              <span className="text-sm font-bold text-blue-700 dark:text-blue-300">{dimension.value}/5</span>
-                            </div>
-                            <p className="mb-2 text-[10px] text-gray-400">{dimension.sublabel}</p>
-                            <input
-                              type="range"
-                              min={1}
-                              max={5}
-                              step={1}
-                              value={dimension.value}
-                              onChange={(event) => dimension.setValue(Number(event.target.value))}
-                              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-blue-600 dark:bg-gray-600"
-                            />
-                            <div className="mt-0.5 flex justify-between px-0.5 text-[9px] text-gray-400">
-                              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
-                            </div>
-                            <textarea
-                              value={dimension.just}
-                              onChange={(event) => dimension.setJust(event.target.value)}
-                              placeholder={`Justification: why ${dimension.label.toLowerCase()} = ${dimension.value}?`}
-                              className="mt-2 w-full resize-none rounded-lg border border-gray-300 px-2 py-1.5 text-xs dark:border-gray-600 dark:bg-gray-700"
-                              rows={2}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                      <div className="flex justify-end gap-2">
-                        <button onClick={() => setShowEvalForm(false)} className="btn btn-secondary text-xs">Cancel</button>
-                        <button
-                          onClick={handleEvaluate}
-                          disabled={evaluating || !evalDomainsJust.trim() || !evalAmbiguityJust.trim() || !evalDependenciesJust.trim()}
-                          className="btn btn-primary text-xs"
-                        >
-                          {evaluating ? 'Evaluating...' : 'Submit Evaluation'}
-                        </button>
-                      </div>
-                      {(!evalDomainsJust.trim() || !evalAmbiguityJust.trim() || !evalDependenciesJust.trim()) && (
-                        <p className="mt-1 text-right text-[10px] text-amber-600 dark:text-amber-400">All justifications are required</p>
-                      )}
-                    </section>
-                  )}
-              </AccessibleTabPanel>
-
-              {canAccessAmbiguityAssessment && (
-                <AccessibleTabPanel
-                  idBase={`ideation-${ideationId}-evaluation`}
-                  tabId="ambiguity"
-                  value={evaluationSubTab}
-                  mount="lazy-keep"
-                  className="space-y-4"
-                >
-                  {ambiguityGateRequired ? (
-                    <section
-                      className="space-y-4"
-                      data-testid="ambiguity-gate-panel"
-                    >
-                      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-gray-800 dark:text-gray-100">
-                        <Shield size={15} /> Ambiguity assessment and gate
-                      </h3>
-                      {canReadQuality ? (
-                        <QualityPanel
-                          key={`ideation-quality-${ideation.skip_ambiguity_gate ? 'skipped' : 'active'}`}
-                          subjectType="ideation"
-                          subjectId={ideationId}
-                          subjectVersion={ideation.version}
-                          subjectEdition={ideation.edition ?? 1}
-                          subjectStatus={ideation.status}
-                          subjectArchived={ideation.archived ?? false}
-                          canRead={canReadQuality}
-                          canAssess={canAssessQuality}
-                          canProposeQuestions={canProposeQualityQuestions}
-                          onAssessmentRecorded={() => {
-                            void loadIdeation();
-                            onChanged();
-                          }}
-                        />
-                      ) : (
-                        <p className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600 dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-300">
-                          The current assessment is omitted because Quality read permission is not available.
-                        </p>
-                      )}
-                      <AmbiguityGateSkipToggle
-                        subjectLabel="ideation"
-                        checked={ideation.skip_ambiguity_gate ?? false}
-                        disabled={savingSkip}
-                        onCheckedChange={(checked) => {
-                          void handleToggleAmbiguitySkip(checked);
-                        }}
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-gray-800 dark:text-gray-100">
+                  <Gauge size={15} /> Ideation evaluation
+                </h3>
+                {ideation.complexity && (
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${COMPLEXITY_COLORS[ideation.complexity]}`}>
+                    Complexity {COMPLEXITY_LABELS[ideation.complexity]}
+                  </span>
+                )}
+              </div>
+              {ideation.scope_assessment && (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {(['domains', 'dependencies'] as const).map((dimension) => {
+                    const score = ideation.scope_assessment?.[dimension];
+                    return typeof score === 'number' && (
+                      <ScopeScoreRing
+                        key={dimension}
+                        dimension={dimension}
+                        label={SCOPE_ASSESSMENT_LABELS[dimension]}
+                        value={score}
+                        justification={ideation.scope_assessment?.[`${dimension}_justification`]}
                       />
-                    </section>
-                  ) : canReadQuality ? (
-                    <QualityPanel
-                      subjectType="ideation"
-                      subjectId={ideationId}
-                      subjectVersion={ideation.version}
-                      subjectEdition={ideation.edition ?? 1}
-                      subjectStatus={ideation.status}
-                      subjectArchived={ideation.archived ?? false}
-                      canRead={canReadQuality}
-                      canAssess={canAssessQuality}
-                      canProposeQuestions={canProposeQualityQuestions}
-                      ambiguityGateDisabled={hasBoardSettings}
-                      onAssessmentRecorded={() => {
-                        void loadIdeation();
-                        onChanged();
-                      }}
-                    />
-                  ) : null}
-                </AccessibleTabPanel>
+                    );
+                  })}
+                </div>
               )}
-
+              <div className="space-y-4" data-testid={ambiguityGateRequired ? 'ambiguity-gate-panel' : undefined}>
+                {canReadQuality && (
+                  <QualityPanel
+                    key={`ideation-quality-${ideation.skip_ambiguity_gate ? 'skipped' : 'active'}`}
+                    subjectType="ideation"
+                    subjectId={ideationId}
+                    subjectVersion={ideation.version}
+                    subjectEdition={ideation.edition ?? 1}
+                    subjectStatus={ideation.status}
+                    subjectArchived={ideation.archived ?? false}
+                    canRead={canReadQuality}
+                    canAssess={canAssessQuality}
+                    canProposeQuestions={canProposeQualityQuestions}
+                    ambiguityGateDisabled={hasBoardSettings && !ambiguityGateRequired}
+                    ideationScope={ideation.scope_assessment ?? {}}
+                    onAssessmentRecorded={() => {
+                      void loadIdeation();
+                      onChanged();
+                    }}
+                    embedded
+                  />
+                )}
+                {ambiguityGateRequired && (
+                  <section className="space-y-2">
+                    <h3 className="flex items-center gap-1.5 text-sm font-semibold text-gray-800 dark:text-gray-100">
+                      <Shield size={15} /> Ambiguity gate
+                    </h3>
+                    {!canReadQuality && (
+                      <p className="text-xs text-gray-500">The current assessment is omitted because Quality read permission is not available.</p>
+                    )}
+                    <AmbiguityGateSkipToggle
+                      subjectLabel="ideation"
+                      checked={ideation.skip_ambiguity_gate ?? false}
+                      disabled={savingSkip}
+                      onCheckedChange={(checked) => { void handleToggleAmbiguitySkip(checked); }}
+                    />
+                  </section>
+                )}
+              </div>
             </div>
           )}
 
@@ -1676,19 +1507,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
             Delete ideation
           </button>
           <div className="flex gap-2">
-            {canEvaluate && (
-              <button
-                onClick={() => {
-                  setActiveTab('evaluation');
-                  setEvaluationSubTab('evaluation');
-                  setShowEvalForm(true);
-                }}
-                className="btn btn-secondary flex items-center gap-1.5"
-              >
-                <Gauge size={16} />
-                Evaluate
-              </button>
-            )}
             {canDeriveSpec && (
               <button
                 onClick={() => setSelectorTarget('spec')}

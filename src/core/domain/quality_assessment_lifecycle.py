@@ -241,7 +241,7 @@ class AssessmentLifecycleTransition:
         if self.action is AssessmentLifecycleAction.ADMIT_VALIDATION:
             validation_status = {
                 AssessmentSubjectType.IDEATION: "evaluating",
-                AssessmentSubjectType.REFINEMENT: "approved",
+                AssessmentSubjectType.REFINEMENT: "evaluating",
                 AssessmentSubjectType.SPEC: "approved",
             }[self.after.subject.subject_type]
             review_admission = (
@@ -251,9 +251,13 @@ class AssessmentLifecycleTransition:
                 and self.before.status == "draft"
                 and self.after.status == "review"
             )
+            legacy_refinement_admission = (
+                self.after.subject.subject_type is AssessmentSubjectType.REFINEMENT
+                and self.before.status == "review" and self.after.status == "approved"
+            )
             enters_validation = self.after.status == validation_status and self.before.status != validation_status
             valid = (
-                (review_admission or enters_validation)
+                (review_admission or legacy_refinement_admission or enters_validation)
                 and self.before.subject.subject_version
                 == self.after.subject.subject_version
                 and self.before.subject.subject_edition

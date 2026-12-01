@@ -31,6 +31,7 @@ import type { PaginationPageSize } from '@/hooks/usePersistedPagination';
 import { getErrorMessage } from '@/lib/getErrorMessage';
 import type {
   CurrentQualityAssessment,
+  IdeationEvaluationScope,
   IdeationStatus,
   QualityValidationCycleSummary,
   QualityAssessmentKind,
@@ -296,6 +297,7 @@ function ManualAssessmentForm({
   subjectVersion,
   subjectEdition,
   expectedHeadRevision,
+  ideationScope,
   canProposeQuestions,
   disabled,
   onRecorded,
@@ -305,13 +307,23 @@ function ManualAssessmentForm({
   subjectVersion: number;
   subjectEdition: number;
   expectedHeadRevision: number;
+  ideationScope?: Partial<IdeationEvaluationScope>;
   canProposeQuestions: boolean;
   disabled: boolean;
   onRecorded: () => void;
 }) {
   const api = useDashboardApi();
   const [expanded, setExpanded] = useState(false);
-  const [score, setScore] = useState(1);
+  const unified = ideationScope !== undefined;
+  const clearScore = unified ? 0 : 1;
+  const [score, setScore] = useState(clearScore);
+  const [summary, setSummary] = useState('');
+  const [scope, setScope] = useState<IdeationEvaluationScope>(() => ({
+    domains: ideationScope?.domains ?? 1,
+    domains_justification: ideationScope?.domains_justification ?? '',
+    dependencies: ideationScope?.dependencies ?? 1,
+    dependencies_justification: ideationScope?.dependencies_justification ?? '',
+  }));
   const [findings, setFindings] = useState<FindingDraft[]>([]);
   const [questions, setQuestions] = useState<QuestionDraft[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -354,8 +366,13 @@ function ManualAssessmentForm({
   };
 
   const validate = (): string | null => {
-    if (score > 1 && findings.length === 0) {
-      return 'Scores above 1 require at least one pinpoint finding.';
+    if (unified && (!scope.domains_justification.trim() || !scope.dependencies_justification.trim() || !summary.trim())) {
+      return 'Explain the scores for Domains, Dependencies and Ambiguity.';
+    }
+    if (score > clearScore && findings.length === 0) {
+      return unified
+        ? 'Provide a pinpoint finding for the remaining ambiguity.'
+        : 'Scores above 1 require at least one pinpoint finding.';
     }
     for (const finding of findings) {
       if (!finding.title.trim() || !finding.detail.trim()) {
@@ -384,6 +401,14 @@ function ManualAssessmentForm({
       expected_subject_edition: subjectEdition,
       expected_head_revision: expectedHeadRevision,
       score,
+      ...(unified && {
+        summary: summary.trim(),
+        scope: {
+          ...scope,
+          domains_justification: scope.domains_justification.trim(),
+          dependencies_justification: scope.dependencies_justification.trim(),
+        },
+      }),
       findings: findings.map((finding) => ({
         finding_key: finding.key,
         category_code: finding.categoryCode,
@@ -436,13 +461,14 @@ function ManualAssessmentForm({
         subjectId,
         payload,
       );
-      toast.success(result.replayed
-        ? 'Ambiguity assessment replayed'
-        : 'Ambiguity assessment recorded');
+      toast.success(unified ? 'Ideation evaluation recorded' : (
+        result.replayed ? 'Ambiguity assessment replayed' : 'Ambiguity assessment recorded'
+      ));
       // A committed write ends the retry session. Even an older failed intent
       // must receive a fresh key if the user deliberately submits it later.
       idempotencyKeysByFingerprintRef.current.clear();
-      setScore(1);
+      setScore(clearScore);
+      setSummary('');
       setFindings([]);
       setQuestions([]);
       setExpanded(false);
@@ -463,7 +489,7 @@ function ManualAssessmentForm({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100">
-              New assessment
+            {unified ? 'New evaluation' : 'New assessment'}
           </h3>
           <p className="mt-0.5 text-xs text-blue-700 dark:text-blue-300">
             Records a new result for Edition {subjectEdition}.
@@ -477,12 +503,45 @@ function ManualAssessmentForm({
           aria-expanded={expanded}
         >
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-          {expanded ? 'Close form' : 'Record assessment'}
+          {expanded ? 'Close form' : unified ? 'Evaluate Ideation' : 'Record assessment'}
         </button>
       </div>
 
       {expanded && (
         <div className="mt-4 space-y-4">
+          {unified && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(['domains', 'dependencies'] as const).map((dimension) => {
+                const label = dimension === 'domains' ? 'Domains' : 'Dependencies';
+                const justification = `${dimension}_justification` as const;
+                return (
+                  <div key={dimension} className="space-y-2">
+                    <label className="block text-xs font-medium text-surface-700 dark:text-surface-200">
+                      {label}
+                      <select
+                        value={scope[dimension]}
+                        onChange={(event) => setScope({ ...scope, [dimension]: Number(event.target.value) })}
+                        disabled={submitting}
+                        className="mt-1 block min-h-9 w-full rounded-lg border border-surface-300 bg-white px-2 py-1.5 text-sm dark:border-surface-600 dark:bg-surface-900"
+                      >
+                        {[1, 2, 3, 4, 5].map((value) => <option key={value}>{value}</option>)}
+                      </select>
+                    </label>
+                    <label className="block text-xs font-medium text-surface-700 dark:text-surface-200">
+                      {label} justification
+                      <textarea
+                        value={scope[justification]}
+                        onChange={(event) => setScope({ ...scope, [justification]: event.target.value })}
+                        disabled={submitting}
+                        rows={2}
+                        className="mt-1 block w-full rounded-lg border border-surface-300 bg-white px-2 py-1.5 text-sm dark:border-surface-600 dark:bg-surface-900"
+                      />
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+          )}
           <label className="block text-xs font-medium text-surface-700 dark:text-surface-200">
             Ambiguity score
             <select
@@ -492,13 +551,26 @@ function ManualAssessmentForm({
               className="mt-1 block min-h-9 w-full rounded-lg border border-surface-300 bg-white px-2 py-1.5 text-sm dark:border-surface-600 dark:bg-surface-900"
               aria-label="Ambiguity score"
             >
-              {[1, 2, 3, 4, 5].map((value) => (
+              {(unified ? [0, 1, 2, 3, 4, 5] : [1, 2, 3, 4, 5]).map((value) => (
                 <option key={value} value={value}>
-                  {value} — {value === 1 ? 'clear' : value === 5 ? 'highly ambiguous' : 'ambiguity present'}
+                  {value} — {value === clearScore ? 'clear' : value === 5 ? 'highly ambiguous' : 'ambiguity present'}
                 </option>
               ))}
             </select>
           </label>
+
+          {unified && (
+            <label className="block text-xs font-medium text-surface-700 dark:text-surface-200">
+              Ambiguity justification
+              <textarea
+                value={summary}
+                onChange={(event) => setSummary(event.target.value)}
+                disabled={submitting}
+                rows={2}
+                className="mt-1 block w-full rounded-lg border border-surface-300 bg-white px-2 py-1.5 text-sm dark:border-surface-600 dark:bg-surface-900"
+              />
+            </label>
+          )}
 
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -507,7 +579,7 @@ function ManualAssessmentForm({
                   Pinpoint findings
                 </h4>
                 <p className="text-[11px] text-surface-500 dark:text-surface-400">
-                  Required when the score is above 1.
+                  Required when the score is above {clearScore}.
                 </p>
               </div>
               <button
@@ -630,7 +702,7 @@ function ManualAssessmentForm({
                   Proposed clarification questions
                 </h4>
                 <p className="text-[11px] text-surface-500 dark:text-surface-400">
-                  Optional; attach up to five clarification suggestions to this assessment. They do not create Q&amp;A items.
+                  Add up to five clarification questions. Submitted questions also appear in the Q&amp;A tab.
                 </p>
               </div>
               <button
@@ -699,7 +771,7 @@ function ManualAssessmentForm({
               className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ClipboardCheck size={15} />
-              {submitting ? 'Recording…' : 'Record governed assessment'}
+              {submitting ? 'Recording…' : unified ? 'Submit evaluation' : 'Record governed assessment'}
             </button>
           </div>
         </div>
@@ -914,6 +986,7 @@ export interface QualityPanelProps {
   canAssess: boolean;
   canProposeQuestions: boolean;
   ambiguityGateDisabled?: boolean;
+  ideationScope?: Partial<IdeationEvaluationScope>;
   /**
    * Requirement text by stable structured-child id (fr_/ac_/tr_...). When
    * provided, each anchored finding quotes the actual requirement instead
@@ -971,6 +1044,7 @@ export function QualityPanel({
   canAssess,
   canProposeQuestions,
   ambiguityGateDisabled = false,
+  ideationScope,
   anchorTexts,
   onAssessmentRecorded,
   onOpenHelp,
@@ -1339,7 +1413,7 @@ export function QualityPanel({
     !subjectArchived
     && (
       (subjectType === 'ideation' && subjectStatus === 'evaluating')
-      || (subjectType === 'refinement' && (subjectStatus === 'review' || subjectStatus === 'approved'))
+      || (subjectType === 'refinement' && ['evaluating', 'review', 'approved'].includes(subjectStatus))
     )
   );
   const canWriteAssessment = canAssess && acceptedAssessmentState;
@@ -1575,6 +1649,7 @@ export function QualityPanel({
               ?? 0
             }
             canProposeQuestions={canProposeQuestions}
+            ideationScope={ideationScope}
             disabled={loading || Boolean(error)}
             onRecorded={reload}
           />

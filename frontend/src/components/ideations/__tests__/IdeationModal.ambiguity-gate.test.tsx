@@ -25,6 +25,7 @@ const apiMock = vi.hoisted(() => ({
   listQualityAssessments: vi.fn(),
   listQualityFindings: vi.fn(),
   recordAmbiguityAssessment: vi.fn(),
+  evaluateIdeation: vi.fn(),
 }));
 
 const boardState = vi.hoisted(() => ({
@@ -252,7 +253,6 @@ function blockedPolicyDecision() {
 
 function openAmbiguityAssessment() {
   fireEvent.click(screen.getByRole('tab', { name: 'Evaluation' }));
-  fireEvent.click(screen.getByRole('tab', { name: 'Ambiguity Assessment' }));
 }
 
 describe('IdeationModal Max ambiguity gate panel', () => {
@@ -354,7 +354,8 @@ describe('IdeationModal Max ambiguity gate panel', () => {
     await screen.findByText('My Ideation');
     fireEvent.click(screen.getByRole('tab', { name: 'Evaluation' }));
 
-    expect(screen.getByRole('tab', { name: 'Ambiguity Assessment' })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Ambiguity Assessment' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('ideation-evaluation-panel')).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Policy Compliance' })).not.toBeInTheDocument();
   });
 
@@ -510,6 +511,40 @@ describe('IdeationModal Max ambiguity gate panel', () => {
       'The workflow can proceed without an ambiguity result when its other gates pass.',
     );
     expect(screen.queryByTestId('toggle-skip-ambiguity-gate')).not.toBeInTheDocument();
+  });
+
+  it('submits all three scores and a finding through one form while the gate is disabled', async () => {
+    boardState.currentBoard = {
+      id: 'board-1', owner_id: 'owner-1', agents: [],
+      settings: { require_ideation_ambiguity_gate: false },
+    };
+    render(<IdeationModal ideationId="ideation-1" boardId="board-1" onClose={vi.fn()} onChanged={vi.fn()} />);
+
+    await screen.findByText('My Ideation');
+    openAmbiguityAssessment();
+    const open = await screen.findByRole('button', { name: 'Evaluate Ideation' });
+    await waitFor(() => expect(open).toBeEnabled());
+    fireEvent.click(open);
+    fireEvent.change(screen.getByLabelText('Domains'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Domains justification'), { target: { value: 'Two services.' } });
+    fireEvent.change(screen.getByLabelText('Dependencies'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Dependencies justification'), { target: { value: 'Three integrations.' } });
+    fireEvent.change(screen.getByLabelText('Ambiguity score'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Ambiguity justification'), { target: { value: 'Retry behavior is unresolved.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add finding' }));
+    fireEvent.change(screen.getByLabelText('Title', { exact: true }), { target: { value: 'Define retries' } });
+    fireEvent.change(screen.getByLabelText('Detail', { exact: true }), { target: { value: 'Specify retries after timeout.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Submit evaluation' }));
+    await waitFor(() => expect(apiMock.recordAmbiguityAssessment).toHaveBeenCalledWith(
+      'ideation', 'ideation-1', expect.objectContaining({
+        scope: { domains: 2, domains_justification: 'Two services.', dependencies: 3, dependencies_justification: 'Three integrations.' },
+        score: 2,
+        summary: 'Retry behavior is unresolved.',
+        findings: [expect.objectContaining({ title: 'Define retries', detail: 'Specify retries after timeout.' })],
+      }),
+    ));
+    expect(apiMock.recordAmbiguityAssessment).toHaveBeenCalledTimes(1);
+    expect(apiMock.evaluateIdeation).not.toHaveBeenCalled();
   });
 
   it('keeps the ambiguity gate status scoped to the selected entity board', async () => {

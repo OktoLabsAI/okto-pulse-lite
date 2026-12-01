@@ -166,7 +166,7 @@ function refinementWith(overrides: Partial<Refinement> = {}): Refinement {
     decisions: [],
     screen_mockups: [],
     architecture_designs: [],
-    status: 'approved',
+    status: 'evaluating',
     edition: 1,
     version: 7,
     assignee_id: null,
@@ -300,7 +300,7 @@ describe('RefinementModal ambiguity gate', () => {
       board_id: 'board-1',
       entity_type: 'refinement',
       entity_id: 'refinement-1',
-      current_status: 'approved',
+      current_status: 'evaluating',
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [],
     });
@@ -309,7 +309,7 @@ describe('RefinementModal ambiguity gate', () => {
       subject_type: 'refinement',
       subject_id: 'refinement-1',
       edition: 1,
-      subject_status: 'approved',
+      subject_status: 'evaluating',
       visible_sections: ['ambiguity_assessment'],
       cycle_state: 'completed',
       current_result: {
@@ -470,7 +470,7 @@ describe('RefinementModal ambiguity gate', () => {
       );
     });
     expect(onChanged).toHaveBeenCalled();
-    expect(screen.getByText('Approved')).toBeInTheDocument();
+    expect(screen.getByText('Evaluate')).toBeInTheDocument();
     expect(screen.getByTestId('toggle-skip-ambiguity-gate')).toHaveAttribute(
       'aria-checked',
       'true',
@@ -648,12 +648,12 @@ describe('RefinementModal ambiguity gate', () => {
     expect(screen.queryByTestId('policy-compliance-panel')).not.toBeInTheDocument();
   });
 
-  it('fails closed on approved-to-done while keeping cancellation available', async () => {
+  it('fails closed on evaluate-to-done while keeping cancellation available', async () => {
     apiMock.getAllowedTransitions.mockResolvedValue({
       board_id: 'board-1',
       entity_type: 'refinement',
       entity_id: 'refinement-1',
-      current_status: 'approved',
+      current_status: 'evaluating',
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [
         {

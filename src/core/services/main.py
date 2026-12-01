@@ -15981,6 +15981,7 @@ class RefinementService:
 
     _STATUS_ORDER = {
         RefinementStatus.DRAFT: 0,
+        RefinementStatus.EVALUATING: 1,
         RefinementStatus.REVIEW: 1,
         RefinementStatus.APPROVED: 2,
         RefinementStatus.DONE: 3,
@@ -16470,7 +16471,7 @@ class RefinementService:
             return None
         if bool(getattr(refinement, "archived", False)):
             raise ValueError("refinement_archived")
-        if refinement.status != RefinementStatus.APPROVED:
+        if refinement.status not in {RefinementStatus.EVALUATING, RefinementStatus.APPROVED}:
             raise ValueError("refinement_ambiguity_skip_status_conflict")
         if refinement.version != expected_refinement_version:
             raise ValueError("version_conflict")
@@ -16587,13 +16588,13 @@ class RefinementService:
         # (derive_spec, get_refinement_context) would operate on them.
         if (
             old_status == RefinementStatus.DRAFT
-            and data.status == RefinementStatus.REVIEW
+            and data.status == RefinementStatus.EVALUATING
         ):
             in_scope_items = refinement.in_scope or []
             if not any(isinstance(s, str) and s.strip() for s in in_scope_items):
                 raise ValueError(
                     "Refinement must have at least one in_scope item before "
-                    "moving to review.",
+                    "moving to Evaluate.",
                 )
 
         resolved_name = actor_name or await resolve_actor_name(
@@ -16732,13 +16733,7 @@ class RefinementService:
                 and old_status != RefinementStatus.DRAFT
             )
             else "admit_validation"
-            if (
-                (data.status == RefinementStatus.APPROVED and old_status != RefinementStatus.APPROVED)
-                or (
-                    data.status == RefinementStatus.REVIEW
-                    and old_status == RefinementStatus.DRAFT
-                )
-            )
+            if data.status == RefinementStatus.EVALUATING and old_status == RefinementStatus.DRAFT
             else None
         )
         if lifecycle_action is not None:

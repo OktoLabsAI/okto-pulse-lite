@@ -1,10 +1,11 @@
-from core.domain.enums import IdeationStatus
+from core.domain.enums import IdeationStatus, RefinementStatus
 from core.domain.code_traceability import CodeTraceabilitySubjectType
 from core.domain.pending_qa import planning_qa_transition_requires_answers
 from core.domain.permissions import (
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_REVIEW_EXIT_PERMISSION_V1,
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
+    LITE_REFINEMENT_EVALUATE_PERMISSION_INTRODUCTION_V1,
     SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1,
 )
 from core.domain.sdlc_registry import transition_contracts, transition_map, transition_permission_flag
@@ -42,12 +43,23 @@ def test_new_transitions_use_a_separate_permission_generation():
     )
 
 
-def test_refinement_can_complete_from_review_with_the_existing_gates():
+def test_refinement_goes_directly_to_evaluate_and_preserves_legacy_exits():
+    moves = transition_map("refinement")
+    assert set(moves[RefinementStatus.DRAFT]) == {RefinementStatus.EVALUATING, RefinementStatus.CANCELLED}
+    assert set(moves[RefinementStatus.EVALUATING]) == {
+        RefinementStatus.DRAFT, RefinementStatus.DONE, RefinementStatus.CANCELLED,
+    }
+    assert all(not {RefinementStatus.REVIEW, RefinementStatus.APPROVED}.intersection(targets) for targets in moves.values())
+    assert RefinementStatus.EVALUATING in moves[RefinementStatus.REVIEW]
+    assert RefinementStatus.EVALUATING in moves[RefinementStatus.APPROVED]
+    assert transition_permission_flag("refinement", "evaluating", "done") in LITE_REFINEMENT_EVALUATE_PERMISSION_INTRODUCTION_V1.leaves
+
     direct = next(edge for edge in transition_contracts("refinement", "review") if edge.to_status == "done")
     approved = next(edge for edge in transition_contracts("refinement", "approved") if edge.to_status == "done")
-    assert direct == approved
+    evaluating = next(edge for edge in transition_contracts("refinement", "evaluating") if edge.to_status == "done")
+    assert direct == approved == evaluating
     assert planning_qa_transition_requires_answers("refinement", "done")
-    assert phases_for_transition(CodeTraceabilitySubjectType.REFINEMENT, "review", "done") == (
+    assert phases_for_transition(CodeTraceabilitySubjectType.REFINEMENT, "evaluating", "done") == (
         phases_for_transition(CodeTraceabilitySubjectType.REFINEMENT, "approved", "done")
     )
     leaf = transition_permission_flag("refinement", "review", "done")
@@ -115,20 +127,21 @@ def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_pat
         checked(client.patch(f"/api/v1/boards/{board['id']}", json={
             "settings": {"require_refinement_ambiguity_gate": True},
         }))
-        reviewed = checked(client.post(refinement_path + "/move", json={"status": "review"}))
+        checked(client.post(refinement_path + "/move", json={"status": "review"}), 400)
+        evaluating = checked(client.post(refinement_path + "/move", json={"status": "evaluating"}))
         blocked = checked(client.post(refinement_path + "/move", json={"status": "done"}), 400)
         assert "no current ambiguity assessment exists" in blocked["detail"]
-        assert checked(client.get(refinement_path))["status"] == "review"
+        assert checked(client.get(refinement_path))["status"] == "evaluating"
 
         assessment = checked(client.post(refinement_path + "/quality-assessments", json={
             "assessment_kind": "ambiguity",
-            "idempotency_key": "assess-refinement-in-review",
-            "expected_subject_version": reviewed["version"],
-            "expected_subject_edition": reviewed["edition"],
+            "idempotency_key": "assess-refinement-in-evaluate",
+            "expected_subject_version": evaluating["version"],
+            "expected_subject_edition": evaluating["edition"],
             "expected_head_revision": 0,
             "assessment": {"score": 0, "summary": "The result label is specified."},
         }), 201)
-        assert assessment["subject_edition"] == reviewed["edition"]
+        assert assessment["subject_edition"] == evaluating["edition"]
         finished = checked(client.post(refinement_path + "/move", json={"status": "done"}))
         assert finished["status"] == "done"
         assert finished["edition"] == refinement["edition"]

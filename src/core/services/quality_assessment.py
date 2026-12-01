@@ -667,7 +667,7 @@ class QualityAssessmentService:
                 raise QualityAssessmentForbiddenError(
                     "assessment_origin_forbidden"
                 )
-            if preflight.status not in ("review", "approved"):
+            if preflight.status not in ("evaluating", "review", "approved"):
                 raise QualityAssessmentConflictError(
                     "assessment_subject_status_conflict",
                     retryable=False,

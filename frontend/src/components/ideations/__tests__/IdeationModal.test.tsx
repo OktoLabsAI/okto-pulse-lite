@@ -265,11 +265,11 @@ describe('IdeationModal report export', () => {
     fireEvent.click(evaluationTab);
     expect(evaluationTab).toHaveAttribute('aria-selected', 'true');
     expect(document.getElementById(evaluationTab.getAttribute('aria-controls')!)).toBeInTheDocument();
-    const ambiguityComplexityScore = screen.getByTestId('ideation-evaluation-score-ambiguity');
-    expect(ambiguityComplexityScore).toHaveAccessibleName(
-      'Ambiguity (complexity input) score 1 out of 5',
-    );
-    expect(ambiguityComplexityScore).toHaveClass('h-20', 'w-20', 'rounded-full', 'border-4');
+    expect(screen.queryByTestId('ideation-evaluation-score-ambiguity')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ideation-evaluation-score-domains'))
+      .toHaveAccessibleName('Domains score 1 out of 5');
+    expect(screen.getByTestId('ideation-evaluation-score-dependencies'))
+      .toHaveAccessibleName('Dependencies score 1 out of 5');
     expect(screen.getByTitle('Export report')).toHaveAttribute('aria-haspopup', 'dialog');
     expect(apiMock.getArchitectureDesign).not.toHaveBeenCalled();
     expect(markdownMock.exportIdeation).not.toHaveBeenCalled();

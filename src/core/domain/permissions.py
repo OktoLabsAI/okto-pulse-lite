@@ -763,6 +763,7 @@ _RETIRED_TRANSITION_PERMISSION_LEAVES: tuple[str, ...] = (
     "refinement.move.any_to_cancelled",
     "refinement.move.draft_to_in_progress",
     "refinement.move.in_progress_to_review",
+    "refinement.move.review_to_approved",
     "spec.move.any_to_cancelled",
     "sprint.move.any_to_cancelled",
 )
@@ -1218,6 +1219,26 @@ LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     ),
 )
 
+_REFINEMENT_EVALUATE_AUTHORITIES = (
+    ("refinement.interact_in.evaluating", "refinement.interact_in.review"),
+    ("refinement.move.draft_to_evaluating", "refinement.move.draft_to_review"),
+    ("refinement.move.evaluating_to_draft", "refinement.move.review_to_draft"),
+    ("refinement.move.evaluating_to_done", "refinement.move.approved_to_done"),
+    ("refinement.move.evaluating_to_cancelled", "refinement.move.review_to_cancelled"),
+    ("refinement.move.review_to_evaluating", "refinement.move.review_to_draft"),
+    ("refinement.move.approved_to_evaluating", "refinement.move.approved_to_review"),
+)
+_REFINEMENT_EVALUATE_LEAVES = tuple(leaf for leaf, _ in _REFINEMENT_EVALUATE_AUTHORITIES)
+LITE_REFINEMENT_EVALUATE_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
+    version="LITE-REFINEMENT-EVALUATE/v1",
+    leaves=_REFINEMENT_EVALUATE_LEAVES,
+    preset_grants=_explicit_preset_grants(_REFINEMENT_EVALUATE_LEAVES, {
+        "Spec": _REFINEMENT_EVALUATE_LEAVES,
+    }),
+    historical_authorities=_REFINEMENT_EVALUATE_AUTHORITIES,
+)
+
+
 # The transition catalog grants these two edges to Full Control among built-in
 # presets. Custom grants still require the corresponding historical authority.
 _LITE_SPEC_REOPEN_TRANSITIONS = ("spec.move.done_to_in_progress",)
@@ -1271,6 +1292,7 @@ PERMISSION_INTRODUCTION_MANIFESTS: tuple[PermissionIntroductionManifest, ...] = 
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_REVIEW_EXIT_PERMISSION_V1,
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
+    LITE_REFINEMENT_EVALUATE_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_START_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
@@ -1316,6 +1338,7 @@ PERMISSION_INTRODUCTION_MANIFESTS = tuple(
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_REVIEW_EXIT_PERMISSION_V1,
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
+    LITE_REFINEMENT_EVALUATE_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_START_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
@@ -1691,7 +1714,12 @@ PERMISSION_REGISTRY: dict[str, dict[str, Any]] = {
             "restore": True,
             "delete": True,
         },
-        "move": transition_permission_registry("refinement"),
+        "move": {
+            **transition_permission_registry("refinement"),
+            # Carry historical authority grants into the Evaluate edges.
+            "draft_to_review": True,
+            "approved_to_review": True,
+        },
         "interact_in": {
             **lifecycle_state_permission_registry("refinement"),
         },

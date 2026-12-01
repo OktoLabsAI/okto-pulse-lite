@@ -16,23 +16,24 @@ Put a Story's Topic ID or a Refinement's Ideation ID in `filter.parent_id`.
 An Ideation moves from Draft to Evaluate and then to Done. Use `evaluate`
 and `complete` in `pulse_transition`. Use `revise` to return to Draft for
 material changes or `cancel` with a reason to cancel an unfinished Ideation.
-Assess Refinement ambiguity in Review or Approved.
+A Refinement also moves from Draft to Evaluate and then to Done. Use `evaluate`, `complete` and `revise` with the current transition revision.
 
-### Record ambiguity before Done
+### Evaluate an Ideation
 
-In Evaluate for an Ideation, or Review or Approved for a Refinement, read the
-current artifact, its answers with `pulse_read` profile `questions`, and the
-Board threshold with `pulse_next`. Answered questions are evidence for the
-assessment. Record a separate, evidence-based score from 0 to 5 and explain it
-in the summary. Compare it to the Board threshold.
+In Evaluate, review the current Ideation and its answers using the `questions`
+profile of `pulse_read`. Submit Domains, Dependencies and Ambiguity as one
+evaluation. Domains and Dependencies use 1–5 with separate justifications.
+Ambiguity uses 0–5 and has a justification and pinpoint findings. Evaluate
+these dimensions even when the Board's ambiguity gate is off. When enabled,
+the gate uses the Ambiguity score from this evaluation and the Board threshold
+to determine if Done is allowed.
 
-Call `pulse_transition` with `action: "record_ambiguity"`,
-`expected_revision` from `pulse_next.transition_revision`, a fresh request ID,
-and `ambiguity_assessment`. This records the assessment and leaves the
-lifecycle state in Evaluate (or Review/Approved for a Refinement).
+Use `pulse_transition` with `action: "record_ambiguity"`, the latest
+`pulse_next.transition_revision` as `expected_revision`, and a new request ID.
+A Refinement uses the same action in Evaluate and omits `scope`.
 
 ```json
-{"board_id":"board","entity_ref":{"type":"ideation","id":"ideation"},"request_id":"ambiguity-1","expected_revision":123,"action":"record_ambiguity","ambiguity_assessment":{"score":0,"summary":"The existing Q&A settles retry timing, failure behavior, and the user-visible result."}}
+{"board_id":"board","entity_ref":{"type":"ideation","id":"ideation"},"request_id":"evaluation-1","expected_revision":123,"action":"record_ambiguity","ambiguity_assessment":{"scope":{"domains":1,"domains_justification":"The retry changes one service.","dependencies":1,"dependencies_justification":"It uses the existing queue."},"score":0,"summary":"The current Q&A settles timing, failure behavior and the user-visible result."}}
 ```
 
 Use 0 with no findings when the evidence shows no residual ambiguity. A

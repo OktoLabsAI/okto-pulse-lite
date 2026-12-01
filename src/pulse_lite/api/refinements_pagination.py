@@ -76,6 +76,12 @@ def validate_board_refinement_query(request: Request) -> None:
         _error("status_invalid", value=status_value)
 
 
+def refinement_status_filter(value: str) -> ApplicationFilter:
+    if value == RefinementStatus.EVALUATING.value:
+        return ApplicationFilter("status", "in", ("evaluating", "review", "approved"))
+    return ApplicationFilter("status", "eq", value)
+
+
 def _labels_and_search_groups(
     labels_raw: str | None,
     search: str | None,
@@ -144,7 +150,7 @@ def refinement_board_page_request(
 
     filters: list[ApplicationFilter] = []
     if status_value:
-        filters.append(ApplicationFilter("status", "eq", status_value))
+        filters.append(refinement_status_filter(status_value))
     if derivation_pending is not None:
         filters.append(
             ApplicationFilter(

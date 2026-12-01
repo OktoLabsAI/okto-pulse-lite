@@ -38,6 +38,7 @@ from pulse_lite.api.pagination import (
     validate_pagination_query,
 )
 from pulse_lite.api.refinements_pagination import (
+    refinement_status_filter,
     refinement_board_page_request,
     validate_board_refinement_query,
 )
@@ -262,7 +263,7 @@ async def list_refinements(
         resolved_offset, resolved_limit = resolve_window(offset, limit)
         filters: tuple[ApplicationFilter, ...] = ()
         if status_filter:
-            filters = (ApplicationFilter("status", "eq", status_filter),)
+            filters = (refinement_status_filter(status_filter),)
         page = await run_paginated_list(
             uow,
             lambda ideation: PageRequest(

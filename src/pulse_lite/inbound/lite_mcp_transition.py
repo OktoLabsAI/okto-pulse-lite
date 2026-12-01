@@ -48,6 +48,7 @@ from pulse_lite.inbound.lite_mcp_progress import (
     _Target, _accessible_board, _guide, _load_target_entity, _target, require_gate_replay_access, transition_revision,
 )
 from pulse_lite.inbound.lite_mcp_spec_evaluations import save_spec_evaluation
+from pulse_lite.inbound.ideation_evaluation import IdeationEvaluationScope, record_ideation_evaluation
 
 
 _MOVES = {
@@ -69,9 +70,9 @@ LITE_TRANSITION_DESTINATIONS = {
         "complete": {"evaluating": "done"}, "reopen": {"done": "draft", "cancelled": "draft"},
     },
     "refinement": {
-        "evaluate": {"draft": "review", "approved": "review"}, "revise": {"review": "draft"},
-        "approve": {"review": "approved"},
-        "complete": {"review": "done", "approved": "done"},
+        "evaluate": {state: "evaluating" for state in ("draft", "review", "approved")},
+        "revise": {"evaluating": "draft", "review": "draft"},
+        "complete": {state: "done" for state in ("evaluating", "review", "approved")},
         "reopen": {"done": "draft", "cancelled": "draft"},
     },
     "spec": {
@@ -187,19 +188,21 @@ async def _record_ambiguity(
             board_id=target.board.id, subject_type=entity_type, subject_id=target.entity.id,
             assessment_kind=AssessmentKind.AMBIGUITY, subject_edition=target.entity.edition,
         )
-        result = await RecordAmbiguityAssessmentUseCase(
-            preflight_reader=uow.quality_assessment_preflight(),
-        ).execute(
-            RecordAmbiguityAssessmentCommand(
-                board_id=target.board.id, subject_type=entity_type, subject_id=target.entity.id,
-                idempotency_key=delivery_digest(["lite-ambiguity", arguments["request_id"]]),
-                expected_subject_version=target.entity.version, expected_subject_edition=target.entity.edition,
-                expected_head_revision=current[1].revision if current else 0,
-                score=data["score"], summary=data["summary"],
-                findings=tuple(QualityFindingInput.model_validate(item).to_domain() for item in data.get("findings", ())),
-            ),
-            actor=actor, uow=uow,
+        command = RecordAmbiguityAssessmentCommand(
+            board_id=target.board.id, subject_type=entity_type, subject_id=target.entity.id,
+            idempotency_key=delivery_digest(["lite-ambiguity", arguments["request_id"]]),
+            expected_subject_version=target.entity.version, expected_subject_edition=target.entity.edition,
+            expected_head_revision=current[1].revision if current else 0,
+            score=data["score"], summary=data["summary"],
+            findings=tuple(QualityFindingInput.model_validate(item).to_domain() for item in data.get("findings", ())),
         )
+        if entity_type is AssessmentSubjectType.IDEATION:
+            scope = IdeationEvaluationScope.model_validate(data["scope"]).model_dump() if "scope" in data else {}
+            result = await record_ideation_evaluation(command, scope, actor=actor, uow=uow)
+        else:
+            result = await RecordAmbiguityAssessmentUseCase(
+                preflight_reader=uow.quality_assessment_preflight(),
+            ).execute(command, actor=actor, uow=uow)
         await uow.prepare_mutation_result()
     except ValidationError as exc:
         raise LiteToolError("VALIDATION_ERROR", "invalid_ambiguity_assessment", "The assessment payload is invalid.") from exc

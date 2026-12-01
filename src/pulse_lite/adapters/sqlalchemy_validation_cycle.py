@@ -87,10 +87,10 @@ _SUBJECT_MODEL = {
     AssessmentSubjectType.REFINEMENT: Refinement,
     AssessmentSubjectType.SPEC: Spec,
 }
-_VALIDATION_STATUS = {
-    AssessmentSubjectType.IDEATION: "evaluating",
-    AssessmentSubjectType.REFINEMENT: "approved",
-    AssessmentSubjectType.SPEC: "approved",
+_VALIDATION_STATUSES = {
+    AssessmentSubjectType.IDEATION: {"evaluating"},
+    AssessmentSubjectType.REFINEMENT: {"evaluating", "review", "approved"},
+    AssessmentSubjectType.SPEC: {"approved"},
 }
 
 _SPEC_SECTION_PERMISSIONS = (
@@ -868,7 +868,7 @@ class CommunitySqlAlchemyValidationCycleReader:
                         if current is not None
                         else (
                             ValidationCycleState.PENDING
-                            if subject_status == _VALIDATION_STATUS[ref.subject_type]
+                            if subject_status in _VALIDATION_STATUSES[ref.subject_type]
                             else ValidationCycleState.NOT_STARTED
                         )
                     ),
@@ -980,7 +980,7 @@ class CommunitySqlAlchemyValidationCycleReader:
                 if current is not None
                 else (
                     ValidationCycleState.PENDING
-                    if status == _VALIDATION_STATUS[subject_type]
+                    if status in _VALIDATION_STATUSES[subject_type]
                     else ValidationCycleState.NOT_STARTED
                 )
             ),

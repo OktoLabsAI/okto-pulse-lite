@@ -191,7 +191,6 @@
           "enum": [
             "evaluate",
             "revise",
-            "approve",
             "complete",
             "reopen",
             "cancel"
@@ -664,7 +663,7 @@
     },
     {
       "type": "object",
-      "description": "Record the current ambiguity assessment for an Ideation in Evaluate or Refinement in Review or Approved. Refresh expected_revision with pulse_next after any Q&A change.",
+      "description": "Submit the Ideation evaluation in Evaluate (Domains, Dependencies and Ambiguity) or assess Refinement ambiguity in Evaluate.",
       "properties": {
         "board_id": {
           "type": "string",
@@ -726,6 +725,37 @@
               "items": {
                 "$ref": "#/$defs/LiteAmbiguityFinding"
               }
+            },
+            "scope": {
+              "description": "Include Domains and Dependencies when evaluating an Ideation. The ambiguity score and findings are part of this same evaluation.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "domains": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "domains_justification": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "dependencies": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "dependencies_justification": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "domains",
+                "domains_justification",
+                "dependencies",
+                "dependencies_justification"
+              ]
             }
           },
           "required": [
@@ -767,7 +797,33 @@
         "action",
         "ambiguity_assessment"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "entity_ref": {
+                "properties": {
+                  "type": {
+                    "const": "refinement"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ambiguity_assessment": {
+                "not": {
+                  "required": [
+                    "scope"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "$defs": {

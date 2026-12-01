@@ -116,16 +116,18 @@ type ValidationSubTab = 'ambiguity';
 
 const STATUS_ICON: Record<RefinementStatus, React.ReactNode> = {
   draft: <FileText size={14} />,
+  evaluating: <Clock size={14} />,
   review: <Clock size={14} />,
-  approved: <CheckCircle2 size={14} />,
+  approved: <Clock size={14} />,
   done: <CheckCircle2 size={14} />,
   cancelled: <Ban size={14} />,
 };
 
 const STATUS_COLORS: Record<RefinementStatus, string> = {
   draft: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300',
-  review: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300',
-  approved: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+  evaluating: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
+  review: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
+  approved: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
   done: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
   cancelled: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
 };

@@ -580,13 +580,13 @@ Click **"+ New Ideation"** in the Ideations tab and fill in:
 
 Return to Draft for material changes or cancel unfinished Ideations with a reason.
 
-### Ambiguity assessment lifecycle
+### Ideation evaluation
 
-Manual ambiguity assessment is available only while the Ideation is
-**Evaluate**. In every other lifecycle state, the assessment is read-only:
-you can review the current and previous results, but cannot record a new
-manual result. Move the Ideation into **Evaluate** when a new assessment is
-required; previously recorded results remain available as history.
+In **Evaluate**, record Domains, Dependencies, and Ambiguity together.
+Add pinpoint findings for remaining ambiguity. The evaluation and findings
+are available even when the Board's ambiguity gate is off. When enabled,
+the gate uses that same Ambiguity score and the Board's maximum to allow Done.
+Other lifecycle states show the recorded results and their history.
 
 ### Complexity and what comes next
 
@@ -635,22 +635,19 @@ From a "done" ideation, click **"Derive Spec/Refinement"**. Choose Refinement fo
 
 ### Refinement lifecycle
 
-\`draft\` → \`review\` → \`done\`
+**Draft → Evaluate → Done**
 
-- **Draft** — Initial state; analyze and document freely
-- **Review** — Submitted for review
-- **Approved** — Optional review outcome before completion
-- **Done** — Fully processed; specs derived
+- **Draft** — Define scope and decisions.
+- **Evaluate** — Assess the current Refinement and answer outstanding questions.
+- **Done** — The finalized Refinement is ready to derive Specs.
 
-Additional status: \`cancelled\`
+Return to Draft for revisions or cancel an unfinished Refinement.
 
 ### Ambiguity assessment lifecycle
 
-Record a manual ambiguity assessment while the Refinement is in **Review** or
-**Approved**. When the Board enables the gate, the current assessment must meet
-the configured threshold before completion. Other stages display current and
-previous results as read-only. Previously recorded results remain available as
-history.
+Record an ambiguity assessment in **Evaluate**. If the Board enables the gate,
+the current score must meet its threshold before Done. The assessment and
+findings remain available regardless of the gate setting.
 
 ### Key features
 

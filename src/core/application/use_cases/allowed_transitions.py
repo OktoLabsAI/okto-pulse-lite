@@ -605,13 +605,13 @@ class ListAllowedTransitionsUseCase:
                     phase="ideation_done",
                 )
             elif entity_type == "refinement":
-                if transition.to_status == "review" and not any(
+                if transition.to_status == "evaluating" and not any(
                     isinstance(item, str) and item.strip()
                     for item in (getattr(entity, "in_scope", None) or [])
                 ):
                     return (
                         "refinement_scope_required: add at least one non-empty "
-                        "in_scope item before moving to review."
+                        "in_scope item before moving to Evaluate."
                     )
                 if transition.to_status == "done":
                     board = await services.boards.get_board(entity.board_id)

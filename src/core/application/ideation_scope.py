@@ -1,8 +1,8 @@
 """Validation helpers for ideation scope scores.
 
 The REST and MCP adapters accept different wire types, but the application
-contract is one exact integer score from 1 through 5 for each supplied scope
-dimension.  Keep the coercion and the machine-readable error envelope here so
+contract uses integer scores from 1 through 5 for domains and dependencies,
+and the native 0 through 5 score for ambiguity.  Keep the coercion and the machine-readable error envelope here so
 no adapter leaks ``ValueError`` or applies a partial scope mutation.
 """
 
@@ -24,11 +24,12 @@ class IdeationScopeValidationError(ValueError):
     code = "ideation_scope_score_invalid"
 
     def __init__(self, field: str, value: Any) -> None:
+        self.minimum = 0 if field == "ambiguity" else SCOPE_SCORE_MIN
         self.field = field
         self.value = value
         super().__init__(
-            f"Scope score '{field}' must be an integer between "
-            f"{SCOPE_SCORE_MIN} and {SCOPE_SCORE_MAX}."
+            f"Scope score '{field}' must be between "
+            f"{self.minimum} and {SCOPE_SCORE_MAX}."
         )
 
     def to_error_dict(self) -> dict[str, Any]:
@@ -39,7 +40,7 @@ class IdeationScopeValidationError(ValueError):
             "details": {
                 "field": self.field,
                 "value": self.value,
-                "minimum": SCOPE_SCORE_MIN,
+                "minimum": self.minimum,
                 "maximum": SCOPE_SCORE_MAX,
             },
             "mutation_applied": False,
@@ -63,7 +64,7 @@ class IdeationScopeLegacyDataError(IdeationScopeValidationError):
         self.args = (
             (
                 f"Persisted scope score '{field}' is outside the supported integer "
-                f"range {SCOPE_SCORE_MIN}..{SCOPE_SCORE_MAX}. Include a valid "
+                f"range {self.minimum}..{SCOPE_SCORE_MAX}. Include a valid "
                 f"'{field}' score in this evaluation request."
             ),
         )
@@ -77,18 +78,20 @@ class IdeationScopeLegacyDataError(IdeationScopeValidationError):
         return payload
 
 
-def coerce_scope_score(field: str, value: Any) -> int:
+def coerce_scope_score(field: str, value: Any) -> int | float:
     """Return a validated score.
 
     Integer strings are accepted because MCP tool arguments are strings.
-    Booleans and integral-looking floats are deliberately rejected: accepting
-    either would weaken the public ``integer`` contract.
+    Domains and dependencies retain their integer contract. Ambiguity uses
+    the same numeric range as the governed assessment.
     """
 
-    score: int
+    score: int | float
     if isinstance(value, bool):
         raise IdeationScopeValidationError(field, value)
     if isinstance(value, int):
+        score = value
+    elif field == "ambiguity" and isinstance(value, float):
         score = value
     elif isinstance(value, str):
         candidate = value.strip()
@@ -101,7 +104,8 @@ def coerce_scope_score(field: str, value: Any) -> int:
     else:
         raise IdeationScopeValidationError(field, value)
 
-    if not SCOPE_SCORE_MIN <= score <= SCOPE_SCORE_MAX:
+    minimum = 0 if field == "ambiguity" else SCOPE_SCORE_MIN
+    if not minimum <= score <= SCOPE_SCORE_MAX:
         raise IdeationScopeValidationError(field, value)
     return score
 
