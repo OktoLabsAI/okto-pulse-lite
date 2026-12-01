@@ -24,8 +24,15 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 658 files to strict or scoped source
-reviews. The broader review remains open for 162 files.
+approved matrix. It links 679 files to strict or scoped source
+reviews. The broader review remains open for 141 files.
+The resource and lineage review covers 11 packaged runtime files and
+10 inherited test files. The two focused runs passed all 172 cases.
+They exercised persisted `precedes` edges, concurrent dependency edits,
+resource inheritance, and versioned Mermaid. Stored Core results also
+cover REST copy profiles, execution-source states, and planning policies.
+[Resource and lineage evidence](inventory/r5-resource-lineage-file-deltas.json).
+
 The startup and storage review covers eight runtime files and 18 test
 files. All 278 cases passed across the two focused Pytest runs. The final
 wheel initialized and restarted on disposable stores, refused an unmarked

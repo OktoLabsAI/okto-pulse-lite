@@ -29,6 +29,7 @@ FRONTEND_TESTS = "inventory/r5-frontend-test-file-deltas.json"
 FRONTEND_RUNTIME = "inventory/r5-frontend-runtime-file-deltas.json"
 CORE_BEHAVIORAL_TESTS = "inventory/r5-core-behavioral-test-file-deltas.json"
 STARTUP_STORAGE = "inventory/r5-startup-storage-file-deltas.json"
+RESOURCE_LINEAGE = "inventory/r5-resource-lineage-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -50,6 +51,7 @@ FILE_REPORTS = (
     FRONTEND_RUNTIME,
     CORE_BEHAVIORAL_TESTS,
     STARTUP_STORAGE,
+    RESOURCE_LINEAGE,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -240,12 +242,12 @@ def verify_core_behavioral_test_scope(root, report):
     verify_reviewed_pytest_declarations(root, files, passed_declarations, edition="core", prefix="upstream/core/")
 
 
-def verify_startup_storage_scope(root, report):
+def verify_community_pytest_scope(root, report):
     verify_replay_checkout(report)
     by_replay = {}
     declarations = defaultdict(set)
     for replay in report["replays"]:
-        require(replay["runner"] == "pytest", "Startup and storage witnesses must be Pytest results")
+        require(replay["runner"] == "pytest", "File scope witnesses must be Pytest results")
         observed, passed = passing_pytest_selectors(root, replay)
         by_replay[replay["junit"]["path"]] = observed
         for path, names in passed.items():
@@ -256,8 +258,11 @@ def verify_startup_storage_scope(root, report):
         if path.startswith("src/"):
             observed = set().union(*(by_replay[replay] for replay in receipt["replays"]))
             require(receipt["cases"] and set(receipt["cases"]) <= observed,
-                    f"Missing executed startup and storage witnesses for {path}")
+                    f"Missing executed file scope witnesses for {path}")
 
+
+def verify_startup_storage_scope(root, report):
+    verify_community_pytest_scope(root, report)
     smoke = report["installed_smoke"]
     verify_replay_source(root, smoke["runner"])
     result = json.loads(verify_file(root, smoke["result"]).read_bytes())
@@ -360,12 +365,14 @@ def build_file_review_index(root: Path, matrix):
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
-                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE}:
+                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE}:
             verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
         if relative == CORE_BEHAVIORAL_TESTS:
             verify_core_behavioral_test_scope(root, reviewed)
         if relative == STARTUP_STORAGE:
             verify_startup_storage_scope(root, reviewed)
+        if relative == RESOURCE_LINEAGE:
+            verify_community_pytest_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:
