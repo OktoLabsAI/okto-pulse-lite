@@ -322,7 +322,8 @@ def verify_release_workflow_scope(root, report):
             and proof["results"]["pinned-source"]["exit"] == 0,
             "The CI prerequisite replay must exercise both test shard selections")
     bootstrap = json.loads(verify_file(root, report["workflow_evidence"]["bootstrap_compatibility"]).read_bytes())
-    require(bootstrap["workflow_git_blob"] == receipt["candidate_blob"]
+    bootstrap_source = bootstrap["source_commit"]
+    require(bootstrap["workflow_git_blob"] == git("rev-parse", f"{bootstrap_source}:{path}").decode().strip()
             and bootstrap["build_git_blob"] == git("rev-parse", "HEAD:build.sh").decode().strip()
             and bootstrap["frontend_lock_git_blob"] ==
             git("rev-parse", "HEAD:frontend/package-lock.json").decode().strip(),
@@ -332,6 +333,28 @@ def verify_release_workflow_scope(root, report):
             and bootstrap["python"]["isolated_passed"] == 12
             and bootstrap["dispatch"]["stopped_before_frontend_and_wheel_build"],
             "The CI bootstrap review lost an installation or isolation witness")
+    r4_guard = json.loads(verify_file(root, report["workflow_evidence"]["r4_scope_guard"]).read_bytes())
+    guard_path = "frontend/src/lib/__tests__/r4ScopeGuard.test.ts"
+    require(r4_guard["workflow_git_blob"] == receipt["candidate_blob"]
+            and r4_guard["pinned_worktrees"] == {edition: pin[1] for edition, pin in BASELINES.items()}
+            and r4_guard["guard_git_blob"] == git("rev-parse", f"HEAD:{guard_path}").decode().strip()
+            == git("rev-parse", f"{BASELINES['community'][1]}:{guard_path}").decode().strip()
+            and r4_guard["clean_checks_passed"] == r4_guard["dirty_controls_rejected"] == 2,
+            "The retained R4 checks must use the tagged repositories and reject out-of-scope fixture changes")
+    legacy_setup = (
+        b"          # The retained R4 tests resolve their original Windows checkout paths here.\n"
+        b"          legacy_root=\"$RUNNER_TEMP/r4-paths/Projetos/Techridy\"\n"
+        b"          mkdir -p \"$legacy_root\"\n"
+        b"          git worktree add --detach \"$legacy_root/okto_labs_pulse_core\" refs/tags/upstream/core/v0.4.3\n"
+        b"          git worktree add --detach \"$legacy_root/okto_labs_pulse_community\" refs/tags/upstream/community/v0.4.3\n"
+        b"          ln -sT -- \"$RUNNER_TEMP/r4-paths\" 'frontend/D:'\n"
+        b"          trap 'rm -f -- frontend/D:' EXIT\n"
+    )
+    frontend_command = b"          npm --prefix frontend test\n"
+    prior_workflow = git("show", f"{bootstrap_source}:{path}").replace(b"\r\n", b"\n")
+    require(prior_workflow.count(frontend_command) == 1
+            and raw == prior_workflow.replace(frontend_command, legacy_setup + frontend_command, 1),
+            "The CI worktree setup must preserve the previously qualified workflow commands")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")

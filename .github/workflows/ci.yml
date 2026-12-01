@@ -101,6 +101,13 @@ jobs:
           node scripts/verify_lite_ui_declarations.mjs HEAD
           node scripts/verify_lite_frontend_resources.mjs HEAD
           node scripts/verify_lite_frontend_rest_consumers.mjs
+          # The retained R4 tests resolve their original Windows checkout paths here.
+          legacy_root="$RUNNER_TEMP/r4-paths/Projetos/Techridy"
+          mkdir -p "$legacy_root"
+          git worktree add --detach "$legacy_root/okto_labs_pulse_core" refs/tags/upstream/core/v0.4.3
+          git worktree add --detach "$legacy_root/okto_labs_pulse_community" refs/tags/upstream/community/v0.4.3
+          ln -sT -- "$RUNNER_TEMP/r4-paths" 'frontend/D:'
+          trap 'rm -f -- frontend/D:' EXIT
           npm --prefix frontend test
 
       - name: Install and exercise the wheel outside the checkout
