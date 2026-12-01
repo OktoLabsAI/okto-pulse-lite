@@ -10439,3 +10439,21 @@ three routers. The source verifier rejected a changed CRUD status
 assertion. A04 remains partial for the wider behavioral review.
 [Strict file comparison](inventory/r5-product-file-authority.json) ·
 [REST fixture evidence](inventory/r5-core-uow-test-fixture-review.json).
+
+### Remaining Core distribution test deltas
+
+The review accounts for all 44 Core Python test files classified
+M01/R07 with changes beyond namespace relocation and without a prior
+whole-file review. Earlier evidence qualifies 21 files. The 23 other
+files include the checkout helper and 22 executed test modules. The
+source comparison identifies 38 edited test declarations, three new
+declarations and one renamed counterpart. The renamed test exercises the
+same isolated Core import through the single Lite wheel.
+
+Pytest collected 277 variants. The initial run passed 276; the skipped
+resource token-budget case passed when rerun with the locked tokenizer
+version. The tests covered both checkout layouts, malformed source scans,
+the pinned standalone Core wheel and a fresh Lite wheel. The verifier
+checks every recorded test selector and rejects missing variants. The
+wider A04 behavioral review remains partial.
+[Core distribution test delta evidence](inventory/r5-core-distribution-test-deltas.json).

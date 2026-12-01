@@ -122,6 +122,7 @@ from verify_lite_release_config import verify_release_config
 from verify_lite_generated_frontend import REPORT as GENERATED_FRONTEND_EVIDENCE, verify_generated_frontend
 from verify_lite_product_file_authority import verify_product_file_authority
 from verify_lite_core_test_paths import verify_core_test_paths
+from verify_lite_core_test_deltas import verify_core_test_deltas
 from verify_lite_uow_test_fixtures import verify_uow_test_fixtures
 from replay_lite_architecture_closeout import installed_fixture
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
@@ -5033,6 +5034,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     frontend_inventory_replay = verify_frontend_inventory_replay(root, ui, entries, verify_artifacts=verify_replay_artifacts)
     product_files = verify_product_file_authority(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     core_test_paths = verify_core_test_paths(root, matrix)
+    core_test_deltas = verify_core_test_deltas(root, matrix)
     uow_test_fixtures = verify_uow_test_fixtures(root, matrix)
     writer_pair = verify_current_writer_pair(root) if verify_replay_artifacts else None
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -5343,6 +5345,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "current_generated_frontend": generated_frontend,
             "product_file_authority": product_files,
             "core_test_source_path_review": core_test_paths,
+            "core_test_distribution_deltas": core_test_deltas,
             "core_uow_test_fixtures": uow_test_fixtures,
             "task_threshold_labels": task_threshold_labels,
             "excalidraw_import_keyboard": excalidraw_import,

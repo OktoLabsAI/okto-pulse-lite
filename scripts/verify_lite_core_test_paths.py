@@ -131,12 +131,16 @@ def normalized_paths(source: bytes, *, tagged: bool) -> tuple[str, int]:
     return repr(ast_structure(tree)), normalizer.matches
 
 
-def core_test_path_review(candidate: str) -> dict:
+def core_test_delta_rows(candidate: str) -> list[dict]:
     deltas = []
     audit_pinned_files(candidate, file_deltas=deltas)
-    rows = [row for row in deltas if row["authority"] == "M01/R07"
+    return [row for row in deltas if row["authority"] == "M01/R07"
             and row["candidate_path"].startswith(TEST_ROOT) and row["candidate_path"].endswith(".py")
             and row["matching_file_review"] == "false" and row["disposition"] == "MODIFY"]
+
+
+def core_test_path_review(candidate: str) -> dict:
+    rows = core_test_delta_rows(candidate)
     sources = read_blobs({row[key] for row in rows for key in ("baseline_blob", "candidate_blob")})
     cases = {}
     for row in rows:
