@@ -65,8 +65,12 @@ def report_graph_health(monkeypatch, caplog, request):
                **{field: result.get(field) for field in fields})
         def cause_reason(error):
             cause = error.__cause__
+            native = getattr(cause, "__cause__", None)
+            details = getattr(native, "details", {})
             return (type(cause).__name__, str(getattr(cause, "reason", "")),
-                    type(getattr(cause, "__cause__", None)).__name__)
+                    type(native).__name__, str(native)[:300], str(details.get("field", "")),
+                    *(str(details.get(key, "")) for key in (
+                        "last_committed_lsn", "checkpoint_lsn", "wal_committed_lsn")))
 
         failures = {
             (entry.msg.split()[0], type(entry.args[-1]).__name__, str(entry.args[-1])[:240],
