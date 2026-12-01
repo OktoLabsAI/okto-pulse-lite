@@ -30,6 +30,7 @@ FRONTEND_RUNTIME = "inventory/r5-frontend-runtime-file-deltas.json"
 CORE_BEHAVIORAL_TESTS = "inventory/r5-core-behavioral-test-file-deltas.json"
 STARTUP_STORAGE = "inventory/r5-startup-storage-file-deltas.json"
 RESOURCE_LINEAGE = "inventory/r5-resource-lineage-file-deltas.json"
+DELIVERY_CURRENTNESS = "inventory/r5-delivery-currentness-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -52,6 +53,7 @@ FILE_REPORTS = (
     CORE_BEHAVIORAL_TESTS,
     STARTUP_STORAGE,
     RESOURCE_LINEAGE,
+    DELIVERY_CURRENTNESS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -365,13 +367,13 @@ def build_file_review_index(root: Path, matrix):
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
-                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE}:
+                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS}:
             verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
         if relative == CORE_BEHAVIORAL_TESTS:
             verify_core_behavioral_test_scope(root, reviewed)
         if relative == STARTUP_STORAGE:
             verify_startup_storage_scope(root, reviewed)
-        if relative == RESOURCE_LINEAGE:
+        if relative in {RESOURCE_LINEAGE, DELIVERY_CURRENTNESS}:
             verify_community_pytest_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)

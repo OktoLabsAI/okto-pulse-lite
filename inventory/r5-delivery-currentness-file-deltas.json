@@ -1,0 +1,662 @@
+{
+  "scope": "Tagged-to-release review of delivery evidence, scenario currentness, native validation and lifecycle gates.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
+  "standard_marker": "not e2e and not stress",
+  "raw_observations": {
+    "pending-delivery-gates": {
+      "test_source": "9eeabc6affaad78f9ed4ead6e8e2fd495838cfa9",
+      "raw_junit_sha256": "5e7eec565dd2ab2600c47cbda65b02477cb63ca54cb7e452855b2f912d3c6910",
+      "passed": 189
+    },
+    "pending-delivery-currentness": {
+      "test_source": "9eeabc6affaad78f9ed4ead6e8e2fd495838cfa9",
+      "raw_junit_sha256": "19753cb5ba50352f8125656c623cd521c7a1c74bf4eaf00f2467d9e7196da9a5",
+      "passed": 53
+    },
+    "delivery-native-side": {
+      "test_source": "b691d7b1e226b95e8bc1e1bc26761b22be4aaba4",
+      "raw_junit_sha256": "1bfce9b8b892b5b95fbcfe3e523f040440f232140d64c45d0713f50fbbfb1af0",
+      "passed": 19
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml",
+        "sha256": "985bee2f3d61617927c23c95d1e43c84c8d534500d64eb48d8c9976078bf0509"
+      },
+      "passed": 189,
+      "files": {
+        "tests/test_completion_authenticated_delivery.py": "c0324f4b657e8461ff13b473438dbbca02783ae5",
+        "tests/test_delivery_incremental_tests.py": "0a3493b1127730ff211bfc0405855b0978ac4554",
+        "tests/test_delivery_progress.py": "9e267019d8ef2feb5c88881985b3455ddcc2bf1e",
+        "tests/test_delivery_readiness_authorization.py": "3caf0c0a0eda2beaa41baae6d2f41c8c2532aa64",
+        "tests/test_delivery_readiness_batch.py": "523dc31c75035e0f7c63700f9481ff03a4ba6c92",
+        "tests/test_delivery_readiness_rejections.py": "dc3835d078f9a2d147b4cc13093ebe1a4e62365d",
+        "tests/test_delivery_resume_limits.py": "7a33e637d15014e7b819c64f2274a35481166806",
+        "tests/test_delivery_selection.py": "383e15f3fb9ae4cb7202b7fafff23dbce24aafdd",
+        "tests/test_single_agent_spec_execution.py": "23b99be61d89e2aa98fd34a49eab2cb9ee8ee0fd",
+        "tests/test_test_card_creation_surfaces.py": "048286da1a96086535773f71d7766cb612b9da19"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml",
+        "sha256": "7a97dc2cf5386b1385425ca4c109d017477779d3c3151d2b028db739668837f0"
+      },
+      "passed": 53,
+      "files": {
+        "tests/test_native_br_verification_reuse.py": "106be01c8daaa628ed75e0bfa04d470875a5aa58",
+        "tests/test_native_mixed_verification.py": "83f2880d451f5833d1fea28cb8e828acf4642288",
+        "tests/test_native_operational_partial_failure.py": "17eabd047f07616de2286b2f7456fcfbbf901558",
+        "tests/test_native_verification_applicability.py": "04813a59072bd5094006ce9f89668d3456b33357",
+        "tests/test_scenario_readiness_currentness.py": "15da0163c9f6c52eedc4d9eb52cfef676691e414",
+        "tests/test_scenario_verification_method.py": "888d346880af7cbbe83722365138148a7512af15",
+        "tests/test_verification_currentness_invalidation.py": "f27751a8d5f8cf36518b6b806c9a181a11eb88bc",
+        "tests/test_verification_issuance_rest_transactions.py": "0f0c248e4da0ebc75627c58712ec0cbcc706cee6"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "sha256": "563637b8505fa5a2239587f50cef1ef2ef5a186fa97cc7f425f3bac340a7ff7f"
+      },
+      "passed": 19,
+      "files": {
+        "tests/test_lite_bug_regression.py": "bab331b4d1f730578fb5a4d73e63fcbfb4990195",
+        "tests/test_lite_completion.py": "0db8225ccb657fe36aa332e2c63ef1467db188d7",
+        "tests/test_lite_quality_assessment_transport.py": "ba75fd495d1b7c0c0c3e179fa0ca74a9ddf247d3",
+        "tests/test_structured_spec_transport.py": "f08819a22f419cb0acfb2a48aa0ee3d219d3d83e"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml",
+        "sha256": "ad2d7d82b864a5efa98f3fcf965ecf75c01ae9d971819d50ad61923e60d2520b"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_architecture_mockup_migration.py": "25cd1d3b9f45b19f02514befdd07aad339b56e70",
+        "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+        "tests/test_lite_mcp_knowledge.py": "c1b2768e10fa394d9e38ecef8a982b6606daf4e8",
+        "tests/test_lite_mcp_resources.py": "22a478ad6ebff16ed64f80239952551c81f2191a",
+        "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "passed": 1047,
+      "junit": {
+        "path": "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "sha256": "d605a7e739d2db4cf184f3fe9870e4eb0c3809ab476816197569340b6e8a7e44"
+      },
+      "files": {
+        "upstream/core/tests/test_activity_log_cursor_pagination.py": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+        "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07",
+        "upstream/core/tests/test_board_governance_settings.py": "4116da2691d3f4a090c46bb591f15ce21fb65db1",
+        "upstream/core/tests/test_bug01_a2_confirm_consumability.py": "924c3a9beef2cac27114f6a908aab8283636e1f7",
+        "upstream/core/tests/test_bug_evaluate_s2.py": "6d7b5ac2744ec9d0e74d9a0f8389fc5c405050d0",
+        "upstream/core/tests/test_bug_flow_doc_reconciliation.py": "784624117fb1b0704230de1db62ecfad5cab5f46",
+        "upstream/core/tests/test_card_resequence.py": "1a2026231aedbca3dc2808bf6d383bfe97786917",
+        "upstream/core/tests/test_card_resequence_contract.py": "90853b297f494cf12d93064a04d37ea3dfcc9da5",
+        "upstream/core/tests/test_code_traceability_application.py": "14d6040e1589d641204e51dff9990fe4f7efa342",
+        "upstream/core/tests/test_code_traceability_events_kg.py": "b8175bb479a6bfc9fcf155a13502ec1eadddd6de",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py": "7e7e7a3c0bb3a72b7c15941d8fbdd4a6f2f5be53",
+        "upstream/core/tests/test_cognitive_policy_preservation.py": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+        "upstream/core/tests/test_e2e043_kg_boundaries.py": "4783d66a40cc81a6d47f1126b8af253a310a7259",
+        "upstream/core/tests/test_evidence_v2_gate_integration.py": "8c6996927525e1523a0f5abc121f2e1c4ba1f53d",
+        "upstream/core/tests/test_evidence_v2_mcp_boundary.py": "b9d9b584a7f38a16cabba5eeae80a3ab730dc94e",
+        "upstream/core/tests/test_flow_health_settings.py": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+        "upstream/core/tests/test_kg_decision_history_semantic.py": "5010f75564ce417e5e13e71e36bc548c8e5b53bf",
+        "upstream/core/tests/test_kg_global_discovery.py": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+        "upstream/core/tests/test_kg_graph_export.py": "788bec49a01a157ede26a5e9cb32f5a5a562d95a",
+        "upstream/core/tests/test_kg_mcp_acl_safe_write.py": "f5668a4018a4afc113b94772c1ead8bd32019882",
+        "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5",
+        "upstream/core/tests/test_mcp_context_projection.py": "e697bf69979a52040507e0d42049ddcdafbb656c",
+        "upstream/core/tests/test_mcp_current_validation_context.py": "303fb6ce496168851b1e8c91f478a80487a8290d",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py": "e3422dd6a20eaf34c530547c69bdeb8c911560ed",
+        "upstream/core/tests/test_mcp_mutation_granular_permissions.py": "a46280f8dc1e2f846f233db7e6ff7445911242fb",
+        "upstream/core/tests/test_native_projection_preparation.py": "0a1040dca8ae359ad2b4645aa709b49b63598b43",
+        "upstream/core/tests/test_open_qa_count_badges.py": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+        "upstream/core/tests/test_r01a_agents_crud_uow.py": "e9e9eb2f95c35f6a41a40adc04488d4f408fc660",
+        "upstream/core/tests/test_r01a_mcp_card_uow.py": "a763ba53554f52ca0805013cad54a7493625bb33",
+        "upstream/core/tests/test_r01a_mcp_consolidation_uow.py": "eccf236d4c1d5ef1ae969332a084f7d448583d95",
+        "upstream/core/tests/test_r01a_mcp_ideation_uow.py": "96692598d5da4aa059b835b890f1cef70d001f99",
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+        "upstream/core/tests/test_r01a_mcp_spec_uow.py": "fe941a04a7aea75c7dd2f2cfcc776b48dfbd4f7f",
+        "upstream/core/tests/test_r01a_spec_crud_uow.py": "1ea4a3a927c116df90fea527b738cb7156bbebf4",
+        "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+        "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+        "upstream/core/tests/test_r5_imp2_skip_overrides.py": "5106bb8481cdf4fd07dcaadbf4e5c60ee44528fc",
+        "upstream/core/tests/test_r5_impl3_qa_role_separation.py": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+        "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py": "288419612ec9a7953938cfee2febc786fd974e36",
+        "upstream/core/tests/test_rkg05_health_readiness.py": "4791c7ba5d176f4001784a4d0ceb0fe503ac28ff",
+        "upstream/core/tests/test_rkg07_replay_regression.py": "dda93b794f232a7d272686e416546c20687c03bf",
+        "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+        "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
+        "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py": "b2fb069833e671b15665f2c006422dd4a14738c2",
+        "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py": "734c5ab1bc761a3d2156d6fe4b6c443e61c2aaa7",
+        "upstream/core/tests/test_spec_coverage_cancelled_filter.py": "9cbe9379ab047aba6feaf4aaff93b2bf865474a6",
+        "upstream/core/tests/test_spec_evaluation_rest_parity.py": "27defda078bac0eb894ba7d3ca5fdb0ce40dd902",
+        "upstream/core/tests/test_spec_planning_readiness.py": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+        "upstream/core/tests/test_story_refinement_rest_regressions.py": "0861241a96e07e2c404d5db331c660de3a59e694",
+        "upstream/core/tests/test_task_rejected_lifecycle_core.py": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+        "upstream/core/tests/test_task_requirement_link_gate.py": "3edeaf8a49d646dbc6bb228a40a19ff9d59a0cb6",
+        "upstream/core/tests/test_test_scenario_lifecycle.py": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695",
+        "upstream/core/tests/test_transition_core_authorization.py": "d373102c8e808cbafa718e23af2f0434ccecc16b",
+        "upstream/core/tests/test_validation_gates_unchanged.py": "677f26a2a186804ff26853580f4a063923f6761c"
+      }
+    }
+  ],
+  "packaged_sources": {
+    "src/core/services/delivery_readiness_lifecycle.py": {
+      "wheel_member": "core/services/delivery_readiness_lifecycle.py",
+      "sha256_lf": "9eeca196f58a736ca95b10fbc0d496a62e1287a07bb717b5f8377e1fa5e3e99c"
+    },
+    "src/core/domain/test_scenarios.py": {
+      "wheel_member": "core/domain/test_scenarios.py",
+      "sha256_lf": "2b830ea93243e56e3ca76dfcb1bde8870dadb26183da625dc49583c77b6c0f4e"
+    },
+    "src/core/services/delivery_evidence.py": {
+      "wheel_member": "core/services/delivery_evidence.py",
+      "sha256_lf": "5ffc09f54b9a9b4260c2c810ec8fd62e398d008dc452421ae94e2d3032a90ae1"
+    },
+    "src/pulse_lite/adapters/delivery_resume_reader.py": {
+      "wheel_member": "pulse_lite/adapters/delivery_resume_reader.py",
+      "sha256_lf": "41ccb454d2dec686eb077982528a76f1e4226972f6893b6a066cbc51de11d0d4"
+    },
+    "src/core/services/bug_regression_scenarios.py": {
+      "wheel_member": "core/services/bug_regression_scenarios.py",
+      "sha256_lf": "e4fc11034e15697e6213c9cc997d0420bcb0a9dd9ea48a0caba77db7aaf2cd34"
+    },
+    "src/core/domain/verification_currentness.py": {
+      "wheel_member": "core/domain/verification_currentness.py",
+      "sha256_lf": "6bc0ee23396ff1c6c7693f1f29a043fbd2383c71b68ec63f8b9ce4f5b603dfc9"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_verification_currentness.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_verification_currentness.py",
+      "sha256_lf": "6d72ff62fdf2a906d68dc4f9b13e28df90aa9c5ad1aacc0d3b4af59cab88ae2d"
+    },
+    "src/core/application/use_cases/allowed_transitions.py": {
+      "wheel_member": "core/application/use_cases/allowed_transitions.py",
+      "sha256_lf": "0ad97dbcd189e2f3ac28fb12fb86664485945ebefe3fe42d8fe4b4497134cf10"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_policy_subject_versioning.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_policy_subject_versioning.py",
+      "sha256_lf": "f53a7beae227e3cf88418c8b8568353ae9119217b88bb27945e25d6f81b8f04a"
+    },
+    "src/core/domain/quality_assessment.py": {
+      "wheel_member": "core/domain/quality_assessment.py",
+      "sha256_lf": "14b091ce2e4922701e55b2b02cad8ed33851fc19a9a9f039ec7bb218c77c8e70"
+    },
+    "src/core/application/use_cases/quality_assessment.py": {
+      "wheel_member": "core/application/use_cases/quality_assessment.py",
+      "sha256_lf": "37cf9660b5e89431cb38ea3666d670d0ca3d013c4475ad87f8cc03cc22784b1e"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+      "sha256_lf": "bfd98defecce239536d6ba213e22e311a10feaaddf1d41526035e1211dbce077"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+      "sha256_lf": "66eb6600d1433bc51fcaddf8a583eaed08dd16f420ff8124ee9a7b54f49fd363"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "src/core/application/use_cases/allowed_transitions.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+      "authority": "M03/M05/M07/M08/R01/R06/A1-06/A1-07",
+      "baseline_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+      "candidate_blob": "a6c0fc5d3381083db9f130f36bce723a2d5460e4",
+      "authorized_delta": "Project native Spec validation from Review and the configured start and progress gates. Reuse recorded Bug regression evidence and the native decomposition blocker code.",
+      "review": "Preview matches the native Spec start and quality gates from Review and uses current scope for completion where available. Bug severity policy and fresh directly linked regression evidence use the same decision as a move.",
+      "cases": [
+        "tests/test_delivery_readiness_authorization.py::test_native_test_card_admission_matches_readiness_without_writes[empty_links-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_native_test_card_admission_matches_readiness_without_writes[missing_scenario-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_native_test_card_admission_matches_readiness_without_writes[ready-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_native_test_card_admission_matches_readiness_without_writes[tampered-native_schema]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[critical-critical-True-True]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[critical-major-True-False]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-critical-False-False]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-critical-True-True]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-major-True-True]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-minor-True-False]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[minor-minor-True-True]",
+        "tests/test_lite_bug_regression.py::test_direct_regression_allows_entry_without_a_test_card",
+        "tests/test_lite_bug_regression.py::test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-01T00:00:00Z-False]",
+        "tests/test_lite_bug_regression.py::test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-03T00:00:00Z-True]",
+        "tests/test_lite_bug_regression.py::test_direct_regression_refuses_an_unrelated_origin",
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "src/core/application/use_cases/quality_assessment.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/quality_assessment.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "6f5210448df71e8058c41aa1116353ebb3cf030d",
+      "candidate_blob": "36350fabacfaae9802bc4d9b03de6972684ece60",
+      "authorized_delta": "Compare exact ambiguity retries with the original receipt input after materializing questions.",
+      "review": "Normalizes replayed ambiguity anchors against the receipt's original inputs after the first attempt materializes questions. Repeated request keys still detect a changed request.",
+      "cases": [
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once[ideation]",
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once[refinement]"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml"
+      ]
+    },
+    "src/core/domain/quality_assessment.py": {
+      "id": "files:core:src/okto_pulse/core/domain/quality_assessment.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "8e7da86c99c00f533a4de701a71fabd04c60883c",
+      "candidate_blob": "9d1ee73faf965e4c2c844b1c5f83e9f60b832a2a",
+      "authorized_delta": "Carry the immutable assessment input digest in a replay lookup result.",
+      "review": "Keeps the original normalized input digest on the typed replay result for existing receipts. The retry carries the same findings and does not create another set of questions.",
+      "cases": [
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once[ideation]",
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once[refinement]"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml"
+      ]
+    },
+    "src/core/domain/test_scenarios.py": {
+      "id": "files:core:src/okto_pulse/core/domain/test_scenarios.py",
+      "authority": "M01/M02/K15/A46",
+      "baseline_blob": "54ac2d4377a1d9c56312eb314762ba7666307611",
+      "candidate_blob": "fb2b7efb936caa2b0f923021e3f5c9d8cc009037",
+      "authorized_delta": "Share the typed native conflict for duplicate Board-scoped test scenario identities.",
+      "review": "Shares a typed duplicate identity conflict for the existing Board-scoped scenario write fence. The closed verification method and scenario type values remain.",
+      "cases": [
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "upstream/core/tests/test_test_scenario_lifecycle.py::test_update_spec_rejects_board_wide_test_scenario_identity_conflict",
+        "upstream/core/tests/test_test_scenario_lifecycle.py::test_update_spec_rejects_duplicate_scenario_ids_inside_candidate"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/domain/verification_currentness.py": {
+      "id": "files:core:src/okto_pulse/core/domain/verification_currentness.py",
+      "authority": "M01/M05/M08/K15/A1-05/A1-07",
+      "baseline_blob": "c69e97ebccfeaab6e7f5e63ef7137d8bcdbbf11a",
+      "candidate_blob": "7a5b2441243a6f77aa14855feccce2b61c90ee58",
+      "authorized_delta": "Publish authenticated native HTTP replay with manifest identity while retaining exact source-based applicability for delivery credit.",
+      "review": "An authenticated HTTP replay binds the operational manifest without claiming source applicability. Runner evidence retains its exact source identities and closed shape, and scoped report outcomes retain their signed method.",
+      "cases": [
+        "tests/test_native_mixed_verification.py::test_mixed_authenticated_report_current_credit[demonstration-native_schema]",
+        "tests/test_native_mixed_verification.py::test_mixed_authenticated_report_current_credit[inspection-native_schema]",
+        "tests/test_native_mixed_verification.py::test_mixed_authenticated_report_current_credit[static_analysis-native_schema]",
+        "tests/test_native_verification_applicability.py::test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition[native_schema]",
+        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation[native_schema]"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "src/core/services/bug_regression_scenarios.py": {
+      "id": "files:core:src/okto_pulse/core/services/bug_regression_scenarios.py",
+      "authority": "M07/M08/R06",
+      "baseline_blob": "cda2438d5a9d9510bda774930a057536d9baf6cf",
+      "candidate_blob": "dba9353daa3d951defaf65edb89216b1af6e52f4",
+      "authorized_delta": "Allow direct eligible regression scenarios while preserving fresh validation and scope.",
+      "review": "Allows direct scoped regression links as a Test Card alternative. Rechecks eligibility, authenticated outcome and observation time, including exclusion of unrelated origins and observations before the Bug.",
+      "cases": [
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[critical-critical-True-True]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[critical-major-True-False]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-critical-False-False]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-critical-True-True]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-major-True-True]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[major-minor-True-False]",
+        "tests/test_lite_bug_regression.py::test_board_bug_severity_threshold_matches_preview_and_move[minor-minor-True-True]",
+        "tests/test_lite_bug_regression.py::test_direct_regression_allows_entry_without_a_test_card",
+        "tests/test_lite_bug_regression.py::test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-01T00:00:00Z-False]",
+        "tests/test_lite_bug_regression.py::test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-03T00:00:00Z-True]",
+        "tests/test_lite_bug_regression.py::test_direct_regression_refuses_an_unrelated_origin",
+        "tests/test_verification_currentness_invalidation.py::test_bug_regression_uses_current_native_observation_and_preserves_corrective_scope"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "src/core/services/delivery_evidence.py": {
+      "id": "files:core:src/okto_pulse/core/services/delivery_evidence.py",
+      "authority": "M05/M08/R03/R05",
+      "baseline_blob": "c8c7d8c55b0a83e8837fee0215681b8e855159b8",
+      "candidate_blob": "006872829d60ad94c597fbad98c2489d5e11ac6d",
+      "authorized_delta": "Use current scope results for Lite completion and keep evidence recording and projections.",
+      "review": "Uses current scoped Lite evidence for Spec completion and for a Card in that Spec. Native delivery evidence paths and recording retain their original gate when the Lite store is absent.",
+      "cases": [
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "upstream/core/tests/test_evidence_v2_gate_integration.py::test_failed_test_execution_can_finish_without_claiming_product_passed"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml"
+      ]
+    },
+    "src/core/services/delivery_readiness_lifecycle.py": {
+      "id": "files:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py",
+      "authority": "M05/M08",
+      "baseline_blob": "24d69aecc51e7e6147ce1929bec204312e98f901",
+      "candidate_blob": "475c66bd4ff41177623b87f29ca40014379a2de0",
+      "authorized_delta": "Evaluate the same progress gate in native completion readiness.",
+      "review": "Evaluates the same current scope progress rule in the native read-only completion calculation and retains the native gate result when Lite has no completion store.",
+      "cases": [
+        "tests/test_delivery_readiness_authorization.py::test_authenticated_test_outcome_can_finish_execution_without_requiring_pass[False-failed-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_authenticated_test_outcome_can_finish_execution_without_requiring_pass[False-passed-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_authenticated_test_outcome_can_finish_execution_without_requiring_pass[True-failed-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_authenticated_test_outcome_can_finish_execution_without_requiring_pass[True-passed-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_native_spec_gate_is_evaluated_in_authorized_snapshot_without_writes[local-native_schema]",
+        "tests/test_delivery_readiness_authorization.py::test_native_spec_gate_is_evaluated_in_authorized_snapshot_without_writes[tenant-readiness-native_schema]",
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/delivery_resume_reader.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+      "authority": "M01/M02/R08/K15/K17",
+      "baseline_blob": "bd8d23e3fea3c6e3002ee4e1ad4730fb60d5b9be",
+      "candidate_blob": "22e05a462a5590948330ee40aafe16adb56af13f",
+      "authorized_delta": "Share the retained native resume budget with the Lite REST projection.",
+      "review": "Uses the shared resume budget for the same native relational projection. The response limit includes transport metadata and truncation preserves the full progress page and its cursor.",
+      "cases": [
+        "tests/test_delivery_resume_limits.py::test_multibyte_manifest_is_capped_without_skipping_progress_cursor"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_policy_subject_versioning.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_policy_subject_versioning.py",
+      "authority": "M01/M05/M08/K15/A1-05/A1-07",
+      "baseline_blob": "4abcd9e42c82367d2d504adb1d04f5190fa52a6e",
+      "candidate_blob": "33b54023dc8d4a818fbfe16af3555e6edf28ed43",
+      "authorized_delta": "Fence scenario status and evidence with the scenario policy epoch while reserving the Spec revision for changes to authored content.",
+      "review": "Changing only scenario status or evidence advances the native scenario authority without claiming a new authored Spec revision. Semantic changes and scope invalidation continue to fence earlier results.",
+      "cases": [
+        "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[criterion-bulk]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[criterion-orm]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[method-bulk]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[method-orm]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[remove_evidence-bulk]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[remove_evidence-orm]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[reset-bulk]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[reset-orm]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[semantic-bulk]",
+        "tests/test_verification_currentness_invalidation.py::test_all_native_writers_invalidate_only_affected_scenario[semantic-orm]",
+        "tests/test_verification_currentness_invalidation.py::test_unrelated_scenario_criterion_and_cosmetic_edits_preserve_current_fact"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py",
+      "authority": "M08/R01/M14/R04/A1-06/M02/R08/K15/K17",
+      "baseline_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+      "candidate_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+      "authorized_delta": "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review. Return the original receipt input digest to the replay validator.",
+      "review": "Enforces Board membership for local operator review, supports native requirement lint in Review and returns the original receipt digest for an exact ambiguity replay.",
+      "cases": [
+        "tests/test_delivery_readiness_authorization.py::test_local_operator_projections_use_board_access_independently_of_agent_preset[native_schema]",
+        "tests/test_lite_quality_assessment_transport.py::test_requirement_lint_keeps_native_scale_receipt_and_replay",
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once[ideation]",
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once[refinement]"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py",
+      "authority": "M02/M03/M04/M08/R01/A1-06",
+      "baseline_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+      "candidate_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+      "authorized_delta": "Share the transaction-local summary and show the same frozen validation gates in Review and Approved.",
+      "review": "Uses current Review and Approved states for native cycle admission and derives planning and cycle summaries inside the caller's scoped transaction. Existing cycle sections remain permission-filtered.",
+      "cases": [
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_verification_currentness.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py",
+      "authority": "M01/M05/M06/M07/M08/K15/A1-05/A1-07",
+      "baseline_blob": "92207fd8e271c37e07cd6304c5ea32314d951806",
+      "candidate_blob": "c0ce8a76f6ef00f3b012f099c3f4235afec09949",
+      "authorized_delta": "Project authenticated operational outcomes and stale history for shared progress and Bug regression.",
+      "review": "Reads authenticated results from the current Spec edition, generation and operational head. Historical invalidation yields stale observations without credit, and regression reads use the signed observation time.",
+      "cases": [
+        "tests/test_native_operational_partial_failure.py::test_operational_partial_failure_never_becomes_coverage[False-native_schema]",
+        "tests/test_native_operational_partial_failure.py::test_operational_partial_failure_never_becomes_coverage[True-native_schema]",
+        "tests/test_verification_currentness_invalidation.py::test_bug_regression_uses_current_native_observation_and_preserves_corrective_scope",
+        "tests/test_verification_currentness_invalidation.py::test_edit_restore_identical_semantics_never_revives_proof",
+        "tests/test_verification_currentness_invalidation.py::test_generation_and_readiness_rollback_with_source_write",
+        "tests/test_verification_currentness_invalidation.py::test_new_outcomes_preserve_other_bases_including_incomplete_ready_summary"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_completion_authenticated_delivery.py": {
+      "id": "files:community:tests/test_completion_authenticated_delivery.py",
+      "authority": "M01/K15/A1-05",
+      "baseline_blob": "7caac660bff99ceb5ca8a6e3f3a0089a29bfe865",
+      "candidate_blob": "c0324f4b657e8461ff13b473438dbbca02783ae5",
+      "authorized_delta": "Publish the real health probe through native verification after its Card and Spec basis is finalized.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_incremental_tests.py": {
+      "id": "files:community:tests/test_delivery_incremental_tests.py",
+      "authority": "M01/K15/A1-07",
+      "baseline_blob": "d30699f65666a761613a18b957cd48ba51b54b59",
+      "candidate_blob": "0a3493b1127730ff211bfc0405855b0978ac4554",
+      "authorized_delta": "Publish signed runs through native verification authority and verify superseded records in the ledger.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_progress.py": {
+      "id": "files:community:tests/test_delivery_progress.py",
+      "authority": "M01/M02/K15/A1-05",
+      "baseline_blob": "6465dba21509d50a80df1e5b5a7aee56bd924c79",
+      "candidate_blob": "9e267019d8ef2feb5c88881985b3455ddcc2bf1e",
+      "authorized_delta": "Use native transaction admission and assert Spec version stability from the persisted fixture baseline.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_readiness_authorization.py": {
+      "id": "files:community:tests/test_delivery_readiness_authorization.py",
+      "authority": "M01/M05/M08/K15/A1-07",
+      "baseline_blob": "0870b4287315707900dadf9be67de27ad8ba36f7",
+      "candidate_blob": "3caf0c0a0eda2beaa41baae6d2f41c8c2532aa64",
+      "authorized_delta": "Pin bounded readiness reads including verification state and basis heads.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_readiness_batch.py": {
+      "id": "files:community:tests/test_delivery_readiness_batch.py",
+      "authority": "A1-05",
+      "baseline_blob": "845e7569a0fe82474f79e953034f4f149c298efd",
+      "candidate_blob": "523dc31c75035e0f7c63700f9481ff03a4ba6c92",
+      "authorized_delta": "Correct the copied query budget for the tagged, bounded amendment attribution lookup.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_readiness_rejections.py": {
+      "id": "files:community:tests/test_delivery_readiness_rejections.py",
+      "authority": "K05/K15/A1-07",
+      "baseline_blob": "478e805e14c8715d6ae17649662b7b50db39bb22",
+      "candidate_blob": "dc3835d078f9a2d147b4cc13093ebe1a4e62365d",
+      "authorized_delta": "Retain rejection of missing or conflicting run bindings and verify that exact duplicates add no credit.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_resume_limits.py": {
+      "id": "files:community:tests/test_delivery_resume_limits.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "6c89ed4e9dc51bd01b2a48273e3b69cea7791d76",
+      "candidate_blob": "7a33e637d15014e7b819c64f2274a35481166806",
+      "authorized_delta": "Verify that REST resume still bounds multibyte manifests and preserves the progress cursor.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_delivery_selection.py": {
+      "id": "files:community:tests/test_delivery_selection.py",
+      "authority": "M01/M06/K15/A1-05/A1-07",
+      "baseline_blob": "dde4d2aae556b0fee50d0e8e1c087a353051f34a",
+      "candidate_blob": "383e15f3fb9ae4cb7202b7fafff23dbce24aafdd",
+      "authorized_delta": "Initialize native verification before checking current credit and selection history across scope changes.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_native_br_verification_reuse.py": {
+      "id": "files:community:tests/test_native_br_verification_reuse.py",
+      "authority": "K15/K17/A1-05",
+      "baseline_blob": "f0fbd954f562f97f57adec3b2b5a26ff371b8455",
+      "candidate_blob": "106be01c8daaa628ed75e0bfa04d470875a5aa58",
+      "authorized_delta": "Exercise native reservation, authenticated publication and shared verification across the delivery obligations.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_native_mixed_verification.py": {
+      "id": "files:community:tests/test_native_mixed_verification.py",
+      "authority": "K15/K17/A1-05",
+      "baseline_blob": "6de34adc9fe153940e99a15946f345d05579ccaa",
+      "candidate_blob": "83f2880d451f5833d1fea28cb8e828acf4642288",
+      "authorized_delta": "Reserve and publish the mixed native report before checking criterion-specific current proof.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_native_operational_partial_failure.py": {
+      "id": "files:community:tests/test_native_operational_partial_failure.py",
+      "authority": "K15/K17/A1-05",
+      "baseline_blob": "9936dd2164be8ab696f61efe09346b739f220425",
+      "candidate_blob": "17eabd047f07616de2286b2f7456fcfbbf901558",
+      "authorized_delta": "Reserve and publish the operational report before checking that partial telemetry gives no proof.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_native_verification_applicability.py": {
+      "id": "files:community:tests/test_native_verification_applicability.py",
+      "authority": "K15/K17/A1-05",
+      "baseline_blob": "68e2ffb5b3ef1cfc6a681e5bdc32f399cff00f21",
+      "candidate_blob": "04813a59072bd5094006ce9f89668d3456b33357",
+      "authorized_delta": "Reserve and publish native current proof while verifying that a fresh signature for an older scenario cannot satisfy the revised scope.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_scenario_readiness_currentness.py": {
+      "id": "files:community:tests/test_scenario_readiness_currentness.py",
+      "authority": "M05/M08/K15/A1-07",
+      "baseline_blob": "9985c88320f4783a68db0c2338d770682a89131e",
+      "candidate_blob": "15da0163c9f6c52eedc4d9eb52cfef676691e414",
+      "authorized_delta": "Refresh the post-adoption fixture through native verification and run the original invalidation assertions with an authenticated writer.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_scenario_verification_method.py": {
+      "id": "files:community:tests/test_scenario_verification_method.py",
+      "authority": "M05/M08/K15/K17/A1-07",
+      "baseline_blob": "50c988e7d61646fbe9379ba49dd560fb7aec0caf",
+      "candidate_blob": "888d346880af7cbbe83722365138148a7512af15",
+      "authorized_delta": "Exercise native HTTP issuance, publication and exact retry while checking that an operational observation grants no source-bound credit.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_single_agent_spec_execution.py": {
+      "id": "files:community:tests/test_single_agent_spec_execution.py",
+      "authority": "M01/K15/K17/A1-05",
+      "baseline_blob": "51e0e104f9c373df03793fdfaef82df7138143b8",
+      "candidate_blob": "23b99be61d89e2aa98fd34a49eab2cb9ee8ee0fd",
+      "authorized_delta": "Use the fixture database to reserve native verification while retaining the full MCP Draft-to-Done flow.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_test_card_creation_surfaces.py": {
+      "id": "files:community:tests/test_test_card_creation_surfaces.py",
+      "authority": "M03/M05/K11/K15",
+      "baseline_blob": "fed29df1eb4161745d1ba58039511527aee2bac7",
+      "candidate_blob": "048286da1a96086535773f71d7766cb612b9da19",
+      "authorized_delta": "Verify Test creation works under both Approved and execution states with one planning entry.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml"
+      ]
+    },
+    "tests/test_verification_currentness_invalidation.py": {
+      "id": "files:community:tests/test_verification_currentness_invalidation.py",
+      "authority": "M05/M07/M08/K15/A1-05/A1-07",
+      "baseline_blob": "717c1c28a6e30728906aaf33b3a2def7d603e8b7",
+      "candidate_blob": "f27751a8d5f8cf36518b6b806c9a181a11eb88bc",
+      "authorized_delta": "Verify stale and inconclusive evidence in Lite progress and current signed evidence in Bug regression.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    },
+    "tests/test_verification_issuance_rest_transactions.py": {
+      "id": "files:community:tests/test_verification_issuance_rest_transactions.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "468ea21ca631377c1036b77937d2f09d545d20ea",
+      "candidate_blob": "0f0c248e4da0ebc75627c58712ec0cbcc706cee6",
+      "authorized_delta": "Exercise inline REST replay with the native authority and separate reservation transaction.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-currentness.xml"
+      ]
+    }
+  }
+}

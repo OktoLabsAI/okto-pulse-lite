@@ -24,8 +24,15 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 679 files to strict or scoped source
-reviews. The broader review remains open for 141 files.
+approved matrix. It links 710 files to strict or scoped source
+reviews. The broader review remains open for 110 files.
+The delivery and verification review covers 13 packaged runtime files
+and 18 inherited test files. All 261 focused cases passed. The tests
+cover current evidence after a scenario changes, direct Bug regression
+links, native readiness and completion gates, and exact retries of
+quality assessments that materialize questions.
+[Delivery and verification evidence](inventory/r5-delivery-currentness-file-deltas.json).
+
 The resource and lineage review covers 11 packaged runtime files and
 10 inherited test files. The two focused runs passed all 172 cases.
 They exercised persisted `precedes` edges, concurrent dependency edits,
