@@ -1,0 +1,60 @@
+{
+  "scope": "All Community Python shards from the primary Ubuntu 24.04 run reconciled by exact test ID.",
+  "candidate": "63e2b1aa07801f68a8116296acd113f919660d0a",
+  "run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770",
+  "case_count": 8001,
+  "outcomes": {
+    "PASSED": 7975,
+    "SKIPPED": 25,
+    "FAILED": 1
+  },
+  "duplicate_or_missing_cases": 0,
+  "nonpassing": {
+    "tests/test_shutdown_signal_ownership.py::test_sigint_handler_is_owned_and_prior_handler_restored": "FAILED"
+  },
+  "previous_run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46640870816",
+  "outcome_deltas": {},
+  "shards": {
+    "1": {
+      "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770/job/142658954208",
+      "log_sha256": "1c36f1769fbed2a766d684970e4a8f9460c0b66d9fc063948cb84d2155dadc14",
+      "selection_sha256": "0b777ea37845df057cb2cbc4aeac072024a9a119006cab3313581f38227f1be1",
+      "cases": 2058,
+      "outcomes": {
+        "PASSED": 2052,
+        "SKIPPED": 6
+      }
+    },
+    "2": {
+      "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770/job/142658954252",
+      "log_sha256": "99a03725bef76ca6b722d9a820ccb592bfe3d6b9e68da2a7020a149e7185d7b3",
+      "selection_sha256": "e14fb36b6aaf05bf064a69bdea6fe732b870a1181d22576fffcc4e76e0c51b56",
+      "cases": 2068,
+      "outcomes": {
+        "PASSED": 2064,
+        "SKIPPED": 4
+      }
+    },
+    "3": {
+      "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770/job/142658954210",
+      "log_sha256": "8bacb3e8ac2c86914808707a9af150a7cd27345b4b43a49ceed8964a25c74981",
+      "selection_sha256": "1d6b8050b45ed1f687df4ad6696325eb61c027799d4903be52b7519e5be5982e",
+      "cases": 1978,
+      "outcomes": {
+        "PASSED": 1968,
+        "SKIPPED": 9,
+        "FAILED": 1
+      }
+    },
+    "4": {
+      "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770/job/142658954302",
+      "log_sha256": "ce193a2e23585f34d5f219ab2b0e2ce9378955cf2453bd99e7cc83c563775a8b",
+      "selection_sha256": "30944efbcbf9b221383516d42efa8215cafac4f902fabfe452586253a91c9ff2",
+      "cases": 1897,
+      "outcomes": {
+        "PASSED": 1891,
+        "SKIPPED": 6
+      }
+    }
+  }
+}

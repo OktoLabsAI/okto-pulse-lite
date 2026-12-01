@@ -9,7 +9,7 @@ results and status recorded at each checkpoint.
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
-| A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
+| A03 · Partial | The hosted suites reconciled 15,845 Core and 8,001 Community case IDs. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the qualified payload and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. At 390 pixels, the Board stage strip clipped the focused Specs and Ideations buttons. Both editions also showed a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) · [Board stage keyboard](inventory/r5-board-stage-keyboard-verification.json) · [Current keyboard tests](inventory/r5-accessibility-file-deltas.json) |
 | A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the two partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
 
@@ -85,6 +85,13 @@ same 1,946 case IDs. It recorded the same outcomes and no disk exhaustion.
 The current Community suite collected 8,001 selected cases. Collection
 across four jobs verified the same case identities with zero duplicates.
 [Community collection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
+
+The primary Ubuntu 24.04 run recorded all 8,001 Community cases with
+7,975 passes, 25 skips and one inherited Linux SIGINT failure. Every
+case had the same outcome as the preceding Ubuntu 24.04 run. All four
+shards completed without disk exhaustion.
+[Complete Community outcomes](inventory/evidence/current-pinned-file-delta/ci-community-complete-63e2b1aa.json) ·
+[Hosted SIGINT test](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46652173770/job/142658954210).
 
 The Ubuntu 26.04 Community jobs on shards 1, 2 and 4 completed every
 selected case. Shard 2 logged 19 missing-RTK failures and shard 4 logged
