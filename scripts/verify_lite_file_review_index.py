@@ -373,8 +373,26 @@ def verify_release_workflow_scope(root, report):
     _, build_marker, qualified_build = qualified_jobs.partition(b"  build-verify:\n")
     current_before, python_marker, current_jobs = raw.partition(b"  python-tests:\n")
     python_job, current_build_marker, current_build = current_jobs.partition(b"  build-verify:\n")
-    require(python_marker and before == current_before and build_marker == current_build_marker
-            and current_build == qualified_build, "The Core sharding diff extends beyond the Python test job")
+    require(python_marker and before == current_before and build_marker == current_build_marker,
+            "The CI jobs require the previously qualified workflow triggers and permissions")
+    docker_step = b"      - uses: docker/setup-buildx-action@v4\n"
+    app_job, docker_setup, docker_build = qualified_build.partition(docker_step)
+    image_job = (
+        b"  image-verify:\n"
+        b"    name: Build the local Docker image\n"
+        b"    runs-on: ubuntu-latest\n"
+        b"    timeout-minutes: 180\n\n"
+        b"    steps:\n"
+        b"      - uses: actions/checkout@v7\n"
+        b"        with:\n"
+        b"          persist-credentials: false\n\n"
+        b"      - name: Show available disk space\n"
+        b"        run: df -h /\n\n"
+    )
+    require(docker_setup and current_build == app_job.replace(
+        b"Verify the frontend, installed wheel and container", b"Verify the frontend and installed wheel", 1
+    ) + image_job + docker_step + docker_build,
+            "The frontend, installed wheel and image commands must run unchanged across separate runner disks")
     shard_report = json.loads(verify_file(root, report["workflow_evidence"]["core_shards"]).read_bytes())
     core_shards = shard_report["core_shards"]
     test_trees = {suite: git("rev-parse", f"HEAD:{suite}").decode().strip() for suite in ("upstream/core/tests", "tests")}
@@ -394,7 +412,8 @@ def verify_release_workflow_scope(root, report):
             "The frontend workflow replay refers to a different source")
     verify_file(root, frontend["workflow_shell_replay"])
     required_commands = (
-        "Verify the frontend, installed wheel and container",
+        "Verify the frontend and installed wheel",
+        "Build the local Docker image",
         "python -B scripts/verify_lite_inventory.py",
         "python -B scripts/verify_lite_file_delta.py --candidate HEAD --check",
         "python -B scripts/audit_lite_declarations.py --candidate HEAD --check",

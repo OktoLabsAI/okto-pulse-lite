@@ -80,7 +80,7 @@ jobs:
           uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "${selected[@]}"
 
   build-verify:
-    name: Verify the frontend, installed wheel and container
+    name: Verify the frontend and installed wheel
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
@@ -154,6 +154,19 @@ jobs:
             --community-repo "$PWD" --lite-wheel "${wheels[0]}"
           python -B scripts/smoke_lite_wheel.py --python "$installed" --wheel "${wheels[0]}" \
             --workdir "$RUNNER_TEMP/lite-smoke" --startup-timeout 240
+
+  image-verify:
+    name: Build the local Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Show available disk space
+        run: df -h /
 
       - uses: docker/setup-buildx-action@v4
 
