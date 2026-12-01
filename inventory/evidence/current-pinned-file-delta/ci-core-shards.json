@@ -3,7 +3,7 @@
   "workflow_source_commit": "0de85dc59f4e35309533a3182de06b1dadc37a94",
   "workflow_git_blob": "d34ecc39ee53de4c2404f5db9cc14d8a48ccb02c",
   "test_trees": {
-    "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
+    "upstream/core/tests": "7b68e58610892e12ea2cc6f6033bed0ead3cd450",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
   },
   "hosted_core_storage_annotation": {
@@ -143,7 +143,11 @@
       ],
       "local_junit_sha256": "99b1fa490ac12f1c3b4ca569ea9df223d443d5a6b6332bbee29bda62fbdf36c5",
       "propagated_setup_exit": 9,
-      "continued_after_failed_setup": true
+      "continued_after_failed_setup": true,
+      "portable_selector": {
+        "path": "inventory/evidence/current-pinned-file-delta/ci-readiness-portable-selector.json",
+        "sha256": "fc0181d9bc610fd264562633730282cb61c941c1a76ec222bb521ac7cd850bce"
+      }
     },
     "readiness_previous_binary": {
       "scenario": "test_sc24_read_rollback_and_previous_binary_refusal",

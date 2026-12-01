@@ -34,7 +34,7 @@
     },
     "core_shards": {
       "path": "inventory/evidence/current-pinned-file-delta/ci-core-shards.json",
-      "sha256": "a9a3d996b54d33ba2d4c4b02de7684cf41a832a6b8b995b63d6d89369a1115e1"
+      "sha256": "d71042b461889e1505d85ae24715b5521d82ed271fb5a8d0c1266d6ca6a49101"
     }
   },
   "raw_observations": {
