@@ -2030,7 +2030,7 @@
       "candidate_blob": "9d5dfbb5fd0e844d55cff89b430316db385ab505",
       "baseline_mode": "100644",
       "candidate_mode": "100644",
-      "review": "Pin the npm resolver for the tagged frontend lock, build and verify the embedded frontend, and forward wheel arguments with the original failure propagation."
+      "review": "Build and verify the embedded frontend before creating the unified wheel, forwarding wheel arguments and preserving failure status."
     },
     {
       "id": "files:community:docker-compose.prod.yml",
