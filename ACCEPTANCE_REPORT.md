@@ -61,6 +61,16 @@ selects the same 15,845 Core cases, with each case collected once.
 [Build and fixture replays](inventory/evidence/current-pinned-file-delta/ci-npm-and-rkg01.json).
 [Core collection comparison](inventory/evidence/current-pinned-file-delta/ci-core-collection-identity.json).
 
+The hosted build generated the frontend and wheel. Of 3,192 frontend
+tests, 3,190 passed. The two retained R4 scope checks could not open
+their Windows checkout paths on Linux. The runner now maps those
+paths to detached v0.4.3 worktrees. Both checks passed locally with
+the pinned worktrees and rejected the injected out-of-scope changes.
+The hosted Core worker also exhausted its disk. The test jobs now
+report available space and retain the temporary fixtures from failed
+tests. The local control verified that successful fixtures were removed.
+[Runner filesystem replays](inventory/evidence/current-pinned-file-delta/ci-runner-filesystem.json).
+
 The installed operations review covers nine files and 111 cases on D:.
 All eight cases for the installed recovery suite passed. The hard-kill
 case used a fresh disposable campaign with the required directory name

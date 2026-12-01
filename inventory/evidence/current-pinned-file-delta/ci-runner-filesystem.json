@@ -1,0 +1,38 @@
+{
+  "scope": "Supply the exact retained frontend checkouts and limit hosted pytest temporary data.",
+  "workflow_source_commit": "8dd07fc0ea75368fbf0c1c4ed55d028451b36763",
+  "workflow_git_blob": "87ba21e26c559b24dfd63993fedf4ce3b5399b20",
+  "r4_scope_guard": {
+    "scope": "Unchanged R4 frontend checks with actual detached v0.4.3 worktrees on Linux.",
+    "guard_git_blob": "7a88191d688252750ae88cc0d05ee84e87513433",
+    "pinned_worktrees": {
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    },
+    "clean_checks_passed": 2,
+    "dirty_controls_rejected": 2,
+    "assertions": [
+      "R4 AC7 — scope guard (zero okto_labs_pulse_core changes) > no changed okto_labs_pulse_core file carries an R4 symbol",
+      "R4 AC7 — scope guard (zero okto_labs_pulse_core changes) > within the community repo, backend python changes do not carry R4 symbols"
+    ],
+    "clean_junit_sha256": "97fc8e66f49a466d336d4a4fa43735c9b3a80a54a9cfe5175356a1ef1e11671a",
+    "dirty_junit_sha256": "91af825f0f2ec3fc4074361cb6e2e4df77e1594515657d84f82559cca8c1a1c8",
+    "hosted_failure_run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46602055760"
+  },
+  "pytest_retention": {
+    "observed": {
+      "all": [
+        "failed fixture",
+        "successful fixture"
+      ],
+      "failed": [
+        "failed fixture"
+      ]
+    },
+    "test_exit": 1
+  },
+  "hosted_core_storage_annotation": {
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46602055760/job/142485637475",
+    "failure": "No space left on device while the GitHub Actions worker wrote its diagnostic log."
+  }
+}
