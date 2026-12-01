@@ -72,6 +72,10 @@ each edition handled two signals delivered by the operating system and
 restored the default handler. Direct invocation of the registered POSIX
 handler delivered no callbacks, and both editions left a preexisting
 custom handler unrestored.
+The Ubuntu 24.04 Community rerun recorded the same 8,001 cases with
+7,975 passes, 25 skips and the retained SIGINT failure. All 19 Digest
+Reconciliation cases and all five Outbox cases that previously failed
+on setup passed.
 [Shutdown signal evidence](inventory/evidence/current-pinned-file-delta/ci-shutdown-signal-posix.json).
 
 Three of the hosted graph cases passed in isolated Linux runs on both
@@ -83,7 +87,13 @@ On the Ubuntu 24.04 runner, the isolated positive cognitive closeout
 case failed on the pinned sources and Lite. Each edition returned
 `recovery_needed` with `graph:wal_or_commit_errors.present`. The ordered
 Lite replay returned the same state, with 197 other cases passing.
-The recorded classification identifies the gate signal.
+The Grafx reads failed with `read_only_consistency`. In both editions,
+the last committed WAL position was 213 and the checkpoint was at 0.
+Grafx refused the read-only open before the health gate deferred the
+graph mutation. Checkpointing the disposable fixture after its seed
+transaction let the same case pass on both editions. Graph Health
+still reported unavailable metrics and returned `at_risk`. This
+control covers the positive cognitive closeout case on both sources.
 [Paired Linux graph probe](inventory/evidence/current-pinned-file-delta/ci-graph-health-linux-probe.json) ·
 [Hosted paired results](inventory/evidence/current-pinned-file-delta/ci-graph-health-hosted-diagnostic.json).
 

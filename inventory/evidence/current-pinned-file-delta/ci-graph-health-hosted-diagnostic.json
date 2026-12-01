@@ -156,5 +156,208 @@
       }
     ]
   },
-  "interpretation": "Graph Health classified the failure identically in the exact tagged and Lite sources. The classification is a reported signal. The replay does not identify the lower-level cause of the signal."
+  "interpretation": "The exact tagged and Lite sources attempted the same read-only opens. Grafx refused because the checkpoint did not cover the committed WAL. Graph Health mapped that refusal to the same recovery state in both editions.",
+  "grafx_open_refusal": {
+    "diagnostic_source": "4192701346bad0ef81a83941e096ad7b31ceda2e",
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46648883007/job/142647359732",
+    "log_sha256": "82d6611b440dcd152e4b1467b6e98c01ee97bed1a7f0522d46d54ccca7ccee43",
+    "failed_reads": [
+      "read_only_query",
+      "get_schema_version"
+    ],
+    "pool_reason": "pool_open_failed",
+    "native_error": "GrafxUnsupportedOperation",
+    "native_field": "read_only_consistency",
+    "last_committed_lsn": 213,
+    "checkpoint_lsn": 0,
+    "wal_committed_lsn": 213,
+    "same_native_refusal": true,
+    "pinned_grafx_read_only_admission_requires_checkpoint_test": "passed"
+  },
+  "checkpointed_fixture_control": {
+    "diagnostic_source": "fe343c4398795f664b207c56c7da80e307a9c7f0",
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46649525542/job/142649647012",
+    "log_sha256": "11a2cf34a43ed55680e51f7f8dcc6d3d712d9c98314e2a341be058fd2971a2eb",
+    "scope": "Checkpoint the disposable graph immediately after the test seeds the root entity.",
+    "baseline_passed": 1,
+    "lite_passed": 1,
+    "episodes": {
+      "lite-checkpoint": {
+        "observations": [
+          {
+            "stage": "fixture_checkpoint",
+            "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "completed": true
+          },
+          {
+            "stage": "materialization",
+            "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "available": false,
+            "reason": "materialization_evidence_provider_unavailable",
+            "configured": false
+          },
+          {
+            "stage": "graph_metrics",
+            "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "status": "unavailable",
+            "reason": "graph_metrics_query_unavailable",
+            "total_nodes": 0
+          },
+          {
+            "stage": "board_telemetry",
+            "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "schema_version": null,
+            "total_nodes": 0,
+            "empty_after_history": false,
+            "wal_errors": null,
+            "commit_errors": null
+          },
+          {
+            "stage": "health",
+            "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "elapsed_seconds": 0.8403,
+            "graph_state": "at_risk",
+            "discovery_state": "at_risk",
+            "overall_state": "at_risk",
+            "metric_status": "unavailable",
+            "classification_reason": "graph:metric.unavailable;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+            "classification_reasons": [
+              "graph:metric.unavailable",
+              "discovery:metric.unavailable",
+              "materialization_evidence_provider_unavailable",
+              "graph_metrics_observation_incomplete",
+              "health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity"
+            ],
+            "probe_reason_codes": {
+              "board_graph": "materialization_evidence_provider_unavailable",
+              "board_census": "materialization_evidence_provider_unavailable",
+              "global_discovery": "materialization_evidence_provider_unavailable"
+            },
+            "total_nodes": null
+          },
+          {
+            "stage": "graph_read_failures",
+            "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "failures": [
+              [
+                "kg.health.graph_query_failed",
+                "GraphCapabilityUnavailable",
+                "The routed Community Board graph operation was refused.",
+                "NoneType",
+                "",
+                "NoneType",
+                "None",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "kg.health.graph_schema_lookup_failed",
+                "GraphCapabilityUnavailable",
+                "The routed Community Board graph operation was refused.",
+                "NoneType",
+                "",
+                "NoneType",
+                "None",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        ],
+        "pytest_exit": 0
+      },
+      "tagged-checkpoint": {
+        "observations": [
+          {
+            "stage": "fixture_checkpoint",
+            "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "completed": true
+          },
+          {
+            "stage": "materialization",
+            "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "available": false,
+            "reason": "materialization_evidence_provider_unavailable",
+            "configured": false
+          },
+          {
+            "stage": "graph_metrics",
+            "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "status": "unavailable",
+            "reason": "graph_metrics_query_unavailable",
+            "total_nodes": 0
+          },
+          {
+            "stage": "board_telemetry",
+            "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "schema_version": null,
+            "total_nodes": 0,
+            "empty_after_history": false,
+            "wal_errors": null,
+            "commit_errors": null
+          },
+          {
+            "stage": "health",
+            "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "elapsed_seconds": 0.834,
+            "graph_state": "at_risk",
+            "discovery_state": "at_risk",
+            "overall_state": "at_risk",
+            "metric_status": "unavailable",
+            "classification_reason": "graph:metric.unavailable;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+            "classification_reasons": [
+              "graph:metric.unavailable",
+              "discovery:metric.unavailable",
+              "materialization_evidence_provider_unavailable",
+              "graph_metrics_observation_incomplete",
+              "health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity"
+            ],
+            "probe_reason_codes": {
+              "board_graph": "materialization_evidence_provider_unavailable",
+              "board_census": "materialization_evidence_provider_unavailable",
+              "global_discovery": "materialization_evidence_provider_unavailable"
+            },
+            "total_nodes": null
+          },
+          {
+            "stage": "graph_read_failures",
+            "test": "tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+            "failures": [
+              [
+                "kg.health.graph_query_failed",
+                "GraphCapabilityUnavailable",
+                "The routed Community Board graph operation was refused.",
+                "NoneType",
+                "",
+                "NoneType",
+                "None",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "kg.health.graph_schema_lookup_failed",
+                "GraphCapabilityUnavailable",
+                "The routed Community Board graph operation was refused.",
+                "NoneType",
+                "",
+                "NoneType",
+                "None",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        ],
+        "pytest_exit": 0
+      }
+    }
+  }
 }

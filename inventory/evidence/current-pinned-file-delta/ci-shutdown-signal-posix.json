@@ -82,5 +82,20 @@
       "module": "okto_pulse.community.main",
       "wheel_member": "okto_pulse/community/main.py"
     }
+  },
+  "hosted_ubuntu24_community": {
+    "candidate": "e1444ec83f126e50f2a5893b002619bf55de16f3",
+    "run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46640870816",
+    "exact_case_ids": 8001,
+    "outcomes": {
+      "PASSED": 7975,
+      "SKIPPED": 25,
+      "FAILED": 1
+    },
+    "recovered_cases_by_module": {
+      "tests/test_digest_reconciliation_acceptance.py": 19,
+      "tests/test_pulse_outbox_scenario_runner.py": 5
+    },
+    "remaining_failure": "tests/test_shutdown_signal_ownership.py::test_sigint_handler_is_owned_and_prior_handler_restored"
   }
 }
