@@ -412,6 +412,10 @@ def verify_release_workflow_scope(root, report):
             and batches["temporary_directories_released"] and batches["continued_after_failed_batch"]
             and batches["reported_failed_batch_status"] != 0,
             "The Python workflow must retain its test selection and report failures across isolated sessions")
+    refinement = batches["refinement_db_isolation"]
+    require(refinement["shared_session_failures"] == 1 and refinement["isolated_session_passes"] == 12
+            and refinement["module_is_one_separate_command"],
+            "The retained Refinement integration tests require their own session database")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")
@@ -428,7 +432,8 @@ def verify_release_workflow_scope(root, report):
         'TMPDIR="$session" "$test_root/venv/bin/python" -m pytest "${pytest_args[@]}" "$@"',
         'run_tests "$isolated"',
         'run_tests "$SUITE"',
-        'run_tests "${selected[@]:offset:batch_size}"',
+        'batch=("${selected[@]:offset:batch_size}")',
+        'run_tests "$clean_db_module"',
         'bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"',
         "npm --prefix frontend test",
         "uv pip sync --require-hashes",

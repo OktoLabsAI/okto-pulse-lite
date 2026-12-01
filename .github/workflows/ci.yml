@@ -88,8 +88,22 @@ jobs:
           test "${#selected[@]}" -gt 0
           # Release session-scoped graph and database files between groups.
           batch_size=16
+          # This integration module asserts zero Specs and Cards across its database.
+          clean_db_module="$SUITE/test_refinement_cognitive_done_integration.py"
           for ((offset=0; offset<${#selected[@]}; offset+=batch_size)); do
-            run_tests "${selected[@]:offset:batch_size}"
+            batch=("${selected[@]:offset:batch_size}")
+            for index in "${!batch[@]}"; do
+              [[ "${batch[index]}" == "$clean_db_module" ]] || continue
+              if (( index > 0 )); then
+                run_tests "${batch[@]:0:index}"
+              fi
+              run_tests "$clean_db_module"
+              batch=("${batch[@]:index+1}")
+              break
+            done
+            if (( ${#batch[@]} > 0 )); then
+              run_tests "${batch[@]}"
+            fi
           done
           exit "$status"
 
