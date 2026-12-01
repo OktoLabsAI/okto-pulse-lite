@@ -26,6 +26,12 @@ and the remaining REST failures.
 The A04 index compares all 820 changed paths with Git and the
 approved matrix. It links 802 files to strict or scoped source
 reviews. The broader review remains open for 18 files.
+Both Python CI suites now check out the Grafx source pinned by the
+baseline at v0.0.8. The measurement driver failed with the source
+checkout absent and passed with the pinned checkout. The current
+strict file audit matched every tagged path with the updated workflow.
+[CI source prerequisite replay](inventory/evidence/current-pinned-file-delta/ci-grafx-test-source.json).
+
 The installed operations review covers nine files and 111 cases on D:.
 All eight cases for the installed recovery suite passed. The hard-kill
 case used a fresh disposable campaign with the required directory name

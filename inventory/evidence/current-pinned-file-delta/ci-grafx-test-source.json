@@ -1,0 +1,25 @@
+{
+  "grafx_commit": "96bb4c42eb856a872981da9b75a8f98e6360b565",
+  "working_tree_sha256_lf": "5f2fef098c3916965a68d0f0f9a52f9a1b792bb18e6029288d6c05373e7b8d69",
+  "repository": "OktoLabsAI/okto-grafx",
+  "source_dir": ".ci/okto-grafx",
+  "pytest_suites": [
+    "tests",
+    "upstream/core/tests"
+  ],
+  "results": {
+    "no-source": {
+      "case": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "exit": 1,
+      "report_sha256": "11bfd8f9a739ef132260548000f80b346539e6e9e794bab8a63a3caed011fec2"
+    },
+    "pinned-source": {
+      "case": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "exit": 0,
+      "report_sha256": "8b5be1e826fe26c1a5af6372c2c3ca64969669c6c7e86ae9600656574d349019"
+    }
+  },
+  "workflow_git_blob": "94cad0c0fbf023eb2bacf4c401b6dec3198dec6e",
+  "workflow_source_commit": "b5aaaeb807354b9208f875d23bb70002b17fd623",
+  "scope": "Local YAML and pinned-source regression validation of both CI test shards."
+}
