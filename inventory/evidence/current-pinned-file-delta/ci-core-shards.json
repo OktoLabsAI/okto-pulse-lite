@@ -1,7 +1,7 @@
 {
   "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
-  "workflow_source_commit": "4db8a6726aecadd9d00f71d347d44064c5a8d685",
-  "workflow_git_blob": "148860c723ef68050d3b898953c5840005a198c1",
+  "workflow_source_commit": "98f153904b73db2deb20284ab6dd845efd0c44a9",
+  "workflow_git_blob": "49802ef7699ed50ef21836586e75d97c9943eae0",
   "test_trees": {
     "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
@@ -348,6 +348,7 @@
       }
     ],
     "original_hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522669",
-    "scope": "Current Windows collection of the unchanged Community suite with the CI marker expression."
+    "scope": "Current Windows collection of the unchanged Community suite with the CI marker expression.",
+    "concurrency_group_suffix": "-community-shards"
   }
 }
