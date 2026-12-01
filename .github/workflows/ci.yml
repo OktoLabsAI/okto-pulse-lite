@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   python-tests:
-    name: Python tests (${{ matrix.suite }}${{ matrix.core_shard && format(', shard {0}/8', matrix.core_shard) || '' }})
+    name: Python tests (${{ matrix.suite }}, shard ${{ matrix.core_shard || matrix.community_shard }}/${{ matrix.core_shard && 8 || 4 }})
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -25,6 +25,13 @@ jobs:
         core_shard: [1, 2, 3, 4, 5, 6, 7, 8]
         include:
           - suite: tests
+            community_shard: 1
+          - suite: tests
+            community_shard: 2
+          - suite: tests
+            community_shard: 3
+          - suite: tests
+            community_shard: 4
 
     steps:
       - uses: actions/checkout@v7
@@ -52,6 +59,7 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
           CORE_SHARD: ${{ matrix.core_shard }}
+          COMMUNITY_SHARD: ${{ matrix.community_shard }}
           LC_ALL: C
           OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
         run: |
@@ -78,11 +86,13 @@ jobs:
             TMPDIR="$session" "$test_root/venv/bin/python" -m pytest "${pytest_args[@]}" "$@" || status=$?
             rm -rf -- "$session"
           }
-          if [[ -z "$CORE_SHARD" ]]; then
-            run_tests "$SUITE"
-            exit "$status"
-          fi
           # Keep entire test modules together and give each shard its own runner disk.
+          job_shard="$CORE_SHARD"
+          shard_count=8
+          if [[ -n "$COMMUNITY_SHARD" ]]; then
+            job_shard="$COMMUNITY_SHARD"
+            shard_count=4
+          fi
           isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"
           if [[ "$CORE_SHARD" == 1 ]]; then
             # This module reuses fixed Card IDs in the session database.
@@ -94,7 +104,7 @@ jobs:
           index=0
           for module in "${modules[@]}"; do
             [[ "$module" == "$isolated" ]] && continue
-            if (( index % 8 + 1 == CORE_SHARD )); then
+            if (( index % shard_count + 1 == job_shard )); then
               selected+=("$module")
             fi
             index=$((index + 1))

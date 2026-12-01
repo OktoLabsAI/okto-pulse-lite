@@ -404,9 +404,15 @@ def verify_release_workflow_scope(root, report):
             shard_report["original_core_cases"] == shard_report["assigned_core_cases"] == 15845
             and shard_report["original_core_node_ids_sha256"] == shard_report["assigned_core_node_ids_sha256"]
             and shard_report["core_duplicate_cases"] == 0
-            and shard_report["isolated_rkg01_cases"] == 12
-            and shard_report["community_arguments"] == ["tests"],
+            and shard_report["isolated_rkg01_cases"] == 12,
             "The Python workflow shards must select every previously collected Core case once")
+    community = shard_report["community_shards"]
+    require([shard["shard"] for shard in community["shards"]] == list(range(1, 5))
+            and sum(shard["cases"] for shard in community["shards"]) ==
+            community["original_cases"] == community["assigned_cases"] == 8001
+            and community["original_case_ids_sha256"] == community["assigned_case_ids_sha256"]
+            and community["duplicate_cases"] == 0 and community["empty_sessions"] == 0,
+            "The Python workflow shards must select every previously collected Community case once")
     batches = shard_report["session_batches"]
     require(batches["same_modules_in_order_per_shard"] and batches["separate_session_directories"]
             and batches["temporary_directories_released"] and batches["continued_after_failed_batch"]
@@ -436,7 +442,7 @@ def verify_release_workflow_scope(root, report):
         'UV_PROJECT_ENVIRONMENT="$test_root/venv" uv sync --no-cache --locked --extra dev',
         'TMPDIR="$session" "$test_root/venv/bin/python" -m pytest "${pytest_args[@]}" "$@"',
         'run_tests "$isolated"',
-        'run_tests "$SUITE"',
+        'job_shard="$COMMUNITY_SHARD"',
         'batch=("${selected[@]:offset:batch_size}")',
         'run_tests "$clean_db_module"',
         "npm ci --ignore-scripts --prefer-offline --no-audit --no-fund",
