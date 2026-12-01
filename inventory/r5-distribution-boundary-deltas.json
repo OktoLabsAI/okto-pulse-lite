@@ -1,0 +1,289 @@
+{
+  "baseline_commits": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+  },
+  "native_runs": {
+    "lite": {
+      "path": "inventory/evidence/distribution-boundaries/lite.json",
+      "sha256_lf": "5596c6c203ccd5152b48abc7a082b2416b92f2592c3ecba4c154f53a22f7ad14"
+    },
+    "tagged": {
+      "path": "inventory/evidence/distribution-boundaries/tagged.json",
+      "sha256_lf": "7c417cd9e31af9f2b559ae7227ccaee76607adc123dceb153b228bb680b0c8b9"
+    }
+  },
+  "packaged_files": {
+    "src/core/application/boundary/adapter_provenance.py": {
+      "lite": "78eeb4edc7f0d2189f18ca40d3ac77fac978a66fbe20b21a86cf654593e20c38",
+      "tagged": "62c9fcfb944c81e109a8f22c04bf10ff4d5aa2ab3d1a2e7c9273ee8b8498cd99"
+    },
+    "src/core/application/boundary/capstone_conformance.py": {
+      "lite": "0ad32004f99ce320cc0d4d8f21af060e8ea4d235393b599975ba525c66c62fd0",
+      "tagged": "46ac507630a2d0e70db3a4b244673a2d3e8e91b04f50f2d3c98a6f94287cee1a"
+    },
+    "src/core/application/boundary/conformance_matrix.py": {
+      "lite": "12883f84f3b94a04bb61bf128fd162eefa6045a29464fc235678720acb947ebe",
+      "tagged": "7c013eec2478af0bba61c0647c17754a63c5d74aee1d7e0bce23e87684f51112"
+    },
+    "src/core/application/boundary/core_settings_defaults_gate.py": {
+      "lite": "e6423b2f648ba0bb0ae8a5fa8dba5f52f6eb09497a51fce75e22017bcdd43fb3",
+      "tagged": "3909018a1f4ca22049022b03d485a20977bf21cd1d7d4b2b64e0493a8319ead6"
+    },
+    "src/core/application/boundary/dependency_conformance.py": {
+      "lite": "a11c0048db7f2b4e77f457753324c118c0278dce8816bf86d856dec7068746f3",
+      "tagged": "203dc500099f16454898c9337f0857ef97c208985b3f926892ceeb6285f9469d"
+    },
+    "src/core/application/boundary/gates.py": {
+      "lite": "bcc96db38090e2897cb0dd79a7add152ed4640d9e9e5defe4d8207481f9e49e1",
+      "tagged": "ccb1ce9c0e6795123e6ea67287119907e8b64ecad79b582658d39a0f38edec57"
+    },
+    "src/core/application/boundary/graph_runtime_surface_gate.py": {
+      "lite": "fd0e4fed3a2e689c13e5464e4279213b66c92eedbae9ec93ba7f336eb9710396",
+      "tagged": "fc47ccb944deb81f53cc8b20c3a0f80c3e15efe8cc41b0e0fca8e39261365fda"
+    },
+    "src/core/application/boundary/layer_resolver.py": {
+      "lite": "7657e66d41ff58f3029f968d543a238c285f24698cb56d29edfef40c5b45b72b",
+      "tagged": "817b5e15c234dcc68aea0b7c8c9e9ce7511d64c889fd965788e4e04a308055ab"
+    },
+    "src/core/application/boundary/runtime_worker_gate.py": {
+      "lite": "52d7d3a79d72f9afdef2d5fbfcabf3eea7df189bb3bb51d64f18a567df9afd6e",
+      "tagged": "306d2f3be0b94797f39783a0cef380eae130d7a08a2a5adba8d0226944a0acdc"
+    },
+    "src/core/application/boundary/saas_closure_report.py": {
+      "lite": "013f07a6032b4a9400ae36e1dde5cca0a960e220f59ce34caf41d512c251c913",
+      "tagged": "a6864976f4a2c2a14d5f942e8ff2e3263a8c0706a3872064eda1c37ee13da8ce"
+    },
+    "src/core/application/boundary/scheduler_control_symbol_gate.py": {
+      "lite": "da240bae1f4f66df78814e3420010b83ecc73f5918c8096a0b4c8f12c79fd4fd",
+      "tagged": "d712d4d95fa57d1ec98b4f79670c0394858c4a6f7861d1296a023b4ae9fff390"
+    },
+    "src/core/application/boundary/singleton_gate.py": {
+      "lite": "da5244763e2cf4a60ebdf63deba156066d804a39919413282180d9d37c286aa8",
+      "tagged": "916055f88de68e5c51a4e82a43880f6b33b0164bd689f321e1d3c27ac09c1f20"
+    },
+    "src/core/application/boundary/storage_bypass_gate.py": {
+      "lite": "8f2b691a6afea48ae0728e8339f3a62eafc1dc7466b4999abe15f99bfb6bc4f8",
+      "tagged": "aaf58ee7b7eabfbb9c1b58c3874be324e2e36dd3e2162920d823b0613b29df0b"
+    },
+    "src/pulse_lite/adapters/core_import_boundary.py": {
+      "lite": "55e2f1822cddfa54afbea8f35639e3dc4f32a1471a8a16bcb8aa876e86d1685b",
+      "tagged": "d5d2a82902ddbaec76d72b63dbf6a683d0bcfb14571fc6da8ce5ebc3e64515ff"
+    },
+    "src/pulse_lite/saas_closure.py": {
+      "lite": "8e79cfddd83a9fe35b40ea3ca1f50d96f1b50ad67e4eb207e239db9160928ac1",
+      "tagged": "154a295c063363fde16b1966794ed41378bda644b463075da90e91e4a759cc1d"
+    }
+  },
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "release_wrapper": {
+    "absolute_path_and_failure": {
+      "exit": 17,
+      "forwarded_arguments": [
+        "--out-dir",
+        "release absolute"
+      ]
+    },
+    "default": {
+      "exit": 0,
+      "forwarded_arguments": [
+        "--out-dir",
+        "dist"
+      ]
+    },
+    "relative_path_with_spaces": {
+      "exit": 0,
+      "forwarded_arguments": [
+        "--out-dir",
+        "release output"
+      ]
+    }
+  },
+  "runner": {
+    "path": "inventory/evidence/distribution-boundaries/installed-boundaries.py",
+    "sha256_lf": "a9254a6a77d42e24521bc516c8304807134cc2ab278e0a0d2e0c6c7fb9591bb7"
+  },
+  "source_files": {
+    "scripts/build-community-release.sh": {
+      "baseline_blob": "eed438f00107ff2add1faa3e86158bbcce1204ea",
+      "baseline_path": "scripts/build-community-release.sh",
+      "candidate_blob": "865b64783a77a5df9633f954b0172acc1d758893",
+      "matrix_id": "files:community:scripts/build-community-release.sh",
+      "review": "Forward the resolved output directory to the single Lite build entrypoint and preserve its exit status."
+    },
+    "src/core/application/boundary/adapter_provenance.py": {
+      "baseline_blob": "c54fc0525c12a4c4aae082b815fac2ad0572ff94",
+      "baseline_path": "src/okto_pulse/core/application/boundary/adapter_provenance.py",
+      "candidate_blob": "c2f8524ab1fecb6c5a172037cc83431ca35ba773",
+      "lite_crlf_sha256": "380824a0a8007c915d900c60334d68831338ad9469ec62b90c45c1afa502b9bb",
+      "lite_git_lf_sha256": "78eeb4edc7f0d2189f18ca40d3ac77fac978a66fbe20b21a86cf654593e20c38",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/adapter_provenance.py",
+      "review": "Audit the same Community adapter references after resolving the relocated package.",
+      "tagged_crlf_sha256": "eabdc39d81c957b9688db9f5ae9cb4c2cbcf08ccfcdd2a0c0dd631d451c351a9",
+      "tagged_git_lf_sha256": "62c9fcfb944c81e109a8f22c04bf10ff4d5aa2ab3d1a2e7c9273ee8b8498cd99"
+    },
+    "src/core/application/boundary/capstone_conformance.py": {
+      "baseline_blob": "486daf615418ee77d1f8ec324f1e9433d71f446b",
+      "baseline_path": "src/okto_pulse/core/application/boundary/capstone_conformance.py",
+      "candidate_blob": "8e70d0f9a0d9a0d02210c558f896e5354da3ec20",
+      "lite_crlf_sha256": "09d8c3a29540e27941a235572baf4f24d2633ff614f6e5bb265b7e8fa3bde369",
+      "lite_git_lf_sha256": "0ad32004f99ce320cc0d4d8f21af060e8ea4d235393b599975ba525c66c62fd0",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/capstone_conformance.py",
+      "review": "Resolve tagged and Lite package roots before applying the existing integration gates.",
+      "tagged_crlf_sha256": "32e17482721ac1a55ec2851cf17ccb08d16919a1a3bc7807f41e86b075a53148",
+      "tagged_git_lf_sha256": "46ac507630a2d0e70db3a4b244673a2d3e8e91b04f50f2d3c98a6f94287cee1a"
+    },
+    "src/core/application/boundary/conformance_matrix.py": {
+      "baseline_blob": "853d2e8dedfb4649c34d3413853ce4b46fd22431",
+      "baseline_path": "src/okto_pulse/core/application/boundary/conformance_matrix.py",
+      "candidate_blob": "1e6083de897ebf9a512e5b5c276d368c6e972282",
+      "lite_crlf_sha256": "9544aad88e2dfcd860307c3967d3608e71bdbc66f66b67dfdfe927fb5cc8455d",
+      "lite_git_lf_sha256": "12883f84f3b94a04bb61bf128fd162eefa6045a29464fc235678720acb947ebe",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/conformance_matrix.py",
+      "review": "Select the owning package in the lock and record blocking diagnostics for unclassified Core modules.",
+      "tagged_crlf_sha256": "41f0cb489b8aa07d3a0988fa2ae2ddb595fe800a8778b6db9babf90ab9e3b94d",
+      "tagged_git_lf_sha256": "7c013eec2478af0bba61c0647c17754a63c5d74aee1d7e0bce23e87684f51112"
+    },
+    "src/core/application/boundary/core_settings_defaults_gate.py": {
+      "baseline_blob": "7ad120bbd32bf09252f6c4a5ab3d49b5363fe1fd",
+      "baseline_path": "src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py",
+      "candidate_blob": "64f58f3fc012a1f984442b65a514266d7db60215",
+      "lite_crlf_sha256": "2298191119e2d5d3e1f79c52d8e8aed512e4a5a266348aa75a333119cdc91953",
+      "lite_git_lf_sha256": "e6423b2f648ba0bb0ae8a5fa8dba5f52f6eb09497a51fce75e22017bcdd43fb3",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py",
+      "review": "Locate the Core configuration relative to the resolved package and preserve the settings checks.",
+      "tagged_crlf_sha256": "1648d31d6e0fa150a274b3224c86655b904056dc6f23970353615189542f9daf",
+      "tagged_git_lf_sha256": "3909018a1f4ca22049022b03d485a20977bf21cd1d7d4b2b64e0493a8319ead6"
+    },
+    "src/core/application/boundary/dependency_conformance.py": {
+      "baseline_blob": "0014edd4d0f3a5b672726e1152551d9f31e702e1",
+      "baseline_path": "src/okto_pulse/core/application/boundary/dependency_conformance.py",
+      "candidate_blob": "4ce703bca6e37aeddc3fc1514d7104972759a5a6",
+      "lite_crlf_sha256": "f876fa3636136d2c68727555b4f8fb36e4c2ba78c20fb21846470dd779989aa1",
+      "lite_git_lf_sha256": "a11c0048db7f2b4e77f457753324c118c0278dce8816bf86d856dec7068746f3",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/dependency_conformance.py",
+      "review": "Audit the owned dependencies across the merged manifest, lock and wheel and identify mismatched metadata.",
+      "tagged_crlf_sha256": "c53c5bc4b75381d0e005293c279b588926a7195eabf59203a7d5b6b17d76a6c2",
+      "tagged_git_lf_sha256": "203dc500099f16454898c9337f0857ef97c208985b3f926892ceeb6285f9469d"
+    },
+    "src/core/application/boundary/gates.py": {
+      "baseline_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+      "baseline_path": "src/okto_pulse/core/application/boundary/gates.py",
+      "candidate_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+      "lite_crlf_sha256": "e36f23c1e3bee1aad888a3355a63b208430c09de6db237d4c96d8723c00239d9",
+      "lite_git_lf_sha256": "bcc96db38090e2897cb0dd79a7add152ed4640d9e9e5defe4d8207481f9e49e1",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/gates.py",
+      "review": "Scan the relocated Core, report incomplete scans and qualify the unified wheel's package paths and resource manifest.",
+      "tagged_crlf_sha256": "c86ecdda4b626d3acdfaf877bf82363eb3bcba5b67bb801fea8383f5e2c9fa92",
+      "tagged_git_lf_sha256": "ccb1ce9c0e6795123e6ea67287119907e8b64ecad79b582658d39a0f38edec57"
+    },
+    "src/core/application/boundary/graph_runtime_surface_gate.py": {
+      "baseline_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+      "baseline_path": "src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py",
+      "candidate_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+      "lite_crlf_sha256": "b7caef319c61e6a1c78972d8837f8a61d922dabe6d8f1469509e4c3666363e54",
+      "lite_git_lf_sha256": "fd0e4fed3a2e689c13e5464e4279213b66c92eedbae9ec93ba7f336eb9710396",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py",
+      "review": "Resolve the relocated Core while retaining stable finding paths and rejecting an empty scan.",
+      "tagged_crlf_sha256": "6157bfe008fd038da5a6f8682584ac4adfe31c9d76b8ac2568bcd9969a85733f",
+      "tagged_git_lf_sha256": "fc47ccb944deb81f53cc8b20c3a0f80c3e15efe8cc41b0e0fca8e39261365fda"
+    },
+    "src/core/application/boundary/layer_resolver.py": {
+      "baseline_blob": "40b18dbcd966091c12dcf445b3d1a285fc2fa225",
+      "baseline_path": "src/okto_pulse/core/application/boundary/layer_resolver.py",
+      "candidate_blob": "a7277705ac80816f8b7810fa7c9f9d080e9f894e",
+      "lite_crlf_sha256": "0e5b15349eb81fdbc2fae5207c284ea75e6c073ee4f841a903a31ed12bd55e52",
+      "lite_git_lf_sha256": "7657e66d41ff58f3029f968d543a238c285f24698cb56d29edfef40c5b45b72b",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/layer_resolver.py",
+      "review": "Classify equivalent Core files and dotted imports under the tagged or Lite namespaces.",
+      "tagged_crlf_sha256": "028b88bb8ff8fed73a17b54e9892be3ed34e549679d8dea03737d537e6548f85",
+      "tagged_git_lf_sha256": "817b5e15c234dcc68aea0b7c8c9e9ce7511d64c889fd965788e4e04a308055ab"
+    },
+    "src/core/application/boundary/runtime_worker_gate.py": {
+      "baseline_blob": "0d7c871d948b6cfee5f647543c7183905d85ac6c",
+      "baseline_path": "src/okto_pulse/core/application/boundary/runtime_worker_gate.py",
+      "candidate_blob": "a61d66e85b2a0853f55ae7e2f463c7888ad5d193",
+      "lite_crlf_sha256": "d60d2b45536658a0ec4a6f7f6f5776b8f6bc058386d9e8d1383ecbab5f81c9e9",
+      "lite_git_lf_sha256": "52d7d3a79d72f9afdef2d5fbfcabf3eea7df189bb3bb51d64f18a567df9afd6e",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py",
+      "review": "Check the tagged entrypoint and both Lite app entrypoints with the same worker boundary.",
+      "tagged_crlf_sha256": "655fc443c35a3e14d068ca424ee79e437d43a2e7cf2efd62276fa2158341ed32",
+      "tagged_git_lf_sha256": "306d2f3be0b94797f39783a0cef380eae130d7a08a2a5adba8d0226944a0acdc"
+    },
+    "src/core/application/boundary/saas_closure_report.py": {
+      "baseline_blob": "be5904da3d49dc5ca15a1938432af6e22c4ea544",
+      "baseline_path": "src/okto_pulse/core/application/boundary/saas_closure_report.py",
+      "candidate_blob": "7c1eff09a2cddf956262f2539294cff3b1986117",
+      "lite_crlf_sha256": "c7b6eafe67379f3633d44fbaa68be7e04fae32904f645d5bb42995cf8f6a1b4a",
+      "lite_git_lf_sha256": "013f07a6032b4a9400ae36e1dde5cca0a960e220f59ce34caf41d512c251c913",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/saas_closure_report.py",
+      "review": "Resolve both source owners and report their dependency ownership for the unified wheel.",
+      "tagged_crlf_sha256": "1d28185f088c7dfc49bde3f8045c6171c44a71427c761a6e348ba79d2a5657e0",
+      "tagged_git_lf_sha256": "a6864976f4a2c2a14d5f942e8ff2e3263a8c0706a3872064eda1c37ee13da8ce"
+    },
+    "src/core/application/boundary/scheduler_control_symbol_gate.py": {
+      "baseline_blob": "d210a666536fc740a1a0314319f9b7587644e51a",
+      "baseline_path": "src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py",
+      "candidate_blob": "258d69b15d387780055ff96bf744db4f2b03c2bc",
+      "lite_crlf_sha256": "ca8a8b5faba7ca09a9d570dc669702ac2b3368a0a28bd67273677d6571aae97e",
+      "lite_git_lf_sha256": "da240bae1f4f66df78814e3420010b83ecc73f5918c8096a0b4c8f12c79fd4fd",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py",
+      "review": "Resolve the relocated Core while retaining the scheduler symbol and stable finding paths.",
+      "tagged_crlf_sha256": "d2bc4dd53b1c34c0b4db46eead9623b97918520ef68b5124790e73ed081d49a9",
+      "tagged_git_lf_sha256": "d712d4d95fa57d1ec98b4f79670c0394858c4a6f7861d1296a023b4ae9fff390"
+    },
+    "src/core/application/boundary/singleton_gate.py": {
+      "baseline_blob": "10e668be76b131b1f218948938f005dcfe19917e",
+      "baseline_path": "src/okto_pulse/core/application/boundary/singleton_gate.py",
+      "candidate_blob": "2bd6dd5431b0db3aa9dc0e723d5b7f5f555766dd",
+      "lite_crlf_sha256": "eb0e1ea5bf1496925cd182788fb315acac157408dd350eec1aae885a8bbd51e7",
+      "lite_git_lf_sha256": "da5244763e2cf4a60ebdf63deba156066d804a39919413282180d9d37c286aa8",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/singleton_gate.py",
+      "review": "Resolve either Core namespace and reject incomplete scans while retaining the singleton ledger.",
+      "tagged_crlf_sha256": "97c1b9b4c6e6ef446466982fbd3bdec08b423957f1227845cd4fbc23a227da33",
+      "tagged_git_lf_sha256": "916055f88de68e5c51a4e82a43880f6b33b0164bd689f321e1d3c27ac09c1f20"
+    },
+    "src/core/application/boundary/storage_bypass_gate.py": {
+      "baseline_blob": "6a46e44aef1486a04da05c489b9c37ec1ce2fee4",
+      "baseline_path": "src/okto_pulse/core/application/boundary/storage_bypass_gate.py",
+      "candidate_blob": "96a1e26416cee5d5f43a6c66b192e046f3976401",
+      "lite_crlf_sha256": "6a2c22e7307414c5bb29fee5ae41a7e7241a0b181acbcdb0dfe7bd0504599933",
+      "lite_git_lf_sha256": "8f2b691a6afea48ae0728e8339f3a62eafc1dc7466b4999abe15f99bfb6bc4f8",
+      "matrix_id": "files:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py",
+      "review": "Resolve the relocated Core scan roots and preserve occurrence fingerprints.",
+      "tagged_crlf_sha256": "4af3a1aaeb73957a748b67365089cfce5c806b702c05cd7dfebb89a51317a7d4",
+      "tagged_git_lf_sha256": "aaf58ee7b7eabfbb9c1b58c3874be324e2e36dd3e2162920d823b0613b29df0b"
+    },
+    "src/pulse_lite/adapters/core_import_boundary.py": {
+      "baseline_blob": "df91af4e1fcb4491bc727b20f3932fff91c7853d",
+      "baseline_path": "src/okto_pulse/community/adapters/core_import_boundary.py",
+      "candidate_blob": "95aa53f8762a2c0f3861c9b64fd820ebaaa5a669",
+      "lite_crlf_sha256": "55e2f1822cddfa54afbea8f35639e3dc4f32a1471a8a16bcb8aa876e86d1685b",
+      "lite_git_lf_sha256": "d5179d6429682cf194601074f8901181441b98c28fd23b1ed9d0b3f447aa17a9",
+      "matrix_id": "files:community:src/okto_pulse/community/adapters/core_import_boundary.py",
+      "review": "Resolve the Community package under either repository layout before auditing private Core imports.",
+      "tagged_crlf_sha256": "e486fcacc91d76dfb0ab6d2fe3a83f6bbb1c0aacf8a6cbfd30a4f93d758db972",
+      "tagged_git_lf_sha256": "d5d2a82902ddbaec76d72b63dbf6a683d0bcfb14571fc6da8ce5ebc3e64515ff"
+    },
+    "src/pulse_lite/saas_closure.py": {
+      "baseline_blob": "96fdf542f5aa831f0b530c354e161979c9690e72",
+      "baseline_path": "src/okto_pulse/community/saas_closure.py",
+      "candidate_blob": "7e2b773d44fc942031b17d6e4b41d37c13680081",
+      "lite_crlf_sha256": "8e79cfddd83a9fe35b40ea3ca1f50d96f1b50ad67e4eb207e239db9160928ac1",
+      "lite_git_lf_sha256": "eae7878779aba40168919eb4146438f40a1744d263bae6bc32ff0bc561828b88",
+      "matrix_id": "files:community:src/okto_pulse/community/saas_closure.py",
+      "review": "Resolve the owning monorepo and accept the unified wheel in the existing CLI and report API.",
+      "tagged_crlf_sha256": "792caa2d6d0d5e4eb0b5bdee15d57019d3cc81e4acc730476d7efc7ffdd12531",
+      "tagged_git_lf_sha256": "154a295c063363fde16b1966794ed41378bda644b463075da90e91e4a759cc1d"
+    }
+  },
+  "wheels": {
+    "lite": {
+      "okto_pulse_lite-0.4.3-py3-none-any.whl": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e"
+    },
+    "tagged": {
+      "okto_pulse-0.4.3-py3-none-any.whl": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "okto_pulse_core-0.4.3-py3-none-any.whl": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    }
+  }
+}

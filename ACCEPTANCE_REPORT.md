@@ -10476,3 +10476,21 @@ The verifier checks the exact collected variant IDs and rejects a
 missing selector classified KEEP. A03 and A04 remain partial across
 the rest of the preservation review.
 [Pytest selector replacement evidence](inventory/r5-replaced-test-selectors.json).
+
+### Distribution boundary files on the installed wheels
+
+The A04 packaging review reconciles the 16 non-test M01/R07 files that
+have changes beyond namespace relocation and lacked a prior whole-file
+review. For all 15 Python files, the installed bytes matched the wheel
+members. The tagged and Lite wheel members matched their Git blobs.
+Two Lite files used CRLF line endings. The release wrapper forwarded its
+default, relative and absolute output paths and preserved a failing
+build's exit status.
+
+The installed gates accepted six valid fixtures and blocked the six
+invalid counterparts in each edition. The nine Capstone integration
+results matched. The tagged import scan covered the standalone Core
+source tree. The Lite import and singleton gates each scanned 900
+installed files. The storage-bypass checks blocked on the same 11
+fingerprints across both installed packages.
+[Distribution boundary evidence](inventory/r5-distribution-boundary-deltas.json).

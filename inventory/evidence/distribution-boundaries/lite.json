@@ -1,0 +1,267 @@
+{
+  "capstone_integration": {
+    "SchedulerControlSymbolGate": {
+      "detail": "status=passed",
+      "ok": true
+    },
+    "run_core_settings_defaults_gate": {
+      "detail": "status=passed",
+      "ok": true
+    },
+    "run_public_config_stability_gate": {
+      "detail": "status=passed",
+      "ok": true
+    },
+    "run_rebuild_audit_storage_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "run_relational_residue_gate": {
+      "detail": "findings=0",
+      "ok": true
+    },
+    "run_telemetry_product_ownership_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "run_telemetry_sender_ownership_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "run_telemetry_store_ownership_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "scheduler_signal_conformance": {
+      "detail": "status=baseline",
+      "ok": true
+    }
+  },
+  "distributions": {
+    "okto-pulse-lite": "0.4.3"
+  },
+  "edition": "lite",
+  "fixture_gates": {
+    "graph": {
+      "invalid": {
+        "error": null,
+        "findings": 2,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "import": {
+      "invalid": {
+        "error": null,
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "scheduler": {
+      "invalid": {
+        "error": "core_scheduler_concrete_symbol",
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "singleton": {
+      "invalid": {
+        "error": "new_singleton",
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "storage": {
+      "invalid": {
+        "error": null,
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "worker": {
+      "invalid": {
+        "error": "direct_worker_start_boundary",
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    }
+  },
+  "installed_gates": {
+    "graph": {
+      "error": null,
+      "findings": 0,
+      "scanned": 813,
+      "status": "passed"
+    },
+    "import": {
+      "error": null,
+      "findings": 0,
+      "scanned": 900,
+      "status": "passed"
+    },
+    "scheduler": {
+      "error": null,
+      "findings": 0,
+      "scanned": 900,
+      "status": "passed"
+    },
+    "singleton": {
+      "error": null,
+      "findings": 0,
+      "scanned": 900,
+      "status": "passed"
+    },
+    "storage": {
+      "error": null,
+      "findings": 11,
+      "scanned": 33,
+      "status": "blocking",
+      "violation_fingerprints": [
+        "12155f61490413b43dfdb4a5dc731c6a94896510ca7c9d49ee20e7d9ca94a3b2",
+        "1282e30272b96288ddb4a60250bad9669559501fc1658875b6f7a31bd051849e",
+        "1382022ee7733fc064a70c392ca86e329985c9dcfe26d040199cea8c6c18dbf9",
+        "18f59714457241886c904bae366c94e84a83d014002df51224e0e48e7b68b0a8",
+        "1b569d70946316c202c41d36d934c0d1be02a1c7730c66f856052eb0766e52af",
+        "3b072f8805e6af6eeee62d040af97298ab8847358d5b18dba4a4ea3a0874f0fe",
+        "3b2d1c742b799ee3ce3b4940e78b23298d2fa2d00e603dde151fdbe07c828530",
+        "7f85eaa6f2787909c29ca9c22e3a6df5292b093a531121fbbacf091735d4d5f3",
+        "e4286ee2b4b13c65cb47351f27b24bb702b5a0a7ba0f0eb6d570e9f552f8c1a6",
+        "e88e5c8e6c28ec57d180aea650a19cded2dc35d958ab5a900135dfc2ddacdf91",
+        "ff56ed9711f51ba68bdbcb87102b2954d30a9a017ab15a49dfb72a82b8d5863e"
+      ]
+    },
+    "worker": {
+      "error": null,
+      "findings": 0,
+      "scanned": 15,
+      "status": "passed"
+    }
+  },
+  "installed_source_sha256": {
+    "core/application/boundary/__init__.py": "dc5128ec4bbdff2e98c0572162335708f81a5e3cdf9bb22a66cf5211762c16fe",
+    "core/application/boundary/adapter_provenance.py": "78eeb4edc7f0d2189f18ca40d3ac77fac978a66fbe20b21a86cf654593e20c38",
+    "core/application/boundary/adapter_readiness_inventory.py": "25360d4eca3ab74d2d8e6b197d3493406ff7a38d62511aad78918299230564d5",
+    "core/application/boundary/af35_s2_relational_residue_gate.py": "b7505c8f4c55e93fdd384450bfab929c730c268790d26b95dd68539bf964c8cc",
+    "core/application/boundary/af35_s3_rest_residual_manifest.py": "2e762cace9c8045e2854d5a40f783b4b51d239e7f169c3b4e2d3c05f0b107f3f",
+    "core/application/boundary/af35_s5_relational_final_gate.py": "0399b92a086f748d06c218d4871b1420bb9a07aa12502d92e53e653987493d9e",
+    "core/application/boundary/agent_secret_surface_gate.py": "d16fc3b8ba74fc74ade7f1bab1fe69094c0c0bbe88f94d6715ce7973be43038a",
+    "core/application/boundary/capstone_conformance.py": "0ad32004f99ce320cc0d4d8f21af060e8ea4d235393b599975ba525c66c62fd0",
+    "core/application/boundary/cli.py": "c6ecd557b3d48331ad1b6694ad76a97fc5f8f2b8a74abb0352874e5d92a02f0c",
+    "core/application/boundary/community_boundary_evidence.py": "a1e6483580ca932462693b9285779ae4ac8ecdeb2aed5e3199b926aa1cfec1e4",
+    "core/application/boundary/community_packaging_audit.py": "6c010e94071f86c61adcee1bc257c3df1bdde0300c57f4409d285d7e8e73fc98",
+    "core/application/boundary/community_smoke.py": "2e9368adc7391ce8b8b379e8b4555d97efdc8de36e7b4b03927c6dec9b61f901",
+    "core/application/boundary/composition_gate.py": "cdbcbf4eea5c8922ddef2000bbe7f8872c290a87803daf830fcf8fae6d63f2f3",
+    "core/application/boundary/conformance_matrix.py": "12883f84f3b94a04bb61bf128fd162eefa6045a29464fc235678720acb947ebe",
+    "core/application/boundary/conformance_suite.py": "9cc335287bab39b5c186845e559698d91c9ed9662dbd0d91602c0feba1f38683",
+    "core/application/boundary/core_settings_defaults_gate.py": "e6423b2f648ba0bb0ae8a5fa8dba5f52f6eb09497a51fce75e22017bcdd43fb3",
+    "core/application/boundary/core_test_suite_import_gate.py": "8488ae8a66260cb91c6ec6fa00b1095ac885cfe5d953d7193149be4f45570025",
+    "core/application/boundary/dependency_conformance.py": "a11c0048db7f2b4e77f457753324c118c0278dce8816bf86d856dec7068746f3",
+    "core/application/boundary/dependency_ledger.py": "3bb20cd936a8db4bc9e651a9b849aaf3547c097c357436a1ccd5fd360b20c641",
+    "core/application/boundary/distribution_dependency_ownership.py": "0518c015d5cdc30eb723ca22c559596b2cec67bbee3b8f3767d1494b391bc268",
+    "core/application/boundary/final_clean_core_focused_suites.py": "fa376242be9b8925f15ec411d2ca993336c913bc31d2ce69b859ac5762e5a30b",
+    "core/application/boundary/final_clean_core_full_smoke.py": "a3776775fbd85d797684de8a200a81199a554a822bfa223589b12a91f550d08e",
+    "core/application/boundary/final_clean_core_orchestrator.py": "04d49a37ac1f47ecb04d3b9d4b4899260f92ef2f133e75715c43b2a1acd4d23c",
+    "core/application/boundary/final_clean_core_runner.py": "0ed80947b2abe6843f16c2d0070577b784db558f365b4c29a149eaeca18526f5",
+    "core/application/boundary/gates.py": "bcc96db38090e2897cb0dd79a7add152ed4640d9e9e5defe4d8207481f9e49e1",
+    "core/application/boundary/global_discovery_consumer_gate.py": "b0be0df28200146282bb5747755df14e14d866d169fb860d0e059430fcca6e6c",
+    "core/application/boundary/graph_runtime_surface_gate.py": "fd0e4fed3a2e689c13e5464e4279213b66c92eedbae9ec93ba7f336eb9710396",
+    "core/application/boundary/import_matrix.py": "07a538351f2356ef094c3022313027159aa7ce27aa4976fe71edbfa0a3ead44d",
+    "core/application/boundary/inbound_adapter_gate.py": "52d8c62e03aef300084d9d2793a487b05e3b0cad296108c0ff8c3ab12c69beb8",
+    "core/application/boundary/layer_resolver.py": "7657e66d41ff58f3029f968d543a238c285f24698cb56d29edfef40c5b45b72b",
+    "core/application/boundary/lifecycle_fallback_gate.py": "3b10ea8891f53052a3689d07abb73b900fdebcacef364218f711599fce49dc1d",
+    "core/application/boundary/lifespan_replay.py": "3d412f50481130d1f1baba7ab5ca4f548472072d57e1db84f290dfe47e3b67ea",
+    "core/application/boundary/mcp_credential_usage_gate.py": "cc3be2afbb2f4dc73b09f56eb2f64d7faeb1878bbc6406d3b498d881472b3c54",
+    "core/application/boundary/mcp_runtime_ownership_gate.py": "2e8fc3fb0e35a7f55a63cc984c2ee433013762a75914b0dbf6a627ba71be75a1",
+    "core/application/boundary/packaging_ownership_gate.py": "34b8e6018c622a7a1a35ba7a9f27d17a32eec55b84a11154517271be312c8315",
+    "core/application/boundary/persistence_edition_gate.py": "8192cd332cc825e04c6970ab695c6dfc9e167c9f1ef61198a7d0e97eec33be6a",
+    "core/application/boundary/port_conformance.py": "ac727e5d6aa8a88215a67891b5802a821ce84b86a72401f2d2cce863eb31dde9",
+    "core/application/boundary/provider_backstop_matrix.py": "f3c7612392d4625631d6576a235c4042ee532be25f798ea92502b060cdf57d61",
+    "core/application/boundary/public_contract_manifest.py": "623c7806e054a0c7b37d9643d490746f54967bc6a8d521e014021e699d407aeb",
+    "core/application/boundary/query_scope_gate.py": "5bff70ff01132eec783fd6a72c4e7f048d65e1098bf8c493e3dc174edb5f9213",
+    "core/application/boundary/readiness_aggregator.py": "cbc809d36447b8a1446b72e3aff2b27c056a77f713f949f6e1b21ce1c4d4e151",
+    "core/application/boundary/rebuild_audit_storage_gate.py": "4c2d72c2b3f04ade42086d8a301213f7c544860b39712569fc87d0880625316a",
+    "core/application/boundary/relational_adapter_import_gate.py": "03b9c0ebf585b0754d71cbdf7b411e5562f6e1f85ac017eb6cabfd6990a6dbe0",
+    "core/application/boundary/relational_residue_gate.py": "2c429973fbed891421e55d7d930e002d71b792ed7e84a1b740f8c3080048ed71",
+    "core/application/boundary/removal_evidence_binding.py": "7842dee542b1df1157a6cf596e4a70c1864b0628beff6783ae519b555b1fd770",
+    "core/application/boundary/report.py": "b1725ed6cf7dd8e07a18878e252effaa4afa0d93595ea3b1022007b550a08b01",
+    "core/application/boundary/repository_checkout.py": "e673b0eef72b97bfcedb43e7d1c38a0b2e593faebf33fbb5ea88877943298172",
+    "core/application/boundary/runtime_composition_guard.py": "eab9c02888f68e5cae094b254855667573d480b378f4a38d51da50c77fc5870c",
+    "core/application/boundary/runtime_worker_gate.py": "52d7d3a79d72f9afdef2d5fbfcabf3eea7df189bb3bb51d64f18a567df9afd6e",
+    "core/application/boundary/saas_closure_report.py": "013f07a6032b4a9400ae36e1dde5cca0a960e220f59ce34caf41d512c251c913",
+    "core/application/boundary/scheduler_control_symbol_gate.py": "da240bae1f4f66df78814e3420010b83ecc73f5918c8096a0b4c8f12c79fd4fd",
+    "core/application/boundary/service_ownership.py": "1a4f4777f884e4af305314e1f9115eb09744e86d96d9a6c4c742eac85fc72a99",
+    "core/application/boundary/singleton_gate.py": "da5244763e2cf4a60ebdf63deba156066d804a39919413282180d9d37c286aa8",
+    "core/application/boundary/source_read_consumer_gate.py": "825953e0ee8ec663b795cb0abddce2fb4e8b160dcc12f791f642afcb3451d2a6",
+    "core/application/boundary/storage_bypass_gate.py": "8f2b691a6afea48ae0728e8339f3a62eafc1dc7466b4999abe15f99bfb6bc4f8",
+    "core/application/boundary/telemetry_dependency_audit.py": "0346957be0fd46e08c37ffb58b3191cb742990b0634f9c569ecec755e4427829",
+    "core/application/boundary/telemetry_edition_gate.py": "21bc3846e800064285a9c22dc8197d91844a3ca73832c4c7ca3c3c9c3daeba2e",
+    "core/application/boundary/telemetry_import_gate.py": "9a4d5eeae83c1b59480a3358500e4477e8b04458079f3bcd0de0e62db375201b",
+    "core/application/boundary/telemetry_product_ownership_gate.py": "6c79e4fe60541ee88d5348d7a2fce28431b90bb93ecf1ace9215310101a20ae2",
+    "core/application/boundary/telemetry_sender_ownership_gate.py": "5ac1341f4e0100a2367b0953056d92fb52c603f6aaf4374b020bc591e168b1b4",
+    "core/application/boundary/telemetry_state_boundary_gate.py": "2a57c81c427cf4285344da10ef14ab72c635f769eb245f1cfd6eb20bfec223be",
+    "core/application/boundary/telemetry_store_ownership_gate.py": "5ca8e7cd9d06f559637e095037668e5d0a5f854bbdd5f6a92d9bc9e99e002bdb",
+    "core/application/boundary/testing_provider_policy.py": "45a0e1b4f3817fd4d6a7f757ea2a7914ba754c1102f005e15b46276da45fc37c",
+    "core/application/boundary/transport_session_factory_gate.py": "a6178f38dea6537762a66fa4c8d16e8fc5c1df35d638d9dd7c28dbb957aaa4fc",
+    "core/application/boundary/uow_session_gate.py": "e5709a6f5d552da1fcf2d2b3d673243e5d04581b1e92c5ea9ac51afcae571c8d",
+    "core/application/boundary/wheel_metadata.py": "4ceaf5c8be9c2060eccaf9d6736ef298f7f8f6985f681107a61ba120c16b6bfb",
+    "pulse_lite/__init__.py": "73cb224c97b61dc80161b2ff8726946616aaae01cf79597429634fa40d251ad9",
+    "pulse_lite/acceptance.py": "54ed781b800ca2dab8c44b808a7ec5827c630c4082906bbc7848d80f83b8e950",
+    "pulse_lite/adapters/core_import_boundary.py": "55e2f1822cddfa54afbea8f35639e3dc4f32a1471a8a16bcb8aa876e86d1685b",
+    "pulse_lite/app.py": "3fc6d7b69c19d145004fcdce631a9b0039237c7f40536557070a2780dfe916be",
+    "pulse_lite/auth.py": "311ca162e11639cf448c108b2aece17dd5f2d6de58f2010aedb4ed4cd44c2a3a",
+    "pulse_lite/cli.py": "1285b6f4889de2ac252982acb36d88928e0cc6403a06ebb32c6bf244b39692ba",
+    "pulse_lite/config.py": "09439d41d04faa111a60f45696308fc11e5fa62606bd9d4fba3eb81be4bcb13a",
+    "pulse_lite/data_home.py": "772e33e233bcbae896c36cac0e453532ceadfc0464c31951624fde37496d5e98",
+    "pulse_lite/delivery_resume_budget.py": "15d5d8df2cd0f7814dcd3ad3491b85287e4d0a9032896ba8e675d40e665f3b50",
+    "pulse_lite/local_secrets.py": "b20c56104da7c18e677764177e8280bca46a823107032925e56edf89c0dd0641",
+    "pulse_lite/main.py": "fd3016d3f0169b5defa7e22b5965ac027633618d35bf85838dc08b61c7adbe6c",
+    "pulse_lite/metrics_limits.py": "716a30469637c085e27007b11ecc8d5031ac5442cf2fd652e85c8ce94d33c03e",
+    "pulse_lite/runtime.py": "da78f8e9aa68a4276b817069bfc4c8590d57db82eb337a8927be656f095774fa",
+    "pulse_lite/saas_closure.py": "8e79cfddd83a9fe35b40ea3ca1f50d96f1b50ad67e4eb207e239db9160928ac1",
+    "pulse_lite/seed.py": "f016699b31e962037eb9bbb6c2f508fac7577f80c08b86cb3b40797e2a360639",
+    "pulse_lite/serve_lock.py": "a58ab40eeb2c3555e3e453bee044a278bb32994621fee8d21f3613e2d194324e",
+    "pulse_lite/shutdown_ownership.py": "4df7866b1fb9cd0db72a25112bcf151f15e8ce4b50f375199c458964ffa14239",
+    "pulse_lite/sql_like.py": "9abf92aea2b93e586e56b8836084b862662655a33d6f90c4e170b294b78fb676"
+  }
+}
