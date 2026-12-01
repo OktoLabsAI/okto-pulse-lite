@@ -33,3 +33,25 @@ target revision. An override for a removed metric remains in the old
 binding and its receipts. New bindings use revision defaults. Preview and
 adoption continue to seal enforcement, confidence and the effective
 threshold map in their digests.
+
+## Acceptance evidence
+
+**A90 passed.** The tagged and Lite installations completed 38 HTTP
+checks using disposable stores. Lite returned the typed HTTP 400 response
+for all eight metric authoring requests. Text revisions, native confidence
+controls, dry-run and revision history worked across restart. The tagged
+control authored and exported a metric and previewed a threshold of 76.
+The same review passed 53 frontend and 116 Community tests and the
+TypeScript check. It records the SHA-256 of each installed wheel and the
+raw HTTP observations.
+[Paired installed and source evidence](../inventory/r5-guideline-metric-file-deltas.json).
+
+**A89 passed.** The acceptance register links the preserved catalog,
+revision, scope, binding and precedence checks. The paired schema review
+covers the retained fields across REST and MCP. The installed semantic
+review exercises frozen guideline authority and assessment writes in
+Refinement and Spec Review. Its scope is recorded separately from the
+aggregate gate criteria.
+[Acceptance register](../inventory/acceptance-cases.csv) ·
+[Field parity](../inventory/r5-guideline-field-parity.json) ·
+[Installed review admission](../inventory/r5-guideline-review-admission-verification.json).

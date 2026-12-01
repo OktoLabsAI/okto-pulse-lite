@@ -327,7 +327,8 @@ requests. Text revisions, the native confidence control, dry-run
 and revision history worked across restart. The Community control
 authored and exported a metric and previewed a threshold of 76.
 Current source tests also exercised historical Lite metrics and adoption.
-[Guideline file and installed contract evidence](inventory/r5-guideline-metric-file-deltas.json).
+[Guideline file and installed contract evidence](inventory/r5-guideline-metric-file-deltas.json) ·
+[Guideline metric compatibility report](docs/GUIDELINES_CUSTOM_METRICS_DELTA.md).
 
 The remaining 35 file deltas under M01/K17 now have exact Git receipts.
 All 489 selected Core cases and 30 Community cases passed. The paired
