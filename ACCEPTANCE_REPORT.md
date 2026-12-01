@@ -46,6 +46,16 @@ The current Community suite collected 8,001 selected cases. Collection
 across four jobs verified the same case identities with zero duplicates.
 [Community collection evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
 
+The Ubuntu 26.04 Community jobs on shards 1, 2 and 4 completed every
+selected case. Shard 2 logged 19 missing-RTK failures and shard 4 logged
+five missing-Core-checkout failures. The next Python workflow supplies
+RTK 0.48.0 from its checksum-verified release archive and uses the
+immutable monorepo checkout for the Outbox module. All five Outbox
+scenarios passed locally with both the detached Core tag and the
+monorepo Core. The RTK setup accepted the official archive and
+rejected a modified copy.
+[Community prerequisite evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
+
 Three of the hosted graph cases passed in isolated Linux runs on both
 Lite and the pinned 0.4.3 sources. Both editions reported `at_risk` with
 unavailable metrics. An additional Lite run on the Windows-mounted drive

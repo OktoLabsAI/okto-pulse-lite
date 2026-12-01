@@ -1,6 +1,6 @@
 {
   "grafx_commit": "96bb4c42eb856a872981da9b75a8f98e6360b565",
-  "working_tree_sha256_lf": "61c7d1f5107ec807edc7e050c9184c35c91490e2826a999ea8354f1ebe919873",
+  "working_tree_sha256_lf": "743fbf5210be97644f087532a3cfbd08cfabfea931b4e597151523b45800b582",
   "repository": "OktoLabsAI/okto-grafx",
   "source_dir": ".ci/okto-grafx",
   "pytest_suites": [
@@ -27,7 +27,7 @@
       "main"
     ]
   },
-  "workflow_git_blob": "d46bdce1ca4242fcef59cebf802005380dd01640",
-  "workflow_source_commit": "1544c093dfea1854a8c7f749eed0a228168e2a59",
+  "workflow_git_blob": "d34ecc39ee53de4c2404f5db9cc14d8a48ccb02c",
+  "workflow_source_commit": "0de85dc59f4e35309533a3182de06b1dadc37a94",
   "scope": "Pinned Grafx checkout replays and the current CI job and test selectors."
 }
