@@ -10,13 +10,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}-community-shards
+  group: ci-${{ github.workflow }}-${{ github.ref }}-community-shards-ubuntu24
   cancel-in-progress: true
 
 jobs:
   python-tests:
     name: Python tests (${{ matrix.suite }}, shard ${{ matrix.core_shard || matrix.community_shard }}/${{ matrix.core_shard && 8 || 4 }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       fail-fast: false

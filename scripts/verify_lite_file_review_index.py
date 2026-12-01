@@ -374,11 +374,13 @@ def verify_release_workflow_scope(root, report):
     current_before, python_marker, current_jobs = raw.partition(b"  python-tests:\n")
     python_job, current_build_marker, current_build = current_jobs.partition(b"  build-verify:\n")
     previous_group = b"  group: ci-${{ github.workflow }}-${{ github.ref }}\n"
-    community_group = previous_group.rstrip(b"\n") + b"-community-shards\n"
+    community_group = previous_group.rstrip(b"\n") + b"-community-shards-ubuntu24\n"
     require(python_marker and before.count(previous_group) == 1
             and before.replace(previous_group, community_group, 1) == current_before
             and build_marker == current_build_marker,
             "The CI jobs must retain the qualified triggers and permissions with a separate Community matrix group")
+    require(python_job.count(b"    runs-on: ubuntu-24.04\n") == 1,
+            "The CI tests require an Ubuntu image supported by the locked Playwright")
     docker_step = b"      - uses: docker/setup-buildx-action@v4\n"
     app_job, docker_setup, docker_build = qualified_build.partition(docker_step)
     image_job = (
