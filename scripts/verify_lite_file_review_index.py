@@ -333,14 +333,18 @@ def verify_release_workflow_scope(root, report):
             and bootstrap["python"]["isolated_passed"] == 12
             and bootstrap["dispatch"]["stopped_before_frontend_and_wheel_build"],
             "The CI bootstrap review lost an installation or isolation witness")
-    r4_guard = json.loads(verify_file(root, report["workflow_evidence"]["r4_scope_guard"]).read_bytes())
+    filesystem = json.loads(verify_file(root, report["workflow_evidence"]["runner_filesystem"]).read_bytes())
+    r4_guard = filesystem["r4_scope_guard"]
     guard_path = "frontend/src/lib/__tests__/r4ScopeGuard.test.ts"
-    require(r4_guard["workflow_git_blob"] == receipt["candidate_blob"]
+    require(filesystem["workflow_git_blob"] == receipt["candidate_blob"]
             and r4_guard["pinned_worktrees"] == {edition: pin[1] for edition, pin in BASELINES.items()}
             and r4_guard["guard_git_blob"] == git("rev-parse", f"HEAD:{guard_path}").decode().strip()
             == git("rev-parse", f"{BASELINES['community'][1]}:{guard_path}").decode().strip()
             and r4_guard["clean_checks_passed"] == r4_guard["dirty_controls_rejected"] == 2,
             "The retained R4 checks must use the tagged repositories and reject out-of-scope fixture changes")
+    require(filesystem["pytest_retention"]["observed"] == {
+        "all": ["failed fixture", "successful fixture"], "failed": ["failed fixture"],
+    }, "The pytest storage policy must keep the failure artifacts and release the successful fixtures")
     legacy_setup = (
         b"          # The retained R4 tests resolve their original Windows checkout paths here.\n"
         b"          legacy_root=\"$RUNNER_TEMP/r4-paths/Projetos/Techridy\"\n"
@@ -351,10 +355,18 @@ def verify_release_workflow_scope(root, report):
         b"          trap 'rm -f -- frontend/D:' EXIT\n"
     )
     frontend_command = b"          npm --prefix frontend test\n"
+    pytest_flags = b"          pytest_args=(-x -v --tb=short -m 'not e2e and not stress')\n"
+    pytest_storage = (
+        b'          export TMPDIR="$RUNNER_TEMP/pytest"\n'
+        b'          mkdir -p "$TMPDIR"\n'
+        b'          df -h "$TMPDIR"\n'
+        b"          pytest_args=(-x -v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)\n"
+    )
     prior_workflow = git("show", f"{bootstrap_source}:{path}").replace(b"\r\n", b"\n")
-    require(prior_workflow.count(frontend_command) == 1
-            and raw == prior_workflow.replace(frontend_command, legacy_setup + frontend_command, 1),
-            "The CI worktree setup must preserve the previously qualified workflow commands")
+    require(prior_workflow.count(frontend_command) == prior_workflow.count(pytest_flags) == 1
+            and raw == prior_workflow.replace(frontend_command, legacy_setup + frontend_command, 1)
+            .replace(pytest_flags, pytest_storage, 1),
+            "The CI fixture and storage setup must preserve the previously qualified workflow commands")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")
@@ -364,7 +376,7 @@ def verify_release_workflow_scope(root, report):
         "python -B scripts/verify_lite_inventory.py",
         "python -B scripts/verify_lite_file_delta.py --candidate HEAD --check",
         "python -B scripts/audit_lite_declarations.py --candidate HEAD --check",
-        "pytest_args=(-x -v --tb=short -m 'not e2e and not stress')",
+        "tmp_path_retention_policy=failed",
         'isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"',
         'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$isolated"',
         'pytest_args+=(--ignore="$isolated")',

@@ -46,7 +46,10 @@ jobs:
           OKTO_E2E_GRAFX_REPO: ${{ github.workspace }}/.ci/okto-grafx
         run: |
           python -m pip install uv
-          pytest_args=(-x -v --tb=short -m 'not e2e and not stress')
+          export TMPDIR="$RUNNER_TEMP/pytest"
+          mkdir -p "$TMPDIR"
+          df -h "$TMPDIR"
+          pytest_args=(-x -v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)
           if [[ "$SUITE" == upstream/core/tests ]]; then
             # This module reuses fixed Card IDs in the session database.
             isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"
