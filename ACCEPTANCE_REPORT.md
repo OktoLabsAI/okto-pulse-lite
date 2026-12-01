@@ -36,9 +36,12 @@ four runtime files match the qualified wheel. Nine focused replays
 recorded 393 passing cases on D:. Six Core tests joined to a Community
 run failed at authentication setup and passed in the isolated Core
 replay. The local CI review checked the pinned Grafx prerequisite and
-the preserved build commands. GitHub had registered no CI run for
-the [draft pull request](https://github.com/OktoLabsAI/okto-pulse-lite/pull/1)
-when this review was recorded.
+the preserved build commands. The first hosted inventory check exposed
+an unpublished historical source commit required by the file auditor.
+The eight independent audit snapshots are now reachable from the
+[R5 evidence branch](https://github.com/OktoLabsAI/okto-pulse-lite/tree/evidence/pulse-lite-r5).
+The [draft pull request](https://github.com/OktoLabsAI/okto-pulse-lite/pull/1)
+tracks the hosted rerun from a fresh checkout.
 [A04 file index](inventory/a04-file-review-index.csv) ·
 [Final file evidence](inventory/r5-final-runtime-file-deltas.json) ·
 [CI source prerequisite replay](inventory/evidence/current-pinned-file-delta/ci-grafx-test-source.json).
