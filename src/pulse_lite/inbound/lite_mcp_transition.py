@@ -163,7 +163,7 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         await require_all(actor, PermissionRequirement(
             f"{target.native_kind}.entity.read", entity=target.native_kind, state=updated.status,
         ), uow=uow, board_id=board_id)
-        guide = await _guide(updated, actor=actor, uow=uow)
+        guide = await _guide(updated, actor=actor, uow=uow, include_delivery_gates=True)
     except PermissionDeniedError:
         gates = []
         revision = await transition_revision(updated, uow)

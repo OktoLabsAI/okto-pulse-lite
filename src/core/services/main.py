@@ -17,7 +17,7 @@ from typing import Any, Callable
 from core.application.scope import QueryScope
 from core.domain.spec_content_lock import SpecLockedError as SpecLockedError
 from core.domain.test_scenarios import ScenarioIdentityConflict
-from core.services.spec_planning_readiness import require_planning_coverage
+from core.services.spec_planning_readiness import PlanningLinkError, require_planning_coverage
 from core.domain.spec_evaluation import (
     SpecEvaluationInput, evaluate_spec_decomposition,
     previous_spec_evaluations, project_spec_evaluation,
@@ -5893,13 +5893,14 @@ class CardService:
                 for i, text in uncovered[:3]
             )
             suffix = f" and {len(uncovered) - 3} more" if len(uncovered) > 3 else ""
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(uncovered)} functional requirement(s) "
                 f"in spec '{spec.title}' have no linked business rules "
                 f"({previews}{suffix}). "
                 f"REQUIRED ACTION: Create business rules with linked_requirements "
                 f"for each uncovered FR. "
-                f"Alternatively, enable 'skip rules coverage' on the spec or board."
+                f"Alternatively, enable 'skip rules coverage' on the spec or board.",
+                source_type="business_rule", source_ids=[str(row["id"]) for row in unlinked_rules if row.get("id")],
             )
         # Check BR â†’ Task coverage
         unlinked_rules = [
@@ -5960,13 +5961,14 @@ class CardService:
             suffix = (
                 f" and {len(unlinked_trs) - 3} more" if len(unlinked_trs) > 3 else ""
             )
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(unlinked_trs)} technical requirement(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({previews}{suffix}). "
                 f"REQUIRED ACTION: Link task cards to each technical requirement. "
                 f"{_LINK_TASK_MCP_GUIDANCE} for a technical_requirement target. "
-                f"Alternatively, enable 'skip TRs coverage' on the spec or board."
+                f"Alternatively, enable 'skip TRs coverage' on the spec or board.",
+                source_type="technical_requirement", source_ids=[str(row["id"]) for row in unlinked_trs],
             )
 
     async def check_contract_coverage(
@@ -5994,13 +5996,14 @@ class CardService:
                 f'"{c.get("method", "?")} {c.get("path", "?")}"' for c in unlinked[:3]
             )
             suffix = f" and {len(unlinked) - 3} more" if len(unlinked) > 3 else ""
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(unlinked)} API contract(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({previews}{suffix}). "
                 f"REQUIRED ACTION: Link task cards to each API contract. "
                 f"{_LINK_TASK_MCP_GUIDANCE} for an api_contract target. "
-                f"Alternatively, enable 'skip contract coverage' on the spec or board."
+                f"Alternatively, enable 'skip contract coverage' on the spec or board.",
+                source_type="api_contract", source_ids=[str(row["id"]) for row in unlinked if row.get("id")],
             )
 
     async def check_ir_coverage(self, spec: "Spec", board: "Board | None") -> None:
@@ -6025,13 +6028,14 @@ class CardService:
                 f'"{ir.get("title", ir.get("id", "?"))}"' for ir in unlinked[:3]
             )
             suffix = f" and {len(unlinked) - 3} more" if len(unlinked) > 3 else ""
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(unlinked)} integration requirement(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({titles}{suffix}). "
                 f"REQUIRED ACTION: Link task cards to each integration requirement. "
                 f"{_LINK_TASK_MCP_GUIDANCE} for an integration_requirement target. "
-                f"Alternatively, enable 'skip IR coverage' on the spec or board."
+                f"Alternatively, enable 'skip IR coverage' on the spec or board.",
+                source_type="integration_requirement", source_ids=[str(row["id"]) for row in unlinked if row.get("id")],
             )
 
     async def check_or_coverage(self, spec: "Spec", board: "Board | None") -> None:
@@ -6056,13 +6060,14 @@ class CardService:
                 f'"{req.get("title", req.get("id", "?"))}"' for req in unlinked[:3]
             )
             suffix = f" and {len(unlinked) - 3} more" if len(unlinked) > 3 else ""
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(unlinked)} observability requirement(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({titles}{suffix}). "
                 f"REQUIRED ACTION: Link task cards to each observability requirement. "
                 f"{_LINK_TASK_MCP_GUIDANCE} for an observability_requirement target. "
-                f"Alternatively, enable 'skip OR coverage' on the spec or board."
+                f"Alternatively, enable 'skip OR coverage' on the spec or board.",
+                source_type="observability_requirement", source_ids=[str(row["id"]) for row in unlinked if row.get("id")],
             )
 
     @staticmethod
@@ -6176,13 +6181,14 @@ class CardService:
         if orphaned:
             previews = ", ".join(f'"{card.title or card.id}"' for card in orphaned[:3])
             suffix = f" and {len(orphaned) - 3} more" if len(orphaned) > 3 else ""
-            raise ValueError(
+            raise PlanningLinkError(
                 f"Cannot validate spec: {len(orphaned)} normal task card(s) "
                 f"in spec '{spec.title}' have no direct FR/TR/BR/IR/OR link "
                 f"({previews}{suffix}). REQUIRED ACTION: Link each task to a covered requirement. "
                 f"{_LINK_TASK_MCP_GUIDANCE} with a functional_requirement, technical_requirement, "
                 f"business_rule, integration_requirement or observability_requirement target. "
-                f"The operator can also apply an explicit Card or Board exception in the UI."
+                f"The operator can also apply an explicit Card or Board exception in the UI.",
+                source_type="task", source_ids=[card.id for card in orphaned],
             )
 
     async def check_decisions_coverage(

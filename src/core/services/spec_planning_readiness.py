@@ -27,6 +27,21 @@ PLANNING_COVERAGE_CHECKS = (
 )
 
 
+class PlanningLinkError(ValueError):
+    """A native planning coverage failure with references that can be repaired."""
+
+    def __init__(self, message: str, *, source_type: str, source_ids: list[str]):
+        super().__init__(message)
+        self.source_type = source_type
+        self.source_ids = source_ids
+
+
+_LINK_COVERAGE_KEYS = frozenset({
+    "business_coverage", "technical_coverage", "contract_coverage",
+    "integration_coverage", "observability_coverage", "task_requirement_links",
+})
+
+
 def count_effective_planning_exceptions(*, spec, board, planning) -> int | None:
     """Count current Spec coverage exceptions, once per shared skip."""
     if planning.state == "unavailable":
@@ -55,6 +70,19 @@ _COVERAGE_READ_PERMISSIONS = {
     "decision_verification": (),
     "code_evidence": ("code_traceability.evidence.read", "code_traceability.investigation.read"),
 }
+
+
+async def read_planning_link_gaps(cards, spec, board, *, can_read):
+    """Yield the actual missing links from readable native coverage checks."""
+    for key, method, _skip, _field in PLANNING_COVERAGE_CHECKS:
+        if key not in _LINK_COVERAGE_KEYS or not all(
+            can_read(permission) for permission in _COVERAGE_READ_PERMISSIONS[key]
+        ):
+            continue
+        try:
+            await getattr(cards, method)(spec, board)
+        except PlanningLinkError as exc:
+            yield exc
 
 
 async def require_planning_coverage(cards, spec, board, *, quality_enabled: bool) -> None:

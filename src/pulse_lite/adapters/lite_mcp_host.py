@@ -329,7 +329,7 @@ def build_lite_mcp_host(
     """Publish the Lite tool schemas and operational guides."""
     host = FastMCP(
         "Pulse Lite", version=__version__,
-        instructions="Start with pulse-lite://guides/bootstrap. Use pulse_next for applicable gates and next actions.",
+        instructions="Start with pulse-lite://guides/bootstrap. Use pulse_next before starting work and again to confirm completion.",
         mask_error_details=True, strict_input_validation=False,
     )
     project_graph_locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
@@ -368,7 +368,7 @@ def build_lite_mcp_host(
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, traceability, design system, Knowledge or guide.", _read, True, False),
         ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
-        ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
+        ("pulse_next", "Check start readiness, required next actions and confirmed completion for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
         ("pulse_relation_save", "Manage Spec and Card precedence, corrective Bug links, Story origins and Card traceability to Specs and their children.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),

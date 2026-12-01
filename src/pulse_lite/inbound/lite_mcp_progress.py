@@ -23,6 +23,8 @@ from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from core.services.ambiguity_assessment import AmbiguityGateError, AmbiguityGateReason, AmbiguityGateService
+from core.services.card_errors import CardOperationError
+from core.services.spec_planning_readiness import read_planning_link_gaps
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -47,6 +49,14 @@ _PENDING_REASONS = {
     "scenario_stale": "The last result does not cover the current scenario.",
 }
 _NEXT_STATES = frozenset({"evaluating", "review", "validated", "in_progress", "validation", "done"})
+_SPEC_PLANNING_STATES = frozenset({"draft", "review", "approved", "validated"})
+_CARD_PLANNING_STATES = frozenset({"not_started", "on_hold", "rejected"})
+_CLOSED_STATES = frozenset({"done", "cancelled"})
+_TEST_START_LINKS = frozenset({"card_without_scenarios", "scenario_link_missing"})
+_TASK_LINK_GUIDANCE = (
+    "Link the Task directly to the active requirement or business rule it implements "
+    "using pulse_relation_save with relation_type=link_task."
+)
 _CURSOR = re.compile(r"progress-v1:([0-9a-f]{64}):([1-9][0-9]{0,8})")
 _TARGET_BY_CARD_TYPE = {kind: target for target, kind in CARD_TYPE_BY_TARGET.items()}
 
@@ -268,10 +278,60 @@ async def require_gate_replay_access(
         )
 
 
+async def _planning_links(
+    target: _Target, actor: ActorContext, uow: CommunityUnitOfWork, completion: LiteCompletion | None,
+) -> list[dict]:
+    reference = {"type": target.kind, "id": target.entity.id}
+    if target.native_kind == "card":
+        if target.kind == "test" and completion is not None:
+            return [_pending(item, reference, blocking=True)
+                    for item in completion.blockers if item.kind in _TEST_START_LINKS]
+        if target.kind == "task" and target.spec is not None:
+            try:
+                await uow.services.cards.check_card_requirement_link_gate(target.entity, target.spec, target.board)
+            except CardOperationError as exc:
+                if exc.code != "task_requirement_link_required":
+                    raise
+                return [_task_requirement_gap(target.entity.id)]
+        return []
+
+    def can_read(permission: str) -> bool:
+        if permission == "card.entity.read":
+            # The scope assessment already authorized all active Card states.
+            return True
+        return decide_authorization(actor, PermissionRequirement(
+            permission, entity="spec", state=target.status,
+        )).allowed
+
+    pending = []
+    async for gap in read_planning_link_gaps(uow.services.cards, target.entity, target.board, can_read=can_read):
+        for identity in sorted(set(gap.source_ids)):
+            if gap.source_type == "task":
+                pending.append(_task_requirement_gap(identity))
+                continue
+            kind = gap.source_type
+            pending.append({
+                "id": f"{kind}:{identity}:task_link", "kind": "planning_coverage_link_missing",
+                "source_ref": {"type": kind, "id": identity}, "blocking": True,
+                "reason": "Link the implementation Task responsible for this item using "
+                          "pulse_relation_save with relation_type=link_task.",
+                "next_action": "link_task_to_requirement",
+            })
+    return pending
+
+
+def _task_requirement_gap(card_id: str) -> dict:
+    return {
+        "id": f"task:{card_id}:requirement_link", "kind": "task_requirement_link_required",
+        "source_ref": {"type": "task", "id": card_id}, "blocking": True,
+        "reason": _TASK_LINK_GUIDANCE, "next_action": "link_task_to_requirement",
+    }
+
+
 async def _guide(
     target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
     scope: AuthoredProgressScope | None = None, revision: int | None = None,
-    cursor: str | None = None, limit: int | None = 25,
+    cursor: str | None = None, limit: int | None = 25, include_delivery_gates: bool = False,
 ) -> dict:
     board_id, entity_id = target.board.id, target.entity.id
     reference = {"type": target.kind, "id": entity_id}
@@ -297,35 +357,54 @@ async def _guide(
         }
     card_id = entity_id if target.native_kind == "card" else None
     progress, completion, scope = await _scope_assessment(target, actor, uow, scope)
+    closed = target.status in _CLOSED_STATES
+    planning = (
+        (target.native_kind == "spec" and target.status in _SPEC_PLANNING_STATES)
+        or (target.native_kind == "card" and target.status in _CARD_PLANNING_STATES)
+    )
     blockers = set(completion.blockers if completion else progress.pending)
-    pending = [_pending(item, reference, blocking=item in blockers)
-               for item in (completion.pending if completion else progress.pending)]
+    planning_links = await _planning_links(target, actor, uow, completion) if planning else []
+    pending = list(planning_links)
     gates, recommended = [], []
-    if completion is not None:
-        gates.append(_scope_progress_gate(target, completion, revision))
-    if target.native_kind in {"spec", "card"}:
-        missing_link_gate = await _missing_link_gate(target, revision, actor, uow)
-        if missing_link_gate is not None:
-            gates.append(missing_link_gate)
-    if target.native_kind != "board":
+    if not closed and not planning:
+        pending = [_pending(item, reference, blocking=item in blockers)
+                   for item in (completion.pending if completion else progress.pending)]
+    if include_delivery_gates or (not closed and not planning):
+        if completion is not None:
+            gates.append(_scope_progress_gate(target, completion, revision))
+        if target.native_kind in {"spec", "card"}:
+            missing_link_gate = await _missing_link_gate(target, revision, actor, uow)
+            if missing_link_gate is not None:
+                gates.append(missing_link_gate)
+    done_blocked = bool(blockers) or any(gate["result"] == "fail" for gate in gates)
+    if not closed:
         preview = await ListAllowedTransitionsUseCase().execute(
             ListAllowedTransitionsCommand(board_id, target.native_kind, entity_id=entity_id),
             actor=actor, uow=uow,
         )
         for transition in preview.read_model.allowed_transitions:
-            action = f"transition:{transition.to_status}"
-            gate_id = f"{target.native_kind}.{transition.to_status}.{transition.gate}"
+            destination = transition.to_status
+            if planning and (destination == "done" or (card_id is not None and destination != "in_progress")):
+                continue
+            action = f"transition:{destination}"
+            gate_id = f"{target.native_kind}.{destination}.{transition.gate}"
             blocked_reason = public_transition_blocker(transition.blocked_reason) if transition.blocked_reason else None
-            if blocked_reason:
+            reason_code = transition.blocked_reason.partition(":")[0] if transition.blocked_reason else None
+            link_blocked = destination == "in_progress" and bool(planning_links)
+            if blocked_reason and not (
+                reason_code == "task_requirement_link_required"
+                and any(item["kind"] == reason_code for item in planning_links)
+            ):
                 pending.append({
                     "id": gate_id, "kind": "transition_blocked", "source_ref": reference,
-                    "blocking": True, "reason": blocked_reason, "next_action": "resolve_gate",
+                    "blocking": True, "reason": blocked_reason,
+                    "next_action": "read_spec_progress" if reason_code == "spec_status_too_early" else "resolve_gate",
                 })
-            elif transition.to_status in _NEXT_STATES and (
-                transition.to_status != "done" or not blockers
+            elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
+                destination != "done" or not done_blocked
             ):
                 recommended.append(action)
-            gated = bool(transition.blocked_reason or transition.policy_compliance or transition.gate != "none")
+            gated = bool(blocked_reason or link_blocked or transition.policy_compliance or transition.gate != "none")
             gates.append({
                 "id": gate_id, "enabled": gated, "severity": "blocking" if gated else "advisory",
                 "scope": reference, "revision": revision,
@@ -336,15 +415,18 @@ async def _guide(
                     "policy_compliance": transition.policy_compliance,
                 },
                 "evaluation_reason": blocked_reason or (
+                    "Resolve the missing planning links before starting." if link_blocked else
                     "The transition preview allows this edge." if gated else "This edge has no configured gate."
                 ),
-                "result": "fail" if transition.blocked_reason else ("pass" if gated else "skipped"),
+                "result": "fail" if blocked_reason or link_blocked else ("pass" if gated else "skipped"),
             })
         if target.native_kind in {"ideation", "refinement"} and any(
             transition.to_status == "done" for transition in preview.read_model.allowed_transitions
         ):
             ambiguity = await _ambiguity_gate(target, revision, uow)
             gates.append(ambiguity)
+            if ambiguity["result"] == "fail" and "transition:done" in recommended:
+                recommended.remove("transition:done")
             if decide_authorization(actor, PermissionRequirement(
                 f"{target.native_kind}.quality.assess", entity=target.native_kind, state=target.status,
             )).allowed:
@@ -358,7 +440,6 @@ async def _guide(
                 if needs_assessment:
                     recommended.append("transition:record_ambiguity")
 
-
     guide_names = {"progress", "project-resources"}
     guide_names.add("execution" if target.native_kind == "card" else
                     "specification" if target.native_kind == "spec" else "discovery")
@@ -368,8 +449,14 @@ async def _guide(
     if "transition:done" in recommended:
         # An admitted Done edge takes priority over advice about optional work or other edges.
         next_actions.insert(0, "transition:done")
+    completion_state = {
+        "done": "confirmed",
+        "cancelled": "cancelled",
+    }.get(target.status, "ready" if "transition:done" in recommended else "pending")
     payload = {
         "target": reference, "revision": revision, "lifecycle": target.status,
+        "phase": "closed" if closed else "planning" if planning else "execution",
+        "completion": {"state": completion_state},
         "policy": policy, "policy_revision": delivery_digest(policy), "gates": gates,
         "metrics": {"implementation": _metric(progress.implementation), "validation": _metric(progress.validation)},
         "total_pending": len(pending),
@@ -466,12 +553,19 @@ async def _board_assessment(
         if purpose == "summary" and offset <= spec_count < offset + limit:
             rows.append(summary)
         spec_count += 1
-        if completion.pending:
+        lifecycle = source.status.value
+        planning = lifecycle in _SPEC_PLANNING_STATES
+        if lifecycle not in _CLOSED_STATES and (planning or completion.pending):
             if purpose == "guide" and offset <= pending_specs < offset + limit:
                 rows.append({
-                    "id": f"spec:{source.id}:progress", "kind": "spec_delivery_pending",
-                    "source_ref": {"type": "spec", "id": source.id}, "blocking": bool(completion.blockers),
-                    "reason": f"{len(completion.pending)} pending progress items, {len(completion.blockers)} blocking.",
+                    "id": f"spec:{source.id}:progress",
+                    "kind": "spec_planning" if planning else "spec_delivery_pending",
+                    "source_ref": {"type": "spec", "id": source.id},
+                    "blocking": bool(completion.blockers) and not planning,
+                    "reason": (
+                        "Read the Spec to check planning links and start readiness." if planning else
+                        f"{len(completion.pending)} pending progress items, {len(completion.blockers)} blocking."
+                    ),
                     "next_action": "read_spec_progress",
                 })
             pending_specs += 1

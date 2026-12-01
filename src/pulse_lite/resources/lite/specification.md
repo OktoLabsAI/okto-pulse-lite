@@ -20,9 +20,10 @@ guide. Architecture diagrams and other project resources are optional.
 
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
-scenario that exercises it. Use `pulse_next` to inspect missing links,
-effective gates and pending checks. In `pulse_transition`, use `evaluate` to
-enter review and `start` to begin execution after satisfying the Board gates.
+scenario that exercises it. Use `pulse_next` to find the Task or requirement
+ID that needs a link and inspect the current gates. In `pulse_transition`, use
+`evaluate` to enter review and `start` to begin execution after satisfying the
+Board gates. Verify the Spec is Done with `pulse_next` before reporting it finished.
 
 When Spec Validation is enabled, submit the technical assessment from Review
 with `pulse_transition` using `action: "validate"` and `spec_validation`. Get

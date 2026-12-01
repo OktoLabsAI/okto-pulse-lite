@@ -94,7 +94,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                 ).model_dump(mode="json"),
             ))
             for identity, board_id, status, archived in (
-                ("second", "board", SpecStatus.IN_PROGRESS, False),
+                ("second", "board", SpecStatus.DRAFT, False),
                 ("archived", "board", SpecStatus.IN_PROGRESS, True),
                 ("cancelled", "board", SpecStatus.CANCELLED, False),
                 ("foreign", "other", SpecStatus.IN_PROGRESS, False),
@@ -102,6 +102,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                 session.add(Spec(
                     id=identity, board_id=board_id, title=identity, status=status, archived=archived,
                     created_by="operator", acceptance_criteria=[{"id": f"{identity}-criterion", "text": "Other item"}],
+                    technical_requirements=[{"id": "tr-second", "text": "Use durable storage"}] if identity == "second" else [],
                     test_scenarios=[{
                         "id": f"{identity}-scenario", "title": "Other scenario", "given": "An item",
                         "when": "It changes", "then": "The change is visible",
@@ -113,7 +114,8 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             await session.flush()
             session.add_all([
                 Card(id="task", board_id="board", spec_id="spec", title="Save", created_by="operator",
-                     status=CardStatus.NOT_STARTED, test_scenario_ids=["shared"]),
+                     status=CardStatus.IN_PROGRESS, test_scenario_ids=["shared"]),
+                Card(id="unlinked", board_id="board", spec_id="second", title="Set up storage", created_by="operator"),
                 Card(id="test", board_id="board", spec_id="spec", title="Test save", created_by="operator",
                      status=CardStatus.NOT_STARTED, card_type=CardType.TEST),
             ])
@@ -135,7 +137,22 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             before = await guide("task", "task", limit=1)
             assert not before.isError, before.content
             snapshot = before.structuredContent
-            assert snapshot["lifecycle"] == "not_started"
+            assert snapshot["lifecycle"] == "in_progress"
+            assert snapshot["phase"] == "execution"
+            assert (await guide("task", "task")).structuredContent["completion"] == {"state": "pending"}
+            planning = (await guide("spec", "second")).structuredContent
+            assert planning["phase"] == "planning"
+            assert planning["completion"] == {"state": "pending"}
+            assert planning["metrics"]["validation"]["total"] == 1
+            assert {(item["source_ref"]["type"], item["source_ref"]["id"]) for item in planning["pending"]} == {
+                ("technical_requirement", "tr-second"), ("task", "unlinked"),
+            }
+            assert planning["next_actions"][0] == "link_task_to_requirement"
+            assert "report_scenario_result" not in planning["next_actions"]
+            orphan = (await guide("task", "unlinked")).structuredContent
+            assert orphan["pending"][0]["kind"] == "task_requirement_link_required"
+            assert orphan["next_actions"][0] == "link_task_to_requirement"
+            assert "transition:in_progress" not in orphan["next_actions"]
             assert snapshot["metrics"]["implementation"]["percent"] == 0
             assert snapshot["metrics"]["validation"]["percent"] == 0
             cursor = snapshot["next_cursor"]
@@ -177,7 +194,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             payload = committed.structuredContent
             assert payload["card_revision"] == version + 1
             assert payload["committed_results"]["summary"] == arguments["summary"]
-            assert payload["next"]["lifecycle"] == "not_started"
+            assert payload["next"]["lifecycle"] == "in_progress"
             assert payload["next"]["metrics"]["implementation"]["percent"] == 100
             assert payload["next"]["metrics"]["validation"]["percent"] == 100
             assert payload["next"] == (await guide("task", "task")).structuredContent

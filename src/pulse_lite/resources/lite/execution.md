@@ -5,7 +5,10 @@ On edit pass the Card `revision` from `pulse_next`. Use `patch.depends_on`
 to replace prerequisites or `precedes` to edit one edge.
 
 A corrective Bug has its own criteria. Use `corrects` to link the original
-work. Use `pulse_next` to inspect unresolved blockers.
+work. Call `pulse_next` for the Card before starting. Start only when
+`next_actions` includes `transition:in_progress`. Resolve any blocking links
+listed under `pending`. After implementing and testing, follow the Progress
+guide to confirm the Card is Done with `pulse_next`.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
 

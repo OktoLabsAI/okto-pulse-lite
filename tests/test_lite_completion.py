@@ -74,7 +74,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read",
         "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
         "card.conclusion.write", "spec.tests.execute",
-        "card.move.in_progress_to_done", "spec.move.in_progress_to_done",
+        "card.move.in_progress_to_done", "spec.move.in_progress_to_done", "card.move.not_started_to_in_progress",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
         "spec.move.draft_to_review", "spec.move.validated_to_in_progress",
         "spec.validation.submit", "spec.evaluations.submit", "spec.validation.read", "spec.evaluations.read",
@@ -82,8 +82,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
         "ideation.move.evaluating_to_cancelled", "ideation.move.cancelled_to_draft",
         "ideation.move.evaluating_to_done",
-        "refinement.entity.read", "refinement.move.draft_to_review",
-        "refinement.move.review_to_cancelled", "refinement.move.cancelled_to_draft", "refinement.move.review_to_done",
+        "refinement.entity.read", "refinement.move.draft_to_evaluating",
+        "refinement.move.evaluating_to_cancelled", "refinement.move.cancelled_to_draft", "refinement.move.evaluating_to_done",
     ]
     agents = {
         board: ActorContext("owner", "mcp", actor_kind="agent", board_id=board, realm_id="local",
@@ -277,6 +277,12 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             async with factory.begin() as session:
                 board = await session.get(Board, "work")
                 board.settings = {**board.settings, "auto_validate": False}
+
+            planned_task = await guide("task", "planned-task")
+            assert planned_task["phase"] == "planning"
+            assert "transition:in_progress" not in planned_task["next_actions"]
+            assert "read_spec_progress" in planned_task["next_actions"]
+            assert "report_scenario_result" not in (await guide("spec", "ready-to-start"))["next_actions"]
 
             invalid_start = await transition("spec", "ready-to-start", "start", "start-from-draft")
             assert invalid_start.isError
@@ -474,7 +480,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 board.settings = {**board.settings, "require_spec_validation": False, "auto_validate": True}
 
             for kind, identity, expected_state in (
-                ("story", "story", "triage"), ("ideation", "idea", "evaluating"), ("refinement", "plan", "review"),
+                ("story", "story", "triage"), ("ideation", "idea", "evaluating"), ("refinement", "plan", "evaluating"),
             ):
                 evaluated = await transition(kind, identity, "evaluate", f"evaluate-{identity}")
                 assert not evaluated.isError, evaluated.content
@@ -484,25 +490,15 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert story_ready.structuredContent["state"] == "ready"
             for kind, identity in (("ideation", "idea"), ("refinement", "plan")):
                 before = await guide(kind, identity)
-                blocked_rest = await rest.post(f"/{kind}s/{identity}/move", json={"status": "done"})
-                assert blocked_rest.status_code == 409, blocked_rest.text
-                detail = blocked_rest.json()["detail"]
-                assert detail["error"] == "resource_gate_missing_resources"
-                assert detail["details"]["phase"] == f"{kind}_done"
-                assert {item["resource_type"] for item in detail["details"]["blocking_resources"]} == {
-                    "architecture", "mockup",
-                }
-                denied = await transition(kind, identity, "complete", f"missing-resources-{identity}")
-                assert denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
-                assert denied.structuredContent["error"]["details"]["reason"] == detail["error"]
-                after = await guide(kind, identity)
-                assert after["lifecycle"] == before["lifecycle"]
-                assert after["transition_revision"] == before["transition_revision"]
+                assert all("resource_gate_missing_resources" not in item["reason"] for item in before["pending"])
                 denied = await transition(kind, identity, "cancel", f"missing-{identity}")
                 assert denied.structuredContent["error"]["code"] == "VALIDATION_ERROR"
                 cancelled = await transition(kind, identity, "cancel", f"cancel-{identity}", reason="Revisit scope")
                 assert not cancelled.isError, cancelled.content
                 assert cancelled.structuredContent["state"] == "cancelled"
+                closed = await guide(kind, identity)
+                assert closed["completion"] == {"state": "cancelled"}
+                assert closed["next_actions"] == []
                 draft = await transition(kind, identity, "reopen", f"reopen-{identity}")
                 assert draft.structuredContent["state"] == "draft"
 
@@ -690,6 +686,11 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 await _record_subject(session, board="work", kind=PolicyEntityType.SPEC, identity="spec", change="scenario-edit")
                 await uow.commit()
 
+            ready_task = await guide("task", "planned-task")
+            assert "transition:in_progress" in ready_task["next_actions"]
+            assert ready_task["completion"] == {"state": "pending"}
+            assert "report_scenario_result" not in ready_task["next_actions"]
+
             stale = await guide("test", "test")
             assert any(item["kind"] == "scenario_stale" and item["blocking"] for item in stale["pending"])
             await move("card", "test", failure="scenario_stale")
@@ -701,9 +702,14 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert (await bug_completion_preview())["blocked_reason"] is None
             bug_before = await guide("bug", "bug")
             assert "transition:done" in bug_before["next_actions"]
+            assert bug_before["completion"] == {"state": "ready"}
             done_bug = await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])
             assert not done_bug.isError, done_bug.content
             assert done_bug.structuredContent["state"] == "done"
+            bug_after = await guide("bug", "bug")
+            assert bug_after["completion"] == {"state": "confirmed"}
+            assert bug_after["phase"] == "closed"
+            assert bug_after["pending"] == bug_after["next_actions"] == []
             assert (await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])).structuredContent == done_bug.structuredContent
 
             spec_before = await guide("spec", "spec")

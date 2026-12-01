@@ -18,6 +18,19 @@
           "minLength": 1,
           "maxLength": 255
         },
+        "phase": {
+          "enum": ["planning", "execution", "closed"]
+        },
+        "completion": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "enum": ["pending", "ready", "confirmed", "cancelled"]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["state"]
+        },
         "policy": {
           "$ref": "#/$defs/BoardSettings"
         },
