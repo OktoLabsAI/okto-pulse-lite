@@ -3,14 +3,17 @@
 This report tracks completion against [PLAN.md](PLAN.md). Evidence applies to
 the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md).
 
-**Current acceptance is 88 of 92.**
+**Current acceptance is 89 of 92.**
 
 | Criterion | Verified evidence | Remaining for acceptance |
 | --- | --- | --- |
 | A03 · Partial | The frozen suites reconciled 15,839 Core and 7,962 Community cases. Both installed editions returned matching materialized cognitive inventory payloads after native warm-up and restart and the same typed HTTP 503 when graph metrics were unavailable. | Obtain successful replays for the four inherited REST failures confirmed on the final wheel and complete the remaining inventory behavior checks. [Current REST gaps](inventory/r5-current-rest-qualification-gaps.json) · [REST operations](#remaining-a03-positive-rest-paths) · [Cognitive inventory](inventory/r5-cognitive-inventory-rest-replay.json) · [Writer tests](inventory/r5-retained-writer-adapter-verification.json) |
-| A04 · Partial | The strict comparison checked 5,338 pinned files at `11e32619`. All 820 differences beyond the recorded namespace rewrites map to MODIFY rows. The audit matched 182 file reviews, including all 30 superseded frontend assets. The retained Card, Ideation and Refinement tests passed with the native unit-of-work dependency. The accessibility review linked all 41 files classified exactly K01/A62 to fresh tests or installed observations. | Complete behavioral verification of remaining differences on the retained surfaces. [File authority](inventory/r5-product-file-authority.json) · [Unit-of-work fixture review](inventory/r5-core-uow-test-fixture-review.json) · [Accessibility file deltas](inventory/r5-accessibility-file-deltas.json) · [Retained package tests](inventory/r5-retained-package-deltas.json) · [Guideline file review](inventory/r5-guideline-metric-file-deltas.json) · [A04 file index](inventory/a04-file-review-index.csv) |
 | A62 · Partial | Paired installed tests reproduced focus issues in investigation receipt revocation, Guideline impact preview, the mobile Spec prerequisite selector and the sandboxed HTML export preview. They also reproduced a zero-width mobile Guideline title and a URL mismatch when closing Cognitive Action Center from KG Health. | Decide how to handle the inherited behaviors and complete the remaining keyboard checks. [Receipt focus](inventory/r5-receipt-revocation-keyboard-verification.json) · [Guideline impact focus](inventory/r5-terms-guideline-configuration.json) · [Mobile Guideline catalog](inventory/r5-policy-dialogs-verification.json) · [Spec prerequisites](inventory/r5-spec-dependency-dialogs-verification.json) · [KG Health navigation](inventory/r5-installed-navigation-verification.json) · [HTML export preview](inventory/r5-entity-export-viewport-pair.json) · [Current keyboard tests](inventory/r5-accessibility-file-deltas.json) |
-| A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the three partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
+| A92 · Pending | The integrated inventory and installed replays establish the evidence recorded below. | Resolve the two partial criteria and qualify the final release across the required surfaces. [Acceptance matrix](inventory/acceptance-cases.csv) |
+
+Corrections to the inherited REST and keyboard behavior are
+`UNDECIDED_BLOCKING` under DEFAULT KEEP. The current REST census found
+the same four gaps across the 425 tagged application routes.
 
 **A02 passes.** The pinned inventory includes 290 tools, 425 application
 REST registrations, 3,762 UI declarations, 4,327 domain declarations,
@@ -23,20 +26,21 @@ Three bootstrap declarations link to the installed Board replay and
 and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
-The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 815 files to strict or scoped source
-reviews. Five files remain open.
+**A04 passes.** The strict audit checked 5,338 tagged files. All 820
+changes beyond the recorded namespace rewrites map to approved MODIFY
+entries. The index links 182 strict reviews and 638 scoped reviews.
 
-The latest review matched 13 application and MCP files to their
-tagged and packaged versions. Eight focused replays on D: passed
-287 cases. The native startup budget check passed in an isolated
-retry with the lock-pinned tokenizer and its cache on D:.
-[Retained operation evidence](inventory/r5-retained-operation-file-deltas.json).
-
-Both Python CI suites now check out the Grafx source pinned by the
-baseline at v0.0.8. The measurement driver failed with the source
-checkout absent and passed with the pinned checkout. The current
-strict file audit matched every tagged path with the updated workflow.
+The last five reviews cover the CI workflow, the Spec REST adapter,
+the native MCP server and KG tools, and the native services. The
+four runtime files match the qualified wheel. Nine focused replays
+recorded 393 passing cases on D:. Six Core tests joined to a Community
+run failed at authentication setup and passed in the isolated Core
+replay. The local CI review checked the pinned Grafx prerequisite and
+the preserved build commands. GitHub had registered no CI run for
+the [draft pull request](https://github.com/OktoLabsAI/okto-pulse-lite/pull/1)
+when this review was recorded.
+[A04 file index](inventory/a04-file-review-index.csv) ·
+[Final file evidence](inventory/r5-final-runtime-file-deltas.json) ·
 [CI source prerequisite replay](inventory/evidence/current-pinned-file-delta/ci-grafx-test-source.json).
 
 The installed operations review covers nine files and 111 cases on D:.
@@ -8699,8 +8703,8 @@ inherited REST operations still lack a qualifying positive replay.
 ### Remaining A03 positive REST paths
 
 The tagged and Lite packages exposed the same four request failures.
-The replayed failures preserved the affected records. A03 and A04 remain
-partial, and A92 remains pending.
+The replayed failures preserved the affected records. A03 remains
+partial and A92 remains pending.
 
 | Operation under `/api/v1/boards/{board_id}` | Observed failure | Evidence |
 | --- | --- | --- |

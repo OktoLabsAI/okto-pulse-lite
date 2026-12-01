@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-native-history-corrected">
+    <testcase classname="tests.test_lite_mcp_planning_history" name="test_planning_history_and_rest_snapshots_preserve_native_records" />
+    <testcase classname="tests.test_lite_mcp_retire" name="test_retire_uses_native_archives_revisions_and_move_gates" />
+  </testsuite>
+</testsuites>

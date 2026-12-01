@@ -38,6 +38,7 @@ BROWSER_FILE_SCOPE = "inventory/r5-browser-file-deltas.json"
 INSTALLED_OPERATIONS = "inventory/r5-installed-operations-file-deltas.json"
 RETAINED_UI_RUNTIME = "inventory/r5-retained-ui-runtime-file-deltas.json"
 RETAINED_OPERATIONS = "inventory/r5-retained-operation-file-deltas.json"
+FINAL_RUNTIME = "inventory/r5-final-runtime-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -68,6 +69,7 @@ FILE_REPORTS = (
     INSTALLED_OPERATIONS,
     RETAINED_UI_RUNTIME,
     RETAINED_OPERATIONS,
+    FINAL_RUNTIME,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -306,6 +308,42 @@ def verify_community_pytest_scope(root, report):
             require(tested_blob == receipt["candidate_blob"], f"Replay script differs from the reviewed source: {path}")
 
 
+def verify_release_workflow_scope(root, report):
+    path = ".github/workflows/ci.yml"
+    receipt = report["files"][path]
+    raw = git("show", f"HEAD:{path}").replace(b"\r\n", b"\n")
+    digest = sha256(raw).hexdigest()
+    proof = json.loads(verify_file(root, report["workflow_evidence"]["grafx_source"]).read_bytes())
+    require(proof["workflow_git_blob"] == receipt["candidate_blob"]
+            and proof["working_tree_sha256_lf"] == digest,
+            "The pinned Grafx CI check refers to a different workflow")
+    require(proof["pytest_suites"] == ["tests", "upstream/core/tests"]
+            and proof["results"]["no-source"]["exit"] == 1
+            and proof["results"]["pinned-source"]["exit"] == 0,
+            "The CI prerequisite replay must exercise both test shard selections")
+    frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
+    require(frontend["source_hashes"][path] == digest,
+            "The frontend workflow replay refers to a different source")
+    verify_file(root, frontend["workflow_shell_replay"])
+    required_commands = (
+        "Verify the frontend, installed wheel and container",
+        "python -B scripts/verify_lite_inventory.py",
+        "python -B scripts/verify_lite_file_delta.py --candidate HEAD --check",
+        "python -B scripts/audit_lite_declarations.py --candidate HEAD --check",
+        "uv run --locked --extra dev python -m pytest -x -v --tb=short -m 'not e2e and not stress'",
+        'bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"',
+        "npm --prefix frontend test",
+        "uv pip sync --require-hashes",
+        "uv pip check",
+        "scripts/smoke_lite_wheel.py",
+        "target: local-runtime",
+        "push: false",
+    )
+    workflow = raw.decode("utf-8")
+    require(all(command in workflow for command in required_commands),
+            "The R5 workflow no longer runs its reviewed preservation checks")
+
+
 def verify_startup_storage_scope(root, report):
     verify_community_pytest_scope(root, report)
     smoke = report["installed_smoke"]
@@ -440,7 +478,7 @@ def build_file_review_index(root: Path, matrix):
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
                         CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS,
                         KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE, RETAINED_TRANSPORTS, BROWSER_FILE_SCOPE,
-                        INSTALLED_OPERATIONS, RETAINED_UI_RUNTIME, RETAINED_OPERATIONS}:
+                        INSTALLED_OPERATIONS, RETAINED_UI_RUNTIME, RETAINED_OPERATIONS, FINAL_RUNTIME}:
             verify_packaged_file_review(root, reviewed, deltas,
                                         frontend_runtime=relative in {FRONTEND_RUNTIME, RETAINED_UI_RUNTIME},
                                         browser_tests=relative == BROWSER_FILE_SCOPE)
@@ -453,8 +491,10 @@ def build_file_review_index(root: Path, matrix):
         if relative == RETAINED_UI_RUNTIME:
             verify_replay_checkout(reviewed)
         if relative in {RESOURCE_LINEAGE, DELIVERY_CURRENTNESS, KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE,
-                        RETAINED_TRANSPORTS, RETAINED_OPERATIONS}:
+                        RETAINED_TRANSPORTS, RETAINED_OPERATIONS, FINAL_RUNTIME}:
             verify_community_pytest_scope(root, reviewed)
+        if relative == FINAL_RUNTIME:
+            verify_release_workflow_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:

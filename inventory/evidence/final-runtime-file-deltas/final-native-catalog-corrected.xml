@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-native-catalog-corrected">
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_b22ce5b0_isinstance_of_port_protocol" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_b22ce5b0_adapter_defines_no_parallel_dtos" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_b22ce5b0_resolved_session_is_canonical_dto" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_75846b3a_valid_key_authenticates_without_touching_last_used" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_invalid_key_returns_none" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_inactive_agent_returns_none" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_absent_or_empty_credential_returns_none" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_credential_repr_redacts_secret" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_mcp_auth_checkout_is_returned_after_client_cancellation" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[one]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[a|b]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[a,b]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[[&quot;a&quot;]]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[0]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[False]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[value7]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[value8]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_collection_refuses_other_shapes[value9]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_native_strings_preserve_content_order_and_duplicates" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[None]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value1]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[[{&quot;label&quot;:&quot;A&quot;}]]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value4]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value5]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value6]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value7]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value8]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value9]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_options_refuse_converters_and_invalid_objects[value10]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_native_options_keep_metadata_and_defaults" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_choice_wire_contract_is_one_required_array[okto_pulse_add_choice_comment]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_choice_wire_contract_is_one_required_array[okto_pulse_ask_ideation_choice_question]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_choice_wire_contract_is_one_required_array[okto_pulse_ask_refinement_choice_question]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_choice_wire_contract_is_one_required_array[okto_pulse_ask_spec_choice_question]" />
+    <testcase classname="upstream.core.tests.test_mcp_native_collections" name="test_string_list_tools_do_not_publish_string_alternatives" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_all_spec_tools_strangled" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_mcp_spec_crud_is_transport_free" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_test_scenario_commit_map_no_double_commit" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_core_resolver_fr_then_tr_dedup_unresolved" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_move_spec_refreshes_inside_transaction_before_commit" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_api_contract_f9_f10_canonical_no_pydantic_url" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_update_spec_exposes_delivery_context_bootstrap" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_move_spec_returns_committed_version" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_add_business_rule_roundtrip" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_add_api_contract_roundtrip" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_get_spec_exposes_structured_families_and_archive_state" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_add_api_contract_invalid_method_is_canonical" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_integration_requirement_is_board_scoped" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_business_rule_read_is_board_scoped" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[update_spec]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[add_business_rule]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[update_spec_entity0]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[remove_spec_entity0]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[list_business_rules]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[add_api_contract]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[update_spec_api_contract]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[remove_spec_entity1]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[list_api_contracts]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[add_decision]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[update_spec_entity1]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[remove_spec_entity2]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[add_test_scenario]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[list_test_scenarios]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[update_test_scenario]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[delete_test_scenario]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_json_spec_operations_fail_closed_cross_board_without_audit[update_test_scenario_status]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[get_spec]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[delete_spec]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[get_spec_history]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[list_spec_validations]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[submit_spec_validation]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[list_spec_evaluations]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[get_spec_evaluation]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[delete_spec_evaluation]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[submit_spec_evaluation]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[get_spec_knowledge]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[add_spec_knowledge]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[delete_spec_knowledge]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[ask_spec_choice_question]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[answer_spec_question]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_parent_operations_fail_closed_cross_board_without_audit[delete_spec_question]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_fail_closed_cross_board_without_audit[spec-__seed_spec__-Spec or card not found, or they belong to different boards]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_fail_closed_cross_board_without_audit[contract-api_scope-Spec not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_fail_closed_cross_board_without_audit[tr-tr_scope-Spec not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_fail_closed_cross_board_without_audit[decision-dec_scope-Spec not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_fail_closed_cross_board_without_audit[ir-ir_scope-Spec not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_fail_closed_cross_board_without_audit[or-or_scope-Spec not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_foreign_card_fails_closed_without_audit[spec-__seed_spec__-Spec or card not found, or they belong to different boards]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_foreign_card_fails_closed_without_audit[contract-api_scope-Card not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_foreign_card_fails_closed_without_audit[tr-tr_scope-Card not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_foreign_card_fails_closed_without_audit[decision-dec_scope-Card not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_foreign_card_fails_closed_without_audit[ir-ir_scope-Card not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_foreign_card_fails_closed_without_audit[or-or_scope-Card not found]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_link_task_parents_same_board_roundtrip" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_qa_same_board_choice_answer_delete" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_qa_child_must_belong_to_requested_spec_without_audit" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_knowledge_same_board_lifecycle" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_spec_evaluation_same_board_read_and_delete" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_decision_remove_is_soft_delete" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_get_spec_history_accepts_explicit_limit" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_add_api_contract_explicit_non_http[in_process]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_add_api_contract_explicit_non_http[grpc]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_add_api_contract_explicit_non_http[event]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_update_api_contract_old_method_refused_without_effects[TOOL]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_update_api_contract_old_method_refused_without_effects[COMPONENT]" />
+    <testcase classname="upstream.core.tests.test_r01a_mcp_spec_uow" name="test_update_api_contract_old_method_refused_without_effects[EVENT]" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_summary_returns_metadata_and_ids_without_bodies" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_summary_is_the_default_profile" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_summary_payload_far_smaller_than_full" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_summary_payload_bytes_measures_final_projected_response" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_full_preserve_prior_shape" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_unsupported_profile_returns_structured_error" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_copy_architecture_emits_safe_metrics" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_copy_architecture_handler_summary_full_and_unsupported" />
+    <testcase classname="upstream.core.tests.test_mcp_copy_architecture_projection" name="test_copy_architecture_tool_doc_documents_profile_contract" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_ts_dc86816b_admin_surface_active_history_and_diff" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_get_active_none_when_no_template" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_get_active_rejects_corrupt_persisted_checklist_mode" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_diff_native_board_without_template_reports_no_snapshot" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_empty_snapshot_is_distinct_from_absent_and_not_comparable" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_mcp_twin_active_versions_and_diff" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_mcp_version_history_uses_bounded_adjacent_pages" />
+    <testcase classname="upstream.core.tests.test_default_board_config_api" name="test_mcp_twin_create_and_activate_version" />
+  </testsuite>
+</testsuites>
