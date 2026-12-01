@@ -277,6 +277,7 @@ class SubmitSpecValidationUseCase:
         actor: ActorContext,
         uow: PulseUnitOfWork,
         commit_changes: bool = True,
+        post_prerequisite_manifest: SpecPlanningManifest | None = None,
     ) -> SubmitSpecValidationResult:
         command.validate()
         await uow.begin_write()
@@ -331,7 +332,16 @@ class SubmitSpecValidationUseCase:
         # that write fence until the single commit below. Check before our own
         # native appends advance the source revisions; replay above reads its
         # original receipt and must never be rejected just for an older basis.
-        await uow.spec_planning_manifest.require_current(manifest)
+        # The composite writer may have recorded prerequisites in this UoW
+        # after checking the original manifest. Retain the caller's request
+        # digest so retries can still use the original native idempotency key.
+        effective_manifest = post_prerequisite_manifest or manifest
+        if (
+            effective_manifest.board_id, effective_manifest.spec_id,
+            effective_manifest.edition, effective_manifest.spec_version,
+        ) != (manifest.board_id, manifest.spec_id, manifest.edition, manifest.spec_version):
+            raise SpecPlanningManifestConflict("The prerequisite write changed the Spec's content basis.")
+        await uow.spec_planning_manifest.require_current(effective_manifest)
         # MCP supplies the resolved agent name (actor.actor_name); REST leaves it
         # None and we resolve it here — preserving each surface's reviewer_name.
         reviewer_name = actor.actor_name or await _resolve_reviewer_name(

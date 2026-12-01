@@ -110,6 +110,8 @@ import type {
   SpecValidationList,
   SpecValidationSubmitPayload,
   SpecValidationSubmitResponse,
+  SpecValidationReportRequest,
+  SpecValidationReportResult,
   CreateSpecRequest,
   UpdateSpecRequest,
   MoveSpecRequest,
@@ -3016,6 +3018,16 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
     },
 
     // ==================== SPEC VALIDATION GATE ====================
+
+    async runSpecValidation(
+      specId: string,
+      data: SpecValidationReportRequest,
+    ): Promise<SpecValidationReportResult> {
+      return apiClient.fetchJson<SpecValidationReportResult>(`/specs/${specId}/validation-report`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      });
+    },
 
     async submitSpecValidation(
       specId: string,

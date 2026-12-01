@@ -19,8 +19,10 @@ import type {
   QualityFindingAnchorType,
   SpecValidationMetric,
   SpecValidationPinpointInput,
-  SpecValidationSubmitPayload,
   SpecValidationSubmitResponse,
+  SpecValidationAssessmentInput,
+  SpecValidationChecklistInput,
+  SpecValidationReportResult,
   SpecPlanningManifest,
   SpecDecompositionInput,
   ValidationSubmissionFence,
@@ -38,10 +40,12 @@ interface SubmitSpecValidationModalProps {
   canReadChecklist: boolean;
   canExecuteChecklist: boolean;
   canSubmitDecomposition?: boolean;
+  unified?: boolean;
   refreshKey?: number;
   restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null;
   onClose: () => void;
-  onSubmitted: (result: SpecValidationSubmitResponse) => void;
+  onSubmitted?: (result: SpecValidationSubmitResponse) => void;
+  onValidationChanged?: () => void;
 }
 
 const MIN_JUSTIFICATION_LENGTH = 10;
@@ -142,10 +146,12 @@ export function SubmitSpecValidationModal({
   canReadChecklist,
   canExecuteChecklist,
   canSubmitDecomposition = false,
+  unified = false,
   refreshKey = 0,
   restoreFocusFallback,
   onClose,
   onSubmitted,
+  onValidationChanged,
 }: SubmitSpecValidationModalProps) {
   const currentSpecEdition = specEdition ?? 1;
   const api = useDashboardApi();
@@ -183,6 +189,14 @@ export function SubmitSpecValidationModal({
   } | null>(null);
   const [readinessLoading, setReadinessLoading] = useState(true);
   const [readinessRefreshKey, setReadinessRefreshKey] = useState(0);
+  const [unifiedResult, setUnifiedResult] = useState<SpecValidationReportResult | null>(null);
+  const [pendingReport, setPendingReport] = useState<SpecValidationReportResult | null>(null);
+  const reportBasis = useRef<SpecValidationReportResult | null>(null);
+  const [checklistDraft, setChecklistDraft] = useState<Record<string, {
+    outcome: SpecValidationChecklistInput['outcome'] | ''; anchor: string; rationale: string;
+  }>>({});
+  draftDirty.current ||= Object.keys(checklistDraft).length > 0;
+  const report = unifiedResult?.validation_report;
 
   const { dialogRef, onKeyDown } = useDialogFocusTrap(true, undefined, restoreFocusFallback);
   const titleId = useId();
@@ -190,6 +204,39 @@ export function SubmitSpecValidationModal({
 
   useEffect(() => {
     let cancelled = false;
+    if (unified) {
+      setReadinessLoading(true);
+      setSubmissionError(null);
+      api.runSpecValidation(specId, { request_id: crypto.randomUUID() })
+        .then((result) => {
+          if (cancelled) return;
+          const next = result.validation_report.planning_manifest;
+          if (next.board_id !== boardId || next.spec_id !== specId || next.edition < currentSpecEdition
+              || next.spec_version < specVersion) {
+            throw new Error('The report does not match the current Spec. Refresh and try again.');
+          }
+          if (draftDirty.current && reportBasis.current && (
+            reportBasis.current.revision !== result.revision
+            || JSON.stringify(reportBasis.current.validation_report.planning_manifest) !== JSON.stringify(next)
+          )) {
+            setPendingReport(result);
+            setBasisConflict(true);
+            return;
+          }
+          reportBasis.current = result;
+          setUnifiedResult(result);
+          setPendingReport(null);
+          setBasisConflict(false);
+        })
+        .catch((error: unknown) => {
+          if (cancelled) return;
+          setPendingReport(null);
+          setBasisConflict(true);
+          setSubmissionError(error instanceof Error ? error.message : 'Validation report could not be loaded.');
+        })
+        .finally(() => { if (!cancelled) setReadinessLoading(false); });
+      return () => { cancelled = true; };
+    }
     if (!canReadChecklist) {
       setChecklistState(null);
       setSubmissionFence(null);
@@ -271,6 +318,7 @@ export function SubmitSpecValidationModal({
     refreshKey,
     specId,
     specVersion,
+    unified,
   ]);
 
   const checklistReady =
@@ -304,26 +352,33 @@ export function SubmitSpecValidationModal({
       : metrics[metric].score > thresholds[metric]
   ));
   const outcomePasses = violations.length === 0 && recommendation === 'approve';
-  const canSubmit =
+  const showAssessment = !unified || report?.status === 'needs_input' && report.assessment_required;
+  const checklistItems = report?.status === 'needs_input' ? report.checklist_items : [];
+  const unifiedChecklistReady = checklistItems.every(({ item_id, allow_na }) => {
+    const draft = checklistDraft[item_id];
+    return draft?.outcome && draft.anchor.trim()
+      && (draft.outcome !== 'not_applicable' || allow_na && draft.rationale.trim());
+  });
+  const canSubmitUnified = (
+    (report?.status === 'needs_input' || report?.next_action === 'conclude_validation')
+    && (!report.assessment_required || justificationsReady && pinpointsReady && recommendation !== null)
+    && (!report.decomposition_required || decompositionReady(decomposition))
+    && unifiedChecklistReady && !basisConflict
+  );
+  const canSubmitLegacy =
     justificationsReady
     && pinpointsReady
     && (!includeDecomposition || (canSubmitDecomposition && decompositionReady(decomposition)))
     && recommendation !== null
     && checklistReady
-    && fenceReady
-    && !readinessLoading
-    && !submitting;
+    && fenceReady;
+  const canSubmit = (unified ? canSubmitUnified : canSubmitLegacy) && !readinessLoading && !submitting;
 
   const handleSubmit = async () => {
-    if (!canSubmit || !submissionFence || !planningManifest.current) return;
+    if (!canSubmit) return;
     setSubmitting(true);
     setSubmissionError(null);
-    const authored: Omit<SpecValidationSubmitPayload, 'idempotency_key'> = {
-      expected_planning_manifest: planningManifest.current,
-      expected_validation_edition:
-        submissionFence.expected_validation_edition,
-      expected_spec_version: submissionFence.expected_subject_version,
-      expected_head_revision: submissionFence.expected_head_revision,
+    const assessment: SpecValidationAssessmentInput = {
       confidence: metrics.confidence.score,
       confidence_justification: metrics.confidence.justification.trim(),
       clarity: metrics.clarity.score,
@@ -343,17 +398,47 @@ export function SubmitSpecValidationModal({
         detail: pinpoint.detail.trim(),
       })),
       recommendation: recommendation!,
-      ...(includeDecomposition && canSubmitDecomposition ? { decomposition } : {}),
     };
-    const body = JSON.stringify({ specId, ...authored });
-    if (submissionAttempt.current?.body !== body) {
-      submissionAttempt.current = { body, key: crypto.randomUUID() };
-    }
-    const payload: SpecValidationSubmitPayload = {
-      ...authored, idempotency_key: submissionAttempt.current.key,
+    const requestKey = (request: object) => {
+      const body = JSON.stringify({ specId, ...request });
+      if (submissionAttempt.current?.body !== body) {
+        submissionAttempt.current = { body, key: crypto.randomUUID() };
+      }
+      return submissionAttempt.current.key;
     };
     try {
-      const result = await api.submitSpecValidation(specId, payload);
+      if (unified && report && unifiedResult) {
+        const checklist = checklistItems.flatMap(({ item_id }) => {
+          const item = checklistDraft[item_id];
+          return item.outcome ? [{
+            item_id, outcome: item.outcome, anchor: item.anchor.trim(), rationale: item.rationale.trim() || undefined,
+          }] : [];
+        });
+        const request = {
+          expected_revision: unifiedResult.revision,
+          validation: {
+            expected_planning_manifest: report.planning_manifest,
+            ...(report.assessment_required ? { assessment } : {}),
+            ...(report.decomposition_required ? { decomposition } : {}),
+            ...(checklist.length ? { checklist } : {}),
+          },
+        };
+        const result = await api.runSpecValidation(specId, { ...request, request_id: requestKey(request) });
+        reportBasis.current = result;
+        setUnifiedResult(result);
+        onValidationChanged?.();
+        return;
+      }
+      if (!submissionFence || !planningManifest.current) return;
+      const authored = {
+        ...assessment,
+        expected_planning_manifest: planningManifest.current,
+        expected_validation_edition: submissionFence.expected_validation_edition,
+        expected_spec_version: submissionFence.expected_subject_version,
+        expected_head_revision: submissionFence.expected_head_revision,
+        ...(includeDecomposition && canSubmitDecomposition ? { decomposition } : {}),
+      };
+      const result = await api.submitSpecValidation(specId, { ...authored, idempotency_key: requestKey(authored) });
       if (!result.is_current || result.validation_edition !== currentSpecEdition) {
         throw new Error(
           'The submitted validation was not accepted as the current edition result.',
@@ -361,7 +446,7 @@ export function SubmitSpecValidationModal({
       }
       toast.success(result.spec_status === 'validated'
         ? 'Planning validated' : 'Assessment recorded. Planning still needs attention.');
-      onSubmitted(result);
+      onSubmitted?.(result);
       onClose();
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Submission failed';
@@ -388,7 +473,7 @@ export function SubmitSpecValidationModal({
           <div>
             <h2 id={titleId} className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white">
               <Shield size={16} aria-hidden="true" />
-              Conclude planning validation
+              {unified ? 'Spec Validation' : 'Conclude planning validation'}
             </h2>
             <p id={`${titleId}-subject`} className="mt-0.5 max-w-md truncate text-xs text-gray-500 dark:text-gray-400">
               {specTitle} · Edition {currentSpecEdition}
@@ -406,7 +491,53 @@ export function SubmitSpecValidationModal({
         </div>
 
         <div className="space-y-5 px-6 py-5">
-          <section
+          {unified && <section className="space-y-3 rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700" aria-label="Validation report">
+            <div className="flex items-center justify-between gap-3">
+              <p role="status" className="font-semibold text-gray-900 dark:text-white">
+                {readinessLoading ? 'Running validation…' : unifiedResult?.state === 'validated' && report?.status === 'ready'
+                  ? 'Spec validated' : report?.status === 'ready' ? 'All validation checks passed'
+                  : report?.status === 'needs_input' ? 'Validation needs evidence'
+                  : report?.status === 'blocked' ? 'Validation blocked' : 'Validation report unavailable'}
+              </p>
+              <button type="button" className="btn btn-secondary text-xs" disabled={readinessLoading || submitting}
+                onClick={() => setReadinessRefreshKey(value => value + 1)}>Rerun checks</button>
+            </div>
+            {report && <>
+              <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+                {report.checks.map(check => (
+                  <li key={check.key} className="flex flex-wrap gap-x-2 gap-y-1 py-1.5">
+                    <span className="font-medium capitalize">{check.key.replace(/_/g, ' ')}</span>
+                    <span className={check.state === 'ready' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'}>
+                      {check.mode === 'off' ? 'Off' : check.state === 'ready' ? 'Passed' : check.state === 'blocked' ? 'Blocked' : 'Unavailable'}
+                    </span>
+                    {check.message && <span className="w-full text-gray-600 dark:text-gray-300">{check.message}</span>}
+                  </li>
+                ))}
+              </ul>
+              {report.total_pending > 0 && <details open>
+                <summary className="cursor-pointer font-semibold">Execution plan · {report.total_pending} pending</summary>
+                <ul className="mt-2 space-y-2">
+                  {report.pending.map(item => <li key={item.id}>
+                    <span className="font-medium capitalize">{item.source_ref.type.replace(/_/g, ' ')}</span>{' '}
+                    <code className="break-all">{item.source_ref.id}</code>
+                    <p className="text-gray-600 dark:text-gray-300">{item.reason}</p>
+                  </li>)}
+                  {report.total_pending > report.pending.length && <li>Showing {report.pending.length} issues.</li>}
+                </ul>
+              </details>}
+              {report.requirement_lint && <details>
+                <summary className="cursor-pointer font-semibold">Requirement Lint · {report.requirement_lint.evaluated_rule_count} checks, {report.requirement_lint.finding_count} findings</summary>
+                <ul className="mt-2 space-y-2">
+                  {report.requirement_lint.findings.map((finding, index) => <li key={`${finding.source_id}-${index}`}>
+                    <code className="break-all">{finding.source_id}</code>
+                    <p>{finding.message}</p>
+                    {finding.remediation && <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>}
+                  </li>)}
+                </ul>
+              </details>}
+            </>}
+          </section>}
+          {!unified && <section
             className={`rounded-lg border p-3 text-xs ${
               readinessLoading
                 ? 'border-surface-200 bg-surface-50 text-surface-500 dark:border-surface-700 dark:bg-surface-900/40 dark:text-surface-400'
@@ -451,7 +582,7 @@ export function SubmitSpecValidationModal({
                 />
               </button>
             </div>
-          </section>
+          </section>}
 
           {basisConflict && <section role="alert" className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
             <p>Your draft is preserved against its original planning inputs. Review the current plan and results before accepting the new basis.</p>
@@ -466,9 +597,18 @@ export function SubmitSpecValidationModal({
                   submissionAttempt.current = null;
                 }}>I reviewed the current plan — use this basis</button>
             </>}
+            {pendingReport && <button type="button" className="btn btn-secondary" disabled={readinessLoading || submitting}
+              onClick={() => {
+                reportBasis.current = pendingReport;
+                setUnifiedResult(pendingReport);
+                setPendingReport(null);
+                setBasisConflict(false);
+                setSubmissionError(null);
+                submissionAttempt.current = null;
+              }}>I reviewed the current plan — use this basis</button>}
           </section>}
 
-          <section className="space-y-3" aria-labelledby="spec-validation-metrics-title">
+          {showAssessment && <section className="space-y-3" aria-labelledby="spec-validation-metrics-title">
             <div>
               <h3 id="spec-validation-metrics-title" className="text-sm font-semibold text-gray-900 dark:text-white">
                 Assessment scores
@@ -495,9 +635,13 @@ export function SubmitSpecValidationModal({
                 />
               ))}
             </div>
-          </section>
+          </section>}
 
-          <section className="space-y-3 border-t border-gray-200 pt-4 dark:border-gray-700" aria-label="Decomposition contribution">
+          {unified && report?.status === 'needs_input' && report.decomposition_required && <section className="space-y-3 border-t border-gray-200 pt-4 dark:border-gray-700" aria-label="Decomposition">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Decomposition</h3>
+            <SpecDecompositionFields value={decomposition} onChange={setDecomposition} disabled={submitting} />
+          </section>}
+          {!unified && <section className="space-y-3 border-t border-gray-200 pt-4 dark:border-gray-700" aria-label="Decomposition contribution">
             <p className="text-xs text-gray-600 dark:text-gray-300">Existing Current decomposition opinions retain their authors and are checked at conclusion. You do not need to repeat them.</p>
             {canSubmitDecomposition && <label className="flex items-center gap-2 text-xs font-medium text-gray-800 dark:text-gray-100">
               <input type="checkbox" checked={includeDecomposition} disabled={submitting}
@@ -505,8 +649,39 @@ export function SubmitSpecValidationModal({
               Include my decomposition opinion
             </label>}
             {includeDecomposition && canSubmitDecomposition && <SpecDecompositionFields value={decomposition} onChange={setDecomposition} disabled={submitting} />}
-          </section>
+          </section>}
 
+          {checklistItems.length > 0 && <section className="space-y-3 border-t border-gray-200 pt-4 dark:border-gray-700" aria-label="Checklist">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Checklist</h3>
+            {checklistItems.map(item => {
+              const draft = checklistDraft[item.item_id] ?? { outcome: '', anchor: '', rationale: '' };
+              const update = (patch: Partial<typeof draft>) => setChecklistDraft(current => ({
+                ...current, [item.item_id]: { ...draft, ...patch },
+              }));
+              return <fieldset key={item.item_id} disabled={submitting} className="space-y-2 rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700">
+                <legend className="px-1 font-semibold">{item.title}</legend>
+                <p className="text-gray-600 dark:text-gray-300">{item.description}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <label className="grid gap-1">Result
+                    <select className="input" value={draft.outcome} onChange={event => update({ outcome: event.target.value as typeof draft.outcome })}>
+                      <option value="">Choose a result</option>
+                      <option value="pass">Pass</option>
+                      <option value="fail">Fail</option>
+                      {item.allow_na && <option value="not_applicable">Not applicable</option>}
+                    </select>
+                  </label>
+                  <label className="grid gap-1">Evidence reference
+                    <input className="input" value={draft.anchor} onChange={event => update({ anchor: event.target.value })} />
+                  </label>
+                </div>
+                <label className="grid gap-1">{draft.outcome === 'not_applicable' ? 'Required rationale' : 'Optional rationale'}
+                  <textarea className="input" rows={2} value={draft.rationale} onChange={event => update({ rationale: event.target.value })} />
+                </label>
+              </fieldset>;
+            })}
+          </section>}
+
+          {showAssessment && <>
           <section className="space-y-3 border-t border-gray-200 pt-4 dark:border-gray-700" aria-labelledby="spec-validation-pinpoints-title">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -672,9 +847,10 @@ export function SubmitSpecValidationModal({
           <p className="text-[11px] text-gray-500 dark:text-gray-400">
             This records your assessment for Edition {currentSpecEdition}. Promotion also requires every applicable planning gate. Earlier results remain in history.
           </p>
+          </>}
 
           {submissionError && !basisConflict && <ValidationErrorDisplay error={submissionError} />}
-          {!checklistReady && !readinessLoading && (
+          {!unified && !checklistReady && !readinessLoading && (
             <div className="rounded border border-amber-200 bg-amber-50 p-2 text-[10px] text-amber-800 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
               Complete the blocking checklist for this edition before submitting validation.
             </div>
@@ -688,9 +864,9 @@ export function SubmitSpecValidationModal({
             className="rounded px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700"
             disabled={submitting}
           >
-            Cancel
+            {unified ? 'Close' : 'Cancel'}
           </button>
-          <button
+          {(!unified || report?.status === 'needs_input' || report?.next_action === 'conclude_validation') && <button
             type="button"
             onClick={() => void handleSubmit()}
             disabled={!canSubmit}
@@ -698,7 +874,7 @@ export function SubmitSpecValidationModal({
           >
             <Check size={14} aria-hidden="true" />
             {submitting ? 'Submitting…' : 'Conclude planning validation'}
-          </button>
+          </button>}
         </div>
       </div>
     </div>

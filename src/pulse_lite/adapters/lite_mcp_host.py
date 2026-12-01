@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import Awaitable, Callable
+from copy import deepcopy
 from importlib.resources import files
 from pathlib import Path
 from typing import AsyncContextManager
@@ -117,6 +118,27 @@ def _schema(name: str, direction: str) -> dict:
         return json.loads(packaged.read_text(encoding="utf-8"))
     editable = Path(__file__).resolve().parents[3] / "contracts" / "migration" / filename
     return json.loads(editable.read_text(encoding="utf-8"))
+
+
+def _public_transition_input(accepted: dict) -> dict:
+    """Keep cached client requests working without advertising the retired inputs."""
+    schema = deepcopy(accepted)
+    branches = schema["oneOf"]
+    branches[:] = [
+        branch for branch in branches
+        if branch["properties"]["action"].get("const") not in {"submit_evaluation", "delete_evaluation"}
+    ]
+    spec = next(branch for branch in branches if "spec_validation" in branch["properties"])
+    properties = spec["properties"]
+    del properties["spec_validation"]
+    properties["action"]["enum"].remove("approve")
+    properties["action"]["enum"].remove("evaluate")
+    spec["allOf"] = [
+        rule for rule in spec["allOf"] if rule["if"].get("required") != ["spec_validation"]
+    ]
+    next(rule for rule in spec["allOf"] if rule["if"].get("required") == ["validation"])["then"].pop("not")
+    del schema["$defs"]["SpecValidationSubmit"]
+    return schema
 
 
 async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
@@ -388,9 +410,11 @@ def build_lite_mcp_host(
         ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),
         ("pulse_retire", "Archive, cancel or restore work through the native lifecycle.", retire_work, False, True),
     ):
+        accepted_input = _schema(name, "input")
+        public_input = _public_transition_input(accepted_input) if name == "pulse_transition" else accepted_input
         tool = _LiteTool(
             name=name, description=description,
-            parameters=_schema(name, "input"), output_schema=_schema(name, "output"),
+            parameters=public_input, output_schema=_schema(name, "output"),
             annotations=ToolAnnotations(readOnlyHint=read_only, destructiveHint=not read_only),
         )
         tool._resolve_actor = resolve_actor
@@ -401,7 +425,7 @@ def build_lite_mcp_host(
         tool._commit_on_success = commit_on_success
         if name == "pulse_project_save":
             tool._finish_project_create = finish_project_create
-        tool._input_validator = Draft202012Validator(tool.parameters)
+        tool._input_validator = Draft202012Validator(accepted_input)
         tool._output_validator = Draft202012Validator(tool.output_schema)
         host.add_tool(tool)
         admission_classes[name] = McpWorkClass.READER if read_only else McpWorkClass.WRITER

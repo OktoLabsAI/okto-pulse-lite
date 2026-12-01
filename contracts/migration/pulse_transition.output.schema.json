@@ -71,6 +71,16 @@
                     "blocked"
                   ]
                 },
+                "next_action": {
+                  "enum": [
+                    "read_start_readiness",
+                    "conclude_validation",
+                    "repair_execution_plan",
+                    "configure_board_checklist",
+                    "provide_validation_evidence",
+                    "inspect_validation_checks"
+                  ]
+                },
                 "edition": {
                   "type": "integer",
                   "minimum": 1

@@ -40,6 +40,7 @@ const apiMock = vi.hoisted(() => ({
   getCodeTraceabilityProjection: vi.fn(),
   getAllowedTransitions: vi.fn(),
   getValidationCycle: vi.fn(),
+  runSpecValidation: vi.fn(),
   getValidationTechnicalAudit: vi.fn(),
   getSpecChecklistState: vi.fn(),
   getCurrentSpecValidation: vi.fn(),
@@ -946,6 +947,18 @@ describe('SpecModal validation navigation', () => {
       remaining_actions: [],
     });
     apiMock.getValidationTechnicalAudit.mockResolvedValue(null);
+    apiMock.runSpecValidation.mockResolvedValue({
+      state: 'draft', revision: 94,
+      validation_report: {
+        status: 'needs_input', edition: 1, spec_revision: baseSpec.version,
+        planning_manifest: {
+          board_id: baseSpec.board_id, spec_id: baseSpec.id, edition: 1, spec_version: baseSpec.version,
+          subject_incarnation: 'subject', subject_revision: 2, authority_incarnation: 'board', authority_revision: 3,
+        },
+        checks: [], pending: [], total_pending: 0,
+        assessment_required: true, decomposition_required: false, checklist_items: [],
+      },
+    });
     apiMock.listSpecEvaluations.mockResolvedValue({ current_edition: 1, active_count: 0, previous_count: 0, evaluations: [] });
     apiMock.getCurrentSpecValidation.mockResolvedValue({
       spec_id: baseSpec.id,
@@ -1005,13 +1018,13 @@ describe('SpecModal validation navigation', () => {
     await screen.findByText(baseSpec.title);
     fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
     fireEvent.click(screen.getByRole('button', { name: 'Details' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Conclude planning validation' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Validate Spec' }));
     const input = await screen.findByLabelText('Confidence justification');
     fireEvent.change(input, { target: { value: 'An authored review that must survive reauthorization.' } });
     let update!: Promise<void>;
     act(() => { update = Promise.resolve(workspaceWatch.options!.onChange({ subjects: [], authorityChanged: true, initial: false })); });
     expect(input).not.toBeVisible();
-    expect(screen.getByRole('status')).toHaveTextContent('Rechecking Board access');
+    expect(screen.getByText(/^Rechecking Board access/)).toHaveAttribute('role', 'status');
     await act(async () => {
       resolve({ board_id: baseSpec.board_id, flags: { spec: { entity: { read: true } } } });
       await update;
@@ -1206,7 +1219,7 @@ describe('SpecModal validation navigation', () => {
     expect(screen.queryByRole('tab', { name: 'Validation' })).not.toBeInTheDocument();
   });
 
-  it('withholds every transition action while authority loading fails', async () => {
+  it('keeps the report available while transition authority loading fails', async () => {
     apiMock.getAllowedTransitions.mockRejectedValue(
       new Error('transition authority unavailable'),
     );
@@ -1215,8 +1228,8 @@ describe('SpecModal validation navigation', () => {
 
     await screen.findByText(baseSpec.title);
     expect(
-      screen.queryByRole('button', { name: 'Validate' }),
-    ).not.toBeInTheDocument();
+      screen.getByRole('button', { name: 'Validate Spec' }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Draft' }),
     ).not.toBeInTheDocument();
@@ -1266,26 +1279,19 @@ describe('SpecModal validation navigation', () => {
 
     await screen.findByText(baseSpec.title);
     fireEvent.click(
-      await screen.findByRole('button', { name: 'Validate' }),
+      await screen.findByRole('button', { name: 'Validate Spec' }),
     );
 
     expect(
-      await screen.findByRole('heading', { name: 'Conclude planning validation' }),
+      await screen.findByRole('heading', { name: 'Spec Validation' }),
     ).toBeInTheDocument();
     await waitFor(() => {
-      expect(apiMock.getSpecChecklistState).toHaveBeenCalledWith(
-        'board-1',
-        baseSpec.id,
-      );
-      expect(apiMock.getValidationCycle).toHaveBeenCalledWith(
-        'spec',
-        baseSpec.id,
-        { includePrevious: false },
-      );
+      expect(apiMock.runSpecValidation).toHaveBeenCalledWith(baseSpec.id, { request_id: expect.any(String) });
     });
+    expect(apiMock.getSpecChecklistState).not.toHaveBeenCalled();
   });
 
-  it('does not offer validation submission for another blocker on the same edge', async () => {
+  it('shows other blockers in the same validation report', async () => {
     apiMock.getAllowedTransitions.mockResolvedValue({
       board_id: 'board-1',
       entity_type: 'spec',
@@ -1322,12 +1328,21 @@ describe('SpecModal validation navigation', () => {
 
     await screen.findByText(baseSpec.title);
 
-    expect(
-      screen.queryByRole('button', { name: 'Validate' }),
-    ).not.toBeInTheDocument();
+    const result = await apiMock.runSpecValidation.getMockImplementation()!();
+    apiMock.runSpecValidation.mockResolvedValueOnce({
+      ...result,
+      validation_report: {
+        ...result.validation_report,
+        status: 'blocked',
+        checks: [{ key: 'test_card_coverage', state: 'blocked', message: 'Link every scenario to a Test Card.' }],
+      },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Validate Spec' }));
+    expect(await screen.findByText('Link every scenario to a Test Card.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Conclude planning validation' })).not.toBeInTheDocument();
   });
 
-  it('withholds Validate on a blocked policy edge while preserving recovery', async () => {
+  it('preserves the validation report and recovery on a blocked policy edge', async () => {
     apiMock.getAllowedTransitions.mockResolvedValue({
       board_id: 'board-1',
       entity_type: 'spec',
@@ -1356,8 +1371,8 @@ describe('SpecModal validation navigation', () => {
     await screen.findByText(baseSpec.title);
 
     expect(
-      screen.queryByRole('button', { name: 'Validate' }),
-    ).not.toBeInTheDocument();
+      screen.getByRole('button', { name: 'Validate Spec' }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Draft' }),
     ).toBeInTheDocument();
@@ -1441,7 +1456,7 @@ describe('SpecModal validation navigation', () => {
 
     expect(screen.getByTestId('checklist-panel')).toHaveAttribute(
       'data-can-execute',
-      'true',
+      'false',
     );
     expect(screen.getByTestId('checklist-panel')).toHaveAttribute(
       'data-validation-stage-active',

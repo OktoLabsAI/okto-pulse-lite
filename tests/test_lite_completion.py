@@ -336,6 +336,21 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                         if edge["to_status"] == "in_progress")["blocked_reason"] is None
             async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
                 await uow.begin_write()
+                target = await lite_mcp_transition._target("work", "spec", "ready-to-start", agents["work"], uow)
+                validate_call = {
+                    "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
+                    "action": "validate", "expected_revision": await lite_mcp_transition.transition_revision(target, uow),
+                    "request_id": "validate-without-quality-assessment",
+                }
+                preview = await lite_mcp_transition.save_transition(validate_call, agents["work"], uow)
+                assert preview["validation_report"]["next_action"] == "conclude_validation"
+                validated = await lite_mcp_transition.save_transition({
+                    **validate_call, "validation": {
+                        "expected_planning_manifest": preview["validation_report"]["planning_manifest"],
+                    },
+                }, agents["work"], uow)
+                assert validated["state"] == "validated"
+                assert validated["validation_report"]["next_action"] == "read_start_readiness"
                 started = await uow.services.specs.move_spec(
                     "ready-to-start", "owner", SpecMove(status=SpecStatus.IN_PROGRESS),
                 )
@@ -365,6 +380,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert checks["curated_checklist"]["mode"] == "off"
             assert "policy_compliance" not in checks
             assert combined["requirement_lint"]["evaluated_rule_count"] > 0
+            dashboard = await rest.post("/specs/ready-to-start/validation-report", json={"request_id": "dashboard-preview"})
+            assert dashboard.status_code == 200, dashboard.text
+            assert dashboard.json()["validation_report"] == combined
             assert any(technical_message in item["evaluation_reason"] for item in technical_guide["gates"])
 
             async with factory.begin() as session:
@@ -377,6 +395,29 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             }
             assert "validate_spec" not in incomplete_tests["next_actions"]
             assert "report_scenario_result" not in incomplete_tests["next_actions"]
+            async def legacy_payload(request_id):
+                current = await tool("pulse_next", target_type="spec", target_id="ready-to-start", validation_cycle={})
+                cycle = current["validation_cycle"]
+                fence = cycle["submission_fence"]
+                return current["transition_revision"], {
+                    **_validation_payload(), "idempotency_key": request_id,
+                    "expected_planning_manifest": cycle["planning_manifest"],
+                    "expected_spec_version": fence["expected_subject_version"],
+                    "expected_validation_edition": fence["expected_validation_edition"],
+                    "expected_head_revision": fence["expected_head_revision"],
+                    "decomposition": decomposition_payload(),
+                }
+
+            rev, old_fields = await legacy_payload("legacy-blocked")
+            old_result = await transition(
+                "spec", "ready-to-start", "validate", "legacy-blocked", rev, spec_validation=old_fields,
+            )
+            assert not old_result.isError, old_result.content
+            old_report = old_result.structuredContent["validation_report"]
+            assert old_report["status"] == "blocked"
+            assert old_report["next_action"] == "repair_execution_plan"
+            assert old_report["requirement_lint"]["evaluated_rule_count"] > 0
+            assert "spec_validation" not in old_result.structuredContent
             async with factory.begin() as session:
                 (await session.get(Card, "planned-test")).test_scenario_ids = ["scenario-plan"]
             restored_tests = await guide("spec", "ready-to-start")
@@ -390,7 +431,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert not final_preview.isError, final_preview.content
             unified_preview = final_preview.structuredContent["validation_report"]
             assert unified_preview["status"] == "needs_input", unified_preview["checks"]
-            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
+            human = specs_api.RESTAdapterContract.actor("owner")
+            async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
                 await uow.begin_write()
                 adapter = CommunitySqlAlchemyChecklist(session)
                 previous = await adapter.get_binding(
@@ -400,29 +442,30 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     board_id="work", mode=ChecklistMode.BLOCKING, current_binding=previous,
                 )
                 await ChecklistService().apply_binding(blocking, previous_binding=previous, persistence=adapter)
-                target = await lite_mcp_transition._target(
-                    "work", "spec", "ready-to-start", agents["work"], uow,
-                )
-                preview = await lite_mcp_transition.validate_spec(
-                    target, {"request_id": "pending-checklist"}, agents["work"], uow,
-                    submit_validation=lite_mcp_transition._submit_validation,
+                preview = await specs_api.run_spec_validation(
+                    "ready-to-start", specs_api.SpecValidationReportRequest(request_id="pending-checklist"),
+                    user_id="owner", uow=uow,
                 )
                 preview_report = preview["validation_report"]
                 assert {item["item_id"] for item in preview_report["checklist_items"]} == set(SPECIFY_CHECKLIST_ITEM_IDS)
-                response = await lite_mcp_transition.validate_spec(
-                    target, {
-                        "request_id": "unified-assessment",
-                        "validation": {
-                            "expected_planning_manifest": preview_report["planning_manifest"],
-                            "checklist": [
-                                {"item_id": item_id, "outcome": "pass", "anchor": f"spec://ready-to-start/{item_id}"}
-                                for item_id in SPECIFY_CHECKLIST_ITEM_IDS
-                            ],
-                            "assessment": _validation_payload(),
-                            "decomposition": decomposition_payload(),
-                        },
-                    }, agents["work"], uow, submit_validation=lite_mcp_transition._submit_validation,
-                )
+                assessment = _validation_payload()
+                del assessment["expected_validation_edition"], assessment["expected_head_revision"]
+                with monkeypatch.context() as sandbox:
+                    sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
+                    response = await specs_api.run_spec_validation(
+                        "ready-to-start", specs_api.SpecValidationReportRequest(
+                            request_id="unified-assessment", expected_revision=preview["revision"], validation={
+                                "expected_planning_manifest": preview_report["planning_manifest"],
+                                "checklist": [
+                                    {"item_id": item_id, "outcome": "pass", "anchor": f"spec://ready-to-start/{item_id}"}
+                                    for item_id in SPECIFY_CHECKLIST_ITEM_IDS
+                                ],
+                                "assessment": assessment,
+                                "decomposition": decomposition_payload(),
+                            },
+                        ),
+                        user_id="owner", uow=uow,
+                    )
                 assert response["state"] == "validated", response
                 assert response["validation_report"]["status"] == "ready"
                 assert response["spec_validation"]["outcome"] == "success"
@@ -430,6 +473,23 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 assert lint_check["result_ids"]
                 checklist_check = next(c for c in response["validation_report"]["checks"] if c["key"] == "curated_checklist")
                 assert checklist_check["result_ids"]
+                await uow.rollback()
+            rev, old_fields = await legacy_payload("legacy-succeeds")
+            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
+                old_call = {
+                    "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
+                    "action": "validate", "expected_revision": rev,
+                    "request_id": "legacy-succeeds", "spec_validation": old_fields,
+                }
+                old_result = await lite_mcp_transition.save_transition(old_call, agents["work"], uow)
+                assert old_result["state"] == "validated"
+                assert old_result["validation_report"]["status"] == "ready"
+                assert await lite_mcp_transition.save_transition(old_call, agents["work"], uow) == old_result
+                native_replay = await lite_mcp_transition.save_transition({
+                    **old_call, "request_id": "native-replay-on-new-request",
+                    "expected_revision": old_result["revision"],
+                }, agents["work"], uow)
+                assert native_replay["spec_validation"] == old_result["spec_validation"]
                 await uow.rollback()
             await _record_lint(factory, "work", "ready-to-start", findings=(), reviewer_id="owner")
 

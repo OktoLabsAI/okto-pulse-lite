@@ -10,10 +10,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
+from jsonschema import Draft202012Validator
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from pulse_lite.api.auth_deps import require_agent_principal, require_user
-from pulse_lite.api.deps import get_agent_board_unit_of_work, get_unit_of_work, get_unit_of_work_factory
+from pulse_lite.api.deps import (
+    get_agent_board_unit_of_work, get_read_unit_of_work, get_unit_of_work, get_unit_of_work_factory,
+)
 from pulse_lite.api.knowledge_governance import (
     KnowledgeGovernanceInvalidMetadata,
     knowledge_governance_error_response,
@@ -169,6 +172,10 @@ from core.application.use_cases import (
 )
 from pulse_lite.inbound.code_evidence_remediation import project_spec_code_traceability_error
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_progress import _target, transition_revision
+from pulse_lite.inbound.lite_mcp_transition import save_transition
 from core.repositories import PulseUnitOfWork, UnitOfWorkFactory
 from core.models.schemas import (
     PageEnvelope,
@@ -2761,6 +2768,70 @@ class CurrentSpecValidationResponse(BaseModel):
     lifecycle_state: Literal["current", "pending"]
     current_validation: SpecValidationResponse | None
     previous_count: int = Field(ge=0)
+
+
+class SpecValidationReportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    request_id: str = Field(min_length=1, max_length=255, pattern=r"\S")
+    expected_revision: int | None = Field(default=None, ge=1, le=4503599627370496, strict=True)
+    validation: dict[str, Any] | None = None
+
+    @model_validator(mode="after")
+    def require_evidence_revision(self):
+        if self.validation is not None and self.expected_revision is None:
+            raise ValueError("Use the revision from the validation report when submitting evidence.")
+        return self
+
+
+@router.post("/specs/{spec_id}/validation-report")
+async def run_spec_validation(
+    spec_id: str,
+    data: SpecValidationReportRequest,
+    user_id: str = Depends(require_user),
+    uow: PulseUnitOfWork = Depends(get_read_unit_of_work),
+):
+    """Preview or conclude through the same operation offered to agents."""
+    from pulse_lite.adapters.lite_mcp_host import _schema
+
+    try:
+        if data.validation is None:
+            await uow.begin_consistent_read()
+        else:
+            await uow.begin_write()
+        spec = await uow.services.specs.get_spec(spec_id)
+        if spec is None:
+            raise EntityNotFoundError("spec", spec_id)
+        permissions = await uow.services.resolve_user_permissions(user_id, spec.board_id)
+        actor = RESTAdapterContract.actor(user_id, board_id=spec.board_id, permissions=permissions)
+        arguments = {
+            **data.model_dump(exclude_none=True), "board_id": spec.board_id,
+            "entity_ref": {"type": "spec", "id": spec_id}, "action": "validate",
+        }
+        if data.expected_revision is None:
+            target = await _target(spec.board_id, "spec", spec_id, actor, uow)
+            arguments["expected_revision"] = await transition_revision(target, uow)
+        validator = Draft202012Validator(_schema("pulse_transition", "input"))
+        if not validator.is_valid(arguments):
+            raise HTTPException(status_code=422, detail="The Spec validation evidence is invalid.")
+        result = await save_transition(arguments, actor, uow)
+        if data.validation is not None:
+            await uow.commit()
+    except LiteMutationConflict as exc:
+        raise HTTPException(status_code=409, detail={
+            "error": str(exc),
+            "message": "Refresh the validation report and review the current planning inputs.",
+        }) from exc
+    except LiteToolError as exc:
+        http_status = {"VALIDATION_ERROR": 422, "NOT_FOUND": 404, "UNSUPPORTED_ACTION": 422}.get(exc.code, 409)
+        raise HTTPException(status_code=http_status, detail={
+            "error": exc.reason, "message": str(exc), "details": exc.details,
+        }) from exc
+    except SpecPlanningManifestUnavailable as exc:
+        raise HTTPException(status_code=503, detail=exc.to_error_dict()) from exc
+    except (EntityNotFoundError, PermissionDeniedError) as exc:
+        raise RESTAdapterContract.http_error(exc, not_found_detail="Spec not found") from exc
+    return result
 
 
 @router.post(

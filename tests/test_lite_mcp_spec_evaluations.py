@@ -71,8 +71,10 @@ async def test_public_spec_evaluations_preserve_authorship_and_native_history(tm
             await session.flush()
             target = _draft_spec(actor, "spec", edition=2, evaluations=[prior])
             target.status = SpecStatus.APPROVED
+            inactive = _draft_spec(actor, "inactive")
+            inactive.status = SpecStatus.DONE
             session.add_all([
-                target, _draft_spec(actor, "draft"),
+                target, inactive,
                 _draft_spec(ActorContext("other", "rest", board_id="elsewhere"), "foreign"),
             ])
 
@@ -105,9 +107,9 @@ async def test_public_spec_evaluations_preserve_authorship_and_native_history(tm
             submit = {"entity_ref": {"type": "spec", "id": "spec"}, "action": "submit_evaluation",
                       "expected_revision": first["revision"], "request_id": "submit", "evaluation": opinion}
             await call("pulse_transition", {**submit, "evaluation": {**opinion, "overall_score": 101}}, "VALIDATION_ERROR")
-            draft = await call("pulse_read", {**query, "target_id": "draft"})
-            await call("pulse_transition", {**submit, "entity_ref": {"type": "spec", "id": "draft"},
-                                            "expected_revision": draft["revision"]}, "POLICY_BLOCKED")
+            closed = await call("pulse_read", {**query, "target_id": "inactive"})
+            await call("pulse_transition", {**submit, "entity_ref": {"type": "spec", "id": "inactive"},
+                                            "expected_revision": closed["revision"]}, "POLICY_BLOCKED")
             with monkeypatch.context() as patch:
                 patch.setattr(main_service, "build_default_full_context_resolvers", lambda db: {})
                 blocked = await call("pulse_transition", submit, "POLICY_BLOCKED")

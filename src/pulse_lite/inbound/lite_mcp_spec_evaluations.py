@@ -53,7 +53,12 @@ async def save_spec_evaluation(
     arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, target: _Target,
 ) -> dict:
     if _revision(target.entity) != arguments["expected_revision"]:
-        raise LiteMutationConflict("spec_evaluation_revision_changed")
+        raise LiteToolError(
+            "CONFLICT", "spec_evaluation_revision_changed",
+            "Use pulse_transition with action=validate and validation.decomposition for unified Spec validation. "
+            "For this evaluation-only action, read the ledger revision from pulse_read with profile=evaluations.",
+            retryable=True,
+        )
     spec_id = target.entity.id
     if arguments["action"] == "delete_evaluation":
         evaluation_id = arguments["evaluation_id"]

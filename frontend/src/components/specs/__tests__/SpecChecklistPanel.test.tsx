@@ -9,6 +9,7 @@ const apiMock = vi.hoisted(() => ({
   submitChecklistExecution: vi.fn(),
   getValidationCycle: vi.fn(),
   submitSpecValidation: vi.fn(),
+  runSpecValidation: vi.fn(),
 }));
 
 vi.mock('@/services/api', () => ({ useDashboardApi: () => apiMock }));
@@ -63,6 +64,62 @@ const itemIds = [
   'chk_ids_traceability',
   'chk_decisions_rationale',
 ];
+
+it('submits assessment, decomposition and checklist in the same validation request', async () => {
+  const manifest = {
+    board_id: 'board-1', spec_id: 'spec-1', edition: 1, spec_version: 4,
+    subject_incarnation: 'subject', subject_revision: 2, authority_incarnation: 'board', authority_revision: 3,
+  };
+  const report = {
+    planning_manifest: manifest, status: 'needs_input', edition: 1, spec_revision: 4,
+    checks: [], pending: [], total_pending: 0,
+    assessment_required: true, decomposition_required: true,
+    checklist_items: itemIds.map(item_id => ({ item_id, title: item_id, description: 'Check the Spec.', allow_na: false })),
+  };
+  apiMock.runSpecValidation
+    .mockResolvedValueOnce({ state: 'draft', revision: 23, validation_report: report })
+    .mockResolvedValueOnce({
+      state: 'validated', revision: 24,
+      validation_report: {
+        ...report, status: 'ready', assessment_required: false, decomposition_required: false, checklist_items: [],
+      },
+    });
+  const onValidationChanged = vi.fn();
+  render(<SubmitSpecValidationModal
+    specId="spec-1" specTitle="Planning review" boardId="board-1" specVersion={4}
+    settings={validationSettings} unified canReadChecklist canExecuteChecklist
+    onClose={() => {}} onValidationChanged={onValidationChanged}
+  />);
+  await screen.findByText('Validation needs evidence');
+  const submit = screen.getByRole('button', { name: 'Conclude planning validation' });
+  expect(submit).toBeDisabled();
+  fillPlanningReview();
+  for (const label of ['Breakdown completeness', 'Granularity', 'Dependency coherence', 'Test coverage quality', 'Overall decomposition']) {
+    fireEvent.change(screen.getByLabelText(`${label} justification`), {
+      target: { value: 'The planned task and verification were inspected.' },
+    });
+  }
+  fireEvent.change(screen.getByLabelText('Decomposition recommendation'), { target: { value: 'approve' } });
+  for (const itemId of itemIds) {
+    const item = within(screen.getByRole('group', { name: itemId }));
+    fireEvent.change(item.getByLabelText('Result'), { target: { value: 'pass' } });
+    fireEvent.change(item.getByLabelText('Evidence reference'), { target: { value: `spec://spec-1/${itemId}` } });
+  }
+  expect(submit).toBeEnabled();
+  fireEvent.click(submit);
+  await screen.findByText('Spec validated');
+  expect(onValidationChanged).toHaveBeenCalledOnce();
+  expect(apiMock.runSpecValidation).toHaveBeenLastCalledWith('spec-1', {
+    request_id: expect.any(String),
+    expected_revision: 23,
+    validation: {
+      expected_planning_manifest: manifest,
+      assessment: expect.objectContaining({ recommendation: 'approve' }),
+      decomposition: expect.objectContaining({ recommendation: 'approve' }),
+      checklist: itemIds.map(item_id => ({ item_id, outcome: 'pass', anchor: `spec://spec-1/${item_id}` })),
+    },
+  });
+}, 30_000);
 
 const template = {
   template_id: 'specify',

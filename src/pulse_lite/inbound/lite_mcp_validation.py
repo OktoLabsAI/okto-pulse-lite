@@ -8,6 +8,7 @@ from core.application.use_cases.checklist import (
     SubmitChecklistExecutionCommand, SubmitChecklistExecutionUseCase, _preflight as checklist_preflight,
 )
 from core.application.use_cases.quality_assessment import RecordRequirementLintCommand, RecordRequirementLintUseCase
+from core.application.use_cases.mutation_permissions import transition_permission_requirement
 from core.application.use_cases.spec_crud import SubmitSpecEvaluationCommand, SubmitSpecEvaluationUseCase
 from core.domain.checklist import ChecklistItemOutcome, ChecklistItemResult, ChecklistMode, SPECIFY_CHECKLIST_TEMPLATE_V1
 from core.domain.delivery_inventory import delivery_digest
@@ -92,9 +93,16 @@ async def _record_checklist(spec, items, actor, uow):
     )
 
 
-async def validate_spec(target, arguments, actor, uow, *, submit_validation):
+async def validate_spec(target, arguments, actor, uow, *, submit_validation, apply_move):
     spec, board = target.entity, target.board
     payload = arguments.get("validation")
+    legacy = arguments.get("spec_validation")
+    if legacy is not None:
+        payload = {
+            "expected_planning_manifest": legacy["expected_planning_manifest"],
+            "assessment": legacy,
+            "decomposition": legacy.get("decomposition"),
+        }
     editable = target.status in SPEC_VALIDATION_SOURCE_STATES and not spec.archived
     if payload is not None and not editable:
         raise LiteToolError("POLICY_BLOCKED", "spec_validation_not_editable",
@@ -186,19 +194,22 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation):
             await _record_lint(spec, lint, arguments["request_id"], actor, uow)
             await uow.prepare_mutation_result()
         basis = await manifest()
-        head_revision = max((row.get("head_revision", 0) for row in spec.validations or ()
-                             if row.get("edition") == spec.edition), default=0)
-        data = {
-            **assessment,
-            "idempotency_key": delivery_digest(["lite-spec-validate", arguments["request_id"]]),
-            "expected_validation_edition": spec.edition,
-            "expected_spec_version": spec.version,
-            "expected_head_revision": head_revision,
-            "expected_planning_manifest": basis.model_dump(mode="json"),
-        }
-        if decomposition is not None:
-            data["decomposition"] = decomposition
-        conclusion = await submit_validation(target, data, actor, uow)
+        if legacy is not None:
+            conclusion = await submit_validation(target, legacy, actor, uow, post_prerequisite_manifest=basis)
+        else:
+            head_revision = max((row.get("head_revision", 0) for row in spec.validations or ()
+                                 if row.get("edition") == spec.edition), default=0)
+            data = {
+                **assessment,
+                "idempotency_key": delivery_digest(["lite-spec-validate", arguments["request_id"]]),
+                "expected_validation_edition": spec.edition,
+                "expected_spec_version": spec.version,
+                "expected_head_revision": head_revision,
+                "expected_planning_manifest": basis.model_dump(mode="json"),
+            }
+            if decomposition is not None:
+                data["decomposition"] = decomposition
+            conclusion = await submit_validation(target, data, actor, uow)
         spec = await uow.services.specs.get_spec(spec.id)
         checks.update(await readiness())
     elif editable and not quality_enabled and decomposition and not blocking:
@@ -219,14 +230,34 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation):
     needs_assessment = quality_enabled and checks["spec_validation"]["state"] == "blocked" and can("spec.validation.submit")
     needs_decomposition = checks["decomposition"]["state"] == "blocked" and can("spec.evaluations.submit")
     unresolved = [check for check in checks.values() if check["state"] != "ready"]
+    can_conclude = (
+        editable and not quality_enabled and not unresolved
+        and decide_authorization(actor, transition_permission_requirement("spec", target.status, "validated")).allowed
+    )
+    if payload and can_conclude:
+        target = await apply_move(target, {"status": "validated"}, actor, uow)
+        spec = target.entity
+        can_conclude = False
     only_inputs = bool(unresolved) and all(check["key"] in {
         *({"spec_validation"} if needs_assessment else ()),
         *({"decomposition"} if needs_decomposition else ()),
         *({"curated_checklist"} if needs_checklist else ()),
     } for check in unresolved)
     status = "ready" if not unresolved else "needs_input" if only_inputs else "blocked"
+    if can_conclude:
+        next_action = "conclude_validation"
+    elif status == "ready":
+        next_action = "read_start_readiness"
+    elif checks["execution_plan"]["state"] == "blocked":
+        next_action = "repair_execution_plan"
+    elif "checklist_validation_binding_snapshot_missing" in checklist["reason_codes"]:
+        next_action = "configure_board_checklist"
+    elif status == "needs_input":
+        next_action = "provide_validation_evidence"
+    else:
+        next_action = "inspect_validation_checks"
     report = {
-        "status": status, "edition": spec.edition, "spec_revision": spec.version,
+        "status": status, "next_action": next_action, "edition": spec.edition, "spec_revision": spec.version,
         "planning_manifest": (await manifest()).model_dump(mode="json"),
         "checks": list(checks.values()), "pending": gaps[:100], "total_pending": len(gaps),
         "assessment_required": needs_assessment, "decomposition_required": needs_decomposition,

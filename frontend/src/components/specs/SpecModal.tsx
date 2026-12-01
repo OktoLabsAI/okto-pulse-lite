@@ -83,7 +83,6 @@ import type {
   TestScenario,
   TestScenarioType,
   CardStatus,
-  AllowedTransition,
   BoardSettings,
   Decision,
 } from '@/types';
@@ -121,7 +120,6 @@ import {
   requirePolicyTransitionEnvelope,
   type PolicyTransitionPreviewLoadState,
 } from '@/components/policy-compliance';
-import { ValidationErrorDisplay } from './ValidationErrorDisplay';
 import { SPEC_STATUSES, SPEC_STATUS_LABELS, SPEC_WORKFLOW_STATUSES, specWorkflowStatus } from '@/types';
 import { MentionInput, type Mentionable } from '@/components/shared/MentionInput';
 import { MarkdownContent } from '@/components/shared/MarkdownContent';
@@ -237,26 +235,6 @@ const CARD_STATUS_COLORS: Record<CardStatus, string> = {
   cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300',
 };
 
-const SPEC_VALIDATION_REQUIRED_CODE = 'spec_validation_required';
-
-function requiresSpecValidationSubmission(
-  transition: AllowedTransition,
-): boolean {
-  return (
-    transition.to_status === 'validated'
-    && transition.gate === 'spec_validation'
-    && Array.isArray(transition.preconditions)
-    && transition.preconditions.includes('spec_validation_ready')
-    && Array.isArray(transition.capabilities)
-    && transition.capabilities.includes('validate')
-    && Array.isArray(transition.reason_codes)
-    && transition.reason_codes.includes(SPEC_VALIDATION_REQUIRED_CODE)
-    && typeof transition.blocked_reason === 'string'
-    && /^(spec_validation_required|spec_validation_gate_required):/.test(
-      transition.blocked_reason.trimStart(),
-    )
-  );
-}
 
 type StructuredObjectEntity =
   | BusinessRule
@@ -1473,19 +1451,11 @@ export function SpecModal({
     token: number;
   } | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [showValidateModal, setShowValidateModal] = useState(false);
-  const [validateResult, setValidateResult] = useState<{ success: boolean; error: string | null }>({ success: false, error: null });
-  const [validating, setValidating] = useState(false);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [validationHistoryRefreshKey, setValidationHistoryRefreshKey] =
     useState(0);
 
   useEscapeToClose(onEscape ?? onClose);
-  useEscapeToClose(() => setShowValidateModal(false), {
-    enabled: showValidateModal,
-    canClose: !validating,
-    priority: 10,
-  });
 
   useEffect(() => {
     const validationAvailable =
@@ -1927,7 +1897,6 @@ export function SpecModal({
   };
 
   const boardSettings = (currentBoard?.settings || {}) as BoardSettings;
-  const requireSpecValidation = boardSettings.require_spec_validation ?? true;
   const [showSubmitValidationModal, setShowSubmitValidationModal] = useState(false);
   const [permissionCheckPending, setPermissionCheckPending] = useState(false);
   const [workspaceSyncError, setWorkspaceSyncError] = useState<string | null>(null);
@@ -2012,13 +1981,6 @@ export function SpecModal({
     onChanged();
   };
   const resourcesReadCurrent = !permissionCheckPending && !workspaceReadPending && !workspaceSyncError && syncState === 'current';
-  const specValidationSubmissionRequired = (
-    policyTransitionPreview.status === 'ready'
-    && policyTransitionPreview.transitions.some(
-      requiresSpecValidationSubmission,
-    )
-  );
-
   const handleMoveSpec = async (status: SpecStatus, cancellationReason?: string) => {
     if (!spec) return;
     // ITEM 17: cancelling requires a justification — intercept with the dialog.
@@ -2026,39 +1988,8 @@ export function SpecModal({
       setCancelDialogOpen(true);
       return;
     }
-    // When the board enables the gate, open the native validation form.
-    // to show the new SubmitSpecValidationModal. The modal calls the backend gate
-    // which runs coverage checks and then computes outcome — on success the spec
-    // is promoted to validated automatically, so we just refetch after.
-    if (
-      status === 'validated'
-      && canSubmitFromSpecStatus(spec.status)
-      && (
-        requireSpecValidation
-        || specValidationSubmissionRequired
-      )
-    ) {
-      setShowSubmitValidationModal(true);
-      return;
-    }
-    // Legacy path (pre-gate): direct move_spec with coverage gate feedback in the
-    // existing validate modal.
     if (status === 'validated' && canSubmitFromSpecStatus(spec.status)) {
-      setShowValidateModal(true);
-      setValidateResult({ success: false, error: null });
-      setValidating(true);
-      try {
-        const updated = await api.moveSpec(specId, { status });
-        setSpec(updated);
-        await loadAllowedTransitions(updated);
-        onChanged();
-        setValidateResult({ success: true, error: null });
-      } catch (err: any) {
-        setValidateResult({ success: false, error: err?.message || 'Validation failed' });
-        await loadAllowedTransitions(spec);
-      } finally {
-        setValidating(false);
-      }
+      setShowSubmitValidationModal(true);
       return;
     }
     setMovingTo(status);
@@ -2113,6 +2044,7 @@ export function SpecModal({
   const workflowStatus = specWorkflowStatus(spec.status);
   const statusFlowStatuses = nextStatuses.filter((status) =>
     SPEC_WORKFLOW_STATUSES.some(visible => visible === status)
+      && !(status === 'validated' && canSubmitFromSpecStatus(spec.status))
       && (status !== workflowStatus || status === 'draft' && spec.status !== 'draft'));
   const dependencyReadiness = canReadDependencies
     ? spec.dependency_readiness ?? null
@@ -2128,11 +2060,11 @@ export function SpecModal({
   const dependencyBlockedStart = blockedStartTransition?.blocked_facts?.spec_id === spec.id
     && (dependencyReadiness?.blocking_count ?? 0) > 0;
   const startBlockDescriptionId = `spec-${spec.id}-start-blocked-reason`;
-  const canSubmitValidation = (
+  const canOpenValidation = (
     nextStatuses.includes('validated')
-    || specValidationSubmissionRequired
+    || canReadSpecValidation || canReadChecklist || canReadQuality || canReadDecomposition
   );
-  const submitValidationOpen = showSubmitValidationModal && perms.has('spec.validation.submit');
+  const submitValidationOpen = showSubmitValidationModal;
   const clearDetailsStructuredEditor = () => setDetailsStructuredEditor(null);
 
   const unansweredQA = spec.qa_items?.filter((q) => !q.answered_at).length || 0;
@@ -2988,6 +2920,7 @@ export function SpecModal({
               {workspaceSyncError || 'Live updates are unavailable. Displayed results may be out of date; reconnect or refresh before concluding validation.'}
             </p>}
             <SpecValidationPanel
+              unified
               onReviewPlanningComponent={key => {
                 const destinations: Record<string, ModalTab> = {
                   acceptance_coverage: 'acs', test_card_coverage: 'tests', business_coverage: 'frs',
@@ -3017,13 +2950,7 @@ export function SpecModal({
               onAssessmentRecorded={onChanged}
               onOpenRequirementLintHelp={() =>
                 openContextualHelp('requirement-lint')}
-              canSubmitValidation={
-                canSubmitFromSpecStatus(spec.status)
-                && canSubmitValidation
-                && perms.has('spec.validation.submit')
-              }
-              onSubmitValidation={() =>
-                void handleMoveSpec('validated' as SpecStatus)}
+              canSubmitValidation={false}
             />
             </>
           )}
@@ -3168,16 +3095,15 @@ export function SpecModal({
             Delete spec
           </button>
           <div className="flex items-center gap-2">
-            {canSubmitFromSpecStatus(spec.status) && canSubmitValidation && perms.has('spec.validation.submit') && (
+            {canSubmitFromSpecStatus(spec.status) && canOpenValidation && !spec.archived && (
               <button
                 onClick={() => handleMoveSpec('validated' as SpecStatus)}
-                disabled={validating}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors
                   bg-purple-500 text-white hover:bg-purple-600 shadow-sm hover:shadow-md
                   disabled:opacity-50"
               >
                 <CheckCircle2 size={16} />
-                {validating ? 'Validating...' : 'Validate'}
+                Validate Spec
               </button>
             )}
             <button onClick={onClose} className="btn btn-secondary">Close</button>
@@ -3212,63 +3138,10 @@ export function SpecModal({
         />
       )}
 
-      {/* Validation Gate Results Modal */}
-      {showValidateModal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60]" onClick={() => !validating && setShowValidateModal(false)}>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center gap-3 mb-4">
-              {validating ? (
-                <>
-                  <RefreshCw size={20} className="text-purple-500 animate-spin" />
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Running validation gates...</h3>
-                </>
-              ) : validateResult.success ? (
-                <>
-                  <CheckCircle2 size={20} className="text-green-500" />
-                  <h3 className="text-lg font-semibold text-green-700 dark:text-green-400">Validation Passed</h3>
-                </>
-              ) : (
-                <>
-                  <Ban size={20} className="text-red-500" />
-                  <h3 className="text-lg font-semibold text-red-700 dark:text-red-400">Validation Failed</h3>
-                </>
-              )}
-            </div>
-
-            {!validating && (
-              <div className="space-y-3">
-                {validateResult.success ? (
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    All coverage gates passed. Spec has been moved to <span className="font-semibold text-purple-600">Validated</span>.
-                  </p>
-                ) : (
-                  <ValidationErrorDisplay error={validateResult.error || ''} />
-                )}
-                <div className="flex justify-end gap-2 pt-2">
-                  <button
-                    onClick={() => setShowValidateModal(false)}
-                    className="btn btn-secondary text-sm"
-                  >
-                    Close
-                  </button>
-                  {!validateResult.success && (
-                    <button
-                      onClick={() => { setShowValidateModal(false); setActiveTab('tests'); }}
-                      className="btn btn-primary text-sm"
-                    >
-                      Review Coverage
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Spec Validation Gate — submission modal (opens when board opts in and user clicks Validate) */}
       {submitValidationOpen && (
         <SubmitSpecValidationModal
+          key={spec.id}
+          unified
           refreshKey={validationHistoryRefreshKey}
           specId={spec.id}
           specTitle={spec.title}
@@ -3281,11 +3154,13 @@ export function SpecModal({
           canSubmitDecomposition={hasPermissionWithState(perms.has, 'spec.evaluations.submit', 'spec', spec.status)}
           restoreFocusFallback={restoreValidationFocus}
           onClose={() => setShowSubmitValidationModal(false)}
-          onSubmitted={async () => {
-            setShowSubmitValidationModal(false);
-            await loadSpec();
-            setValidationHistoryRefreshKey((current) => current + 1);
-            onChanged();
+          onValidationChanged={async () => {
+            try {
+              await reloadSpecAfterStructuredEdit();
+              setValidationHistoryRefreshKey((current) => current + 1);
+            } catch {
+              toast.error('Validation response received. Refresh the Spec to load its current state.');
+            }
           }}
         />
       )}

@@ -45,6 +45,7 @@ type ValidationSubTab =
   | 'requirement-lint';
 
 interface SpecValidationPanelProps {
+  unified?: boolean;
   boardId: string;
   specId: string;
   specVersion: number;
@@ -190,6 +191,7 @@ function humanizeAction(value: string): string {
 }
 
 export function SpecValidationPanel({
+  unified = false,
   boardId,
   specId,
   specVersion,
@@ -535,7 +537,7 @@ export function SpecValidationPanel({
             />
           </CurrentValidationCard>
 
-          {(cycleSummary?.remaining_actions.length ?? 0) > 0 && (
+          {!unified && (cycleSummary?.remaining_actions.length ?? 0) > 0 && (
             <section
               className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800 dark:bg-amber-950/25"
               aria-labelledby="spec-validation-remaining-actions-title"
@@ -611,7 +613,7 @@ export function SpecValidationPanel({
 
       {canReadDecomposition && <AccessibleTabPanel idBase={tabIdPrefix} tabId="decomposition" value={activeTab} mount="lazy-keep" className="space-y-3">
         <SpecDecompositionPanel specId={specId} edition={specEdition}
-          canSubmit={canSubmitDecomposition && (canSubmitFromSpecStatus(specStatus) || specStatus === 'validated') && !specArchived}
+          canSubmit={!unified && canSubmitDecomposition && (canSubmitFromSpecStatus(specStatus) || specStatus === 'validated') && !specArchived}
           refreshKey={validationHistoryRefreshKey + workspaceReloadKey + cycleReloadKey}
           onRecorded={() => { refreshCycle(); onAssessmentRecorded?.(); }} />
       </AccessibleTabPanel>}
@@ -632,7 +634,7 @@ export function SpecValidationPanel({
             expectedSpecVersion={specVersion}
             expectedSpecEdition={specEdition}
             canRead={canReadChecklist}
-            canExecute={canExecuteChecklist}
+            canExecute={!unified && canExecuteChecklist}
             validationStageActive={canSubmitFromSpecStatus(specStatus)}
             showHistory
             embedded

@@ -3469,6 +3469,52 @@ export interface SpecValidationSubmitPayload {
   decomposition?: SpecDecompositionInput;
 }
 
+export type SpecValidationAssessmentInput = Omit<SpecValidationSubmitPayload,
+  'idempotency_key' | 'expected_validation_edition' | 'expected_spec_version'
+  | 'expected_head_revision' | 'expected_planning_manifest' | 'decomposition'>;
+
+export interface SpecValidationChecklistInput {
+  item_id: string;
+  outcome: 'pass' | 'fail' | 'not_applicable';
+  anchor: string;
+  rationale?: string;
+}
+
+export interface SpecValidationReportRequest {
+  request_id: string;
+  expected_revision?: number;
+  validation?: {
+    expected_planning_manifest: SpecPlanningManifest;
+    assessment?: SpecValidationAssessmentInput;
+    decomposition?: SpecDecompositionInput;
+    checklist?: SpecValidationChecklistInput[];
+  };
+}
+
+export interface SpecValidationReportResult {
+  state: string;
+  revision: number;
+  spec_validation?: SpecValidationSubmitResponse;
+  validation_report: {
+    status: 'ready' | 'needs_input' | 'blocked';
+    next_action?: string;
+    edition: number;
+    spec_revision: number;
+    planning_manifest: SpecPlanningManifest;
+    checks: SpecPlanningReadiness['components'];
+    pending: { id: string; reason: string; source_ref: { type: string; id: string } }[];
+    total_pending: number;
+    assessment_required: boolean;
+    decomposition_required: boolean;
+    checklist_items: { item_id: string; title: string; description: string; allow_na: boolean }[];
+    requirement_lint?: {
+      evaluated_rule_count: number;
+      finding_count: number;
+      findings: { source_id: string; rule: string | null; message: string; remediation: string | null }[];
+    };
+  };
+}
+
 export interface SpecValidationSubmitResponse {
   validation_id: string;
   validation_edition: number;

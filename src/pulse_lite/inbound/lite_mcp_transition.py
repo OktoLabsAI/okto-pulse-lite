@@ -27,12 +27,13 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import LifecycleTransitionConflictError
 from core.domain.sdlc_registry import is_transition_allowed
 from core.domain.spec_validation import (
+    RequirementLintRequired, SPEC_VALIDATION_SOURCE_STATES,
     SpecValidationEditionConflict, SpecValidationGateNotReady, SpecValidationVersionConflict,
 )
 from core.models.schemas import CardMove, IdeationMove, RefinementMove, SpecMove, StoryMove
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.ports.spec_planning_manifest import SpecPlanningManifestConflict
-from core.ports.spec_validation_receipts import SpecValidationIdempotencyConflict
+from core.ports.spec_validation_receipts import SpecValidationIdempotencyConflict, SpecValidationReceiptScope
 from core.services.ambiguity_assessment import AmbiguityGateError
 from core.services.critical_context_guard import FullContextGuardError
 from core.services.gate_contracts import GATE_SPEC_CHECKLIST, GateContractError
@@ -45,7 +46,8 @@ from pulse_lite.inbound.lite_mcp_errors import (
     LiteToolError, full_context_denial, public_transition_blocker, spec_checklist_rejection, spec_gate_remediation,
 )
 from pulse_lite.inbound.lite_mcp_progress import (
-    _Target, _accessible_board, _guide, _load_target_entity, _target, require_gate_replay_access, transition_revision,
+    _Target, _accessible_board, _can_read_spec_planning, _guide, _load_target_entity, _target,
+    require_gate_replay_access, transition_revision,
 )
 from pulse_lite.inbound.lite_mcp_spec_evaluations import save_spec_evaluation
 from pulse_lite.inbound.lite_mcp_validation import require_validation_replay_access, validate_spec
@@ -115,7 +117,8 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         target = await _target(board_id, "spec", ref["id"], actor, uow)
         if await transition_revision(target, uow) != arguments["expected_revision"]:
             raise LiteMutationConflict("transition_revision_changed")
-        return await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation)
+        return await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation,
+                                   apply_move=_apply_move)
 
     await uow.begin_write()
     board = await _accessible_board(board_id, actor, uow)
@@ -140,9 +143,9 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         if evaluation_action:
             await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
         else:
-            if unified_validation:
+            if "validation_report" in replay:
                 await require_validation_replay_access(target, replay, actor, uow)
-            if "spec_validation" in arguments or "spec_validation" in replay:
+            if "spec_validation" in replay:
                 await require_spec_validation_receipt_read(
                     uow, actor=actor, board_id=board_id,
                     has_decomposition=bool(replay["spec_validation"]["decomposition_ids"]),
@@ -156,9 +159,13 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     if await transition_revision(target, uow) != expected:
         raise LiteMutationConflict("transition_revision_changed")
 
-    if unified_validation:
-        response = await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation)
-        uow.lite_progress.remember(**key, response=response)
+    legacy = arguments.get("spec_validation")
+    bridge_legacy = legacy is not None and await _legacy_requires_lint(target, legacy, actor, uow)
+    if unified_validation or bridge_legacy:
+        response = await validate_spec(target, arguments, actor, uow, submit_validation=_submit_validation,
+                                       apply_move=_apply_move)
+        if not bridge_legacy or "spec_validation" in response:
+            uow.lite_progress.remember(**key, response=response)
         return response
 
     validation = ambiguity = None
@@ -278,11 +285,33 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
     )
 
 
-async def _submit_validation(target: _Target, data: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+async def _legacy_requires_lint(target: _Target, data: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> bool:
+    if (
+        target.status not in SPEC_VALIDATION_SOURCE_STATES
+        or not (target.board.settings or {}).get("require_spec_validation", True)
+        or not _can_read_spec_planning(actor, target.status, "spec.validation.submit")
+    ):
+        return False
+    try:
+        await uow.services.specs.require_planning_lint(target.entity)
+    except RequirementLintRequired:
+        scope = SpecValidationReceiptScope(
+            board_id=target.board.id, spec_id=target.entity.id, actor_id=actor.actor_id,
+            actor_kind=actor.actor_kind, idempotency_key=data["idempotency_key"],
+        )
+        # Existing native receipts must use their original replay path.
+        return await uow.spec_validation_receipts.get(scope) is None
+    return False
+
+
+async def _submit_validation(
+    target: _Target, data: dict, actor: ActorContext, uow: CommunityUnitOfWork, *,
+    post_prerequisite_manifest=None,
+) -> dict:
     try:
         result = await SubmitSpecValidationUseCase().execute(
             SubmitSpecValidationCommand(target.entity.id, data),
-            actor=actor, uow=uow, commit_changes=False,
+            actor=actor, uow=uow, commit_changes=False, post_prerequisite_manifest=post_prerequisite_manifest,
         )
         await uow.prepare_mutation_result()
     except CommandValidationError as exc:

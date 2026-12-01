@@ -44,9 +44,13 @@ with the five scores, their justifications and a recommendation when requested.
 Include `validation.decomposition` and the checklist item results in
 `validation.checklist` when the report requires them. Cite actual evidence.
 The operation records its lint result when it concludes the technical assessment.
-The administrator selects the checklist policy when the Board has no binding.
+Read `validation_report.next_action` after each call. `repair_execution_plan`
+points to the referenced items in `validation_report.pending`. A Board administrator
+selects the checklist policy when the Board has no binding.
 
-A `ready` validation report means the validation checks are satisfied.
+A `ready` validation report means the validation checks are satisfied. When the
+report requests `conclude_validation`, call the same action with only
+`validation.expected_planning_manifest` to mark the Spec as Validated.
 Refresh `pulse_next` before starting execution and follow its next action.
 Historical decomposition evaluations remain readable with `pulse_read` and
 `profile: "evaluations"`.

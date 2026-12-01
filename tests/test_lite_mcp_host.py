@@ -85,7 +85,21 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
         for name, tool in listed.items():
             for direction, advertised in (("input", tool.inputSchema), ("output", tool.outputSchema)):
                 exact = json.loads((schema_directory / f"{name}.{direction}.schema.json").read_text(encoding="utf-8"))
-                assert advertised == exact
+                if (name, direction) == ("pulse_transition", "input"):
+                    public = json.dumps(advertised)
+                    assert '"spec_validation"' not in public
+                    assert '"submit_evaluation"' not in public
+                    assert '"delete_evaluation"' not in public
+                    validation = next(
+                        branch["properties"]["validation"] for branch in advertised["oneOf"]
+                        if "validation" in branch["properties"]
+                    )
+                    assert set(validation["properties"]) == {
+                        "expected_planning_manifest", "assessment", "decomposition", "checklist",
+                    }
+                    Draft202012Validator.check_schema(advertised)
+                else:
+                    assert advertised == exact
                 Draft202012Validator.check_schema(exact)
 
         resources = await client.list_resources()

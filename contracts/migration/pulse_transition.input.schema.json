@@ -272,7 +272,9 @@
           "pattern": "\\S"
         },
         "spec_validation": {
-          "$ref": "#/$defs/SpecValidationSubmit"
+          "$ref": "#/$defs/SpecValidationSubmit",
+          "deprecated": true,
+          "description": "Compatibility input. A missing lint receipt routes this request through unified validation. Use validation.assessment, validation.decomposition and validation.checklist for new requests."
         },
         "action": {
           "type": "string",
@@ -290,25 +292,9 @@
         "validation": {
           "type": "object",
           "additionalProperties": false,
+          "description": "Submit the required evidence shown in the unified report and conclude if all configured checks pass. When the report next_action is conclude_validation, send the planning manifest without other evidence.",
           "required": [
             "expected_planning_manifest"
-          ],
-          "anyOf": [
-            {
-              "required": [
-                "assessment"
-              ]
-            },
-            {
-              "required": [
-                "decomposition"
-              ]
-            },
-            {
-              "required": [
-                "checklist"
-              ]
-            }
           ],
           "properties": {
             "expected_planning_manifest": {

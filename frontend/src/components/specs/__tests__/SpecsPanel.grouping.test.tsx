@@ -197,11 +197,11 @@ describe('SpecsPanel grouping modes', () => {
     });
     render(<SpecsPanel boardId="board-1" />);
     await screen.findByText(specs[0].title);
-    expect(screen.getByRole('button', { name: 'Draft', exact: true })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Draft$/ })).toBeInTheDocument();
     for (const label of ['Review', 'Approved', 'Validated']) {
       expect(screen.queryByText(label, { exact: true })).not.toBeInTheDocument();
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Draft', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Draft$/ }));
     await waitFor(() => expect(apiMock.listSpecsPage).toHaveBeenLastCalledWith(
       'board-1', expect.objectContaining({ workflowStatus: 'draft' }),
     ));
