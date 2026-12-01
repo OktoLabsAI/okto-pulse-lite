@@ -336,7 +336,8 @@ def verify_release_workflow_scope(root, report):
     filesystem = json.loads(verify_file(root, report["workflow_evidence"]["runner_filesystem"]).read_bytes())
     r4_guard = filesystem["r4_scope_guard"]
     guard_path = "frontend/src/lib/__tests__/r4ScopeGuard.test.ts"
-    require(filesystem["workflow_git_blob"] == receipt["candidate_blob"]
+    filesystem_source = filesystem["workflow_source_commit"]
+    require(filesystem["workflow_git_blob"] == git("rev-parse", f"{filesystem_source}:{path}").decode().strip()
             and r4_guard["pinned_worktrees"] == {edition: pin[1] for edition, pin in BASELINES.items()}
             and r4_guard["guard_git_blob"] == git("rev-parse", f"HEAD:{guard_path}").decode().strip()
             == git("rev-parse", f"{BASELINES['community'][1]}:{guard_path}").decode().strip()
@@ -363,10 +364,31 @@ def verify_release_workflow_scope(root, report):
         b"          pytest_args=(-x -v --tb=short -m 'not e2e and not stress' -o tmp_path_retention_policy=failed)\n"
     )
     prior_workflow = git("show", f"{bootstrap_source}:{path}").replace(b"\r\n", b"\n")
+    qualified_workflow = git("show", f"{filesystem_source}:{path}").replace(b"\r\n", b"\n")
     require(prior_workflow.count(frontend_command) == prior_workflow.count(pytest_flags) == 1
-            and raw == prior_workflow.replace(frontend_command, legacy_setup + frontend_command, 1)
+            and qualified_workflow == prior_workflow.replace(frontend_command, legacy_setup + frontend_command, 1)
             .replace(pytest_flags, pytest_storage, 1),
             "The CI fixture and storage setup must preserve the previously qualified workflow commands")
+    before, _, qualified_jobs = qualified_workflow.partition(b"  python-tests:\n")
+    _, build_marker, qualified_build = qualified_jobs.partition(b"  build-verify:\n")
+    current_before, python_marker, current_jobs = raw.partition(b"  python-tests:\n")
+    python_job, current_build_marker, current_build = current_jobs.partition(b"  build-verify:\n")
+    require(python_marker and before == current_before and build_marker == current_build_marker
+            and current_build == qualified_build, "The Core sharding diff extends beyond the Python test job")
+    shard_report = json.loads(verify_file(root, report["workflow_evidence"]["core_shards"]).read_bytes())
+    core_shards = shard_report["core_shards"]
+    test_trees = {suite: git("rev-parse", f"HEAD:{suite}").decode().strip() for suite in ("upstream/core/tests", "tests")}
+    require(shard_report["workflow_git_blob"] == receipt["candidate_blob"]
+            and shard_report["python_job_sha256"] == sha256(python_job).hexdigest()
+            and shard_report["test_trees"] == test_trees
+            and [shard["shard"] for shard in core_shards] == list(range(1, 9))
+            and sum(shard["cases"] for shard in core_shards) ==
+            shard_report["original_core_cases"] == shard_report["assigned_core_cases"] == 15845
+            and shard_report["original_core_node_ids_sha256"] == shard_report["assigned_core_node_ids_sha256"]
+            and shard_report["core_duplicate_cases"] == 0
+            and shard_report["isolated_rkg01_cases"] == 12
+            and shard_report["community_arguments"] == ["tests"],
+            "The Python workflow shards must select every previously collected Core case once")
     frontend = read_json(root, "inventory/r5-tagged-frontend-inventory-replay.json")
     require(frontend["source_hashes"][path] == digest,
             "The frontend workflow replay refers to a different source")
@@ -379,8 +401,8 @@ def verify_release_workflow_scope(root, report):
         "tmp_path_retention_policy=failed",
         'isolated="$SUITE/test_cognitive_effectiveness_inventory_rkg01.py"',
         'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$isolated"',
-        'pytest_args+=(--ignore="$isolated")',
         'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "$SUITE"',
+        'uv run --locked --extra dev python -m pytest "${pytest_args[@]}" "${selected[@]}"',
         'bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"',
         "npm --prefix frontend test",
         "uv pip sync --require-hashes",
