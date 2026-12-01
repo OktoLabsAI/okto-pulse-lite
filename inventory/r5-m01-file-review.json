@@ -1851,7 +1851,7 @@
       "authority": "M01/R07",
       "observed": "changed",
       "baseline_blob": "fa0b4ca1d34b06ddb270e1224cc14469f403542c",
-      "candidate_blob": "8b967a67346ea2b1ffc421c86977746958276954",
+      "candidate_blob": "47468786a24a4dbd06eb170972070e5a5ff0dd2b",
       "review": "Document all relocated adapter sources and the installed Lite host alongside the executable import audit.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
